@@ -8,7 +8,7 @@
 
 extern "C" void Com_Memcpy( void *dest, const void *src, int count );
 void Com_Memset( void *dest, int val, int count );
-#define Com_Memcmp memcmp
+qboolean Com_Memcmp( const void *src0, const void *src1, const unsigned int count );
 
 #define HUNK_MAGIC  0x89537892
 #define HUNK_FREE_MAGIC 0x89537893

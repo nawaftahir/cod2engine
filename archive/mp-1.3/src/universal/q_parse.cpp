@@ -248,7 +248,7 @@ void Com_ParseReturnToMark( const char **text, com_parse_mark_t *mark )
 	pi->backup_text = mark->backup_text;
 }
 
-static const char *SkipWhitespace( const char *data, qboolean *hasNewLines )
+static __declspec(noinline) const char *SkipWhitespace( const char *data, qboolean *hasNewLines )
 {
 	int c;
 	ParseThreadInfo *parse;

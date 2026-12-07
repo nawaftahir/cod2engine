@@ -122,22 +122,14 @@ infoParm_t infoParms[] =
 
 int Com_SurfaceTypeFromName( const char *name )
 {
-	int i;
-
-	if ( !strcasecmp( name, "default" ) )
-	{
-		return SURF_TYPE_NONE;
-	}
-
-	for ( i = 0; i < SURF_TYPECOUNT - 1; i++ )
-	{
-		if ( !strcasecmp( name, infoParms[i].name ) )
-		{
-			return (byte)( (int)( infoParms[i].surfaceFlags & 0x1f00000 ) >> SURF_START_BIT );
-		}
-	}
-
-	return SURF_INVALID;
+    if (!stricmp(name, "default"))
+        return 0;
+    for (int i = 0; i < 22; i++)
+    {
+        if (!stricmp(name, infoParms[i].name))
+            return (int)(infoParms[i].surfaceFlags & 0x1f00000) >> 20;
+    }
+    return -1;
 }
 
 const char *Com_SurfaceTypeToName( int iTypeIndex )

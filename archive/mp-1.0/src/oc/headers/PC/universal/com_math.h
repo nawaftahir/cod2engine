@@ -3,6 +3,7 @@
 
 #include "../../cod2_fwd.h"
 
+#ifndef COD2_SDK_TYPES
 enum errorParm_t {
     ERR_FATAL = 0,
     ERR_DROP = 1,
@@ -12,6 +13,7 @@ enum errorParm_t {
     ERR_SCRIPT_DROP = 5,
     ERR_LOCALIZATION = 6
 };
+#endif
 typedef struct FxHelper FxHelper;
 
 typedef struct GfxGammaRamp GfxGammaRamp;
@@ -36,7 +38,9 @@ typedef struct viewState_t viewState_t;
 typedef struct weaponParms weaponParms;
 typedef enum errorParm_t errorParm_t;
 
+#ifndef COD2_SDK_TYPES
 typedef struct DObj_s DObj;
+#endif
 typedef struct DObjTrace_s DObjTrace;
 
 typedef struct XAnim_s XAnim;
@@ -46,11 +50,27 @@ typedef struct weaponInfo_s weaponInfo_t;
 typedef int jmp_buf[39];
 #endif
 
+#ifdef GFX_DLL
+struct FxHelper {
+    int time;
+    int mTime;
+    int mOldTime;
+    int mFrameTime;
+    qboolean mTimeFrozen;
+    struct FxCamera mCamera;
+    FxCamera mPrevCamera;
+    int mSeed;
+    float adsZoomFactor;
+};
+#else
 #include "../../../../EffectsCore/FxHelper.h"
+#endif
 
+#ifndef COD2_SDK_TYPES
 struct GfxGammaRamp {
     short unsigned int entries[256];
 };
+#endif
 
 struct XAnimTree_s {
     XAnim *anims;
@@ -188,6 +208,7 @@ struct refexport_t {
 };
 
 // Slot order pinned from the 1.0 client CL_InitRef stores (169 slots).
+#ifndef COD2_SDK_TYPES
 struct refimport_t {
     void (*Printf)(int print_level, const char *fmt, ...);
     void (*Error)(errorParm_t code, const char *fmt, ...);
@@ -359,6 +380,7 @@ struct refimport_t {
     void (*FX_UpdateAndDraw)();
     const char * (*CL_GetHudMsgIconMaterialName)(int index);
 };
+#endif
 
 struct sightclip_t {
     vec3_t mins;
@@ -448,6 +470,7 @@ struct weaponParms {
     vec3_t gunForward;
     WeaponDef *weapDef;
 };
+#ifndef GFX_DLL
 inline float I_fsel(const float x, const float y, const float z)
 {
     return x >= 0.0f ? y : z;
@@ -531,4 +554,5 @@ inline void VectorCopy4(const vec4_t a, vec4_t b)
     b[2] = a[2];
     b[3] = a[3];
 }
+#endif
 #endif

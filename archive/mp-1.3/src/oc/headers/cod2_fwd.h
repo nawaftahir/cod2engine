@@ -129,15 +129,27 @@ struct ConversionArguments;
 struct CopyParam;
 struct Cursor;
 struct Cylinder;
+#ifndef COD2_SDK_TYPES
 struct D3DDISPLAYMODE;
+#endif
+#ifndef COD2_SDK_TYPES
 struct D3DTEXTUREOP;
+#endif
+#ifndef COD2_SDK_TYPES
 struct D3DXFLOAT16;
+#endif
+#ifndef COD2_SDK_TYPES
 struct D3DXMATRIX;
+#endif
+#ifndef COD2_SDK_TYPES
 struct D3DXVECTOR3;
+#endif
+#ifndef COD2_SDK_TYPES
 struct D3DXVECTOR4;
+#endif
 struct DIR;
 struct DInfo;
-struct DObjAnimMat;
+struct DObjAnimMat_s;
 struct DObjModel_s;
 struct DObjSkelMat_s;
 struct DObjTrace_s;
@@ -172,7 +184,11 @@ struct DpvsPlane;
 union DpvsPlaneInfo;
 struct DpvsScene;
 union DvarLimits;
+#ifdef GFX_DLL
+union DvarValue;
+#else
 struct DvarValue;
+#endif
 struct DxCapsCheckBits;
 struct DxCapsCheckInteger;
 struct DxGlobals;
@@ -358,31 +374,83 @@ union HParamBlockRec;
 struct HVolumeParam;
 struct HWND__;
 struct HashEntry;
+#ifndef COD2_SDK_TYPES
 struct ID3DXBuffer;
+#endif
+#ifndef COD2_SDK_TYPES
 struct ID3DXConstantTable;
+#endif
+#ifndef COD2_SDK_TYPES
 struct ID3DXFont;
+#endif
+#ifndef COD2_SDK_TYPES
 struct ID3DXInclude;
+#endif
+#ifndef COD2_SDK_TYPES
 struct ID3DXSprite;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3D9;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3DBaseTexture9;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3DCubeTexture9;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3DDevice9;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3DIndexBuffer9;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3DPixelShader9;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3DQuery9;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3DResource9;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3DStateBlock9;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3DSurface9;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3DSwapChain9;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3DTexture9;
+#endif
+#ifndef COD2_SDK_TYPES
+#ifdef GFX_DLL
+struct IDirect3DVertexBuffer9;
+#else
 union IDirect3DVertexBuffer9;
+#endif
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3DVertexDeclaration9;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3DVertexShader9;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3DVolume9;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IDirect3DVolumeTexture9;
+#endif
+#ifndef COD2_SDK_TYPES
 struct IID;
+#endif
 struct ITab;
+#ifndef COD2_SDK_TYPES
 struct IUnknown;
+#endif
 struct ImageDescription;
 struct ImageList;
 struct Image_MemUsage;
@@ -391,7 +459,9 @@ struct ItemKeyHandler;
 struct JHUFF_TBL;
 struct JQUANT_TBL;
 struct KeyStruct;
+#ifndef COD2_SDK_TYPES
 struct LARGE_INTEGER;
+#endif
 struct LSItemInfoRecord;
 struct LargeLocal;
 struct LegacyHacks;
@@ -471,7 +541,9 @@ struct ProcessInfoRec;
 struct ProcessSerialNumber;
 struct ProgrammableShaderType;
 struct QElem;
+#ifndef COD2_SDK_TYPES
 struct RTL_CRITICAL_SECTION;
+#endif
 struct RefString;
 struct RemoveDirectoryInfo;
 struct SBDecState;
@@ -761,7 +833,7 @@ struct clientInfo_s;
 struct clientLogo_t;
 struct clientSession_t;
 struct clientSnapshot_t;
-struct clientState_t;
+struct clientState_s;
 struct clientStatic_t;
 struct client_fields_s;
 struct client_s;

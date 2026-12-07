@@ -2255,13 +2255,27 @@ float RotationToYaw( const vec2_t rot )
 {
 	float zz;
 	float r;
+#ifdef GFX_DLL
+	float yaw;
 
+	// stand-in: dead call only sets where this function falls in the compile order.
+	if (0) YawVectors(0.0f, 0, 0);
+#else
+
+#endif
 	zz = rot[0] * rot[0];
 	r = zz + rot[1] * rot[1];
 	r = 2.0f / r;
 
+#ifdef GFX_DLL
+	yaw = rot[0] * rot[1] * r;
+	return (float)atan2((double)yaw, (double)(1.0f - zz * r)) * (180.0f / M_PI);
+}
+#pragma function(atan2)
+#else
 	return atan2(rot[0] * rot[1] * r, 1.0f - zz * r) * DEGINRAD;
 }
+#endif
 
 /*
 ==============
@@ -3074,15 +3088,27 @@ void GetRotatedBounds( const vec3_t bounds[2], const vec3_t origin, const vec3_t
 		out[0][i] = origin[i];
 		out[1][i] = origin[i];
 
+#ifdef GFX_DLL
+		offset = FloatAsInt(&axis[0][i]) < 0 ? 12 : 0;
+#else
 		offset = FloatAsInt(axis[0][i]) < 0 ? 12 : 0;
+#endif
 		out[0][i] += ((const float *)((const char *)bounds + offset))[0] * axis[0][i];
 		out[1][i] += ((const float *)((const char *)bounds - offset))[3] * axis[0][i];
 
+#ifdef GFX_DLL
+		offset = FloatAsInt(&axis[1][i]) < 0 ? 12 : 0;
+#else
 		offset = FloatAsInt(axis[1][i]) < 0 ? 12 : 0;
+#endif
 		out[0][i] += ((const float *)((const char *)bounds + offset))[1] * axis[1][i];
 		out[1][i] += ((const float *)((const char *)bounds - offset))[4] * axis[1][i];
 
+#ifdef GFX_DLL
+		offset = FloatAsInt(&axis[2][i]) < 0 ? 12 : 0;
+#else
 		offset = FloatAsInt(axis[2][i]) < 0 ? 12 : 0;
+#endif
 		out[0][i] += ((const float *)((const char *)bounds + offset))[2] * axis[2][i];
 		out[1][i] += ((const float *)((const char *)bounds - offset))[5] * axis[2][i];
 	}

@@ -195,9 +195,15 @@ TU_STATIC float I_fclamp(const float val, const float min, const float max)
 FloatAsInt
 ==============
 */
+#ifdef GFX_DLL
+TU_STATIC int FloatAsInt(const float *f)
+{
+	return *(const int *)f;
+#else
 TU_STATIC int FloatAsInt(const float &f)
 {
 	return *(const int *)&f;
+#endif
 }
 
 /*
@@ -227,7 +233,15 @@ I_clamp
 */
 TU_STATIC int I_clamp(const int val, const int min, const int max)
 {
+#ifdef GFX_DLL
+	if (val < min)
+		return min;
+	if (val > max)
+		return max;
+	return val;
+#else
 	return I_sel(min - val, min, I_sel(val - max, max, val));
+#endif
 }
 
 /*
@@ -266,11 +280,38 @@ TU_STATIC int I_fround(const float x)
 #endif
 }
 
+#ifdef GFX_DLL
+/* Retail 10020530 (out-of-line copy, head of r_outdoor).
+   The exact original spelling is not known. */
+// Name from retail symbol ?I_ffloor@@YAHM@Z; fsub (0.5 - 2^-30) then fistp, like I_fround.
+TU_STATIC int I_ffloor(const float x)
+{
+#ifdef _MSC_VER
+    double bias = 0.5 - 1.0 / (1 << 30);
+    int result;
+
+    __asm fld x
+    __asm fsub bias
+    __asm fistp result
+
+    return result;
+#else
+	return (int)floor(x);
+#endif
+}
+
 /*
 ==============
 I_square
 ==============
 */
+#else
+/*
+==============
+I_square
+==============
+*/
+#endif
 TU_STATIC float I_square(const float x)
 {
 	return x * x;
@@ -304,6 +345,9 @@ FastCeil
 */
 TU_STATIC int const FastCeil(const float x)
 {
+#ifdef GFX_DLL
+	return (int)ceil(x);
+#else
 #ifdef _MSC_VER
 	// fistp rounds to nearest; 0.5 - 2^-30 sends non-integers up and keeps
 	// exact integers in place
@@ -346,6 +390,7 @@ TU_STATIC int const I_ffloor(const float x)
 	return result;
 #else
 	return (int)floor(x);
+#endif
 #endif
 }
 
@@ -855,7 +900,17 @@ TU_STATIC void VectorSubtract4(const vec4_t a, const vec4_t b, vec4_t c)
 VectorScale4
 ==============
 */
+#ifdef GFX_DLL
+TU_STATIC void VectorScale4(const vec4_t v, const float s, vec4_t o)
+{
+	o[0] = s * v[0];
+	o[1] = s * v[1];
+	o[2] = s * v[2];
+	o[3] = s * v[3];
+}
+#else
 #define VectorScale4(v, s, o) ((o)[0] = (s) * (v)[0], (o)[1] = (s) * (v)[1], (o)[2] = (s) * (v)[2], (o)[3] = (s) * (v)[3])
+#endif
 
 /*
 ==============
@@ -920,6 +975,14 @@ vec_t vectosignedyaw(vec3_t vec);
 int BoxDistSqrdExceeds(const vec3_t absmin, const vec3_t absmax, const vec3_t org, float fogOpaqueDistSqrd);
 float Vec3Distance(const vec3_t v1, const vec3_t v2);
 float Vec3DistanceSq(const vec3_t v1, const vec3_t v2);
+#ifdef GFX_DLL
+// Retail copy 10015190/29 (first user r_marks), before Vec3Lerp.
+inline void Vec2Lerp(const vec2_t start, const vec2_t end, float fraction, vec2_t endpos)
+{
+	endpos[0] = start[0] + fraction * (end[0] - start[0]);
+	endpos[1] = start[1] + fraction * (end[1] - start[1]);
+}
+#endif
 inline void Vec3Lerp(const vec3_t start, const vec3_t end, float fraction, vec3_t endpos)
 {
 	endpos[0] = start[0] + fraction * (end[0] - start[0]);
@@ -930,7 +993,13 @@ float DiffTrack(float tgt, float cur, float rate, float deltaTime);
 float DiffTrackAngle(float tgt, float cur, float rate, float deltaTime);
 float AngleNormalize180Accurate(float angle);
 float AngleNormalize360Accurate(float angle);
+#ifdef GFX_DLL
+void VectorAngleMultiply(float *vec, float angle);
+void GetRotatedBounds(const vec3_t bounds[2], const vec3_t origin, const vec3_t axis[3], vec3_t out[2]);
+void AxisTransformVector(const vec3_t *axis, float x, float y, float z, float *out);
+#else
 void VectorAngleMultiply( vec2_t v, float degrees );
+#endif
 float vectoyaw( const vec3_t vec );
 float vectopitch( const vec3_t vec );
 float PitchForYawOnNormal(const float fYaw, const vec3_t normal);

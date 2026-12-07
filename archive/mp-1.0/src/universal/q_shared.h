@@ -455,7 +455,11 @@ qboolean isFloat(const char* string, int size);
 qboolean isInteger(const char* string, int size);
 qboolean isVector(const char* string, int size, int dim);
 qboolean strToVect(const char* string, float *vect, int dim);
+#ifdef GFX_DLL
+int ColorIndex(unsigned char c);
+#else
 unsigned char ColorIndex(unsigned char c);
+#endif
 const char *Com_SkipPath(const char *pathname);
 const char *Com_GetExtensionSubString(const char *filename);
 void Com_StripExtension(const char *in, char *out);
@@ -465,10 +469,28 @@ char *I_CleanStr(char *string);
 // mirroring I_stricmp; it is not the libc strcmp.
 int I_strcmp( const char *s1, const char *s2 );
 #define I_strcpy strcpy
+#ifdef GFX_DLL
+int I_strlen( const char *s );
+
+typedef struct qtime_s
+{
+	int tm_sec;
+	int tm_min;
+	int tm_hour;
+	int tm_mday;
+	int tm_mon;
+	int tm_year;
+	int tm_wday;
+	int tm_yday;
+	int tm_isdst;
+} qtime_t;
+int Com_RealTime( qtime_t *qtime );
+#else
 inline int I_strlen( const char *s )
 {
 	return strlen(s);
 }
+#endif
 
 #define Q_isprint I_isprint
 #define Q_islower I_islower

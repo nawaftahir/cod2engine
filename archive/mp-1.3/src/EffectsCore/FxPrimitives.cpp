@@ -451,6 +451,8 @@ struct FxGfxEntity
 };
 
 
+class Light;
+class Cylinder;
 class OrientedParticle;
 class Line;
 class Effect;
@@ -458,8 +460,6 @@ class Emitter;
 class Tail;
 class Particle;
 class Cloud;
-class Light;
-class Cylinder;
 
 class Effect
 {

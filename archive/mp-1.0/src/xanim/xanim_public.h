@@ -173,12 +173,21 @@ typedef struct XAnimParts_s
 static_assert((sizeof(XAnimParts) == 44), "ERROR: XAnimParts size is invalid!");
 #endif
 
+#ifdef GFX_DLL
+// Mac debug info tag; the renderer headers use the same name.
+typedef struct DObjAnimMat_s
+#else
 struct DObjAnimMat
+#endif
 {
 	vec4_t quat;
 	vec3_t trans;
 	float transWeight;
+#ifdef GFX_DLL
+} DObjAnimMat;
+#else
 };
+#endif
 #if defined(__i386__)
 static_assert((sizeof(DObjAnimMat) == 32), "ERROR: DObjAnimMat size is invalid!");
 #endif

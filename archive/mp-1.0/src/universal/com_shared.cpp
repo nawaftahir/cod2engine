@@ -1,4 +1,12 @@
 #include "../qcommon/qcommon.h"
+#ifdef GFX_DLL
+
+// Retail 1005e680..1005ea5b: retail com_shared starts with these, ahead of _copyDWord.
+int I_strlen(const char *s)
+{
+	return strlen(s);
+}
+#else
 #include <time.h>
 
 typedef struct qtime_s
@@ -13,6 +21,7 @@ typedef struct qtime_s
 	int tm_yday;
 	int tm_isdst;
 } qtime_t;
+#endif
 
 const char *Com_StringContains( const char *str1, const char *str2, int ( *cmpFunc )( const char *, const char * ) )
 {
@@ -29,6 +38,105 @@ const char *Com_StringContains( const char *str1, const char *str2, int ( *cmpFu
 	return NULL;
 }
 
+// same function, spelled differently so that each binary matches retail
+#ifdef GFX_DLL
+bool Com_Filter( const char *filter, const char *name, int casesensitive)
+{
+	char buf[MAX_TOKEN_CHARS];
+	const char *ptr;
+	int i, found;
+	const char *f = filter;
+	char ch;
+
+	while((ch = *f) != 0)
+	{
+		if (ch == '*')
+		{
+			f++;
+			for (i = 0; *f; i++)
+			{
+				if (*f == '*' || *f == '?') break;
+				buf[i] = *f;
+				f++;
+			}
+			buf[i] = '\0';
+			if (strlen(buf))
+			{
+				ptr = Com_StringContains(name, buf, casesensitive ? I_strcmp : I_stricmp);
+				if (!ptr) return false;
+				name = ptr + strlen(buf);
+			}
+		}
+		else if (ch == '?')
+		{
+			f++;
+			name++;
+		}
+		else if (ch == '[' && *(f+1) == '[')
+		{
+			f++;
+		}
+		else if (ch == '[')
+		{
+			f++;
+			found = false;
+			while(*f && !found)
+			{
+				if (*f == ']' && *(f+1) != ']') break;
+				if (*(f+1) == '-' && *(f+2) && (*(f+2) != ']' || *(f+3) == ']'))
+				{
+					if (casesensitive)
+					{
+						if (*name >= *f && *name <= *(f+2)) found = true;
+					}
+					else
+					{
+						if (toupper(*name) >= toupper(*f) &&
+							toupper(*name) <= toupper(*(f+2))) found = true;
+					}
+					f += 3;
+				}
+				else
+				{
+					if (casesensitive)
+					{
+						if (*f == *name) found = true;
+					}
+					else
+					{
+						if (toupper(*f) == toupper(*name)) found = true;
+					}
+					f++;
+				}
+			}
+			if (!found) return false;
+			char ch;
+			while((ch = *f) != 0)
+			{
+				if (*f == ']' && *(f+1) != ']') break;
+				f++;
+			}
+			f++;
+			name++;
+		}
+		else
+		{
+			if (casesensitive)
+			{
+				if (ch != *name) return false;
+			}
+			else
+			{
+				int c = toupper(*name);
+				if (toupper(*f) != c) return false;
+			}
+			f++;
+			name++;
+		}
+	}
+	return true;
+}
+#else
 bool Com_Filter( const char *filter, const char *name, int casesensitive)
 {
 	char buf[MAX_TOKEN_CHARS];
@@ -121,6 +229,7 @@ bool Com_Filter( const char *filter, const char *name, int casesensitive)
 	}
 	return qtrue;
 }
+#endif
 
 bool Com_FilterPath(const char *filter, const char *name, int casesensitive)
 {

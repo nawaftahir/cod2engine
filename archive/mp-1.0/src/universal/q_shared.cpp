@@ -3,6 +3,27 @@
 const vec4_t colorBlack    = { 0.0f, 0.0f, 0.0f, 1.0f };
 const vec4_t colorRed      = { 1.0f, 0.0f, 0.0f, 1.0f };
 const vec4_t colorGreen    = { 0.0f, 1.0f, 0.0f, 1.0f };
+#ifdef GFX_DLL
+const vec4_t colorLtGreen  = { 0.0f, 0.7f, 0.0f, 1.0f };
+const vec4_t colorBlue     = { 0.0f, 0.0f, 1.0f, 1.0f };
+const vec4_t colorLtBlue   = { 0.0f, 0.0f, 0.75f, 1.0f };
+const vec4_t colorYellow   = { 1.0f, 1.0f, 0.0f, 1.0f };
+const vec4_t colorLtYellow = { 0.75f, 0.75f, 0.0f, 1.0f };
+const vec4_t colorMdYellow = { 0.5f, 0.5f, 0.0f, 1.0f };
+const vec4_t colorMagenta  = { 1.0f, 0.0f, 1.0f, 1.0f };
+const vec4_t colorCyan     = { 0.0f, 1.0f, 1.0f, 1.0f };
+const vec4_t colorLtCyan   = { 0.0f, 0.75f, 0.75f, 1.0f };
+const vec4_t colorMdCyan   = { 0.0f, 0.5f, 0.5f, 1.0f };
+const vec4_t colorDkCyan   = { 0.0f, 0.25f, 0.25f, 1.0f };
+const vec4_t colorWhite    = { 1.0f, 1.0f, 1.0f, 1.0f };
+const vec4_t colorLtGrey   = { 0.75f, 0.75f, 0.75f, 1.0f };
+const vec4_t colorMdGrey   = { 0.5f, 0.5f, 0.5f, 1.0f };
+const vec4_t colorDkGrey   = { 0.25f, 0.25f, 0.25f, 1.0f };
+const vec4_t colorOrange   = { 1.0f, 0.7f, 0.0f, 1.0f };
+const vec4_t colorLtOrange = { 0.75f, 0.525f, 0.0f, 1.0f };
+
+int ColorIndex( unsigned char c )
+#else
 static const vec4_t colorLtGreen  = { 0.0f, 0.7f, 0.0f, 1.0f };
 const vec4_t colorBlue     = { 0.0f, 0.0f, 1.0f, 1.0f };
 static const vec4_t colorLtBlue   = { 0.0f, 0.0f, 0.75f, 1.0f };
@@ -27,8 +48,8 @@ int LongSwap( int l );
 int LongNoSwap( int l );
 int64_t Long64Swap( int64_t l );
 int64_t Long64NoSwap( int64_t l );
-float FloatReadSwap( float f );
-float FloatReadNoSwap( float f );
+float FloatReadSwap( int n );
+float FloatReadNoSwap( int n );
 int FloatWriteSwap( float f );
 int FloatWriteNoSwap( float f );
 void Swap_Init();
@@ -42,9 +63,9 @@ static short ( *_BigShort )( short l );
 static short ( *_LittleShort )( short l );
 static int ( *_BigLong )( int l );
 static int ( *_LittleLong )( int l );
-static int64_t ( *s_LittleLong64 )( int64_t l );
-static float ( *s_LittleFloat )( int l );
-static int ( *s_LittleFloatAsInt )( float l );
+static int64_t ( *_LittleLong64 )( int64_t l );
+static float ( *_LittleFloatRead )( int l );
+static int ( *_LittleFloatWrite )( float l );
 
 static va_info_t va_info[NUMTHREADS];
 static jmp_buf g_com_error[NUMTHREADS];
@@ -73,6 +94,7 @@ struct orientation_t
 
 
 unsigned char ColorIndex( unsigned char c )
+#endif
 {
 	unsigned char index;
 
@@ -150,7 +172,12 @@ const char *Com_GetExtensionSubString( const char *filename )
 	return substr;
 }
 
+#ifdef GFX_DLL
+// Retail 10060350: called out of line by both retail callers.
+__declspec(noinline) void Com_StripExtension( const char *in, char *out )
+#else
 void Com_StripExtension( const char *in, char *out )
+#endif
 {
 	const char *extension;
 
@@ -198,6 +225,15 @@ void Com_DefaultExtension( char *path, int maxSize, const char *extension )
 	Com_sprintf( path, maxSize, "%s%s", oldPath, extension );
 }
 
+// byte order handlers, bound once by Swap_Init
+extern short ( *_BigShort )( short l );
+extern short ( *_LittleShort )( short l );
+extern int ( *_BigLong )( int l );
+extern int ( *_LittleLong )( int l );
+extern int64_t ( *_LittleLong64 )( int64_t l );
+extern float ( *_LittleFloatRead )( int n );
+extern int ( *_LittleFloatWrite )( float f );
+
 short BigShort( short l )
 {
 	return _BigShort( l );
@@ -210,7 +246,7 @@ int BigLong( int l )
 
 int64_t LittleLong64( int64_t l )
 {
-	return s_LittleLong64( l );
+	return _LittleLong64( l );
 }
 
 // the header's inline LittleShort/LittleLong serve the engine; these go through the table
@@ -223,14 +259,15 @@ int LittleLongRuntime( int l )
 {
 	return _LittleLong( l );
 }
-float LittleFloatRead( int l )
+
+float LittleFloatRead( int n )
 {
-	return s_LittleFloat( l );
+	return _LittleFloatRead( n );
 }
 
-int LittleFloatWrite( float l )
+int LittleFloatWrite( float f )
 {
-	return s_LittleFloatAsInt( l );
+	return _LittleFloatWrite( f );
 }
 
 short ShortSwap( short l )
@@ -286,7 +323,7 @@ int64_t Long64NoSwap( int64_t l )
 	return l;
 }
 
-float FloatReadSwap( float f )
+float FloatReadSwap( int n )
 {
 	union
 	{
@@ -295,7 +332,7 @@ float FloatReadSwap( float f )
 		byte b[4];
 	} dat1, dat2;
 
-	dat1.i = *(int *)&f;
+	dat1.i = n;
 	dat2.b[0] = dat1.b[3];
 	dat2.b[1] = dat1.b[2];
 	dat2.b[2] = dat1.b[1];
@@ -303,17 +340,19 @@ float FloatReadSwap( float f )
 
 	return dat2.f;
 }
-float FloatReadNoSwap( float f )
+
+float FloatReadNoSwap( int n )
 {
 	union
 	{
 		float f;
 		int i;
-	} dat;
+	} u;
 
-	dat.i = *(int *)&f;
-	return dat.f;
+	u.i = n;
+	return u.f;
 }
+
 int FloatWriteSwap( float f )
 {
 	union
@@ -333,7 +372,7 @@ int FloatWriteSwap( float f )
 }
 int FloatWriteNoSwap( float f )
 {
-	return FloatAsInt( f );
+	return *(int *)&f;
 }
 
 void Swap_InitLittleEndian()
@@ -342,9 +381,9 @@ void Swap_InitLittleEndian()
 	_LittleShort = ShortNoSwap;
 	_BigLong = LongSwap;
 	_LittleLong = LongNoSwap;
-	s_LittleLong64 = Long64NoSwap;
-	s_LittleFloat = ( float (*)( int ) )FloatReadNoSwap;
-	s_LittleFloatAsInt = FloatWriteNoSwap;
+	_LittleLong64 = Long64NoSwap;
+	_LittleFloatRead = FloatReadNoSwap;
+	_LittleFloatWrite = FloatWriteNoSwap;
 }
 
 void Swap_InitBigEndian()
@@ -353,9 +392,9 @@ void Swap_InitBigEndian()
 	_LittleShort = ShortSwap;
 	_BigLong = LongNoSwap;
 	_LittleLong = LongSwap;
-	s_LittleLong64 = Long64Swap;
-	s_LittleFloat = ( float (*)( int ) )FloatReadSwap;
-	s_LittleFloatAsInt = FloatWriteSwap;
+	_LittleLong64 = Long64Swap;
+	_LittleFloatRead = FloatReadSwap;
+	_LittleFloatWrite = FloatWriteSwap;
 }
 
 void Swap_Init()
@@ -699,6 +738,7 @@ char *va( const char *format, ... )
 	return buf;
 }
 
+#ifndef GFX_DLL
 void Com_InitThreadData( int threadContext )
 {
 	Sys_SetValue( THREAD_VALUE_VA, &va_info[threadContext] );
@@ -706,6 +746,7 @@ void Com_InitThreadData( int threadContext )
 	Sys_SetValue( THREAD_VALUE_TRACE, &g_traceThreadInfo[threadContext] );
 }
 
+#endif
 // narrows a little-endian UTF-16 string, keeping the high byte of each unit
 void Com_WideToNarrow( const char *in, char *out, int len )
 {
@@ -718,6 +759,28 @@ void Com_WideToNarrow( const char *in, char *out, int len )
 
 	out[len - 1] = 0;
 }
+#ifdef GFX_DLL
+
+// two buffers so compares work without stomping on each other
+// Unreferenced 24 bytes before value1 in retail; name unknown.
+int q_sharedUnknownPre[6] = { 0 };
+char value1[2][BIG_INFO_VALUE] = { 0 };
+// Retail keeps these right after value1 in this order.
+float ( *_LittleFloatRead )( int n ) = 0;
+int ( *_LittleLong )( int l ) = 0;
+int64_t ( *_LittleLong64 )( int64_t l ) = 0;
+int ( *_LittleFloatWrite )( float f ) = 0;
+short ( *_LittleShort )( short l ) = 0;
+short ( *_BigShort )( short l ) = 0;
+int ( *_BigLong )( int l ) = 0;
+// Retail data order: two unreferenced ints, then the font count used by r_font.cpp.
+int q_sharedUnknown[2] = { 0 };
+int registeredFontCount = 0;
+// Always zero; the renderer reads it to keep assert-style loops alive (Mac symbol, PC home Likely).
+int alwaysfails = 0;
+// Stand-in for the screenshot counter retail keeps here (1076a834).
+int q_sharedUnknownTail = 0;
+#endif
 
 // searches a string of the form \key\value\key\value
 const char *Info_ValueForKey( const char *s, const char *key )
@@ -1232,6 +1295,14 @@ void AddLeanToPosition( float *position, float fViewYaw, float fLeanFrac, float 
 		VectorMA( position, fLean, vRight, position );
 	}
 }
+#ifdef GFX_DLL
+
+struct orientation_t
+{
+	vec3_t origin;
+	vec3_t axis[3];
+};
+#endif
 
 void OrientationPosToWorldPos( const orientation_t *orient, const float *pos, float *out )
 {
