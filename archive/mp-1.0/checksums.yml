@@ -1,4 +1,4 @@
-# The binary this target rebuilds. Measured values only.
+# The binaries this target rebuilds. Measured values only.
 CoD2MP_s.exe:
   platform: windows x86 (PE32, fixed image base 0x400000)
   compiler: Visual C++ .NET 2003 (cl 13.10.3077) /O2 /GL, link 7.10 /LTCG
@@ -9,5 +9,15 @@ CoD2MP_s.exe:
     .rdata: 200704    # @ 0x00559000
     .data:  73728     # @ 0x0058a000
     .rsrc:  16384     # @ 0x01836000
-  status: in progress
-  same-offset section bytes: 1698959 / 1699840 (99.948%), 881 differ   # 2026-10-31, tools/shameter.py
+  status: identical
+gfx_d3d_mp_x86_s.dll:
+  platform: windows x86 (PE32 DLL, fixed base 0x10000000)
+  compiler: Visual C++ .NET 2003 (cl 13.10.3077) /O2 /GL, link 7.10 /LTCG
+  size: 1851392
+  sha256: 4553b22daff76e1f628d7ba16fda840b8ba415ae5024072b279fe8b820f634f6
+  sections:
+    .text:  1093632   # @ 0x10001000
+    .rdata: 598016    # @ 0x1010c000
+    .data:  57344     # @ 0x1019e000
+    .reloc: 98304     # @ 0x1076c000
+  status: identical

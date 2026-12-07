@@ -10,7 +10,9 @@ A byte-accurate reconstruction of the Call of Duty 2 engine source.
 | `archive/lnxded-1.2c` | Linux dedicated server 1.2c | GCC 3.3.6 | SHA-identical |
 | `archive/lnxded-1.3` | Linux dedicated server 1.3 | GCC 3.3.6 | SHA-identical |
 | `archive/mp-1.0` | Call of Duty 2 multiplayer client 1.0 (Windows, CoD2MP_s.exe) | MSVC 7.1 /GL + /LTCG | SHA-identical |
+| `archive/mp-1.0` | Call of Duty 2 multiplayer renderer 1.0 (Windows, gfx_d3d_mp_x86_s.dll) | MSVC 7.1 /GL + /LTCG | SHA-identical |
 | `archive/mp-1.3` | Call of Duty 2 multiplayer client 1.3 (Windows, CoD2MP_s.exe) | MSVC 7.1 /GL + /LTCG | SHA-identical |
+| `archive/mp-1.3` | Call of Duty 2 multiplayer renderer 1.3 (Windows, gfx_d3d_mp_x86_s.dll) | MSVC 7.1 /GL + /LTCG | SHA-identical |
 
 ## Building
 

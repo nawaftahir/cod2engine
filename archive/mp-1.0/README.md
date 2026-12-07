@@ -9,11 +9,26 @@ produce the retail code: a call that never runs, an always-true test, extra pare
 symbols. They add no code; the original spelling there is not known yet. The source list (link order) and per-file flags live in
 the `Makefile`; after editing flags, run `make clean` first (objects do not depend on them).
 
+## Renderer
+
+`src/gfx_d3d/` is the source of `gfx_d3d_mp_x86_s.dll`, the Direct3D 9 renderer the client loads (1,851,392 bytes,
+SHA-256 `4553b22d…34f6`). **Status: identical**, header included. Tested in the game together with our exe.
+
+- 58 renderer files, 7 engine files and libjpeg 6b (`src/jpeg-6b/`). It is built by `gfx.mk`.
+- The engine files (`src/universal/com_math.cpp`, `q_shared.cpp`, ...) are shared with the client.
+  `GFX_DLL` marks the few places where the two binaries need different code.
+- Names: [gfx_names.tsv](../mp-1.3/gfx_names.tsv) lists every function and where its name comes from. About half of the
+  game functions have a name found in a Mac build of the game, about a quarter one from CoD4 or another reference;
+  for the rest the original name is not known, so the name is ours.
+- Places marked `stand-in` are not the original spelling. They do nothing at run time and only make the compiler
+  produce the retail code. Some `volatile`, `noinline` and `#pragma optimize` uses may be the same.
+
 ## Source
 
 | Path | Contents |
 |---|---|
 | `src/` | The complete source: every file the build compiles or includes |
+| `src/gfx_d3d/`, `src/jpeg-6b/` | The renderer DLL (see above) |
 | `src/unknown/` | Objects whose original source files are unknown (empty objects standing in for files the retail link contains) |
 | `tools/` | `shameter.py` (same-offset meter), `rsrc.py` (copies the icon resource from your exe) |
 | `guidpin.c` | `LD_PRELOAD` shim: gives the linker's `UuidCreate` the retail PDB GUID |
@@ -38,6 +53,8 @@ The compiler runs under Wine inside Docker; any 32-bit Wine image with the VS .N
 
     make release ANCHOR=/path/to/CoD2MP_s.exe DXSDK=/path/to/dxsdk   # build/release/CoD2MP_s.exe
     make check   ANCHOR=/path/to/CoD2MP_s.exe DXSDK=/path/to/dxsdk   # meter + byte compare
+    make gfx-check ANCHOR=... DXSDK=...                               # the renderer DLL (expected next to the exe)
+    make check-all ANCHOR=... DXSDK=...                               # both
 
 `ANCHOR` is your own copy of the retail exe; the build reads only its icon resource.
 The link runs under `faketime` at the retail timestamp so the header is reproducible.

@@ -1,0 +1,2155 @@
+address	function	object	name source	found in
+10001000	Vector2Copy	r_bsp	CoD2rev	CoD2rev com_math.h
+10001010	VectorCopy	r_bsp	CoD2rev	CoD2rev com_math.h
+10001030	R_WorldVertexSize	r_bsp	ours (original unknown)	
+10001050	R_CreateWorldVertexBuffer	r_bsp	Mac build	r_bsp.cpp (mac-1.3-mp, mac-demo)
+10001230	R_GetWorldBounds	r_bsp	Mac build	r_bsp.cpp (mac-1.3-mp, mac-demo)
+10001280	R_ResetSunLightParseParams	r_bsp	Mac build	r_bsp.cpp (mac-1.3-mp, mac-demo)
+10001290	R_GetNormalizedColorFromDvar	r_bsp	CoD4	KisakCOD r_bsp.cpp
+100012c0	R_CopyParseParamsFromDvars	r_bsp	CoD4	KisakCOD r_bsp.cpp, KisakBlack r_bsp.cpp
+10001390	R_InterpretSunLightParseParams	r_bsp	Mac build	r_bsp.cpp (mac-1.3-mp, mac-demo)
+100013d0	R_UpdateLightsFromDvars	r_bsp	Mac build	r_bsp.cpp (mac-1.3-mp, mac-demo)
+10001430	R_SetSunLightOverride	r_bsp	Mac build	r_bsp.cpp (mac-1.3-mp, mac-demo)
+10001460	R_ResetSunLightOverride	r_bsp	Mac build	r_bsp.cpp (mac-1.3-mp, mac-demo)
+10001490	R_CopyParseParamsToDvars	r_bsp	CoD4	KisakCOD r_bsp.cpp, KisakBlack r_bsp.cpp
+100015b0	R_InitWorldDynamicData	r_bsp	ours (original unknown)	
+10001690	R_LoadWorld	r_bsp	Mac build	r_bsp.cpp (mac-1.3-mp, mac-demo)
+10001740	R_ShutdownWorld	r_bsp	Mac build	r_bsp.cpp (mac-1.3-mp, mac-demo)
+10001780	R_ReleaseWorld	r_bsp	Mac build	r_bsp.cpp (mac-1.3-mp, mac-demo)
+100017b0	R_ReloadWorld	r_bsp	Mac build	r_bsp.cpp (mac-1.3-mp, mac-demo)
+100017d0	I_sel	r_bsp_load_obj	CoD2rev	CoD2rev com_math.h
+100017e0	I_min	r_bsp_load_obj	CoD2rev	CoD2rev com_math.h
+100017f0	FloatAsInt	r_bsp_load_obj	Quake III	Quake III sv_game.c
+10001800	FloatIdentity	r_bsp_load_obj	ours (original unknown)	
+10001810	I_fround	r_bsp_load_obj	ours (original unknown)	
+10001840	Vector2Set	r_bsp_load_obj	ours (original unknown)	
+10001850	VectorClear	r_bsp_load_obj	CoD2rev	CoD2rev com_math.h
+10001860	VectorSet	r_bsp_load_obj	CoD2rev	CoD2rev com_math.h
+10001880	VectorScale	r_bsp_load_obj	CoD2rev	CoD2rev com_math.h
+100018a0	Vector4Set	r_bsp_load_obj	ours (original unknown)	
+100018c0	Byte4Copy	r_bsp_load_obj	ours (original unknown)	
+100018d0	LittleShort	r_bsp_load_obj	Mac build	q_shared.cpp (mac-demo)
+100018e0	LittleLong	r_bsp_load_obj	Mac build	q_shared.cpp (mac-demo)
+100018f0	FloatFromBits	r_bsp_load_obj	ours (original unknown)	
+10001900	R_SetDpvsPlaneSides	r_bsp_load_obj	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10001940	R_GetLumpElemCount	r_bsp_load_obj	ours (original unknown)	
+100019c0	R_CopyLightmap	r_bsp_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_bsp_load_obj.cpp
+10001a20	R_DetermineLightmapCoupling	r_bsp_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_bsp_load_obj.cpp
+10001bc0	R_BuildLightmapMergability	r_bsp_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_bsp_load_obj.cpp
+10001e30	R_CombineLightmapsForDx7	r_bsp_load_obj	ours (original unknown)	
+10001fb0	R_LoadLightmaps	r_bsp_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_bsp_load_obj.cpp, Quake III tr_bsp.c
+100025d0	R_LoadLightGridColors	r_bsp_load_obj	CoD4	KisakCOD r_light_load_obj.cpp, KisakBlack r_bsp_load_obj.cpp
+10002620	R_LoadLightGridPoints	r_bsp_load_obj	ours (original unknown)	
+10002690	R_LoadMaterials	r_bsp_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_bsp_load_obj.cpp
+100026c0	R_SetSurfaceBoundsAndLmapCoords	r_bsp_load_obj	ours (original unknown)	
+100027c0	R_GetSurfaceSortGroup	r_bsp_load_obj	ours (original unknown)	
+10002840	R_CalculateWorldBounds	r_bsp_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_bsp_load_obj.cpp
+10002940	R_SetSkyImage	r_bsp_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_bsp_load_obj.cpp
+100029c0	R_LoadSurfaces	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+10002db0	R_LoadSubmodels	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-demo)
+10002e40	R_ValueForKey	r_bsp_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_bsp_load_obj.cpp
+10002e80	R_FloatForKey	r_bsp_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_bsp_load_obj.cpp
+10002ed0	R_VectorForKey	r_bsp_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_bsp_load_obj.cpp
+10002f50	R_Vec4ForKeyHex	r_bsp_load_obj	ours (original unknown)	
+10003010	R_IsMissingOrBadModel	r_bsp_load_obj	ours (original unknown)	
+10003030	R_IsValidStaticModel	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+10003180	R_GetDebugGroundLightColor	r_bsp_load_obj	ours (original unknown)	
+100031b0	R_LoadMiscModel	r_bsp_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_bsp_load_obj.cpp
+10003430	R_ParseSunLight	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+100037e0	R_LoadSunSettings	r_bsp_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_bsp_load_obj.cpp
+10003810	R_BuildCellAabbTrees	r_bsp_load_obj	ours (original unknown)	
+10003880	R_LoadEntities	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+10003d40	R_FinishLoadingAabbTrees_r	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+10003ee0	R_LoadAabbTrees	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+10003f90	R_LoadCells	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+10004080	R_LoadPortalVerts	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+10004170	R_LoadPortals	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+10004300	R_LoadCullGroups	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+100043d0	R_LoadCullGroupIndices	r_bsp_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_bsp_load_obj.cpp
+10004430	R_LoadOccluders	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+10004670	R_LoadOccluderIndices	r_bsp_load_obj	ours (original unknown)	
+100046e0	R_SetParentAndCell_r	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+10004730	R_LoadNodesAndLeafs	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+10004870	R_LoadStep	r_bsp_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_bsp_load_obj.cpp
+10004890	R_LoadWorldInternal	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+10004d80	R_SetSunLightVectors	r_bsp_load_obj	ours (original unknown)	
+10004dc0	R_InterpretSunLightParseParamsIntoLights	r_bsp_load_obj	Mac build	r_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+10004f40	R_AllocStaticVertexBuffer	r_buffers	Mac build	r_buffers.cpp (mac-1.3-mp, mac-demo)
+10005020	R_FinishStaticVertexBuffer	r_buffers	Mac build	r_buffers.cpp (mac-1.3-mp, mac-demo)
+10005070	R_FreeStaticVertexBuffer	r_buffers	Mac build	r_buffers.cpp (mac-1.3-mp, mac-demo)
+10005090	R_AllocStaticIndexBuffer	r_buffers	Mac build	r_buffers.cpp (mac-1.3-mp, mac-demo)
+100050e0	R_FinishStaticIndexBuffer	r_buffers	Mac build	r_buffers.cpp (mac-1.3-mp, mac-demo)
+10005130	R_FreeStaticIndexBuffer	r_buffers	Mac build	r_buffers.cpp (mac-1.3-mp, mac-demo)
+10005150	R_RespondToMissingCaps	r_caps	CoD4	KisakCOD r_init.cpp, KisakBlack r_caps.cpp
+100051e0	R_CheckDxCaps	r_caps	Mac build	r_caps.cpp (mac-1.3-mp, mac-demo)
+10005290	R_Cmd_ApplyPicmip	r_cmds	Mac build	r_cmds.cpp (mac-1.3-mp, mac-demo)
+100052a0	R_Cmd_Screenshot	r_cmds	Mac build	r_cmds.cpp (mac-1.3-mp, mac-demo)
+100052b0	R_Cmd_ScreenshotJpeg	r_cmds	Mac build	r_cmds.cpp (mac-1.3-mp, mac-demo)
+100052c0	R_RegisterCmds	r_cmds	Mac build	r_cmds.cpp (mac-1.3-mp, mac-demo)
+10005360	R_UnregisterCmds	r_cmds	Mac build	r_cmds.cpp (mac-1.3-mp, mac-demo)
+100053e0	VectorSubtract	r_debug	CoD2rev	CoD2rev com_math.h
+10005400	DotProduct	r_debug	CoD2rev	CoD2rev com_math.h
+10005420	VectorCopy4	r_debug	CoD2rev	CoD2rev com_math.h
+10005440	R_AddDebugPolygon	r_debug	Mac build	r_debug.cpp (mac-1.3-mp, mac-demo)
+10005510	R_AddDebugLine	r_debug	Mac build	r_debug.cpp (mac-1.3-mp, mac-demo)
+10005590	R_AddDebugBox	r_debug	Mac build	r_debug.cpp (mac-1.3-mp, mac-demo)
+10005680	R_AddDebugString	r_debug	Mac build	r_debug.cpp (mac-1.3-mp, mac-demo)
+10005710	R_AddScaledDebugString	r_debug	Mac build	r_debug.cpp (mac-1.3-mp, mac-demo)
+100057b0	R_InitDebugEntry	r_debug	Mac build	r_debug.cpp (mac-1.3-mp, mac-demo)
+100057e0	R_InitDebug	r_debug	Mac build	r_debug.cpp (mac-1.3-mp, mac-demo)
+10005820	R_ShutdownDebugEntry	r_debug	Mac build	r_debug.cpp (mac-1.3-mp, mac-demo)
+100058b0	R_TransferDebugGlobals	r_debug	Mac build	r_debug.cpp (mac-1.3-mp, mac-demo)
+10005970	R_ShutdownDebug	r_debug	Mac build	r_debug.cpp (mac-1.3-mp, mac-demo)
+10005980	R_LocateDebugStrings	r_debug	Mac build	r_debug.cpp (mac-1.3-mp, mac-demo)
+100059e0	R_LocateDebugLines	r_debug	Mac build	r_debug.cpp (mac-1.3-mp, mac-demo)
+10005a40	R_AddPlume	r_debug	Mac build	r_debug.cpp (mac-1.3-mp, mac-demo)
+10005b10	sqrtf	r_dpvs	Black Ops	KisakBlack MathSimd.h
+10005b20	sqrt	r_dpvs	Black Ops	KisakBlack e_sqrt.c, CoD2rev bg_pmove.cpp, Quake III bg_lib.c
+10005b30	I_sqrt	r_dpvs	CoD2rev	CoD2rev com_math.h
+10005b40	VectorNegate	r_dpvs	CoD2rev	CoD2rev com_math.h
+10005b60	VectorMA	r_dpvs	CoD2rev	CoD2rev com_math.h
+10005b90	VectorLengthSquared	r_dpvs	Quake III	Quake III l_math.c
+10005bb0	VectorLength	r_dpvs	Quake III	Quake III l_math.c
+10005be0	VectorScale4	r_dpvs	CoD2rev	CoD2rev com_math.h
+10005c10	DotProduct4	r_dpvs	CoD2rev	CoD2rev com_math.h
+10005c30	R_DpvsPlaneSetDist	r_dpvs	ours (original unknown)	
+10005c50	R_DpvsPlaneSetDistAndSides	r_dpvs	ours (original unknown)	
+10005cb0	R_DpvsPlaneDistToPoint	r_dpvs	ours (original unknown)	
+10005cd0	R_DpvsPlaneMinSignedDistToBox	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs_static.cpp
+10005d00	R_DpvsPlaneMaxSignedDistToBox	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10005d40	R_DpvsPlaneViewDist	r_dpvs	ours (original unknown)	
+10005d70	R_CreateOccluderEdgePlane	r_dpvs	ours (original unknown)	
+10005ee0	R_GetSidePlaneNormals	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+100061d0	R_DpvsPlaneNearCornerBehind	r_dpvs	ours (original unknown)	
+10006210	R_DpvsPlaneFarCornerNotBehind	r_dpvs	ours (original unknown)	
+10006260	R_DpvsPlaneNearCornerInFront	r_dpvs	ours (original unknown)	
+100062a0	R_AddNearAndFarClipPlanes	r_dpvs	CoD4	KisakCOD r_dpvs.cpp
+10006300	R_CullBoxLeaf	r_dpvs	Black Ops	KisakBlack r_dpvs_static.cpp
+100063e0	R_IsBoundsOutsideViewNoStack	r_dpvs	ours (original unknown)	
+100064b0	R_IsAabbOutsideView	r_dpvs	ours (original unknown)	
+100065c0	R_AabbNeedsChildClipping	r_dpvs	ours (original unknown)	
+10006660	R_FurthestPointOnWinding	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10006900	R_NearestPointOnWinding	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10006ba0	R_AddWorldSurfaceDirect	r_dpvs	ours (original unknown)	
+10006be0	R_FrustumClipPlanes	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+10006da0	R_ProjectPortal	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10007000	R_AddBevelPlanes	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10007430	R_PortalClipPlanes	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+100079d0	R_OccluderBehindPlane	r_dpvs	ours (original unknown)	
+10007a20	R_IsOccluderOutsideView	r_dpvs	ours (original unknown)	
+10007aa0	R_SetupOccludersForCell	r_dpvs	ours (original unknown)	
+10007d60	R_CellForPoint	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+10007dc0	R_PortalBehindPlane	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10007e10	R_PortalBehindAnyPlane	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10007e80	R_PortalBehindAllPlanes	r_dpvs	ours (original unknown)	
+10007ef0	R_ChopPortalWinding	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+100080d0	R_AddWorldSurfaceWithCull	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+10008160	R_AddAabbTreeSurfaces_r	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+10008330	R_DrawModel	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+100083a0	R_DrawCellEntities	r_dpvs	ours (original unknown)	
+100084c0	R_GetModelEntityBounds	r_dpvs	ours (original unknown)	
+10008570	R_LinkEntityToCell	r_dpvs	ours (original unknown)	
+10008600	R_FilterEntityIntoCells_r	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+10008750	R_BoundsTooLargeForCellSplit	r_dpvs	ours (original unknown)	
+100087a0	R_CullModelEntity	r_dpvs	ours (original unknown)	
+100088c0	R_TransformBoundsCorners	r_dpvs	ours (original unknown)	
+100091d0	R_CullBrushEntity	r_dpvs	ours (original unknown)	
+10009250	R_CullSceneEntities	r_dpvs	ours (original unknown)	
+100092b0	R_AddVisibleSurfacesInCell	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+100093a0	R_AddCullGroup	r_dpvs	ours (original unknown)	
+10009480	R_AddStaticModelDirect	r_dpvs	ours (original unknown)	
+10009570	R_AddStaticModelWithCull	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+10009690	R_AddCellCullGroups	r_dpvs	ours (original unknown)	
+100096d0	R_AddCellSurfacesAndCullGroups	r_dpvs	ours (original unknown)	
+10009700	R_IsPortalOccluded	r_dpvs	ours (original unknown)	
+10009740	R_PortalQueueParent	r_dpvs	ours (original unknown)	
+10009750	R_PortalQueueFirstChild	r_dpvs	ours (original unknown)	
+10009760	R_AssertValidQueue	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10009770	R_EnqueuePortal	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10009820	R_NextQueuedPortal	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+100098c0	R_AllocHullPoints	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10009900	R_FreeHullPoints	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10009910	R_AddVertToPortalHullPoints	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10009a10	R_ShouldSkipPortal	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10009a70	R_ChopPortal	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10009b30	R_ChopPortalAndAddHullPoints	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10009b90	R_IsCellInList	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10009bb0	R_AddCellToList	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10009bc0	R_GetFurtherCellList_r	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+10009cf0	R_VisitAllFurtherCells	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10009da0	R_SetAncestorListStatus	r_dpvs	CoD4	KisakCOD r_dpvs.cpp, KisakBlack r_dpvs.cpp
+10009db0	R_MarkPortalAncestors	r_dpvs	ours (original unknown)	
+10009dd0	R_ClearPortalAncestors	r_dpvs	ours (original unknown)	
+10009df0	R_VisitPortalsForCell	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+1000a020	R_VisitPortals	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+1000a3c0	R_SetupDpvsForPoint	r_dpvs	CoD4	KisakCOD r_dpvs.cpp
+1000a550	R_SetupDpvsForDir	r_dpvs	ours (original unknown)	
+1000a620	R_SetupViewPlanes	r_dpvs	ours (original unknown)	
+1000a680	R_AddWorldSurfacesByCell	r_dpvs	ours (original unknown)	
+1000a780	R_AddSkySurfaces	r_dpvs	ours (original unknown)	
+1000a7d0	R_AddWorldSurfacesAndSky	r_dpvs	ours (original unknown)	
+1000a7f0	R_ClearDpvsScene	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+1000a840	R_CullSceneLights	r_dpvs	ours (original unknown)	
+1000a8d0	R_AddWorldSurfacesDpvs	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+1000aa60	R_GetFarPlaneDist	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+1000aac0	R_SetCullDist	r_dpvs	Mac build	r_dpvs.cpp (mac-1.3-mp, mac-demo)
+1000aaf0	R_RegisterDvars	r_dvars	Mac build	r_dvars.cpp (mac-1.3-mp, mac-demo)
+1000bae0	R_UnregisterDvars	r_dvars	Mac build	r_dvars.cpp (mac-1.3-mp, mac-demo)
+1000baf0	R_ClearFlares	r_flares	Mac build	r_flares.cpp (mac-1.3-mp, mac-demo)
+1000bb00	R_PackFogColor	r_fog	ours (original unknown)	
+1000bb20	R_CallArchiveProc	r_fog	ours (original unknown)	
+1000bb30	R_ClearFogs	r_fog	Mac build	r_fog.cpp (mac-1.3-mp, mac-demo)
+1000bb50	R_SetFog	r_fog	Mac build	r_fog.cpp (mac-1.3-mp, mac-demo)
+1000bbe0	R_SwitchFog	r_fog	Mac build	r_fog.cpp (mac-1.3-mp, mac-demo)
+1000bc60	R_ArchiveFogState	r_fog	Mac build	r_fog.cpp (mac-1.3-mp, mac-demo)
+1000bc90	R_GetCharacterGlyph	r_font	Mac build	r_font.cpp (mac-1.3-mp, mac-demo)
+1000bd00	R_RegisterFont	r_font	Mac build	r_font.cpp (mac-1.3-mp, mac-demo)
+1000bde0	R_DuplicateFont	r_font	Mac build	r_font.cpp (mac-1.3-mp, mac-demo)
+1000bf40	R_InitFonts	r_font	Mac build	r_font.cpp (mac-1.3-mp, mac-demo)
+1000bf50	R_ShutdownFonts	r_font	Mac build	r_font.cpp (mac-1.3-mp, mac-demo)
+1000bf60	R_NormalizedTextScale	r_font	Mac build	r_font.cpp (mac-1.3-mp, mac-demo)
+1000bf80	R_TextWidth	r_font	Mac build	r_font.cpp (mac-1.3-mp, mac-demo)
+1000c020	R_TextHeight	r_font	Mac build	r_font.cpp (mac-1.3-mp, mac-demo)
+1000c030	R_DrawText	r_font	Mac build	r_font.cpp (mac-1.3-mp, mac-demo)
+1000c110	R_GetConsoleString	r_font	Mac build	r_font.cpp (mac-1.3-mp, mac-demo)
+1000c270	R_GetConsoleIcon	r_font	Mac build	r_font.cpp (mac-1.3-mp)
+1000c3b0	R_ConsoleTextWidth	r_font	Mac build	r_font.cpp (mac-1.3-mp, mac-demo)
+1000c470	R_DrawConsoleIcon	r_font	ours (original unknown)	
+1000c4d0	R_DrawConsoleText	r_font	Mac build	r_font.cpp (mac-1.3-mp, mac-demo)
+1000c6c0	R_LoadFont	r_font_load_obj	Mac build	r_font_load_obj.cpp (mac-1.3-mp, mac-demo)
+1000c7b0	I_max	r_image	CoD2rev	CoD2rev com_math.h
+1000c7c0	Image_MipDimension	r_image	ours (original unknown)	
+1000c7e0	Image_IsCodeTrack	r_image	ours (original unknown)	
+1000c800	R_AddImageToList	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000c820	R_GetImageList	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000c840	R_GetImageMemory	r_image	ours (original unknown)	
+1000c8f0	R_GetMinSpecImageMemory	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000c900	Image_HashBucket	r_image	ours (original unknown)	
+1000c930	Image_Release	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000c990	Image_GetMipmapResolution	r_image	CoD4	KisakCOD r_image_load_common.cpp, KisakBlack r_image_load_common.cpp
+1000c9d0	Image_GetPlatformScreenWidth	r_image	CoD4	KisakCOD r_image_load_common.cpp, KisakBlack r_image_load_common.cpp
+1000c9e0	Image_GetPlatformScreenHeight	r_image	CoD4	KisakCOD r_image_load_common.cpp, KisakBlack r_image_load_common.cpp
+1000c9f0	Image_TrackFullscreenTexture	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000ca90	Image_TrackTexture	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000cb60	Image_GetAvailableHashLocation	r_image	CoD4	KisakCOD r_image.cpp, KisakBlack r_image.cpp
+1000cbc0	Image_Construct	r_image	CoD4	KisakCOD r_image.cpp, KisakBlack r_image.cpp
+1000cbf0	Image_AllocProg	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000cc30	Image_Alloc	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000cca0	Image_IsCodeImage	r_image	CoD4	KisakCOD r_image.cpp, KisakBlack r_image.cpp
+1000ccc0	Image_Free	r_image	CoD4	KisakCOD r_image.cpp, KisakBlack r_image.cpp
+1000ccd0	Image_AllocTemp	r_image	ours (original unknown)	
+1000cd10	Image_FreeZ	r_image	ours (original unknown)	
+1000cd30	R_ShutdownImages	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000ce80	R_ResetImageAllocations	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000ce90	R_FreeImageAllocations	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000cea0	Image_Create2DTexture	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000cf20	Image_Create3DTexture	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000cfb0	Image_CreateCubeTexture	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000d030	Image_SetupRenderTarget	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000d070	Image_SetupSystem	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000d0b0	Image_PicmipForSemantic	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000d110	R_RebuildLostImage	r_image	CoD4	KisakCOD r_image.cpp, KisakBlack r_image.cpp
+1000d160	Image_FindExisting	r_image	CoD4	KisakCOD r_image.cpp, KisakBlack r_image.cpp
+1000d220	Image_Register	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000d280	R_ReleaseLostImages	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000d300	R_ReloadLostImages	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000d340	Image_RebuildCosinePowerMap	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000d410	Image_UpdatePicmip	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000d470	Image_Reload	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000d4a0	Image_Iterate	r_image	ours (original unknown)	
+1000d4d0	Image_GetSurface	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000d530	R_InitRawImage	r_image	CoD4	KisakCOD r_image.cpp, KisakBlack r_image.cpp
+1000d580	R_RegisterBuiltinImages	r_image	ours (original unknown)	
+1000d6a0	R_SetPicmip	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000d8a0	R_InitImages	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000d920	imagecompare	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000d960	R_ImageList_f	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000dd90	R_LoadWaterSetup	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000de10	Hunk_AllocateTempMemoryInternal	r_image	Mac build	com_memory.cpp (mac-1.3-mp, mac-demo)
+1000de20	Hunk_FreeTempMemory	r_image	Mac build	com_memory.cpp (mac-1.3-mp, mac-demo)
+1000de30	R_DownsampleMipMapBilinear	r_image	Mac build	r_image.cpp (mac-1.3-mp, mac-demo)
+1000df90	?$sort	r_image	c++ library	
+1000dfb0	?$_Sort	r_image	c++ library	
+1000e0a0	?$_Unguarded_partition	r_image	c++ library	
+1000e240	?$make_heap	r_image	c++ library	
+1000e260	?$sort_heap	r_image	c++ library	
+1000e2a0	?$_Insertion_sort	r_image	c++ library	
+1000e340	?0?$pair	r_image	c++ library	
+1000e350	?$_Median	r_image	c++ library	
+1000e560	?$iter_swap	r_image	c++ library	
+1000e570	?$_Dist_type	r_image	c++ library	
+1000e580	?$_Val_type	r_image	c++ library	
+1000e590	?$_Make_heap	r_image	c++ library	
+1000e5d0	?$pop_heap	r_image	c++ library	
+1000e610	?$rotate	r_image	c++ library	
+1000e630	?$_Med3	r_image	c++ library	
+1000e680	?$swap	r_image	c++ library	
+1000e690	?$_Adjust_heap	r_image	c++ library	
+1000e700	?$_Pop_heap_0	r_image	c++ library	
+1000e730	?$_Iter_cat	r_image	c++ library	
+1000e740	?$_Rotate	r_image	c++ library	
+1000e750	?$_Push_heap	r_image	c++ library	
+1000e7a0	?$_Pop_heap	r_image	c++ library	
+1000e7c0	?$_Rotate	r_image	c++ library	
+1000e860	Image_SourceBytesPerSlice	r_image_load_common	ours (original unknown)	
+1000e920	Image_Upload2D_CopyDataBlock	r_image_load_common	ours (original unknown)	
+1000ea40	Image_Upload2D	r_image_load_common	ours (original unknown)	
+1000ec20	Image_Upload3D	r_image_load_common	ours (original unknown)	
+1000ed80	Image_UploadData	r_image_load_common	Mac build	r_image_load_common.cpp (mac-1.3-mp, mac-demo)
+1000edc0	Image_FormatMinSize	r_image_load_common	ours (original unknown)	
+1000ede0	Image_ClampPicmip	r_image_load_common	ours (original unknown)	
+1000ee30	Image_GetPicmip	r_image_load_common	Mac build	r_image_load_common.cpp (mac-1.3-mp, mac-demo)
+1000ee50	Image_Setup	r_image_load_common	Mac build	r_image_load_common.cpp (mac-1.3-mp, mac-demo)
+1000ef50	Image_CubemapFace	r_image_load_common	Mac build	r_image_load_common.cpp (mac-1.3-mp, mac-demo)
+1000ef60	Image_GetCardMemoryAmountForMipLevel	r_image_load_common	CoD4	KisakCOD r_image_load_obj.cpp, KisakBlack r_image_load_common.cpp
+1000f040	Image_GetCardMemoryAmount	r_image_load_common	Mac build	r_image_load_common.cpp (mac-1.3-mp, mac-demo)
+1000f0d0	acosf	r_image_load_obj	ours (original unknown)	
+1000f0e0	atan2f	r_image_load_obj	ours (original unknown)	
+1000f0f0	fabsf	r_image_load_obj	ours (original unknown)	
+1000f100	acos	r_image_load_obj	Quake III	Quake III bg_lib.c
+1000f110	atan2	r_image_load_obj	Black Ops	KisakBlack e_atan2.c, Quake III bg_lib.c
+1000f120	fabs	r_image_load_obj	Black Ops	KisakBlack s_fabs.c, Quake III bg_lib.c
+1000f130	I_fabs	r_image_load_obj	CoD2rev	CoD2rev com_math.h
+1000f140	Vec2Multiply	r_image_load_obj	ours (original unknown)	
+1000f160	VectorAdd	r_image_load_obj	CoD2rev	CoD2rev com_math.h
+1000f180	Byte4Set	r_image_load_obj	ours (original unknown)	
+1000f1a0	R_QuantizeCachedColor	r_image_load_obj	ours (original unknown)	
+1000f2c0	Image_ValidateHeader	r_image_load_obj	CoD4	KisakCOD r_image.cpp, KisakBlack r_image_load_obj.cpp
+1000f310	Image_SetupFromFile	r_image_load_obj	CoD4	KisakCOD r_image_load_obj.cpp, KisakBlack r_image_load_obj.cpp
+1000f340	Image_CountMipmapsForFile	r_image_load_obj	CoD4	KisakCOD r_imagedecode.cpp, KisakBlack r_image_load_obj.cpp
+1000f370	Image_ExpandBgr	r_image_load_obj	CoD4	KisakCOD r_image_load_obj.cpp, KisakBlack r_image_load_obj.cpp
+1000f3a0	Image_LoadWavelet	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+1000f5c0	Image_LoadBitmap	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+1000f7d0	Image_LoadDxtc	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+1000f920	Image_LoadFromData	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+1000fa60	Image_LoadFromFile	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+1000fb50	Image_Generate2D	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+1000fba0	Image_Generate3D	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+1000fbf0	Image_GenerateCube	r_image_load_obj	CoD4	KisakCOD r_image_load_obj.cpp, KisakBlack r_image_load_obj.cpp
+1000fc50	Image_LoadRaw	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+1000fd00	Image_GenerateSpecularity	r_image_load_obj	ours (original unknown)	
+1000fd80	Image_IdentityFloat	r_image_load_obj	ours (original unknown)	
+1000fd90	R_GetLightmapWeightsForDir	r_image_load_obj	ours (original unknown)	
+1000feb0	Image_LoadLightmapWeights	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+10010110	Image_GenerateSolidColor	r_image_load_obj	ours (original unknown)	
+10010180	Image_GenerateCubemapFunction	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+100104a0	SmoothStep	r_image_load_obj	ours (original unknown)	
+100104c0	Image_GetLightGridWeightsForVector	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+100106a0	Image_LoadLightGridWeights	r_image_load_obj	ours (original unknown)	
+100106d0	Image_GetSunHalfAngleForVector	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+100107d0	Image_GenerateSunHalfAngle	r_image_load_obj	ours (original unknown)	
+10010800	Image_GetWaterColorForVector	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+10010870	Image_GenerateWaterColor	r_image_load_obj	ours (original unknown)	
+100108c0	Image_LoadBuiltin	r_image_load_obj	CoD4	KisakCOD r_image.cpp, KisakBlack r_image_load_obj.cpp
+10010ad0	Image_Load	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+10010b00	Image_BuildWaterMap	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+10010b50	R_CreateWaterMap	r_image_load_obj	Mac build	r_image_load_obj.cpp (mac-1.3-mp, mac-demo)
+10010bc0	Wavelet_ConsumeBits	r_image_wavelet	CoD4	KisakCOD r_image_wavelet.cpp, KisakBlack r_image_wavelet.cpp
+10010c20	Wavelet_DecodeValue	r_image_wavelet	CoD4	KisakCOD r_image_wavelet.cpp, KisakBlack r_image_wavelet.cpp
+10010cd0	Wavelet_AddDeltaToMipmap	r_image_wavelet	CoD4	KisakCOD r_image_wavelet.cpp, KisakBlack r_image_wavelet.cpp
+10010d60	Wavelet_DecompressLevel	r_image_wavelet	Mac build	r_image_wavelet.cpp (mac-1.3-mp, mac-demo)
+10011320	powf	r_init	ours (original unknown)	
+10011330	sinf	r_init	ours (original unknown)	
+10011340	pow	r_init	Black Ops	KisakBlack e_pow.c
+10011350	sin	r_init	Black Ops	KisakBlack s_sin.c, Quake III bg_lib.c
+10011360	R_DynamicVertexSize	r_init	ours (original unknown)	
+10011380	R_RestoreFpuControl	r_init	ours (original unknown)	
+100113b0	R_FatalInitError	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10011400	R_FatalLockError	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10011440	R_ReleaseAndSetNULL	r_init	CoD4	KisakCOD r_utils.h, KisakBlack r_utils.h
+10011470	R_ErrorDescription	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10011480	R_SetupAntiAliasing	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+100114f0	R_SetD3DPresentParameters	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10011580	R_GetMonitorDimensions	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10011610	R_StoreWindowSettings	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+100116e0	R_GetDirect3DCaps	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10011770	R_DescribeRenderer	r_init	CoD4	KisakCOD r_init.cpp
+10011780	R_PickRenderer	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+100118f0	R_CheckTransparencyMsaa	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10011920	R_StoreDirect3DCaps	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10011a70	R_AllocDynamicVertexBuffer	r_init	CoD4	KisakCOD r_buffers.cpp, KisakBlack r_buffers.cpp
+10011b00	R_AllocDynamicIndexBuffer	r_init	CoD4	KisakCOD r_buffers.cpp, KisakBlack r_buffers.cpp
+10011b90	R_CreateDynamicBuffers	r_init	CoD4	KisakCOD r_buffers.cpp, KisakBlack r_buffers.cpp
+10011c40	R_CreateParticleCloudBuffer	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10011e60	R_DestroyParticleCloudBuffer	r_init	CoD4	KisakCOD r_buffers.cpp, KisakBlack r_buffers.cpp
+10011eb0	R_DestroyDynamicBuffers	r_init	CoD4	KisakCOD r_buffers.cpp, KisakBlack r_buffers.cpp
+10011f60	R_InitGamma	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10011f70	R_CalcGammaRamp	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10012010	R_SetColorMappings	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10012040	R_GammaCorrect	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+100120a0	R_InitSystems	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10012120	R_FinishAttachingToWindow	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10012160	R_CreateForInitOrReset	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10012270	R_ReleaseForShutdownOrReset	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10012380	R_DisplayModeLess	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+100123c0	R_AddValidRefreshRate	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10012400	R_AddValidResolution	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10012430	R_EnumDisplayModes	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10012720	R_GetDeviceType	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10012730	R_CreateDeviceInternal	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+100127b0	R_MonitorEnumCallback	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+100127d0	R_ChooseMonitor	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10012830	R_ChooseAdapter	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10012880	R_PreCreateWindow	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+100128e0	R_UpdateGpuSyncType	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10012910	R_CreateDevice	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10012a80	R_CreateGameWindow	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10012b80	R_SetUpWindow	r_init	ours (original unknown)	
+10012bc0	R_ClosestRefreshRateForMode	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10012c50	R_SetWndParms	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10012ce0	R_ReduceWindowSettings	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10012d40	R_InitHardware	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10012e70	R_ShutdownDirect3D	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10012f20	R_Register	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp, Quake III tr_init.c
+10012f30	R_InitGlobalStructs	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10012fa0	R_InitSinTable	r_init	ours (original unknown)	
+10012fd0	R_InitWater	r_init	CoD4	KisakCOD r_water.cpp, KisakBlack r_water.cpp
+10012ff0	R_InitLoadWater	r_init	CoD4	KisakCOD r_water_load_obj.cpp, KisakBlack r_water_load_obj.cpp
+10013000	R_InitModelDObj	r_init	ours (original unknown)	
+10013040	R_InitThreads	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10013080	R_Init	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp, Quake III tr_init.c
+10013130	R_ShutdownStreams	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10013180	R_Shutdown	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+100132a0	R_BeginRegistration	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+100132c0	R_EndRegistration	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10013310	R_EndView	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10013360	R_DoneRenderingViews	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10013370	R_TrackStatistics	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10013380	RB_IsGpuFenceFinished	r_init	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+100133d0	GetRefAPI	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10013800	R_ResetDevice	r_init	CoD4	KisakCOD r_init.cpp, KisakBlack r_init.cpp
+10013940	R_CanRecoverLostDevice	r_init	CoD4	KisakCOD r_init.cpp
+10013960	R_RecoverLostDevice	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10013a30	R_Error	r_init	Mac build	r_init.cpp (mac-1.3-mp, mac-demo)
+10013ad0	R_InitCriticalSections	r_init	ours (original unknown)	
+10013ae0	R_EnterCriticalSection	r_init	ours (original unknown)	
+10013b00	R_LeaveCriticalSection	r_init	ours (original unknown)	
+10013b20	?$sort	r_init	c++ library	
+10013b40	?$_Sort	r_init	c++ library	
+10013c30	?$_Unguarded_partition	r_init	c++ library	
+10014020	?$make_heap	r_init	c++ library	
+10014040	?$sort_heap	r_init	c++ library	
+10014080	?$_Insertion_sort	r_init	c++ library	
+10014110	?0?$pair	r_init	c++ library	
+10014120	?$_Median	r_init	c++ library	
+100141c0	?$iter_swap	r_init	c++ library	
+10014210	?$_Dist_type	r_init	c++ library	
+10014220	?$_Val_type	r_init	c++ library	
+10014230	?$_Make_heap	r_init	c++ library	
+10014290	?$pop_heap	r_init	c++ library	
+100142b0	?$rotate	r_init	c++ library	
+100142d0	?$_Med3	r_init	c++ library	
+100143d0	?$swap	r_init	c++ library	
+10014420	?$_Adjust_heap	r_init	c++ library	
+100144e0	?$_Pop_heap_0	r_init	c++ library	
+10014560	?$_Iter_cat	r_init	c++ library	
+10014570	?$_Rotate	r_init	c++ library	
+10014580	?$_Push_heap	r_init	c++ library	
+10014610	?$_Pop_heap	r_init	c++ library	
+10014670	?$_Rotate	r_init	c++ library	
+10014770	init_destination	r_jpeg	Mac build	r_jpeg.cpp (mac-1.3-mp, mac-demo)
+10014790	empty_output_buffer	r_jpeg	Mac build	r_jpeg.cpp (mac-1.3-mp, mac-demo)
+100147a0	term_destination	r_jpeg	Mac build	r_jpeg.cpp (mac-1.3-mp, mac-demo)
+100147c0	jpeg_memory_dest	r_jpeg	ours (original unknown)	
+10014800	Z_MallocJpeg	r_jpeg	Mac build	r_jpeg.cpp (mac-1.3-mp, mac-demo)
+10014810	Z_FreeJpeg	r_jpeg	Mac build	r_jpeg.cpp (mac-1.3-mp, mac-demo)
+10014820	ExitJpeg	r_jpeg	Mac build	r_jpeg.cpp (mac-1.3-mp, mac-demo)
+10014840	PrintfJpeg	r_jpeg	Mac build	r_jpeg.cpp (mac-1.3-mp, mac-demo)
+10014860	R_SaveJpg	r_jpeg	Mac build	r_jpeg.cpp (mac-1.3-mp, mac-demo)
+10014b30	R_LoadJpg	r_jpeg	Mac build	r_jpeg.cpp (mac-1.3-mp, mac-demo)
+10014e50	R_RegisterLightDef	r_light	Mac build	r_light.cpp (mac-1.3-mp, mac-demo)
+10014f50	R_InitLightDefs	r_light	Mac build	r_light.cpp (mac-1.3-mp, mac-demo)
+10014f70	R_ShutdownLightDefs	r_light	Mac build	r_light.cpp (mac-1.3-mp, mac-demo)
+10014f80	R_AddPointLightSurfaces	r_light	ours (original unknown)	
+10015040	R_LightImportanceGreaterEqual	r_light	CoD4	KisakCOD r_light.cpp, KisakBlack r_light.cpp
+10015120	R_MostImportantLights	r_light	CoD4	KisakCOD r_light.cpp, KisakBlack r_light.cpp
+100151b0	R_GetPointLightPartitions	r_light	Mac build	r_light.cpp (mac-1.3-mp, mac-demo)
+10015280	R_LoadLightImage	r_light_load_obj	CoD4	KisakCOD r_light_load_obj.cpp, KisakBlack r_light_load_obj.cpp
+100152d0	R_LoadLightDef	r_light_load_obj	Mac build	r_light_load_obj.cpp (mac-1.3-mp, mac-demo)
+10015380	Vec2Lerp	r_marks	CoD2rev	CoD2rev com_math.h
+100153a0	Vec3Lerp	r_marks	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp, CoD2rev com_math.h
+100153d0	R_LerpMarkPoints	r_marks	ours (original unknown)	
+10015450	R_ChopPolyBehindPlane	r_marks	CoD4	KisakCOD r_marks.cpp, KisakBlack r_marks.cpp, Quake III tr_marks.c
+100155e0	R_AABBTreeSurfaces_r	r_marks	Mac build	r_marks.cpp (mac-1.3-mp, mac-demo)
+10015760	R_AddSurfaceToList	r_marks	CoD4	KisakCOD r_marks.cpp, KisakBlack r_marks.cpp
+10015790	R_CellSurfaces	r_marks	Mac build	r_marks.cpp (mac-1.3-mp, mac-demo)
+10015930	R_BoxSurfaces_r	r_marks	Mac build	r_marks.cpp (mac-1.3-mp, mac-demo)
+100159d0	R_BoxSurfaces	r_marks	CoD4	KisakCOD r_marks.cpp, KisakBlack r_marks.cpp
+10015a20	R_AddMarkFragment	r_marks	ours (original unknown)	
+10015c10	R_GetMarkFragmentBounds	r_marks	CoD4	KisakCOD r_marks.cpp, KisakBlack r_marks.cpp
+10015d90	R_MarkFragments	r_marks	Mac build	r_marks.cpp (mac-1.3-mp, mac-demo)
+10016430	Vector4Compare	r_material	CoD2rev	CoD2rev com_math.h
+10016480	Material_NoOp16290	r_material	ours (original unknown)	
+10016490	Material_NoOp162a0	r_material	ours (original unknown)	
+100164a0	Material_Alloc	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+100164b0	Material_CreateShaderPtr	r_material	ours (original unknown)	
+10016580	Material_RegisterLiteral	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10016620	Material_ClearLiteralTable	r_material	ours (original unknown)	
+10016630	Material_RegisterString	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10016730	Material_ClearStringTable	r_material	ours (original unknown)	
+10016750	Material_HashName1024	r_material	ours (original unknown)	
+10016780	Material_HashVertexDecl	r_material	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+100167b0	Material_BuildVertexDecl	r_material	CoD4	KisakCOD r_material.cpp, KisakBlack r_material.cpp
+10016930	Material_BuildVertexDecls	r_material	ours (original unknown)	
+10016970	Material_AllocVertexDecl	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10016a80	Material_Compare	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10016ad0	MaterialTechnique_FindHashLocation	r_material	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+10016b30	Material_FindTechnique	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10016b50	Material_SetTechnique	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10016ba0	Material_ReleaseTechniqueTable	r_material	ours (original unknown)	
+10016bb0	Material_ClearTechniqueTable	r_material	ours (original unknown)	
+10016bd0	MaterialTechniqueSet_FindHashLocation	r_material	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material.cpp
+10016c30	Material_FindTechniqueSet	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10016c50	Material_SetTechniqueSet	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10016c70	Material_ReleaseTechniqueSetTable	r_material	ours (original unknown)	
+10016c80	Material_ClearTechniqueSetTable	r_material	ours (original unknown)	
+10016ca0	Material_FindStateMapSlot	r_material	ours (original unknown)	
+10016d30	Material_FindStateMap	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10016d60	Material_SetStateMap	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10016d90	Material_ReleaseStateMapTable	r_material	ours (original unknown)	
+10016da0	Material_ClearStateMapTable	r_material	ours (original unknown)	
+10016dc0	Material_HashShaderName	r_material	ours (original unknown)	
+10016e00	Material_FindShaderSlot	r_material	ours (original unknown)	
+10016eb0	Material_FindShader	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10016ee0	Material_SetShader	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10016f30	Material_ReleaseShader	r_material	ours (original unknown)	
+10016f50	Material_ReloadShader	r_material	ours (original unknown)	
+10016fa0	Material_ReleaseShaders	r_material	ours (original unknown)	
+10016fe0	Material_ReloadShaders	r_material	ours (original unknown)	
+10017040	Material_ClearShaderTable	r_material	ours (original unknown)	
+10017060	Material_Sort	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+100170e0	Material_Add	r_material	CoD4	KisakCOD r_material.cpp, KisakBlack r_material.cpp
+10017140	Material_Duplicate	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+100171f0	Material_MakeDefault	r_material	CoD4	KisakCOD r_material.cpp, KisakBlack r_material.cpp
+10017230	Material_IsDefault	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10017260	Material_GetHashIndex	r_material	CoD4	KisakCOD r_material.cpp, KisakBlack r_material.cpp
+10017310	Material_Register	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+100173a0	Material_RegisterRawMaterial	r_material	ours (original unknown)	
+10017400	Material_RegisterRawImage	r_material	CoD4	KisakCOD r_material.cpp
+10017460	Material_Find	r_material	CoD4	KisakCOD r_material.cpp, KisakBlack r_material.cpp
+100174a0	Material_RegisterHandle	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+100174c0	R_RegisterRawImage	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+100174e0	Material_ForEachRegistered	r_material	ours (original unknown)	
+10017510	R_GetMaterialName	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10017520	R_GetMaterialSubimageCount	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10017530	R_IsMaterialRefractive	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10017560	Material_LoadBuiltIn	r_material	CoD4	KisakCOD r_material.cpp, KisakBlack r_material.cpp
+100175b0	Material_InitRawMaterial	r_material	ours (original unknown)	
+100175f0	Material_Init	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10017670	Material_FinishLoading	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10017680	Material_ReleaseVertexDecls	r_material	ours (original unknown)	
+100176d0	Material_ReloadAll	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10017730	Material_ReleaseAll	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10017750	Material_Shutdown	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10017800	Material_ClearAll	r_material	ours (original unknown)	
+10017830	Material_ReleaseDeviceObjects	r_material	ours (original unknown)	
+10017840	Material_ReloadDeviceObjects	r_material	ours (original unknown)	
+10017850	Material_ReloadTextures	r_material	CoD4	KisakCOD r_material.cpp, KisakBlack r_material.cpp
+10017920	Material_UpdatePicmipForTexdef	r_material	CoD4	KisakCOD r_material.cpp, KisakBlack r_material.cpp
+10017940	Material_UpdatePicmipAll	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10017ac0	R_Cmd_ReloadMaterialTextures	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10017b50	Material_LoadFile	r_material	Mac build	r_material.cpp (mac-1.3-mp, mac-demo)
+10017b90	?$sort	r_material	c++ library	
+10017bb0	?$_Sort	r_material	c++ library	
+10017ca0	?$_Unguarded_partition	r_material	c++ library	
+10017e40	?$make_heap	r_material	c++ library	
+10017e60	?$sort_heap	r_material	c++ library	
+10017ea0	?$_Insertion_sort	r_material	c++ library	
+10017f40	?0?$pair	r_material	c++ library	
+10017f50	?$_Median	r_material	c++ library	
+10018160	?$iter_swap	r_material	c++ library	
+10018170	?$_Dist_type	r_material	c++ library	
+10018180	?$_Val_type	r_material	c++ library	
+10018190	?$_Make_heap	r_material	c++ library	
+100181d0	?$pop_heap	r_material	c++ library	
+10018210	?$rotate	r_material	c++ library	
+10018230	?$_Med3	r_material	c++ library	
+10018280	?$swap	r_material	c++ library	
+10018290	?$_Adjust_heap	r_material	c++ library	
+10018300	?$_Pop_heap_0	r_material	c++ library	
+10018330	?$_Iter_cat	r_material	c++ library	
+10018340	?$_Rotate	r_material	c++ library	
+10018350	?$_Push_heap	r_material	c++ library	
+100183a0	?$_Pop_heap	r_material	c++ library	
+100183c0	?$_Rotate	r_material	c++ library	
+10018460	Material_FindCachedShaderText	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+100184d0	Open	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+10018520	Close	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+10018530	Material_Stub10018320	r_material_load_obj	ours (original unknown)	
+10018540	Material_Stub10018330	r_material_load_obj	ours (original unknown)	
+10018550	Material_UsingTechnique	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+10018560	Material_MatchToken	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+10018580	Material_ParseIndex	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+100185d0	Material_ParseNamedIndex	r_material_load_obj	ours (original unknown)	
+10018630	Material_ParseValueForState	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+100186e0	Material_ParseRuleSetConditionTest	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+100187c0	Material_ParseRuleSetCondition	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+10018920	Material_ParseRuleSetValue	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+10018aa0	Material_AssembleRuleSet	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+10018af0	Material_ParseRuleSet	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+10018d00	Material_FixupRgbBlend	r_material_load_obj	ours (original unknown)	
+10018d60	Material_FixupAlphaBlend	r_material_load_obj	ours (original unknown)	
+10018e00	Material_ParseStateMap	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+10018f70	Material_LoadStateMap	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+10019090	Material_RegisterStateMap	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+100190f0	Material_LoadPassStateMap	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+100191a0	Material_ParseStreamIndex	r_material_load_obj	ours (original unknown)	
+10019200	Material_StreamDestForName	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+100192d0	Material_StreamSourceForName	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+100193b0	Material_LoadPassVertexDecl	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+10019600	BufferOffset	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+10019610	Material_FindShaderConstant	r_material_load_obj	ours (original unknown)	
+10019690	Material_ParseArrayOffset	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+10019700	Material_CodeSamplerSource_r	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+10019830	Material_ParseSamplerSource	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+10019910	Material_DefaultSamplerSourceFromTable	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+10019990	Material_DefaultSamplerSource	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+100199b0	Material_ParseVector	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+10019ad0	Material_ParseLiteral	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+10019b80	Material_ParseConstantArrayOffset	r_material_load_obj	ours (original unknown)	
+10019c90	Material_ParseCodeConstantSource_r	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+10019eb0	Material_ParseConstantSource	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001a020	Material_DefaultConstantSourceFromTable	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001a0e0	Material_DefaultConstantSource	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001a120	Material_ParseShaderArgumentArray	r_material_load_obj	ours (original unknown)	
+1001a240	Material_ParseArgumentSource	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001a2f0	Material_DefaultArgumentSource	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001a370	Material_ParseShaderArguments	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001a6d0	Material_LoadShader	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-demo)
+1001a9a0	?0IncludeClass	r_material_load_obj	c++ library	
+1001a9b0	?0ID3DXInclude	r_material_load_obj	c++ library	
+1001a9c0	Material_RegisterShader	r_material_load_obj	ours (original unknown)	
+1001aa20	Material_LoadPassShader	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+1001ab30	Material_SetPassShaderArguments	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+1001ac10	Material_LoadPassVertexShader	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001ac60	Material_LoadPassPixelShader	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001acb0	Material_LoadPassDx9	r_material_load_obj	ours (original unknown)	
+1001ad00	Material_ParseEmptyFunctionCall	r_material_load_obj	ours (original unknown)	
+1001ad50	Material_SetPassOptionDx7	r_material_load_obj	ours (original unknown)	
+1001ad60	Material_InitPassOptionsDx7	r_material_load_obj	ours (original unknown)	
+1001ad80	Material_ParsePassOptionDx7	r_material_load_obj	ours (original unknown)	
+1001aec0	Material_LoadPassOptionsDx7	r_material_load_obj	ours (original unknown)	
+1001af30	Material_LoadPassSamplerDx7	r_material_load_obj	ours (original unknown)	
+1001af90	Material_ParseTextureArgumentDx7	r_material_load_obj	ours (original unknown)	
+1001b120	Material_ParseTextureArgumentsDx7	r_material_load_obj	ours (original unknown)	
+1001b1d0	Material_ParseTextureFunctionDx7	r_material_load_obj	ours (original unknown)	
+1001b310	Material_LoadPassTexCoordDx7	r_material_load_obj	ours (original unknown)	
+1001b480	Material_LoadPassTextureStateDx7	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+1001b510	Material_LoadPassStageDx7	r_material_load_obj	ours (original unknown)	
+1001b550	Material_Stub1001b340	r_material_load_obj	ours (original unknown)	
+1001b570	Material_LoadPassSamplersDx7	r_material_load_obj	ours (original unknown)	
+1001b880	Material_LoadPassStagesDx7	r_material_load_obj	ours (original unknown)	
+1001b9d0	Material_LoadPassDx7	r_material_load_obj	ours (original unknown)	
+1001ba20	Material_LoadTechniqueDx9	r_material_load_obj	ours (original unknown)	
+1001bc80	Material_LoadTechniqueDx7	r_material_load_obj	ours (original unknown)	
+1001bed0	Material_RegisterWaterImage	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001bf40	Material_RegisterTextureImage	r_material_load_obj	ours (original unknown)	
+1001bf80	Material_FinishLoadingTexdef	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001bff0	Material_RegisterTechnique	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001c060	Material_TechniqueTypeForName	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001c200	Material_TechniqueSetPathFormat	r_material_load_obj	ours (original unknown)	
+1001c220	Material_LoadTechniqueSet	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001c450	Material_RegisterTechniqueSet	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material.cpp
+1001c4a0	Material_HasConstant	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001c4d0	Material_HasTexture	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001c500	Material_ValidatePassArguments	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+1001c5d0	Material_ValidateTechniqueDx7	r_material_load_obj	ours (original unknown)	
+1001c610	Material_ValidateTechnique	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp, KisakBlack r_material_load_obj.cpp
+1001c6b0	Material_ValidateTechniqueSet	r_material_load_obj	ours (original unknown)	
+1001c6f0	Material_FinishLoadingInstance	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+1001c950	Material_Load	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+1001ca00	Material_PreLoadSingleShaderText	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+1001cab0	Material_PreLoadShaderTextList	r_material_load_obj	CoD4	KisakCOD r_material_load_obj.cpp
+1001cae0	Material_CachedShaderTextLess	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+1001cb40	Material_PreLoadAllShaderText	r_material_load_obj	Mac build	r_material_load_obj.cpp (mac-1.3-mp, mac-demo)
+1001cc60	?$sort	r_material_load_obj	c++ library	
+1001cc90	?$_Sort	r_material_load_obj	c++ library	
+1001cdd0	?$_Unguarded_partition	r_material_load_obj	c++ library	
+1001d110	?$make_heap	r_material_load_obj	c++ library	
+1001d140	?$sort_heap	r_material_load_obj	c++ library	
+1001d1e0	?$_Insertion_sort	r_material_load_obj	c++ library	
+1001d270	?0?$pair	r_material_load_obj	c++ library	
+1001d280	?$_Median	r_material_load_obj	c++ library	
+1001d330	?$iter_swap	r_material_load_obj	c++ library	
+1001d360	?$_Dist_type	r_material_load_obj	c++ library	
+1001d370	?$_Val_type	r_material_load_obj	c++ library	
+1001d380	?$_Make_heap	r_material_load_obj	c++ library	
+1001d3f0	?$pop_heap	r_material_load_obj	c++ library	
+1001d420	?$rotate	r_material_load_obj	c++ library	
+1001d440	?$_Med3	r_material_load_obj	c++ library	
+1001d500	?$swap	r_material_load_obj	c++ library	
+1001d530	?$_Adjust_heap	r_material_load_obj	c++ library	
+1001d5e0	?$_Pop_heap_0	r_material_load_obj	c++ library	
+1001d650	?$_Iter_cat	r_material_load_obj	c++ library	
+1001d660	?$_Rotate	r_material_load_obj	c++ library	
+1001d670	?$_Push_heap	r_material_load_obj	c++ library	
+1001d700	?$_Pop_heap	r_material_load_obj	c++ library	
+1001d760	?$_Rotate	r_material_load_obj	c++ library	
+1001d870	ConvertQuatToMat	r_model	CoD4	KisakCOD com_math.cpp, KisakBlack cg_drawtools.cpp, CoD2rev dobj.cpp
+1001d930	R_ConvertAnimMatToSkelMat	r_model	ours (original unknown)	
+1001da10	R_GetThirdWord	r_model	ours (original unknown)	
+1001da20	Hunk_AllocXModelPrecache	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001da30	Hunk_AllocXModelPrecacheColl	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001da40	R_RegisterModel	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001dab0	R_RegisterInlineModel	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001dad0	R_FinishLoadingModels	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001db00	R_SetIgnorePrecacheErrors	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001db10	R_GetIgnorePrecacheErrors	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001db20	R_ModelBounds	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001db70	R_GetModelLodDistance	r_model	ours (original unknown)	
+1001dc00	R_GetSurfaceData	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001dc70	R_DObjCalcPose	r_model	CoD4	KisakCOD r_model_pose.cpp, KisakBlack r_model_pose.cpp
+1001dc90	R_XModelDebugBoxes	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001e070	R_XModelDebugAxes	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001e430	R_XModelDebug	r_model	CoD4	KisakCOD r_model.cpp, KisakBlack r_model.cpp
+1001e470	MatrixTransformVertexAndBasis	r_model	CoD4	KisakCOD r_model_skin.cpp, KisakBlack r_model_skin.cpp
+1001e5b0	R_TransformRigidVertexDx7	r_model	ours (original unknown)	
+1001e650	R_BlendSkinPosition	r_model	ours (original unknown)	
+1001e6c0	R_LockSkinnedCache	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001e740	R_UnlockSkinnedCache	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001e7b0	R_AllocSkinnedCachedVerts	r_model	CoD4	KisakCOD r_dobj_skin.cpp, KisakBlack r_dobj_skin.cpp
+1001e840	R_CopySkelMat	r_model	ours (original unknown)	
+1001e860	R_SkinPositionSse	r_model	ours (original unknown)	
+1001e8a0	R_SkinVectorSse	r_model	ours (original unknown)	
+1001e8e0	R_SkinXSurfaceBlendedSse	r_model	ours (original unknown)	
+1001eb20	R_SkinXSurfaceBlended	r_model	ours (original unknown)	
+1001ec80	R_SkinXSurfaceBlendedDx7Sse	r_model	ours (original unknown)	
+1001ee20	R_SkinXSurfaceBlendedDx7	r_model	ours (original unknown)	
+1001ef70	R_SkinXSurfaceRigid	r_model	CoD4	KisakCOD r_model_skin.cpp, KisakBlack r_model_skin.cpp
+1001f000	R_SkinXSurfaceRigidDx7	r_model	ours (original unknown)	
+1001f070	R_GetRigidTransform	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001f200	R_SkinRigidSurface	r_model	ours (original unknown)	
+1001f230	R_SkinXSurfaceSkinned	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001f300	R_GetDObjModelSkins	r_model	ours (original unknown)	
+1001f320	R_PreSkinXSurface	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001f480	Material_UsesDx7GridLighting	r_model	ours (original unknown)	
+1001f4a0	R_PreSkinStaticSurface	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001f680	R_SkinXModelSurface	r_model	ours (original unknown)	
+1001f6d0	R_SkinXModelCmdSurface	r_model	ours (original unknown)	
+1001f720	R_SkinRigidXModelCmd	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001f7b0	R_ConvertSurfaceBones	r_model	ours (original unknown)	
+1001f810	R_SkinXModelCmd	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001f8b0	R_GetGfxEntityDObj	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001f8e0	R_FlagXModelAsSkinned	r_model	CoD4	KisakCOD r_dobj_skin.cpp, KisakBlack r_dobj_skin.cpp
+1001f8f0	R_SkinXModel	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001fc70	R_SkinSceneDObj	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001ff70	R_SkinSceneEnt	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001ff90	R_SkinStaticModel	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+1001ffa0	R_SetEntityOriginBounds	r_model	ours (original unknown)	
+1001ffd0	R_ExpandBoneBounds	r_model	ours (original unknown)	
+100201b0	R_SetSceneEntBounded	r_model	ours (original unknown)	
+100201c0	R_UpdateXModelBounds	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+100203b0	R_DObjGetSurfMaterials	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+10020470	R_DObjReplaceMaterial	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+10020510	R_ShutdownModels	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+10020530	R_ReleaseModel	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+10020550	R_ReleaseAllModels	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+10020570	Model_Alloc	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+10020580	R_OptimizeModel	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+100205a0	R_OptimizeAllModels	r_model	Mac build	r_model.cpp (mac-1.3-mp, mac-demo)
+100205d0	Vec4SplatX	r_model	ours (original unknown)	
+100205e0	Vec4SplatY	r_model	ours (original unknown)	
+100205f0	Vec4SplatZ	r_model	ours (original unknown)	
+10020600	R_LoadXSkins	r_model_load_obj	Mac build	r_model_load_obj.cpp (mac-1.3-mp, mac-demo)
+10020720	I_clamp	r_outdoor	CoD2rev	CoD2rev com_math.h
+10020730	I_ffloor	r_outdoor	ours (original unknown)	
+10020760	Outdoor_TempHunkAllocatePic	r_outdoor	ours (original unknown)	
+10020780	Outdoor_TempHunkFreePic	r_outdoor	CoD4	KisakCOD r_outdoor.cpp, KisakBlack r_outdoor.cpp
+10020790	Outdoor_TraceHeightInWorld	r_outdoor	CoD4	KisakCOD r_outdoor.cpp, KisakBlack r_outdoor.cpp
+10020840	R_ComputeOutdoorBounds	r_outdoor	ours (original unknown)	
+10020990	Outdoor_UpdateTransforms	r_outdoor	CoD4	KisakCOD r_outdoor.cpp, KisakBlack r_outdoor.cpp
+100209f0	Outdoor_SetRendererOutdoorLookupMatrix	r_outdoor	CoD4	KisakCOD r_outdoor.cpp, KisakBlack r_outdoor.cpp
+10020a90	R_OutdoorTexelToWorld	r_outdoor	ours (original unknown)	
+10020ab0	Outdoor_TransformToTextureClamped	r_outdoor	CoD4	KisakCOD r_outdoor.cpp, KisakBlack r_outdoor.cpp
+10020b00	R_OutdoorEncodeHeight	r_outdoor	ours (original unknown)	
+10020b50	Outdoor_ComputeTexels	r_outdoor	CoD4	KisakCOD r_outdoor.cpp, KisakBlack r_outdoor.cpp
+10020c20	R_RegisterOutdoorImage	r_outdoor	Mac build	r_outdoor.cpp (mac-1.3-mp, mac-demo)
+10020c70	R_GenerateOutdoorImage	r_outdoor	Mac build	r_outdoor.cpp (mac-1.3-mp, mac-demo)
+10020d00	R_OutdoorClear16	r_outdoor	ours (original unknown)	
+10020d10	R_HasFloatZTarget	r_outdoor	ours (original unknown)	
+10020d20	R_IsZFeatherActive	r_outdoor	ours (original unknown)	
+10020d40	R_OutdoorNop	r_outdoor	ours (original unknown)	
+10020d50	R_InitRenderCmds	r_rendercmds	ours (original unknown)	
+10020de0	R_ShutdownBackendData	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10020e10	R_InitTempSkinBuf	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp)
+10020e40	R_ShutdownTempSkinBuf	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp)
+10020e80	R_InitRenderThread	r_rendercmds	CoD4	KisakCOD r_rendercmds.cpp, KisakBlack r_rendercmds.cpp
+10020eb0	R_ProcessFrontendCmdInternal	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10020f70	R_AddFrontendCmd	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10020f80	R_UpdateEffectsBolt	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10020f90	R_UpdateEffectsNonBolt	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10020fa0	R_UpdateXModelBoundsDelayed	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10020fb0	R_SkinGfxEntityDelayed	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10020fc0	R_SyncRenderThread	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10020fe0	R_ClearCmdList	r_rendercmds	CoD4	KisakCOD r_rendercmds.cpp, KisakBlack r_rendercmds.cpp
+10021000	R_ReleaseThreadOwnership	r_rendercmds	CoD4	KisakCOD r_rendercmds.cpp
+10021020	R_ToggleSmpFrameCmd	r_rendercmds	CoD4	KisakCOD r_rendercmds.cpp, KisakBlack r_rendercmds.cpp
+10021080	R_FreeTempSkinBuffer	r_rendercmds	CoD4	KisakCOD r_rendercmds.cpp, KisakBlack r_rendercmds.cpp
+100210c0	R_IssueRenderCommands	r_rendercmds	CoD4	KisakCOD r_rendercmds.cpp, KisakBlack r_rendercmds.cpp, Quake III tr_cmds.c
+10021190	R_AbortRenderCommands	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+100211d0	R_GetCommandBuffer	r_rendercmds	CoD4	KisakCOD r_rendercmds.cpp, KisakBlack r_rendercmds.cpp, Quake III tr_cmds.c
+10021240	R_GrowCommandBuffer	r_rendercmds	ours (original unknown)	
+10021280	R_AddCmdEndOfList	r_rendercmds	CoD4	KisakCOD r_rendercmds.cpp, KisakBlack r_rendercmds.cpp
+100212d0	R_BeginDelayedDrawing	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10021330	R_EndDelayedDrawing	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+100213a0	R_IssueDelayedDrawing	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10021400	R_ToggleSmpFrame	r_rendercmds	CoD4	KisakCOD r_rendercmds.cpp, KisakBlack r_rendercmds.cpp, Quake III tr_scene.c
+100214d0	R_AllocViewParms	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10021500	R_AddCmdDrawStretchPic	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+100215a0	R_AddCmdDrawStretchPicRotate	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10021670	R_AddCmdDrawStretchRaw	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10021700	R_AddCmdDrawTextWithCursor	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+100217f0	R_AddCmdDrawTextInSpace	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+100218e0	R_AddCmdDrawQuadPic	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+100219d0	R_AddCmdDrawSprite	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10021a60	R_AddCmdDrawFullScreenColoredQuad	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10021af0	R_AddCmdSetMaterialColor	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10021b70	R_AddCmdLightProperties	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10021c40	R_AddCmdSetRenderTarget	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10021c90	R_AddCmdDrawSurfs	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10021d00	R_AddCmdDrawSurfsOrder0	r_rendercmds	ours (original unknown)	
+10021d10	R_AddCmdDrawSurfsOrder1	r_rendercmds	ours (original unknown)	
+10021d20	R_AddCmdDrawSun	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10021d80	R_AddCmdSetStencilRefValue	r_rendercmds	ours (original unknown)	
+10021dd0	R_AddCmdStencilPlanes	r_rendercmds	ours (original unknown)	
+10021e60	R_AddCmdSetClipPlanes	r_rendercmds	ours (original unknown)	
+10021ee0	R_AddCmdShadowCookie	r_rendercmds	Mac build	r_rendercmds.cpp (mac-demo)
+10021f50	R_AddCmdBeginView	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10021ff0	R_AddCmdSetViewport	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10022060	R_ClearModifiedDvar	r_rendercmds	ours (original unknown)	
+10022080	R_LightTweaksModified	r_rendercmds	CoD4	KisakCOD r_rendercmds.cpp, KisakBlack r_rendercmds.cpp
+10022170	R_GpuSyncModified	r_rendercmds	CoD4	KisakCOD r_rendercmds.cpp, KisakBlack r_rendercmds.cpp
+100221b0	R_SetTestLods	r_rendercmds	CoD4	KisakCOD r_rendercmds.cpp, KisakBlack r_rendercmds.cpp
+10022250	R_UpdateFrontEndDvarOptions	r_rendercmds	CoD4	KisakCOD r_rendercmds.cpp, KisakBlack r_rendercmds.cpp
+10022340	R_BeginFrame	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10022390	R_EndFrame	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+100223c0	R_BeginDebugFrame	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10022410	R_EndDebugFrame	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+100224b0	R_AddCmdApplyEarlyPostEffects	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10022500	R_AddCmdApplyLatePostEffects	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10022560	R_AddCmdDrawSunPostEffects	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+100225c0	R_AddCmdHeaderOnly1C	r_rendercmds	ours (original unknown)	
+10022610	R_AddCmdClearScreen	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10022690	R_AddCmdSaveScreen	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+100226e0	R_AddCmdBlendSavedScreen	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10022740	R_AddCmdDrawPoints	r_rendercmds	ours (original unknown)	
+10022840	R_AddCmdDrawLines	r_rendercmds	ours (original unknown)	
+10022940	R_AddCmdDrawTriangles	r_rendercmds	ours (original unknown)	
+10022ab0	R_AddCmdTouchAllImages	r_rendercmds	Mac build	r_rendercmds.cpp (mac-1.3-mp, mac-demo)
+10022b00	R_DescribeFormat	r_rendertarget	Mac build	r_rendertarget.cpp (mac-1.3-mp)
+10022bb0	R_GetFrameBufferDepthStencilRes	r_rendertarget	CoD4	KisakCOD r_rendertarget.cpp, KisakBlack r_rendertarget.cpp
+10022c20	R_AssignSingleSampleDepthStencilSurface	r_rendertarget	CoD4	KisakCOD r_rendertarget.cpp, KisakBlack r_rendertarget.cpp
+10022cc0	R_AssignShadowCookieDepthStencilSurface	r_rendertarget	CoD4	KisakCOD r_rendertarget.cpp
+10022d30	R_InitFrameBuffer	r_rendertarget	ours (original unknown)	
+10022e40	R_InitMainFrameBuffer	r_rendertarget	ours (original unknown)	
+10022e50	R_InitRenderTargetImage	r_rendertarget	CoD4	KisakCOD r_rendertarget.cpp, KisakBlack r_rendertarget.cpp
+10022ef0	R_InitAndTrackRenderTargetImage	r_rendertarget	CoD4	KisakCOD r_rendertarget.cpp, KisakBlack r_rendertarget.cpp
+10022f20	R_InitFullscreenRenderTargetImage	r_rendertarget	Mac build	r_rendertarget.cpp (mac-1.3-mp, mac-demo)
+10022f80	R_InitShadowCookieRenderTarget	r_rendertarget	CoD4	KisakCOD r_rendertarget.cpp
+10023020	R_InitShadowCookieBlurRenderTarget	r_rendertarget	CoD4	KisakCOD r_rendertarget.cpp
+100230c0	R_LogFrameBufferFormat	r_rendertarget	ours (original unknown)	
+10023110	R_InitRenderTargets	r_rendertarget	Mac build	r_rendertarget.cpp (mac-1.3-mp, mac-demo)
+10023950	R_ShutdownRenderTargets	r_rendertarget	Mac build	r_rendertarget.cpp (mac-1.3-mp, mac-demo)
+10023a00	tanf	r_scene	ours (original unknown)	
+10023a10	tan	r_scene	Black Ops	KisakBlack s_tan.c, Quake III bg_lib.c
+10023a20	I_fsel	r_scene	Black Ops	KisakBlack snd_dsp.cpp, CoD2rev com_math.h
+10023a40	I_fmax	r_scene	CoD4	KisakCOD q_shared.h, KisakBlack com_math.h, CoD2rev com_math.h
+10023a60	Byte4UnpackRgba	r_scene	CoD4	KisakCOD com_pack.cpp, KisakBlack com_pack.cpp
+10023ab0	Byte4UnpackBgra	r_scene	CoD4	KisakCOD r_utils.cpp
+10023b00	R_SortKeyEntIndex	r_scene	ours (original unknown)	
+10023b20	R_SortKeyMaterial	r_scene	ours (original unknown)	
+10023b50	R_ClearSceneEntityRecord	r_scene	ours (original unknown)	
+10023b60	R_ClearEntityRecord	r_scene	ours (original unknown)	
+10023b70	R_CopyRefEntityToScene	r_scene	ours (original unknown)	
+10023bf0	R_CompareDumpSceneEntities	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+10023cc0	R_CountMatchingSceneEntities	r_scene	ours (original unknown)	
+10023d10	R_DumpSceneEntities	r_scene	Mac build	r_scene.cpp (mac-demo)
+10023ee0	R_AllocSceneEntity	r_scene	ours (original unknown)	
+10023f80	R_AddStaticModelToScene	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+100240b0	R_AddModelRefEntity	r_scene	ours (original unknown)	
+10024130	R_UpdateGfxEntityBounds	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+10024160	R_SkinGfxEntity	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+100241a0	R_AddRefEntityToScene	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+10024280	R_ResetEntries	r_scene	ours (original unknown)	
+100242c0	R_AddPolyToScene	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+100243c0	R_AddLightToScene	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+10024440	LerpByte	r_scene	CoD4	KisakCOD r_scene.cpp
+10024470	R_UpdateFrameFog	r_scene	CoD4	KisakCOD r_scene.cpp, KisakBlack r_scene.cpp
+10024670	R_GetDefaultNearClip	r_scene	CoD4	KisakCOD r_scene.cpp, KisakBlack r_scene.cpp
+100246a0	R_SetupProjection	r_scene	CoD4	KisakCOD r_scene.cpp, KisakBlack r_scene.cpp, Quake III tr_main.c
+100246d0	R_SetupViewProjectionMatrices	r_scene	Mac build	r_scene.cpp (mac-demo)
+10024700	R_DecomposeSort	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+10024770	R_AddDrawSurf	r_scene	Quake III	Quake III tr_main.c
+100247f0	R_AddDrawSurfLmap31	r_scene	ours (original unknown)	
+10024810	R_AddDrawSurfForSurface	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+10024830	R_SwapDrawSurfs	r_scene	ours (original unknown)	
+10024850	R_ShortSortDrawSurfs	r_scene	ours (original unknown)	
+100248a0	qsortDrawSurfs	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+100249d0	R_SceneDynamicShadowsEnabled	r_scene	ours (original unknown)	
+100249f0	R_SortDrawSurfs	r_scene	Mac build	r_scene.cpp (mac-demo)
+10024a00	R_AddBModelSurfaces	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+10024a70	R_AddXModelSurfaces	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+10024ba0	R_SceneAddWorldSurfaces	r_scene	ours (original unknown)	
+10024bc0	R_SceneLitTechnique	r_scene	ours (original unknown)	
+10024be0	R_DrawPointLightSurfs	r_scene	ours (original unknown)	
+10024d10	R_GetClearColor	r_scene	CoD4	KisakCOD r_utils.cpp, KisakBlack r_utils.cpp
+10024db0	R_AddClearCommandsForFrameBuffer	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+10024e20	R_AddClearCommandsForFrameBufferCopy	r_scene	ours (original unknown)	
+10024e30	R_ClearFloatZ	r_scene	ours (original unknown)	
+10024e70	R_SceneNoMultiSample	r_scene	ours (original unknown)	
+10024e80	R_RenderSceneDepth	r_scene	ours (original unknown)	
+10025050	R_ScenePointLightsEnabled	r_scene	ours (original unknown)	
+10025070	R_RenderSceneDx7	r_scene	ours (original unknown)	
+10025180	R_RenderSceneFullbright	r_scene	ours (original unknown)	
+10025350	R_RenderSceneDebugShader	r_scene	ours (original unknown)	
+10025430	R_RenderSceneNormal	r_scene	ours (original unknown)	
+100256f0	R_RenderSceneMode	r_scene	ours (original unknown)	
+10025770	R_GenerateSceneCommands	r_scene	ours (original unknown)	
+10025900	R_ClearScene	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+10025960	R_SetViewParmsForScene	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+10025a80	R_SetSceneRenderOptions	r_scene	ours (original unknown)	
+10025ab0	R_SetLodOrigin	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+10025b90	R_RenderScene	r_scene	Mac build	r_scene.cpp (mac-1.3-mp, mac-demo)
+10025d10	I_fmin	r_screenshot	CoD4	KisakCOD q_shared.h, KisakBlack com_math.h, CoD2rev com_math.h
+10025d30	Vec3Mul	r_screenshot	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp, CoD2rev com_math.cpp
+10025d50	R_ScreenshotFilename	r_screenshot	CoD4	KisakCOD r_screenshot.cpp, KisakBlack r_screenshot.cpp, Quake III tr_init.c
+10025d90	R_DownsamplePixelData	r_screenshot	Mac build	r_screenshot.cpp (mac-1.3-mp, mac-demo)
+10025f00	R_UpsamplePixelData	r_screenshot	Mac build	r_screenshot.cpp (mac-1.3-mp, mac-demo)
+10026100	R_ResampleImage	r_screenshot	CoD4	KisakCOD r_screenshot.cpp, KisakBlack r_screenshot.cpp
+10026270	R_GetFrontBufferData	r_screenshot	Mac build	r_screenshot.cpp (mac-1.3-mp, mac-demo)
+10026500	R_TakeResampledScreenshot	r_screenshot	Mac build	r_screenshot.cpp (mac-1.3-mp, mac-demo)
+100265a0	R_TakeScreenshotTga	r_screenshot	CoD4	KisakCOD r_screenshot.cpp
+10026630	R_TakeScreenshotJpg	r_screenshot	CoD4	KisakCOD r_screenshot.cpp
+10026680	R_LevelShot	r_screenshot	Mac build	r_screenshot.cpp (mac-1.3-mp, mac-demo)
+10026720	R_SaveGameShot	r_screenshot	CoD4	KisakCOD r_screenshot.cpp, KisakBlack r_screenshot.cpp
+10026790	R_ScreenshotCommand	r_screenshot	Mac build	r_screenshot.cpp (mac-1.3-mp, mac-demo)
+100269d0	R_CubemapShotCalcReflectionFactor	r_screenshot	CoD4	KisakCOD r_screenshot.cpp, KisakBlack r_screenshot.cpp
+10026ae0	R_CubemapShotFlipVerticalBuffer	r_screenshot	CoD4	KisakCOD r_screenshot.cpp
+10026b50	R_FinishCubemapShotCapture	r_screenshot	ours (original unknown)	
+10026ba0	R_CubemapShotWriteTargaHeader	r_screenshot	CoD4	KisakCOD r_screenshot.cpp, KisakBlack r_screenshot.cpp
+10026bd0	R_CopyCubemapShot	r_screenshot	CoD4	KisakCOD r_screenshot.cpp, KisakBlack r_screenshot.cpp
+10026c30	R_CubemapShotApplyFresnelToTarga	r_screenshot	CoD4	KisakCOD r_screenshot.cpp, KisakBlack r_screenshot.cpp
+10026ca0	R_CaptureCubemapShot	r_screenshot	ours (original unknown)	
+10026d10	R_CubemapShotWriteTargaFile	r_screenshot	CoD4	KisakCOD r_screenshot.cpp, KisakBlack r_screenshot.cpp
+10026db0	R_ClearForCubemapShot	r_screenshot	ours (original unknown)	
+10026e30	R_RestoreFrameBufferTarget	r_screenshot	ours (original unknown)	
+10026e40	R_BeginCubemapShot	r_screenshot	Mac build	r_screenshot.cpp (mac-1.3-mp, mac-demo)
+10026e60	R_EndCubemapShot	r_screenshot	Mac build	r_screenshot.cpp (mac-1.3-mp, mac-demo)
+10026e80	R_SaveCubemapShot	r_screenshot	Mac build	r_screenshot.cpp (mac-1.3-mp, mac-demo)
+10026ea0	R_GetDirForCubemapPixel	r_screenshot	CoD4	KisakCOD r_screenshot.cpp, KisakBlack r_screenshot.cpp
+10026f20	R_CubemapLightingForDir	r_screenshot	CoD4	KisakCOD r_screenshot.cpp, KisakBlack r_screenshot.cpp
+10027250	R_CubemapLighting	r_screenshot	CoD4	KisakCOD r_screenshot.cpp, KisakBlack r_screenshot.cpp
+100273d0	R_CubemapShotExtractLinearLight	r_screenshot	CoD4	KisakCOD r_screenshot.cpp, KisakBlack r_screenshot.cpp
+100274d0	R_LightingFromCubemapShots	r_screenshot	Mac build	r_screenshot.cpp (mac-1.3-mp, mac-demo)
+10027560	R_ShadowCandidatePred	r_shadowcookie	Mac build	r_shadowcookie.cpp (mac-demo)
+10027580	R_EmitShadowCookieSurfs	r_shadowcookie	CoD4	KisakCOD r_shadowcookie.cpp
+100275a0	R_GetSunAxes	r_shadowcookie	CoD4	KisakCOD r_shadowcookie.cpp, KisakBlack r_sunshadow.cpp
+10027680	R_GenerateShadowCookieViewParms	r_shadowcookie	CoD4	KisakCOD r_shadowcookie.cpp
+10027930	R_OutsideOfShadowFrustumPlanes	r_shadowcookie	CoD4	KisakCOD r_shadowcookie.cpp
+10027980	R_AddShadowReceivers	r_shadowcookie	ours (original unknown)	
+10027ac0	R_AddShadowCookie	r_shadowcookie	Mac build	r_shadowcookie.cpp (mac-demo)
+10027cc0	R_ClearShadowCookieTarget	r_shadowcookie	ours (original unknown)	
+10027ce0	R_ClearShadowReceiverTarget	r_shadowcookie	ours (original unknown)	
+10027d20	R_DrawShadowCookies	r_shadowcookie	Mac build	r_shadowcookie.cpp (mac-demo)
+10028070	R_DrawShadowCookieOverlay	r_shadowcookie	Mac build	r_shadowcookie.cpp (mac-demo)
+100280f0	R_PopulateCandidates	r_shadowcookie	CoD4	KisakCOD r_shadowcookie.cpp
+10028330	R_BuildShadowCookieList	r_shadowcookie	ours (original unknown)	
+100284d0	R_GenerateShadowCookies	r_shadowcookie	Mac build	r_shadowcookie.cpp (mac-demo)
+10028510	R_ResetShadowCookies	r_shadowcookie	Mac build	r_shadowcookie.cpp (mac-1.3-mp, mac-demo)
+10028540	?$sort	r_shadowcookie	c++ library	
+10028560	?$_Sort	r_shadowcookie	c++ library	
+10028650	?$_Unguarded_partition	r_shadowcookie	c++ library	
+10028860	?$make_heap	r_shadowcookie	c++ library	
+10028880	?$sort_heap	r_shadowcookie	c++ library	
+100288d0	?$_Insertion_sort	r_shadowcookie	c++ library	
+10028960	?0?$pair	r_shadowcookie	c++ library	
+10028970	?$_Median	r_shadowcookie	c++ library	
+10028a20	?$iter_swap	r_shadowcookie	c++ library	
+10028a40	?$_Dist_type	r_shadowcookie	c++ library	
+10028a50	?$_Val_type	r_shadowcookie	c++ library	
+10028a60	?$_Make_heap	r_shadowcookie	c++ library	
+10028ab0	?$pop_heap	r_shadowcookie	c++ library	
+10028af0	?$rotate	r_shadowcookie	c++ library	
+10028b10	?$_Med3	r_shadowcookie	c++ library	
+10028b80	?$swap	r_shadowcookie	c++ library	
+10028ba0	?$_Adjust_heap	r_shadowcookie	c++ library	
+10028c20	?$_Pop_heap_0	r_shadowcookie	c++ library	
+10028c60	?$_Iter_cat	r_shadowcookie	c++ library	
+10028c70	?$_Rotate	r_shadowcookie	c++ library	
+10028c80	?$_Push_heap	r_shadowcookie	c++ library	
+10028cf0	?$_Pop_heap	r_shadowcookie	c++ library	
+10028d20	?$_Rotate	r_shadowcookie	c++ library	
+10028dd0	cosf	r_sky	ours (original unknown)	
+10028de0	cos	r_sky	Black Ops	KisakBlack s_cos.c, Quake III bg_lib.c
+10028df0	R_GetSundvarsSize	r_sky	Mac build	r_sky.cpp (mac-1.3-mp, mac-demo)
+10028e00	R_RegisterSunDvars	r_sky	Mac build	r_sky.cpp (mac-1.3-mp, mac-demo)
+100290c0	R_SetSunFromDvars	r_sky	Mac build	r_sky.cpp (mac-1.3-mp, mac-demo)
+10029400	R_Cmd_LoadSun	r_sky	Mac build	r_sky.cpp (mac-1.3-mp, mac-demo)
+10029470	R_SaveSunFromDvars	r_sky	CoD4	KisakCOD r_sky.cpp, KisakBlack r_sky.cpp
+100294e0	R_Cmd_SaveSun	r_sky	Mac build	r_sky.cpp (mac-1.3-mp, mac-demo)
+10029510	R_FlushSun	r_sky	Mac build	r_sky.cpp (mac-1.3-mp, mac-demo)
+100295b0	R_LoadSunThroughDvars	r_sky_load_obj	Mac build	r_sky_load_obj.cpp (mac-1.3-mp, mac-demo)
+10029620	R_LoadSun	r_sky_load_obj	Mac build	r_sky_load_obj.cpp (mac-1.3-mp, mac-demo)
+100296f0	logf	r_specularityimage	ours (original unknown)	
+10029700	log	r_specularityimage	Black Ops	KisakBlack e_log.c
+10029710	Image_BuildSpecularityMap	r_specularityimage	Mac build	r_specularityimage.cpp (mac-1.3-mp, mac-demo)
+10029820	R_InitDrawGroups	r_splitscreen	Mac build	r_splitscreen.cpp (mac-1.3-mp, mac-demo)
+10029860	R_BeginDrawGroupSection	r_splitscreen	Mac build	r_splitscreen.cpp (mac-1.3-mp, mac-demo)
+10029890	R_BeginDrawGroupLoop	r_splitscreen	Mac build	r_splitscreen.cpp (mac-1.3-mp, mac-demo)
+100298d0	R_EndDrawGroupLoop	r_splitscreen	Mac build	r_splitscreen.cpp (mac-1.3-mp, mac-demo)
+10029920	R_EndDrawGroupSection	r_splitscreen	Mac build	r_splitscreen.cpp (mac-1.3-mp, mac-demo)
+10029950	R_IssueDrawGroups	r_splitscreen	Mac build	r_splitscreen.cpp (mac-1.3-mp, mac-demo)
+10029a90	R_GetMaxModelSurfaceCount	r_staticmodel	ours (original unknown)	
+10029ae0	R_InitStaticModelDynamicData	r_staticmodel	Mac build	r_staticmodel.cpp (mac-1.3-mp, mac-demo)
+10029b40	Vec3Avg	r_staticmodel_load_obj	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp, CoD2rev com_math.h
+10029b70	R_QuantizeStaticModelColor	r_staticmodel_load_obj	ours (original unknown)	
+10029c90	R_AllocStaticModels	r_staticmodel_load_obj	Mac build	r_staticmodel_load_obj.cpp (mac-1.3-mp, mac-demo)
+10029d00	R_SortGfxAabbTreeChildren	r_staticmodel_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_staticmodel_load_obj.cpp
+10029fd0	CompareStaticModels	r_staticmodel_load_obj	Mac build	r_staticmodel_load_obj.cpp (mac-1.3-mp, mac-demo)
+10029fe0	R_SortGfxAabbTree	r_staticmodel_load_obj	Mac build	r_staticmodel_load_obj.cpp (mac-1.3-mp, mac-demo)
+1002a400	R_AddStaticModelToAabbTree_r	r_staticmodel_load_obj	Mac build	r_staticmodel_load_obj.cpp (mac-1.3-mp, mac-demo)
+1002a5f0	R_AddStaticModelToCell	r_staticmodel_load_obj	CoD4	KisakCOD r_bsp_load_obj.cpp, KisakBlack r_staticmodel_load_obj.cpp
+1002a640	R_FilterStaticModelIntoCells_r	r_staticmodel_load_obj	Mac build	r_staticmodel_load_obj.cpp (mac-1.3-mp, mac-demo)
+1002a750	R_StaticModelBounds	r_staticmodel_load_obj	ours (original unknown)	
+1002a910	R_ScaleStaticModelLighting	r_staticmodel_load_obj	Mac build	r_staticmodel_load_obj.cpp (mac-1.3-mp, mac-demo)
+1002a960	R_CacheStaticModelLighting	r_staticmodel_load_obj	Mac build	r_staticmodel_load_obj.cpp (mac-1.3-mp, mac-demo)
+1002aac0	R_GetStaticModelLightingFromGrid	r_staticmodel_load_obj	Mac build	r_staticmodel_load_obj.cpp (mac-1.3-mp, mac-demo)
+1002ab20	R_GetStaticModelLightingFromGround	r_staticmodel_load_obj	Mac build	r_staticmodel_load_obj.cpp (mac-1.3-mp, mac-demo)
+1002ab70	R_PrepareStaticModelLightingCache	r_staticmodel_load_obj	Mac build	r_staticmodel_load_obj.cpp (mac-1.3-mp, mac-demo)
+1002ac50	R_FinishStaticModelLightingCache	r_staticmodel_load_obj	Mac build	r_staticmodel_load_obj.cpp (mac-1.3-mp, mac-demo)
+1002ad30	R_ValidateStaticModel	r_staticmodel_load_obj	Mac build	r_staticmodel_load_obj.cpp (mac-1.3-mp, mac-demo)
+1002adb0	R_CreateStaticModel	r_staticmodel_load_obj	Mac build	r_staticmodel_load_obj.cpp (mac-1.3-mp, mac-demo)
+1002aeb0	SMC_FreeCachedSurface_r	r_staticmodelcache	Mac build	r_staticmodelcache.cpp (mac-1.3-mp, mac-demo)
+1002af80	SMC_ForceFreeBlock	r_staticmodelcache	CoD4	KisakCOD r_staticmodelcache.cpp, KisakBlack r_staticmodelcache.cpp
+1002afe0	SMC_GetFreeBlockOfSize	r_staticmodelcache	Mac build	r_staticmodelcache.cpp (mac-1.3-mp, mac-demo)
+1002b0c0	SMC_Allocate	r_staticmodelcache	CoD4	KisakCOD r_staticmodelcache.cpp, KisakBlack r_staticmodelcache.cpp
+1002b1a0	R_SkinCachedVertices	r_staticmodelcache	ours (original unknown)	
+1002b4d0	R_LightCachedVertex	r_staticmodelcache	ours (original unknown)	
+1002b7d0	R_SkinCachedVerticesDx7	r_staticmodelcache	ours (original unknown)	
+1002ba60	R_SkinCachedVerticesForRenderer	r_staticmodelcache	ours (original unknown)	
+1002bac0	R_SkinStaticModelCachedCmd	r_staticmodelcache	Mac build	r_staticmodelcache.cpp (mac-1.3-mp, mac-demo)
+1002bbc0	R_CacheStaticModelIndices	r_staticmodelcache	CoD4	KisakCOD r_staticmodelcache.cpp, KisakBlack r_staticmodelcache.cpp
+1002bc20	R_CacheStaticModelSurface	r_staticmodelcache	Mac build	r_staticmodelcache.cpp (mac-1.3-mp, mac-demo)
+1002bcf0	R_UsedCachedStaticModelSurface	r_staticmodelcache	Mac build	r_staticmodelcache.cpp (mac-1.3-mp, mac-demo)
+1002bd50	R_CreateSmodelCacheVertexBuffer	r_staticmodelcache	ours (original unknown)	
+1002bdd0	SMC_ClearCache	r_staticmodelcache	CoD4	KisakCOD r_staticmodelcache.cpp, KisakBlack r_staticmodelcache.cpp
+1002bef0	R_InitStaticModelCache	r_staticmodelcache	Mac build	r_staticmodelcache.cpp (mac-1.3-mp, mac-demo)
+1002bf00	R_InitStaticModelIndexCache	r_staticmodelcache	Mac build	r_staticmodelcache.cpp (mac-1.3-mp, mac-demo)
+1002bf20	R_FlushStaticModelCache	r_staticmodelcache	Mac build	r_staticmodelcache.cpp (mac-1.3-mp, mac-demo)
+1002bf90	R_ShutdownStaticModelCache	r_staticmodelcache	Mac build	r_staticmodelcache.cpp (mac-1.3-mp, mac-demo)
+1002bfc0	R_StaticModelCacheStats_f	r_staticmodelcache	Mac build	r_staticmodelcache.cpp (mac-1.3-mp, mac-demo)
+1002c020	R_StaticModelCacheFlush_f	r_staticmodelcache	Mac build	r_staticmodelcache.cpp (mac-1.3-mp, mac-demo)
+1002c030	SMC_UnlinkNode	r_staticmodelcache	ours (original unknown)	
+1002c040	SMC_UnlinkTree	r_staticmodelcache	ours (original unknown)	
+1002c050	SMC_InsertNode	r_staticmodelcache	ours (original unknown)	
+1002c070	SMC_InsertTree	r_staticmodelcache	ours (original unknown)	
+1002c090	R_BoundsForSurf_Triangles	r_surfbounds	Mac build	r_surfbounds.cpp (mac-1.3-mp, mac-demo)
+1002c0d0	R_BoundsForSurf_ModelInst	r_surfbounds	Mac build	r_surfbounds.cpp (mac-1.3-mp, mac-demo)
+1002c0e0	R_BoundsForSurf_StaticModelCached	r_surfbounds	Mac build	r_surfbounds.cpp (mac-1.3-mp, mac-demo)
+1002c110	R_BoundsForDrawSurf	r_surfbounds	Mac build	r_surfbounds.cpp (mac-1.3-mp, mac-demo)
+1002c150	R_VideoMemoryForDevice	r_texturemem	CoD4	KisakCOD r_texturemem.cpp, KisakBlack r_texturemem.cpp
+1002c1d0	R_DDEnumCallback	r_texturemem	CoD4	KisakCOD r_texturemem.cpp, KisakBlack r_texturemem.cpp
+1002c200	R_DrasticVideoMemoryForDevice	r_texturemem	CoD4	KisakCOD r_texturemem.cpp, KisakBlack r_texturemem.cpp
+1002c2e0	R_DDEnumDrasticCallback	r_texturemem	CoD4	KisakCOD r_texturemem.cpp, KisakBlack r_texturemem.cpp
+1002c300	R_VideoMemory	r_texturemem	CoD4	KisakCOD r_texturemem.cpp, KisakBlack r_texturemem.cpp
+1002c380	R_AvailableTextureMemory	r_texturemem	Mac build	r_texturemem.cpp (mac-1.3-mp, mac-demo)
+1002c3e0	R_HashAssetName	r_utils	Mac build	r_utils.cpp (mac-1.3-mp, mac-demo)
+1002c410	R_HashString	r_utils	Mac build	r_utils.cpp (mac-1.3-mp, mac-demo)
+1002c440	R_PointInLeaf	r_utils	Quake III	Quake III tr_world.c
+1002c490	R_CullPointAndRadius	r_utils	Mac build	r_utils.cpp (mac-1.3-mp, mac-demo)
+1002c4e0	R_ConvertColorToBytes	r_utils	Mac build	r_utils.cpp (mac-1.3-mp, mac-demo)
+1002c530	R_PickMaterial	r_utils	Mac build	r_utils.cpp (mac-1.3-mp, mac-demo)
+1002c760	R_ValidXModelName	r_utils	Mac build	r_utils.cpp (mac-1.3-mp, mac-demo)
+1002c7a0	FresnelTerm	r_utils	Mac build	r_utils.cpp (mac-1.3-mp, mac-demo)
+1002c870	?0LargeLocal	r_utils	c++ library	
+1002c880	?1LargeLocal	r_utils	c++ library	
+1002c890	GetBuf	r_utils	Mac build	com_memory.cpp (mac-1.3-mp, mac-demo)
+1002c8a0	WaterFrequenciesAtTime	r_water	CoD4	KisakCOD r_water.cpp, KisakBlack r_water.cpp
+1002c9b0	WaterAmplitudesFromFrequencies	r_water	CoD4	KisakCOD r_water.cpp, KisakBlack r_water.cpp
+1002ca60	R_WaterNormalMap	r_water	ours (original unknown)	
+1002cbf0	R_WaterHeightMap	r_water	ours (original unknown)	
+1002cc90	GenerateMipMaps	r_water	CoD4	KisakCOD r_water.cpp, KisakBlack r_water.cpp
+1002cd50	RB_UploadWaterTexture	r_water	Mac build	r_water.cpp (mac-1.3-mp, mac-demo)
+1002ce40	expf	r_water_load_obj	ours (original unknown)	
+1002ce60	exp	r_water_load_obj	Black Ops	KisakBlack e_exp.c
+1002ce80	Dot2Product	r_water_load_obj	CoD2rev	CoD2rev com_math.h
+1002ce90	R_WatersEquivalent	r_water_load_obj	Mac build	r_water_load_obj.cpp (mac-1.3-mp, mac-demo)
+1002cf80	R_PickWaterFrequencies	r_water_load_obj	CoD4	KisakCOD r_water_load_obj.cpp, KisakBlack r_water_load_obj.cpp
+1002d140	R_CreateWaterSetup	r_water_load_obj	Mac build	r_water_load_obj.cpp (mac-1.3-mp, mac-demo)
+1002d1c0	XSurfaceTransformPos	r_xsurface	ours (original unknown)	
+1002d210	XSurfaceRotateNormal	r_xsurface	ours (original unknown)	
+1002d260	XSurfaceGetNumVerts	r_xsurface	Mac build	r_xsurface.cpp (mac-1.3-mp, mac-demo)
+1002d270	XSurfaceGetNumTris	r_xsurface	Mac build	r_xsurface.cpp (mac-1.3-mp, mac-demo)
+1002d280	XSurfaceGetTris	r_xsurface	Mac build	r_xsurface.cpp (mac-1.3-mp, mac-demo)
+1002d300	XSurfaceGetVertexInfoArray	r_xsurface	Mac build	r_xsurface.cpp (mac-1.3-mp, mac-demo)
+1002d310	XSurfaceGetBoneOffset	r_xsurface	Mac build	r_xsurface.cpp (mac-1.3-mp, mac-demo)
+1002d320	XSurfaceGetVerts	r_xsurface	Mac build	r_xsurface.cpp (mac-1.3-mp, mac-demo)
+1002d600	XSurfaceTransfer	r_xsurface	Mac build	r_xsurface.cpp (mac-1.3-mp, mac-demo)
+1002d680	XSurfaceTransferDx7	r_xsurface	Mac build	r_xsurface.cpp (mac-1.3-mp, mac-demo)
+1002d820	?$Buf_Read	r_xsurface_load_obj	c++ library	
+1002d830	?$Buf_Read	r_xsurface_load_obj	c++ library	
+1002d840	?$Buf_Read	r_xsurface_load_obj	c++ library	
+1002d860	XModelReadBlendInfo	r_xsurface_load_obj	ours (original unknown)	
+1002d8e0	XModelReadSurface	r_xsurface_load_obj	Mac build	r_xsurface_load_obj.cpp (mac-1.3-mp, mac-demo)
+1002ded0	XSurfaceOptimizeRigid	r_xsurface_load_obj	Mac build	r_xsurface_optimize.cpp (mac-1.3-mp, mac-demo)
+1002df90	XSurfaceFreeVertexBuffer	r_xsurface_load_obj	ours (original unknown)	
+1002dfc0	XSurfaceOptimize	r_xsurface_load_obj	Black Ops	KisakBlack r_xsurface_optimize.cpp
+1002e080	XSurfaceFreeBuffers	r_xsurface_load_obj	ours (original unknown)	
+1002e0c0	XModelOptimize	r_xsurface_load_obj	Mac build	r_xsurface_optimize.cpp (mac-1.3-mp, mac-demo)
+1002e130	XModelUnoptimize	r_xsurface_load_obj	Mac build	r_xsurface_optimize.cpp (mac-1.3-mp, mac-demo)
+1002e1e0	floorf	rb_backend	ours (original unknown)	
+1002e200	RB_ClampNonNegative	rb_backend	ours (original unknown)	
+1002e210	FastSinCos	rb_backend	CoD4	KisakCOD com_math.cpp, CoD2rev com_math.h
+1002e230	RB_Vec2Scale	rb_backend	ours (original unknown)	
+1002e250	RB_SwapColorBytes	rb_backend	ours (original unknown)	
+1002e280	RB_PackColorBytes	rb_backend	ours (original unknown)	
+1002e2a0	RB_Rdtsc	rb_backend	ours (original unknown)	
+1002e2b0	RB_EndTessSurface	rb_backend	CoD4	KisakCOD rb_shade.cpp, KisakBlack rb_shade.cpp
+1002e2d0	RB_SetCodeConstantVec4	rb_backend	ours (original unknown)	
+1002e300	RB_GetCodeConstant	rb_backend	ours (original unknown)	
+1002e310	RB_SetTessTechnique	rb_backend	CoD4	KisakCOD rb_shade.cpp, KisakBlack rb_shade.cpp
+1002e350	RB_SetTessDeclType	rb_backend	ours (original unknown)	
+1002e380	RB_TessOverflow	rb_backend	CoD4	KisakCOD rb_shade.cpp, KisakBlack rb_shade.cpp
+1002e3e0	RB_CheckOverflow	rb_backend	Quake III	Quake III tr_surface.c
+1002e410	RB_SetFeedbackImage	rb_backend	ours (original unknown)	
+1002e420	RB_SetIndices	rb_backend	ours (original unknown)	
+1002e440	RB_NextCmdHeader	rb_backend	ours (original unknown)	
+1002e450	RB_AdvanceCmd	rb_backend	ours (original unknown)	
+1002e460	RB_Set2D	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002e7b0	RB_Set3D	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002e8a0	RB_SetVertex2D	rb_backend	ours (original unknown)	
+1002e980	RB_SetVertex3D	rb_backend	ours (original unknown)	
+1002ea70	RB_SetVertex4D	rb_backend	ours (original unknown)	
+1002eb70	RB_SetLitVertex4D	rb_backend	ours (original unknown)	
+1002ec80	RB_DrawStretchPic	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002ee10	RB_DrawFullScreenColoredQuad	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002ee50	RB_FullScreenColoredFilter	rb_backend	CoD4	KisakCOD rb_backend.cpp, KisakBlack rb_backend.cpp
+1002ee90	RB_FullScreenFilter	rb_backend	CoD4	KisakCOD rb_backend.cpp, KisakBlack rb_backend.cpp
+1002eed0	RB_CopyBackBufferToSurface	rb_backend	ours (original unknown)	
+1002ef90	RB_GotoCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002efa0	RB_CallCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002efc0	RB_ReturnCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002efe0	RB_StretchPicCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002f030	RB_StretchPicRotateCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002f2a0	RB_DrawQuadPicCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002f410	RB_DrawSpriteCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002f4e0	RB_DrawFullScreenColoredQuadCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002f530	RB_StretchRaw	rb_backend	CoD4	KisakCOD rb_backend.cpp, KisakBlack rb_backend.cpp
+1002f680	RB_StretchRawCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002f6c0	RB_SetMaterialTime	rb_backend	ours (original unknown)	
+1002f750	RB_DrawSurfTechnique	rb_backend	ours (original unknown)	
+1002f810	RB_IsDecalHidden	rb_backend	ours (original unknown)	
+1002f830	RB_HasTechnique	rb_backend	ours (original unknown)	
+1002f850	RB_RenderDrawSurfList	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002fd30	RB_DrawSurfsCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002fda0	RB_DrawSunCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002fe00	RB_SetShadowCookieCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002fec0	RB_SetStencilRefValueCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+1002ff60	RB_StencilPlanesCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+100301c0	RB_SetClipPlanesCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+100302d0	RB_ClearScreen	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+100303b0	RB_ClearScreenCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+100303e0	RB_DrawResolvedChannelDebug	rb_backend	ours (original unknown)	
+100305f0	RB_DrawFrameColorDebug	rb_backend	ours (original unknown)	
+10030710	RB_ShowFloatZDebug	rb_backend	CoD4	KisakCOD rb_draw3d.cpp, KisakBlack rb_draw3d.cpp
+10030820	RB_ShowShadowsDebug	rb_backend	CoD4	KisakCOD rb_draw3d.cpp
+10030930	RB_ApplyGlowEffectPass	rb_backend	CoD4	KisakCOD rb_postfx.cpp
+100309e0	RB_ApplyGlowEffect	rb_backend	CoD4	KisakCOD rb_postfx.cpp
+10030a30	RB_GetGlowRadii	rb_backend	ours (original unknown)	
+10030b10	RB_CalcGlowEffect	rb_backend	CoD4	KisakCOD rb_postfx.cpp
+10030b70	RB_BlurScreen	rb_backend	CoD4	KisakCOD rb_postfx.cpp, KisakBlack rb_postfx.cpp
+10030c40	RB_SetGammaRamp	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10030ca0	RB_UsingBlur	rb_backend	CoD4	KisakCOD rb_postfx.cpp, KisakBlack rb_postfx.cpp
+10030ce0	RB_NeedsGlow	rb_backend	ours (original unknown)	
+10030d20	RB_DrawDebugPostEffects	rb_backend	CoD4	KisakCOD rb_draw3d.cpp, KisakBlack rb_draw3d.cpp
+10030d70	RB_BlurShadowPass	rb_backend	CoD4	KisakCOD rb_shadowcookie.cpp
+10030df0	RB_BlurShadowCookieCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10030e60	RB_GetBlurRadius	rb_backend	CoD4	KisakCOD rb_postfx.cpp, KisakBlack rb_postfx.cpp
+10030e80	RB_NeedsSceneCopy	rb_backend	ours (original unknown)	
+10030ef0	RB_ApplyLatePostEffects	rb_backend	CoD4	KisakCOD rb_draw3d.cpp, KisakBlack rb_draw3d.cpp
+10030fa0	RB_DrawSunPostEffectsCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10030fe0	RB_ApplyLatePostEffectsCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+100310c0	RB_ApplyEarlyPostEffectsCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10031140	RB_SaveScreenCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10031180	RB_BlendSavedScreenCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10031280	RB_DrawPoints2D	rb_backend	CoD4	KisakCOD rb_backend.cpp, KisakBlack rb_backend.cpp
+10031510	RB_DrawPoints3D	rb_backend	CoD4	KisakCOD rb_backend.cpp, KisakBlack rb_backend.cpp
+100318c0	RB_DrawPointsCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10031900	RB_DrawLines2D	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10031c00	RB_SetLineMaterialDepthBits	rb_backend	ours (original unknown)	
+10031c10	RB_DrawLines3D	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10032150	RB_DrawLinesCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+100321a0	RB_DrawTriangles	rb_backend	ours (original unknown)	
+10032300	RB_DrawTrianglesCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10032360	RB_TouchAllImagesCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10032380	RB_SetMaterialColorCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+100323d0	RB_SetLightPropertiesCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10032550	RB_SetRenderTargetCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10032590	RB_SetFrustumConstants	rb_backend	ours (original unknown)	
+10032660	RB_BeginViewCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10032770	RB_SetViewportCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+100327d0	RB_LookupColor	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10032820	RB_DrawChar	rb_backend	ours (original unknown)	
+10032860	RB_DrawCursor	rb_backend	CoD4	KisakCOD rb_backend.cpp, KisakBlack rb_backend.cpp
+100328f0	RB_UpdateColorInternal	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+100329a0	RB_UpdateColor	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+100329c0	RB_DrawTextWithCursor	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10032cf0	RB_DrawText	rb_backend	CoD4	KisakCOD rb_backend.cpp, KisakBlack rb_backend.cpp
+10032d30	RB_DrawCharInSpace	rb_backend	CoD4	KisakCOD rb_backend.cpp, KisakBlack rb_backend.cpp
+10032ef0	RB_DrawTextInSpace	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+100330b0	RB_DrawTextCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10033100	RB_DrawTextInSpaceCmd	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10033140	RB_IsGpuFinished	rb_backend	CoD4	KisakCOD r_setstate_d3d.cpp
+10033170	RB_FinishGpuFence	rb_backend	ours (original unknown)	
+100331b0	R_InsertGpuFence	rb_backend	CoD4	KisakCOD rb_backend.cpp
+10033210	RB_GpuSyncDelay	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp)
+10033220	RB_AbandonGpuFence	rb_backend	CoD4	KisakCOD rb_backend.cpp
+10033230	RB_AdaptiveGpuSyncFinal	rb_backend	CoD4	KisakCOD rb_backend.cpp
+10033310	RB_IsGpuFenceFinishedLocal	rb_backend	ours (original unknown)	
+10033350	RB_FinishGpu	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp)
+10033360	RB_BeginBenchmarkGpu	rb_backend	Mac build	rb_backend.cpp (mac-demo)
+100333e0	RB_EndBenchmarkGpu	rb_backend	Mac build	rb_backend.cpp (mac-demo)
+10033460	RB_BenchmarkSeconds	rb_backend	ours (original unknown)	
+10033490	RB_BenchmarkRepeatedCalls	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10033560	RB_TestFillPass2D	rb_backend	ours (original unknown)	
+100335a0	RB_TestFillPass3D	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10033980	RB_TestFill	rb_backend	ours (original unknown)	
+10033d20	RB_TestTransformStatic	rb_backend	ours (original unknown)	
+10033d30	RB_TestTransformSkinned	rb_backend	ours (original unknown)	
+10033d40	RB_TestTransformDynamic	rb_backend	ours (original unknown)	
+10033d60	RB_TestTransform	rb_backend	ours (original unknown)	
+10033e50	RB_BeginScene	rb_backend	ours (original unknown)	
+10033ed0	RB_EndFrame	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10033ff0	RB_UpdateOutdoorFeather	rb_backend	ours (original unknown)	
+10034020	RB_UpdateBackEndDvarOptions	rb_backend	CoD4	KisakCOD rb_backend.cpp, KisakBlack rb_backend.cpp
+100340f0	RB_ExecuteRenderCommands	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10034350	RB_RenderCommandFrame	rb_backend	CoD4	KisakCOD rb_backend.cpp, KisakBlack rb_backend.cpp
+10034370	RB_RenderThread	rb_backend	CoD4	KisakCOD rb_backend.cpp, KisakBlack rb_backend.cpp, Quake III tr_backend.c
+10034440	RB_InitBackendGlobalStructs	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+10034480	RB_RegisterBackendAssets	rb_backend	Mac build	rb_backend.cpp (mac-1.3-mp, mac-demo)
+100344a0	RB_SetCodeConstantFromArgs	rb_backend	ours (original unknown)	
+100344d0	RB_AddDebugLine	rb_debug	Mac build	rb_debug.cpp (mac-1.3-mp, mac-demo)
+10034590	RB_EndDebugLines	rb_debug	CoD4	KisakCOD rb_debug.cpp, KisakBlack rb_debug.cpp
+100345b0	RB_SetDebugVertex	rb_debug	ours (original unknown)	
+10034690	RB_DrawPolyInteriors	rb_debug	Mac build	rb_debug.cpp (mac-1.3-mp, mac-demo)
+10034890	RB_DrawPolyOutlines	rb_debug	Mac build	rb_debug.cpp (mac-1.3-mp, mac-demo)
+10034980	RB_DrawDebugPolys	rb_debug	CoD4	KisakCOD rb_debug.cpp, KisakBlack rb_debug.cpp
+100349c0	RB_DrawDebugLines	rb_debug	Mac build	rb_debug.cpp (mac-1.3-mp, mac-demo)
+10034aa0	RB_DrawDebugStrings	rb_debug	Mac build	rb_debug.cpp (mac-1.3-mp, mac-demo)
+10034bc0	RB_DrawDebugPlumes	rb_debug	ours (original unknown)	
+10034d00	RB_DrawDebug	rb_debug	Mac build	rb_debug.cpp (mac-1.3-mp, mac-demo)
+10034db0	RB_FogOffset	rb_fog	Mac build	rb_fog.cpp (mac-1.3-mp, mac-demo)
+10034dd0	RB_SetIteratorFog	rb_fog	Mac build	rb_fog.cpp (mac-1.3-mp, mac-demo)
+10035070	RB_UpdateFogColor	rb_fog	Mac build	rb_fog.cpp (mac-1.3-mp, mac-demo)
+10035120	RB_VirtualToSceneRadius	rb_imagefilter	CoD4	KisakCOD rb_imagefilter.cpp, KisakBlack rb_imagefilter.cpp
+10035150	RB_PickSymmetricFilterMaterial	rb_imagefilter	CoD4	KisakCOD rb_imagefilter.cpp, KisakBlack rb_imagefilter.cpp
+10035160	RB_GaussianFilterPoints1D	rb_imagefilter	Mac build	rb_imagefilter.cpp (mac-1.3-mp, mac-demo)
+10035380	RB_GenerateGaussianFilter1D	rb_imagefilter	CoD4	KisakCOD rb_imagefilter.cpp, KisakBlack rb_imagefilter.cpp
+100354a0	RB_GenerateGaussianFilter2D	rb_imagefilter	Mac build	rb_imagefilter.cpp (mac-1.3-mp, mac-demo)
+10035660	RB_GenerateGaussianFilterChain	rb_imagefilter	Mac build	rb_imagefilter.cpp (mac-1.3-mp, mac-demo)
+10035880	RB_SetFilterConstants	rb_imagefilter	ours (original unknown)	
+100358f0	RB_BindFilterPassTarget	rb_imagefilter	ours (original unknown)	
+10035940	RB_FilterNoOp	rb_imagefilter	ours (original unknown)	
+10035950	RB_ApplyFilterPasses	rb_imagefilter	ours (original unknown)	
+10035a20	RB_GaussianFilterImage	rb_imagefilter	Mac build	rb_imagefilter.cpp (mac-1.3-mp, mac-demo)
+10035ad0	RB_ApplyGlowFilter	rb_imagefilter	Mac build	rb_imagefilter.cpp (mac-1.3-mp, mac-demo)
+10035bf0	RB_GlowFilterImage	rb_imagefilter	Mac build	rb_imagefilter.cpp (mac-1.3-mp, mac-demo)
+10035cc0	RB_TouchImage	rb_imagetouch	CoD4	KisakCOD rb_imagetouch.cpp, KisakBlack rb_imagetouch.cpp
+10035d00	RB_CompareTouchImages	rb_imagetouch	Mac build	rb_imagetouch.cpp (mac-1.3-mp, mac-demo)
+10035d40	RB_TouchAllImages	rb_imagetouch	Mac build	rb_imagetouch.cpp (mac-1.3-mp, mac-demo)
+10035df0	RB_DrawGridSampleBox	rb_light	ours (original unknown)	
+10035e70	RB_DrawGridCellBox	rb_light	ours (original unknown)	
+10035f00	RB_DrawGridPointBox	rb_light	ours (original unknown)	
+10035f70	RB_IsGridPointVisible	rb_light	ours (original unknown)	
+10036080	RB_InsertGridVisLog	rb_light	ours (original unknown)	
+100360f0	RB_SortedHistoryEntry	rb_light	ours (original unknown)	
+10036180	RB_ShowLightVisCachePoints	rb_light	Mac build	rb_light.cpp (mac-1.3-mp, mac-demo)
+10036420	RB_PackGridKey	rb_light	ours (original unknown)	
+10036460	RB_FindGridPoint	rb_light	ours (original unknown)	
+100364f0	RB_GetValidGridPoint	rb_light	ours (original unknown)	
+100365b0	RB_AccumulateGridColors	rb_light	ours (original unknown)	
+10036690	RB_ScaleGridColors	rb_light	ours (original unknown)	
+10036780	RB_DefaultGridColors	rb_light	ours (original unknown)	
+100367d0	RB_GetNearestGridColors	rb_light	ours (original unknown)	
+10036850	RB_GetLightingAtPoint	rb_light	Mac build	rb_light.cpp (mac-1.3-mp, mac-demo)
+10036b10	RB_SetupEntityLighting	rb_light	Mac build	rb_light.cpp (mac-1.3-mp, mac-demo)
+10036b80	RB_InterleaveLightColors	rb_light	ours (original unknown)	
+10036c10	RB_AverageLightColors	rb_light	ours (original unknown)	
+10036d00	RB_FitDirectionalLight	rb_light	ours (original unknown)	
+10037820	RB_MaterialUsesAmbientLighting	rb_light	ours (original unknown)	
+10037840	RB_SetAmbientLight	rb_light	ours (original unknown)	
+10037880	RB_DeriveAmbientEntityLights	rb_light	ours (original unknown)	
+10037960	RB_DeriveDirectionalEntityLights	rb_light	ours (original unknown)	
+10037a90	RB_DeriveEntityLights	rb_light	Mac build	rb_light.cpp (mac-1.3-mp, mac-demo)
+10037ad0	BuildGridFilename	rb_light	ours (original unknown)	
+10037b20	RB_InitLightVisHistory	rb_light	Mac build	rb_light.cpp (mac-1.3-mp, mac-demo)
+10037bf0	RB_SaveLightVisHistory	rb_light	Mac build	rb_light.cpp (mac-1.3-mp, mac-demo)
+10037c50	RB_CloseLogFile	rb_logfile	CoD4	KisakCOD rb_logfile.cpp, KisakBlack rb_logfile.cpp
+10037c70	RB_OpenLogFile	rb_logfile	CoD4	KisakCOD rb_logfile.cpp, KisakBlack rb_logfile.cpp
+10037cd0	RB_IsLogging	rb_logfile	CoD4	KisakCOD rb_logfile.cpp, KisakBlack rb_logfile.cpp
+10037cf0	RB_UpdateLogging	rb_logfile	CoD4	KisakCOD rb_logfile.cpp, KisakBlack rb_logfile.cpp
+10037d50	RB_LogPrint	rb_logfile	CoD4	KisakCOD rb_logfile.cpp, KisakBlack rb_logfile.cpp
+10037d90	RB_TechniqueName	rb_logfile	ours (original unknown)	
+10037ec0	RB_LogBlend	rb_logfile	CoD4	KisakCOD rb_logfile.cpp, KisakBlack rb_logfile.cpp
+10037f80	RB_LogBlendOp	rb_logfile	CoD4	KisakCOD rb_logfile.cpp, KisakBlack rb_logfile.cpp
+10038000	RB_LogBool	rb_logfile	CoD4	KisakCOD rb_logfile.cpp, KisakBlack rb_logfile.cpp
+10038070	RB_LogFromTable	rb_logfile	CoD4	KisakCOD rb_logfile.cpp, KisakBlack rb_logfile.cpp
+10038140	RB_LogPrintState_0	rb_logfile	CoD4	KisakCOD rb_logfile.cpp, KisakBlack rb_logfile.cpp
+10038570	RB_LogPrintState_1	rb_logfile	CoD4	KisakCOD rb_logfile.cpp, KisakBlack rb_logfile.cpp
+10038650	Vec4Add	rb_shade	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp
+10038680	Vec4Lerp	rb_shade	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp, CoD2rev com_math.h
+100386c0	RB_GetTextureImage	rb_shade	ours (original unknown)	
+100386d0	RB_GetSModelCacheVb	rb_shade	ours (original unknown)	
+100386e0	RB_GetSModelCacheVertexSize	rb_shade	ours (original unknown)	
+10038700	RB_SetCodeConstantFromVec3	rb_shade	ours (original unknown)	
+10038730	RB_CheckDynamicVbSpace	rb_shade	ours (original unknown)	
+10038750	RB_SetStateBits	rb_shade	ours (original unknown)	
+10038790	RB_SetGenTexCoords	rb_shade	ours (original unknown)	
+100387b0	RB_SetColorStageState	rb_shade	ours (original unknown)	
+10038800	RB_SetAlphaStageState	rb_shade	ours (original unknown)	
+10038850	RB_SetStreamSource	rb_shade	ours (original unknown)	
+10038890	RB_ChangePixelShader	rb_shade	ours (original unknown)	
+10038900	RB_ChangeVertexShader	rb_shade	ours (original unknown)	
+10038970	RB_ChangeVertexDeclaration	rb_shade	ours (original unknown)	
+100389f0	RB_SetFVF	rb_shade	ours (original unknown)	
+10038a70	RB_DrawIndexedPrimitive	rb_shade	ours (original unknown)	
+10038b10	RB_SetIndexData	rb_shade	Mac build	rb_shade.cpp (mac-1.3-mp, mac-demo)
+10038c20	RB_SetVertexData	rb_shade	Mac build	rb_shade.cpp (mac-1.3-mp, mac-demo)
+10038d40	RB_ApplyImageOverride	rb_shade	ours (original unknown)	
+10038d70	RB_ApplyMaterialImageOverride	rb_shade	ours (original unknown)	
+10038df0	RB_GetTextureFromCode	rb_shade	Mac build	rb_shade.cpp (mac-1.3-mp, mac-demo)
+10039050	RB_GetTextureFromMaterial	rb_shade	ours (original unknown)	
+100390b0	RB_ScaleCodeMatrix	rb_shade	ours (original unknown)	
+10039140	RB_GetCodeMatrix	rb_shade	Mac build	rb_shade.cpp (mac-1.3-mp, mac-demo)
+10039420	RB_DeriveOutdoorLookupMatrix	rb_shade	ours (original unknown)	
+100394f0	RB_GetShaderCodeConstant	rb_shade	ours (original unknown)	
+10039540	RB_GetMaterialConstant	rb_shade	ours (original unknown)	
+10039580	RB_ChangeVertexShaderConstants	rb_shade	ours (original unknown)	
+100396c0	RB_ChangePixelShaderConstants	rb_shade	ours (original unknown)	
+10039800	RB_SetVertexShaderArguments	rb_shade	ours (original unknown)	
+100398f0	RB_SetPixelShaderArguments	rb_shade	ours (original unknown)	
+10039a60	RB_ApplyStateMapRules	rb_shade	ours (original unknown)	
+10039ac0	RB_RemapStateBits	rb_shade	ours (original unknown)	
+10039b20	RB_SetupPass	rb_shade	ours (original unknown)	
+10039dc0	RB_SetSamplerFromArgument	rb_shade	ours (original unknown)	
+10039e10	RB_GetObjectiveColorDx7	rb_shade	ours (original unknown)	
+10039f80	RB_SetupPassDx7	rb_shade	ours (original unknown)	
+1003a400	RB_SetupTechniquePass	rb_shade	ours (original unknown)	
+1003a440	RB_DrawSingleTechnique	rb_shade	Mac build	rb_shade.cpp (mac-1.3-mp, mac-demo)
+1003a5d0	RB_SetEntityHwLightsDx7	rb_shade	Mac build	rb_shade.cpp (mac-1.3-mp, mac-demo)
+1003a770	RB_SetupLighting	rb_shade	Mac build	rb_shade.cpp (mac-1.3-mp, mac-demo)
+1003a9b0	RB_DrawTechnique	rb_shade	Mac build	rb_shade.cpp (mac-1.3-mp, mac-demo)
+1003aa20	RB_BeginSurface	rb_shade	Mac build	rb_shade.cpp (mac-1.3-mp, mac-demo)
+1003aac0	RB_DrawOptimizedTessSurface	rb_shade	ours (original unknown)	
+1003ac10	RB_DrawTessSurface	rb_shade	CoD4	KisakCOD rb_shade.cpp, KisakBlack rb_shade.cpp
+1003ace0	RB_IsTechniqueBlocked	rb_shade	ours (original unknown)	
+1003ad30	RB_EndSurface	rb_shade	Mac build	rb_shade.cpp (mac-1.3-mp, mac-demo)
+1003ae00	RB_CreateDynamicBuffers	rb_shade	Mac build	rb_shade.cpp (mac-1.3-mp, mac-demo)
+1003ae30	RB_CalcSunSpriteSamples	rb_sky	Mac build	rb_sky.cpp (mac-1.3-mp, mac-demo)
+1003b030	R_UpdateOverTime	rb_sky	CoD4	KisakCOD rb_sky.cpp, KisakBlack rb_corona.cpp
+1003b0a0	RB_SetTessQuadDx7	rb_sky	Mac build	rb_sky.cpp (mac-1.3-mp, mac-demo)
+1003b1a0	RB_SetTessQuad	rb_sky	Mac build	rb_sky.cpp (mac-1.3-mp, mac-demo)
+1003b330	RB_TessSunBillboardDx7	rb_sky	ours (original unknown)	
+1003b520	RB_TessSunBillboard	rb_sky	Mac build	rb_sky.cpp (mac-1.3-mp, mac-demo)
+1003b770	RB_GetSunSampleRectRelativeArea	rb_sky	CoD4	KisakCOD rb_sky.cpp, KisakBlack rb_sky.cpp
+1003b910	RB_UpdateSunVisibilityWithoutQuery	rb_sky	CoD4	KisakCOD rb_sky.cpp, KisakBlack rb_sky.cpp
+1003b9b0	RB_DrawSunQuerySprite	rb_sky	CoD4	KisakCOD rb_sky.cpp, KisakBlack rb_sky.cpp
+1003bbb0	RB_DrawSunSpriteDx7	rb_sky	ours (original unknown)	
+1003bdf0	RB_DrawSunSprite	rb_sky	CoD4	KisakCOD rb_sky.cpp
+1003c040	RB_DrawSunFlare	rb_sky	CoD4	KisakCOD rb_sky.cpp, KisakBlack rb_sky.cpp
+1003c140	RB_UpdateSunFlare	rb_sky	ours (original unknown)	
+1003c200	RB_CalcSunBlind	rb_sky	CoD4	KisakCOD rb_sky.cpp, KisakBlack rb_sky.cpp
+1003c360	RB_DrawSunSpriteForView	rb_sky	ours (original unknown)	
+1003c3c0	RB_DrawBlindAndGlare	rb_sky	CoD4	KisakCOD rb_sky.cpp, KisakBlack rb_sky.cpp
+1003c450	RB_DrawSun	rb_sky	Mac build	rb_sky.cpp (mac-1.3-mp, mac-demo)
+1003c4a0	RB_DrawSunPostEffects	rb_sky	Mac build	rb_sky.cpp (mac-1.3-mp, mac-demo)
+1003c500	VectorMA2	rb_state	CoD2rev	CoD2rev com_math.h
+1003c520	R_SetDefaultStateBits	rb_state	CoD4	KisakCOD r_state_utils.cpp, KisakBlack r_state_utils.cpp
+1003c530	RB_SetDefaultActiveStateBits	rb_state	ours (original unknown)	
+1003c540	RB_SetDefaultRefStateBits	rb_state	ours (original unknown)	
+1003c550	RB_SetInitialDx7State	rb_state	ours (original unknown)	
+1003c6f0	RB_SetInitialState	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003c7f0	RB_SetAlphaAntiAliasingState	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003c880	RB_ChangeState_0	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003d0b0	RB_ChangeState_1	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003d660	RB_DecodeTextureStageArg	rb_state	ours (original unknown)	
+1003d680	RB_ChangeTextureStageState	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003d820	RB_ChangeColorStageState	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003d860	RB_ChangeAlphaStageState	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003d8a0	RB_SetSamplerConstantDx7	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003d910	RB_ChangeGenTexCoords	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003dc90	RB_DecideDefaultSamplerState	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003dcb0	RB_SetAnisotropy	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003ddb0	RB_GetSamplerFilterModes	rb_state	ours (original unknown)	
+1003dde0	RB_SetSampler	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003e1e0	RB_UnbindImage	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003e220	RB_InitImages	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003e250	RB_SetWorldMatrixForEntity	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003e280	RB_GetActiveWorldMatrix	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003e2a0	RB_ChangedWorldMatrix	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003e400	RB_SetViewMatrix	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003e520	RB_SetViewMatrixForWDx7	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003e5a0	RB_ProjectionMatrixChanged	rb_state	ours (original unknown)	
+1003e690	RB_SetProjectionMatrix	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003e6c0	RB_SetDepthHackNearClip	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003e6e0	RB_SetShadowLookupMatrix	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003e710	RB_CopyViewParmsMatrices	rb_state	ours (original unknown)	
+1003e770	RB_SetMatricesForView	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003e8f0	RB_PushMatrixStack	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003e920	RB_PopMatrixStack	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003ea80	RB_InitSceneViewport	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003eaa0	RB_GetViewport	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003eb00	RB_UpdateViewportConstants	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003ec70	RB_SetDepthRange	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003ed10	RB_SetViewport	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003ee20	RB_UpdateViewport	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003ee90	RB_GetViewportBehavior	rb_state	ours (original unknown)	
+1003eea0	RB_SetRenderTarget	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003f090	RB_ClearPixelShader	rb_state	CoD4	KisakCOD rb_shade.cpp, KisakBlack rb_shade.cpp
+1003f0a0	RB_ClearVertexShader	rb_state	CoD4	KisakCOD rb_shade.cpp, KisakBlack rb_shade.cpp
+1003f0b0	RB_ClearFVF	rb_state	ours (original unknown)	
+1003f0c0	RB_BindWhiteImages	rb_state	ours (original unknown)	
+1003f0f0	RB_BindDefaultImages	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003f120	RB_ChangeIndices	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003f190	RB_ChangeStreamSource	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003f220	RB_ClearAllStreamSources	rb_state	Mac build	rb_state.cpp (mac-1.3-mp, mac-demo)
+1003f260	Vec2Length	rb_tess	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp, CoD2rev com_math.h
+1003f280	RB_ParticleCloudOriginsMatch	rb_tess	ours (original unknown)	
+1003f2d0	XSurfaceGetIndexBuffer	rb_tess	ours (original unknown)	
+1003f2e0	RB_GetModelSurfaceXSurface	rb_tess	ours (original unknown)	
+1003f2f0	RB_CheckOptimizedIndexOverflow	rb_tess	ours (original unknown)	
+1003f310	RB_SetWorldMatrixFromBoneAxis	rb_tess	ours (original unknown)	
+1003f390	RB_TessBad	rb_tess	Mac build	rb_tess.cpp (mac-1.3-mp, mac-demo)
+1003f3a0	RB_TessPoly	rb_tess	Mac build	rb_tess.cpp (mac-1.3-mp, mac-demo)
+1003f580	RB_AddQuadStamp	rb_tess	Mac build	rb_tess.cpp (mac-1.3-mp, mac-demo)
+1003f870	RB_AddQuadStampDx7	rb_tess	Mac build	rb_tess.cpp (mac-1.3-mp, mac-demo)
+1003fa80	RB_GetEntityAtlasCoords	rb_tess	ours (original unknown)	
+1003fb20	RB_BuildSprite	rb_tess	Mac build	rb_tess.cpp (mac-1.3-mp, mac-demo)
+1003fd10	RB_TransformPointClipW	rb_tess	ours (original unknown)	
+1003fd40	RB_TransformPointClipXY	rb_tess	ours (original unknown)	
+1003fd90	RB_ScreenRadiusToWorld	rb_tess	ours (original unknown)	
+1003fe10	RB_WorldRadiusToScreen	rb_tess	ours (original unknown)	
+1003ff10	RB_TessScreenSprite	rb_tess	ours (original unknown)	
+1003ff40	RB_TessWorldSprite	rb_tess	ours (original unknown)	
+1003ffb0	RB_TessSprite	rb_tess	ours (original unknown)	
+10040000	RB_TessOrientedQuad	rb_tess	ours (original unknown)	
+10040210	RB_TessCylinder	rb_tess	ours (original unknown)	
+10040600	RB_TessCylinderDx7	rb_tess	ours (original unknown)	
+100409e0	RB_AddLine	rb_tess	Mac build	rb_tess.cpp (mac-1.3-mp, mac-demo)
+10040d80	RB_AddLineDx7	rb_tess	Mac build	rb_tess.cpp (mac-1.3-mp, mac-demo)
+10041060	RB_TessRailCore	rb_tess	ours (original unknown)	
+10041100	RB_Vec3DirWorldToView	rb_tess	CoD4	KisakCOD rb_tess.cpp, KisakBlack rb_tess.cpp
+100411a0	RB_CreateParticleCloud2dAxis	rb_tess	CoD4	KisakCOD rb_tess.cpp, KisakBlack rb_tess.cpp
+10041250	RB_SetParticleCloudConstants	rb_tess	ours (original unknown)	
+10041390	RB_TessParticleCloud	rb_tess	Mac build	rb_tess.cpp (mac-1.3-mp, mac-demo)
+10041490	RB_TessLine	rb_tess	ours (original unknown)	
+10041510	RB_TessEntity	rb_tess	Mac build	rb_tess.cpp (mac-1.3-mp, mac-demo)
+10041580	RB_TessBackEndEntity	rb_tess	Mac build	rb_tess.cpp (mac-1.3-mp, mac-demo)
+10041590	RB_TessXModelSkinnedCached	rb_tess	ours (original unknown)	
+100416b0	RB_TessXModelSkinnedUncached	rb_tess	ours (original unknown)	
+100417e0	RB_TessXModelSkinned	rb_tess	Mac build	rb_tess.cpp (mac-1.3-mp, mac-demo)
+10041800	RB_TessXModelRigid	rb_tess	Mac build	rb_tess.cpp (mac-1.3-mp, mac-demo)
+10041940	RB_TessStaticModelCached	rb_tess	Mac build	rb_tess.cpp (mac-1.3-mp, mac-demo)
+10041a20	RB_TessTriangles	rb_tess	Mac build	rb_tess.cpp (mac-1.3-mp, mac-demo)
+10041ab0	Com_SurfaceTypeFromName	surfaceflags	Mac build	surfaceflags.cpp (mac-1.3-mp, mac-demo)
+10041b10	Com_SurfaceTypeToName	surfaceflags	Mac build	surfaceflags.cpp (mac-1.3-mp, mac-demo)
+10041b30	jpeg_CreateCompress	jcapimin	jpeg-6b	jcapimin.c
+10041c10	jpeg_destroy_compress	jcapimin	jpeg-6b	jcapimin.c
+10041c30	jpeg_abort_compress	jcapimin	jpeg-6b	jcapimin.c
+10041c70	jpeg_suppress_tables	jcapimin	jpeg-6b	jcapimin.c
+10041ce0	jpeg_finish_compress	jcapimin	jpeg-6b	jcapimin.c
+10041e20	jpeg_write_marker	jcapimin	jpeg-6b	jcapimin.c
+10041ea0	jpeg_write_m_header	jcapimin	jpeg-6b	jcapimin.c
+10041ef0	jpeg_write_m_byte	jcapimin	jpeg-6b	jcapimin.c
+10041f00	jpeg_write_tables	jcapimin	jpeg-6b	jcapimin.c
+10041f90	jpeg_start_compress	jcapistd	jpeg-6b	jcapistd.c
+10042000	jpeg_write_scanlines	jcapistd	jpeg-6b	jcapistd.c
+100420c0	jpeg_write_raw_data	jcapistd	jpeg-6b	jcapistd.c
+10042180	start_iMCU_row	jdcoefct	jpeg-6b	jdcoefct.c
+100421d0	start_pass_coef	jctrans	jpeg-6b	jctrans.c
+100422b0	compress_data	jccoefct	jpeg-6b	jccoefct.c
+10042570	compress_first_pass	jccoefct	jpeg-6b	jccoefct.c
+100427c0	compress_output	jctrans	jpeg-6b	jctrans.c
+100429d0	jinit_c_coef_controller	jccoefct	jpeg-6b	jccoefct.c
+10042af0	rgb_ycc_start	jccolor	jpeg-6b	jccolor.c
+10042bd0	rgb_ycc_convert	jccolor	jpeg-6b	jccolor.c
+10042cf0	rgb_gray_convert	jccolor	jpeg-6b	jccolor.c
+10042da0	cmyk_ycck_convert	jccolor	jpeg-6b	jccolor.c
+10042f00	grayscale_convert	jdcolor	jpeg-6b	jdcolor.c
+10042f70	null_convert	jdcolor	jpeg-6b	jdcolor.c
+10043000	null_method	jccolor	jpeg-6b	jccolor.c
+10043010	jinit_color_converter	jccolor	jpeg-6b	jccolor.c
+10043230	start_pass_fdctmgr	jcdctmgr	jpeg-6b	jcdctmgr.c
+10043530	forward_DCT	jcdctmgr	jpeg-6b	jcdctmgr.c
+10043900	forward_DCT_float	jcdctmgr	jpeg-6b	jcdctmgr.c
+10043ff0	jinit_forward_dct	jcdctmgr	jpeg-6b	jcdctmgr.c
+10044080	start_pass_huff	jchuff	jpeg-6b	jchuff.c
+10044200	jpeg_make_c_derived_tbl	jchuff	jpeg-6b	jchuff.c
+10044410	dump_buffer	jcphuff	jpeg-6b	jcphuff.c
+10044440	emit_bits	jcphuff	jpeg-6b	jcphuff.c
+10044530	flush_bits	jcphuff	jpeg-6b	jcphuff.c
+10044560	encode_one_block	jchuff	jpeg-6b	jchuff.c
+100446f0	emit_restart	jcphuff	jpeg-6b	jcphuff.c
+100447c0	encode_mcu_huff	jchuff	jpeg-6b	jchuff.c
+10044940	finish_pass_huff	jchuff	jpeg-6b	jchuff.c
+10044a10	htest_one_block	jchuff	jpeg-6b	jchuff.c
+10044b00	encode_mcu_gather	jchuff	jpeg-6b	jchuff.c
+10044bd0	jpeg_gen_optimal_table	jchuff	jpeg-6b	jchuff.c
+10044e30	finish_pass_gather	jchuff	jpeg-6b	jchuff.c
+10044f40	jinit_huff_encoder	jchuff	jpeg-6b	jchuff.c
+10044f90	jinit_compress_master	jcinit	jpeg-6b	jcinit.c
+100450a0	start_pass_main	jdmainct	jpeg-6b	jdmainct.c
+100450f0	process_data_simple_main	jdmainct	jpeg-6b	jdmainct.c
+100451a0	jinit_c_main_controller	jcmainct	jpeg-6b	jcmainct.c
+10045220	emit_byte	jcmarker	jpeg-6b	jcmarker.c
+10045260	emit_marker	jcmarker	jpeg-6b	jcmarker.c
+100452d0	emit_2bytes	jcmarker	jpeg-6b	jcmarker.c
+10045340	emit_dqt	jcmarker	jpeg-6b	jcmarker.c
+10045570	emit_dht	jcmarker	jpeg-6b	jcmarker.c
+10045730	emit_dac	jcmarker	jpeg-6b	jcmarker.c
+10045740	emit_dri	jcmarker	jpeg-6b	jcmarker.c
+10045770	emit_sof	jcmarker	jpeg-6b	jcmarker.c
+100458f0	emit_sos	jcmarker	jpeg-6b	jcmarker.c
+10045ad0	emit_jfif_app0	jcmarker	jpeg-6b	jcmarker.c
+10045cf0	emit_adobe_app14	jcmarker	jpeg-6b	jcmarker.c
+10045e60	write_marker_header	jcmarker	jpeg-6b	jcmarker.c
+10045ea0	write_marker_byte	jcmarker	jpeg-6b	jcmarker.c
+10045ee0	write_file_header	jcmarker	jpeg-6b	jcmarker.c
+10045f30	write_frame_header	jcmarker	jpeg-6b	jcmarker.c
+10046010	write_scan_header	jcmarker	jpeg-6b	jcmarker.c
+10046100	write_file_trailer	jcmarker	jpeg-6b	jcmarker.c
+10046120	write_tables_only	jcmarker	jpeg-6b	jcmarker.c
+10046200	jinit_marker_writer	jcmarker	jpeg-6b	jcmarker.c
+10046250	initial_setup	jdinput	jpeg-6b	jdinput.c
+10046420	validate_script	jcmaster	jpeg-6b	jcmaster.c
+100467f0	select_scan_parameters	jcmaster	jpeg-6b	jcmaster.c
+100468e0	per_scan_setup	jdinput	jpeg-6b	jdinput.c
+10046ab0	prepare_for_pass	jcmaster	jpeg-6b	jcmaster.c
+10046c40	pass_startup	jcmaster	jpeg-6b	jcmaster.c
+10046c70	finish_pass_master	jcmaster	jpeg-6b	jcmaster.c
+10046cf0	jinit_c_master_control	jcmaster	jpeg-6b	jcmaster.c
+10046da0	jpeg_abort	jcomapi	jpeg-6b	jcomapi.c
+10046de0	jpeg_destroy	jcomapi	jpeg-6b	jcomapi.c
+10046e00	jpeg_alloc_quant_table	jcomapi	jpeg-6b	jcomapi.c
+10046e20	jpeg_alloc_huff_table	jcomapi	jpeg-6b	jcomapi.c
+10046e40	jpeg_add_quant_table	jcparam	jpeg-6b	jcparam.c
+10047010	jpeg_set_linear_quality	jcparam	jpeg-6b	jcparam.c
+10047050	jpeg_quality_scaling	jcparam	jpeg-6b	jcparam.c
+10047090	jpeg_set_quality	jcparam	jpeg-6b	jcparam.c
+10047100	add_huff_table	jcparam	jpeg-6b	jcparam.c
+100471c0	std_huff_tables	jcparam	jpeg-6b	jcparam.c
+10047220	jpeg_set_defaults	jcparam	jpeg-6b	jcparam.c
+10047330	jpeg_default_colorspace	jcparam	jpeg-6b	jcparam.c
+100475e0	jpeg_set_colorspace	jcparam	jpeg-6b	jcparam.c
+100478d0	fill_a_scan	jcparam	jpeg-6b	jcparam.c
+10047900	fill_scans	jcparam	jpeg-6b	jcparam.c
+10047930	fill_dc_scans	jcparam	jpeg-6b	jcparam.c
+100479a0	jpeg_simple_progression	jcparam	jpeg-6b	jcparam.c
+10047c00	start_pass_phuff	jcphuff	jpeg-6b	jcphuff.c
+10047d80	dump_buffer	jcphuff	jpeg-6b	jcphuff.c
+10047dc0	emit_bits	jcphuff	jpeg-6b	jcphuff.c
+10047f00	flush_bits	jcphuff	jpeg-6b	jcphuff.c
+10047f20	emit_symbol	jcphuff	jpeg-6b	jcphuff.c
+10047f60	emit_buffered_bits	jcphuff	jpeg-6b	jcphuff.c
+10047f90	emit_eobrun	jcphuff	jpeg-6b	jcphuff.c
+10048050	emit_restart	jcphuff	jpeg-6b	jcphuff.c
+10048160	encode_mcu_DC_first	jcphuff	jpeg-6b	jcphuff.c
+100482e0	encode_mcu_AC_first	jcphuff	jpeg-6b	jcphuff.c
+100484e0	encode_mcu_DC_refine	jcphuff	jpeg-6b	jcphuff.c
+100485b0	encode_mcu_AC_refine	jcphuff	jpeg-6b	jcphuff.c
+10048840	finish_pass_phuff	jcphuff	jpeg-6b	jcphuff.c
+10048890	finish_pass_gather_phuff	jcphuff	jpeg-6b	jcphuff.c
+10048980	jinit_phuff_encoder	jcphuff	jpeg-6b	jcphuff.c
+100489c0	start_pass_prep	jcprepct	jpeg-6b	jcprepct.c
+10048a10	expand_bottom_edge	jcprepct	jpeg-6b	jcprepct.c
+10048a50	pre_process_data	jcprepct	jpeg-6b	jcprepct.c
+10048c80	pre_process_context	jcprepct	jpeg-6b	jcprepct.c
+10048ef0	create_context_buffer	jcprepct	jpeg-6b	jcprepct.c
+10049030	jinit_c_prep_controller	jcprepct	jpeg-6b	jcprepct.c
+100490e0	start_pass_downsample	jcsample	jpeg-6b	jcsample.c
+100490f0	expand_right_edge	jcsample	jpeg-6b	jcsample.c
+10049150	sep_downsample	jcsample	jpeg-6b	jcsample.c
+100491e0	int_downsample	jcsample	jpeg-6b	jcsample.c
+10049310	fullsize_downsample	jcsample	jpeg-6b	jcsample.c
+10049390	h2v1_downsample	jcsample	jpeg-6b	jcsample.c
+10049430	h2v2_downsample	jcsample	jpeg-6b	jcsample.c
+10049510	h2v2_smooth_downsample	jcsample	jpeg-6b	jcsample.c
+100497a0	fullsize_smooth_downsample	jcsample	jpeg-6b	jcsample.c
+10049920	jinit_downsampler	jcsample	jpeg-6b	jcsample.c
+10049aa0	jpeg_write_coefficients	jctrans	jpeg-6b	jctrans.c
+10049b00	jpeg_copy_critical_parameters	jctrans	jpeg-6b	jctrans.c
+10049d50	transencode_master_selection	jctrans	jpeg-6b	jctrans.c
+10049e30	start_iMCU_row	jdcoefct	jpeg-6b	jdcoefct.c
+10049e80	start_pass_coef	jctrans	jpeg-6b	jctrans.c
+10049ef0	compress_output	jctrans	jpeg-6b	jctrans.c
+1004a180	transencode_coef_controller	jctrans	jpeg-6b	jctrans.c
+1004a220	jpeg_CreateDecompress	jdapimin	jpeg-6b	jdapimin.c
+1004a360	jpeg_destroy_decompress	jdapimin	jpeg-6b	jdapimin.c
+1004a380	jpeg_abort_decompress	jdapimin	jpeg-6b	jdapimin.c
+1004a3c0	default_decompress_parms	jdapimin	jpeg-6b	jdapimin.c
+1004a550	jpeg_read_header	jdapimin	jpeg-6b	jdapimin.c
+1004a5f0	jpeg_consume_input	jdapimin	jpeg-6b	jdapimin.c
+1004a6b0	jpeg_input_complete	jdapimin	jpeg-6b	jdapimin.c
+1004a6f0	jpeg_has_multiple_scans	jdapimin	jpeg-6b	jdapimin.c
+1004a730	jpeg_finish_decompress	jdapimin	jpeg-6b	jdapimin.c
+1004a820	jpeg_start_decompress	jdapistd	jpeg-6b	jdapistd.c
+1004a920	output_pass_setup	jdapistd	jpeg-6b	jdapistd.c
+1004a9f0	jpeg_read_scanlines	jdapistd	jpeg-6b	jdapistd.c
+1004aa90	jpeg_read_raw_data	jdapistd	jpeg-6b	jdapistd.c
+1004ab40	jpeg_start_output	jdapistd	jpeg-6b	jdapistd.c
+1004aba0	jpeg_finish_output	jdapistd	jpeg-6b	jdapistd.c
+1004ac40	init_destination	jdatadst	jpeg-6b	jdatadst.c
+1004ac70	empty_output_buffer	jdatadst	jpeg-6b	jdatadst.c
+1004acc0	term_destination	jdatadst	jpeg-6b	jdatadst.c
+1004ad30	jpeg_stdio_dest	jdatadst	jpeg-6b	jdatadst.c
+1004ad70	init_source	jdatasrc	jpeg-6b	jdatasrc.c
+1004ad80	skip_input_data	jdatasrc	jpeg-6b	jdatasrc.c
+1004ada0	term_source	jdatasrc	jpeg-6b	jdatasrc.c
+1004adb0	jpeg_memory_src	jdatasrc	jpeg-6b	jdatasrc.c
+1004ae00	start_iMCU_row	jdcoefct	jpeg-6b	jdcoefct.c
+1004ae50	start_input_pass	jdinput	jpeg-6b	jdinput.c
+1004aeb0	start_output_pass	jdcoefct	jpeg-6b	jdcoefct.c
+1004af00	decompress_onepass	jdcoefct	jpeg-6b	jdcoefct.c
+1004b1b0	dummy_consume_data	jdcoefct	jpeg-6b	jdcoefct.c
+1004b1c0	consume_data	jdcoefct	jpeg-6b	jdcoefct.c
+1004b3f0	decompress_data	jdcoefct	jpeg-6b	jdcoefct.c
+1004b5a0	smoothing_ok	jdcoefct	jpeg-6b	jdcoefct.c
+1004b710	decompress_smooth_data	jdcoefct	jpeg-6b	jdcoefct.c
+1004bd60	jinit_d_coef_controller	jdcoefct	jpeg-6b	jdcoefct.c
+1004bed0	build_ycc_rgb_table	jdmerge	jpeg-6b	jdmerge.c
+1004bfa0	ycc_rgb_convert	jdcolor	jpeg-6b	jdcolor.c
+1004c0c0	null_convert	jdcolor	jpeg-6b	jdcolor.c
+1004c140	grayscale_convert	jdcolor	jpeg-6b	jdcolor.c
+1004c170	gray_rgb_convert	jdcolor	jpeg-6b	jdcolor.c
+1004c1d0	ycck_cmyk_convert	jdcolor	jpeg-6b	jdcolor.c
+1004c320	start_pass_dcolor	jdcolor	jpeg-6b	jdcolor.c
+1004c330	jinit_color_deconverter	jdcolor	jpeg-6b	jdcolor.c
+1004c500	start_pass	jddctmgr	jpeg-6b	jddctmgr.c
+1004c830	jinit_inverse_dct	jddctmgr	jpeg-6b	jddctmgr.c
+1004c8b0	start_pass_huff_decoder	jdhuff	jpeg-6b	jdhuff.c
+1004ca00	jpeg_make_d_derived_tbl	jdhuff	jpeg-6b	jdhuff.c
+1004ccd0	jpeg_fill_bit_buffer	jdhuff	jpeg-6b	jdhuff.c
+1004cdf0	jpeg_huff_decode	jdhuff	jpeg-6b	jdhuff.c
+1004ced0	process_restart	jdphuff	jpeg-6b	jdphuff.c
+1004cf50	decode_mcu	jdhuff	jpeg-6b	jdhuff.c
+1004d380	jinit_huff_decoder	jdhuff	jpeg-6b	jdhuff.c
+1004d3c0	initial_setup	jdinput	jpeg-6b	jdinput.c
+1004d5d0	per_scan_setup	jdinput	jpeg-6b	jdinput.c
+1004d770	latch_quant_tables	jdinput	jpeg-6b	jdinput.c
+1004d820	start_input_pass	jdinput	jpeg-6b	jdinput.c
+1004d860	finish_input_pass	jdinput	jpeg-6b	jdinput.c
+1004d880	consume_markers	jdinput	jpeg-6b	jdinput.c
+1004d940	reset_input_controller	jdinput	jpeg-6b	jdinput.c
+1004d980	jinit_input_controller	jdinput	jpeg-6b	jdinput.c
+1004d9c0	alloc_funny_pointers	jdmainct	jpeg-6b	jdmainct.c
+1004da70	make_funny_pointers	jdmainct	jpeg-6b	jdmainct.c
+1004dbc0	set_wraparound_pointers	jdmainct	jpeg-6b	jdmainct.c
+1004dca0	set_bottom_pointers	jdmainct	jpeg-6b	jdmainct.c
+1004dd40	start_pass_main	jdmainct	jpeg-6b	jdmainct.c
+1004ddc0	process_data_simple_main	jdmainct	jpeg-6b	jdmainct.c
+1004de30	process_data_context_main	jdmainct	jpeg-6b	jdmainct.c
+1004df70	process_data_crank_post	jdmainct	jpeg-6b	jdmainct.c
+1004dfa0	jinit_d_main_controller	jdmainct	jpeg-6b	jdmainct.c
+1004e070	get_soi	jdmarker	jpeg-6b	jdmarker.c
+1004e120	get_sof	jdmarker	jpeg-6b	jdmarker.c
+1004e430	get_sos	jdmarker	jpeg-6b	jdmarker.c
+1004e730	get_dht	jdmarker	jpeg-6b	jdmarker.c
+1004ea50	get_dqt	jdmarker	jpeg-6b	jdmarker.c
+1004ecc0	get_dri	jdmarker	jpeg-6b	jdmarker.c
+1004eda0	examine_app0	jdmarker	jpeg-6b	jdmarker.c
+1004eff0	examine_app14	jdmarker	jpeg-6b	jdmarker.c
+1004f0a0	get_interesting_appn	jdmarker	jpeg-6b	jdmarker.c
+1004f1f0	save_marker	jdmarker	jpeg-6b	jdmarker.c
+1004f460	skip_variable	jdmarker	jpeg-6b	jdmarker.c
+1004f500	next_marker	jdmarker	jpeg-6b	jdmarker.c
+1004f600	first_marker	jdmarker	jpeg-6b	jdmarker.c
+1004f6a0	read_markers	jdmarker	jpeg-6b	jdmarker.c
+1004fa20	read_restart_marker	jdmarker	jpeg-6b	jdmarker.c
+1004fab0	jpeg_resync_to_restart	jdmarker	jpeg-6b	jdmarker.c
+1004fbb0	reset_marker_reader	jdmarker	jpeg-6b	jdmarker.c
+1004fbe0	jinit_marker_reader	jdmarker	jpeg-6b	jdmarker.c
+1004fc70	jpeg_save_markers	jdmarker	jpeg-6b	jdmarker.c
+1004fd40	jpeg_set_marker_processor	jdmarker	jpeg-6b	jdmarker.c
+1004fd80	use_merged_upsample	jdmaster	jpeg-6b	jdmaster.c
+1004fe00	jpeg_calc_output_dimensions	jdmaster	jpeg-6b	jdmaster.c
+10050030	prepare_range_limit_table	jdmaster	jpeg-6b	jdmaster.c
+100500b0	master_selection	jdmaster	jpeg-6b	jdmaster.c
+10050270	prepare_for_output_pass	jdmaster	jpeg-6b	jdmaster.c
+100503d0	finish_output_pass	jdmaster	jpeg-6b	jdmaster.c
+10050400	jpeg_new_colormap	jdmaster	jpeg-6b	jdmaster.c
+10050470	jinit_master_decompress	jdmaster	jpeg-6b	jdmaster.c
+100504a0	build_ycc_rgb_table	jdmerge	jpeg-6b	jdmerge.c
+10050570	start_pass_merged_upsample	jdmerge	jpeg-6b	jdmerge.c
+10050590	merged_2v_upsample	jdmerge	jpeg-6b	jdmerge.c
+10050660	merged_1v_upsample	jdmerge	jpeg-6b	jdmerge.c
+100506a0	h2v1_merged_upsample	jdmerge	jpeg-6b	jdmerge.c
+100507f0	h2v2_merged_upsample	jdmerge	jpeg-6b	jdmerge.c
+10050a20	jinit_merged_upsampler	jdmerge	jpeg-6b	jdmerge.c
+10050aa0	start_pass_phuff_decoder	jdphuff	jpeg-6b	jdphuff.c
+10050d10	process_restart	jdphuff	jpeg-6b	jdphuff.c
+10050da0	decode_mcu_DC_first	jdphuff	jpeg-6b	jdphuff.c
+10050ff0	decode_mcu_AC_first	jdphuff	jpeg-6b	jdphuff.c
+10051230	decode_mcu_DC_refine	jdphuff	jpeg-6b	jdphuff.c
+10051320	decode_mcu_AC_refine	jdphuff	jpeg-6b	jdphuff.c
+10051740	jinit_phuff_decoder	jdphuff	jpeg-6b	jdphuff.c
+100517b0	start_pass_dpost	jdpostct	jpeg-6b	jdpostct.c
+100518b0	post_process_1pass	jdpostct	jpeg-6b	jdpostct.c
+10051930	post_process_prepass	jdpostct	jpeg-6b	jdpostct.c
+100519d0	post_process_2pass	jdpostct	jpeg-6b	jdpostct.c
+10051a70	jinit_d_post_controller	jdpostct	jpeg-6b	jdpostct.c
+10051b00	start_pass_upsample	jdsample	jpeg-6b	jdsample.c
+10051b20	sep_upsample	jdsample	jpeg-6b	jdsample.c
+10051c00	fullsize_upsample	jdsample	jpeg-6b	jdsample.c
+10051c10	noop_upsample	jdsample	jpeg-6b	jdsample.c
+10051c20	int_upsample	jdsample	jpeg-6b	jdsample.c
+10051d60	h2v1_upsample	jdsample	jpeg-6b	jdsample.c
+10051dc0	h2v2_upsample	jdsample	jpeg-6b	jdsample.c
+10051e40	h2v1_fancy_upsample	jdsample	jpeg-6b	jdsample.c
+10051f00	h2v2_fancy_upsample	jdsample	jpeg-6b	jdsample.c
+10052030	jinit_upsampler	jdsample	jpeg-6b	jdsample.c
+10052230	jpeg_read_coefficients	jdtrans	jpeg-6b	jdtrans.c
+100522f0	transdecode_master_selection	jdtrans	jpeg-6b	jdtrans.c
+100523b0	error_exit	jerror	jpeg-6b	jerror.c
+100523f0	output_message	jerror	jpeg-6b	jerror.c
+10052430	emit_message	jerror	jpeg-6b	jerror.c
+10052470	format_message	jerror	jpeg-6b	jerror.c
+10052520	reset_error_mgr	jerror	jpeg-6b	jerror.c
+10052540	jpeg_std_error	jerror	jpeg-6b	jerror.c
+100525a0	jpeg_fdct_float	jfdctflt	jpeg-6b	jfdctflt.c
+100536e0	jpeg_fdct_ifast	jfdctfst	jpeg-6b	jfdctfst.c
+100538f0	jpeg_fdct_islow	jfdctint	jpeg-6b	jfdctint.c
+10053c20	jpeg_idct_float	jidctflt	jpeg-6b	jidctflt.c
+10054050	jpeg_idct_ifast	jidctfst	jpeg-6b	jidctfst.c
+10054440	jpeg_idct_islow	jidctint	jpeg-6b	jidctint.c
+10054970	jpeg_idct_4x4	jidctred	jpeg-6b	jidctred.c
+10054c90	jpeg_idct_2x2	jidctred	jpeg-6b	jidctred.c
+10055100	jpeg_idct_1x1	jidctred	jpeg-6b	jidctred.c
+10055140	out_of_memory	jmemmgr	jpeg-6b	jmemmgr.c
+10055160	alloc_small	jmemmgr	jpeg-6b	jmemmgr.c
+100552b0	alloc_large	jmemmgr	jpeg-6b	jmemmgr.c
+10055370	alloc_sarray	jmemmgr	jpeg-6b	jmemmgr.c
+10055420	alloc_barray	jmemmgr	jpeg-6b	jmemmgr.c
+100554d0	request_virt_sarray	jmemmgr	jpeg-6b	jmemmgr.c
+10055540	request_virt_barray	jmemmgr	jpeg-6b	jmemmgr.c
+100555b0	realize_virt_arrays	jmemmgr	jpeg-6b	jmemmgr.c
+10055720	do_sarray_io	jmemmgr	jpeg-6b	jmemmgr.c
+100557c0	do_barray_io	jmemmgr	jpeg-6b	jmemmgr.c
+10055860	access_virt_sarray	jmemmgr	jpeg-6b	jmemmgr.c
+100559b0	access_virt_barray	jmemmgr	jpeg-6b	jmemmgr.c
+10055b10	free_pool	jmemmgr	jpeg-6b	jmemmgr.c
+10055c20	self_destruct	jmemmgr	jpeg-6b	jmemmgr.c
+10055c60	jinit_memory_mgr	jmemmgr	jpeg-6b	jmemmgr.c
+10055d00	jpeg_get_small	jmemnobs	jpeg-6b	jmemnobs.c
+10055d10	jpeg_free_small	jmemnobs	jpeg-6b	jmemnobs.c
+10055d20	jpeg_get_large	jmemnobs	jpeg-6b	jmemnobs.c
+10055d30	jpeg_free_large	jmemnobs	jpeg-6b	jmemnobs.c
+10055d40	jpeg_mem_available	jmemnobs	jpeg-6b	jmemnobs.c
+10055d50	jpeg_open_backing_store	jmemnobs	jpeg-6b	jmemnobs.c
+10055d60	jpeg_mem_init	jmemnobs	jpeg-6b	jmemnobs.c
+10055d70	jpeg_mem_term	jmemnobs	jpeg-6b	jmemnobs.c
+10055d80	select_ncolors	jquant1	jpeg-6b	jquant1.c
+10055e70	output_value	jquant1	jpeg-6b	jquant1.c
+10055e90	largest_input_value	jquant1	jpeg-6b	jquant1.c
+10055eb0	create_colormap	jquant1	jpeg-6b	jquant1.c
+10056030	create_colorindex	jquant1	jpeg-6b	jquant1.c
+100561a0	make_odither_array	jquant1	jpeg-6b	jquant1.c
+10056220	create_odither_tables	jquant1	jpeg-6b	jquant1.c
+10056270	color_quantize	jquant1	jpeg-6b	jquant1.c
+10056320	color_quantize3	jquant1	jpeg-6b	jquant1.c
+100563e0	quantize_ord_dither	jquant1	jpeg-6b	jquant1.c
+10056500	quantize3_ord_dither	jquant1	jpeg-6b	jquant1.c
+10056620	quantize_fs_dither	jquant1	jpeg-6b	jquant1.c
+100567e0	alloc_fs_workspace	jquant1	jpeg-6b	jquant1.c
+10056820	start_pass_1_quant	jquant1	jpeg-6b	jquant1.c
+10056910	finish_pass_1_quant	jquant1	jpeg-6b	jquant1.c
+10056920	new_color_map_1_quant	jquant1	jpeg-6b	jquant1.c
+10056940	jinit_1pass_quantizer	jquant1	jpeg-6b	jquant1.c
+100569e0	prescan_quantize	jquant2	jpeg-6b	jquant2.c
+10056a60	find_biggest_color_pop	jquant2	jpeg-6b	jquant2.c
+10056a90	find_biggest_volume	jquant2	jpeg-6b	jquant2.c
+10056ac0	update_box	jquant2	jpeg-6b	jquant2.c
+10056eb0	median_cut	jquant2	jpeg-6b	jquant2.c
+10057020	compute_color	jquant2	jpeg-6b	jquant2.c
+100571a0	select_colors	jquant2	jpeg-6b	jquant2.c
+10057230	find_nearby_colors	jquant2	jpeg-6b	jquant2.c
+10057400	find_best_colors	jquant2	jpeg-6b	jquant2.c
+10057580	fill_inverse_cmap	jquant2	jpeg-6b	jquant2.c
+100576a0	pass2_no_dither	jquant2	jpeg-6b	jquant2.c
+10057770	pass2_fs_dither	jquant2	jpeg-6b	jquant2.c
+10057a50	init_error_limit	jquant2	jpeg-6b	jquant2.c
+10057af0	finish_pass1	jquant2	jpeg-6b	jquant2.c
+10057b20	finish_pass2	jquant2	jpeg-6b	jquant2.c
+10057b30	start_pass_2_quant	jquant2	jpeg-6b	jquant2.c
+10057c50	new_color_map_2_quant	jquant2	jpeg-6b	jquant2.c
+10057c60	jinit_2pass_quantizer	jquant2	jpeg-6b	jquant2.c
+10057d90	jdiv_round_up	jutils	jpeg-6b	jutils.c
+10057da0	jround_up	jutils	jpeg-6b	jutils.c
+10057db0	jcopy_sample_rows	jutils	jpeg-6b	jutils.c
+10057df0	jcopy_block_row	jutils	jpeg-6b	jutils.c
+10057e10	jzero_far	jutils	jpeg-6b	jutils.c
+10057e30	Com_SwapHullPoints	com_convexhull	CoD4	KisakCOD com_convexhull.cpp, KisakBlack com_convexhull.cpp
+10057e60	Com_InitialHull	com_convexhull	CoD4	KisakCOD com_convexhull.cpp, KisakBlack com_convexhull.cpp
+100580f0	Com_AddPointToHull	com_convexhull	CoD4	KisakCOD com_convexhull.cpp, KisakBlack com_convexhull.cpp
+10058120	Com_RecursivelyGrowHull	com_convexhull	Mac build	com_convexhull.cpp (mac-1.3-mp, mac-demo)
+10058330	Com_GrowInitialHull	com_convexhull	CoD4	KisakCOD com_convexhull.cpp, KisakBlack com_convexhull.cpp
+10058600	Com_ConvexHull	com_convexhull	Mac build	com_convexhull.cpp (mac-1.3-mp, mac-demo)
+10058620	floor	com_math	Black Ops	KisakBlack s_floor.c, Quake III bg_lib.c
+10058640	I_fclamp	com_math	Black Ops	KisakBlack snd_dsp.cpp, CoD2rev com_math.h
+10058680	SinCos	com_math	ours (original unknown)	
+100586a0	Vector2Clear	com_math	CoD2rev	CoD2rev com_math.h
+100586b0	Vector2Subtract	com_math	CoD2rev	CoD2rev com_math.h
+100586c0	VectorCompare	com_math	CoD2rev	CoD2rev com_math.h, Quake III l_math.c
+10058700	Vec4LengthSq	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp, CoD2rev com_math.h
+10058730	MatrixTransformVectorQuatTrans	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+100587a0	randomf	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+100587c0	crandom	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+100587f0	GaussianRandom	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+100588c0	PointInCircleFromUniformDeviates	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp, CoD2rev com_math.cpp
+10058930	PointOnSphereFromUniformDeviates	com_math	CoD2rev	CoD2rev com_math.cpp
+100589c0	PointOnHemisphereFromUniformDeviates	com_math	CoD2rev	CoD2rev com_math.cpp
+10058a40	SpiralPointsInCircle	com_math	ours (original unknown)	
+10058b00	SpiralPointsOnHemisphere	com_math	ours (original unknown)	
+10058bf0	SpiralPointsOnSphere	com_math	ours (original unknown)	
+10058cf0	LinearTrack	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp, CoD2rev com_math.cpp
+10058d70	LinearTrackAngle	com_math	Mac build	com_math.cpp (mac-demo)
+10058e20	DiffTrack	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10058e90	DiffTrackAngle	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10058f40	GraphGetValueFromFraction	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10058fa0	Q_log2	com_math	CoD2rev	CoD2rev com_math.cpp, Quake III q_math.c
+10058fb0	Q_acos	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10059000	ClampChar	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10059010	ClampShort	com_math	Black Ops	KisakBlack com_math.cpp, CoD2rev com_math.cpp, Quake III q_math.c
+10059030	DirToByte	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+100590a0	ByteToDir	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+100590e0	VecNCompareCustomEpsilon	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10059140	Vec3Distance	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10059190	Vec3DistanceSq	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+100591d0	DistSqToSegment	com_math	ours (original unknown)	
+100592c0	Vec2Distance	com_math	Mac build	com_math.cpp (mac-demo)
+10059300	Vec2DistanceSq	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10059330	Vec3Cross	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10059360	Vec3MajorAxis	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+100593d0	Vec3ProjectionCoords	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp, CoD2rev com_math.cpp
+100594d0	Vec3Normalize	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10059560	Vec2Normalize	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+100595d0	Vec4Normalize	com_math	CoD4	KisakCOD com_math_anglevectors.cpp, KisakBlack com_math.cpp, CoD2rev com_math.cpp
+10059670	Vec3NormalizeTo	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10059700	Vec2NormalizeTo	com_math	Mac build	com_math.cpp (mac-demo)
+10059780	Vec3PackUnitVec	com_math	CoD4	KisakCOD com_pack.cpp, KisakBlack com_pack.cpp
+10059810	Vec3UnpackUnitVec	com_math	CoD4	KisakCOD com_pack.cpp, KisakBlack com_pack.cpp
+10059870	Vec3MaxComponent	com_math	ours (original unknown)	
+100598b0	MatrixTransformVectorRows	com_math	ours (original unknown)	
+10059900	Vec3RotateTranspose	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10059950	RotatePointAroundVector	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10059b60	AxisFromForwardYaw	com_math	ours (original unknown)	
+10059bf0	MakeNormalVectors	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10059c90	vectoyaw	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10059d20	vectosignedyaw	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10059d90	vectopitch	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+10059e70	vectosignedpitch	com_math	Mac build	com_math.cpp (mac-demo)
+10059f30	vectoangles	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005a090	vectosignedangles	com_math	Mac build	com_math.cpp (mac-demo)
+1005a1a0	AngleVectors	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005a300	YawVectors	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005a370	PerpendicularVector	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005a420	PlaneNormalFromPoints	com_math	ours (original unknown)	
+1005a4d0	ProjectPointOntoVector	com_math	CoD4	KisakCOD com_math.cpp
+1005a5b0	PointToLineDistSq	com_math	Black Ops	KisakBlack com_math.cpp
+1005a690	PointToBoxDistSq	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005a770	AxisClear	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp, CoD2rev com_math.cpp, Quake III l_math.c
+1005a7a0	MatrixIdentity44	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005a7c0	MatrixSet44	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005a850	MatrixMultiply	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005a930	MatrixMultiplyInPlace	com_math	ours (original unknown)	
+1005aa40	MatrixMultiply34	com_math	ours (original unknown)	
+1005ab70	MatrixMultiply43	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005aca0	MatrixMultiply44	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005aeb0	MatrixTranspose	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005aef0	MatrixTranspose44	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005af50	MatrixInverse	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005b060	MatrixInverseOrthogonal43	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005b120	MatrixInverse44	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005b710	MatrixTransformVector	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005b760	MatrixTransformVector44	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005b7e0	MatrixTransposeTransformVector	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005b830	MatrixTransformVector43	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005b880	MatrixTransposeTransformVector43	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005b900	MatrixTransformVector43Equals	com_math	Black Ops	KisakBlack com_math.cpp, CoD2rev com_math.cpp
+1005b970	VectorAngleMultiply	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005b9e0	QuatMultiply	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005ba60	QuatInverse	com_math	Mac build	com_math.cpp (mac-demo)
+1005ba80	QuatToAxis	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005bbe0	QuatAxisLengthSq	com_math	ours (original unknown)	
+1005bc90	SinSquaredDeg	com_math	ours (original unknown)	
+1005bcc0	QuatDiffAxisLengthSq	com_math	ours (original unknown)	
+1005bd00	RotationToYaw	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005bd70	PitchToQuat	com_math	Mac build	com_math.cpp (mac-demo)
+1005bdc0	QuatFromYaw	com_math	ours (original unknown)	
+1005be10	RollToQuat	com_math	Mac build	com_math.cpp (mac-demo)
+1005be50	AngleAxisToQuat	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005beb0	MatrixRotationX	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack SDL_d3dmath.c, CoD2rev com_math.cpp
+1005bf20	MatrixRotationY	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack SDL_d3dmath.c, CoD2rev com_math.cpp
+1005bf90	MatrixRotationZ	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack SDL_d3dmath.c, CoD2rev com_math.cpp
+1005c000	InfinitePerspectiveMatrix	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c080	OrthographicMatrix	com_math	Mac build	com_math.cpp (mac-demo)
+1005c0d0	MatrixForViewer	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c190	ColorBytesFromRGB	com_math	ours (original unknown)	
+1005c1e0	ColorBytesFromRGBA	com_math	ours (original unknown)	
+1005c240	ColorNormalize	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c2b0	AngleMod	com_math	Mac build	com_math.cpp (mac-1.3-mp)
+1005c2e0	LerpAngle	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c350	AngleSubtract	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c3d0	AnglesSubtract	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c410	AngleNormalize360	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c440	AngleNormalize180	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c4a0	AngleNormalize360Accurate	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c520	AngleNormalize180Accurate	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c5a0	AngleDelta	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c5c0	RadiusFromBounds	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c6e0	RadiusFromBounds2D	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c7a0	ExtendBounds	com_math	Mac build	com_math.cpp (mac-demo)
+1005c810	ExpandBoundsToWidth	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c890	ShrinkBoundsToHeight	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c920	ClearBounds	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c940	ClearBounds2D	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp
+1005c960	AddPointToBounds	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005c9d0	AddPointToBounds2D	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp, CoD2rev com_math.cpp
+1005ca20	PointInBounds	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp
+1005ca80	PointInBounds2D	com_math	Black Ops	KisakBlack com_math.cpp
+1005cac0	BoundsOverlap	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp
+1005cb20	BoundsOverlap2D	com_math	ours (original unknown)	
+1005cb60	BoundsOverlapEpsilon	com_math	ours (original unknown)	
+1005cbd0	BoundsOverlapEpsilon2D	com_math	ours (original unknown)	
+1005cc20	ExpandBounds	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005cc90	ExpandBounds2D	com_math	Black Ops	KisakBlack com_math.cpp
+1005cce0	GetRotatedBounds	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005cd90	TransformBoundsExpand	com_math	ours (original unknown)	
+1005cdc0	AxisIdentity	com_math	ours (original unknown)	
+1005cdf0	AxisCopy	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005ce30	AxisTranspose	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp
+1005ce70	AxisTransformVector	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005ced0	AnglesToAxis	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005cf20	YawToAxis	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005cf70	AxisToAngles	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005d0b0	AxisToSignedAngles	com_math	Mac build	com_math.cpp (mac-demo)
+1005d1f0	IntersectPlanes	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp
+1005d380	SnapPointToIntersectingPlanes	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp
+1005d600	SnapPointToPlanes	com_math	ours (original unknown)	
+1005dc20	WindingContainsCoplanarPoint	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005dd10	PlaneFromPoints	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp, Quake III map.c
+1005ddd0	ProjectPointOnPlane	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005de10	SetPlaneSignbits	com_math	CoD4	KisakCOD com_math.cpp, KisakBlack com_math.cpp, Quake III q_math.c
+1005de50	BoxOnPlaneSide	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005e090	IsPosInsideArc	com_math	Mac build	com_math.cpp (mac-demo)
+1005e180	BoxDistSqrdExceeds	com_math	Mac build	com_math.cpp (mac-1.3-mp)
+1005e2f0	Q_round	com_math	ours (original unknown)	
+1005e320	Vec3ScaleToUnitMax	com_math	ours (original unknown)	
+1005e3b0	VectorRotate	com_math	Quake III	Quake III q_math.c
+1005e4d0	VectorRotateAroundOrigin	com_math	ours (original unknown)	
+1005e520	SphericalToCartesian	com_math	ours (original unknown)	
+1005e5a0	PitchForYawOnNormal	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005e640	Rand_Init	com_math	Mac build	com_math.cpp (mac-1.3-mp)
+1005e650	flrand	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005e6a0	irand	com_math	Mac build	com_math.cpp (mac-1.3-mp, mac-demo)
+1005e6d0	TransformVectorByAnimMat	com_math	ours (original unknown)	
+1005e6e0	ConvertMatToQuat	com_math	Mac build	com_math.cpp (mac-demo)
+1005e910	SinCosDegrees	com_math	ours (original unknown)	
+1005e9c0	SnapFloatBits	com_math	ours (original unknown)	
+1005ea00	SnapFloatToGrid	com_math	ours (original unknown)	
+1005eaa0	I_strlen	com_shared	ours (original unknown)	
+1005eab0	Com_StringContains	com_shared	CoD2rev	CoD2rev com_shared.cpp, Quake III common.c
+1005eb10	Com_Filter	com_shared	Mac build	com_shared.cpp (mac-1.3-mp, mac-demo)
+1005ed50	Com_FilterPath	com_shared	Mac build	com_shared.cpp (mac-1.3-mp, mac-demo)
+1005ede0	Com_HashKey	com_shared	Mac build	com_shared.cpp (mac-1.3-mp)
+1005ee20	Com_RealTime	com_shared	Mac build	com_shared.cpp (mac-1.3-mp, mac-demo)
+1005ee80	_copyDWord	com_shared	CoD4	KisakCOD engine_stubs.cpp, KisakBlack com_shared.cpp, Quake III common.c
+1005ef10	Com_Memcpy	com_shared	Mac build	com_shared.cpp (mac-1.3-mp, mac-demo)
+1005f040	Com_Memset	com_shared	Mac build	com_shared.cpp (mac-1.3-mp, mac-demo)
+1005f0f0	Com_Memcmp	com_shared	CoD4	KisakCOD common.cpp, Quake III common.c
+1005f190	Com_Prefetch	com_shared	CoD4	KisakCOD com_shared.cpp, Quake III common.c
+1005f1d0	FFT_Init	fft	Mac build	fft.cpp (mac-1.3-mp, mac-demo)
+1005f280	FFT	fft	Mac build	fft.cpp (mac-1.3-mp, mac-demo)
+1005f4a0	Com_GetParseThreadInfo	q_parse	CoD4	KisakCOD q_parse.cpp, KisakBlack q_parse.cpp, CoD2rev q_parse.cpp
+1005f4b0	Com_InitParseInfo	q_parse	CoD4	KisakCOD q_parse.cpp, KisakBlack q_parse.cpp, CoD2rev q_parse.cpp
+1005f500	Com_BeginParseSession	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+1005f5e0	Com_EndParseSession	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+1005f600	Com_ResetParseSessions	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+1005f610	Com_SetSpaceDelimited	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+1005f630	Com_SetKeepStringQuotes	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+1005f650	Com_SetCSV	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+1005f670	Com_SetParseNegativeNumbers	q_parse	CoD4	KisakCOD q_parse.cpp, KisakBlack q_parse.cpp
+1005f690	Com_GetCurrentParseLine	q_parse	Mac build	q_parse.cpp (mac-1.3-mp)
+1005f6b0	Com_SetScriptErrorPrefix	q_parse	Black Ops	KisakBlack q_parse.cpp, CoD2rev q_parse.cpp
+1005f6d0	Com_SetScriptWarningPrefix	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+1005f6f0	Com_ScriptErrorDrop	q_parse	CoD4	KisakCOD q_parse.cpp, KisakBlack q_parse.cpp
+1005f790	Com_ScriptWarning	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+1005f830	Com_UngetToken	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+1005f890	Com_ParseSetMark	q_parse	Mac build	q_parse.cpp (mac-1.3-mp)
+1005f8d0	Com_ParseReturnToMark	q_parse	Mac build	q_parse.cpp (mac-1.3-mp)
+1005f910	SkipWhitespace	q_parse	CoD4	KisakCOD q_parse.cpp, KisakBlack q_parse.cpp, CoD2rev q_parse.cpp, Quake III q_shared.c
+1005f960	Com_Compress	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+1005f9f0	Com_GetLastTokenPos	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+1005fa00	Com_ParseCSV	q_parse	CoD4	KisakCOD q_parse.cpp, KisakBlack q_parse.cpp, CoD2rev q_parse.cpp
+1005fad0	Com_ParseExt	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+1005fe90	Com_Parse	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+1005fee0	Com_ParseOnLine	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+1005ff30	Com_MatchToken	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+1005fff0	Com_SkipBracedSection	q_parse	CoD4	KisakCOD q_parse.cpp, KisakBlack q_parse.cpp, CoD2rev q_parse.cpp, Quake III q_parse.cpp
+10060080	Com_SkipRestOfLine	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+100600c0	Com_GetArgCountOnLine	q_parse	Mac build	q_parse.cpp (mac-1.3-mp)
+100601a0	Com_ParseRestOfLine	q_parse	Black Ops	KisakBlack q_parse.cpp, CoD2rev q_parse.cpp, Quake III q_parse.cpp
+100602c0	Com_ParseFloat	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+10060310	Com_ParseFloatOnLine	q_parse	CoD4	KisakCOD q_parse.cpp, KisakBlack q_parse.cpp
+10060370	Com_ParseInt	q_parse	Mac build	q_parse.cpp (mac-1.3-mp, mac-demo)
+100603c0	Com_ParseIntOnLine	q_parse	ours (original unknown)	
+10060420	Com_Parse1DMatrix	q_parse	CoD4	KisakCOD q_parse.cpp, KisakBlack q_parse.cpp, Quake III q_parse.cpp
+10060500	Com_Parse2DMatrix	q_parse	Quake III	Quake III q_parse.cpp
+100605b0	Com_Parse3DMatrix	q_parse	Quake III	Quake III q_parse.cpp
+10060670	ColorIndex	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060680	Com_SkipPath	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+100606a0	Com_AssembleFilepath	q_shared	CoD4	KisakCOD q_shared.cpp, CoD2rev q_shared.cpp
+10060760	Com_GetExtensionSubString	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060790	Com_StripExtension	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+100607e0	Com_StripFilename	q_shared	CoD2rev	CoD2rev q_shared.cpp
+10060820	Com_DefaultExtension	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060890	BigShort	q_shared	CoD4	KisakCOD q_shared.h, KisakBlack q_shared.h, CoD2rev q_shared.cpp, Quake III l_cmd.c
+100608a0	BigLong	q_shared	CoD4	KisakCOD q_shared.h, KisakBlack q_shared.h, CoD2rev q_shared.cpp, Quake III l_cmd.c
+100608b0	LittleLong64	q_shared	Black Ops	KisakBlack q_shared.cpp, CoD2rev q_shared.cpp, Quake III q_shared.c
+100608d0	LittleShortRuntime	q_shared	ours (original unknown)	
+100608e0	LittleLongRuntime	q_shared	ours (original unknown)	
+100608f0	LittleFloatRead	q_shared	Mac build	q_shared.cpp (mac-demo)
+10060900	LittleFloatWrite	q_shared	Mac build	q_shared.cpp (mac-demo)
+10060910	ShortSwap	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060930	ShortNoSwap	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060940	LongSwap	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060970	LongNoSwap	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060980	Long64Swap	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060a80	Long64NoSwap	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060a90	FloatReadSwap	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060ac0	FloatReadNoSwap	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060ad0	FloatWriteSwap	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060b00	FloatWriteNoSwap	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060b10	Swap_InitLittleEndian	q_shared	CoD4	KisakCOD q_shared.cpp, KisakBlack q_shared.cpp
+10060b60	Swap_InitBigEndian	q_shared	CoD4	KisakCOD q_shared.cpp, KisakBlack q_shared.cpp
+10060bb0	Swap_Init	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060c60	I_isprint	q_shared	CoD2rev	CoD2rev q_shared.cpp
+10060c80	I_islower	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060ca0	I_isupper	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060cc0	I_isalpha	q_shared	CoD4	KisakCOD q_shared.cpp, KisakBlack q_shared.cpp, CoD2rev q_shared.cpp
+10060ce0	I_isdigit	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060d00	I_isalnum	q_shared	CoD4	KisakCOD q_shared.cpp, KisakBlack q_shared.cpp, CoD2rev q_shared.cpp
+10060d30	I_isforfilename	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060d70	I_strncpyz	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060d90	I_strnicmp	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060df0	I_strncmp	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060e30	I_stricmp	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060e50	I_strcmp	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060e90	I_stricmpwild	q_shared	CoD4	KisakCOD q_shared.cpp, KisakBlack q_shared.cpp
+10060f10	I_strlwr	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060f40	I_strupr	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060f70	I_strncat	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10060fc0	I_DrawStrlen	q_shared	Mac build	q_shared.cpp (mac-1.3-mp)
+10060ff0	I_CleanStr	q_shared	Mac build	q_shared.cpp (mac-1.3-mp)
+10061040	I_CleanChar	q_shared	Mac build	q_shared.cpp (mac-1.3-mp)
+10061050	Com_sprintf	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10061070	CanKeepStringPointer	q_shared	CoD4	KisakCOD q_shared.cpp, KisakBlack q_shared.cpp
+100610b0	va	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10061120	Com_WideToNarrow	q_shared	ours (original unknown)	
+10061150	Info_ValueForKey	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10061250	Info_NextPair	q_shared	Mac build	q_shared.cpp (mac-1.3-mp)
+100612a0	Info_RemoveKey	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+100613a0	Info_RemoveKey_Big	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+100614a0	Info_Validate	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+100614d0	Info_SetValueForKey	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+100616a0	Info_SetValueForKey_Big	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10061880	ParseConfigStringToStruct	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10061a00	GetLeanFraction	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10061a20	UnGetLeanFraction	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10061a40	AddLeanToPosition	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10061bb0	OrientationPosToWorldPos	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10061c00	OrientationDirToWorldDir	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10061c50	OrientationPlaneToWorld	q_shared	ours (original unknown)	
+10061cc0	OrientationPosFromWorldPos	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10061d10	OrientationDirFromWorldDir	q_shared	Mac build	q_shared.cpp (mac-1.3-mp, mac-demo)
+10061d60	OrientationConcatenate	q_shared	CoD4	KisakCOD engine_stubs.cpp, KisakBlack q_shared.cpp
+10061ea0	OrientationPlaneToLocal	q_shared	ours (original unknown)	
+10061f10	ScaledOrientationPosToWorld	q_shared	ours (original unknown)	
+10061f70	ScaledOrientationPlaneToWorld	q_shared	ours (original unknown)	
+10061fe0	ScaledOrientationPosToLocal	q_shared	ours (original unknown)	
+10062050	ScaledOrientationPlaneToLocal	q_shared	ours (original unknown)	
+100620c0	Com_Printf	common	Mac build	common.cpp (mac-1.3-mp, mac-demo)
+10062110	Com_Error	common	Mac build	common.cpp (mac-1.3-mp, mac-demo)
+10062160	FS_FOpenFileRead	common	Mac build	com_files.cpp (mac-1.3-mp, mac-demo)
+10062170	FS_Read	common	Mac build	com_files.cpp (mac-1.3-mp, mac-demo)
+10062180	FS_ReadFile	common	Mac build	com_files.cpp (mac-1.3-mp, mac-demo)
+10062190	FS_WriteFile	common	Mac build	com_files.cpp (mac-1.3-mp, mac-demo)
+100621a0	FS_FCloseFile	common	Mac build	com_files.cpp (mac-1.3-mp, mac-demo)
+100621b0	FS_FreeFile	common	Mac build	com_files.cpp (mac-1.3-mp, mac-demo)
+100621c0	FS_ListFiles	common	Mac build	com_files.cpp (mac-1.3-mp, mac-demo)
+100621e0	FS_FreeFileList	common	Mac build	com_files.cpp (mac-1.3-mp, mac-demo)
+100621f0	XModelGetSurfaceName	common	Mac build	xmodel_utils.cpp (mac-1.3-mp, mac-demo)
+10062200	Z_MallocInternal	common	Mac build	com_memory.cpp (mac-1.3-mp, mac-demo)
+10062210	Z_FreeInternal	common	Mac build	com_memory.cpp (mac-1.3-mp, mac-demo)
+10062220	Com_GetBsp	common	Mac build	com_bsp_load_obj.cpp (mac-1.3-mp, mac-demo)
+10062230	RI_Hunk_AllocateTempMemory	common	ours (original unknown)	
+10062240	RI_Hunk_FreeTempMemory	common	ours (original unknown)	
+10062250	Hunk_ClearTempMemory	common	Mac build	com_memory.cpp (mac-1.3-mp, mac-demo)
+10062260	Hunk_AllocInternal	common	Mac build	com_memory.cpp (mac-1.3-mp, mac-demo)
+10062270	Hunk_AllocAlignInternal	common	Mac build	com_memory.cpp (mac-1.3-mp, mac-demo)
+10062280	RI_Slot143	common	ours (original unknown)	
+10062290	RI_Slot144	common	ours (original unknown)	
+100622a0	GetVirtualWidthFromRealWidth	common	Mac build	screen_placement_mp.cpp (mac-1.3-mp, mac-demo)
+100622b0	RI_Slot146	common	ours (original unknown)	
+100622c0	CM_GetPlaneNum	common	Mac build	cm_load_obj.cpp (mac-1.3-mp, mac-demo)
+100622d0	CM_BoxTrace	common	Mac build	cm_trace.cpp (mac-1.3-mp, mac-demo)
+10062300	CM_BoxSightTrace	common	Mac build	cm_trace.cpp (mac-1.3-mp, mac-demo)
+10062330	XModelBad	common	Mac build	xmodel.cpp (mac-1.3-mp, mac-demo)
+10062340	XModelGetLodOutDist	common	Mac build	xmodel_utils.cpp (mac-1.3-mp, mac-demo)
+10062350	XModelGetBasePose	common	Mac build	xmodel_utils.cpp (mac-1.3-mp, mac-demo)
+10062360	XModelNumBones	common	Mac build	xmodel_utils.cpp (mac-1.3-mp, mac-demo)
+10062370	DB_EnumXAssets	common	Mac build	com_memory.cpp (mac-1.3-mp, mac-demo)
+100623c0	Sys_GetValue	common	Mac build	threads.cpp (mac-1.3-mp, mac-demo)
+100623d0	Sys_IsMainThread	common	Mac build	threads.cpp (mac-1.3-mp, mac-demo)
+100623e0	Sys_IsSecondThread	common	ours (original unknown)	
+100623f0	Sys_ResumeThread	common	CoD4	KisakCOD engine_stubs.cpp, KisakBlack threads.cpp
+10062400	Sys_CreateThread	common	CoD4	KisakCOD threads.cpp, KisakBlack threads.cpp
+10062410	Sys_Handshake	common	ours (original unknown)	
+10062420	Sys_SetEventA	common	ours (original unknown)	
+10062430	Sys_SignalB	common	ours (original unknown)	
+10062440	Sys_WaitEventD	common	ours (original unknown)	
+10062450	Sys_SignalCWaitA	common	ours (original unknown)	
+10062460	Sys_ClearFlag	common	ours (original unknown)	
+10062470	Sys_EventAPending	common	ours (original unknown)	
+10062480	Sys_WaitEventB	common	ours (original unknown)	
+10062490	Sys_SetEventD	common	ours (original unknown)	
+100624a0	XModelGetName	common	Mac build	xmodel_utils.cpp (mac-1.3-mp, mac-demo)
+100624b0	XModelGetFlags	common	Mac build	xmodel_utils.cpp (mac-1.3-mp, mac-demo)
+100624c0	XModelGetSurfaces	common	Mac build	xmodel_utils.cpp (mac-1.3-mp, mac-demo)
+100624e0	XModelGetNumLods	common	Mac build	xmodel_utils.cpp (mac-1.3-mp, mac-demo)
+100624f0	DObjSetModel	common	Mac build	dobj.cpp (mac-1.3-mp, mac-demo)
+10062500	XModelPrecache	common	Mac build	xmodel.cpp (mac-1.3-mp, mac-demo)
+10062510	DObjGetMatOffset	common	Mac build	dobj.cpp (mac-1.3-mp, mac-demo)
+10062520	DObjGetRotTransArray	common	Mac build	dobj.cpp (mac-1.3-mp, mac-demo)
+10062530	DObjSkelAreBonesUpToDate	common	Mac build	dobj.cpp (mac-1.3-mp, mac-demo)
+10062540	DObjNumBones	common	Mac build	dobj.cpp (mac-1.3-mp, mac-demo)
+10062550	DObjBad	common	Mac build	dobj.cpp (mac-1.3-mp, mac-demo)
+10062560	DObjGetSurfaceList	common	ours (original unknown)	
+10062580	DObjGetLodForDist	common	Mac build	dobj.cpp (mac-1.3-mp, mac-demo)
+100625a0	DObjGetNumModels	common	Mac build	dobj.cpp (mac-1.3-mp, mac-demo)
+100625b0	DObjGetBoneInfo	common	Mac build	dobj.cpp (mac-1.3-mp, mac-demo)
+100625c0	RI_Slot139	common	ours (original unknown)	
+100625d0	DObjGetSurface	common	Mac build	dobj.cpp (mac-1.3-mp, mac-demo)
+100625f0	DObjGetModel	common	Mac build	dobj.cpp (mac-1.3-mp, mac-demo)
+10062600	XModelGetLodForDist	common	Mac build	xmodel_utils.cpp (mac-1.3-mp, mac-demo)
+10062610	XModelGetSkins	common	Mac build	xmodel.cpp (mac-1.3-mp, mac-demo)
+10062620	XModelGetMemUsage	common	Mac build	xmodel.cpp (mac-1.3-mp, mac-demo)
+10062630	Dvar_RegisterFloat	common	Mac build	dvar.cpp (mac-1.3-mp, mac-demo)
+10062650	Dvar_RegisterString	common	Mac build	dvar.cpp (mac-1.3-mp, mac-demo)
+10062660	Dvar_RegisterVec3	common	Mac build	dvar.cpp (mac-1.3-mp, mac-demo)
+10062690	Com_LoadDvarsFromBuffer	common	Mac build	dvar.cpp (mac-1.3-mp, mac-demo)
+100626b0	FX_UpdateNonBolt	common	ours (original unknown)	
+100626c0	FX_UpdateBolt	common	ours (original unknown)	
+100626d0	FX_UpdateAndDraw	common	ours (original unknown)	
+100626e0	CG_AddMarks	common	Mac build	cg_marks_mp.cpp (mac-1.3-mp, mac-demo)
+100626f0	CG_CullIn	common	Mac build	cg_ents_mp.cpp (mac-1.3-mp, mac-demo)
+10062700	CG_UsedDObjCalcPose	common	Mac build	cg_ents_mp.cpp (mac-1.3-mp, mac-demo)
