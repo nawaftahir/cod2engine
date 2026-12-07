@@ -42,7 +42,7 @@ extern float RotationToYaw(const vec2_t rot);
 extern void YawToAxis(float yaw, vec3_t axis[3]);
 extern void MatrixMultiply43(const float in1[4][3], const float in2[4][3], float out[4][3]);
 extern void AxisToAngles( vec3_t axis[3], vec3_t angles );
-extern void RotateVec2(vec2_t v, float degrees);
+extern void VectorAngleMultiply(vec2_t v, float degrees);
 extern void CG_TraceCapsule(trace_t *result, const vec_t *start, const vec_t *mins, const vec_t *maxs, const vec_t *end, int skipNumber, int mask);
 extern const vec3_t vec3_origin;
 extern void ConvertQuatToMat(const DObjAnimMat *mat, float axis[3][3]);
@@ -352,7 +352,7 @@ static void CG_PlayerTurretPositionAndBlend(centity_t *cent)
     }
 
     XAnimCalcAbsDelta(pAnimTree, baseAnim, rot, trans);
-    RotateVec2(trans, localYaw);
+    VectorAngleMultiply(trans, localYaw);
     axis[3][0] = trans[0] + tagMat->trans[0];
     axis[3][1] = trans[1] + tagMat->trans[1];
     axis[3][2] = tagHeight;

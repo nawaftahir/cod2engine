@@ -1363,7 +1363,7 @@ static void ROQ_GetDrawRect(float aspect, int *x, int *y, int *w, int *h)
         *h = cls.vidConfig.height;
     } else if (aspect > cls.vidConfig.aspectRatioWindow) {
         barSize = ((float)cls.vidConfig.height - (cls.vidConfig.aspectRatioWindow / aspect) * (float)cls.vidConfig.height) * 0.5f;
-        barFloor = FastFloor(barSize);
+        barFloor = I_ffloor(barSize);
         FAST_CEIL(barCeil, barSize);
         *x = 0;
         *y = barFloor;
@@ -1371,7 +1371,7 @@ static void ROQ_GetDrawRect(float aspect, int *x, int *y, int *w, int *h)
         *h = cls.vidConfig.height - 2 * barCeil;
     } else {
         barSize = ((float)cls.vidConfig.width - (aspect / cls.vidConfig.aspectRatioWindow) * (float)cls.vidConfig.width) * 0.5f;
-        barFloor = FastFloor(barSize);
+        barFloor = I_ffloor(barSize);
         FAST_CEIL(barCeil, barSize);
         *x = barFloor;
         *y = 0;
@@ -1401,7 +1401,7 @@ static void ROQ_DrawLetterBox(int x, int y, int w, int h, const float *color)
     float size[2];
 
     barSize = ((float)cls.vidConfig.height * (1.0f / 480.0f)) * 105.0f;
-    barTop = FastFloor(barSize);
+    barTop = I_ffloor(barSize);
     FAST_CEIL(barBottom, barSize);
 
     pos[0] = (float)x;

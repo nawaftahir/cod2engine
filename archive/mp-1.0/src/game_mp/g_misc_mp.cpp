@@ -393,7 +393,7 @@ void G_PlayerTurretPositionAndBlend( gentity_t *ent, gentity_t *pTurretEnt )
 
 	XAnimCalcAbsDelta(pAnimTree, baseAnim, rot, trans);
 
-	RotateVec2(trans, localYaw);
+	VectorAngleMultiply(trans, localYaw);
 	Vector2Add(trans, tagMat->trans, localAxis[3]);
 	localAxis[3][2] = tagHeight;
 

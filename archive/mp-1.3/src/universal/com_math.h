@@ -326,12 +326,12 @@ TU_STATIC int const FastCeil(const float x)
 
 /*
 ==============
-FastFloor
+I_ffloor
 
 Original name unknown.
 ==============
 */
-TU_STATIC int const FastFloor(const float x)
+TU_STATIC int const I_ffloor(const float x)
 {
 #ifdef _MSC_VER
 	// fistp rounds to nearest; 0.5 - 2^-30 sends non-integers down and keeps
@@ -930,7 +930,7 @@ float DiffTrack(float tgt, float cur, float rate, float deltaTime);
 float DiffTrackAngle(float tgt, float cur, float rate, float deltaTime);
 float AngleNormalize180Accurate(float angle);
 float AngleNormalize360Accurate(float angle);
-void RotateVec2( vec2_t v, float degrees );
+void VectorAngleMultiply( vec2_t v, float degrees );
 float vectoyaw( const vec3_t vec );
 float vectopitch( const vec3_t vec );
 float PitchForYawOnNormal(const float fYaw, const vec3_t normal);

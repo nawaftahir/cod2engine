@@ -487,7 +487,7 @@ inline int I_fround(const float x)
 #define FAST_FLOOR(dst, x) { const double bias = 0.5 - 1.0 / (1 << 30); __asm fld x __asm fsub bias __asm fistp dst }
 
 // Original name unknown.
-static inline int FastFloor(const float x)
+static inline int I_ffloor(const float x)
 {
     int result;
 

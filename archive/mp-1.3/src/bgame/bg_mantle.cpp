@@ -206,7 +206,7 @@ void Mantle_GetAnimDelta( MantleState *mstate, int time, vec3_t delta )
 		VectorAdd(delta, trans, delta);
 	}
 
-	RotateVec2(delta, mstate->yaw);
+	VectorAngleMultiply(delta, mstate->yaw);
 }
 
 /*

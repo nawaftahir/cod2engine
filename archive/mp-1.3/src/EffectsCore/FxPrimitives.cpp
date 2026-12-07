@@ -906,14 +906,14 @@ float Vec3Normalize( vec3_t v );
 float Vec3DistanceSq( const vec3_t p1, const vec3_t p2 );
 void Vec3Lerp( const vec3_t start, const vec3_t end, float fraction, vec3_t endpos );
 void AxisCopy( const vec3_t in[3], vec3_t out[3] );
-void AxisTransformComponents( const vec3_t axis[3], float x, float y, float z, vec3_t out );
+void AxisTransformVector( const vec3_t axis[3], float x, float y, float z, vec3_t out );
 void MakeNormalVectors( const vec3_t forward, vec3_t right, vec3_t up );
-void QuatFromAxisAngle( float angle, const vec3_t axis, vec4_t quat );
+void AngleAxisToQuat( float angle, const vec3_t axis, vec4_t quat );
 void QuatToAxis( const vec4_t quat, vec3_t axis[3] );
 void AnglesToAxis( const vec3_t angles, vec3_t axis[3] );
-void OrientationPosToWorld( const orientation_t *orient, const float *pos, float *out );
-void OrientationDirToWorld( const orientation_t *orient, const float *dir, float *out );
-void OrientationDirToLocal( const orientation_t *orient, const float *dir, float *out );
+void OrientationPosToWorldPos( const orientation_t *orient, const float *pos, float *out );
+void OrientationDirToWorldDir( const orientation_t *orient, const float *dir, float *out );
+void OrientationDirFromWorldDir( const orientation_t *orient, const float *dir, float *out );
 
 FxBoltFrame *FxBoltFrame::g_mFrameList = NULL;
 
@@ -1211,7 +1211,7 @@ bool Particle::Update()
 	if ( !UpdateOrigin( orient ) )
 		return false;
 	if ( orient )
-		OrientationPosToWorld( orient, mOrigin, mRefEnt.origin );
+		OrientationPosToWorldPos( orient, mOrigin, mRefEnt.origin );
 	else
 		VectorCopy( mOrigin, mRefEnt.origin );
 	UpdateSize();
@@ -1344,7 +1344,7 @@ void Particle::ApplyImpact( const orientation_t *or_, float normTime, const vec3
 		return;
 	}
 	if ( or_ )
-		OrientationDirToLocal( or_, traceNormal, normal );
+		OrientationDirFromWorldDir( or_, traceNormal, normal );
 	else
 		VectorCopy( traceNormal, normal );
 	GetTotalVelocity( normTime, newVelocity, or_ );
@@ -1392,8 +1392,8 @@ bool Particle::UpdateOrigin( const orientation_t *or_ )
 	{
 		if ( or_ )
 		{
-			OrientationPosToWorld( or_, mOrigin, start );
-			OrientationPosToWorld( or_, end, endWorld );
+			OrientationPosToWorldPos( or_, mOrigin, start );
+			OrientationPosToWorldPos( or_, end, endWorld );
 		}
 		else
 		{
@@ -1451,14 +1451,14 @@ void Particle::CalcVelocityValue( float normTime, vec3_t outVector, const orient
 	if ( mFlags & 0x200000 )
 	{
 		if ( or_ )
-			OrientationDirToLocal( or_, value, outVector );
+			OrientationDirFromWorldDir( or_, value, outVector );
 		else
 			VectorCopy( value, outVector );
 	}
 	else if ( or_ )
 		VectorCopy( value, outVector );
 	else
-		AxisTransformComponents( mDisplayAxis, value[0], value[1], value[2], outVector );
+		AxisTransformVector( mDisplayAxis, value[0], value[1], value[2], outVector );
 }
 
 void Particle::CalcVelocity2Value( float normTime, vec3_t outVector, const orientation_t *or_ )
@@ -1480,14 +1480,14 @@ void Particle::CalcVelocity2Value( float normTime, vec3_t outVector, const orien
 	if ( mFlags & 0x400000 )
 	{
 		if ( or_ )
-			OrientationDirToLocal( or_, value, outVector );
+			OrientationDirFromWorldDir( or_, value, outVector );
 		else
 			VectorCopy( value, outVector );
 	}
 	else if ( or_ )
 		VectorCopy( value, outVector );
 	else
-		AxisTransformComponents( mDisplayAxis, value[0], value[1], value[2], outVector );
+		AxisTransformVector( mDisplayAxis, value[0], value[1], value[2], outVector );
 }
 
 void Particle::CalcGravityValue( float normTime, vec3_t outVector, const orientation_t *or_ )
@@ -1496,7 +1496,7 @@ void Particle::CalcGravityValue( float normTime, vec3_t outVector, const orienta
 
 	IntegrateGravity( (int)( GetDuration() * normTime ), value );
 	if ( or_ )
-		OrientationDirToLocal( or_, value, outVector );
+		OrientationDirFromWorldDir( or_, value, outVector );
 	else
 		VectorCopy( value, outVector );
 }
@@ -1520,7 +1520,7 @@ void Particle::IntegrateVelocity( float normDuration, vec3_t outVector )
 	if ( mFlags & 0x200000 )
 		VectorCopy( value, outVector );
 	else
-		AxisTransformComponents( mDisplayAxis, value[0], value[1], value[2], outVector );
+		AxisTransformVector( mDisplayAxis, value[0], value[1], value[2], outVector );
 	VectorScale( outVector, GetDuration() * 0.001f, outVector );
 }
 
@@ -1543,7 +1543,7 @@ void Particle::IntegrateVelocity2( float normDuration, vec3_t outVector )
 	if ( mFlags & 0x400000 )
 		VectorCopy( value, outVector );
 	else
-		AxisTransformComponents( mDisplayAxis, value[0], value[1], value[2], outVector );
+		AxisTransformVector( mDisplayAxis, value[0], value[1], value[2], outVector );
 	VectorScale( outVector, GetDuration() * 0.001f, outVector );
 }
 
@@ -1818,8 +1818,8 @@ bool OrientedParticle::Update()
 	UpdateSubimage();
 	if ( orient )
 	{
-		OrientationPosToWorld( orient, mOrigin, mRefEnt.origin );
-		OrientationDirToWorld( orient, mNormal, mRefEnt.axis[0] );
+		OrientationPosToWorldPos( orient, mOrigin, mRefEnt.origin );
+		OrientationDirToWorldDir( orient, mNormal, mRefEnt.axis[0] );
 	}
 	else
 	{
@@ -1924,13 +1924,13 @@ bool Cloud::Update()
 	UpdateRGB();
 	UpdateAlpha();
 	UpdateRotation();
-	QuatFromAxisAngle( mRefEnt.rotation, mRotationAxis, quat );
+	AngleAxisToQuat( mRefEnt.rotation, mRotationAxis, quat );
 	QuatToAxis( quat, mRefEnt.axis );
 	mRefEnt.scale = mRefEnt.radius[0];
 	mRefEnt.radius[0] = mRefEnt.radius[1];
 	mRefEnt.radius[1] = mUseLength ? mLength : mRefEnt.radius[0];
 	if ( orient )
-		OrientationPosToWorld( orient, mOrigin, mRefEnt.origin );
+		OrientationPosToWorldPos( orient, mOrigin, mRefEnt.origin );
 	else
 		VectorCopy( mOrigin, mRefEnt.origin );
 	VectorCopy( prevOrigin, mRefEnt.endpos );
@@ -1992,8 +1992,8 @@ bool Line::Update()
 		return false;
 	if ( orient )
 	{
-		OrientationPosToWorld( orient, mOrigin, mRefEnt.origin );
-		OrientationPosToWorld( orient, mEndpoint, mRefEnt.endpos );
+		OrientationPosToWorldPos( orient, mOrigin, mRefEnt.origin );
+		OrientationPosToWorldPos( orient, mEndpoint, mRefEnt.endpos );
 	}
 	else
 	{
@@ -2061,7 +2061,7 @@ bool Tail::Update()
 	if ( !UpdateOrigin( orient ) )
 		return false;
 	if ( orient )
-		OrientationPosToWorld( orient, mOrigin, mRefEnt.origin );
+		OrientationPosToWorldPos( orient, mOrigin, mRefEnt.origin );
 	else
 		VectorCopy( mOrigin, mRefEnt.origin );
 	UpdateSize();
@@ -2094,7 +2094,7 @@ void Tail::CalcNewEndpoint( const orientation_t *or_ )
 		if ( or_ )
 		{
 			VectorMA( mOrigin, mLength, dir, dir );
-			OrientationPosToWorld( or_, dir, mRefEnt.endpos );
+			OrientationPosToWorldPos( or_, dir, mRefEnt.endpos );
 		}
 		else
 			VectorMA( mOrigin, mLength, dir, mRefEnt.endpos );
@@ -2157,9 +2157,9 @@ bool Cylinder::Update()
 	UpdateAlpha();
 	if ( orient )
 	{
-		OrientationPosToWorld( orient, mOrigin, mRefEnt.origin );
+		OrientationPosToWorldPos( orient, mOrigin, mRefEnt.origin );
 		VectorMA( mOrigin, mLength, mRefEnt.axis[0], end );
-		OrientationPosToWorld( orient, end, mRefEnt.endpos );
+		OrientationPosToWorldPos( orient, end, mRefEnt.endpos );
 	}
 	else
 	{
@@ -2224,11 +2224,11 @@ bool Emitter::Update()
 	{
 		if ( orient )
 		{
-			OrientationPosToWorld( orient, mOrigin, mRefEnt.origin );
+			OrientationPosToWorldPos( orient, mOrigin, mRefEnt.origin );
 			for ( i = 0; i <= 2; i++ )
 			{
 				VectorCopy( mRefEnt.axis[i], localAxis[i] );
-				OrientationDirToWorld( orient, localAxis[i], mRefEnt.axis[i] );
+				OrientationDirToWorldDir( orient, localAxis[i], mRefEnt.axis[i] );
 			}
 			mRefEnt.scale = mRefEnt.radius[0];
 			if ( mEmitTime < theFxHelper->mTime )
@@ -2303,7 +2303,7 @@ void Emitter::UpdateEmitFx( const vec3_t bindVelocity, const orientation_t *or_ 
 		}
 		if ( or_ )
 		{
-			OrientationPosToWorld( or_, emitPos, worldPos );
+			OrientationPosToWorldPos( or_, emitPos, worldPos );
 			theFxScheduler->PlayEffect( mEmitFx, worldPos, 0, &mBolt.Get()->mBolt );
 		}
 		else
@@ -2419,7 +2419,7 @@ bool Light::Update()
 	UpdateSize();
 	UpdateRGB();
 	if ( orient )
-		OrientationPosToWorld( orient, mOrigin, mRefEnt.origin );
+		OrientationPosToWorldPos( orient, mOrigin, mRefEnt.origin );
 	else
 		VectorCopy( mOrigin, mRefEnt.origin );
 	return true;

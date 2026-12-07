@@ -1034,12 +1034,12 @@ float Vec3Normalize( float *v );
 float Vec3DistanceSq( const vec3_t p1, const vec3_t p2 );
 void Vec3Cross( const float *v0, const float *v1, float *cross );
 void Vec3Lerp( const vec3_t start, const vec3_t end, float fraction, vec3_t endpos );
-void AxisTransformComponents( const vec3_t axis[3], float x, float y, float z, vec3_t out );
+void AxisTransformVector( const vec3_t axis[3], float x, float y, float z, vec3_t out );
 void MakeNormalVectors( const vec3_t forward, vec3_t right, vec3_t up );
 void RotatePointAroundVector( vec3_t dst, const vec3_t dir, const vec3_t point, float degrees );
 void vectoangles( const float *value1, float *angles );
-void OrientationPosToLocal( const orientation_t *orient, const float *pos, float *out );
-void OrientationDirToLocal( const orientation_t *orient, const float *dir, float *out );
+void OrientationPosFromWorldPos( const orientation_t *orient, const float *pos, float *out );
+void OrientationDirFromWorldDir( const orientation_t *orient, const float *dir, float *out );
 void FX_InitTemplates();
 void FX_Print( const char *fmt, ... );
 bool g_rendererExists = true;
@@ -1901,7 +1901,7 @@ void FX_CalcOriginAndAxis( EffectPrimitive *prim, vec3_t out, const vec3_t origi
 	if ( primTemp->mSpawnFlags & 0x40 )
 		VectorSet(pos, primTemp->mOrigin1X.GetVal(), primTemp->mOrigin1Y.GetVal(), primTemp->mOrigin1Z.GetVal());
 	else
-		AxisTransformComponents(axis, primTemp->mOrigin1X.GetVal(), primTemp->mOrigin1Y.GetVal(), primTemp->mOrigin1Z.GetVal(), pos);
+		AxisTransformVector(axis, primTemp->mOrigin1X.GetVal(), primTemp->mOrigin1Y.GetVal(), primTemp->mOrigin1Z.GetVal(), pos);
 	VectorAdd(pos, origin, pos);
 	if ( primTemp->mSpawnFlags & 1 )
 	{
@@ -1949,7 +1949,7 @@ void FX_CalcOriginAndAxis( EffectPrimitive *prim, vec3_t out, const vec3_t origi
 	if ( prim->boltFrame.IsValid() )
 	{
 		orient = prim->boltFrame.Get()->GetOrientation();
-		OrientationPosToLocal(orient, pos, out);
+		OrientationPosFromWorldPos(orient, pos, out);
 	}
 	else
 	{
@@ -1976,7 +1976,7 @@ void FX_CalcOrigin2( const PrimitiveTemplate *primTemp, const vec3_t origin, vec
 			}
 			else
 			{
-				AxisTransformComponents(axis, primTemp->mOrigin2X.GetVal(), primTemp->mOrigin2Y.GetVal(), primTemp->mOrigin2Z.GetVal(), delta);
+				AxisTransformVector(axis, primTemp->mOrigin2X.GetVal(), primTemp->mOrigin2Y.GetVal(), primTemp->mOrigin2Z.GetVal(), delta);
 				VectorAdd(end, delta, end);
 			}
 		}
@@ -1990,7 +1990,7 @@ void FX_CalcOrigin2( const PrimitiveTemplate *primTemp, const vec3_t origin, vec
 		if ( ( primTemp->mSpawnFlags & 0x80 ) != 0 )
 			VectorSet(out, primTemp->mOrigin2X.GetVal(), primTemp->mOrigin2Y.GetVal(), primTemp->mOrigin2Z.GetVal());
 		else
-			AxisTransformComponents(axis, primTemp->mOrigin2X.GetVal(), primTemp->mOrigin2Y.GetVal(), primTemp->mOrigin2Z.GetVal(), out);
+			AxisTransformVector(axis, primTemp->mOrigin2X.GetVal(), primTemp->mOrigin2Y.GetVal(), primTemp->mOrigin2Z.GetVal(), out);
 		VectorAdd(out, offset, out);
 	}
 }
@@ -2184,7 +2184,7 @@ void FX_AddLine( EffectPrimitive *prim, vec3_t axis[3], const vec3_t origin, int
 	if ( prim->boltFrame.IsValid() )
 	{
 		orient = prim->boltFrame.Get()->GetOrientation();
-		OrientationPosToLocal(orient, endOut, localEnd);
+		OrientationPosFromWorldPos(orient, endOut, localEnd);
 		line->SetEndpoint(localEnd);
 	}
 	else
@@ -2258,7 +2258,7 @@ void FX_AddCylinder( EffectPrimitive *prim, vec3_t axis[3], const vec3_t origin,
 	if ( prim->boltFrame.IsValid() )
 	{
 		orient = prim->boltFrame.Get()->GetOrientation();
-		OrientationDirToLocal(orient, axisOut, localAxis);
+		OrientationDirFromWorldDir(orient, axisOut, localAxis);
 		cylinder->SetAxis(localAxis);
 	}
 	else
@@ -2413,7 +2413,7 @@ void FX_AddOrientedParticle( EffectPrimitive *prim, vec3_t axis[3], const vec3_t
 	if ( prim->boltFrame.IsValid() )
 	{
 		orient = prim->boltFrame.Get()->GetOrientation();
-		OrientationDirToLocal(orient, normal, localNormal);
+		OrientationDirFromWorldDir(orient, normal, localNormal);
 		particle->SetNormal(localNormal);
 	}
 	else
