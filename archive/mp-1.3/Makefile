@@ -1,13 +1,17 @@
-# CoD2MP_s.exe 1.3, built with Visual C++ .NET 2003 (cl 13.10.3077, /GL + link /LTCG).
+# CoD2MP_s.exe and gfx_d3d_mp_x86_s.dll 1.3, built with Visual C++ .NET 2003 (cl 13.10.3077, /GL + link /LTCG).
 #
 #   make            build/CoD2MP_s.exe (development link)
 #   make release    build/release/CoD2MP_s.exe (the retail link: fixed image, PDB record)
 #   make check      release + compare with ANCHOR (your own copy of the retail exe)
+#   make gfx-release / gfx-check    the same for the renderer DLL (gfx.mk)
+#   make check-all  both binaries
 
 IMAGE  := cod2-msvc71-vs2003-ft
 OUT    := build/CoD2MP_s.exe
 REL    := build/release/CoD2MP_s.exe
 ANCHOR ?= CoD2MP_s.exe
+# retail renderer DLL, next to the exe by default
+GFX_ANCHOR ?= $(dir $(ANCHOR))gfx_d3d_mp_x86_s.dll
 # retail 1.3 CodeView PDB GUID in exe byte order; guidpin.c feeds it to UuidCreate
 PDB_GUID := d63b22ed86b6044d8f11e90a07d878f0
 # retail Direct3DCreate9 import hint is 9 = Summer/Oct 2004 d3d9.lib (dec2004 gives 10)
@@ -19,24 +23,30 @@ $(OUT) all:
 	@mkdir -p build && python3 tools/rsrc.py $(ANCHOR) build/cod2mp.ico
 	@mkdir -p build/lib && cp -p $(DXSDK)/Lib/d3d9.lib build/lib/d3d9.lib
 	@gcc -m32 -shared -fPIC -O2 -o build/guidpin.so guidpin.c
-	docker run --rm -v $(CURDIR):/w -v $(CURDIR)/src:/builds/pc_1.3_1_1/pc/cod2src -w /w $(IMAGE) sh -c 'make -j$$(nproc) -k IN_IMAGE=1 $(OUT); s=$$?; chown -R $(shell id -u):$(shell id -g) build; exit $$s'
+	docker run --rm -v $(CURDIR):/w -v $(CURDIR)/src:/builds/pc_1.3_1_1/pc/cod2src -w /w $(IMAGE) sh -c 'ulimit -c 0; make -j$$(nproc) -k IN_IMAGE=1 $(OUT); s=$$?; chown -R $(shell id -u):$(shell id -g) build; exit $$s'
 
 # Retail has a fixed image and a linker-generated CodeView/PDB record.
 release:
 	@mkdir -p build && python3 tools/rsrc.py $(ANCHOR) build/cod2mp.ico
 	@mkdir -p build/lib && cp -p $(DXSDK)/Lib/d3d9.lib build/lib/d3d9.lib
 	@gcc -m32 -shared -fPIC -O2 -o build/guidpin.so guidpin.c
-	docker run --rm -v $(CURDIR):/w -v $(CURDIR)/src:/builds/pc_1.3_1_1/pc/cod2src -w /w $(IMAGE) sh -c 'make -j$$(nproc) -k IN_IMAGE=1 $(REL); s=$$?; chown -R $(shell id -u):$(shell id -g) build; exit $$s'
+	docker run --rm -v $(CURDIR):/w -v $(CURDIR)/src:/builds/pc_1.3_1_1/pc/cod2src -w /w $(IMAGE) sh -c 'ulimit -c 0; make -j$$(nproc) -k IN_IMAGE=1 $(REL); s=$$?; chown -R $(shell id -u):$(shell id -g) build; exit $$s'
 	@sha256sum $(REL) $(ANCHOR)
 
 check: release
 	python3 tools/shameter.py $(REL) $(ANCHOR) | tail -1
 	cmp $(REL) $(ANCHOR)
 
+gfx-release gfx-check:
+	$(MAKE) -f gfx.mk $(@:gfx-%=%) ANCHOR=$(GFX_ANCHOR) DXSDK=$(DXSDK)
+
+check-all: check
+	$(MAKE) gfx-check
+
 clean:
 	rm -rf build
 
-.PHONY: $(OUT) all release check clean
+.PHONY: $(OUT) all release check gfx-release gfx-check check-all clean
 
 else
 
@@ -159,7 +169,7 @@ SRCS := \
 	xanim/xmodel.cpp \
 	xanim/xmodel_load.cpp \
 	xanim/xmodel_load_obj.cpp \
-	gfx_d3d/r_xsurface_load_obj.cpp \
+	unknown/r_xsurface_load_obj.cpp \
 	xanim/xmodel_utils.cpp \
 	EffectsCore/FxArchive.cpp \
 	EffectsCore/FxChannel.cpp \
