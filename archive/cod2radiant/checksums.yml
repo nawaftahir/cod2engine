@@ -1,0 +1,12 @@
+# The binary this target rebuilds. Measured values only.
+CoD2Radiant.exe:
+  platform: windows x86 (PE32, fixed image base 0x400000)
+  compiler: Visual C++ .NET 2003 (cl 13.10.3077) /O2 /GL, link 7.10 /LTCG, MFC 7.1 static
+  size: 1794048
+  sha256: b6fc8cff6bbfa06b262e6e499022748517646a0aa3f7b2344ba96c9b59616bb8
+  sections:
+    .text:  1208320   # @ 0x00401000
+    .rdata: 241664    # @ 0x00528000
+    .data:  221184    # @ 0x00563000
+    .rsrc:  118784    # @ 0x0124d000
+  status: identical
