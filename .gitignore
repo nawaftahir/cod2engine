@@ -16,3 +16,6 @@ core.*
 vc70/
 # compiler temp files
 _CL_*
+# Perforce client API and packed compiler, never committed
+p4api/
+msvc710.tar.gz

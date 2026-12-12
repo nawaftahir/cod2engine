@@ -1,0 +1,2303 @@
+// Dialogs, menus, strings and toolbars of the retail exe. The ids are numbers because their original names are unknown.
+#include <windows.h>
+LANGUAGE 9, 1
+
+111 ICON "icon_111.ico"
+
+117 ICON "icon_117.ico"
+
+118 ICON "icon_118.ico"
+
+167 ICON "icon_167.ico"
+
+168 ICON "icon_168.ico"
+
+134 BITMAP "bitmap_134.bmp"
+
+136 BITMAP "bitmap_136.bmp"
+
+140 BITMAP "bitmap_140.bmp"
+
+142 BITMAP "bitmap_142.bmp"
+
+104 BITMAP "bitmap_104.bmp"
+
+162 BITMAP "bitmap_162.bmp"
+
+163 BITMAP "bitmap_163.bmp"
+
+165 BITMAP "bitmap_165.bmp"
+
+166 BITMAP "bitmap_166.bmp"
+
+179 BITMAP "bitmap_179.bmp"
+
+152 BITMAP "bitmap_152.bmp"
+
+104 TOOLBAR 16, 15
+BEGIN
+    BUTTON 57601
+    BUTTON 57603
+    SEPARATOR
+    BUTTON 32956
+    BUTTON 32959
+    BUTTON 32957
+    BUTTON 32960
+    BUTTON 32958
+    BUTTON 32961
+    SEPARATOR
+    BUTTON 32984
+    BUTTON 32986
+    BUTTON 32983
+    BUTTON 33008
+    SEPARATOR
+    BUTTON 32927
+    BUTTON 32982
+    BUTTON 32783
+    SEPARATOR
+    BUTTON 32793
+    BUTTON 32779
+    BUTTON 33135
+    BUTTON 33136
+    BUTTON 32781
+    BUTTON 32817
+    SEPARATOR
+    BUTTON 32810
+    BUTTON 32813
+    SEPARATOR
+    BUTTON 32814
+    BUTTON 32815
+    BUTTON 32816
+    SEPARATOR
+    BUTTON 32852
+    BUTTON 32855
+    BUTTON 32857
+    BUTTON 32882
+    BUTTON 32872
+    BUTTON 32885
+    BUTTON 32905
+    BUTTON 32858
+    BUTTON 32865
+    BUTTON 33140
+    BUTTON 33139
+    BUTTON 33141
+    SEPARATOR
+    BUTTON 33106
+    SEPARATOR
+    BUTTON 32915
+    BUTTON 32936
+    BUTTON 33138
+    BUTTON 33142
+    BUTTON 33169
+    BUTTON 33144
+    BUTTON 33155
+    BUTTON 33156
+    BUTTON 33159
+END
+
+152 TOOLBAR 16, 16
+BEGIN
+    BUTTON 57601
+    BUTTON 57603
+    SEPARATOR
+    BUTTON 32956
+    BUTTON 32957
+    BUTTON 32958
+    SEPARATOR
+    BUTTON 32959
+    BUTTON 32960
+    BUTTON 32961
+    SEPARATOR
+    BUTTON 32984
+    BUTTON 32986
+    BUTTON 32983
+    BUTTON 33008
+    SEPARATOR
+    BUTTON 32783
+    BUTTON 32927
+    BUTTON 32982
+    SEPARATOR
+    BUTTON 33135
+    BUTTON 33136
+    BUTTON 33182
+    BUTTON 33238
+    SEPARATOR
+    BUTTON 32936
+    BUTTON 32817
+    BUTTON 32781
+    SEPARATOR
+    BUTTON 32810
+    BUTTON 32813
+    SEPARATOR
+    BUTTON 32814
+    BUTTON 32815
+    BUTTON 32816
+    SEPARATOR
+    BUTTON 32852
+    BUTTON 32857
+    BUTTON 32872
+    BUTTON 32858
+    BUTTON 32865
+    BUTTON 33140
+    BUTTON 33139
+    BUTTON 33141
+    SEPARATOR
+    BUTTON 33106
+    SEPARATOR
+    BUTTON 32915
+    BUTTON 33138
+    BUTTON 33142
+    BUTTON 33169
+    BUTTON 33144
+    BUTTON 33156
+    BUTTON 33159
+    BUTTON 33195
+    BUTTON 33183
+    BUTTON 33206
+    SEPARATOR
+    BUTTON 33155
+    BUTTON 33207
+    BUTTON 33208
+    BUTTON 33209
+END
+
+124 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "&Wireframe", 32991
+        MENUITEM "&Fullbright", 32992
+        MENUITEM "&Normal-based Fake Lighting", 32993
+        MENUITEM "&View-based Fake Lighting", 32994
+    END
+END
+
+125 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "Select Complete &Tall", 32984
+        MENUITEM "Select &Partial Tall", 32983
+        MENUITEM "Select T&ouching", 32986
+        MENUITEM "Select &Inside", 33008
+        MENUITEM "Select T&argetname", 33132
+    END
+END
+
+126 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "XY (Top)", 32772
+        MENUITEM "XZ", 32773
+        MENUITEM "YZ", 32774
+    END
+END
+
+133 MENU
+BEGIN
+    POPUP "Drop"
+    BEGIN
+        MENUITEM SEPARATOR
+        POPUP "Select"
+        BEGIN
+            MENUITEM "Select Complete &Tall", 32984
+            MENUITEM "Select &Partial Tall", 32983
+            MENUITEM "Select T&ouching", 32986
+            MENUITEM "Select &Inside", 33008
+            MENUITEM "Select T&argetname", 33132
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "Ungroup entity", 33035
+        MENUITEM "Make detail", 33042
+        MENUITEM "Make structural", 33043
+    END
+END
+
+160 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "Bounding box", 32909
+        MENUITEM "Wireframe", 32916
+        MENUITEM "Selected Wireframe", 32911
+        MENUITEM "Selected Skinned", 32912
+        MENUITEM "Skinned", 32913
+        MENUITEM "Skinned and Boxed", 32914
+    END
+END
+
+169 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        MENUITEM "XY (Top)", 32772
+        MENUITEM "XZ", 32773
+        MENUITEM "YZ", 32774
+    END
+END
+
+170 MENU
+BEGIN
+    POPUP "Popup"
+    BEGIN
+        POPUP "New Camera"
+        BEGIN
+            MENUITEM "Fixed", 32947
+            MENUITEM "Interpolated", 32945
+            MENUITEM "Spline", 32946
+        END
+        MENUITEM "Camera Inspector...", 32943
+        MENUITEM SEPARATOR
+        MENUITEM "Test Camera", 32944
+    END
+END
+
+214 MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New map", 57600
+        MENUITEM SEPARATOR
+        MENUITEM "&Open...", 57601
+        MENUITEM "&Load...", 32844
+        MENUITEM "&Save", 57603
+        MENUITEM "Save &as...", 32952
+        MENUITEM "Save s&elected...", 32845
+        MENUITEM SEPARATOR
+        POPUP "Perforce"
+        BEGIN
+            MENUITEM "Open for Edit", 33215
+            MENUITEM "Submit", 33216
+            MENUITEM "Add", 33217
+            MENUITEM "Sync", 33218
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "Save re&gion...", 32827
+        MENUITEM SEPARATOR
+        MENUITEM "New p&roject...", 32791
+        MENUITEM "Load &project...", 33022
+        MENUITEM "Pro&ject settings...", 32818
+        MENUITEM SEPARATOR
+        MENUITEM "&Pointfile...", 32967
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit", 32951
+    END
+    POPUP "&Edit"
+    BEGIN
+        MENUITEM "&Undo\tCtrl-Z", 57643
+        MENUITEM "&Redo\tShift-Ctrl-Z", 57644
+        MENUITEM SEPARATOR
+        MENUITEM "&Copy\tCtrl-C", 33039
+        MENUITEM "&Paste\tCtrl-V", 33040
+        MENUITEM "&Delete\tBackspace", 33003
+        MENUITEM SEPARATOR
+        MENUITEM "Map Info...", 32786
+        MENUITEM "Entity Info...", 32787
+        MENUITEM SEPARATOR
+        MENUITEM "Enter Prefab", 33173
+        MENUITEM "Leave Prefab", 33174
+        MENUITEM SEPARATOR
+        MENUITEM "Preferences...", 32784
+    END
+    POPUP "&View"
+    BEGIN
+        POPUP "Toggle"
+        BEGIN
+            MENUITEM "Camera View", 33069
+            MENUITEM "Console View", 33068
+            MENUITEM "Entity View", 33017
+            MENUITEM "XY (Top)", 33071
+            MENUITEM "YZ (Side)", 32797
+            MENUITEM "XZ (Front)", 32798
+            MENUITEM "Z View", 33070
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "&Center\tEnd", 32953
+        MENUITEM "&Up Floor\tPage Up", 32954
+        MENUITEM "&Down Floor\tPage Down", 32955
+        MENUITEM SEPARATOR
+        MENUITEM "&Next (XY, YZ, XY)\tCtrl-Tab", 32789
+        POPUP "Layout"
+        BEGIN
+            MENUITEM "XY (Top)", 32772
+            MENUITEM "YZ", 32773
+            MENUITEM "XZ", 32774
+        END
+        POPUP "Zoom"
+        BEGIN
+            MENUITEM "&XY 100%", 32968
+            MENUITEM "XY Zoom &In\tDelete", 32995
+            MENUITEM "XY Zoom &Out\tInsert", 32996
+            MENUITEM SEPARATOR
+            MENUITEM "&Z 100%", 32998
+            MENUITEM "Z Zoo&m In\tCtrl-Delete", 32999
+            MENUITEM "Z Zoom O&ut\tCtrl-Insert", 33000
+            MENUITEM SEPARATOR
+            MENUITEM "Cubic Clip Zoom In\tCtrl-]", 32820
+            MENUITEM "Cubic Clip Zoom Out\tCtrl-[", 32819
+        END
+        MENUITEM SEPARATOR
+        POPUP "Show"
+        BEGIN
+            MENUITEM "Wor&ld\tAlt-1", 33109, CHECKED
+            MENUITEM "&Entities\tAlt-2", 33110, CHECKED
+            MENUITEM "Curves\tAlt-R", 33111, CHECKED
+            MENUITEM "Terrain\tAlt-3", 33124, CHECKED
+            MENUITEM "Translucent\tAlt-4", 33112, CHECKED
+            MENUITEM "&Water\tAlt-5", 33113, CHECKED
+            MENUITEM "Caulk\tAlt-6", 33114, CHECKED
+            MENUITEM "Clip\tAlt-7", 33115, CHECKED
+            MENUITEM "&Connections\tAlt-8", 33116, CHECKED
+            MENUITEM "Path Nodes\tAlt-9", 33117, CHECKED
+            MENUITEM "Action Nodes\tAlt-Ctrl-9", 194, CHECKED
+            MENUITEM "&Lights\tAlt-0", 33118, CHECKED
+            MENUITEM "Decals", 205, CHECKED
+            MENUITEM "Detail\tCtrl-D", 33119, CHECKED
+            MENUITEM "Weapon Clip\tCtrl-W", 199, CHECKED
+            MENUITEM "Non-Colliding\tCtrl-Minus", 207, CHECKED
+            MENUITEM "&Hint/Skip\tCtrl-H", 33120, CHECKED
+            MENUITEM "Entity Models\tCtrl-M", 33121, CHECKED
+            MENUITEM "Portals\tCtrl-P", 193, CHECKED
+            MENUITEM "Triggers\tCtrl-T", 33123, CHECKED
+            MENUITEM "Sky\tCtrl-Alt-A", 33125, CHECKED
+            MENUITEM "Static Models\tCtrl-Alt-B", 33126, CHECKED
+            MENUITEM "Structural\tCtrl-Alt-S", 33127, CHECKED
+            MENUITEM "&Names\tCtrl-Alt-N", 33129, CHECKED
+            MENUITEM "Angles", 32918, CHECKED
+            MENUITEM "Blocks", 33045
+            MENUITEM "C&oordinates", 32997, CHECKED
+            MENUITEM "AI/Spawners", 215, CHECKED
+            MENUITEM "Misc", 219, CHECKED
+            MENUITEM "Funcs", 220, CHECKED
+            MENUITEM "Info", 221, CHECKED
+            MENUITEM "Weapons", 222, CHECKED
+            MENUITEM "Ammo/Items", 223, CHECKED
+            MENUITEM "Goal Volumes", 33198, CHECKED
+            MENUITEM "Mantle", 33200
+            MENUITEM "BCS Triggers", 33205
+        END
+        MENUITEM "Filter Settings", 33104
+        MENUITEM SEPARATOR
+        MENUITEM "Hide Selected", 32923
+        MENUITEM "Hide Unselected", 32934
+        MENUITEM "Show Hidden", 32924
+        MENUITEM SEPARATOR
+        POPUP "Entities as"
+        BEGIN
+            MENUITEM "Bounding box", 32909
+            MENUITEM "Wireframe", 32916
+            MENUITEM "Selected Wireframe", 32911
+            MENUITEM "Selected Skinned", 32912
+            MENUITEM "Skinned", 32913
+            MENUITEM "Skinned and Boxed", 32914
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "Cubic Clipping", 32817, CHECKED
+    END
+    POPUP "&Selection"
+    BEGIN
+        POPUP "Drag"
+        BEGIN
+            MENUITEM "Drag &Edges", 33006
+            MENUITEM "Drag &Vertices", 33005
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "&Clone", 33001
+        MENUITEM "Deselect\tEsc", 33002
+        MENUITEM SEPARATOR
+        POPUP "Flip"
+        BEGIN
+            MENUITEM "Flip &X", 32956
+            MENUITEM "Flip &Y", 32957
+            MENUITEM "Flip &Z", 32958
+        END
+        POPUP "Rotate"
+        BEGIN
+            MENUITEM "Rotate X", 32959
+            MENUITEM "Rotate Y", 32960
+            MENUITEM "Rotate Z", 32961
+            MENUITEM "Arbitrary rotation...", 33033
+        END
+        MENUITEM "Scale...", 32809
+        MENUITEM "Maya Export...", 33186
+        MENUITEM SEPARATOR
+        POPUP "CSG"
+        BEGIN
+            MENUITEM "&Hollow", 32982
+            MENUITEM "&Merge", 32927
+            MENUITEM "&Auto Caulk", 33220
+        END
+        POPUP "Clipper"
+        BEGIN
+            MENUITEM "Toggle Clipper", 32783
+            MENUITEM SEPARATOR
+            MENUITEM "Clip selected", 32795
+            MENUITEM "Split selected", 32794
+            MENUITEM "Flip Clip orientation", 32796
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "Select Targetname", 33132
+        MENUITEM "Select Classname", 202
+        MENUITEM "Select by Key/Value", 33133
+        MENUITEM "Select Connected", 33134
+        POPUP "Select"
+        BEGIN
+            MENUITEM "Select Complete &Tall", 32984
+            MENUITEM "Select &Partial Tall", 32983
+            MENUITEM "Select T&ouching", 32986
+            MENUITEM "Select &Inside", 33008
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "Connect entities", 33021
+        MENUITEM "Ungroup entity", 33035
+        MENUITEM SEPARATOR
+        MENUITEM "Make Detail", 33042
+        MENUITEM "Make Structural", 33043
+        MENUITEM "Make Weapon Clip", 196
+        MENUITEM "Make Non-Colliding", 197
+        MENUITEM SEPARATOR
+        MENUITEM "Make Split Coplanar Geo", 33223
+        MENUITEM "Make Don't Split Coplanar Geo", 33224
+    END
+    POPUP "&Grid"
+    BEGIN
+        MENUITEM "Grid1\t&1", 33046
+        MENUITEM "Grid2\t&2", 33047
+        MENUITEM "Grid4\t&3", 33048
+        MENUITEM "Grid8\t&4", 33049, CHECKED
+        MENUITEM "Grid16\t&5", 33050
+        MENUITEM "Grid32\t&6", 33051
+        MENUITEM "Grid64\t&7", 33052
+        MENUITEM "Grid256\t&8", 33053
+        MENUITEM "Grid512\t&9", 33054
+        MENUITEM SEPARATOR
+        MENUITEM "Snap to grid", 32793, CHECKED
+    END
+    POPUP "&Textures"
+    BEGIN
+        MENUITEM "Show &All\tCtrl-A", 32973
+        MENUITEM "Show In &Use\tU", 32974
+        MENUITEM "&Surface Inspector\tS", 33041
+        MENUITEM SEPARATOR
+        MENUITEM "Find / Replace...", 32812
+        POPUP "Render Method"
+        BEGIN
+            MENUITEM "&Wireframe", 32991
+            MENUITEM "&Fullbright", 32992
+            MENUITEM "&Normal-based Fake Lighting", 32993
+            MENUITEM "&View-based Fake Lighting", 32994
+        END
+        POPUP "Texture Filter"
+        BEGIN
+            MENUITEM "Nearest", 33226
+            MENUITEM "Linear", 33227
+            MENUITEM "Bilinear", 33228
+            MENUITEM "Trilinear", 33229
+            MENUITEM "Anisotropic", 33230
+        END
+        POPUP "Texture Window Scale"
+        BEGIN
+            MENUITEM "200%", 32894
+            MENUITEM "100%", 32895
+            MENUITEM "50%", 32896
+            MENUITEM "25%", 32897
+            MENUITEM "10%", 32898
+        END
+        POPUP "Texture Lock"
+        BEGIN
+            MENUITEM "Moves", 32785, CHECKED
+            MENUITEM "Rotations", 32835, CHECKED
+            MENUITEM "Lightmaps", 33237, CHECKED
+        END
+        MENUITEM SEPARATOR
+        POPUP "Edit Layer"
+        BEGIN
+            MENUITEM "Cycle", 33238
+            MENUITEM "Material", 33232
+            MENUITEM "Lightmap", 33233
+        END
+        MENUITEM "Refresh Textures", 33204
+    END
+    POPUP "&Misc"
+    BEGIN
+        MENUITEM "&Benchmark", 32978
+        POPUP "&Colors"
+        BEGIN
+            POPUP "Themes"
+            BEGIN
+                MENUITEM "QE4 Original", 32805
+                MENUITEM "Q3Radiant Original", 32806
+                MENUITEM "Black and Green", 32807
+                MENUITEM "Inverted", 33143
+                MENUITEM "Preston", 210
+            END
+            MENUITEM SEPARATOR
+            MENUITEM "Camera Background...", 209
+            MENUITEM "Texture Background...", 33013
+            MENUITEM SEPARATOR
+            MENUITEM "Grid Background...", 33014
+            MENUITEM "Grid Major...", 33019
+            MENUITEM "Grid Minor...", 33020
+            MENUITEM "Grid Text...", 32799
+            MENUITEM "Grid Block...", 32803
+            MENUITEM SEPARATOR
+            MENUITEM "Default Brush...", 32800
+            MENUITEM "Detail Brush...", 33131
+            MENUITEM "Weapon Clip Brush...", 195
+            MENUITEM "Selected Brush...", 32801
+            MENUITEM "Func Group...", 189
+            MENUITEM "Func Cullgroup...", 211
+            MENUITEM "Model...", 213
+            MENUITEM "Wireframe...", 33194
+            MENUITEM SEPARATOR
+            MENUITEM "Selected Brush Camera Tint...", 33171
+            MENUITEM "Selected Face Camera Tint...", 33137
+            MENUITEM SEPARATOR
+            MENUITEM "Clipper...", 32802
+            MENUITEM "Active View Name...", 32804
+            MENUITEM "Draw toggle surfs...", 33149
+            MENUITEM "Size Info...", 212
+        END
+        MENUITEM "Find brush...", 33023
+        MENUITEM "&Go to position...", 33107
+        MENUITEM "Next leak spot\tctrl-l", 33024
+        MENUITEM "Previous leak spot\tctrl-p", 33025
+        MENUITEM "&Print XY View", 33037
+        MENUITEM "&Select Entity Color...\tK", 33036
+        MENUITEM "Script group", 200
+        MENUITEM "Delete exportables", 206
+        MENUITEM "Vehicle Group", 33221
+        MENUITEM "Models", 33240
+    END
+    POPUP "Reg&ion"
+    BEGIN
+        MENUITEM "&Off", 32979
+        MENUITEM "&Set XY", 32980
+        MENUITEM "Set &Tall Brush", 33007
+        MENUITEM "Set &Brush", 32981
+        MENUITEM "Set Se&lected Brushes", 33044
+    END
+    POPUP "Br&ush"
+    BEGIN
+        MENUITEM "Arbitrary sided...", 33034
+        MENUITEM SEPARATOR
+        POPUP "Primitives"
+        BEGIN
+            MENUITEM "Cone...", 32833
+            MENUITEM "Sphere...", 32892, GRAYED
+        END
+    END
+    POPUP "&Patch"
+    BEGIN
+        MENUITEM "Simple Curve Patch...", 32856
+        MENUITEM "Simple Terrain Patch...", 32939
+        MENUITEM SEPARATOR
+        POPUP "Primitives"
+        BEGIN
+            MENUITEM "Bevel", 32862
+            MENUITEM "Square Bevel", 32920
+            MENUITEM "End Cap", 32861
+            MENUITEM "Square End Cap", 32921
+            MENUITEM SEPARATOR
+            MENUITEM "Cylinder", 32859
+            MENUITEM "Dense Cylinder", 32883
+            MENUITEM "Very Dense Cylinder", 32884
+            MENUITEM "Square Cylinder", 32891
+            MENUITEM SEPARATOR
+            MENUITEM "Cone", 32860
+            MENUITEM "Sphere", 32922, GRAYED
+        END
+        MENUITEM SEPARATOR
+        MENUITEM "Advanced Edit Dialog", 33130
+        POPUP "Insert"
+        BEGIN
+            MENUITEM "Insert (2) Columns", 32874
+            MENUITEM "Add (2) Columns", 32873
+            MENUITEM SEPARATOR
+            MENUITEM "Insert (2) Rows", 32876
+            MENUITEM "Add (2) Rows", 32875
+            MENUITEM SEPARATOR
+            MENUITEM "Add Terrain Row / Column", 33153
+        END
+        POPUP "Delete"
+        BEGIN
+            MENUITEM "First (2) Columns", 32877
+            MENUITEM "Last (2) Columns", 32878
+            MENUITEM SEPARATOR
+            MENUITEM "First (2) Rows", 32879
+            MENUITEM "Last (2) Rows", 32880
+            MENUITEM SEPARATOR
+            MENUITEM "Remove Terrain Row / Column", 33154
+        END
+        POPUP "Matrix"
+        BEGIN
+            MENUITEM "Transpose", 32906
+            MENUITEM "Re-disperse Columns", 32889
+            MENUITEM "Re-disperse Rows", 32888
+        END
+        MENUITEM "Split", 33158
+        MENUITEM "Invert", 32881
+        MENUITEM "Thicken", 32904
+        MENUITEM "Cap...", 32885
+        MENUITEM SEPARATOR
+        MENUITEM "Turn Terrain Edges", 33142
+        MENUITEM "Lock Vertices", 33140
+        MENUITEM "Unlock Vertices", 33139
+        MENUITEM SEPARATOR
+        MENUITEM "Cycle Cap Texture", 32905
+        MENUITEM "Vert Edit Dialog", 33199
+    END
+    POPUP "He&lp"
+    BEGIN
+        MENUITEM "Help\tF1", 57670
+        MENUITEM SEPARATOR
+        MENUITEM "Command list...", 32790
+        MENUITEM SEPARATOR
+        MENUITEM "&About...", 33038
+    END
+END
+
+101 ACCELERATORS
+BEGIN
+    88, 32951, VIRTKEY, NOINVERT, CONTROL
+    79, 57601, VIRTKEY, NOINVERT, CONTROL
+    83, 57603, VIRTKEY, NOINVERT, CONTROL
+    68, 33119, VIRTKEY, NOINVERT, CONTROL
+    76, 33024, VIRTKEY, NOINVERT, CONTROL
+    80, 33025, VIRTKEY, NOINVERT, CONTROL
+    75, 33021, VIRTKEY, NOINVERT, CONTROL
+    77, 33042, VIRTKEY, NOINVERT, CONTROL
+    46, 32999, VIRTKEY, NOINVERT, CONTROL
+    45, 33000, VIRTKEY, NOINVERT, CONTROL
+END
+
+117 ACCELERATORS
+BEGIN
+    88, 32951, VIRTKEY, NOINVERT, CONTROL
+    79, 57601, VIRTKEY, NOINVERT, CONTROL
+    83, 57603, VIRTKEY, NOINVERT, CONTROL
+    68, 33119, VIRTKEY, NOINVERT, CONTROL
+    76, 33024, VIRTKEY, NOINVERT, CONTROL
+    80, 33025, VIRTKEY, NOINVERT, CONTROL
+    75, 33021, VIRTKEY, NOINVERT, CONTROL
+    77, 33042, VIRTKEY, NOINVERT, CONTROL
+    40, 32850, VIRTKEY, NOINVERT, ALT
+    46, 32999, VIRTKEY, NOINVERT, CONTROL
+    45, 33000, VIRTKEY, NOINVERT, CONTROL
+END
+
+144 ACCELERATORS
+BEGIN
+    27, 32808, VIRTKEY, NOINVERT
+END
+
+146 ACCELERATORS
+BEGIN
+    40, 32850, VIRTKEY, NOINVERT, ALT
+    37, 32847, VIRTKEY, NOINVERT, ALT
+    39, 32848, VIRTKEY, NOINVERT, ALT
+    38, 32849, VIRTKEY, NOINVERT, ALT
+END
+
+105 DIALOG 0, 0, 129, 53
+STYLE 0x80c800c0
+CAPTION "Find Texture"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "OK", 1, "Button", 0x50010001, 10, 30, 50, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 70, 30, 50, 14
+    CONTROL "", 1136, "Edit", 0x50810080, 10, 10, 110, 14
+END
+
+106 DIALOGEX 0, 0, 234, 355
+STYLE 0x04c70044
+EXSTYLE 0x00000280
+CAPTION "Entity"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "", 1151, "ListBox", 0x50a10503, 5, 5, 180, 94, 0x00000200
+    CONTROL "", 1153, "Edit", 0x50a10804, 5, 102, 180, 45, 0x00000200
+    CONTROL "135", 1158, "Button", 0x50010000, 5, 276, 15, 15
+    CONTROL "180", 1160, "Button", 0x50010000, 5, 292, 15, 15
+    CONTROL "225", 1162, "Button", 0x50010000, 5, 306, 15, 15
+    CONTROL "270", 1164, "Button", 0x50010000, 21, 306, 15, 15
+    CONTROL "90", 1166, "Button", 0x50010000, 21, 276, 15, 15
+    CONTROL "45", 1168, "Button", 0x50010000, 35, 276, 15, 15
+    CONTROL "360", 1170, "Button", 0x50010000, 35, 292, 15, 15
+    CONTROL "315", 1172, "Button", 0x50010000, 35, 306, 15, 15
+    CONTROL "Up", 1174, "Button", 0x50010000, 60, 281, 15, 15
+    CONTROL "Dn", 1176, "Button", 0x50010000, 60, 297, 15, 15
+    CONTROL "", 1044, "Button", 0x58010003, 5, 151, 50, 8
+    CONTROL "", 1046, "Button", 0x58010003, 5, 161, 50, 8
+    CONTROL "", 1048, "Button", 0x58010003, 5, 171, 50, 8
+    CONTROL "", 1050, "Button", 0x58010003, 5, 181, 50, 8
+    CONTROL "", 1052, "Button", 0x58010003, 65, 151, 50, 8
+    CONTROL "", 1055, "Button", 0x58010003, 65, 161, 50, 8
+    CONTROL "", 1057, "Button", 0x58010003, 65, 171, 50, 8
+    CONTROL "", 1059, "Button", 0x58010003, 65, 181, 50, 8
+    CONTROL "!Easy", 1061, "Button", 0x50010003, 125, 151, 50, 8
+    CONTROL "!Medium", 1064, "Button", 0x50010003, 125, 161, 50, 8
+    CONTROL "!Hard", 1066, "Button", 0x50010003, 125, 171, 50, 10
+    CONTROL "!DeathMatch", 1068, "Button", 0x50010003, 125, 181, 55, 10
+    CONTROL "", 1156, "ListBox", 0x50a10583, 5, 192, 180, 50, 0x00000200
+    CONTROL "Del Key/Pair", 1182, "Button", 0x50010000, 105, 281, 45, 15
+    CONTROL "", 1186, "Edit", 0x50b108c4, 83, 298, 95, 30
+    CONTROL "Key", 1224, "Static", 0x50020000, 5, 246, 25, 10
+    CONTROL "Value", 1227, "Static", 0x50020000, 5, 262, 25, 10
+    CONTROL "", 1229, "Edit", 0x50810080, 40, 245, 145, 12
+    CONTROL "", 1148, "Edit", 0x50810080, 40, 261, 145, 12
+    CONTROL "Hide", 1000, "Button", 0x50010000, 190, 328, 7, 6
+    CONTROL "Model...", 1294, "Button", 0x50010000, 198, 264, 36, 11
+    CONTROL "Tab1", 1312, "SysTabControl32", 0x50800002, 3, 338, 223, 14
+END
+
+110 DIALOGEX 0, 0, 127, 76
+STYLE 0x00c800c0
+CAPTION "Find brush"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "OK", 1, "Button", 0x50010001, 5, 55, 50, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 65, 55, 50, 14
+    CONTROL "", 1231, "Edit", 0x50812080, 80, 15, 46, 13, 0x00000200
+    CONTROL "", 1225, "Edit", 0x50812080, 80, 30, 46, 13, 0x00000200
+    CONTROL "Entity number", 4294967295, "Static", 0x50020000, 10, 15, 60, 8
+    CONTROL "Brush number", 4294967295, "Static", 0x50020000, 10, 30, 65, 8
+END
+
+184 DIALOGEX 0, 0, 185, 45
+STYLE 0x00c800c0
+CAPTION "Go to position"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "", 1417, "Edit", 0x50810080, 5, 6, 174, 13, 0x00000200
+    CONTROL "OK", 1, "Button", 0x50010000, 36, 25, 50, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 96, 25, 50, 14
+END
+
+112 DIALOG 0, 0, 129, 65
+STYLE 0x80c800c0
+CAPTION "Arbitrary rotation"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "", 1236, "Edit", 0x50810080, 23, 3, 29, 14
+    CONTROL "Spin1", 1001, "msctls_updown32", 0x50000037, 52, 3, 11, 14
+    CONTROL "", 1144, "Edit", 0x50810080, 23, 21, 29, 14
+    CONTROL "Spin1", 1002, "msctls_updown32", 0x50000037, 53, 21, 11, 14
+    CONTROL "", 1139, "Edit", 0x50810080, 23, 39, 29, 14
+    CONTROL "Spin1", 1004, "msctls_updown32", 0x50000037, 53, 39, 11, 14
+    CONTROL "OK", 1, "Button", 0x50010001, 82, 3, 39, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 82, 19, 39, 14
+    CONTROL "Apply", 3, "Button", 0x50010000, 82, 39, 39, 14
+    CONTROL "X", 65535, "Static", 0x50020002, 8, 6, 8, 8
+    CONTROL "Y", 65535, "Static", 0x50020002, 8, 24, 8, 8
+    CONTROL "Z", 65535, "Static", 0x50020002, 8, 42, 8, 8
+END
+
+113 DIALOGEX 0, 0, 130, 47
+STYLE 0x00c800c0
+CAPTION "Arbitrary sides"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "", 1233, "Edit", 0x50810080, 27, 6, 40, 14, 0x00000200
+    CONTROL "OK", 1, "Button", 0x50010001, 85, 4, 41, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 85, 22, 41, 14
+    CONTROL "Sides:", 4294967295, "Static", 0x50020000, 6, 8, 20, 8
+END
+
+114 DIALOGEX 0, 0, 147, 78
+STYLE 0x80c800c0
+CAPTION "About CoD2Radiant"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL "OK", 1, "Button", 0x50010001, 48, 58, 51, 14
+    CONTROL "CoD2Radiant\nCopyright ©1999-2005 id/Infinity Ward\n\nCoD2Radiant is an unsupported product\n", 4294967295, "Static", 0x5002000c, 8, 8, 132, 35
+END
+
+116 DIALOGEX 400, 100, 192, 266
+STYLE 0x80c800c4
+EXSTYLE 0x00010000
+CAPTION "Surface inspector"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "Texture", 4294967295, "Static", 0x50020002, 36, 10, 25, 8
+    CONTROL "", 1245, "Edit", 0x50810880, 66, 7, 122, 12
+    CONTROL "Horizontal shift", 4294967295, "Static", 0x50020002, 6, 28, 55, 8
+    CONTROL "", 1195, "Edit", 0x50810080, 66, 25, 45, 12
+    CONTROL "Spin2", 1248, "msctls_updown32", 0x50000034, 112, 25, 11, 14
+    CONTROL "Vertical shift", 4294967295, "Static", 0x50020002, 6, 43, 55, 8
+    CONTROL "", 1196, "Edit", 0x50810080, 66, 41, 45, 12
+    CONTROL "Spin2", 1251, "msctls_updown32", 0x50000034, 112, 41, 11, 14
+    CONTROL "Horizontal stretch", 4294967295, "Static", 0x50020002, 6, 60, 55, 8
+    CONTROL "", 1211, "Edit", 0x50810080, 66, 58, 45, 12
+    CONTROL "Spin2", 1257, "msctls_updown32", 0x50000034, 112, 58, 11, 14
+    CONTROL "Vertical stretch", 4294967295, "Static", 0x50020002, 6, 77, 55, 8
+    CONTROL "", 1213, "Edit", 0x50810080, 66, 75, 45, 12
+    CONTROL "Spin2", 1254, "msctls_updown32", 0x50000034, 112, 75, 11, 14
+    CONTROL "Rotate", 4294967295, "Static", 0x50020002, 31, 94, 30, 8
+    CONTROL "", 1217, "Edit", 0x50810080, 66, 92, 45, 12
+    CONTROL "Spin2", 1259, "msctls_updown32", 0x50000034, 112, 91, 11, 14
+    CONTROL "Sample size", 4294967295, "Static", 0x50020002, 13, 111, 47, 8
+    CONTROL "", 1035, "Edit", 0x50810080, 66, 109, 45, 12
+    CONTROL "", 1260, "msctls_updown32", 0x50000034, 112, 107, 11, 14
+    CONTROL "Patch Texturing", 4294967295, "Button", 0x50000007, 5, 123, 183, 120
+    CONTROL "CAP", 1282, "Button", 0x50010000, 11, 134, 30, 12
+    CONTROL "Set...", 1283, "Button", 0x50010000, 46, 134, 30, 12
+    CONTROL "Natural", 1284, "Button", 0x50010000, 81, 134, 30, 12
+    CONTROL "Fit", 1286, "Button", 0x50010000, 116, 134, 30, 12
+    CONTROL "Lmap", 1287, "Button", 0x50010000, 151, 134, 30, 12
+    CONTROL "Done", 1489, "Button", 0x50010000, 47, 247, 40, 14
+    CONTROL "Cancel", 1198, "Button", 0x50010000, 101, 247, 40, 14
+    CONTROL "Texture will be fit across the patch based on the x and y values given. Values of 1x1 will ""fit"" the texture. 2x2 will repeat it twice, etc.", 4294967295, "Static", 0x50020000, 12, 150, 153, 26
+    CONTROL "Texture x:", 4294967295, "Static", 0x50020000, 12, 179, 32, 8
+    CONTROL "", 1089, "Edit", 0x50810082, 47, 177, 36, 12
+    CONTROL "", 1453, "msctls_updown32", 0x50020036, 100, 176, 11, 14
+    CONTROL "Texture y:", 4294967295, "Static", 0x50020000, 12, 195, 32, 8
+    CONTROL "", 1142, "Edit", 0x50810082, 47, 193, 36, 12
+    CONTROL "", 1455, "msctls_updown32", 0x50020036, 100, 191, 11, 14
+    CONTROL "Terrain uses 2D distance (good for ground)", 1477, "Button", 0x50020009, 12, 210, 151, 10
+    CONTROL "Terrain uses 3d distance (good for curvy walls)", 1478, "Button", 0x50000009, 12, 220, 162, 10
+    CONTROL "Terrain emulates curves (backwards compatibility)", 1479, "Button", 0x50000009, 12, 230, 172, 10
+    CONTROL "Repeats in", 4294967295, "Static", 0x50020000, 128, 60, 34, 8
+    CONTROL "Repeats in", 4294967295, "Static", 0x50020000, 128, 77, 34, 8
+    CONTROL "88888", 1560, "Static", 0x50020002, 164, 58, 24, 12, 0x00000200
+    CONTROL "88888", 1562, "Static", 0x50020002, 164, 75, 24, 12, 0x00000200
+END
+
+127 DIALOGEX 0, 0, 322, 339
+STYLE 0x80c800c0
+CAPTION "CoD2Radiant Preferences"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL "Mouse", 4294967295, "Button", 0x50000007, 7, 7, 261, 28
+    CONTROL "&2 button", 1003, "Button", 0x50020009, 16, 17, 42, 10
+    CONTROL "&3 button", 1005, "Button", 0x50000009, 63, 17, 42, 10
+    CONTROL "Views / Rendering", 4294967295, "Button", 0x50000007, 7, 38, 307, 104
+    CONTROL 134, 134, "Static", 0x5000000e, 13, 48, 21, 19
+    CONTROL "n", 1006, "Button", 0x50020009, 18, 69, 10, 10
+    CONTROL 136, 137, "Static", 0x5000000e, 40, 48, 21, 19
+    CONTROL "", 1009, "Button", 0x50000009, 45, 69, 11, 10
+    CONTROL 140, 141, "Static", 0x5000000e, 67, 48, 21, 19
+    CONTROL "", 1012, "Button", 0x50000009, 73, 69, 11, 10
+    CONTROL 142, 142, "Static", 0x5000000e, 93, 48, 21, 19
+    CONTROL "", 1014, "Button", 0x50000009, 99, 69, 11, 10
+    CONTROL "Ents use '_color' value", 1420, "Button", 0x50010003, 15, 81, 101, 10
+    CONTROL "Texture brushes in 2d", 1423, "Button", 0x50010003, 15, 92, 101, 10
+    CONTROL "Thick selection lines", 1486, "Button", 0x50010003, 15, 114, 78, 9
+    CONTROL "Camera ", 4294967295, "Button", 0x50000007, 126, 47, 100, 89
+    CONTROL "Slider1", 1219, "msctls_trackbar32", 0x50010000, 128, 57, 92, 11
+    CONTROL "slow", 4294967295, "Static", 0x50020000, 131, 69, 15, 8
+    CONTROL "fast", 4294967295, "Static", 0x50020000, 204, 69, 12, 8
+    CONTROL "Update XY views during\nmouse drags", 1223, "Button", 0x50012003, 129, 79, 91, 18
+    CONTROL "", 1027, "Edit", 0x50810080, 129, 121, 35, 12
+    CONTROL "Farplane", 4294967295, "Static", 0x50020000, 167, 124, 28, 8
+    CONTROL "Texturing", 4294967295, "Button", 0x50000007, 229, 47, 80, 89
+    CONTROL "Texture toolbar", 1047, "Button", 0x50010003, 236, 58, 63, 10
+    CONTROL "Texture scrollbar", 1054, "Button", 0x50010003, 236, 69, 68, 10
+    CONTROL "Texture subset", 1045, "Button", 0x50010003, 236, 80, 63, 10
+    CONTROL "New functionality:", 4294967295, "Button", 0x50000007, 7, 144, 308, 110
+    CONTROL "Right click to drop entities", 1042, "Button", 0x50010003, 13, 155, 95, 10
+    CONTROL "Face selection", 1040, "Button", 0x50010003, 13, 167, 62, 10
+    CONTROL "Rotation inc:", 4294967295, "Static", 0x50020000, 15, 181, 41, 8
+    CONTROL "", 1204, "Edit", 0x50810080, 58, 179, 24, 12
+    CONTROL "Linking keeps selection", 1085, "Button", 0x50010003, 14, 192, 90, 10
+    CONTROL "", 1480, "Edit", 0x50812080, 14, 205, 34, 13
+    CONTROL "Vehicle Arrow Time", 4294967295, "Static", 0x50020000, 52, 206, 63, 8
+    CONTROL "", 1481, "Edit", 0x50812080, 14, 220, 34, 13
+    CONTROL "Vehicle Arrow Size", 4294967295, "Static", 0x50020000, 52, 222, 61, 9
+    CONTROL "ALT always move", 1246, "Button", 0x50010003, 123, 155, 68, 10
+    CONTROL "Snap T to Grid", 1051, "Button", 0x50010003, 123, 167, 62, 10
+    CONTROL "Mouse chaser", 1249, "Button", 0x50010003, 123, 178, 68, 10
+    CONTROL "Paint sizing info", 1084, "Button", 0x50010003, 123, 189, 65, 10
+    CONTROL "", 1456, "Edit", 0x50810080, 202, 155, 35, 12
+    CONTROL "Tolerant Weld", 4294967295, "Static", 0x50020000, 239, 157, 46, 8
+    CONTROL "", 1457, "Edit", 0x50810080, 202, 170, 35, 12
+    CONTROL "Splay Distance", 4294967295, "Static", 0x50020000, 240, 172, 48, 8
+    CONTROL "", 1459, "Edit", 0x50810080, 202, 185, 35, 12
+    CONTROL "Drop Height", 4294967295, "Static", 0x50020000, 240, 187, 39, 8
+    CONTROL "", 1461, "Edit", 0x50810080, 202, 200, 35, 12
+    CONTROL "Scale Base", 4294967295, "Static", 0x50020000, 240, 202, 37, 8
+    CONTROL "", 1463, "Edit", 0x50810080, 202, 215, 35, 12
+    CONTROL "Scale Range", 4294967295, "Static", 0x50020000, 240, 216, 42, 8
+    CONTROL "Don't clamp plane points", 1255, "Button", 0x50010003, 13, 268, 93, 10
+    CONTROL "Snapshots", 1094, "Button", 0x50010003, 13, 280, 49, 10
+    CONTROL "Load last project on open", 1021, "Button", 0x50010003, 111, 268, 96, 10
+    CONTROL "Load last map on open", 1024, "Button", 0x50010003, 111, 280, 88, 10
+    CONTROL "Auto save every ", 1023, "Button", 0x50010003, 111, 292, 66, 10
+    CONTROL "", 1065, "Edit", 0x50812080, 178, 292, 27, 12
+    CONTROL "Spin1", 1079, "msctls_updown32", 0x50000037, 202, 290, 9, 14
+    CONTROL "minutes", 4294967295, "Static", 0x50020000, 213, 294, 25, 8
+    CONTROL "Status point size:", 4294967295, "Static", 0x50020000, 222, 269, 54, 8
+    CONTROL "", 1201, "Edit", 0x50810082, 279, 267, 29, 12
+    CONTROL "Spin1", 1098, "msctls_updown32", 0x50000037, 306, 265, 9, 14
+    CONTROL "Undo Levels:", 4294967295, "Static", 0x50020000, 222, 282, 43, 8
+    CONTROL "", 1208, "Edit", 0x50810082, 279, 280, 29, 12
+    CONTROL "Spin1", 1091, "msctls_updown32", 0x50000037, 306, 279, 9, 14
+    CONTROL "User INI path:", 4294967295, "Static", 0x50020000, 11, 314, 45, 8
+    CONTROL "", 1026, "Edit", 0x50810080, 58, 313, 227, 12
+    CONTROL "...", 1029, "Button", 0x50010000, 290, 313, 16, 11
+    CONTROL "OK", 1, "Button", 0x50010001, 277, 7, 38, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 277, 24, 38, 14
+    CONTROL "Texture meshes in 2d", 1424, "Button", 0x50010003, 15, 103, 101, 10
+    CONTROL "Cull skies when cubic clipping", 1517, "Button", 0x50010003, 15, 125, 109, 9
+    CONTROL "Use mouse wheel in camera window", 1538, "Button", 0x50012003, 185, 14, 80, 16
+    CONTROL "", 1559, "Edit", 0x50812080, 14, 236, 34, 13
+    CONTROL "Model Origin Marker Size", 4294967295, "Static", 0x50020000, 51, 239, 79, 10
+    CONTROL "Maps / Undo / INI", 4294967295, "Button", 0x50000007, 7, 257, 308, 75
+END
+
+128 DIALOGEX 0, 0, 259, 406
+STYLE 0x80c800c0
+CAPTION "Map Info"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL "Close", 1, "Button", 0x50010001, 216, 7, 36, 14
+    CONTROL "World", 4294967295, "Static", 0x50020000, 66, 7, 20, 8, 0x00001000
+    CONTROL "Prefabs", 4294967295, "Static", 0x50020000, 112, 7, 25, 8, 0x00001000
+    CONTROL "Total", 4294967295, "Static", 0x50020000, 163, 7, 17, 8, 0x00001000
+    CONTROL "Brushes", 4294967295, "Static", 0x50020000, 7, 17, 26, 8
+    CONTROL "888888", 1490, "Static", 0x50020000, 61, 17, 25, 8, 0x00001000
+    CONTROL "888888", 1491, "Static", 0x50020000, 112, 18, 25, 8, 0x00001000
+    CONTROL "888888", 1492, "Static", 0x50020000, 155, 18, 25, 8, 0x00001000
+    CONTROL "Curves", 4294967295, "Static", 0x50020000, 7, 25, 23, 8
+    CONTROL "888888", 1493, "Static", 0x50020000, 61, 25, 25, 8, 0x00001000
+    CONTROL "888888", 1494, "Static", 0x50020000, 112, 25, 25, 8, 0x00001000
+    CONTROL "888888", 1495, "Static", 0x50020000, 155, 25, 25, 8, 0x00001000
+    CONTROL "Terrain", 4294967295, "Static", 0x50020000, 7, 33, 23, 8
+    CONTROL "888888", 1496, "Static", 0x50020000, 61, 33, 25, 8, 0x00001000
+    CONTROL "888888", 1497, "Static", 0x50020000, 112, 33, 25, 8, 0x00001000
+    CONTROL "888888", 1498, "Static", 0x50020000, 155, 33, 25, 8, 0x00001000
+    CONTROL "Total", 4294967295, "Static", 0x50020000, 7, 41, 17, 8
+    CONTROL "888888", 1499, "Static", 0x50020000, 61, 41, 25, 8, 0x00001000
+    CONTROL "888888", 1500, "Static", 0x50020000, 112, 42, 25, 8, 0x00001000
+    CONTROL "888888", 1501, "Static", 0x50020000, 155, 42, 25, 8, 0x00001000
+    CONTROL "Brush Entities", 4294967295, "Static", 0x50020000, 7, 55, 44, 8
+    CONTROL "888888", 1502, "Static", 0x50020000, 61, 55, 25, 8, 0x00001000
+    CONTROL "888888", 1503, "Static", 0x50020000, 112, 55, 25, 8, 0x00001000
+    CONTROL "888888", 1504, "Static", 0x50020000, 155, 55, 25, 8, 0x00001000
+    CONTROL "Box Entities", 4294967295, "Static", 0x50020000, 7, 63, 38, 8
+    CONTROL "888888", 1505, "Static", 0x50020000, 61, 63, 25, 8, 0x00001000
+    CONTROL "888888", 1506, "Static", 0x50020000, 112, 63, 25, 8, 0x00001000
+    CONTROL "888888", 1507, "Static", 0x50020000, 155, 63, 25, 8, 0x00001000
+    CONTROL "Model Entities", 4294967295, "Static", 0x50020000, 7, 71, 45, 8
+    CONTROL "888888", 1508, "Static", 0x50020000, 61, 71, 25, 8, 0x00001000
+    CONTROL "888888", 1509, "Static", 0x50020000, 112, 71, 25, 8, 0x00001000
+    CONTROL "888888", 1510, "Static", 0x50020000, 155, 71, 25, 8, 0x00001000
+    CONTROL "Prefabs", 4294967295, "Static", 0x50020000, 7, 79, 25, 8
+    CONTROL "888888", 1511, "Static", 0x50020000, 61, 79, 25, 8, 0x00001000
+    CONTROL "888888", 1512, "Static", 0x50020000, 112, 79, 25, 8, 0x00001000
+    CONTROL "888888", 1513, "Static", 0x50020000, 155, 79, 25, 8, 0x00001000
+    CONTROL "Total", 4294967295, "Static", 0x50020000, 7, 87, 17, 8
+    CONTROL "888888", 1514, "Static", 0x50020000, 61, 87, 25, 8, 0x00001000
+    CONTROL "888888", 1515, "Static", 0x50020000, 112, 87, 25, 8, 0x00001000
+    CONTROL "888888", 1516, "Static", 0x50020000, 155, 87, 25, 8, 0x00001000
+    CONTROL "Entity breakdown", 4294967295, "Static", 0x50020000, 7, 105, 56, 8
+    CONTROL "", 1013, "ListBox", 0x50a10183, 7, 116, 245, 283
+END
+
+129 DIALOG 0, 0, 294, 226
+STYLE 0x80c800c0
+CAPTION "Entities"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Close", 1, "Button", 0x50010001, 248, 205, 39, 14
+    CONTROL "Tree1", 1022, "SysTreeView32", 0x50810007, 7, 7, 148, 212
+    CONTROL "Select", 2, "Button", 0x50010001, 161, 205, 39, 14
+    CONTROL "List2", 1025, "SysListView32", 0x50818205, 161, 7, 126, 187
+END
+
+131 DIALOGEX 0, 0, 246, 46
+STYLE 0x80c800c0
+CAPTION "New project"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL "", 1033, "Edit", 0x50810080, 57, 25, 116, 12
+    CONTROL "OK", 1, "Button", 0x50010001, 189, 7, 50, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 189, 24, 50, 14
+    CONTROL "Project name:", 4294967295, "Static", 0x50020000, 7, 27, 44, 8
+    CONTROL "This creates a new project with the given name.  You will then be prompted to change the settings.", 4294967295, "Static", 0x50020000, 7, 7, 165, 17
+END
+
+132 DIALOG 0, 0, 283, 223
+STYLE 0x80c800c0
+CAPTION "Mapped Commands"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Close", 1, "Button", 0x50010001, 241, 202, 35, 14
+    CONTROL "", 1036, "ListBox", 0x50a10183, 7, 7, 221, 209
+END
+
+145 DIALOG 0, 0, 122, 74
+STYLE 0x80c800c0
+CAPTION "Scale"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "OK", 1, "Button", 0x50010001, 79, 7, 36, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 79, 23, 36, 14
+    CONTROL "X:", 65535, "Static", 0x50020000, 7, 15, 8, 8
+    CONTROL "Y:", 65535, "Static", 0x50020000, 7, 32, 8, 8
+    CONTROL "Z:", 65535, "Static", 0x50020000, 7, 49, 8, 8
+    CONTROL "", 1089, "Edit", 0x50810080, 22, 13, 32, 12
+    CONTROL "", 1142, "Edit", 0x50810080, 22, 30, 32, 12
+    CONTROL "", 1147, "Edit", 0x50810080, 22, 47, 32, 12
+END
+
+147 DIALOGEX 0, 0, 222, 118
+STYLE 0x80c800c4
+EXSTYLE 0x00010000
+CAPTION "Find replace texture(s)"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "", 1097, "Edit", 0x50810080, 26, 6, 132, 12
+    CONTROL "", 1101, "Edit", 0x50810080, 44, 21, 114, 12
+    CONTROL "Replace within selected brushes only", 1105, "Button", 0x50010003, 12, 60, 133, 10
+    CONTROL "Force replacement (ignore current texture name)", 1109, "Button", 0x50010003, 12, 72, 167, 10
+    CONTROL "OK", 1, "Button", 0x50010001, 174, 6, 40, 11
+    CONTROL "Close", 2, "Button", 0x50010001, 174, 36, 40, 12
+    CONTROL "Find:", 4294967295, "Static", 0x50020000, 6, 8, 16, 8
+    CONTROL "Replace:", 4294967295, "Static", 0x50020000, 6, 23, 30, 8
+    CONTROL "Apply", 121, "Button", 0x50010001, 174, 20, 40, 12
+    CONTROL "Live updates from Texture/Camera Windows", 123, "Button", 0x50010003, 12, 96, 157, 10
+    CONTROL "Recurse into Prefabs", 1525, "Button", 0x50010003, 12, 84, 162, 10
+    CONTROL "Options", 4294967295, "Button", 0x50000007, 6, 48, 210, 66
+END
+
+150 DIALOG 0, 0, 186, 95
+STYLE 0x80c00040
+CAPTION "Information"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "", 1136, "Edit", 0x58a10004, 7, 7, 172, 81
+END
+
+153 DIALOGEX 250, 100, 385, 127
+STYLE 0x00c800c0
+CAPTION "Project Settings"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "Project settings", 4294967295, "Button", 0x50000007, 5, 7, 324, 113
+    CONTROL "basepath (.EXE location)", 4294967295, "Static", 0x50020000, 38, 22, 79, 8
+    CONTROL "", 1265, "Edit", 0x50810080, 119, 20, 205, 12
+    CONTROL "mapspath (.MAP location)", 4294967295, "Static", 0x50020000, 34, 42, 82, 8
+    CONTROL "", 1274, "Edit", 0x50810080, 119, 40, 205, 12
+    CONTROL "entitypath", 4294967295, "Static", 0x50020000, 83, 62, 32, 8
+    CONTROL "", 1253, "Edit", 0x50810080, 119, 60, 205, 12
+    CONTROL "game dir (aka ""fs_game"")", 4294967295, "Static", 0x50020000, 35, 82, 81, 8
+    CONTROL "", 1260, "Edit", 0x50810080, 119, 80, 205, 12
+    CONTROL "base game dir (""fs_basegame"")", 4294967295, "Static", 0x50020000, 15, 102, 100, 8
+    CONTROL "", 1273, "Edit", 0x50810080, 119, 100, 205, 12
+    CONTROL "OK", 1, "Button", 0x50010001, 334, 10, 45, 13
+    CONTROL "Cancel", 2, "Button", 0x50010000, 334, 26, 45, 13
+END
+
+155 DIALOG 300, 200, 312, 65
+STYLE 0x80c800c0
+CAPTION "Add command"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "OK", 1, "Button", 0x50010001, 116, 44, 37, 13
+    CONTROL "Cancel", 2, "Button", 0x50010000, 159, 44, 37, 13
+    CONTROL "", 1269, "Edit", 0x50810080, 44, 8, 254, 12
+    CONTROL "", 1267, "Edit", 0x50810080, 44, 26, 254, 12
+    CONTROL "Menu text", 65535, "Static", 0x50020000, 5, 10, 32, 8
+    CONTROL "Command", 65535, "Static", 0x50020000, 5, 28, 32, 8
+END
+
+154 DIALOG 0, 0, 313, 19
+STYLE 0x40000040
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "", 1195, "Edit", 0x50810080, 33, 4, 32, 12
+    CONTROL "Spin1", 1248, "msctls_updown32", 0x50000034, 56, 3, 10, 14
+    CONTROL "", 1196, "Edit", 0x50810080, 76, 4, 32, 12
+    CONTROL "Spin1", 1251, "msctls_updown32", 0x50000034, 97, 3, 11, 14
+    CONTROL "", 1211, "Edit", 0x50810080, 143, 4, 32, 12
+    CONTROL "Spin1", 1257, "msctls_updown32", 0x50000034, 164, 3, 11, 14
+    CONTROL "", 1213, "Edit", 0x50810080, 188, 4, 32, 12
+    CONTROL "Spin1", 1254, "msctls_updown32", 0x50000034, 210, 3, 11, 14
+    CONTROL "", 1217, "Edit", 0x50810080, 252, 4, 32, 12
+    CONTROL "Spin1", 1259, "msctls_updown32", 0x50000034, 272, 3, 11, 14
+    CONTROL "Shift H", 65535, "Static", 0x50020000, 7, 6, 22, 8
+    CONTROL "V", 65535, "Static", 0x50020000, 68, 6, 8, 8
+    CONTROL "Scale H", 65535, "Static", 0x50020000, 112, 6, 26, 8
+    CONTROL "V", 65535, "Static", 0x50020000, 180, 6, 8, 8
+    CONTROL "Rotate", 65535, "Static", 0x50020000, 226, 6, 22, 8
+    CONTROL "Button1", 1070, "Button", 0x40000001 | NOT WS_VISIBLE, 278, 2, 11, 8
+    CONTROL "", 1262, "Edit", 0x50810080, 287, 4, 20, 12
+END
+
+157 DIALOG 0, 0, 129, 46
+STYLE 0x80c800c0
+CAPTION "Patch density"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Width:", 65535, "Static", 0x50020000, 9, 9, 22, 8
+    CONTROL "", 1280, "ComboBox", 0x50210003, 38, 7, 33, 121
+    CONTROL "&Height:", 65535, "Static", 0x50020000, 7, 27, 24, 8
+    CONTROL "", 1281, "ComboBox", 0x50210003, 38, 25, 33, 121
+    CONTROL "OK", 1, "Button", 0x50010001, 90, 7, 32, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 90, 24, 32, 14
+END
+
+159 DIALOGEX 0, 0, 186, 117
+STYLE 0x80c800c0
+CAPTION "Patch texture layout"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL "OK", 1, "Button", 0x50010001, 141, 7, 38, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 141, 24, 38, 14
+    CONTROL "Texture will be fit across the patch based on the x and y values given. Values of 1x1 will ""fit"" the texture. 2x2 will repeat it twice, etc.", 4294967295, "Static", 0x50020000, 7, 7, 122, 36
+    CONTROL "Texture x:", 4294967295, "Static", 0x50020000, 7, 48, 32, 8
+    CONTROL "", 1089, "Edit", 0x50810082, 42, 46, 36, 12
+    CONTROL "", 1453, "msctls_updown32", 0x50020036, 95, 45, 11, 14
+    CONTROL "Texture y:", 4294967295, "Static", 0x50020000, 7, 64, 32, 8
+    CONTROL "", 1142, "Edit", 0x50810082, 42, 62, 36, 12
+    CONTROL "", 1455, "msctls_updown32", 0x50020036, 95, 60, 11, 14
+    CONTROL "Terrain uses 2D distance (good for ground)", 1449, "Button", 0x50020009, 7, 79, 151, 10
+    CONTROL "Terrain uses 3d distance (good for curvy walls)", 1475, "Button", 0x50000009, 7, 89, 162, 10
+    CONTROL "Terrain emulates curves (backwards compatibility)", 1476, "Button", 0x50000009, 7, 99, 172, 10
+END
+
+161 DIALOGEX 0, 0, 171, 84
+STYLE 0x80c800c0
+CAPTION "Cap"
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL "OK", 1, "Button", 0x50010001, 123, 7, 41, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 123, 25, 41, 14
+    CONTROL "Bevel", 1285, "Button", 0x50020009, 31, 10, 50, 10
+    CONTROL "Endcap", 1287, "Button", 0x50000009, 31, 28, 50, 10
+    CONTROL "Inverted Bevel", 1289, "Button", 0x50000009, 31, 47, 68, 10
+    CONTROL "Inverted Endcap", 1291, "Button", 0x50000009, 31, 65, 75, 10
+    CONTROL 165, 4294967295, "Static", 0x5000180e, 7, 7, 18, 15
+    CONTROL 166, 4294967295, "Static", 0x5000180e, 7, 44, 18, 15
+    CONTROL 163, 4294967295, "Static", 0x5000180e, 7, 26, 18, 15
+    CONTROL 162, 4294967295, "Static", 0x5000180e, 7, 63, 18, 15
+END
+
+164 DIALOG 0, 0, 204, 63
+STYLE 0x80c800c0
+CAPTION "Thicken Patch"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "OK", 1, "Button", 0x50010001, 158, 7, 39, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 158, 24, 39, 14
+    CONTROL "This produces a func_grouped set of patches that contains the original patch along with the 'thick' patch and an optional set of seam patches. ", 65535, "Static", 0x50020000, 7, 7, 145, 33
+    CONTROL "", 1290, "Edit", 0x50810080, 38, 42, 26, 12
+    CONTROL "Amount:", 65535, "Static", 0x50020000, 7, 44, 27, 8
+    CONTROL "Seams", 1288, "Button", 0x50010003, 74, 43, 37, 10
+END
+
+172 DIALOG 0, 0, 272, 178
+STYLE 0x80c800c0
+CAPTION "Patch Properties"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "", 1301, "ComboBox", 0x50210103, 15, 29, 34, 79
+    CONTROL "", 1302, "ComboBox", 0x50210103, 54, 29, 34, 84
+    CONTROL "", 1089, "Edit", 0x50810080, 34, 49, 54, 12
+    CONTROL "", 1142, "Edit", 0x50810080, 33, 64, 55, 12
+    CONTROL "", 1147, "Edit", 0x50810080, 33, 81, 55, 12
+    CONTROL "", 1102, "Edit", 0x50810080, 33, 98, 55, 12
+    CONTROL "", 1106, "Edit", 0x50810080, 33, 115, 55, 12
+    CONTROL "", 1303, "ComboBox", 0x50210103, 33, 134, 55, 79
+    CONTROL "", 1033, "Edit", 0x50810080, 106, 29, 144, 12
+    CONTROL "", 1195, "Edit", 0x50810080, 107, 48, 45, 12
+    CONTROL "Spin2", 1248, "msctls_updown32", 0x50000034, 141, 48, 11, 14
+    CONTROL "", 1196, "Edit", 0x50810080, 107, 64, 45, 12
+    CONTROL "Spin2", 1251, "msctls_updown32", 0x50000034, 141, 64, 11, 14
+    CONTROL "", 1211, "Edit", 0x50810080, 107, 81, 45, 12
+    CONTROL "Spin2", 1257, "msctls_updown32", 0x50000034, 141, 81, 11, 14
+    CONTROL "", 1213, "Edit", 0x50810080, 107, 98, 45, 12
+    CONTROL "Spin2", 1254, "msctls_updown32", 0x50000034, 141, 98, 11, 14
+    CONTROL "", 1217, "Edit", 0x50810080, 107, 115, 45, 12
+    CONTROL "Spin2", 1259, "msctls_updown32", 0x50000034, 141, 114, 11, 14
+    CONTROL "CAP", 1282, "Button", 0x50010000, 109, 134, 32, 13
+    CONTROL "Set...", 1283, "Button", 0x50010000, 148, 134, 32, 13
+    CONTROL "Natural", 1284, "Button", 0x50010000, 185, 134, 32, 13
+    CONTROL "Fit", 1286, "Button", 0x50010000, 225, 134, 32, 13
+    CONTROL "Apply", 3, "Button", 0x50010000, 184, 159, 38, 12
+    CONTROL "Done", 1, "Button", 0x50010001, 227, 159, 38, 12
+    CONTROL "Row:", 65535, "Static", 0x50020000, 15, 17, 18, 8
+    CONTROL "Column:", 65535, "Static", 0x50020000, 54, 17, 26, 8
+    CONTROL "X:", 65535, "Static", 0x50020000, 21, 51, 8, 8
+    CONTROL "Y:", 65535, "Static", 0x50020000, 21, 66, 8, 8
+    CONTROL "Z:", 65535, "Static", 0x50020000, 21, 83, 8, 8
+    CONTROL "S:", 65535, "Static", 0x50020000, 21, 100, 8, 8
+    CONTROL "T:", 65535, "Static", 0x50020000, 21, 117, 8, 8
+    CONTROL "Name:", 65535, "Static", 0x50020000, 106, 17, 22, 8
+    CONTROL "Vertical shift", 65535, "Static", 0x50020000, 157, 66, 65, 8
+    CONTROL "Horizontal stretch", 65535, "Static", 0x50020000, 157, 83, 65, 8
+    CONTROL "Vertical stretch", 65535, "Static", 0x50020000, 157, 100, 65, 8
+    CONTROL "Rotate", 65535, "Static", 0x50020000, 157, 117, 30, 8
+    CONTROL "Horizontal shift", 65535, "Static", 0x50020000, 157, 51, 65, 8
+    CONTROL "Texturing", 65535, "Button", 0x50000007, 99, 7, 166, 148
+    CONTROL "Details", 65535, "Button", 0x50000007, 7, 7, 87, 148
+    CONTROL "Type:", 65535, "Static", 0x50020000, 13, 136, 19, 8
+END
+
+178 DIALOG 0, 0, 186, 46
+STYLE 0x80c800c0
+CAPTION "New"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "", 1033, "Edit", 0x50810080, 31, 10, 106, 12
+    CONTROL "OK", 1, "Button", 0x50010001, 143, 7, 36, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 143, 24, 36, 14
+    CONTROL "Name:", 65535, "Static", 0x50020000, 7, 12, 22, 8
+END
+
+181 DIALOG 0, 0, 277, 295
+STYLE 0x80c800c4
+CAPTION "Camera Inspector"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Close", 1, "Button", 0x50010001, 220, 274, 50, 14
+    CONTROL "Name", 65535, "Static", 0x50020000, 7, 14, 24, 8
+    CONTROL "", 1351, "Edit", 0x50810080, 32, 12, 154, 12
+    CONTROL "Edit >", 65535, "Static", 0x50020000, 11, 70, 20, 8
+    CONTROL "", 1352, "ComboBox", 0x50210003, 33, 68, 154, 81
+    CONTROL "Add Target...", 1076, "Button", 0x50010000, 34, 54, 53, 11
+    CONTROL "", 1353, "ScrollBar", 0x50000000, 14, 168, 165, 10
+    CONTROL "Length ( seconds )", 65535, "Static", 0x50020000, 14, 140, 60, 8
+    CONTROL "", 1354, "Edit", 0x50810080, 75, 138, 30, 12
+    CONTROL "Current Time:", 65535, "Static", 0x50020000, 14, 156, 43, 8
+    CONTROL "", 1299, "ListBox", 0x50a10181, 14, 207, 152, 65
+    CONTROL "Time", 65535, "Button", 0x50000007, 7, 129, 200, 159
+    CONTROL "", 1355, "Edit", 0x50810882, 61, 154, 40, 12
+    CONTROL "Events", 65535, "Static", 0x50020000, 14, 195, 23, 8
+    CONTROL "Add...", 1356, "Button", 0x50010000, 171, 207, 32, 11
+    CONTROL "Del", 1357, "Button", 0x50010000, 171, 221, 32, 11
+    CONTROL "Apply", 119, "Button", 0x50010001, 220, 91, 50, 14
+    CONTROL "Load...", 57601, "Button", 0x50010001, 220, 26, 50, 14
+    CONTROL "Save...", 57603, "Button", 0x50010001, 220, 42, 50, 14
+    CONTROL "New", 57600, "Button", 0x50010001, 220, 7, 50, 14
+    CONTROL "Preview", 122, "Button", 0x50010001, 220, 109, 50, 14
+    CONTROL "Track Camera", 1358, "Button", 0x50010003, 14, 180, 61, 10
+    CONTROL "of", 65535, "Static", 0x50020000, 109, 155, 11, 9
+    CONTROL "", 1360, "Edit", 0x50810882, 122, 154, 35, 12
+    CONTROL "Path and Target editing", 65535, "Button", 0x50000007, 7, 43, 201, 83
+    CONTROL "Edit Points", 1370, "Button", 0x50020009, 13, 86, 52, 9
+    CONTROL "Add Points", 1372, "Button", 0x50000009, 13, 97, 52, 9
+    CONTROL "Delete Selected", 1373, "Button", 0x50010000, 13, 109, 61, 11
+    CONTROL "Type:", 65535, "Static", 0x50020000, 7, 30, 20, 9
+    CONTROL "", 1375, "Edit", 0x50810880, 32, 28, 48, 12
+    CONTROL "Select All", 1377, "Button", 0x50010000, 78, 109, 61, 11
+END
+
+182 DIALOG 0, 0, 166, 199
+STYLE 0x80c800c0
+CAPTION "Camera Event"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Wait", 1359, "Button", 0x50020009, 16, 18, 31, 10
+    CONTROL "Target wait", 1366, "Button", 0x50000009, 16, 28, 51, 10
+    CONTROL "Speed", 1368, "Button", 0x50000009, 16, 38, 37, 10
+    CONTROL "Change target", 1361, "Button", 0x50000009, 16, 48, 61, 10
+    CONTROL "Snap target", 1362, "Button", 0x50000009, 16, 58, 53, 10
+    CONTROL "FOV", 1363, "Button", 0x50000009, 16, 68, 30, 10
+    CONTROL "Run script", 1364, "Button", 0x50000009, 16, 78, 48, 10
+    CONTROL "Trigger", 1369, "Button", 0x50000009, 16, 88, 38, 10
+    CONTROL "Stop", 1371, "Button", 0x50000009, 16, 99, 31, 10
+    CONTROL "Change to Camera", 1374, "Button", 0x50000009, 16, 110, 75, 10
+    CONTROL "Fade Down", 1376, "Button", 0x50000009, 16, 120, 58, 10
+    CONTROL "Fade Up", 1378, "Button", 0x50000009, 16, 130, 40, 10
+    CONTROL "Feather", 1379, "Button", 0x50000009, 16, 141, 40, 10
+    CONTROL "", 1365, "Edit", 0x50810080, 7, 180, 124, 12
+    CONTROL "OK", 1, "Button", 0x50010001, 124, 7, 35, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 123, 24, 35, 14
+    CONTROL "Type", 65535, "Button", 0x50000007, 7, 7, 94, 149
+    CONTROL "Paremeter:", 65535, "Static", 0x50020000, 7, 168, 35, 8
+END
+
+183 DIALOG 0, 0, 194, 93
+STYLE 0x80c800c0
+CAPTION "Camera Target"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "Fixed", 1367, "Button", 0x50020009, 15, 38, 37, 10
+    CONTROL "Interpolated", 1005, "Button", 0x50000009, 15, 49, 60, 11
+    CONTROL "Spline", 1007, "Button", 0x50000009, 15, 61, 60, 11
+    CONTROL "OK", 1, "Button", 0x50010001, 146, 7, 41, 11
+    CONTROL "Cancel", 2, "Button", 0x50010000, 146, 21, 41, 11
+    CONTROL "Name:", 65535, "Static", 0x50020000, 7, 7, 23, 10
+    CONTROL "", 1033, "Edit", 0x50810080, 32, 7, 105, 12
+    CONTROL "Type", 65535, "Button", 0x50000007, 7, 26, 130, 53
+END
+
+180 DIALOGEX 0, 0, 236, 331
+STYLE 0x80800040
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL "U\nP\nD\nA\nT\nE", 1, "Button", 0x50012001, 162, 239, 28, 75
+    CONTROL "Surfaces", 4294967295, "Button", 0x50000007, 7, 3, 190, 77
+    CONTROL "CheckWorld", 1415, "Button", 0x50010003, 14, 12, 58, 10
+    CONTROL "CheckStructural", 1386, "Button", 0x50010003, 76, 12, 58, 10
+    CONTROL "CheckCaulk", 1395, "Button", 0x50010003, 137, 12, 56, 10
+    CONTROL "CheckCurves", 1383, "Button", 0x50010003, 14, 24, 60, 10
+    CONTROL "CheckDetail", 1401, "Button", 0x50010003, 76, 24, 59, 10
+    CONTROL "CheckHint", 1396, "Button", 0x50010003, 137, 35, 56, 10
+    CONTROL "CheckTerrain", 1414, "Button", 0x50010003, 14, 35, 59, 10
+    CONTROL "CheckWeaponClip", 1397, "Button", 0x50010003, 76, 35, 59, 10
+    CONTROL "CheckClip", 1384, "Button", 0x50010003, 137, 24, 56, 10
+    CONTROL "CheckSkies", 1403, "Button", 0x50010003, 14, 46, 59, 10
+    CONTROL "CheckNonColliding", 1405, "Button", 0x50010003, 76, 46, 58, 10
+    CONTROL "CheckPortal", 1407, "Button", 0x50010003, 137, 46, 56, 10
+    CONTROL "CheckWater", 1404, "Button", 0x50010003, 14, 57, 58, 10
+    CONTROL "CheckTranslucent", 1406, "Button", 0x50010003, 76, 57, 59, 10
+    CONTROL "CheckGoalVolume", 1523, "Button", 0x50010003, 76, 68, 55, 10
+    CONTROL "Entities", 4294967295, "Button", 0x50000007, 7, 128, 190, 58
+    CONTROL "CheckEnt", 1390, "Button", 0x50010003, 14, 138, 59, 10
+    CONTROL "CheckAI", 1391, "Button", 0x50010003, 76, 138, 60, 10
+    CONTROL "CheckFuncs", 1393, "Button", 0x50010003, 137, 138, 56, 10
+    CONTROL "CheckLights", 1400, "Button", 0x50010003, 14, 149, 59, 10
+    CONTROL "CheckPathNodes", 1413, "Button", 0x50010003, 76, 149, 59, 10
+    CONTROL "CheckInfo", 1412, "Button", 0x50010003, 137, 149, 57, 10
+    CONTROL "CheckEntityModels", 1394, "Button", 0x50010003, 14, 160, 60, 10
+    CONTROL "CheckActionNodes", 1389, "Button", 0x50010003, 76, 160, 59, 10
+    CONTROL "CheckWeapons", 1398, "Button", 0x50010003, 137, 160, 57, 10
+    CONTROL "CheckStaticModels", 1392, "Button", 0x50010003, 14, 171, 60, 10
+    CONTROL "CheckMisc", 1388, "Button", 0x50010003, 76, 171, 59, 10
+    CONTROL "Other", 4294967295, "Button", 0x50000007, 7, 189, 190, 35
+    CONTROL "CheckNames", 1387, "Button", 0x50010003, 14, 199, 60, 10
+    CONTROL "CheckConnections", 1399, "Button", 0x50010003, 76, 199, 59, 10
+    CONTROL "CheckCoordinates", 1416, "Button", 0x50010003, 137, 199, 56, 10
+    CONTROL "CheckAngles", 1381, "Button", 0x50010003, 14, 210, 60, 10
+    CONTROL "CheckBlocks", 1382, "Button", 0x50010003, 76, 210, 59, 10
+    CONTROL "Specific Types Removed", 4294967295, "Button", 0x50000007, 7, 231, 190, 91
+    CONTROL "", 1297, "ListBox", 0x50a10103, 13, 238, 143, 48
+    CONTROL "", 1136, "Edit", 0x50810080, 13, 290, 90, 12
+    CONTROL "Add / Delete", 1380, "Button", 0x50010000, 107, 290, 49, 13
+    CONTROL "Filter Settings Apply to Area Selection", 1411, "Button", 0x50010003, 13, 312, 131, 10
+    CONTROL "CheckTrigger", 1487, "Button", 0x50010003, 13, 91, 54, 10
+    CONTROL "CheckItems", 1488, "Button", 0x50010003, 137, 171, 55, 10
+    CONTROL "CheckDecals", 1408, "Button", 0x50010003, 137, 57, 58, 10
+    CONTROL "CheckMantle", 1409, "Button", 0x50010003, 14, 69, 55, 10
+    CONTROL "CheckBCS", 1539, "Button", 0x50010003, 13, 103, 54, 10
+    CONTROL "CheckNonDecals", 1410, "Button", 0x50010003, 137, 69, 55, 10
+    CONTROL "Triggers", 4294967295, "Button", 0x50000007, 7, 80, 190, 47
+    CONTROL "CheckEscort", 1541, "Button", 0x50010003, 13, 114, 52, 10
+    CONTROL "CheckAmbient", 1623, "Button", 0x50010003, 131, 102, 60, 10
+    CONTROL "CheckFriendly", 1625, "Button", 0x50010003, 131, 91, 60, 10
+    CONTROL "CheckStopSpawn", 1544, "Button", 0x50010003, 69, 114, 60, 10
+    CONTROL "CheckSpawner", 1624, "Button", 0x50010003, 69, 102, 60, 10
+    CONTROL "CheckKill", 1547, "Button", 0x50010003, 69, 91, 60, 10
+END
+
+186 DIALOG 0, 0, 129, 46
+STYLE 0x80c800c0
+CAPTION "Terrain density"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "&Width:", 65535, "Static", 0x50020000, 9, 9, 22, 8
+    CONTROL "", 1280, "ComboBox", 0x50210003, 38, 7, 33, 193
+    CONTROL "&Height:", 65535, "Static", 0x50020000, 7, 27, 24, 8
+    CONTROL "", 1281, "ComboBox", 0x50210003, 38, 25, 33, 193
+    CONTROL "OK", 1, "Button", 0x50010001, 90, 7, 32, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 90, 24, 32, 14
+END
+
+187 DIALOGEX 0, 0, 227, 113
+STYLE 0x00c000c0
+EXSTYLE 0x00000080
+CAPTION "Advanced Patch Editing Options"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "", 1428, "Edit", 0x50810082, 175, 1, 22, 12
+    CONTROL "", 1429, "Edit", 0x50810082, 175, 15, 22, 12
+    CONTROL "", 1430, "Edit", 0x50810082, 175, 29, 22, 12
+    CONTROL "&Paint Height", 1435, "Button", 0x50020009, 3, 45, 55, 10
+    CONTROL "&Flatten", 1437, "Button", 0x50000009, 71, 45, 37, 10
+    CONTROL "&Smooth", 1436, "Button", 0x50000009, 111, 45, 40, 10
+    CONTROL "&Noise", 1438, "Button", 0x50000009, 154, 45, 34, 10
+    CONTROL "&Drag Up / Down", 1439, "Button", 0x50000009, 3, 55, 69, 10
+    CONTROL "Grab Value", 1468, "Button", 0x50000009, 71, 55, 51, 10
+    CONTROL "Disabled", 1440, "Button", 0x50000009, 154, 55, 43, 10
+    CONTROL "Only perform soft selection while this dialog is open", 1431, "Button", 0x50010003, 3, 76, 175, 10
+    CONTROL "&Inner Radius", 1069, "Button", 0x50010000, 3, 1, 49, 12
+    CONTROL "Slider2", 1424, "msctls_trackbar32", 0x50010018, 54, 2, 120, 12
+    CONTROL "&Outer Radius", 1070, "Button", 0x50010000, 3, 15, 49, 12
+    CONTROL "Slider2", 1425, "msctls_trackbar32", 0x50010018, 54, 16, 120, 12
+    CONTROL "&Amplitude", 1071, "Button", 0x50010000, 3, 29, 49, 12
+    CONTROL "Slider2", 1426, "msctls_trackbar32", 0x50010018, 54, 30, 120, 12
+    CONTROL "Allow soft selection on unselected patches", 1432, "Button", 0x50010003, 3, 65, 162, 10
+    CONTROL "Height", 1469, "Button", 0x50020009, 3, 87, 37, 10
+    CONTROL "RGB", 1470, "Button", 0x50000009, 40, 87, 31, 10
+    CONTROL "Red", 1471, "Button", 0x50000009, 71, 87, 29, 10
+    CONTROL "Green", 1472, "Button", 0x50000009, 100, 87, 35, 10
+    CONTROL "Blue", 1473, "Button", 0x50000009, 135, 87, 30, 10
+    CONTROL "Alpha", 1474, "Button", 0x50000009, 165, 87, 34, 10
+    CONTROL "Color...", 1460, "Button", 0x50010000, 3, 98, 32, 12
+    CONTROL "", 1462, "Static", 0x5000100d, 38, 98, 22, 12
+    CONTROL "Alpha...", 1464, "Button", 0x50010000, 71, 98, 32, 12
+    CONTROL "", 1466, "Static", 0x5000100d, 105, 98, 22, 12
+    CONTROL "", 1467, "Edit", 0x50810080, 165, 98, 32, 12, 0x00001000
+    CONTROL "Height", 4294967295, "Static", 0x50020000, 139, 100, 22, 8
+    CONTROL "", 1482, "Edit", 0x50810082, 201, 1, 22, 12
+    CONTROL "", 1483, "Edit", 0x50810082, 201, 14, 22, 12
+END
+
+188 DIALOGEX 0, 0, 139, 89
+STYLE 0x00c800c0
+CAPTION "Select from Key/Value"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "Key", 4294967295, "Static", 0x50020000, 8, 9, 24, 8
+    CONTROL "", 1432, "Edit", 0x50810080, 34, 8, 101, 13, 0x00000200
+    CONTROL "Value", 4294967295, "Static", 0x50020000, 8, 39, 23, 8
+    CONTROL "", 1433, "Edit", 0x50810080, 33, 38, 101, 13, 0x00000200
+    CONTROL "OK", 1, "Button", 0x50010001, 76, 68, 50, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 13, 68, 50, 14
+    CONTROL "Key Substring", 1434, "Button", 0x50010003, 34, 24, 97, 8
+    CONTROL "Value Substring", 1435, "Button", 0x50010003, 33, 54, 101, 8
+END
+
+217 DIALOGEX 0, 0, 274, 311
+STYLE 0x00c800c0
+CAPTION "Script Group Name"
+FONT 8, "MS Sans Serif", 0, 0, 0x1
+BEGIN
+    CONTROL "", 1441, "Edit", 0x50810080, 27, 6, 84, 14, 0x00000200
+    CONTROL "OK", 1, "Button", 0x50010001, 136, 6, 41, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 136, 22, 41, 14
+    CONTROL "Name:", 4294967295, "Static", 0x50020000, 4, 8, 22, 8
+    CONTROL "Shortcuts:", 4294967295, "Static", 0x50020000, 6, 25, 37, 8
+    CONTROL "script_health: One of these AI will drop health on death.", 1442, "Button", 0x50000009, 7, 53, 265, 10
+    CONTROL "Grouping Spawners and/or AI:", 4294967295, "Static", 0x50020000, 12, 38, 106, 10
+    CONTROL "When grouping doesn't matter:", 4294967295, "Static", 0x50020000, 12, 272, 166, 10
+    CONTROL "script_killspawner: Deletes the spawners when the trigger is touched.", 1447, "Button", 0x50002409, 7, 168, 244, 11
+    CONTROL "script_moveoverride: Makes the AI or spawners abort out of their automatic script behavior", 1451, "Button", 0x50002409, 7, 287, 265, 20
+    CONTROL "Grouping with a trigger:", 4294967295, "Static", 0x50020000, 12, 152, 166, 10
+    CONTROL "script_mg42: These AI or spawners will use this turret whenever it is available.", 1449, "Button", 0x50002409, 7, 238, 263, 19
+    CONTROL "Grouping with a turret:", 4294967295, "Static", 0x50020000, 10, 224, 86, 10
+    CONTROL "script_emptyspawner: These spawners get set to counter 0 when the trigger is touched.", 1452, "Button", 0x50002409, 7, 185, 244, 19
+    CONTROL "script_sharetarget: Grouping flankers with defenders, this lets the flankers know who to attack.", 1453, "Button", 0x50002409, 8, 92, 262, 19
+    CONTROL "script_flanker: These AI will spawn after 25 seconds, then move to a displacement node, then move to the player.", 1454, "Button", 0x50002409, 7, 70, 263, 19
+    CONTROL "script_escape: Spawners or AI are grouped with nodes. When the AI fall below 40% group strength, they flee to the best escape node.", 1456, "Button", 0x50002409, 7, 112, 262, 19
+END
+
+218 DIALOGEX 0, 0, 235, 297
+STYLE 0x80800040
+FONT 8, "MS Sans Serif", 0, 0, 0x0
+BEGIN
+    CONTROL "U\nP\nD\nA\nT\nE", 1, "Button", 0x50012001, 202, 7, 27, 157
+    CONTROL "Surfaces", 4294967295, "Button", 0x50000007, 7, 3, 190, 86
+    CONTROL "CheckWorld", 1415, "Button", 0x50010003, 14, 12, 58, 10
+    CONTROL "CheckStructural", 1386, "Button", 0x50010003, 76, 12, 58, 10
+    CONTROL "CheckCaulk", 1395, "Button", 0x50010003, 137, 12, 56, 10
+    CONTROL "CheckCurves", 1383, "Button", 0x50010003, 14, 24, 60, 10
+    CONTROL "CheckDetail", 1401, "Button", 0x50010003, 76, 24, 59, 10
+    CONTROL "CheckHint", 1396, "Button", 0x50010003, 137, 35, 56, 10
+    CONTROL "CheckTerrain", 1414, "Button", 0x50010003, 14, 35, 59, 10
+    CONTROL "CheckWeaponClip", 1397, "Button", 0x50010003, 76, 35, 59, 10
+    CONTROL "CheckClip", 1384, "Button", 0x50010003, 137, 24, 56, 10
+    CONTROL "CheckSkies", 1403, "Button", 0x50010003, 14, 46, 59, 10
+    CONTROL "CheckNonColliding", 1405, "Button", 0x50010003, 76, 46, 58, 10
+    CONTROL "CheckPortal", 1407, "Button", 0x50010003, 137, 46, 56, 10
+    CONTROL "CheckWater", 1404, "Button", 0x50010003, 14, 57, 58, 10
+    CONTROL "CheckTranslucent", 1406, "Button", 0x50010003, 76, 57, 59, 10
+    CONTROL "CheckDecals", 1408, "Button", 0x50010003, 137, 57, 55, 10
+    CONTROL "Entities", 4294967295, "Button", 0x50000007, 7, 95, 190, 58
+    CONTROL "CheckEnt", 1390, "Button", 0x50010003, 14, 105, 59, 10
+    CONTROL "CheckAI", 1391, "Button", 0x50010003, 76, 105, 60, 10
+    CONTROL "CheckFuncs", 1393, "Button", 0x50010003, 137, 105, 56, 10
+    CONTROL "CheckLights", 1400, "Button", 0x50010003, 14, 116, 59, 10
+    CONTROL "CheckPathNodes", 1413, "Button", 0x50010003, 76, 116, 59, 10
+    CONTROL "CheckInfo", 1412, "Button", 0x50010003, 137, 116, 57, 10
+    CONTROL "CheckEntityModels", 1394, "Button", 0x50010003, 14, 127, 60, 10
+    CONTROL "CheckActionNodes", 1389, "Button", 0x50010003, 76, 127, 59, 10
+    CONTROL "CheckWeapons", 1398, "Button", 0x50010003, 137, 127, 57, 10
+    CONTROL "CheckStaticModels", 1392, "Button", 0x50010003, 14, 138, 60, 10
+    CONTROL "CheckMisc", 1388, "Button", 0x50010003, 76, 138, 59, 10
+    CONTROL "Other", 4294967295, "Button", 0x50000007, 7, 154, 190, 35
+    CONTROL "CheckNames", 1387, "Button", 0x50010003, 14, 164, 60, 10
+    CONTROL "CheckConnections", 1399, "Button", 0x50010003, 76, 164, 59, 10
+    CONTROL "CheckCoordinates", 1416, "Button", 0x50010003, 137, 164, 56, 10
+    CONTROL "CheckAngles", 1381, "Button", 0x50010003, 14, 175, 60, 10
+    CONTROL "CheckBlocks", 1382, "Button", 0x50010003, 76, 175, 59, 10
+    CONTROL "Specific Types Removed", 4294967295, "Button", 0x50000007, 7, 195, 169, 91
+    CONTROL "", 1297, "ListBox", 0x50a10103, 13, 206, 157, 50
+    CONTROL "", 1136, "Edit", 0x50810080, 13, 259, 85, 15
+    CONTROL "Add / Delete", 1380, "Button", 0x50010000, 99, 260, 50, 14
+    CONTROL "Filter Settings Apply to Area Selection", 1411, "Button", 0x50010003, 15, 275, 131, 10
+    CONTROL "CheckTrigger", 1487, "Button", 0x50010003, 14, 68, 59, 10
+    CONTROL "CheckItems", 1488, "Button", 0x50010003, 137, 138, 55, 10
+END
+
+224 DIALOGEX 0, 0, 186, 124
+STYLE 0x80c800c8
+CAPTION "Export to Maya"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL "OK", 1, "Button", 0x50010001, 129, 7, 50, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 129, 24, 50, 14
+    CONTROL "Quads", 1520, "Button", 0x50020009, 12, 18, 38, 8
+    CONTROL "Triangles", 1006, "Button", 0x50000009, 60, 18, 41, 8
+    CONTROL "", 1518, "Edit", 0x50810080, 70, 101, 104, 12
+    CONTROL "Export Filename:", 4294967295, "Static", 0x50020000, 11, 104, 56, 9
+    CONTROL "UVs", 1519, "Button", 0x50010003, 60, 90, 24, 8
+    CONTROL "Merge", 1045, "Button", 0x50010003, 12, 90, 34, 8
+    CONTROL "Terrain/Curve Output", 4294967295, "Button", 0x50000007, 7, 7, 115, 29
+    CONTROL "Options", 4294967295, "Button", 0x50000007, 6, 78, 167, 39
+    CONTROL "Maya Working Units", 4294967295, "Button", 0x50000007, 7, 42, 167, 30
+    CONTROL "Inches", 1521, "Button", 0x50020009, 12, 54, 39, 9
+    CONTROL "Centimeters", 1522, "Button", 0x50000009, 60, 54, 54, 8
+END
+
+225 DIALOGEX 0, 0, 186, 94
+STYLE 0x80c800c8
+CAPTION "Layers"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL "OK", 1, "Button", 0x50010001, 129, 7, 50, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 129, 24, 50, 14
+    CONTROL "", 1524, "ListBox", 0x50a10103, 6, 6, 114, 78
+END
+
+226 DIALOGEX 0, 0, 268, 137
+STYLE 0x00c000c0
+EXSTYLE 0x00000080
+CAPTION "gVertex Color/Alpha Editing"
+FONT 8, "MS Sans Serif", 400, 0, 0x0
+BEGIN
+    CONTROL "Color...", 1461, "Button", 0x50010000, 222, 90, 35, 12
+    CONTROL "", 1463, "Static", 0x5000100d, 222, 54, 36, 21
+    CONTROL "Apply", 1526, "Button", 0x50010000, 210, 114, 52, 12
+    CONTROL "", 1527, "msctls_trackbar32", 0x50010018, 47, 14, 175, 18
+    CONTROL "", 1528, "Edit", 0x50810080, 228, 18, 25, 12
+    CONTROL "Alpha", 1529, "Button", 0x50010003, 6, 114, 37, 18
+    CONTROL "Color", 1530, "Button", 0x50010003, 48, 114, 30, 18
+    CONTROL "", 1533, "msctls_trackbar32", 0x50010018, 47, 50, 174, 18
+    CONTROL "", 1534, "msctls_trackbar32", 0x50010018, 47, 68, 174, 18
+    CONTROL "", 1535, "msctls_trackbar32", 0x50010018, 47, 86, 174, 18
+    CONTROL "Color", 4294967295, "Button", 0x50000007, 6, 42, 258, 66
+    CONTROL "Hue", 4294967295, "Static", 0x50020000, 12, 54, 25, 12
+    CONTROL "Saturation", 4294967295, "Static", 0x50020000, 12, 72, 36, 12
+    CONTROL "Luminance", 4294967295, "Static", 0x50020000, 12, 90, 36, 12
+    CONTROL "Alpha", 4294967295, "Button", 0x50000007, 6, 6, 258, 30
+    CONTROL "Value", 4294967295, "Static", 0x50020000, 12, 18, 24, 8
+    CONTROL "Real Time", 1537, "Button", 0x50010003, 150, 114, 48, 18
+    CONTROL "Grab...", 1464, "Button", 0x50010000, 222, 78, 35, 12
+END
+
+228 DIALOGEX 0, 0, 417, 346
+STYLE 0x80c800c8
+CAPTION "Vehicle Window"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL "Done", 1, "Button", 0x50010001, 360, 325, 50, 15
+    CONTROL "Basic Vehicle Creation and Manipulation", 4294967295, "Button", 0x50000007, 5, 5, 185, 80
+    CONTROL "Spawn Vehicle", 1540, "Button", 0x50010000, 10, 20, 160, 15
+    CONTROL "Move Vehicle", 1542, "Button", 0x50010000, 10, 40, 160, 15
+    CONTROL "Delete Vehicle", 1543, "Button", 0x50010000, 10, 60, 160, 15
+    CONTROL "AI and Vehicle Interaction", 4294967295, "Button", 0x50000007, 5, 90, 185, 60
+    CONTROL "Ride On/In Vehicle", 1545, "Button", 0x50010000, 10, 105, 160, 15
+    CONTROL "Walk with Vehicle", 1546, "Button", 0x50010000, 10, 125, 160, 15
+    CONTROL "Misc Vehicle Properties", 4294967295, "Button", 0x50000007, 200, 5, 210, 220
+    CONTROL "Set Team Allies", 1548, "Button", 0x50010000, 205, 20, 90, 15
+    CONTROL "Set Team: Axis", 1549, "Button", 0x50010000, 295, 20, 90, 15
+    CONTROL "Disable Machine Guns", 1550, "Button", 0x50010000, 295, 40, 90, 15
+    CONTROL "Enable Machine Guns", 1551, "Button", 0x50010000, 205, 40, 90, 15
+    CONTROL "Advanced Vehicle Manipulation", 4294967295, "Button", 0x50000007, 5, 155, 185, 80
+    CONTROL "Vehicle Attack Group", 1552, "Button", 0x50010000, 10, 170, 160, 15
+    CONTROL "Vehicle Focus Fire", 1553, "Button", 0x50010000, 10, 190, 160, 15
+    CONTROL "Make Vehicle Detour", 1554, "Button", 0x50010000, 10, 295, 160, 15
+    CONTROL "Make Vehicle Gate", 1555, "Button", 0x50010000, 10, 274, 160, 15
+    CONTROL "Enable Deathroll", 1556, "Button", 0x50010000, 10, 255, 80, 15
+    CONTROL "Disable Deathroll", 1558, "Button", 0x50010000, 90, 255, 80, 15
+    CONTROL "?", 1561, "Button", 0x50010000, 170, 20, 15, 15
+    CONTROL "?", 1563, "Button", 0x50010000, 170, 40, 15, 15
+    CONTROL "?", 1565, "Button", 0x50010000, 170, 60, 15, 15
+    CONTROL "?", 1567, "Button", 0x50010000, 170, 105, 15, 15
+    CONTROL "?", 1569, "Button", 0x50010000, 170, 125, 15, 15
+    CONTROL "?", 1571, "Button", 0x50010000, 170, 170, 15, 15
+    CONTROL "?", 1572, "Button", 0x50010000, 170, 190, 15, 15
+    CONTROL "?", 1574, "Button", 0x50010000, 170, 295, 15, 15
+    CONTROL "?", 1577, "Button", 0x50010000, 170, 274, 15, 15
+    CONTROL "Vehicle Path Properties", 4294967295, "Button", 0x50000007, 5, 240, 185, 100
+    CONTROL "?", 1579, "Button", 0x50010000, 385, 40, 15, 15
+    CONTROL "?", 1582, "Button", 0x50010000, 385, 20, 15, 15
+    CONTROL "?", 1584, "Button", 0x50010000, 170, 255, 15, 15
+    CONTROL "Enable Main Turret", 1586, "Button", 0x50010000, 205, 60, 90, 15
+    CONTROL "Disable Main Turret", 1587, "Button", 0x50010000, 295, 60, 90, 15
+    CONTROL "Enable Badplaces", 1589, "Button", 0x50010000, 205, 100, 90, 15
+    CONTROL "Disable Badplaces", 1590, "Button", 0x50010000, 295, 100, 90, 15
+    CONTROL "?", 1591, "Button", 0x50010000, 385, 100, 15, 15
+    CONTROL "?", 1588, "Button", 0x50010000, 385, 60, 15, 15
+    CONTROL "Enable Avoid Vehicles", 1592, "Button", 0x50010000, 205, 121, 90, 15
+    CONTROL "Disable Avoid Vehicles", 1593, "Button", 0x50010000, 295, 121, 90, 15
+    CONTROL "?", 1594, "Button", 0x50010000, 385, 121, 15, 15
+    CONTROL "Set Health", 1596, "Button", 0x50010000, 205, 140, 50, 15
+    CONTROL "", 1597, "Edit", 0x50810080, 305, 140, 80, 14
+    CONTROL "Reset Default", 1598, "Button", 0x50010000, 255, 140, 50, 15
+    CONTROL "?", 1599, "Button", 0x50010000, 385, 140, 15, 15
+    CONTROL "", 1600, "msctls_trackbar32", 0x50010018, 305, 161, 60, 15
+    CONTROL "?", 1601, "Button", 0x50010000, 385, 161, 15, 15
+    CONTROL "Set Accuracy", 1602, "Button", 0x50010000, 205, 161, 50, 15
+    CONTROL "", 1603, "Edit", 0x50812080, 365, 161, 20, 15
+    CONTROL "Reset Default", 1604, "Button", 0x50010000, 255, 161, 50, 15
+    CONTROL "Vehicle Attack Origins", 1605, "Button", 0x50010000, 10, 210, 160, 15
+    CONTROL "?", 1608, "Button", 0x50010000, 170, 210, 15, 15
+    CONTROL "Enable Turret Attack AI", 1609, "Button", 0x50010000, 205, 80, 90, 15
+    CONTROL "Disable Turret Attack AI", 1607, "Button", 0x50010000, 295, 80, 90, 15
+    CONTROL "?", 1610, "Button", 0x50010000, 385, 80, 15, 15
+    CONTROL "", 1611, "ComboBox", 0x50210003, 70, 315, 60, 40
+    CONTROL "Set Crash Type", 1612, "Button", 0x50010000, 10, 315, 60, 15
+    CONTROL "Remove", 1613, "Button", 0x50010000, 130, 315, 40, 15
+    CONTROL "?", 1614, "Button", 0x50010000, 170, 315, 15, 15
+    CONTROL "Set Speed", 1615, "Button", 0x50010000, 205, 180, 50, 15
+    CONTROL "Delete Key", 1616, "Button", 0x50010000, 255, 180, 50, 15
+    CONTROL "", 1617, "Edit", 0x50810080, 305, 180, 80, 15
+    CONTROL "?", 1618, "Button", 0x50010000, 385, 180, 15, 15
+    CONTROL "Set Lookahead", 1619, "Button", 0x50010000, 205, 200, 50, 15
+    CONTROL "Delete Key", 1620, "Button", 0x50010000, 255, 200, 50, 15
+    CONTROL "?", 1621, "Button", 0x50010000, 385, 200, 15, 15
+    CONTROL "", 1622, "Edit", 0x50810080, 305, 200, 80, 15
+END
+
+229 DIALOGEX 0, 0, 307, 230
+STYLE 0x80c800c8
+CAPTION "Model Replace"
+FONT 8, "MS Shell Dlg", 400, 0, 0x1
+BEGIN
+    CONTROL "", 1566, "ListBox", 0x50a10103, 12, 18, 216, 78
+    CONTROL "", 1564, "ListBox", 0x50a10103, 12, 121, 216, 78
+    CONTROL "Add", 1568, "Button", 0x50010000, 234, 120, 60, 12
+    CONTROL "Add", 1570, "Button", 0x50010000, 234, 18, 60, 12
+    CONTROL "Models to be replaced (Source)", 4294967295, "Button", 0x50000007, 6, 6, 294, 96
+    CONTROL "Models to replace with (Dest)", 4294967295, "Button", 0x50000007, 6, 108, 294, 96
+    CONTROL "Shuffle", 1575, "Button", 0x50010000, 246, 210, 50, 14
+    CONTROL "Delete", 1576, "Button", 0x50010000, 234, 132, 60, 12
+    CONTROL "Delete", 1578, "Button", 0x50010000, 234, 30, 60, 12
+    CONTROL "Copy to Source", 1580, "Button", 0x50010000, 234, 186, 60, 12
+    CONTROL "Copy to Dest", 1581, "Button", 0x50010000, 234, 84, 60, 12
+END
+
+1 VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "Radiant MFC Application"
+            VALUE "FileVersion", "1, 0, 0, 1"
+            VALUE "InternalName", "Radiant"
+            VALUE "LegalCopyright", "Copyright (C) 1997"
+            VALUE "OriginalFilename", "Radiant.EXE"
+            VALUE "ProductName", "Radiant Application"
+            VALUE "ProductVersion", "1, 0, 0, 1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 0x4b0
+    END
+END
+
+157 DLGINIT
+BEGIN
+    1280, 0x403, 2, 0, 0x0033,
+    1280, 0x403, 2, 0, 0x0035,
+    1280, 0x403, 2, 0, 0x0037,
+    1280, 0x403, 2, 0, 0x0039,
+    1280, 0x403, 3, 0, 0x3131, "\000",
+    1280, 0x403, 3, 0, 0x3331, "\000",
+    1280, 0x403, 3, 0, 0x3531, "\000",
+    1281, 0x403, 2, 0, 0x0033,
+    1281, 0x403, 2, 0, 0x0035,
+    1281, 0x403, 2, 0, 0x0037,
+    1281, 0x403, 2, 0, 0x0039,
+    1281, 0x403, 3, 0, 0x3131, "\000",
+    1281, 0x403, 3, 0, 0x3331, "\000",
+    1281, 0x403, 3, 0, 0x3531, "\000",
+    0
+END
+
+186 DLGINIT
+BEGIN
+    1280, 0x403, 2, 0, 0x0032,
+    1280, 0x403, 2, 0, 0x0033,
+    1280, 0x403, 2, 0, 0x0034,
+    1280, 0x403, 2, 0, 0x0035,
+    1280, 0x403, 2, 0, 0x0036,
+    1280, 0x403, 2, 0, 0x0037,
+    1280, 0x403, 2, 0, 0x0038,
+    1280, 0x403, 2, 0, 0x0039,
+    1280, 0x403, 3, 0, 0x3031, "\000",
+    1280, 0x403, 3, 0, 0x3131, "\000",
+    1280, 0x403, 3, 0, 0x3231, "\000",
+    1280, 0x403, 3, 0, 0x3331, "\000",
+    1280, 0x403, 3, 0, 0x3431, "\000",
+    1280, 0x403, 3, 0, 0x3531, "\000",
+    1281, 0x403, 2, 0, 0x0032,
+    1281, 0x403, 2, 0, 0x0033,
+    1281, 0x403, 2, 0, 0x0034,
+    1281, 0x403, 2, 0, 0x0035,
+    1281, 0x403, 2, 0, 0x0036,
+    1281, 0x403, 2, 0, 0x0037,
+    1281, 0x403, 2, 0, 0x0038,
+    1281, 0x403, 2, 0, 0x0039,
+    1281, 0x403, 3, 0, 0x3031, "\000",
+    1281, 0x403, 3, 0, 0x3131, "\000",
+    1281, 0x403, 3, 0, 0x3231, "\000",
+    1281, 0x403, 3, 0, 0x3331, "\000",
+    1281, 0x403, 3, 0, 0x3431, "\000",
+    1281, 0x403, 3, 0, 0x3531, "\000",
+    0
+END
+
+228 DLGINIT
+BEGIN
+    1611, 0x403, 8, 0, 0x6564, 0x6166, 0x6c75, 0x0074,
+    1611, 0x403, 6, 0, 0x6c70, 0x6e61, 0x0065,
+    1611, 0x403, 7, 0, 0x6f66, 0x6372, 0x6465, "\000",
+    0
+END
+
+30977 CURSOR "cursor_30977.cur"
+
+30999 CURSOR "cursor_30999.cur"
+
+31005 CURSOR "cursor_31005.cur"
+
+31003 CURSOR "cursor_31003.cur"
+
+31001 CURSOR "cursor_31001.cur"
+
+31000 CURSOR "cursor_31000.cur"
+
+30998 CURSOR "cursor_30998.cur"
+
+31006 CURSOR "cursor_31006.cur"
+
+31004 CURSOR "cursor_31004.cur"
+
+31007 CURSOR "cursor_31007.cur"
+
+31008 CURSOR "cursor_31008.cur"
+
+31002 CURSOR "cursor_31002.cur"
+
+31009 CURSOR "cursor_31009.cur"
+
+31010 CURSOR "cursor_31010.cur"
+
+31011 CURSOR "cursor_31011.cur"
+
+30721 DIALOG 9, 26, 183, 70
+STYLE 0x80c800c4
+CAPTION "New"
+FONT 8, "MS Shell Dlg"
+BEGIN
+    CONTROL "&New ", 65535, "Static", 0x50000000, 6, 5, 123, 8
+    CONTROL "", 100, "ListBox", 0x50a10001, 6, 15, 125, 49
+    CONTROL "OK", 1, "Button", 0x50010001, 137, 6, 40, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 137, 23, 40, 14
+    CONTROL "&Help", 57670, "Button", 0x50010000, 137, 43, 40, 14
+END
+
+30994 BITMAP "bitmap_30994.bmp"
+
+30996 BITMAP "bitmap_30996.bmp"
+
+30978 CURSOR "cursor_30978.cur"
+
+30722 DIALOG 6, 18, 181, 87
+STYLE 0x80c000c4
+FONT 8, "MS Shell Dlg"
+BEGIN
+    CONTROL "Printing", 65535, "Static", 0x50020001, 6, 7, 168, 8
+    CONTROL "Document :", 65535, "Static", 0x50020002, 6, 19, 65, 8
+    CONTROL "", 201, "Static", 0x50020000, 79, 19, 95, 8
+    CONTROL "Page :", 65535, "Static", 0x50020002, 6, 31, 65, 8
+    CONTROL "", 204, "Static", 0x50020000, 79, 31, 95, 8
+    CONTROL "Printer :", 65535, "Static", 0x50020002, 6, 43, 65, 8
+    CONTROL "", 202, "Static", 0x50020000, 79, 43, 95, 8
+    CONTROL "Port :", 65535, "Static", 0x50020002, 6, 55, 65, 8
+    CONTROL "", 203, "Static", 0x50020000, 79, 55, 95, 8
+    CONTROL "Cancel", 2, "Button", 0x50010000, 70, 67, 40, 14
+END
+
+30723 DIALOG 0, 0, 330, 16
+STYLE 0x40000044
+FONT 8, "MS Shell Dlg"
+BEGIN
+    CONTROL "&Print...", 58116, "Button", 0x50010000, 2, 2, 44, 12
+    CONTROL "&Next Page", 58114, "Button", 0x50010000, 48, 2, 44, 12
+    CONTROL "Pre&v Page", 58115, "Button", 0x50010000, 94, 2, 44, 12
+    CONTROL "", 58113, "Button", 0x50010000, 140, 2, 44, 12
+    CONTROL "Zoom &In", 58117, "Button", 0x50010000, 186, 2, 44, 12
+    CONTROL "Zoom &Out", 58118, "Button", 0x50010000, 232, 2, 44, 12
+    CONTROL "&Close", 58112, "Button", 0x50010000, 278, 2, 44, 12
+END
+
+30997 ACCELERATORS
+BEGIN
+    34, 58114, VIRTKEY, NOINVERT
+    33, 58115, VIRTKEY, NOINVERT
+    27, 58112, VIRTKEY, NOINVERT
+END
+
+STRINGTABLE
+BEGIN
+    117, "CoD2Radiant"
+    118, "\nRadian\nRadian\n\n\nRadiant.Document\nRadian Document"
+    120, "CoD2"
+END
+
+STRINGTABLE
+BEGIN
+    57344, "Radiant"
+    57345, "Ready"
+END
+
+STRINGTABLE
+BEGIN
+    59136, "EXT"
+    59137, "CAP"
+    59138, "NUM"
+    59139, "SCRL"
+    59140, "OVR"
+    59141, "REC"
+END
+
+STRINGTABLE
+BEGIN
+    57600, "Create a new document\nNew"
+    57601, "Open an existing map\nOpen"
+    57602, "Close the active document\nClose"
+    57603, "Save the active map\nSave"
+    57604, "Save the active document with a new name\nSave As"
+    57605, "Change the printing options\nPage Setup"
+    57606, "Change the printer and printing options\nPrint Setup"
+    57607, "Print the active document\nPrint"
+    57609, "Display full pages\nPrint Preview"
+END
+
+STRINGTABLE
+BEGIN
+    57664, "Display program information, version number and copyright\nAbout"
+    57665, "Quit the application; prompts to save documents\nExit"
+END
+
+STRINGTABLE
+BEGIN
+    57616, "Open this document"
+    57617, "Open this document"
+    57618, "Open this document"
+    57619, "Open this document"
+    57620, "Open this document"
+    57621, "Open this document"
+    57622, "Open this document"
+    57623, "Open this document"
+    57624, "Open this document"
+    57625, "Open this document"
+    57626, "Open this document"
+    57627, "Open this document"
+    57628, "Open this document"
+    57629, "Open this document"
+    57630, "Open this document"
+    57631, "Open this document"
+END
+
+STRINGTABLE
+BEGIN
+    57680, "Switch to the next window pane\nNext Pane"
+    57681, "Switch back to the previous window pane\nPrevious Pane"
+END
+
+STRINGTABLE
+BEGIN
+    57648, "Open another window for the active document\nNew Window"
+    57649, "Arrange icons at the bottom of the window\nArrange Icons"
+    57650, "Arrange windows so they overlap\nCascade Windows"
+    57651, "Arrange windows as non-overlapping tiles\nTile Windows"
+    57652, "Arrange windows as non-overlapping tiles\nTile Windows"
+    57653, "Split the active window into panes\nSplit"
+END
+
+STRINGTABLE
+BEGIN
+    57632, "Erase the selection\nErase"
+    57633, "Erase everything\nErase All"
+    57634, "Copy the selection and put it on the Clipboard\nCopy"
+    57635, "Cut the selection and put it on the Clipboard\nCut"
+    57636, "Find the specified text\nFind"
+    57637, "Insert Clipboard contents\nPaste"
+    57640, "Repeat the last action\nRepeat"
+    57641, "Replace specific text with different text\nReplace"
+    57642, "Select the entire document\nSelect All"
+    57643, "Undo the last action\nUndo"
+    57644, "Redo the previously undone action\nRedo"
+END
+
+STRINGTABLE
+BEGIN
+    59392, "Show or hide the toolbar\nToggle ToolBar"
+    59393, "Show or hide the status bar\nToggle StatusBar"
+END
+
+STRINGTABLE
+BEGIN
+    61184, "Change the window size"
+    61185, "Change the window position"
+    61186, "Reduce the window to an icon"
+    61187, "Enlarge the window to full size"
+    61188, "Switch to the next document window"
+    61189, "Switch to the previous document window"
+    61190, "Close the active window and prompts to save the documents"
+END
+
+STRINGTABLE
+BEGIN
+    61202, "Restore the window to normal size"
+    61203, "Activate Task List"
+    61215, "Activate this window"
+END
+
+STRINGTABLE
+BEGIN
+    61440, "Open"
+    61441, "Save As"
+    61442, "All Files (*.*)"
+    61443, "Untitled"
+    61445, "Close print preview mode\nCancel Preview"
+    61446, "an unnamed file"
+END
+
+STRINGTABLE
+BEGIN
+    32772, "View original layout (Top)"
+    32773, "Side view"
+    32774, "Front view"
+    32775, "Camera Edit"
+    32776, "Toggle full time camera preview\nCamera preview"
+    32779, "Texture view mode\nTexture view mode"
+    32780, "Selection\nSelection"
+    32781, "Change views\nChange views"
+    32782, "Update Camera\nUpdate Camera"
+    32783, "Set clipper mode\nClipper"
+END
+
+STRINGTABLE
+BEGIN
+    33008, "Select Inside\nSelect Inside"
+    33017, "Toggle entity inspector\nEntity inspector"
+END
+
+STRINGTABLE
+BEGIN
+    32956, "Flip selected brushes along x-axis\nx-axis Flip"
+    32957, "Flip selected brushes along y-axis\ny-axis Flip"
+    32958, "Flip selected brushes along z-axis\nz-axis Flip"
+    32959, "Rotate selected brushes along x-axis\nx-axis Rotate"
+END
+
+STRINGTABLE
+BEGIN
+    32960, "Rotate selected brushes along y-axis\ny-axis Rotate"
+    32961, "Rotate selected brushes along z-axis\nz-axis Rotate"
+END
+
+STRINGTABLE
+BEGIN
+    32982, "Hollow Selection\nHollow"
+    32983, "Select Partial Tall\nSelect Partial Tall"
+    32984, "Complete Tall\nComplete Tall"
+    32986, "Select Touching\nSelect Touching"
+END
+
+STRINGTABLE
+BEGIN
+    32784, "Preferences\nPreferences"
+    32786, "Entity Information\nEntity list"
+    32790, "Provides a list of the currently bound commands"
+    32793, "Toggle Snap To Grip\nToggle Snap To Grip"
+END
+
+STRINGTABLE
+BEGIN
+    32810, "Free rotation\nFree Rotation"
+    32811, "Find and replace texture names in selected brushes/faces"
+    32812, "Find and replace texture names in all brushes/faces"
+    32813, "Free Scaling\nFree Scaling"
+    32814, "Lock X\nLock X"
+    32815, "Lock Y\nLock Y"
+END
+
+STRINGTABLE
+BEGIN
+    32816, "Lock Z\nLock Z"
+    32817, "Cubic clip the camera view\nCubic clip the camera view"
+    32818, "View and edit project attributes"
+    32819, "Zoom cubic clip out"
+    32820, "Zoom cubic clip in"
+    32827, "Save defined region"
+    32828, "Load saved region"
+    32830, "Standard toolbar"
+END
+
+STRINGTABLE
+BEGIN
+    33136, "Flip Texture Y\nFlip Texture Y"
+    33138, "Toggle alpha rendering of textures\nToggle alpha rendering of textures"
+    33139, "Toggles unlock patch vertex mode\nToggles unlock patch vertex mode"
+    33140, "Toggles lock patch vertex mode\nToggles lock patch vertex mode"
+    33141, "Cycles edge direction on terrain quads\nCycles edge direction on terrain quads"
+    33142, "Disable selection of entities\nDisable selection of entities"
+    33144, "Toggle drawing of draw toggle surfs\nToggle drawing of draw toggle surfs"
+END
+
+STRINGTABLE
+BEGIN
+    33155, "Toggle drawing of tolerant weld lines\nToggle drawing of tolerant weld lines"
+    33156, "Toggle if models are selectable\nToggle if models are selectable"
+    33159, "Plant models and apply random scale and rotation\nPlant models and apply random scale and rotation"
+END
+
+STRINGTABLE
+BEGIN
+    32832, "Texture control toolbar"
+    32834, "Load from a specific directory"
+    32844, "Load map, leaving current map intact"
+    32845, "Save selection into map file"
+    32846, "Load .map from prefab path"
+END
+
+STRINGTABLE
+BEGIN
+    32851, "Loads from a list. (Good in case there are too many for the menu)"
+    32852, "Don't select curved brushes\nDon't select curved brushes"
+    32855, "Show patch bounding box\nShow patch bounding box"
+    32856, "Builds a flat patch mesh, you specify the size"
+    32857, "Show patches as wireframes\nShow patches as wireframes"
+    32858, "Welds equal patch points during moves\nWelds equal patch points during moves"
+    32859, "Create a cylinder"
+    32861, "Create an endcap"
+    32862, "Create a bevel"
+END
+
+STRINGTABLE
+BEGIN
+    33106, "Splines\nSplines"
+    33111, "Show Curved brushes"
+END
+
+STRINGTABLE
+BEGIN
+    32865, "Selects drill down rows and columns\nSelects drill down rows and columns"
+    32866, "Load corresponding .patch file\nLoad corresponding .patch file"
+    32867, "Inserts a row in the selected patch(s)\nInserts a row in the selected patch(s)"
+    32868, "Inserts a column in the selected patch(s)\nInserts a column in the selected patch(s)"
+    32869, "Deletes a row in the current patch(s)\nDeletes a row in the current patch(s)"
+    32870, "Deletes a column in the current Patch(s)\nDeletes a column in the current Patch(s)"
+    32872, "Redisperse patch points\nRedisperse patch points"
+    32873, "Add a column to the end of the patch\nAdd a column to the end of the patch"
+    32874, "Insert a column at the beginning of the patch\nInsert a column at the beginning of the patch"
+    32875, "Add a row at the end of the patch\nAdd a row at the end of the patch"
+    32876, "Insert a row at the beginning of the patch\nInsert a row at the beginning of the patch"
+    32877, "Delete the first (2) columns\nDelete the first (2) columns"
+    32878, "Delete the last (2) columns\nDelete the last (2) columns"
+    32879, "Delete the first (2) rows\nDelete the first (2) rows"
+END
+
+STRINGTABLE
+BEGIN
+    32880, "Delete the last (2) rows\nDelete the last (2) rows"
+    32881, "Toggle negative flag\nToggle negative flag"
+    32882, "Patch Bend mode\nPatch Bend mode"
+    32883, "Create a dense tube"
+    32884, "Create a very dense cylinder"
+    32885, "Put caps on the current patch\nPut caps on the current patch"
+    32888, "Re-disperse rows across the dimensions of the patch"
+    32889, "Re-disperse columns across the dimensions of the patch"
+    32891, "Create a very square cylinder"
+END
+
+STRINGTABLE
+BEGIN
+    32915, "Show Entities as...\nShow Entities as..."
+    32927, "CSG Merge\nCSG Merge"
+END
+
+STRINGTABLE
+BEGIN
+    168, "\nUntitled\nSHADER Document\nShader Files (*.shader)\n.shader\nShaderFileType\nSHADER File Type\nSHADER\nShader Files\n"
+END
+
+STRINGTABLE
+BEGIN
+    32936, "Toggle camera movement mode\nToggle camera movement mode"
+    32939, "Builds a flat terrain mesh, you decide the size"
+END
+
+STRINGTABLE
+BEGIN
+    33135, "Flip Texture X\nFlip Texture X"
+END
+
+STRINGTABLE
+BEGIN
+    33169, "Disable selection of sky brushes\nDisable selection of sky brushes"
+    33182, "Rotate Texture 90\nRotate Texture 90"
+    33183, "Drop selected entites to the floor\nDrop selected entities to the floor"
+END
+
+STRINGTABLE
+BEGIN
+    33204, "Refresh Textures"
+    33207, "Toggle vert snap model vert display"
+    33208, "Toggle vert snap brush vert display"
+    33209, "Toggle vert snap prefab vert display"
+END
+
+STRINGTABLE
+BEGIN
+    33238, "Cycle Edited Texture Layer\nCycle Edited Texture Layer"
+END
+
+STRINGTABLE
+BEGIN
+    61457, "&Hide"
+END
+
+STRINGTABLE
+BEGIN
+    61472, "No error message is available."
+    61473, "An unsupported operation was attempted."
+    61474, "A required resource was unavailable."
+    61475, "Out of memory."
+    61476, "An unknown error has occurred."
+    61477, "An invalid argument was encountered."
+END
+
+STRINGTABLE
+BEGIN
+    61696, "Invalid filename."
+    61697, "Failed to open document."
+    61698, "Failed to save document."
+    61699, "Save changes to %1?"
+    61700, "Failed to create empty document."
+    61701, "The file is too large to open."
+    61702, "Could not start print job."
+    61703, "Failed to launch help."
+    61704, "Internal application error."
+    61705, "Command failed."
+    61706, "Insufficient memory to perform operation."
+    61707, "System registry entries have been removed and the INI file (if any) was deleted."
+    61708, "Not all of the system registry entries (or INI file) were removed."
+    61709, "This program requires the file %s, which was not found on this system."
+    61710, "This program is linked to the missing export %s in the file %s. This machine may have an incompatible version of %s."
+END
+
+STRINGTABLE
+BEGIN
+    61836, "Unable to read write-only property."
+    61837, "Unable to write read-only property."
+END
+
+STRINGTABLE
+BEGIN
+    61728, "Unexpected file format."
+    61729, "%1\nCannot find this file.\nPlease verify that the correct path and file name are given."
+    61730, "Destination disk drive is full."
+    61731, "Unable to read from %1, it is opened by someone else."
+    61732, "Unable to write to %1, it is read-only or opened by someone else."
+    61733, "An unexpected error occurred while reading %1."
+    61734, "An unexpected error occurred while writing %1."
+END
+
+STRINGTABLE
+BEGIN
+    61712, "Please enter an integer."
+    61713, "Please enter a number."
+    61714, "Please enter an integer between %1 and %2."
+    61715, "Please enter a number between %1 and %2."
+    61716, "Please enter no more than %1 characters."
+    61717, "Please select a button."
+    61718, "Please enter an integer between 0 and 255."
+    61719, "Please enter a positive integer."
+    61720, "Please enter a date and/or time."
+    61721, "Please enter a currency."
+    61722, "Please enter a GUID."
+    61723, "Please enter a time."
+    61724, "Please enter a date."
+END
+
+STRINGTABLE
+BEGIN
+    61856, "No error occurred."
+    61857, "An unknown error occurred while accessing %1."
+    61858, "%1 was not found."
+    61859, "%1 contains an invalid path."
+    61860, "%1 could not be opened because there are too many open files."
+    61861, "Access to %1 was denied."
+    61862, "An invalid file handle was associated with %1."
+    61863, "%1 could not be removed because it is the current directory."
+    61864, "%1 could not be created because the directory is full."
+    61865, "Seek failed on %1"
+    61866, "A hardware I/O error was reported while accessing %1."
+    61867, "A sharing violation occurred while accessing %1."
+    61868, "A locking violation occurred while accessing %1."
+    61869, "Disk full while accessing %1."
+    61870, "An attempt was made to access %1 past its end."
+END
+
+STRINGTABLE
+BEGIN
+    61872, "No error occurred."
+    61873, "An unknown error occurred while accessing %1."
+    61874, "An attempt was made to write to the reading %1."
+    61875, "An attempt was made to access %1 past its end."
+    61876, "An attempt was made to read from the writing %1."
+    61877, "%1 has a bad format."
+    61878, "%1 contained an unexpected object."
+    61879, "%1 contains an incorrect schema."
+END
+
+STRINGTABLE
+BEGIN
+    61840, "Unable to load mail system support."
+    61841, "Mail system DLL is invalid."
+    61842, "Send Mail failed to send message."
+END
+
+STRINGTABLE
+BEGIN
+    61888, "pixels"
+END
+
+STRINGTABLE
+BEGIN
+    61744, "%1: %2\nContinue running script?"
+    61745, "Dispatch exception: %1"
+END
+
+STRINGTABLE
+BEGIN
+    62177, "Uncheck"
+    62178, "Check"
+    62179, "Mixed"
+END
+
+STRINGTABLE
+BEGIN
+    61504, "on %1"
+    61505, "&One Page"
+    61506, "&Two Page"
+    61507, "Page %u"
+    61508, "Page %u\nPages %u-%u\n"
+    61509, "prn"
+    61510, "Output.prn"
+    61511, "Printer Files (*.prn)|*.prn|All Files (*.*)|*.*||"
+    61512, "Print to File"
+    61513, "to %1"
+END
+

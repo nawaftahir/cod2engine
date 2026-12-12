@@ -1,0 +1,755 @@
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+#include <windows.h>
+#include <direct.h>
+
+extern "C" {
+
+void FixWindowsDesktop()
+{
+    ChangeDisplaySettingsA(NULL, 0);
+    HWND desktop = GetDesktopWindow();
+    HDC dc = GetDC(desktop);
+    WORD ramp[3][256];
+    for (WORD i = 0; i < 256; ++i)
+    {
+        ramp[0][i] = 257 * i;
+        ramp[1][i] = 257 * i;
+        ramp[2][i] = 257 * i;
+    }
+    SetDeviceGammaRamp(dc, ramp);
+    ReleaseDC(desktop, dc);
+}
+
+char assertWorkingDirectory[1024];
+
+void Assert_SaveWorkingDirectory()
+{
+    _getcwd(assertWorkingDirectory, sizeof(assertWorkingDirectory));
+}
+
+void Assert_RestoreWorkingDirectory()
+{
+    _chdir(assertWorkingDirectory);
+}
+}
+
+#include <new>
+
+extern "C" void Com_Printf(const char *fmt, ...);
+extern "C" void OutOfMemory(const char *file, int line);
+
+struct LineNode
+{
+    char *name;
+    unsigned int address;
+    int line;
+    LineNode *next;
+
+    LineNode(LineNode *nextNode);
+    void freeChainA();
+    LineNode *destroyA(int flags);
+};
+
+LineNode::LineNode(LineNode *nextNode)
+{
+    next = nextNode;
+}
+
+void LineNode::freeChainA()
+{
+    LineNode *child = next;
+    if (child)
+    {
+        child->freeChainA();
+        operator delete(child);
+    }
+}
+
+LineNode *LineNode::destroyA(int flags)
+{
+    if (next)
+        next->destroyA(1);
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}
+
+struct SymNode
+{
+    char *name;
+    unsigned int address;
+    char *symbol;
+    SymNode *next;
+
+    SymNode(SymNode *nextNode);
+    void freeChainB();
+    SymNode *destroyB(int flags);
+};
+
+SymNode::SymNode(SymNode *nextNode)
+{
+    next = nextNode;
+}
+
+void SymNode::freeChainB()
+{
+    SymNode *child = next;
+    if (child)
+    {
+        child->freeChainB();
+        operator delete(child);
+    }
+}
+
+SymNode *SymNode::destroyB(int flags)
+{
+    if (next)
+        next->destroyB(1);
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}
+
+struct HashNode
+{
+    char *string;
+    int hash;
+    HashNode *next;
+
+    HashNode(const char *name, int hashValue, HashNode *nextNode);
+    void freeChain();
+    HashNode *destroy(int flags);
+};
+
+struct StrTable
+{
+    char *moduleName;
+    unsigned int base;
+    unsigned int end;
+    LineNode *withLines;
+    SymNode *noLines;
+    HashNode *buckets[256];
+    unsigned int iter;
+    StrTable *next;
+
+    StrTable();
+    void freeAll();
+    StrTable *destroy(int flags);
+};
+
+#line 237
+HashNode::HashNode(const char *name, int hashValue, HashNode *nextNode)
+{
+    next = nextNode;
+    string = (char *)operator new(strlen(name) + 1);
+    if (!string)
+        OutOfMemory(__FILE__, __LINE__);
+    strcpy(string, name);
+    hash = hashValue;
+}
+
+void HashNode::freeChain()
+{
+    HashNode *child = next;
+    if (child)
+    {
+        child->freeChain();
+        operator delete(child);
+    }
+    operator delete(string);
+}
+
+HashNode *HashNode::destroy(int flags)
+{
+    if (next)
+        next->destroy(1);
+    operator delete(string);
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}
+
+StrTable::StrTable()
+{
+    moduleName = 0;
+    base = 0;
+    end = 0;
+    withLines = 0;
+    noLines = 0;
+    next = 0;
+    memset(buckets, 0, sizeof(buckets));
+}
+
+void StrTable::freeAll()
+{
+    StrTable *nextTable = next;
+    if (nextTable)
+    {
+        nextTable->freeAll();
+        operator delete(nextTable);
+    }
+    operator delete(moduleName);
+    SymNode *list = noLines;
+    if (list)
+        list->destroyB(1);
+    LineNode *lines = withLines;
+    if (lines)
+        lines->destroyA(1);
+    for (iter = 0; iter < 256; ++iter)
+    {
+        HashNode *node = buckets[iter];
+        if (node)
+            node->destroy(1);
+    }
+}
+
+StrTable *StrTable::destroy(int flags)
+{
+    freeAll();
+    if (flags & 1)
+        operator delete(this);
+    return this;
+}
+
+int HashString(const char *str)
+{
+    int hash = 0;
+    for (; *str; ++str)
+        hash = *str + 31337 * hash;
+    return hash;
+}
+
+#line 331
+char *InternString(StrTable *table, const char *str)
+{
+    int hash = HashString(str);
+    int bucket = hash & 0xff;
+    for (HashNode *node = table->buckets[bucket]; node; node = node->next)
+    {
+        if (node->hash == hash && !strcmp(node->string, str))
+            return node->string;
+    }
+    if (!(table->buckets[bucket] = new HashNode(str, hash, table->buckets[bucket])))
+        OutOfMemory(__FILE__, __LINE__);
+    return table->buckets[bucket]->string;
+}
+
+void MapParseError(const char *text)
+{
+    MessageBoxA(NULL, text, ".map parse error", MB_ICONERROR);
+}
+
+bool ReadMapLine(FILE *file, char *buffer, int size, bool report)
+{
+    if (fgets(buffer, size, file))
+        return true;
+    if (report)
+        MapParseError("Unexpected end-of-file parsing .map file");
+    return false;
+}
+
+bool SkipMapLines(char *buffer, int size, FILE *file, int count)
+{
+    for (int i = 0; i < count; ++i)
+    {
+        if (!fgets(buffer, size, file))
+        {
+            MapParseError("Unexpected end-of-file parsing .map file");
+            return false;
+        }
+    }
+    return true;
+}
+int g_assertsDisabled = 0;
+char lineBuffer[0x8000]; int lineBufferUnused; // the int is not referenced in retail, original name unknown
+extern "C" bool g_assertUnknownFlag = false; bool g_assertRecursive = false; extern "C" void (*g_assertHandler)(const char *msg) = NULL;
+StrTable *g_mapModules = NULL;
+// reads a linker .map file into table; line numbers are relative to the preferred load address
+bool ParseMapFile(StrTable *table, FILE *file, int base)
+{
+    int loadAddress, segment, offset, value, count, fileName;
+    char symbol[1024];
+    char name[1024];
+
+    lineBuffer[0x7fff] = 0;
+    do
+    {
+        if (!ReadMapLine(file, lineBuffer, 0x7fff, true))
+            return false;
+    } while (sscanf(lineBuffer, " Preferred load address is %x\r\n", &loadAddress) != 1);
+    table->base = base;
+    for (int skip = 0; skip < 2; ++skip)
+    {
+        if (!ReadMapLine(file, lineBuffer, 0x7fff, true))
+            return false;
+    }
+    for (;;)
+    {
+        if (!ReadMapLine(file, lineBuffer, 0x7fff, true))
+            return false;
+        if (!strcmp(lineBuffer, "\r\n"))
+            break;
+        if (sscanf(lineBuffer, "%x:%x %xH %s %s", &segment, &offset, &value, symbol, name) != 5)
+        {
+            MapParseError("Unknown line format in the segments section");
+            return false;
+        }
+        if (segment == 1)
+        {
+            unsigned int end = offset + value + base + 0x1000;
+            if (table->end < end)
+                table->end = end;
+        }
+    }
+    do
+    {
+        if (!ReadMapLine(file, lineBuffer, 0x7fff, true))
+            return false;
+    } while (!strstr(lineBuffer, "Publics by Value"));
+    for (int skip = 0; skip < 1; ++skip)
+    {
+        if (!ReadMapLine(file, lineBuffer, 0x7fff, true))
+            return false;
+    }
+    for (;;)
+    {
+        if (!ReadMapLine(file, lineBuffer, 0x7fff, true))
+            return false;
+        if (!strcmp(lineBuffer, "\r\n"))
+            break;
+        if (sscanf(lineBuffer, "%x:%x %s %x", &segment, &offset, symbol, &value) != 4)
+        {
+            MapParseError("Unknown line format in the public symbols section");
+            return false;
+        }
+        char *objectName = strrchr(lineBuffer, ' ');
+        if (!objectName || sscanf(objectName + 1, "%s", name) != 1)
+        {
+            MapParseError("Couldn't parse file name in the public symbols section");
+            return false;
+        }
+        table->noLines = new SymNode(table->noLines);
+#line 491
+        if (!table->noLines)
+            OutOfMemory(__FILE__, __LINE__);
+        table->noLines->name = InternString(table, name);
+        table->noLines->address = value - loadAddress + base;
+        table->noLines->symbol = InternString(table, symbol);
+    }
+    for (int skip = 0; skip < 2; ++skip)
+    {
+        if (!ReadMapLine(file, lineBuffer, 0x7fff, true))
+            return false;
+    }
+    if (!ReadMapLine(file, lineBuffer, 0x7fff, true))
+        return false;
+    if (!strcmp(lineBuffer, " Static symbols\r\n"))
+    {
+        for (int skip = 0; skip < 1; ++skip)
+        {
+            if (!ReadMapLine(file, lineBuffer, 0x7fff, true))
+                return false;
+        }
+        for (;;)
+        {
+            if (!ReadMapLine(file, lineBuffer, 0x7fff, false))
+                break;
+            if (!lineBuffer[0] || !strcmp(lineBuffer, "\r\n"))
+                break;
+            if (sscanf(lineBuffer, "%x:%x %s %x", &segment, &offset, symbol, &value) != 4)
+            {
+                MapParseError("Unknown line format in the static symbols section");
+                return false;
+            }
+            char *objectName = strrchr(lineBuffer, ' ');
+            if (!objectName || sscanf(objectName + 1, "%s", name) != 1)
+            {
+                MapParseError("Couldn't parse file name in the static symbols section");
+                return false;
+            }
+            table->noLines = new SymNode(table->noLines);
+#line 532
+            if (!table->noLines)
+                OutOfMemory(__FILE__, __LINE__);
+            table->noLines->name = InternString(table, name);
+            table->noLines->address = value;
+            table->noLines->symbol = InternString(table, symbol);
+        }
+    }
+    for (;;)
+    {
+        if (!ReadMapLine(file, lineBuffer, 0x7fff, false))
+            return true;
+        if (strncmp(lineBuffer, "Line numbers for ", 17))
+        {
+            MapParseError("Expected line number section");
+            return false;
+        }
+        char *open = strchr(lineBuffer, '(');
+        if (!open)
+        {
+            MapParseError("Couldn't find '(' for the name of the source file in line number section");
+            return false;
+        }
+        char *close = strchr(open, ')');
+        if (!close)
+        {
+            MapParseError("Couldn't find ')' for the name of the source file in line number section");
+            return false;
+        }
+        strncpy(name, open + 1, close - open - 1);
+        name[close - open - 1] = 0;
+        fileName = (int)InternString(table, name);
+        for (int skip = 0; skip < 1; ++skip)
+        {
+            if (!ReadMapLine(file, lineBuffer, 0x7fff, true))
+                return false;
+        }
+        for (;;)
+        {
+            if (!ReadMapLine(file, lineBuffer, 0x7fff, false))
+                break;
+            if (!lineBuffer[0] || !strcmp(lineBuffer, "\r\n"))
+                break;
+            int segs[4], offs[4], lines[4];
+            count = sscanf(lineBuffer, "%i %x:%x %i %x:%x %i %x:%x %i %x:%x\r\n", &lines[0], &segs[0], &offs[0], &lines[1], &segs[1], &offs[1], &lines[2], &segs[2], &offs[2], &lines[3], &segs[3], &offs[3]);
+            if (count % 3 || count / 3 <= 0)
+            {
+                MapParseError("unknown line format in the line number section");
+                return false;
+            }
+            for (int i = 0; i * 3 < count; ++i)
+            {
+                table->withLines = new LineNode(table->withLines);
+#line 596
+                if (!table->withLines)
+                    OutOfMemory(__FILE__, __LINE__);
+                table->withLines->name = (char *)fileName;
+                table->withLines->address = offs[i] + base + 0x1000;
+                table->withLines->line = lines[i];
+            }
+        }
+    }
+}
+
+// module handle of the .exe or .dll that a .map file name belongs to
+HMODULE GetModuleBase(const char *mapName)
+{
+    char moduleName[260];
+    int length = strlen(mapName);
+    int i;
+    for (i = length - 1; i >= 0; --i)
+    {
+        if (mapName[i] == '.' || mapName[i] == '/' || mapName[i] == '\\')
+            break;
+    }
+    if (i >= 0 && mapName[i] == '.')
+        length = i;
+    memcpy(moduleName, mapName, length);
+    strcpy(moduleName + length, ".exe");
+    HMODULE module = GetModuleHandleA(moduleName);
+    if (!module)
+    {
+        strcpy(moduleName + length, ".dll");
+        module = GetModuleHandleA(moduleName);
+    }
+    return module;
+}
+
+// loads every .map file found in directory
+void LoadMapFilesForDir(const char *directory)
+{
+    WIN32_FIND_DATAA found;
+    char mapName[2048];
+    char path[2048];
+    char pattern[2048];
+
+    if (*directory)
+        sprintf(pattern, "%s\\*.map", directory);
+    else
+        strcpy(pattern, "*.map");
+    HANDLE find = FindFirstFileA(pattern, &found);
+    if (find == INVALID_HANDLE_VALUE)
+        return;
+    do
+    {
+        HMODULE module = GetModuleBase(found.cFileName);
+        if (!module)
+            continue;
+        strcpy(mapName, found.cFileName);
+        mapName[strlen(mapName) - 4] = 0;
+        StrTable *loaded;
+        for (loaded = g_mapModules; loaded; loaded = loaded->next)
+        {
+            if (!stricmp(loaded->moduleName, mapName))
+                break;
+        }
+        if (loaded)
+            goto next;
+        if (*directory)
+            sprintf(path, "%s\\%s", directory, found.cFileName);
+        else
+            strcpy(path, found.cFileName);
+        FILE *file = fopen(path, "rb");
+        if (!file)
+            goto next;
+#line 717
+        StrTable *table = new StrTable;
+        if (!table)
+            OutOfMemory(__FILE__, __LINE__);
+        if (ParseMapFile(table, file, (int)module))
+        {
+            table->moduleName = InternString(table, mapName);
+            table->next = g_mapModules;
+            g_mapModules = table;
+        }
+        else
+        {
+            table->freeAll();
+            delete table;
+        }
+        fclose(file);
+next:;
+    } while (FindNextFileA(find, &found));
+    FindClose(find);
+}
+
+void LoadMapFiles()
+{
+    char directory[1024];
+    _getcwd(directory, sizeof(directory));
+    _chdir(assertWorkingDirectory);
+    LoadMapFilesForDir("");
+    _chdir(directory);
+}
+
+// describes the code at addr as text in dest; sets *isTop at WinMain/main or an unknown function
+int DescribeCodeAddress(char *dest, unsigned int addr, char *isTop)
+{
+    char symbol[1024];
+    const char *name;
+    struct
+    {
+        LineNode *lineNode;
+        SymNode *function;
+    } found;
+
+    *isTop = 0;
+    found.function = 0;
+    name = "<unknown module>";
+    found.lineNode = 0;
+    StrTable *module = g_mapModules;
+    while (module && (addr < module->base || addr >= module->end))
+        module = module->next;
+    if (module)
+    {
+        name = module->moduleName;
+        for (SymNode *node = module->noLines; node; node = node->next)
+        {
+            if (node->address <= addr && (!found.function || found.function->address < node->address))
+                found.function = node;
+        }
+        for (LineNode *node = module->withLines; node; node = node->next)
+        {
+            if (node->address <= addr && (!found.lineNode || found.lineNode->address < node->address))
+                found.lineNode = node;
+        }
+    }
+    char *text = dest + sprintf(dest, "%s:\t", name);
+    if (found.function)
+    {
+        const char *raw = found.function->symbol;
+        if (*raw == '_' || *raw == '?')
+            ++raw;
+        strcpy(symbol, raw);
+        char *at = strchr(symbol, '@');
+        if (at)
+            *at = 0;
+        name = symbol;
+        if (!strcmp(name, "WinMain") || !strcmp(name, "main"))
+            *isTop = 1;
+    }
+    else
+    {
+        name = "<unknown function>";
+        *isTop = 1;
+    }
+    if (found.lineNode)
+    {
+        char *file = strrchr(found.lineNode->name, '\\');
+        text += sprintf(text, "%s\t\t...%s, line %i", name, file ? file + 1 : found.lineNode->name, found.lineNode->line);
+    }
+    else if (found.function)
+    {
+        char *file = strrchr(found.function->name, '\\');
+        text += sprintf(text, "%s\t\t...%s", name, file ? file + 1 : found.function->name);
+    }
+    else
+        text += sprintf(text, "%s", name);
+    return (text - dest) + sprintf(text, "\n");
+}
+
+// retail calls this out of line (call at 0x47d96a); walks count + skip stack frames
+int DoStackTrace(char *dest, int count, int skip)
+{
+    unsigned int *frame, returnAddress;
+    LoadMapFiles();
+    __asm mov frame, ebp
+    char isTop = 0;
+    char *out = dest;
+    for (int i = 0; i < count + skip; ++i)
+    {
+        __asm mov ecx, frame
+        __asm mov eax, [ecx]
+        __asm mov frame, eax
+        __asm mov eax, [ecx + 4]
+        __asm mov returnAddress, eax
+        if (i >= skip)
+        {
+            out += DescribeCodeAddress(out, returnAddress - 5, &isTop);
+            if (isTop)
+                break;
+        }
+    }
+    return out - dest;
+}
+
+
+extern "C" {
+
+char assertMessage[4096];
+
+
+// Empty in retail; the original name is unknown.
+void Assert_Stub() {}
+
+
+
+void SetAssertHandler(void (*handler)(const char *msg))
+{
+    g_assertHandler = handler;
+}
+
+void CopyMessageToClipboard()
+{
+    if (OpenClipboard(GetDesktopWindow()))
+    {
+        EmptyClipboard();
+        HGLOBAL memory = GlobalAlloc(GMEM_MOVEABLE, strlen(assertMessage) + 1);
+        if (memory)
+        {
+            char *dest = (char *)GlobalLock(memory);
+            if (dest)
+            {
+                strcpy(dest, assertMessage);
+                GlobalUnlock(memory);
+                SetClipboardData(CF_TEXT, memory);
+            }
+        }
+        CloseClipboard();
+    }
+}
+
+}
+
+
+// retail calls this out of line (calls at 0x47d99b and 0x47da2d)
+
+// shows the assert box; returns 0 break, 1 continue, 2 ignore from now on
+int AssertNotify(int type, int flag)
+{
+    if (g_assertHandler)
+        g_assertHandler(assertMessage);
+    const char *caption;
+    switch (type)
+    {
+    case 0:
+        caption = "ASSERTION FAILURE... (this text is on the clipboard)";
+        break;
+    case 1:
+        caption = "SANITY CHECK FAILURE... (this text is on the clipboard)";
+        break;
+    default:
+        caption = "INTERNAL ERROR";
+        break;
+    }
+    switch (MessageBoxA(NULL, assertMessage, caption, 0x12112))
+    {
+    case IDABORT:
+        if (flag == 1)
+            break;
+        ExitProcess(-1);
+    case IDIGNORE:
+        return (GetAsyncKeyState(VK_SHIFT) & 0x8000) ? 2 : 1;
+    }
+    return 0;
+}
+
+
+char assertModuleName[260];
+
+// 0x0047d8b0: builds the assert text; file in ecx, expr in edx, dest in edi
+void BuildAssertMessage(const char *expr, const char *file, char *dest, int line, int skip)
+{
+    char unknown[10] = "<unknown>";
+    if (!file)
+        file = unknown;
+    if (!expr)
+        expr = unknown;
+    if (!GetModuleFileNameA(NULL, assertModuleName, sizeof(assertModuleName)))
+        strcpy(assertModuleName, "<unknown application>");
+    char *end = dest + sprintf(dest, "Expression:\n\t%s\n\nModule:\t%s\nFile:\t%s\nLine:\t%d\n\n", expr, assertModuleName, file, line);
+    DoStackTrace(end, 0x20, skip + 1);
+}
+
+
+
+// 0x0047d980
+extern "C" int MyAssertHandler(const char *expr, const char *file, int line, int type, int skip)
+{
+    static int lastAssertType;
+    if (g_assertRecursive)
+    {
+        CopyMessageToClipboard();
+        AssertNotify(lastAssertType, 1);
+        BuildAssertMessage(expr, file, assertMessage, line, skip);
+        Com_Printf("ASSERTBEGIN - ( Recursive assert )---------------------------------------------\n");
+        Com_Printf(assertMessage);
+        Com_Printf("ASSERTEND - ( Recursive assert ) ----------------------------------------------\n\n");
+        exit(-1);
+    }
+    lastAssertType = type;
+    g_assertRecursive = true;
+    BuildAssertMessage(expr, file, assertMessage, line, skip);
+    Com_Printf("ASSERTBEGIN -------------------------------------------------------------------\n");
+    Com_Printf(assertMessage);
+    Com_Printf("ASSERTEND ---------------------------------------------------------------------\n");
+    g_assertUnknownFlag = false;
+    CopyMessageToClipboard();
+    int result = AssertNotify(type, 0);
+    g_assertRecursive = false;
+    return result;
+}
+
+extern "C" {
+
+void RefreshQuitOnErrorCondition()
+{
+    g_assertUnknownFlag = false;
+}
+
+bool QuitOnError()
+{
+    g_assertUnknownFlag = false;
+    return false;
+}
+}
+
+
+extern "C" void OutOfMemory(const char *file, int line)
+{
+    Com_Printf("Out of memory: filename '%s', line %d\n", file, line);
+    exit(-1);
+}

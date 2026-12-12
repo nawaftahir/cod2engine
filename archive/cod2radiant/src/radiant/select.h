@@ -1,0 +1,52 @@
+#pragma once
+
+// selection
+
+void Select_ResetMode();
+void Select_SetMode(int mode);
+edTrace_t Test_Ray(const float *origin, const float *dir, int flags);
+edTrace_t Trace_AllDirectionsIfFailed(const float *origin, const float *dir, int flags);
+void Select_Brush(brush_t *brush, bool bComplete, bool bStatus, bool bPositionView);
+void Select_Ray(const float *origin, const float *dir, int flags);
+void Select_Delete();
+void Select_Deselect(bool bDeselectFaces);
+void Select_Move(float *delta, bool bSnap);
+void Clone_Selection();
+void Brush_SetTexture(const texdef_t *td, bool flags);
+void Brush_SetTextureMapping(const texdef_t *td);
+void Brush_SetSampleSize(int size);
+void Select_GetBounds(float mins[3], float maxs[3]);
+void Select_GetFaceBounds(float mins[3], float maxs[3]);
+void Select_GetTrueMid(float mid[3]);
+void Select_GetMid(float *mid);
+void Select_ApplyMatrix_SelectedBrushes(float *origin, float *matrix, bool bSnap, int nAxis, float fDeg, bool bFlip);
+void Select_FlipAxis(int axis);
+void Select_Scale(float x, float y, float z);
+void Select_RotateAxis(int axis, float deg, bool bUpdate, bool bMouse);
+void Select_CompleteTall();
+void Select_FlipFilteredBrushes(float *mins, float *maxs, bool bSelect);
+void Select_PartialTall();
+void Select_Touching();
+void Select_Inside();
+void Select_Ungroup();
+void Select_ByKeyValue(const char *key);
+void Select_ByTargetname();
+void Select_ByClassname();
+void Select_ByKeyValueDialog();
+void Select_Connected();
+void Select_ChangeBrushType(int clear, int set);
+void Select_ChangeBrushToolflags(int clear, int set);
+void ExportToMaya(bool merge, bool writeUV, float scale, bool b3);
+void Brush_ShiftTexture(float x, float y);
+void Brush_FlipTexture(int axis);
+void Brush_ScaleTexture(int x, int y);
+void Brush_RotateTexture(int angle);
+bool FindReplaceTextures(const char *find, const char *replace, bool selectedOnly, bool force, bool recurse);
+void Select_ByTexture(int includePrefabs);
+void Select_AllOfType();
+void Brush_FitTexture(float width, float height, bool flag);
+extern "C" void Select_ShowAllHidden();
+void Select_Invert();
+void Entity_SetAngles(float value, int axis);
+void SelectNext();
+void SelectPrev();
