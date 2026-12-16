@@ -1,0 +1,12 @@
+# The binary this target rebuilds. Measured values only.
+gfx_d3d_tools.dll:
+  platform: windows x86 (PE32 DLL, image base 0x10000000)
+  compiler: Visual C++ .NET 2003 (cl 13.10.3077) /O2, link 7.10, DirectX 9.0c SDK Summer 2004
+  size: 2154496
+  sha256: f9e445280833745f7319bfd6a9d21790e90ca4130cd6013bcf568147eedc4674
+  sections:
+    .text:  1191936   # @ 0x10001000
+    .rdata: 643072    # @ 0x10124000
+    .data:  57344     # @ 0x101c1000
+    .reloc: 266240    # @ 0x13fee000
+  status: identical
