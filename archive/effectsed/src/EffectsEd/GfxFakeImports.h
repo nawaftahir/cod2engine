@@ -1,0 +1,31 @@
+#pragma once
+
+void Renderer_Printf(int, const char *, ...);
+int Renderer_Milliseconds();
+int SEH_ReadCharFromString(char **text);
+void CL_UpdateDebugData();
+void CL_FlushDebugData(int fromServer);
+void StatMon_Warning(int type, int duration, const char *materialName);
+void Cmd_RemoveCommand(const char *cmd_name);
+int Cmd_Argc();
+const char *Cmd_Argv(int arg);
+void Cbuf_ExecuteText(int exec_when, const char *text);
+void Sys_DirectXFatalError();
+void Sys_ShowSplashWindow();
+void Sys_HideSplashWindow();
+void Sys_LoadingKeepAlive();
+void CM_SaveLump();
+cplane_t *CM_GetPlaneNum(int planeNum);
+void CM_BoxTrace(float *out);
+int CM_BoxSightTrace();
+void CIN_UploadCinematic();
+int CIN_PlayCinematic();
+int CIN_RunCinematic();
+void CG_DObjCalcPose();
+void Renderer_LostVisuals();
+float RefImport_ReturnFloat1(float x);
+float RefImport_ReturnFloat2(float x);
+float GetVirtualWidthFromRealWidth(float x);
+float RefImport_ReturnFloat3(float x);
+void CM_LoadBoxPlanes();
+unsigned int Com_BlockChecksum(const void *buffer, int length);

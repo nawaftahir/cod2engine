@@ -1,0 +1,2177 @@
+address	function	source file	name from
+00401610	ClipBoard_SendDIB	src/EffectsEd/Clipboard.cpp	retail exe
+004016c0	Clipboard_SendString	src/EffectsEd/Clipboard.cpp	retail exe
+004017a0	ClipBoard_GetDIB	src/EffectsEd/Clipboard.cpp	ours (original unknown)
+004017d0	ScreenShot_Save	src/EffectsEd/Clipboard.cpp	ours (original unknown)
+00401ef0	I_strlen	src/libs/cmdlib/cmdlib.cpp	reference
+00401f10	Error	src/libs/cmdlib/cmdlib.cpp	reference
+00401f30	Printf	src/libs/cmdlib/cmdlib.cpp	reference
+00401f50	ErrorNum	src/libs/cmdlib/cmdlib.cpp	reference
+00401f70	PrintfNum	src/libs/cmdlib/cmdlib.cpp	reference
+00401f90	SetErrorHandler	src/libs/cmdlib/cmdlib.cpp	reference
+00401fa0	SetPrintfHandler	src/libs/cmdlib/cmdlib.cpp	reference
+00401fb0	SetErrorHandlerNum	src/libs/cmdlib/cmdlib.cpp	reference
+00401fc0	SetPrintfHandler	src/libs/cmdlib/cmdlib.cpp	reference
+00401fd0	qblockmalloc	src/libs/cmdlib/cmdlib.cpp	reference
+00402020	qmalloc	src/libs/cmdlib/cmdlib.cpp	reference
+00402050	Q_filelength	src/libs/cmdlib/cmdlib.cpp	reference
+00402090	SafeOpenWrite	src/libs/cmdlib/cmdlib.cpp	reference
+004020d0	SafeOpenRead	src/libs/cmdlib/cmdlib.cpp	reference
+00402110	SafeRead	src/libs/cmdlib/cmdlib.cpp	retail exe
+00402190	SafeWrite	src/libs/cmdlib/cmdlib.cpp	retail exe
+00402210	LoadFile	src/libs/cmdlib/cmdlib.cpp	reference
+004022a0	LoadFileNoCrash	src/libs/cmdlib/cmdlib.cpp	reference
+00402340	SaveFile	src/libs/cmdlib/cmdlib.cpp	reference
+004023a0	DefaultExtension	src/libs/cmdlib/cmdlib.cpp	reference
+00402410	DefaultPath	src/libs/cmdlib/cmdlib.cpp	reference
+00402490	StripFilename	src/libs/cmdlib/cmdlib.cpp	reference
+004024d0	StripExtension	src/libs/cmdlib/cmdlib.cpp	reference
+00402510	ExtractFilePath	src/libs/cmdlib/cmdlib.cpp	reference
+00402560	ExtractFileName	src/libs/cmdlib/cmdlib.cpp	reference
+004025c0	ExtractFileBase	src/libs/cmdlib/cmdlib.cpp	reference
+00402620	ExtractFileExtension	src/libs/cmdlib/cmdlib.cpp	reference
+00402680	ConvertDOSToUnixName	src/libs/cmdlib/cmdlib.cpp	reference
+004026b0	StrDup	src/libs/cmdlib/cmdlib.cpp	reference
+004026f0	StrDup	src/libs/cmdlib/cmdlib.cpp	reference
+00402730	qprintf	src/libs/cmdlib/cmdlib.cpp	reference
+00402750	_printf	src/libs/cmdlib/cmdlib.cpp	reference
+00402800	FindPrevDirComponent	src/libs/cmdlib/cmdlib.cpp	retail exe
+00402910	CreatePathFromMaps	src/libs/cmdlib/cmdlib.cpp	reference
+00402b00	SetQdirFromPath	src/libs/cmdlib/cmdlib.cpp	reference
+00402cb0	ExpandPath	src/libs/cmdlib/cmdlib.cpp	reference
+00402d10	ExpandGamePath	src/libs/cmdlib/cmdlib.cpp	reference
+00402d70	copystring	src/libs/cmdlib/cmdlib.cpp	reference
+00402db0	I_FloatTime	src/libs/cmdlib/cmdlib.cpp	reference
+00402dd0	Q_getwd	src/libs/cmdlib/cmdlib.cpp	reference
+00402e20	Com_Printf	src/libs/cmdlib/cmdlib.cpp	reference
+00402e40	Engine_Stub	src/libs/cmdlib/cmdlib.cpp	ours (original unknown)
+00402e50	ExpandArg	src/libs/cmdlib/cmdlib.cpp	reference
+00402ed0	Engine_Init	src/EffectsEd/com_tools.cpp	ours (original unknown)
+00402f30	Engine_Shutdown	src/EffectsEd/com_tools.cpp	ours (original unknown)
+004032e0	CColorBtnDlg::~CColorBtnDlg	src/EffectsEd/ColorBtn.cpp	ours (original unknown)
+004032f0	CColorBtn::~CColorBtn	src/EffectsEd/ColorBtn.cpp	ours (original unknown)
+004033d0	CColorBtn::PreSubclassWindow	src/EffectsEd/ColorBtn.cpp	MFC
+00403400	CColorBtn::DrawItem	src/EffectsEd/ColorBtn.cpp	MFC
+00403910	CColorBtn::OnClicked	src/EffectsEd/ColorBtn.cpp	ours (original unknown)
+00403960	CColorBtn::Store	src/EffectsEd/ColorBtn.cpp	MFC
+004039c0	CColorBtn::Reset	src/EffectsEd/ColorBtn.cpp	MFC
+00403b20	CColorBtn::Serialize	src/EffectsEd/ColorBtn.cpp	MFC
+00403b70	CColorBtnDlg::CColorBtnDlg	src/EffectsEd/ColorBtn.cpp	ours (original unknown)
+00403be0	CColorBtnDlg::DoDataExchange	src/EffectsEd/ColorBtn.cpp	MFC
+00403c00	CColorBtnDlg::OnInitDialog	src/EffectsEd/ColorBtn.cpp	MFC
+00403cc0	CColorBtnDlg::EndDialog	src/EffectsEd/ColorBtn.cpp	MFC
+00403ce0	CColorBtnDlg::OnLButtonDown	src/EffectsEd/ColorBtn.cpp	MFC
+00403d90	CColorBtnDlg::OnDrawItem	src/EffectsEd/ColorBtn.cpp	MFC
+00403ee0	CColorBtnDlg::OnColor	src/EffectsEd/ColorBtn.cpp	ours (original unknown)
+00403fb0	CColorBtnDlg::OnLButtonUp	src/EffectsEd/ColorBtn.cpp	MFC
+00404060	CColorBtn::CColorBtn	src/EffectsEd/ColorBtn.cpp	ours (original unknown)
+00404190	CColorBtn::Load	src/EffectsEd/ColorBtn.cpp	MFC
+00404250	CColorBtnDlg::OnOther	src/EffectsEd/ColorBtn.cpp	ours (original unknown)
+00404420	Com_IsBspLoaded	src/src/qcommon/com_bsp_load_obj.cpp	reference
+00404430	Com_GetBspHeader	src/src/qcommon/com_bsp_load_obj.cpp	reference
+004044a0	Com_LoadBsp	src/src/qcommon/com_bsp_load_obj.cpp	reference
+004046b0	Com_UnloadBsp	src/src/qcommon/com_bsp_load_obj.cpp	reference
+00404710	Com_CleanupBsp	src/src/qcommon/com_bsp_load_obj.cpp	reference
+00404760	Com_Error	src/EffectsEd/ComError.cpp	reference
+004047f0	VectorMA	src/EffectsEd/DragCamera.cpp	reference
+00404820	Drag_Begin	src/EffectsEd/DragCamera.cpp	ours (original unknown)
+00404840	Drag_PanCamera	src/EffectsEd/DragCamera.cpp	ours (original unknown)
+00404870	Drag_ZoomCamera	src/EffectsEd/DragCamera.cpp	ours (original unknown)
+00404890	Drag_RotateCamera	src/EffectsEd/DragCamera.cpp	ours (original unknown)
+00404980	Drag_RollCamera	src/EffectsEd/DragCamera.cpp	ours (original unknown)
+00404a00	Drag_MoveSpawnOrigin	src/EffectsEd/DragCamera.cpp	ours (original unknown)
+00404af0	Drag_MoveCamera	src/EffectsEd/DragCamera.cpp	ours (original unknown)
+00404ba0	Drag_Update	src/EffectsEd/DragCamera.cpp	ours (original unknown)
+00404c40	Drag_End	src/EffectsEd/DragCamera.cpp	ours (original unknown)
+00404c50	Editor_SegmentAdded	src/EffectsEd/DragCamera.cpp	ours (original unknown)
+00404c70	Editor_SegmentRemoved	src/EffectsEd/DragCamera.cpp	ours (original unknown)
+00404c90	Editor_SetStatusCounts	src/EffectsEd/DragCamera.cpp	ours (original unknown)
+00404d10	EffectsEdApp::EffectsEdApp	src/EffectsEd/EffectsEd.cpp	ours (original unknown)
+00404d30	EffectsEdApp::~EffectsEdApp	src/EffectsEd/EffectsEd.cpp	ours (original unknown)
+00404d40	CAboutDlg::CAboutDlg	src/EffectsEd/EffectsEd.cpp	ours (original unknown)
+00404d60	CAboutDlg::~CAboutDlg	src/EffectsEd/EffectsEd.cpp	ours (original unknown)
+00404d70	CAboutDlg::DoDataExchange	src/EffectsEd/EffectsEd.cpp	MFC
+00404d90	EffectsEdApp::OnAppAbout	src/EffectsEd/EffectsEd.cpp	ours (original unknown)
+00404df0	EffectsEdApp::OnIdle	src/EffectsEd/EffectsEd.cpp	MFC
+00404e00	EffectsEd_EmptyStub	src/EffectsEd/EffectsEd.cpp	ours (original unknown)
+00404e10	InitGame	src/EffectsEd/EffectsEd.cpp	ours (original unknown)
+00404eb0	EffectsEdApp::ExitInstance	src/EffectsEd/EffectsEd.cpp	MFC
+00404ec0	EffectsEdApp::PreTranslateMessage	src/EffectsEd/EffectsEd.cpp	MFC
+00404fc0	EffectsEdApp::InitInstance	src/EffectsEd/EffectsEd.cpp	MFC
+00405290	EffectsEdDoc::EffectsEdDoc	src/EffectsEd/EffectsEdDoc.cpp	retail exe
+004052d0	EffectsEdDoc::~EffectsEdDoc	src/EffectsEd/EffectsEdDoc.cpp	retail exe
+004052e0	EffectsEdDoc::DeleteContents	src/EffectsEd/EffectsEdDoc.cpp	MFC
+004052f0	EffectsEdDoc::DoSave	src/EffectsEd/EffectsEdDoc.cpp	MFC
+00405320	SourceSafe_Release	src/EffectsEd/EffectsEdDoc.cpp	ours (original unknown)
+00405460	EffectsEdDoc::UnusedReturnTrue	src/EffectsEd/EffectsEdDoc.cpp	ours (original unknown)
+00405700	EffectsEdDoc::OnNewDocument	src/EffectsEd/EffectsEdDoc.cpp	MFC
+00405740	EffectsEdDoc::OnCloseDocument	src/EffectsEd/EffectsEdDoc.cpp	MFC
+00405b00	EffectsEdDoc::CheckWritable	src/EffectsEd/EffectsEdDoc.cpp	ours (original unknown)
+00405da0	EffectsEdDoc::OpenDocumentFile	src/EffectsEd/EffectsEdDoc.cpp	ours (original unknown)
+00405ee0	EffectsEdDoc::OnOpenDocument	src/EffectsEd/EffectsEdDoc.cpp	MFC
+00405f00	EffectsEdDoc::OnSaveDocument	src/EffectsEd/EffectsEdDoc.cpp	MFC
+004060e0	EffectsEdDoc::Serialize	src/EffectsEd/EffectsEdDoc.cpp	MFC
+00406340	EffectsEdDoc::SetModifiedFlag	src/EffectsEd/EffectsEdDoc.cpp	MFC
+00406450	EffectsEdDoc::SetEffectModified	src/EffectsEd/EffectsEdDoc.cpp	ours (original unknown)
+004065a0	EffectsEdFormView::~EffectsEdFormView	src/EffectsEd/EffectsEdFormView.cpp	retail exe
+00406680	EffectsEdFormView::DoDataExchange	src/EffectsEd/EffectsEdFormView.cpp	MFC
+004066a0	EffectsEdFormView::RestoreActivePage	src/EffectsEd/EffectsEdFormView.cpp	ours (original unknown)
+00406730	EffectsEdFormView::ShowSegment	src/EffectsEd/EffectsEdFormView.cpp	ours (original unknown)
+00406830	EffectsEdFormView::OnUpdate	src/EffectsEd/EffectsEdFormView.cpp	MFC
+00406840	EffectsEdFormView::ApplyChanges	src/EffectsEd/EffectsEdFormView.cpp	ours (original unknown)
+00406880	EffectsEdFormView::OnRevert	src/EffectsEd/EffectsEdFormView.cpp	ours (original unknown)
+004068c0	EffectsEdFormView::ConfirmPlay	src/EffectsEd/EffectsEdFormView.cpp	ours (original unknown)
+00406900	EffectsEdFormView::ConfirmSave	src/EffectsEd/EffectsEdFormView.cpp	ours (original unknown)
+00406940	EffectsEdFormView::EffectsEdFormView	src/EffectsEd/EffectsEdFormView.cpp	retail exe
+004069a0	EffectsEdFormView::OnApply	src/EffectsEd/EffectsEdFormView.cpp	MFC
+00406cf0	EffectsEdListView::OnDraw	src/EffectsEd/EffectsEdListView.cpp	MFC
+00406d00	EffectsEdListView::PreCreateWindow	src/EffectsEd/EffectsEdListView.cpp	MFC
+00406d30	CompareItems	src/EffectsEd/EffectsEdListView.cpp	ours (original unknown)
+00406eb0	EffectsEdListView::SortSegments	src/EffectsEd/EffectsEdListView.cpp	ours (original unknown)
+00406ed0	EffectsEdListView::OnInitialUpdate	src/EffectsEd/EffectsEdListView.cpp	MFC
+00407010	EffectsEdListView::ToggleSegmentEnabled	src/EffectsEd/EffectsEdListView.cpp	ours (original unknown)
+00407050	EffectsEdListView::OnEndLabelEdit	src/EffectsEd/EffectsEdListView.cpp	ours (original unknown)
+00407100	EffectsEdListView::OnColumnClick	src/EffectsEd/EffectsEdListView.cpp	ours (original unknown)
+00407150	EffectsEdListView::OnItemChanging	src/EffectsEd/EffectsEdListView.cpp	ours (original unknown)
+004071e0	EffectsEdListView::OnItemChanged	src/EffectsEd/EffectsEdListView.cpp	ours (original unknown)
+00407290	SegmentTypeDlg::SegmentTypeDlg	src/EffectsEd/EffectsEdListView.cpp	ours (original unknown)
+004072b0	SegmentTypeDlg::~SegmentTypeDlg	src/EffectsEd/EffectsEdListView.cpp	ours (original unknown)
+00407300	SegmentTypeDlg::OnOK	src/EffectsEd/EffectsEdListView.cpp	MFC
+004073a0	SegmentTypeDlg::OnSelChange	src/EffectsEd/EffectsEdListView.cpp	MFC
+00407450	SegmentTypeDlg_Choose	src/EffectsEd/EffectsEdListView.cpp	ours (original unknown)
+00407720	SegmentTypeDlg::OnInitDialog	src/EffectsEd/EffectsEdListView.cpp	MFC
+00407ca0	EffectsEdListView::SegmentRemoved	src/EffectsEd/EffectsEdListView.cpp	ours (original unknown)
+00407d00	EffectsEdListView::NewSegment	src/EffectsEd/EffectsEdListView.cpp	ours (original unknown)
+00407d70	EffectsEdListView::DeleteSelectedSegment	src/EffectsEd/EffectsEdListView.cpp	ours (original unknown)
+00407dc0	EffectsEdListView::GetSelectedSegment	src/EffectsEd/EffectsEdListView.cpp	ours (original unknown)
+00407e10	EffectsEdListView::OnUpdate	src/EffectsEd/EffectsEdListView.cpp	MFC
+004081f0	EffectsEdListView::~EffectsEdListView	src/EffectsEd/EffectsEdListView.cpp	retail exe
+00408490	EffectsEdListView::EffectsEdListView	src/EffectsEd/EffectsEdListView.cpp	retail exe
+004088d0	EffectsEdListView::SegmentAdded	src/EffectsEd/EffectsEdListView.cpp	ours (original unknown)
+004089a0	Registry_SetApp	src/EffectsEd/EffectsEdRegistry.cpp	ours (original unknown)
+004089b0	Registry_GetBool	src/EffectsEd/EffectsEdRegistry.cpp	ours (original unknown)
+00408a30	Registry_GetInt	src/EffectsEd/EffectsEdRegistry.cpp	ours (original unknown)
+00408aa0	Registry_GetUInt	src/EffectsEd/EffectsEdRegistry.cpp	ours (original unknown)
+00408b10	Registry_GetLong	src/EffectsEd/EffectsEdRegistry.cpp	ours (original unknown)
+00408b80	Registry_SetBool	src/EffectsEd/EffectsEdRegistry.cpp	ours (original unknown)
+00408bf0	Registry_SetInt	src/EffectsEd/EffectsEdRegistry.cpp	ours (original unknown)
+00408c50	Registry_SetFloat	src/EffectsEd/EffectsEdRegistry.cpp	ours (original unknown)
+00408cd0	Registry_SetString	src/EffectsEd/EffectsEdRegistry.cpp	ours (original unknown)
+00408db0	Registry_GetFloat	src/EffectsEd/EffectsEdRegistry.cpp	ours (original unknown)
+00408fa0	Registry_GetString	src/EffectsEd/EffectsEdRegistry.cpp	ours (original unknown)
+00409140	EffectsEdView::GetDocument	src/EffectsEd/EffectsEdView.cpp	MFC
+00409170	EffectsEdView::EffectsEdView	src/EffectsEd/EffectsEdView.cpp	retail exe
+00409190	EffectsEdView::~EffectsEdView	src/EffectsEd/EffectsEdView.cpp	retail exe
+004091a0	EffectsEdView::PreCreateWindow	src/EffectsEd/EffectsEdView.cpp	MFC
+004091b0	EffectsEdView::OnSetFocus	src/EffectsEd/EffectsEdView.cpp	MFC
+004091e0	EffectsEdView::OnDraw	src/EffectsEd/EffectsEdView.cpp	MFC
+004091f0	EffectsEdView::OnPreparePrinting	src/EffectsEd/EffectsEdView.cpp	MFC
+00409200	EffectsEdView::OnBeginPrinting	src/EffectsEd/EffectsEdView.cpp	MFC
+00409210	EffectsEdView::OnEndPrinting	src/EffectsEd/EffectsEdView.cpp	MFC
+00409220	EffectsEdView::Create	src/EffectsEd/EffectsEdView.cpp	MFC
+00409230	EffectsEdView::OnCreate	src/EffectsEd/EffectsEdView.cpp	MFC
+00409320	EffectsEdView::OnDestroy	src/EffectsEd/EffectsEdView.cpp	MFC
+00409370	EffectsEdView::OnSize	src/EffectsEd/EffectsEdView.cpp	MFC
+00409390	EffectsEdView::OnEraseBkgnd	src/EffectsEd/EffectsEdView.cpp	MFC
+00409440	EffectsEdView::OnTimer	src/EffectsEd/EffectsEdView.cpp	MFC
+00409490	EffectsEdView::IsDragging	src/EffectsEd/EffectsEdView.cpp	ours (original unknown)
+004094b0	EffectsEdView::OnLButtonDown	src/EffectsEd/EffectsEdView.cpp	MFC
+00409510	EffectsEdView::OnLButtonUp	src/EffectsEd/EffectsEdView.cpp	MFC
+00409560	EffectsEdView::OnRButtonDown	src/EffectsEd/EffectsEdView.cpp	MFC
+004095c0	EffectsEdView::OnRButtonUp	src/EffectsEd/EffectsEdView.cpp	MFC
+00409610	EffectsEdView::OnCancelMode	src/EffectsEd/EffectsEdView.cpp	MFC
+00409680	EffectsEdView::OnMouseMove	src/EffectsEd/EffectsEdView.cpp	MFC
+004096f0	EffectsEdView::OnMouseWheel	src/EffectsEd/EffectsEdView.cpp	MFC
+004097c0	CreateChildPropertySheet	src/EffectsEd/EkMFCUtils.cpp	ours (original unknown)
+00409820	MoveChildPropertySheet	src/EffectsEd/EkMFCUtils.cpp	ours (original unknown)
+00409930	PlaceChildPropertySheet	src/EffectsEd/EkMFCUtils.cpp	ours (original unknown)
+004099e0	DockControlBarNextTo	src/EffectsEd/EkMFCUtils.cpp	ours (original unknown)
+00409aa0	GamePath_LoadDefault	src/EffectsEd/GamePathDlg.cpp	ours (original unknown)
+00409ac0	GamePath_InitCurrentDir	src/EffectsEd/GamePathDlg.cpp	ours (original unknown)
+00409af0	GamePath_GetCurrentDir	src/EffectsEd/GamePathDlg.cpp	ours (original unknown)
+00409b00	GamePath_ShowInitError	src/EffectsEd/GamePathDlg.cpp	ours (original unknown)
+00409b60	GamePathDlg::DoDataExchange	src/EffectsEd/GamePathDlg.cpp	MFC
+00409bc0	CPathDialogSub::~CPathDialogSub	src/EffectsEd/GamePathDlg.cpp	ours (original unknown)
+00409bd0	GamePathDlg::OnInitDialog	src/EffectsEd/GamePathDlg.cpp	MFC
+00409c20	GamePath_TryDefault	src/EffectsEd/GamePathDlg.cpp	ours (original unknown)
+00409c50	CPathDialog::~CPathDialog	src/EffectsEd/GamePathDlg.cpp	ours (original unknown)
+00409c70	GamePathDlg::~GamePathDlg	src/EffectsEd/GamePathDlg.cpp	ours (original unknown)
+00409e50	GamePathDlg::OnBrowse	src/EffectsEd/GamePathDlg.cpp	ours (original unknown)
+0040a000	GamePathDlg::GamePathDlg	src/EffectsEd/GamePathDlg.cpp	ours (original unknown)
+0040a0f0	GamePath_Prompt	src/EffectsEd/GamePathDlg.cpp	ours (original unknown)
+0040a200	GamePath_Init	src/EffectsEd/GamePathDlg.cpp	ours (original unknown)
+0040a2d0	GamePath_Change	src/EffectsEd/GamePathDlg.cpp	ours (original unknown)
+0040a360	NormalizePath	src/EffectsEd/generic_stuff.cpp	ours (original unknown)
+0040a3a0	MakeGameRelativePath	src/EffectsEd/generic_stuff.cpp	ours (original unknown)
+0040a4e0	SetGamePath	src/EffectsEd/generic_stuff.cpp	ours (original unknown)
+0040a5a0	va	src/EffectsEd/generic_stuff.cpp	reference
+0040a5f0	InfoBox	src/EffectsEd/generic_stuff.cpp	ours (original unknown)
+0040a640	WarningBox	src/EffectsEd/generic_stuff.cpp	ours (original unknown)
+0040a6c0	ErrorBox	src/EffectsEd/generic_stuff.cpp	ours (original unknown)
+0040a730	FloatAsInt	src/EffectsEd/GfxFakeImports.cpp	reference
+0040a740	Renderer_Printf	src/EffectsEd/GfxFakeImports.cpp	ours (original unknown)
+0040a750	Renderer_Milliseconds	src/EffectsEd/GfxFakeImports.cpp	ours (original unknown)
+0040a760	SEH_ReadCharFromString	src/EffectsEd/GfxFakeImports.cpp	reference
+0040a800	CL_UpdateDebugData	src/EffectsEd/GfxFakeImports.cpp	reference
+0040a810	CL_FlushDebugData	src/EffectsEd/GfxFakeImports.cpp	reference
+0040a820	StatMon_Warning	src/EffectsEd/GfxFakeImports.cpp	reference
+0040a830	Cmd_AddCommand	src/EffectsEd/GfxFakeImports.cpp	reference
+0040a840	Cmd_RemoveCommand	src/EffectsEd/GfxFakeImports.cpp	reference
+0040a850	Cmd_Argc	src/EffectsEd/GfxFakeImports.cpp	reference
+0040a860	Cmd_Argv	src/EffectsEd/GfxFakeImports.cpp	reference
+0040a870	Cbuf_ExecuteText	src/EffectsEd/GfxFakeImports.cpp	reference
+0040a880	Sys_DirectXFatalError	src/EffectsEd/GfxFakeImports.cpp	reference
+0040a890	Sys_ShowSplashWindow	src/EffectsEd/GfxFakeImports.cpp	reference
+0040a8a0	Sys_HideSplashWindow	src/EffectsEd/GfxFakeImports.cpp	reference
+0040a8b0	Sys_LoadingKeepAlive	src/EffectsEd/GfxFakeImports.cpp	reference
+0040a8c0	CM_SaveLump	src/EffectsEd/GfxFakeImports.cpp	reference
+0040a910	CMod_LoadPlanes	src/EffectsEd/GfxFakeImports.cpp	reference
+0040aa50	CM_LoadBoxPlanes	src/EffectsEd/GfxFakeImports.cpp	ours (original unknown)
+0040aac0	CM_GetPlaneNum	src/EffectsEd/GfxFakeImports.cpp	reference
+0040ab30	CM_BoxTrace	src/EffectsEd/GfxFakeImports.cpp	reference
+0040ab60	CM_BoxSightTrace	src/EffectsEd/GfxFakeImports.cpp	reference
+0040ab70	Com_BlockChecksum	src/EffectsEd/GfxFakeImports.cpp	reference
+0040ab80	CIN_UploadCinematic	src/EffectsEd/GfxFakeImports.cpp	reference
+0040abd0	CIN_PlayCinematic	src/EffectsEd/GfxFakeImports.cpp	reference
+0040ac20	CIN_RunCinematic	src/EffectsEd/GfxFakeImports.cpp	reference
+0040ac70	CG_DObjCalcPose	src/EffectsEd/GfxFakeImports.cpp	reference
+0040acc0	Renderer_LostVisuals	src/EffectsEd/GfxFakeImports.cpp	ours (original unknown)
+0040acd0	RefImport_ReturnFloat1	src/EffectsEd/GfxFakeImports.cpp	ours (original unknown)
+0040ace0	RefImport_ReturnFloat2	src/EffectsEd/GfxFakeImports.cpp	ours (original unknown)
+0040acf0	GetVirtualWidthFromRealWidth	src/EffectsEd/GfxFakeImports.cpp	reference
+0040ad00	RefImport_ReturnFloat3	src/EffectsEd/GfxFakeImports.cpp	ours (original unknown)
+0040ad70	I_fsel	src/EffectsEd/GfxInterface.cpp	reference
+0040ad90	I_sel	src/EffectsEd/GfxInterface.cpp	reference
+0040adb0	I_fmax	src/EffectsEd/GfxInterface.cpp	reference
+0040add0	I_fmin	src/EffectsEd/GfxInterface.cpp	reference
+0040adf0	I_min	src/EffectsEd/GfxInterface.cpp	reference
+0040ae10	VectorClear	src/EffectsEd/GfxInterface.cpp	reference
+0040ae30	VectorSet	src/EffectsEd/GfxInterface.cpp	reference
+0040ae50	VectorCopy	src/EffectsEd/GfxInterface.cpp	reference
+0040ae70	VectorAdd	src/EffectsEd/GfxInterface.cpp	reference
+0040aea0	VectorScale	src/EffectsEd/GfxInterface.cpp	reference
+0040aed0	Gfx_LoadRenderer	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040b4e0	Gfx_Shutdown	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040b610	Gfx_Init	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040b830	FX_TraceStub	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040b8e0	CL_MarkFragments	src/EffectsEd/GfxInterface.cpp	reference
+0040b8f0	CL_AddPolyToScene	src/EffectsEd/GfxInterface.cpp	reference
+0040b900	Gfx_InitMarks	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040b910	Gfx_AddEntity	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040b9d0	Gfx_UpdateScene	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040bb90	Gfx_DrawAxes	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040bc20	Gfx_DrawWindVector	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040bcf0	Gfx_ResizeWindow	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040bd20	Gfx_DrawMaterialPreview	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040bdb0	Gfx_BeginFrame	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040be70	Gfx_RenderFrame	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040bf70	Gfx_ViewChanged	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040bf80	Gfx_UpdateFov	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040c090	Gfx_GetCameraAxis	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040c120	Gfx_UpdateCamera	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040c200	Gfx_UpdateView	src/EffectsEd/GfxInterface.cpp	ours (original unknown)
+0040c3f0	GraphEditButton::GraphEditButton	src/EffectsEd/GraphEditButton.cpp	retail exe
+0040c4f0	GraphEditButton::CreateDrawObjects	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040c690	GraphEditButton::~GraphEditButton	src/EffectsEd/GraphEditButton.cpp	retail exe
+0040c890	GraphEditButton::GetSubGraphCount	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040c8f0	GraphEditButton::GetCurrentSubGraph	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040cd30	GraphEditButton::SetCurrentSubGraph	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040ce00	GraphEditButton::FindKnotAtPoint	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040cf40	GraphEditButton::ClampValue	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040cf80	GraphEditButton::ClampToGraph	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040d040	GraphEditButton::PointToGraph	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040d120	GraphEditButton::FindLeftKnot	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040d220	GraphEditButton::OnLButtonDblClk	src/EffectsEd/GraphEditButton.cpp	MFC
+0040d230	GraphEditButton::AppendGraphMenu	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040d3a0	GraphEditButton::BeginDrag	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040d3f0	GraphEditButton::SwapKnots	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040d510	GraphEditButton::NotifyParent	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040d550	GraphEditButton::DrawColorBar	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040d710	GraphEditButton::DrawLine	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040d790	GraphEditButton::DrawBorder	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040d840	GraphEditButton::DrawGrid	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040dab0	GraphEditButton::DrawCurve	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040dcd0	GraphEditButton::DrawKnots	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040de90	GraphEditButton::DrawSelectedKnot	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040df80	GraphEditButton::IsEndKnot	src/EffectsEd/GraphEditButton.cpp	retail exe
+0040e040	GraphEditButton::ResetSubGraph	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040e110	GraphEditButton::GetKnots	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040e2f0	GraphEditButton::GetKnot	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040e490	GraphEditButton::GetKnotCount	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040e4e0	GraphEditButton::IsNear	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040e510	GraphEditButton::IsNearOrBelow	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040e540	GraphEditButton::OnGraph1	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040e5c0	GraphEditButton::OnGraph2	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040e630	GraphEditButton::OnGraph3	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040e6a0	GraphEditButton::OnGraph4	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040e710	GraphEditButton::OnGraph5	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040e780	GraphEditButton::OnGraph6	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040e7f0	GraphEditButton::SetCustomColors	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040e960	GraphEditButton::UpdateKnotScreenPos	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040eac0	GraphEditButton::UpdateLayout	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040eb80	GraphEditButton::RemoveKnot	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040ecf0	GraphEditButton::RemoveHiddenKnots	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040edc0	GraphEditButton::InsertKnot	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040ef20	GraphEditButton::OnMouseMove	src/EffectsEd/GraphEditButton.cpp	MFC
+0040f180	GraphEditButton::EndDrag	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040f200	GraphEditButton::OnLButtonUp	src/EffectsEd/GraphEditButton.cpp	MFC
+0040f210	GraphEditButton::OnPaint	src/EffectsEd/GraphEditButton.cpp	MFC
+0040f3a0	GraphEditButton::OnKeyDown	src/EffectsEd/GraphEditButton.cpp	MFC
+0040f400	GraphEditButton::OnKillFocus	src/EffectsEd/GraphEditButton.cpp	MFC
+0040f430	GraphEditButton::SetKnot	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040f5b0	GraphEditButton::ResetGraph	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040f5f0	GraphEditButton::OnClear	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040f670	GraphEditButton::SetChannel	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040f720	GraphEditButton::OnRed	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040f730	GraphEditButton::OnGreen	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040f740	GraphEditButton::OnBlue	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040f750	GraphEditButton::OnSetKnotToZero	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040f880	GraphEditButton::InitGraph	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040f950	GraphEditButton::OnRButtonDown	src/EffectsEd/GraphEditButton.cpp	MFC
+0040fbe0	GraphEditButton::LoadCustomColors	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040fcd0	GraphEditButton::SaveCustomColors	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040fde0	GraphEditButton::PickKnotColor	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+0040ffd0	GraphEditButton::OnPickColor	src/EffectsEd/GraphEditButton.cpp	ours (original unknown)
+00410030	GraphEditButton::OnLButtonDown	src/EffectsEd/GraphEditButton.cpp	MFC
+00410360	MainFrame::MainFrame	src/EffectsEd/MainFrm.cpp	retail exe
+00410410	MainFrame::~MainFrame	src/EffectsEd/MainFrm.cpp	retail exe
+004104c0	MainFrame::SetStatusText	src/EffectsEd/MainFrm.cpp	MFC
+00410500	MainFrame::CreateToolBars	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00410640	MainFrame::SizeStatusPanes	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00410800	MainFrame::DockBars	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004108b0	MainFrame::OnCreate	src/EffectsEd/MainFrm.cpp	MFC
+00410960	MainFrame::PreCreateWindow	src/EffectsEd/MainFrm.cpp	MFC
+00410980	MainFrame::LoadWindowPlacement	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00410bd0	MainFrame::SetSplitters	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00410c40	MainFrame::SaveWindowPlacement	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00410d70	MainFrame::OnBarCheck	src/EffectsEd/MainFrm.cpp	MFC
+00410dc0	MainFrame::OnUpdateControlBarMenu	src/EffectsEd/MainFrm.cpp	MFC
+00410e00	MainFrame::SetStatusCounts	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00410e70	MainFrame::SetStatusMarks	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00410ea0	MainFrame::OnCreateClient	src/EffectsEd/MainFrm.cpp	MFC
+00410f90	MainFrame::OnScreenshot	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411090	MainFrame::OnScreenshotClipboard	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411130	MainFrame::OnEditCopy	src/EffectsEd/MainFrm.cpp	MFC
+00411230	MainFrame::OnWallColor	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411240	MainFrame::OnReloadAssets	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411260	MainFrame::OnResetView	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411280	MainFrame::OnNewSegment	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411290	MainFrame::OnDeleteSegment	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004112a0	MainFrame::OnUpdateDeleteSegment	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004112d0	MainFrame::OnPause	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004112e0	MainFrame::OnUpdatePause	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411340	MainFrame::OnPlay	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411370	MainFrame::OnUpdatePlay	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004113d0	MainFrame::OnStop	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004113e0	MainFrame::OnUpdateStop	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411410	MainFrame::OnOrientSideways	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411420	MainFrame::OnUpdateOrientSideways	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411450	MainFrame::OnOrientUp	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411460	MainFrame::OnUpdateOrientUp	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411490	MainFrame::OnOrientDown	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004114a0	MainFrame::OnUpdateOrientDown	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004114e0	MainFrame::OnSegmentEnabled	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411510	MainFrame::OnUpdateSegmentEnabled	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411560	Spin::~Spin	src/EffectsEd/MainFrm.cpp	retail exe
+00411570	NumEdit::~NumEdit	src/EffectsEd/MainFrm.cpp	retail exe
+00411580	MainFrame::OnUpdatePlaybackSettings	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411590	MainFrame::OnDrawAxes	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004115b0	MainFrame::OnUpdateDrawAxes	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004115e0	MainFrame::OnDrawWindVector	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411600	MainFrame::OnUpdateDrawWindVector	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411630	MainFrame::OnSetDefaultGamePath	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411640	MainFrame::OnDrawRoom	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411660	MainFrame::OnUpdateDrawRoom	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411690	MainFrame::OnDrawWireframe	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004116b0	MainFrame::OnUpdateDrawWireframe	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004116e0	MainFrame::OnEffectTextured	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411700	MainFrame::OnUpdateEffectTextured	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411740	MainFrame::OnEffectWireframe	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411760	MainFrame::OnUpdateEffectWireframe	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004117a0	MainFrame::OnEffectOverdraw	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004117b0	MainFrame::OnUpdateEffectOverdraw	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004117e0	MainFrame::OnEditWarnings	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411800	MainFrame::OnUpdateEditWarnings	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411830	MainFrame::OnPlaybackDefaultRepeat	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411850	MainFrame::OnUpdatePlaybackDefaultRepeat	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411880	MainFrame::OnWallNoTexture	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411890	MainFrame::OnUpdateWallNoTexture	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004118a0	MainFrame::OnWallBrick	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004118b0	MainFrame::OnUpdateWallBrick	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004118c0	MainFrame::OnWallDirt	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004118d0	MainFrame::OnUpdateWallDirt	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004118e0	MainFrame::OnWallStucco	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004118f0	MainFrame::OnUpdateWallStucco	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411900	OriginDlg::~OriginDlg	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411910	MainFrame::OnUpdateEditCopy	src/EffectsEd/MainFrm.cpp	MFC
+00411940	MainFrame::OnUpdateWallColor	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+004119e0	SetStatusText	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411a20	MainFrame::OnClose	src/EffectsEd/MainFrm.cpp	MFC
+00411a30	MainFrame::OnBackgroundColor	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411b80	NumRangeEdit::~NumRangeEdit	src/EffectsEd/MainFrm.cpp	retail exe
+00411b90	MainFrame::OnSpawnOrigin	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411c50	PlaybackDlg::~PlaybackDlg	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411d70	MainFrame::OnPlaybackSettings	src/EffectsEd/MainFrm.cpp	ours (original unknown)
+00411e80	CMediaBrowserDlg::~CMediaBrowserDlg	src/EffectsEd/MediaBrowser.cpp	ours (original unknown)
+00411ed0	CMediaBrowserDlg::CMediaBrowserDlg	src/EffectsEd/MediaBrowser.cpp	ours (original unknown)
+00411f70	CMediaBrowserDlg::DoDataExchange	src/EffectsEd/MediaBrowser.cpp	MFC
+00411fc0	CMediaBrowserDlg::OnNoMedia	src/EffectsEd/MediaBrowser.cpp	ours (original unknown)
+00411fd0	CMediaBrowserDlg::FillList	src/EffectsEd/MediaBrowser.cpp	ours (original unknown)
+00412040	CMediaBrowserDlg::OnInitDialog	src/EffectsEd/MediaBrowser.cpp	MFC
+00412060	CMediaBrowserDlg::OnCancel	src/EffectsEd/MediaBrowser.cpp	MFC
+00412090	CMediaBrowserDlg::OnShowAll	src/EffectsEd/MediaBrowser.cpp	ours (original unknown)
+004122c0	CMediaBrowserDlg::OnPreview	src/EffectsEd/MediaBrowser.cpp	ours (original unknown)
+00412f90	Media_Browse	src/EffectsEd/MediaBrowser.cpp	ours (original unknown)
+00413310	CMediaBrowserDlg::OnOK	src/EffectsEd/MediaBrowser.cpp	MFC
+00413d00	Media_GetName	src/EffectsEd/MediaStore.cpp	ours (original unknown)
+00413d40	MediaInfo::MediaInfo	src/EffectsEd/MediaStore.cpp	ours (original unknown)
+00413d60	MediaInfo::~MediaInfo	src/EffectsEd/MediaStore.cpp	ours (original unknown)
+00413e40	Media_FindHandle	src/EffectsEd/MediaStore.cpp	ours (original unknown)
+00413ea0	MediaInfo::MediaInfo	src/EffectsEd/MediaStore.cpp	ours (original unknown)
+004147f0	Media_ClearNames	src/EffectsEd/MediaStore.cpp	ours (original unknown)
+00414b40	Media_SetName	src/EffectsEd/MediaStore.cpp	ours (original unknown)
+00414c10	Media_Register	src/EffectsEd/MediaStore.cpp	ours (original unknown)
+00414e10	Scene_ResetView	src/EffectsEd/MiscScene.cpp	ours (original unknown)
+00414e60	Scene_Shutdown	src/EffectsEd/MiscScene.cpp	ours (original unknown)
+00414e80	Scene_ReloadAssets	src/EffectsEd/MiscScene.cpp	ours (original unknown)
+00414eb0	Scene_Frame	src/EffectsEd/MiscScene.cpp	ours (original unknown)
+00415020	NumEdit::NumEdit	src/EffectsEd/NumEdit.cpp	retail exe
+00415040	NumEdit::SetDecimals	src/EffectsEd/NumEdit.cpp	ours (original unknown)
+00415050	NumEdit::GetDecimals	src/EffectsEd/NumEdit.cpp	ours (original unknown)
+00415060	NumEdit::OnChar	src/EffectsEd/NumEdit.cpp	MFC
+00415190	NumEdit::GetNumber	src/EffectsEd/NumEdit.cpp	ours (original unknown)
+00415220	NumEdit::CanInsertChar	src/EffectsEd/NumEdit.cpp	ours (original unknown)
+004153a0	NumEdit::SetNumber	src/EffectsEd/NumEdit.cpp	ours (original unknown)
+004155a0	NumRangeEdit::GetMax	src/EffectsEd/NumRangeEdit.cpp	ours (original unknown)
+004155b0	NumRangeEdit::GetMin	src/EffectsEd/NumRangeEdit.cpp	ours (original unknown)
+004155c0	NumRangeEdit::SetMinMax	src/EffectsEd/NumRangeEdit.cpp	ours (original unknown)
+004155e0	NumRangeEdit::SetNumber	src/EffectsEd/NumRangeEdit.cpp	ours (original unknown)
+00415640	NumRangeEdit::SetWrap	src/EffectsEd/NumRangeEdit.cpp	ours (original unknown)
+00415680	NumRangeEdit::NumRangeEdit	src/EffectsEd/NumRangeEdit.cpp	retail exe
+00415840	NumRangeEdit::CanInsertChar	src/EffectsEd/NumRangeEdit.cpp	ours (original unknown)
+00415ac0	NumSpinEdit::NumSpinEdit	src/EffectsEd/NumSpinEdit.cpp	retail exe
+00415b60	NumSpinEdit::~NumSpinEdit	src/EffectsEd/NumSpinEdit.cpp	retail exe
+00415bd0	NumSpinEdit::OnCreate	src/EffectsEd/NumSpinEdit.cpp	MFC
+00415c70	NumSpinEdit::OnSize	src/EffectsEd/NumSpinEdit.cpp	MFC
+00415ce0	NumSpinEdit::OnKeyDown	src/EffectsEd/NumSpinEdit.cpp	MFC
+00415d20	NumSpinEdit::GetSpin	src/EffectsEd/NumSpinEdit.cpp	ours (original unknown)
+00415d30	NumSpinEdit::GetEdit	src/EffectsEd/NumSpinEdit.cpp	ours (original unknown)
+00415d40	NumSpinEdit::OnSetFocus	src/EffectsEd/NumSpinEdit.cpp	MFC
+00415d50	NumSpinEdit::PreTranslateMessage	src/EffectsEd/NumSpinEdit.cpp	MFC
+00415db0	NumSpinEdit::SetEditDecimals	src/EffectsEd/NumSpinEdit.cpp	ours (original unknown)
+00415e20	NumSpinEdit::SetEditRange	src/EffectsEd/NumSpinEdit.cpp	ours (original unknown)
+00415ec0	NumSpinEdit::SetSpinScale	src/EffectsEd/NumSpinEdit.cpp	ours (original unknown)
+00415f30	NumSpinEdit::SetEditFont	src/EffectsEd/NumSpinEdit.cpp	ours (original unknown)
+00415f60	NumSpinEdit::OnCtlColor	src/EffectsEd/NumSpinEdit.cpp	MFC
+00415fa0	NumSpinEdit::SetEditTextColor	src/EffectsEd/NumSpinEdit.cpp	ours (original unknown)
+00415fc0	NumSpinEdit::GetEditNumber	src/EffectsEd/NumSpinEdit.cpp	ours (original unknown)
+00415fd0	NumSpinEdit::SetEditNumber	src/EffectsEd/NumSpinEdit.cpp	ours (original unknown)
+00416010	OriginDlg::OriginDlg	src/EffectsEd/OriginDlg.cpp	ours (original unknown)
+00416040	OriginDlg::ApplyOrigin	src/EffectsEd/OriginDlg.cpp	ours (original unknown)
+00416070	OriginDlg::DoDataExchange	src/EffectsEd/OriginDlg.cpp	MFC
+004160c0	OriginDlg::OnOkButton	src/EffectsEd/OriginDlg.cpp	ours (original unknown)
+00416100	OriginDlg::OnApply	src/EffectsEd/OriginDlg.cpp	ours (original unknown)
+00416130	OriginDlg::OnResetOrigin	src/EffectsEd/OriginDlg.cpp	ours (original unknown)
+00416230	CPathDialogSub::OnChangeEditPath	src/EffectsEd/PathDialog.cpp	published MFC class
+00416290	CPathDialogSub::CPathDialogSub	src/EffectsEd/PathDialog.cpp	ours (original unknown)
+004162d0	CPathDialog::BrowseCallbackProc	src/EffectsEd/PathDialog.cpp	published MFC class
+00416490	CPathDialog::DoModal	src/EffectsEd/PathDialog.cpp	MFC
+00416550	CPathDialog::IsFileNameValid	src/EffectsEd/PathDialog.cpp	published MFC class
+00416630	CPathDialog::Touch	src/EffectsEd/PathDialog.cpp	published MFC class
+00416810	CPathDialog::ConcatPath	src/EffectsEd/PathDialog.cpp	published MFC class
+00416920	CPathDialog::CPathDialog	src/EffectsEd/PathDialog.cpp	ours (original unknown)
+00416b50	CPathDialog::MakeSurePathExists	src/EffectsEd/PathDialog.cpp	published MFC class
+00416cd0	CPathDialogSub::OnOK	src/EffectsEd/PathDialog.cpp	MFC
+00416e00	CPathDialog::GetPathName	src/EffectsEd/PathDialog.cpp	MFC
+00416fa0	PlaybackDlg::LoadSettings	src/EffectsEd/PlaybackDlg.cpp	ours (original unknown)
+00417060	PlaybackDlg::SaveSettings	src/EffectsEd/PlaybackDlg.cpp	ours (original unknown)
+00417130	PlaybackDlg::InitSpinEdit	src/EffectsEd/PlaybackDlg.cpp	ours (original unknown)
+004171f0	PlaybackDlg::PlaybackDlg	src/EffectsEd/PlaybackDlg.cpp	ours (original unknown)
+00417380	PlaybackDlg::EnableControls	src/EffectsEd/PlaybackDlg.cpp	ours (original unknown)
+004177f0	PlaybackDlg::OnPlayOnce	src/EffectsEd/PlaybackDlg.cpp	ours (original unknown)
+004178e0	PlaybackDlg::OnRepeatUntilStopped	src/EffectsEd/PlaybackDlg.cpp	ours (original unknown)
+004179d0	PlaybackDlg::OnRepeatForSeconds	src/EffectsEd/PlaybackDlg.cpp	ours (original unknown)
+00417ac0	PlaybackDlg::OnUpdateControls	src/EffectsEd/PlaybackDlg.cpp	ours (original unknown)
+00417bd0	PlaybackDlg::UpdateTotalRepetitions	src/EffectsEd/PlaybackDlg.cpp	ours (original unknown)
+00417d90	PlaybackDlg::OnChangeRepeatRate	src/EffectsEd/PlaybackDlg.cpp	ours (original unknown)
+00417e50	PlaybackDlg::OnChangeRepeatFrequency	src/EffectsEd/PlaybackDlg.cpp	ours (original unknown)
+00417f10	PlaybackDlg::OnHScroll	src/EffectsEd/PlaybackDlg.cpp	MFC
+004180e0	PlaybackDlg::DoDataExchange	src/EffectsEd/PlaybackDlg.cpp	MFC
+00418240	PlaybackDlg::OnInitDialog	src/EffectsEd/PlaybackDlg.cpp	MFC
+00418580	PlaybackToolBar::PlaybackToolBar	src/EffectsEd/PlaybackToolBar.cpp	ours (original unknown)
+004185f0	PlaybackToolBar::~PlaybackToolBar	src/EffectsEd/PlaybackToolBar.cpp	ours (original unknown)
+00418670	PlaybackToolBar::CreateEx	src/EffectsEd/PlaybackToolBar.cpp	MFC
+00418880	PlaybackToolBar::OnRepeatRateChanged	src/EffectsEd/PlaybackToolBar.cpp	ours (original unknown)
+004188f0	PlaybackToolBar::OnHScroll	src/EffectsEd/PlaybackToolBar.cpp	MFC
+004189f0	PositiveNumEdit::PositiveNumEdit	src/EffectsEd/PositiveNumEdit.cpp	ours (original unknown)
+00418a10	PositiveNumEdit::~PositiveNumEdit	src/EffectsEd/PositiveNumEdit.cpp	ours (original unknown)
+00418a20	PositiveNumEdit::SetDecimals	src/EffectsEd/PositiveNumEdit.cpp	ours (original unknown)
+00418a30	PositiveNumEdit::SetCommandId	src/EffectsEd/PositiveNumEdit.cpp	ours (original unknown)
+00418b10	PositiveNumEdit::GetValue	src/EffectsEd/PositiveNumEdit.cpp	MFC
+00418d00	PositiveNumEdit::SetValue	src/EffectsEd/PositiveNumEdit.cpp	MFC
+00418e40	PositiveNumEdit::ValidateText	src/EffectsEd/PositiveNumEdit.cpp	ours (original unknown)
+00419100	PositiveNumEdit::PreTranslateMessage	src/EffectsEd/PositiveNumEdit.cpp	MFC
+00419140	PositiveNumEdit::OnKillfocus	src/EffectsEd/PositiveNumEdit.cpp	ours (original unknown)
+004191b0	PositiveNumEdit::IsValidChar	src/EffectsEd/PositiveNumEdit.cpp	ours (original unknown)
+004193f0	PositiveNumEdit::OnChar	src/EffectsEd/PositiveNumEdit.cpp	MFC
+00419430	I_fround	src/EffectsEd/PropPageCameraShake.cpp	reference
+00419460	PropPageCameraShake::PropPageCameraShake	src/EffectsEd/PropPageCameraShake.cpp	retail exe
+00419500	PropPageCameraShake::~PropPageCameraShake	src/EffectsEd/PropPageCameraShake.cpp	retail exe
+00419510	PropPageCameraShake::ExchangePrimitive	src/EffectsEd/PropPageCameraShake.cpp	ours (original unknown)
+00419600	PropPageCameraShake::DoDataExchange	src/EffectsEd/PropPageCameraShake.cpp	MFC
+004196d0	PropPageCameraShake::OnVScroll	src/EffectsEd/PropPageCameraShake.cpp	MFC
+00419700	PropPageCameraShake::OnInitDialog	src/EffectsEd/PropPageCameraShake.cpp	MFC
+004197b0	PropPageColor::PropPageColor	src/EffectsEd/PropPageColor.cpp	retail exe
+00419860	PropPageColor::~PropPageColor	src/EffectsEd/PropPageColor.cpp	retail exe
+004198d0	PropPageColor::ExchangePrimitive	src/EffectsEd/PropPageColor.cpp	ours (original unknown)
+00419a40	PropPageColor::DoDataExchange	src/EffectsEd/PropPageColor.cpp	MFC
+00419af0	PropPageColor::OnInitDialog	src/EffectsEd/PropPageColor.cpp	MFC
+00419c60	PropPageEmitter::PropPageEmitter	src/EffectsEd/PropPageEmitter.cpp	retail exe
+00419d50	PropPageEmitter::~PropPageEmitter	src/EffectsEd/PropPageEmitter.cpp	retail exe
+00419d60	PropPageEmitter::ExchangePrimitive	src/EffectsEd/PropPageEmitter.cpp	ours (original unknown)
+00419e60	PropPageEmitter::DoDataExchange	src/EffectsEd/PropPageEmitter.cpp	MFC
+00419f20	PropPageEmitter::OnEmitEffects	src/EffectsEd/PropPageEmitter.cpp	ours (original unknown)
+00419f60	PropPageEmitter::OnInitDialog	src/EffectsEd/PropPageEmitter.cpp	MFC
+0041a040	PropPageFxRunner::PropPageFxRunner	src/EffectsEd/PropPageFxRunner.cpp	retail exe
+0041a0a0	PropPageFxRunner::~PropPageFxRunner	src/EffectsEd/PropPageFxRunner.cpp	retail exe
+0041a0b0	PropPageFxRunner::ExchangePrimitive	src/EffectsEd/PropPageFxRunner.cpp	ours (original unknown)
+0041a130	PropPageFxRunner::DoDataExchange	src/EffectsEd/PropPageFxRunner.cpp	MFC
+0041a210	PropPageGeneration::PropPageGeneration	src/EffectsEd/PropPageGeneration.cpp	retail exe
+0041a530	PropPageGeneration::~PropPageGeneration	src/EffectsEd/PropPageGeneration.cpp	retail exe
+0041a540	PropPageGeneration::ExchangePrimitive	src/EffectsEd/PropPageGeneration.cpp	ours (original unknown)
+0041a950	PropPageGeneration::EnableOffsetControls	src/EffectsEd/PropPageGeneration.cpp	ours (original unknown)
+0041aac0	PropPageGeneration::EnableCountControls	src/EffectsEd/PropPageGeneration.cpp	ours (original unknown)
+0041ab20	PropPageGeneration::EnableLifeControls	src/EffectsEd/PropPageGeneration.cpp	ours (original unknown)
+0041ab70	PropPageGeneration::EnableDeathEffects	src/EffectsEd/PropPageGeneration.cpp	ours (original unknown)
+0041abf0	PropPageGeneration::UpdateAxisNames	src/EffectsEd/PropPageGeneration.cpp	ours (original unknown)
+0041ac40	PropPageGeneration::UpdateFrustumCulling	src/EffectsEd/PropPageGeneration.cpp	ours (original unknown)
+0041aca0	PropPageGeneration::UpdateControls	src/EffectsEd/PropPageGeneration.cpp	ours (original unknown)
+0041ae00	PropPageGeneration::OnInitDialog	src/EffectsEd/PropPageGeneration.cpp	MFC
+0041ae20	PropPageGeneration::OnDeathEffects	src/EffectsEd/PropPageGeneration.cpp	ours (original unknown)
+0041ae30	PropPageGeneration::OnSpecialOffset	src/EffectsEd/PropPageGeneration.cpp	ours (original unknown)
+0041ae40	PropPageGeneration::OnSpherical	src/EffectsEd/PropPageGeneration.cpp	ours (original unknown)
+0041ae60	PropPageGeneration::OnCylindrical	src/EffectsEd/PropPageGeneration.cpp	ours (original unknown)
+0041ae80	PropPageGeneration::OnRelativeToAxis	src/EffectsEd/PropPageGeneration.cpp	ours (original unknown)
+0041ae90	PropPageGeneration::OnFrustumCulling	src/EffectsEd/PropPageGeneration.cpp	ours (original unknown)
+0041af30	PropPageGeneration::DoDataExchange	src/EffectsEd/PropPageGeneration.cpp	MFC
+0041b2a0	PropPageLine::PropPageLine	src/EffectsEd/PropPageLine.cpp	retail exe
+0041b3f0	PropPageLine::~PropPageLine	src/EffectsEd/PropPageLine.cpp	retail exe
+0041b400	PropPageLine::ExchangePrimitive	src/EffectsEd/PropPageLine.cpp	ours (original unknown)
+0041b5c0	PropPageLine::EnableEndpointControls	src/EffectsEd/PropPageLine.cpp	ours (original unknown)
+0041b7d0	PropPageLine::OnUpdateEndpoint	src/EffectsEd/PropPageLine.cpp	ours (original unknown)
+0041b870	PropPageLine::OnUseSpecifiedEndpoint	src/EffectsEd/PropPageLine.cpp	ours (original unknown)
+0041ba20	PropPageLine::OnUseTraceEndpoint	src/EffectsEd/PropPageLine.cpp	ours (original unknown)
+0041bc40	PropPageLine::OnEndpointRelativeToAxis	src/EffectsEd/PropPageLine.cpp	ours (original unknown)
+0041bc90	PropPageLine::OnInitDialog	src/EffectsEd/PropPageLine.cpp	MFC
+0041be00	PropPageLine::DoDataExchange	src/EffectsEd/PropPageLine.cpp	MFC
+0041bf80	PropPageModel::PropPageModel	src/EffectsEd/PropPageModel.cpp	retail exe
+0041c1a0	PropPageModel::~PropPageModel	src/EffectsEd/PropPageModel.cpp	retail exe
+0041c1b0	PropPageModel::ExchangePrimitive	src/EffectsEd/PropPageModel.cpp	ours (original unknown)
+0041c3a0	PropPageModel::DoDataExchange	src/EffectsEd/PropPageModel.cpp	MFC
+0041c4d0	PropPageModel::OnAttachModel	src/EffectsEd/PropPageModel.cpp	ours (original unknown)
+0041c510	PropPageModel::OnInitDialog	src/EffectsEd/PropPageModel.cpp	MFC
+0041c5e0	GraphEditButton::SetRelativeToAxis	src/EffectsEd/PropPageMotion.cpp	ours (original unknown)
+0041c600	PropPageMotion::PropPageMotion	src/EffectsEd/PropPageMotion.cpp	retail exe
+0041c760	PropPageMotion::~PropPageMotion	src/EffectsEd/PropPageMotion.cpp	retail exe
+0041c7d0	PropPageMotion::ExchangePrimitive	src/EffectsEd/PropPageMotion.cpp	ours (original unknown)
+0041cb30	PropPageMotion::UpdateScaleNames	src/EffectsEd/PropPageMotion.cpp	ours (original unknown)
+0041cc60	PropPageMotion::DoDataExchange	src/EffectsEd/PropPageMotion.cpp	MFC
+0041ce10	PropPageMotion::OnAffectedByWind	src/EffectsEd/PropPageMotion.cpp	ours (original unknown)
+0041ce80	PropPageMotion::OnInitDialog	src/EffectsEd/PropPageMotion.cpp	MFC
+0041cfc0	PropPageMotion2::PropPageMotion2	src/EffectsEd/PropPageMotion2.cpp	retail exe
+0041d080	PropPageMotion2::~PropPageMotion2	src/EffectsEd/PropPageMotion2.cpp	retail exe
+0041d0e0	PropPageMotion2::ExchangePrimitive	src/EffectsEd/PropPageMotion2.cpp	ours (original unknown)
+0041d1f0	PropPageMotion2::DoDataExchange	src/EffectsEd/PropPageMotion2.cpp	MFC
+0041d270	PropPageMotion2::OnInitDialog	src/EffectsEd/PropPageMotion2.cpp	MFC
+0041d3d0	PropPagePhysics::PropPagePhysics	src/EffectsEd/PropPagePhysics.cpp	retail exe
+0041d560	PropPagePhysics::~PropPagePhysics	src/EffectsEd/PropPagePhysics.cpp	retail exe
+0041d570	PropPagePhysics::ExchangePrimitive	src/EffectsEd/PropPagePhysics.cpp	ours (original unknown)
+0041d750	PropPagePhysics::EnablePhysicsControls	src/EffectsEd/PropPagePhysics.cpp	ours (original unknown)
+0041d970	PropPagePhysics::OnUpdatePhysics	src/EffectsEd/PropPagePhysics.cpp	ours (original unknown)
+0041da10	PropPagePhysics::OnInitDialog	src/EffectsEd/PropPagePhysics.cpp	MFC
+0041db40	PropPagePhysics::DoDataExchange	src/EffectsEd/PropPagePhysics.cpp	MFC
+0041dd50	PropPageShader::PropPageShader	src/EffectsEd/PropPageShader.cpp	retail exe
+0041dde0	PropPageShader::~PropPageShader	src/EffectsEd/PropPageShader.cpp	retail exe
+0041ddf0	PropPageShader::ExchangePrimitive	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041df50	PropPageShader::EnableSequenceControls	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e030	PropPageShader::CheckStartFrame	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e0c0	PropPageShader::OnChangeFixedFrame	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e0d0	PropPageShader::CheckPlayRate	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e140	PropPageShader::OnChangeFixedFps	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e150	PropPageShader::GetStartFrameModeSelection	src/EffectsEd/PropPageShader.cpp	retail exe
+0041e2e0	PropPageShader::GetPlayRateModeSelection	src/EffectsEd/PropPageShader.cpp	retail exe
+0041e440	PropPageShader::GetLoopModeSelection	src/EffectsEd/PropPageShader.cpp	retail exe
+0041e5a0	PropPageShader::CheckLoop	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e610	PropPageShader::OnChangeLoopTimes	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e6b0	PropPageShader::SetStartFrameRadioGroup	src/EffectsEd/PropPageShader.cpp	retail exe
+0041e730	PropPageShader::SetPlayRateRadioGroup	src/EffectsEd/PropPageShader.cpp	retail exe
+0041e7a0	PropPageShader::SetLoopRadioGroup	src/EffectsEd/PropPageShader.cpp	retail exe
+0041e810	PropPageShader::DoDataExchange	src/EffectsEd/PropPageShader.cpp	MFC
+0041e8c0	PropPageShader::UpdateStartFrame	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e8d0	PropPageShader::UpdatePlayRate	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e8e0	PropPageShader::UpdateLoop	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e8f0	PropPageShader::OnStartFrameFixed	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e910	PropPageShader::OnStartFrameRandom	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e930	PropPageShader::OnStartFrameIndexed	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e950	PropPageShader::OnPlayRateFixed	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e970	PropPageShader::OnPlayRateSyncToLifetime	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e990	PropPageShader::OnLoopForever	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e9b0	PropPageShader::OnLoopTimes	src/EffectsEd/PropPageShader.cpp	ours (original unknown)
+0041e9d0	PropPageShader::OnInitDialog	src/EffectsEd/PropPageShader.cpp	MFC
+0041eab0	PropPageTail::PropPageTail	src/EffectsEd/PropPageTail.cpp	retail exe
+0041ebe0	PropPageTail::~PropPageTail	src/EffectsEd/PropPageTail.cpp	retail exe
+0041ec60	PropPageTail::ExchangePrimitive	src/EffectsEd/PropPageTail.cpp	ours (original unknown)
+0041ee70	PropPageTail::EnableSize2Controls	src/EffectsEd/PropPageTail.cpp	ours (original unknown)
+0041eef0	PropPageTail::EnableLengthControls	src/EffectsEd/PropPageTail.cpp	ours (original unknown)
+0041ef70	PropPageTail::UpdateSizeControls	src/EffectsEd/PropPageTail.cpp	ours (original unknown)
+0041f0e0	PropPageTail::OnInitDialog	src/EffectsEd/PropPageTail.cpp	MFC
+0041f1c0	PropPageTail::DoDataExchange	src/EffectsEd/PropPageTail.cpp	MFC
+0041f2b0	PropPageTail::OnNonuniformScale	src/EffectsEd/PropPageTail.cpp	ours (original unknown)
+0041f2e0	PropPageTail::OnUseLength	src/EffectsEd/PropPageTail.cpp	ours (original unknown)
+0041f400	SegmentSpinInfo::SegmentSpinInfo	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041f410	GraphEditButton::GetCurrentSubGraphIndex	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041f420	DDV_MinMax	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041f530	DDV_NonNegative	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041f570	DDV_NonNegativeInt	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041f5c0	DDV_NoLessThan	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041f650	SegmentPropertyPage::SetSegment	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041f680	SegmentPropertyPage::SetSheet	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041f690	SegmentPropertyPage::SetPageModified	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041f710	SegmentPropertyPage::ExchangePrimitive	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041f790	SegmentPropertyPage::OnKillActive	src/EffectsEd/SegmentPropertyPage.cpp	MFC
+0041f840	SegmentPropertyPage::OnControlChanged	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041f850	SegmentPropertyPage::OnGraphChanged	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041f860	SegmentPropertyPage::SetAxisLabels	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041f8c0	SegmentPropertyPage::SetMediaType	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041f8e0	IsValidModelName	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041f940	SegmentPropertyPage::EnableMediaList	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041fa60	SegmentPropertyPage::OnMediaSelChange	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041fa70	SegmentPropertyPage::OnRemoveMedia	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+0041fc10	SegmentPropertyPage::ExchangeChannel	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+00420170	SegmentPropertyPage::InitMediaButtons	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+004207f0	SegmentPropertyPage::ShowSpinEdit	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+004208c0	SegmentPropertyPage::OnInitDialog	src/EffectsEd/SegmentPropertyPage.cpp	MFC
+004209e0	SegmentPropertyPage::SaveMediaHandles	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+00421180	SegmentPropertyPage::AddSpinEdit	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+004213b0	SegmentPropertyPage::SegmentPropertyPage	src/EffectsEd/SegmentPropertyPage.cpp	retail exe
+00421490	SegmentPropertyPage::SegmentPropertyPage	src/EffectsEd/SegmentPropertyPage.cpp	retail exe
+00421550	SegmentPropertyPage::~SegmentPropertyPage	src/EffectsEd/SegmentPropertyPage.cpp	retail exe
+00421680	SegmentPropertyPage::OnAddMedia	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+00421910	SegmentPropertyPage::ExchangeMediaList	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+00421b30	SegmentPropertyPage::LoadMediaHandles	src/EffectsEd/SegmentPropertyPage.cpp	ours (original unknown)
+00421cf0	SegmentPropertyPage::DoDataExchange	src/EffectsEd/SegmentPropertyPage.cpp	MFC
+00421d50	SegmentPropertySheet::SetSheetModified	src/EffectsEd/SegmentPropertySheet.cpp	ours (original unknown)
+00421e20	SegmentPropertySheet::IsSheetModified	src/EffectsEd/SegmentPropertySheet.cpp	ours (original unknown)
+00421e30	SegmentPropertySheet::PromptApplyBeforePlay	src/EffectsEd/SegmentPropertySheet.cpp	ours (original unknown)
+00421e60	SegmentPropertySheet::PromptApplyBeforeSave	src/EffectsEd/SegmentPropertySheet.cpp	ours (original unknown)
+00422310	SegmentPropertySheet::~SegmentPropertySheet	src/EffectsEd/SegmentPropertySheet.cpp	retail exe
+00422750	SegmentPropertySheet::SegmentPropertySheet	src/EffectsEd/SegmentPropertySheet.cpp	retail exe
+00422810	SegmentPropertySheet::SegmentPropertySheet	src/EffectsEd/SegmentPropertySheet.cpp	retail exe
+00422920	SegmentPropertySheet::AddSegmentPages	src/EffectsEd/SegmentPropertySheet.cpp	ours (original unknown)
+00422ce0	CreateSegmentPropertySheet	src/EffectsEd/SegmentPropertySheet.cpp	ours (original unknown)
+00422d50	Material_GetNextName	src/EffectsEd/shader.cpp	ours (original unknown)
+00422d70	Material_FreeNames	src/EffectsEd/shader.cpp	ours (original unknown)
+00422db0	Material_AddName	src/EffectsEd/shader.cpp	ours (original unknown)
+00422e00	Material_FindNames	src/EffectsEd/shader.cpp	ours (original unknown)
+00422f70	Material_LoadNames	src/EffectsEd/shader.cpp	ours (original unknown)
+00423000	Material_RewindNames	src/EffectsEd/shader.cpp	ours (original unknown)
+00423010	SS_StatusReady	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00423020	SS_SetEnabled	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00423030	StringToBSTR	src/EffectsEd/sourcesafe.cpp	retail exe
+004230c0	SS_EmptyStub	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00423240	SS_GetSettings	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00423270	SS_StripFilename	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00423300	BSTRToString	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+004233a0	FilenameToProjectName	src/EffectsEd/sourcesafe.cpp	retail exe
+00423500	SS_Status	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00423590	_Open	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00423750	_Close	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+004237f0	_ListVersions	src/EffectsEd/sourcesafe.cpp	retail exe
+00423b80	_ListCheckOuts	src/EffectsEd/sourcesafe.cpp	retail exe
+00423eb0	_IsCheckedOut	src/EffectsEd/sourcesafe.cpp	retail exe
+00423f60	_CheckOut	src/EffectsEd/sourcesafe.cpp	retail exe
+00424030	_Add	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+004245b0	_CheckIn	src/EffectsEd/sourcesafe.cpp	retail exe
+00424680	_UndoCheckOut	src/EffectsEd/sourcesafe.cpp	retail exe
+00424750	SS_FunctionsAvailable	src/EffectsEd/sourcesafe.cpp	retail exe
+00424780	SS_TestConnection	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00424800	SS_Shutdown	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00424810	SS_SetIni	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00424890	SS_SetProject	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00424910	SS_IsUnderControl	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00424a10	SS_Add	src/EffectsEd/sourcesafe.cpp	retail exe
+00424ae0	SS_CheckIn	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00424bb0	SS_CheckOut	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00424c80	SS_UndoCheckOut	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00424d40	SS_IsCheckedOut	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+00424e60	SS_IsCheckedOutByMe	src/EffectsEd/sourcesafe.cpp	retail exe
+00425020	SS_ListVersions	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+004250f0	SS_ListCheckOuts	src/EffectsEd/sourcesafe.cpp	ours (original unknown)
+004252a0	Spin::Spin	src/EffectsEd/Spin.cpp	retail exe
+004252c0	Spin::StepValue	src/EffectsEd/Spin.cpp	ours (original unknown)
+00425380	Spin::OnDeltaPos	src/EffectsEd/Spin.cpp	ours (original unknown)
+004253c0	Spin::SetScale	src/EffectsEd/Spin.cpp	ours (original unknown)
+004255d0	CSXButton::HasImage	src/EffectsEd/SXButton.cpp	ours (original unknown)
+004255f0	CSXButton::CSXButton	src/EffectsEd/SXButton.cpp	ours (original unknown)
+00425640	CSXButton::~CSXButton	src/EffectsEd/SXButton.cpp	ours (original unknown)
+00425690	CSXButton::Redraw	src/EffectsEd/SXButton.cpp	ours (original unknown)
+004256b0	CSXButton::SetIcon	src/EffectsEd/SXButton.cpp	MFC
+00425710	CSXButton::SetBitmapCommon	src/EffectsEd/SXButton.cpp	ours (original unknown)
+004257f0	CSXButton::SetCornerColor	src/EffectsEd/SXButton.cpp	ours (original unknown)
+00425820	CSXButton::SetImageOffset	src/EffectsEd/SXButton.cpp	ours (original unknown)
+00425850	CSXButton::SetTextOffset	src/EffectsEd/SXButton.cpp	ours (original unknown)
+00425880	CSXButton::SetImagePos	src/EffectsEd/SXButton.cpp	ours (original unknown)
+004258c0	CSXButton::SetTextPos	src/EffectsEd/SXButton.cpp	ours (original unknown)
+00425900	CSXButton::CenterPoint	src/EffectsEd/SXButton.cpp	ours (original unknown)
+00425950	CSXButton::PreTranslateMessage	src/EffectsEd/SXButton.cpp	MFC
+004259d0	CSXButton::SetBitmap	src/EffectsEd/SXButton.cpp	MFC
+004259f0	CSXButton::SetMaskedBitmap	src/EffectsEd/SXButton.cpp	ours (original unknown)
+00425a10	CSXButton::SetDefaultButton	src/EffectsEd/SXButton.cpp	MFC
+00425a70	CSXButton::DrawItem	src/EffectsEd/SXButton.cpp	MFC
+00425f50	WorldToolBar::WorldToolBar	src/EffectsEd/WorldToolBar.cpp	ours (original unknown)
+00425fc0	WorldToolBar::~WorldToolBar	src/EffectsEd/WorldToolBar.cpp	ours (original unknown)
+00426040	WorldToolBar::CreateEx	src/EffectsEd/WorldToolBar.cpp	MFC
+00426250	WorldToolBar::OnTimeScaleChanged	src/EffectsEd/WorldToolBar.cpp	ours (original unknown)
+004262c0	WorldToolBar::OnHScroll	src/EffectsEd/WorldToolBar.cpp	MFC
+004263a0	adler32	src/src/zlib/adler32.c	reference
+004264d0	compress2	src/src/zlib/compress.c	reference
+00426580	compress	src/src/zlib/compress.c	reference
+004265a0	deflateSetDictionary	src/src/zlib/deflate.c	reference
+00426690	putShortMSB	src/src/zlib/deflate.c	reference
+004266c0	flush_pending	src/src/zlib/deflate.c	reference
+00426730	deflate	src/src/zlib/deflate.c	reference
+004269c0	deflateEnd	src/src/zlib/deflate.c	reference
+00426a80	deflateCopy	src/src/zlib/deflate.c	reference
+00426c30	read_buf	src/src/zlib/deflate.c	reference
+00426ca0	lm_init	src/src/zlib/deflate.c	reference
+00426d30	longest_match	src/src/zlib/deflate.c	reference
+00426ea0	fill_window	src/src/zlib/deflate.c	reference
+00427030	deflate_stored	src/src/zlib/deflate.c	reference
+00427240	deflate_fast	src/src/zlib/deflate.c	reference
+004275b0	deflate_slow	src/src/zlib/deflate.c	reference
+004279a0	deflateReset	src/src/zlib/deflate.c	reference
+00427a20	deflateParams	src/src/zlib/deflate.c	reference
+00427ca0	deflateInit2_	src/src/zlib/deflate.c	reference
+00427e90	deflateInit_	src/src/zlib/deflate.c	reference
+00427ec0	inflate_blocks_reset	src/src/zlib/infblock.c	reference
+00427f40	inflate_blocks_new	src/src/zlib/infblock.c	reference
+00427fe0	inflate_blocks	src/src/zlib/infblock.c	reference
+00428b70	inflate_blocks_free	src/src/zlib/infblock.c	reference
+00428c00	inflate_set_dictionary	src/src/zlib/infblock.c	reference
+00428c40	inflate_blocks_sync_point	src/src/zlib/infblock.c	reference
+00428c50	inflate_codes_new	src/src/zlib/infcodes.c	reference
+00428c90	inflate_codes	src/src/zlib/infcodes.c	reference
+004293b0	inflate_codes_free	src/src/zlib/infcodes.c	reference
+004293d0	inflate_fast	src/src/zlib/inffast.c	reference
+00429770	inflateReset	src/src/zlib/inflate.c	reference
+004297c0	inflateEnd	src/src/zlib/inflate.c	reference
+00429810	inflateInit2_	src/src/zlib/inflate.c	reference
+00429910	inflateInit_	src/src/zlib/inflate.c	reference
+00429930	inflate	src/src/zlib/inflate.c	reference
+00429d30	inflateSetDictionary	src/src/zlib/inflate.c	reference
+00429dc0	inflateSync	src/src/zlib/inflate.c	reference
+00429e90	inflateSyncPoint	src/src/zlib/inflate.c	reference
+00429ec0	huft_build	src/src/zlib/inftrees.c	reference
+0042a3b0	inflate_trees_bits	src/src/zlib/inftrees.c	reference
+0042a460	inflate_trees_dynamic	src/src/zlib/inftrees.c	reference
+0042a5f0	inflate_trees_fixed	src/src/zlib/inftrees.c	reference
+0042a620	inflate_flush	src/src/zlib/infutil.c	reference
+0042a760	tr_static_init	src/src/zlib/trees.c	reference
+0042a770	init_block	src/src/zlib/trees.c	reference
+0042a7e0	pqdownheap	src/src/zlib/trees.c	reference
+0042a8b0	gen_bitlen	src/src/zlib/trees.c	reference
+0042aaf0	scan_tree	src/src/zlib/trees.c	reference
+0042abd0	send_tree	src/src/zlib/trees.c	reference
+0042b0e0	send_all_trees	src/src/zlib/trees.c	reference
+0042b400	compress_block	src/src/zlib/trees.c	reference
+0042b820	set_data_type	src/src/zlib/trees.c	reference
+0042b8b0	bi_reverse	src/src/zlib/trees.c	reference
+0042b8d0	bi_flush	src/src/zlib/trees.c	reference
+0042b950	bi_windup	src/src/zlib/trees.c	reference
+0042b9c0	copy_block	src/src/zlib/trees.c	reference
+0042bac0	gen_codes	src/src/zlib/trees.c	reference
+0042bb50	build_tree	src/src/zlib/trees.c	reference
+0042bd50	build_bl_tree	src/src/zlib/trees.c	reference
+0042c250	uncompress	src/src/zlib/uncompr.c	reference
+0042c2f0	unzlocal_getShort	src/src/zlib/unzip.c	reference
+0042c320	unzlocal_getLong	src/src/zlib/unzip.c	reference
+0042c350	strcmpcasenosensitive_internal	src/src/zlib/unzip.c	reference
+0042c390	unzStringFileNameCompare	src/src/zlib/unzip.c	reference
+0042c3f0	unzlocal_SearchCentralDir	src/src/zlib/unzip.c	reference
+0042c520	unzReOpen	src/src/zlib/unzip.c	reference
+0042c570	unzGetGlobalInfo	src/src/zlib/unzip.c	reference
+0042c5a0	unzlocal_DosDateToTmuDate	src/src/zlib/unzip.c	reference
+0042c5f0	unzlocal_GetCurrentFileInfoInternal	src/src/zlib/unzip.c	reference
+0042c950	unzGetCurrentFileInfo	src/src/zlib/unzip.c	reference
+0042c980	unzGoToFirstFile	src/src/zlib/unzip.c	reference
+0042c9d0	unzGoToNextFile	src/src/zlib/unzip.c	reference
+0042ca50	unzGetCurrentFileInfoPosition	src/src/zlib/unzip.c	reference
+0042ca70	unzSetCurrentFileInfoPosition	src/src/zlib/unzip.c	reference
+0042cac0	unzLocateFile	src/src/zlib/unzip.c	reference
+0042cc10	unzlocal_CheckCurrentFileCoherencyHeader	src/src/zlib/unzip.c	reference
+0042cdb0	unzReadCurrentFile	src/src/zlib/unzip.c	reference
+0042cf70	unztell	src/src/zlib/unzip.c	reference
+0042cf90	unzeof	src/src/zlib/unzip.c	reference
+0042cfc0	unzGetLocalExtrafield	src/src/zlib/unzip.c	reference
+0042d050	unzCloseCurrentFile	src/src/zlib/unzip.c	reference
+0042d0c0	unzGetGlobalComment	src/src/zlib/unzip.c	reference
+0042d140	unzOpen	src/src/zlib/unzip.c	reference
+0042d2c0	unzClose	src/src/zlib/unzip.c	reference
+0042d300	unzOpenCurrentFile	src/src/zlib/unzip.c	reference
+0042d410	zlibVersion	src/src/zlib/zutil.c	reference
+0042d420	zError	src/src/zlib/zutil.c	reference
+0042d440	zcalloc	src/src/zlib/zutil.c	reference
+0042d460	zcfree	src/src/zlib/zutil.c	reference
+0042d480	I_max	src/src/cgame/cg_marks.cpp	reference
+0042d4a0	Byte4Copy	src/src/cgame/cg_marks.cpp	reference
+0042d4b0	Byte4PackVertexColor	src/src/cgame/cg_marks.cpp	reference
+0042d5d0	CG_InitMarkPolys	src/src/cgame/cg_marks.cpp	reference
+0042d620	CG_FreeMarkPoly	src/src/cgame/cg_marks.cpp	reference
+0042d660	CG_LeastRecentlyDrawnMark	src/src/cgame/cg_marks.cpp	ours (original unknown)
+0042d760	CG_AllocMark	src/src/cgame/cg_marks.cpp	reference
+0042d7f0	CG_ImpactMark	src/src/cgame/cg_marks.cpp	reference
+0042db00	CG_AddMarks	src/src/cgame/cg_marks.cpp	reference
+0042dbc0	sqrtf	src/src/xanim/dobj.cpp	reference
+0042dbd0	I_sgn	src/src/xanim/dobj.cpp	reference
+0042dc00	FastSinCos	src/src/xanim/dobj.cpp	reference
+0042dc20	Vector2Copy	src/src/xanim/dobj.cpp	reference
+0042dc40	Dot2Product	src/src/xanim/dobj.cpp	reference
+0042dc60	VectorSubtract	src/src/xanim/dobj.cpp	reference
+0042dc90	DotProduct	src/src/xanim/dobj.cpp	reference
+0042dcb0	Vec3LengthSq	src/src/xanim/dobj.cpp	retail exe
+0042dce0	Vector4Set	src/src/xanim/dobj.cpp	reference
+0042dd00	Vec4LengthSq	src/src/xanim/dobj.cpp	reference
+0042dd40	ConvertQuatToMat	src/src/xanim/dobj.cpp	reference
+0042df40	DObj_AnimMatToSkelMat	src/src/xanim/dobj.cpp	ours (original unknown)
+0042e1f0	MatrixTransformVectorQuatTrans	src/src/xanim/dobj.cpp	reference
+0042e270	DObjCalcTransWeight	src/src/xanim/dobj.cpp	reference
+0042e2e0	DObjInit	src/src/xanim/dobj.cpp	reference
+0042e320	DObjShutdown	src/src/xanim/dobj.cpp	reference
+0042e340	DObjAbort	src/src/xanim/dobj.cpp	reference
+0042e350	DObjIgnoreCollision	src/src/xanim/dobj.cpp	reference
+0042e370	MatrixTransformVectorQuatTransEquals	src/src/xanim/dobj.cpp	reference
+0042e3f0	QuatMultiplyReverseEquals	src/src/xanim/dobj.cpp	reference
+0042e490	QuatMultiplyEquals	src/src/xanim/dobj.cpp	reference
+0042e530	DObjGetBoneIndexInternal	src/src/xanim/dobj.cpp	reference
+0042e640	DObjCreateDuplicateParts	src/src/xanim/dobj.cpp	reference
+0042eba0	DObjGetHierarchyBits	src/src/xanim/dobj.cpp	retail exe
+0042eef0	DObjCompleteHierarchyBits	src/src/xanim/dobj.cpp	reference
+0042f220	DObjSkelIsBoneUpToDate	src/src/xanim/dobj.cpp	retail exe
+0042f2d0	DObjSkelAreBonesUpToDate	src/src/xanim/dobj.cpp	retail exe
+0042f390	DObjSetTree	src/src/xanim/dobj.cpp	retail exe
+0042f430	DObjSetBounds	src/src/xanim/dobj.cpp	retail exe
+0042f530	DObjCreate	src/src/xanim/dobj.cpp	reference
+0042f980	DObjClone	src/src/xanim/dobj.cpp	retail exe
+0042fa10	DObjFree	src/src/xanim/dobj.cpp	retail exe
+0042fb90	DObjGetCreateParms	src/src/xanim/dobj.cpp	retail exe
+0042fe30	DObjGetAllocSkelSize	src/src/xanim/dobj.cpp	reference
+0042fe50	DObjSkelExists	src/src/xanim/dobj.cpp	reference
+0042fe80	DObjSkelIsValid	src/src/xanim/dobj.cpp	reference
+0042fea0	DObjSkelClear	src/src/xanim/dobj.cpp	reference
+0042feb0	DObjCreateSkel	src/src/xanim/dobj.cpp	retail exe
+0042ff30	DObjGetNumModels	src/src/xanim/dobj.cpp	reference
+0042ff40	DObjGetModel	src/src/xanim/dobj.cpp	reference
+0042ff50	DObjGetBounds	src/src/xanim/dobj.cpp	retail exe
+0042ffd0	DObjGetRotTransArray	src/src/xanim/dobj.cpp	retail exe
+00430030	DObjGetMatrixArray	src/src/xanim/dobj.cpp	retail exe
+00430120	DObjGetMatOffset	src/src/xanim/dobj.cpp	retail exe
+00430180	DObjGetBoneInfo	src/src/xanim/dobj.cpp	reference
+004301e0	DObjSetRotTransIndex	src/src/xanim/dobj.cpp	retail exe
+00430330	DObjSetControlRotTransIndex	src/src/xanim/dobj.cpp	retail exe
+00430490	DObjGetSurfaceCount	src/src/xanim/dobj.cpp	retail exe
+00430520	DObjGetModelSurface	src/src/xanim/dobj.cpp	retail exe
+00430590	DObjGetModelSurfaceName	src/src/xanim/dobj.cpp	retail exe
+00430660	DObjGetSurfaceList	src/src/xanim/dobj.cpp	retail exe
+00430890	DObjGetBoneIndex	src/src/xanim/dobj.cpp	retail exe
+00430960	DObjGetBoneName	src/src/xanim/dobj.cpp	retail exe
+00430ab0	DObjGetTree	src/src/xanim/dobj.cpp	retail exe
+00430b00	DObjBad	src/src/xanim/dobj.cpp	reference
+00430b40	DObjNumBones	src/src/xanim/dobj.cpp	reference
+00430b50	InvMatrixTransformVectorQuatTrans	src/src/xanim/dobj.cpp	reference
+00430bd0	DObjTraceline	src/src/xanim/dobj.cpp	retail exe
+00431a20	DObjGeomTraceline	src/src/xanim/dobj.cpp	retail exe
+00431be0	DObjGetModelLodForDist	src/src/xanim/dobj.cpp	reference
+00431c00	DObjGetMaxLodOutDist	src/src/xanim/dobj.cpp	reference
+00431c60	DObjCalcAnim	src/src/xanim/dobj.cpp	retail exe
+00431eb0	DObjHasContents	src/src/xanim/dobj.cpp	reference
+00431f00	DObjSetLocalTagInternal	src/src/xanim/dobj.cpp	reference
+00432050	DObjSetControlTagAngles	src/src/xanim/dobj.cpp	reference
+004320a0	DObjSetLocalTag	src/src/xanim/dobj.cpp	reference
+004320f0	DObjSetLocalBoneIndex	src/src/xanim/dobj.cpp	reference
+00432130	DObjSetModel	src/src/xanim/dobj.cpp	reference
+00432150	DObjDumpInfo	src/src/xanim/dobj.cpp	reference
+004322a0	DObjCalcSkel	src/src/xanim/dobj.cpp	reference
+00433ec0	MT_GetSubTreeSize	src/src/script/scr_memorytree.cpp	reference
+00433f00	MT_NodeInfoString	src/src/script/scr_memorytree.cpp	reference
+00433f40	MT_DumpTree	src/src/script/scr_memorytree.cpp	retail exe
+004341b0	Scr_GetStringUsage	src/src/script/scr_memorytree.cpp	reference
+004341c0	MT_InitBits	src/src/script/scr_memorytree.cpp	reference
+00434230	MT_GetScore	src/src/script/scr_memorytree.cpp	retail exe
+004342f0	MT_AddMemoryNode	src/src/script/scr_memorytree.cpp	retail exe
+004345d0	MT_RemoveMemoryNode	src/src/script/scr_memorytree.cpp	retail exe
+004347c0	MT_RemoveHeadMemoryNode	src/src/script/scr_memorytree.cpp	retail exe
+00434970	MT_Init	src/src/script/scr_memorytree.cpp	reference
+00434a10	MT_Error	src/src/script/scr_memorytree.cpp	reference
+00434a30	MT_GetSize	src/src/script/scr_memorytree.cpp	retail exe
+00434ac0	MT_AllocIndex	src/src/script/scr_memorytree.cpp	reference
+00434d90	MT_FreeIndex	src/src/script/scr_memorytree.cpp	reference
+00434fd0	MT_SafeFreeIndex	src/src/script/scr_memorytree.cpp	retail exe
+004351b0	MT_Alloc	src/src/script/scr_memorytree.cpp	reference
+004351d0	MT_Free	src/src/script/scr_memorytree.cpp	retail exe
+00435260	MT_InitForceAlloc	src/src/script/scr_memorytree.cpp	reference
+004352a0	MT_ForceAllocIndex	src/src/script/scr_memorytree.cpp	reference
+00435410	MT_FinishForceAlloc	src/src/script/scr_memorytree.cpp	reference
+00435460	MT_Realloc	src/src/script/scr_memorytree.cpp	reference
+00435490	SL_GetString	src/src/script/scr_stringlist.cpp	reference
+00435530	GetRefString	src/src/script/scr_stringlist.cpp	retail exe
+00435590	SL_ConvertToString	src/src/script/scr_stringlist.cpp	reference
+004355b0	SL_DebugConvertToString	src/src/script/scr_stringlist.cpp	reference
+004355e0	SL_GetRefStringLen	src/src/script/scr_stringlist.cpp	reference
+00435610	SL_GetStringLen	src/src/script/scr_stringlist.cpp	retail exe
+00435690	SL_ConvertFromRefString	src/src/script/scr_stringlist.cpp	reference
+004356a0	SL_ConvertFromString	src/src/script/scr_stringlist.cpp	retail exe
+00435700	GetHashCode	src/src/script/scr_stringlist.cpp	reference
+00435740	SL_Init	src/src/script/scr_stringlist.cpp	retail exe
+00435830	SL_Shutdown	src/src/script/scr_stringlist.cpp	reference
+00435850	SL_FindStringOfLen	src/src/script/scr_stringlist.cpp	reference
+00435bd0	SL_FindString	src/src/script/scr_stringlist.cpp	reference
+00435c00	SL_FindLowercaseString	src/src/script/scr_stringlist.cpp	reference
+00435ca0	SL_IsLowercaseString	src/src/script/scr_stringlist.cpp	retail exe
+00435d30	SL_AddUserInternal	src/src/script/scr_stringlist.cpp	reference
+00435d50	SL_AddUser	src/src/script/scr_stringlist.cpp	reference
+00435d70	SL_GetStringOfLen	src/src/script/scr_stringlist.cpp	reference
+004365b0	SL_GetString_	src/src/script/scr_stringlist.cpp	reference
+004365e0	SL_GetString	src/src/script/scr_stringlist.cpp	reference
+00436610	SL_GetLowercaseStringOfLen	src/src/script/scr_stringlist.cpp	reference
+004366c0	SL_GetLowercaseString_	src/src/script/scr_stringlist.cpp	reference
+00436700	SL_GetLowercaseString	src/src/script/scr_stringlist.cpp	reference
+00436730	SL_TransferRefToUser	src/src/script/scr_stringlist.cpp	reference
+004367c0	SL_AddRefToString	src/src/script/scr_stringlist.cpp	reference
+004367e0	SL_FreeString	src/src/script/scr_stringlist.cpp	reference
+00436b10	SL_RemoveAllRefToString	src/src/script/scr_stringlist.cpp	reference
+00436b70	SL_RemoveRefToStringOfLen	src/src/script/scr_stringlist.cpp	reference
+00436ba0	Scr_AllocString	src/src/script/scr_stringlist.cpp	retail exe
+00436c10	SL_GetStringForFloat	src/src/script/scr_stringlist.cpp	reference
+00436c80	SL_GetStringForInt	src/src/script/scr_stringlist.cpp	reference
+00436ce0	SL_GetStringForVector	src/src/script/scr_stringlist.cpp	reference
+00436d60	SL_TransferSystem	src/src/script/scr_stringlist.cpp	retail exe
+00436e30	SL_Clear	src/src/script/scr_stringlist.cpp	reference
+00436f80	SL_CreateCanonicalFilename	src/src/script/scr_stringlist.cpp	retail exe
+00437030	Scr_CreateCanonicalFilename	src/src/script/scr_stringlist.cpp	reference
+00437090	SL_Restart	src/src/script/scr_stringlist.cpp	reference
+004370b0	SL_RemoveRefToString	src/src/script/scr_stringlist.cpp	reference
+00437110	Scr_SetString	src/src/script/scr_stringlist.cpp	reference
+00437150	Scr_SetStringFromCharString	src/src/script/scr_stringlist.cpp	reference
+004371a0	SL_ShutdownSystem	src/src/script/scr_stringlist.cpp	reference
+004372d0	Scr_ShutdownGameStrings	src/src/script/scr_stringlist.cpp	reference
+004372e0	SL_ConvertToLowercase	src/src/script/scr_stringlist.cpp	reference
+004373f0	XModelBad	src/src/xanim/xmodel.cpp	retail exe
+00437450	XModelSetOptimize	src/src/xanim/xmodel.cpp	reference
+00437460	XModelPartsFree	src/src/xanim/xmodel.cpp	retail exe
+004374d0	XModelFree	src/src/xanim/xmodel.cpp	reference
+00437530	XModelPartsFindData	src/src/xanim/xmodel.cpp	reference
+00437550	XModelPartsSetData	src/src/xanim/xmodel.cpp	reference
+00437570	XModelSurfsFindData	src/src/xanim/xmodel.cpp	reference
+00437590	XModelSurfsSetData	src/src/xanim/xmodel.cpp	reference
+004375b0	XModelFindExisting	src/src/xanim/xmodel.cpp	reference
+004375d0	XModelReplace	src/src/xanim/xmodel.cpp	reference
+00437660	XModelPrecache	src/src/xanim/xmodel.cpp	reference
+004376b0	XModelBoneNames	src/src/xanim/xmodel.cpp	reference
+004376c0	XModelGetBoneIndex	src/src/xanim/xmodel.cpp	retail exe
+00437730	XModelGetBounds	src/src/xanim/xmodel.cpp	reference
+00437760	XModelGetLodName	src/src/xanim/xmodel.cpp	retail exe
+004377c0	XModelGetContents	src/src/xanim/xmodel.cpp	retail exe
+00437810	XModelGetCollisionLod	src/src/xanim/xmodel.cpp	reference
+00437820	XModelGetSkins	src/src/xanim/xmodel.cpp	reference
+00437830	XModelGetMemUsage	src/src/xanim/xmodel.cpp	reference
+00437840	XModelTraceLine	src/src/xanim/xmodel.cpp	reference
+00437850	Com_ValidXModelName	src/src/xanim/xmodel.cpp	reference
+00437890	XModel_AllocSurface	src/src/xanim/xmodel.cpp	ours (original unknown)
+004378e0	XModel_LoadSurface	src/src/xanim/xmodel.cpp	ours (original unknown)
+004379a0	I_fabs	src/src/xanim/xmodel_load_obj.cpp	reference
+004379b0	I_sqrt	src/src/xanim/xmodel_load_obj.cpp	reference
+004379c0	Vec3Avg	src/src/xanim/xmodel_load_obj.cpp	reference
+00437a00	Vec3Length	src/src/xanim/xmodel_load_obj.cpp	reference
+00437a30	XModelDataReadShort	src/src/xanim/xmodel_load_obj.cpp	reference
+00437a50	XModelDataReadInt	src/src/xanim/xmodel_load_obj.cpp	reference
+00437a70	XModelDataReadFloat	src/src/xanim/xmodel_load_obj.cpp	reference
+00437a90	ConsumeQuat	src/src/xanim/xmodel_load_obj.cpp	reference
+00437b60	XModelCalcBasePose	src/src/xanim/xmodel_load_obj.cpp	reference
+00437d70	XModelPartsLoadFile	src/src/xanim/xmodel_load_obj.cpp	reference
+004381f0	XModelLoadConfigFile	src/src/xanim/xmodel_load_obj.cpp	reference
+00438320	XModelLoadCollData	src/src/xanim/xmodel_load_obj.cpp	reference
+00438720	XModelPartsPrecache	src/src/xanim/xmodel_load_obj.cpp	reference
+00438770	XModelLoadFile	src/src/xanim/xmodel_load_obj.cpp	reference
+00438fc0	XModelReadSurface	src/src/xanim/xmodel_load_obj.cpp	likely, CoD4 editor
+00439010	XModelLoadSkins	src/src/xanim/xmodel_load_obj.cpp	likely, CoD4 editor
+00439060	XModelAllowLoadMesh	src/src/xanim/xmodel_load_obj.cpp	reference
+00439070	XModelReadSurfaces	src/src/xanim/xmodel_load_obj.cpp	reference
+00439230	XModelSurfsLoadFile	src/src/xanim/xmodel_load_obj.cpp	reference
+00439430	XModelSurfsPrecache	src/src/xanim/xmodel_load_obj.cpp	reference
+00439480	XModelLoadSurfaces	src/src/xanim/xmodel_load_obj.cpp	reference
+004395c0	XModelLoad	src/src/xanim/xmodel_load_obj.cpp	reference
+00439620	XModelGetStaticBounds	src/src/xanim/xmodel_load_obj.cpp	reference
+00439790	XModelGetName	src/src/xanim/xmodel_utils.cpp	reference
+004397a0	XModelGetFlags	src/src/xanim/xmodel_utils.cpp	reference
+004397b0	XModelGetSurfaceName	src/src/xanim/xmodel_utils.cpp	reference
+00439870	XModelGetSurfaces	src/src/xanim/xmodel_utils.cpp	retail exe
+004399a0	XModelGetNumLods	src/src/xanim/xmodel_utils.cpp	reference
+004399b0	XModelNumBones	src/src/xanim/xmodel_utils.cpp	reference
+004399c0	XModelGetBasePose	src/src/xanim/xmodel_utils.cpp	reference
+004399d0	XModelGetBasePoseOffset	src/src/xanim/xmodel_utils.cpp	retail exe
+00439ae0	XModelGetLodOutDist	src/src/xanim/xmodel_utils.cpp	reference
+00439b10	XModelGetLodForDist	src/src/xanim/xmodel_utils.cpp	reference
+00439b70	XModelSetLodOverride	src/src/xanim/xmodel_utils.cpp	retail exe
+00439bf0	FixWindowsDesktop	src/src/universal/assertive.cpp	reference
+00439c70	LineNode::LineNode	src/src/universal/assertive.cpp	ours (original unknown)
+00439c80	LineNode::freeChainA	src/src/universal/assertive.cpp	reference
+00439ca0	LineNode::destroyA	src/src/universal/assertive.cpp	reference
+00439cd0	SymNode::SymNode	src/src/universal/assertive.cpp	ours (original unknown)
+00439ce0	SymNode::freeChainB	src/src/universal/assertive.cpp	reference
+00439d00	SymNode::destroyB	src/src/universal/assertive.cpp	reference
+00439d30	HashNode::freeChain	src/src/universal/assertive.cpp	reference
+00439d60	HashNode::destroy	src/src/universal/assertive.cpp	reference
+00439da0	StrTable::StrTable	src/src/universal/assertive.cpp	ours (original unknown)
+00439dd0	StrTable::freeAll	src/src/universal/assertive.cpp	reference
+00439e90	StrTable::destroy	src/src/universal/assertive.cpp	reference
+00439ec0	HashString	src/src/universal/assertive.cpp	ours (original unknown)
+00439ef0	MapParseError	src/src/universal/assertive.cpp	ours (original unknown)
+00439f10	ReadMapLine	src/src/universal/assertive.cpp	ours (original unknown)
+00439f50	SkipMapLines	src/src/universal/assertive.cpp	ours (original unknown)
+00439fa0	GetModuleBase	src/src/universal/assertive.cpp	reference
+0043a060	DescribeCodeAddress	src/src/universal/assertive.cpp	ours (original unknown)
+0043a270	Assert_Stub	src/src/universal/assertive.cpp	ours (original unknown)
+0043a280	SetAssertHandler	src/src/universal/assertive.cpp	ours (original unknown)
+0043a290	CopyMessageToClipboard	src/src/universal/assertive.cpp	reference
+0043a310	AssertNotify	src/src/universal/assertive.cpp	reference
+0043a370	RefreshQuitOnErrorCondition	src/src/universal/assertive.cpp	reference
+0043a380	QuitOnError	src/src/universal/assertive.cpp	reference
+0043a390	OutOfMemory	src/src/universal/assertive.cpp	ours (original unknown)
+0043a3b0	HashNode::HashNode	src/src/universal/assertive.cpp	ours (original unknown)
+0043a410	InternString	src/src/universal/assertive.cpp	reference
+0043a540	ParseMapFile	src/src/universal/assertive.cpp	reference
+0043ac80	LoadMapFilesForDir	src/src/universal/assertive.cpp	reference
+0043aeb0	LoadMapFiles	src/src/universal/assertive.cpp	reference
+0043aec0	DoStackTrace	src/src/universal/assertive.cpp	reference
+0043af40	BuildAssertMessage	src/src/universal/assertive.cpp	reference
+0043b010	MyAssertHandler	src/src/universal/assertive.cpp	likely, CoD4 editor
+0043b160	FS_Initialized	src/src/universal/com_files.cpp	reference
+0043b170	FS_CheckFileSystemStarted	src/src/universal/com_files.cpp	reference
+0043b190	FS_LoadStack	src/src/universal/com_files.cpp	reference
+0043b1a0	FS_UseSearchPath	src/src/universal/com_files.cpp	reference
+0043b1d0	FS_LanguageHasAssets	src/src/universal/com_files.cpp	reference
+0043b200	FS_HashFileName	src/src/universal/com_files.cpp	reference
+0043b270	FS_HandleForFile	src/src/universal/com_files.cpp	reference
+0043b340	FS_FileForHandle	src/src/universal/com_files.cpp	reference
+0043b440	FS_filelength	src/src/universal/com_files.cpp	reference
+0043b500	FS_ReplaceSeparators	src/src/universal/com_files.cpp	reference
+0043b540	FS_BuildOSPath_Internal	src/src/universal/com_files.cpp	reference
+0043b6f0	FS_BuildOSPath	src/src/universal/com_files.cpp	reference
+0043b710	FS_CreatePath	src/src/universal/com_files.cpp	reference
+0043b780	FS_CopyFile	src/src/universal/com_files.cpp	reference
+0043b860	FS_Remove	src/src/universal/com_files.cpp	reference
+0043b870	FS_FileExists	src/src/universal/com_files.cpp	reference
+0043b8f0	FS_Rename	src/src/universal/com_files.cpp	reference
+0043ba00	FS_FCloseFile	src/src/universal/com_files.cpp	reference
+0043baa0	FS_GetHandleAndOpenFile	src/src/universal/com_files.cpp	reference
+0043bb10	FS_FOpenFileWrite	src/src/universal/com_files.cpp	reference
+0043bbd0	FS_FOpenTextFileWrite	src/src/universal/com_files.cpp	reference
+0043bce0	FS_FOpenFileAppend	src/src/universal/com_files.cpp	reference
+0043bde0	FS_FilenameCompare	src/src/universal/com_files.cpp	reference
+0043be60	FS_FileCompare	src/src/universal/com_files.cpp	reference
+0043bff0	FS_ShiftedStrStr	src/src/universal/com_files.cpp	reference
+0043c060	FS_IsBackupSubStr	src/src/universal/com_files.cpp	reference
+0043c080	FS_IsPathSepChar	src/src/universal/com_files.cpp	reference
+0043c0a0	FS_SanitizeFilename	src/src/universal/com_files.cpp	retail exe
+0043c330	FS_FilesAreLoadedGlobally	src/src/universal/com_files.cpp	reference
+0043c3e0	FS_FOpenFileRead_Internal	src/src/universal/com_files.cpp	reference
+0043c930	FS_FOpenFileReadStream	src/src/universal/com_files.cpp	reference
+0043c950	FS_FOpenFileRead	src/src/universal/com_files.cpp	reference
+0043c980	FS_TouchFile	src/src/universal/com_files.cpp	reference
+0043c9c0	FS_FindOSPathDir	src/src/universal/com_files.cpp	reference
+0043ca70	FS_Delete	src/src/universal/com_files.cpp	retail exe
+0043cb40	FS_SetWritable	src/src/universal/com_files.cpp	retail exe
+0043cc30	FS_Read	src/src/universal/com_files.cpp	reference
+0043cd20	FS_Write	src/src/universal/com_files.cpp	reference
+0043cdd0	FS_Printf	src/src/universal/com_files.cpp	reference
+0043ce40	FS_SeekInternal	src/src/universal/com_files.cpp	reference
+0043d110	FS_ReadFile	src/src/universal/com_files.cpp	reference
+0043d1d0	FS_ResetFiles	src/src/universal/com_files.cpp	reference
+0043d1e0	FS_FreeFile	src/src/universal/com_files.cpp	reference
+0043d260	FS_WriteFile	src/src/universal/com_files.cpp	reference
+0043d360	FS_GetOSPath	src/src/universal/com_files.cpp	retail exe
+0043d4a0	FS_OpenFileForWrite	src/src/universal/com_files.cpp	retail exe
+0043d5b0	FS_LoadZipFile	src/src/universal/com_files.cpp	reference
+0043d920	FS_ReturnPath	src/src/universal/com_files.cpp	reference
+0043d980	FS_AddFileToList	src/src/universal/com_files.cpp	reference
+0043d9d0	FS_ListFilteredFiles	src/src/universal/com_files.cpp	retail exe
+0043de80	FS_ListFiles	src/src/universal/com_files.cpp	reference
+0043deb0	FS_IsBaseGameDirOfType	src/src/universal/com_files.cpp	reference
+0043df60	FS_ListFilteredFilesOfDirType	src/src/universal/com_files.cpp	retail exe
+0043e090	FS_FreeFileList	src/src/universal/com_files.cpp	reference
+0043e0e0	FS_GetFileList	src/src/universal/com_files.cpp	reference
+0043e1c0	FS_ConvertPath	src/src/universal/com_files.cpp	reference
+0043e1f0	FS_PathCmp	src/src/universal/com_files.cpp	reference
+0043e270	FS_SortFileList	src/src/universal/com_files.cpp	reference
+0043e320	FS_DisplayPath	src/src/universal/com_files.cpp	reference
+0043e3f0	FS_FullPath_f	src/src/universal/com_files.cpp	reference
+0043e400	FS_Path_f	src/src/universal/com_files.cpp	reference
+0043e410	IwdFileLanguage	src/src/universal/com_files.cpp	reference
+0043e4b0	iwdsort	src/src/universal/com_files.cpp	reference
+0043e550	FS_AddSearchPath	src/src/universal/com_files.cpp	reference
+0043e580	FS_AddIwdFilesForGameDirectory	src/src/universal/com_files.cpp	reference
+0043e820	FS_AddGameDirectoryInternal	src/src/universal/com_files.cpp	reference
+0043ea40	FS_AddGameDirectory	src/src/universal/com_files.cpp	reference
+0043ea70	FS_ShutdownSearchPaths	src/src/universal/com_files.cpp	reference
+0043ead0	FS_Shutdown	src/src/universal/com_files.cpp	reference
+0043eb20	FS_RegisterDvars	src/src/universal/com_files.cpp	reference
+0043ec20	FS_Startup	src/src/universal/com_files.cpp	reference
+0043f0e0	FS_ClearIwdReferences	src/src/universal/com_files.cpp	reference
+0043f110	FS_HasDefaultConfig	src/src/universal/com_files.cpp	reference
+0043f1d0	FS_DefaultConfigExists	src/src/universal/com_files.cpp	reference
+0043f1e0	FS_InitFilesystem	src/src/universal/com_files.cpp	reference
+0043f220	FS_Restart	src/src/universal/com_files.cpp	retail exe
+0043f3a0	FS_ConditionalRestart	src/src/universal/com_files.cpp	reference
+0043f3d0	FS_FOpenFileByMode	src/src/universal/com_files.cpp	reference
+0043f4a0	FS_FTell	src/src/universal/com_files.cpp	reference
+0043f4e0	FS_Flush	src/src/universal/com_files.cpp	reference
+0043f500	GetBspExtension	src/src/universal/com_files.cpp	reference
+0043f580	FS_ListFilesOfDirType	src/src/universal/com_files.cpp	reference
+0043f610	I_fclamp	src/src/universal/com_math.cpp	reference
+0043f650	SinCos	src/src/universal/com_math.cpp	reference
+0043f670	Vector2Clear	src/src/universal/com_math.cpp	reference
+0043f690	Vector2Set	src/src/universal/com_math.cpp	reference
+0043f6b0	Vector2Subtract	src/src/universal/com_math.cpp	reference
+0043f6d0	Vec2Length	src/src/universal/com_math.cpp	reference
+0043f6f0	Vec3Mul	src/src/universal/com_math.cpp	reference
+0043f720	VectorCompare	src/src/universal/com_math.cpp	reference
+0043f760	Vec3IsNormalized	src/src/universal/com_math.cpp	reference
+0043f7b0	VectorScale4	src/src/universal/com_math.cpp	reference
+0043f7e0	randomf	src/src/universal/com_math.cpp	reference
+0043f800	crandom	src/src/universal/com_math.cpp	reference
+0043f830	GaussianRandom	src/src/universal/com_math.cpp	retail exe
+0043f970	PointInCircleFromUniformDeviates	src/src/universal/com_math.cpp	reference
+0043f9d0	PointOnSphereFromUniformDeviates	src/src/universal/com_math.cpp	reference
+0043fa50	PointOnHemisphereFromUniformDeviates	src/src/universal/com_math.cpp	reference
+0043fac0	SpiralPointsInCircle	src/src/universal/com_math.cpp	retail exe
+0043fbf0	SpiralPointsOnHemisphere	src/src/universal/com_math.cpp	retail exe
+0043fd30	SpiralPointsOnSphere	src/src/universal/com_math.cpp	retail exe
+0043fe90	LinearTrack	src/src/universal/com_math.cpp	reference
+0043ff00	DiffTrack	src/src/universal/com_math.cpp	reference
+0043ff60	GraphGetValueFromFraction	src/src/universal/com_math.cpp	retail exe
+004402b0	Q_log2	src/src/universal/com_math.cpp	reference
+004402d0	Q_acos	src/src/universal/com_math.cpp	reference
+00440320	ClampChar	src/src/universal/com_math.cpp	reference
+00440340	ClampShort	src/src/universal/com_math.cpp	reference
+00440360	DirToByte	src/src/universal/com_math.cpp	reference
+004403c0	ByteToDir	src/src/universal/com_math.cpp	reference
+00440410	VecNCompareCustomEpsilon	src/src/universal/com_math.cpp	reference
+00440470	Vec3Distance	src/src/universal/com_math.cpp	reference
+004404c0	Vec3DistanceSq	src/src/universal/com_math.cpp	reference
+00440500	DistSqToSegment	src/src/universal/com_math.cpp	reference
+004405e0	Vec2Distance	src/src/universal/com_math.cpp	reference
+00440620	Vec2DistanceSq	src/src/universal/com_math.cpp	reference
+00440650	Vec3Cross	src/src/universal/com_math.cpp	reference
+00440690	Vec3MajorAxis	src/src/universal/com_math.cpp	retail exe
+00440740	PickProjectionAxes	src/src/universal/com_math.cpp	reference
+00440860	Vec3Normalize	src/src/universal/com_math.cpp	reference
+004408f0	Vec2Normalize	src/src/universal/com_math.cpp	reference
+00440960	Vec4Normalize	src/src/universal/com_math.cpp	reference
+00440a00	Vec3NormalizeTo	src/src/universal/com_math.cpp	reference
+00440aa0	Vec2NormalizeTo	src/src/universal/com_math.cpp	reference
+00440b20	Vec3PackUnitVec	src/src/universal/com_math.cpp	reference
+00440bb0	Vec3UnpackUnitVec	src/src/universal/com_math.cpp	reference
+00440c10	Vec3MaxComponent	src/src/universal/com_math.cpp	reference
+00440c50	Vec3Rotate	src/src/universal/com_math.cpp	retail exe
+00440cf0	MatrixTransformVectorCols	src/src/universal/com_math.cpp	retail exe
+00440d90	MakeNormalVectors	src/src/universal/com_math.cpp	reference
+00440e30	vectoyaw	src/src/universal/com_math.cpp	reference
+00440ec0	vectosignedyaw	src/src/universal/com_math.cpp	reference
+00440fd0	vectopitch	src/src/universal/com_math.cpp	reference
+004410a0	vectosignedpitch	src/src/universal/com_math.cpp	reference
+00441160	vectoangles	src/src/universal/com_math.cpp	retail exe
+00441290	vectoanglessigned	src/src/universal/com_math.cpp	reference
+004413a0	AngleVectors	src/src/universal/com_math.cpp	reference
+004414e0	YawVectors	src/src/universal/com_math.cpp	retail exe
+00441550	PerpendicularVector	src/src/universal/com_math.cpp	reference
+004416b0	PlaneNormalFromPoints	src/src/universal/com_math.cpp	reference
+00441750	ProjectPointOntoLine	src/src/universal/com_math.cpp	reference
+00441820	PointToLineDistSq	src/src/universal/com_math.cpp	retail exe
+00441930	PointToBoxDistSq	src/src/universal/com_math.cpp	reference
+00441a10	AxisClear	src/src/universal/com_math.cpp	retail exe
+00441a90	MatrixIdentity44	src/src/universal/com_math.cpp	retail exe
+00441b00	MatrixSet44	src/src/universal/com_math.cpp	reference
+00441b80	MatrixMultiply	src/src/universal/com_math.cpp	reference
+00441c70	MatrixMultiplyInPlace	src/src/universal/com_math.cpp	reference
+00441d80	MatrixMultiply34	src/src/universal/com_math.cpp	retail exe
+00441f50	MatrixMultiply43	src/src/universal/com_math.cpp	retail exe
+00442120	MatrixMultiply44	src/src/universal/com_math.cpp	retail exe
+004423c0	AxisTranspose	src/src/universal/com_math.cpp	retail exe
+00442450	MatrixTranspose44	src/src/universal/com_math.cpp	retail exe
+00442500	MatrixInverse	src/src/universal/com_math.cpp	retail exe
+004426a0	MatrixInverse44	src/src/universal/com_math.cpp	retail exe
+00442c20	MatrixTransformVector	src/src/universal/com_math.cpp	retail exe
+00442cc0	MatrixTransformVector44	src/src/universal/com_math.cpp	retail exe
+00442da0	MatrixTransposeTransformVector	src/src/universal/com_math.cpp	retail exe
+00442e40	MatrixTransformVector43	src/src/universal/com_math.cpp	retail exe
+00442ef0	MatrixTransposeTransformVector43	src/src/universal/com_math.cpp	retail exe
+00442fb0	MatrixTransformVector43Equals	src/src/universal/com_math.cpp	reference
+00443020	RotateVec2	src/src/universal/com_math.cpp	reference
+00443080	QuatMultiply	src/src/universal/com_math.cpp	reference
+00443110	QuatInverse	src/src/universal/com_math.cpp	reference
+00443140	QuatToAxis	src/src/universal/com_math.cpp	retail exe
+004432c0	QuatAxisLengthSq	src/src/universal/com_math.cpp	reference
+00443360	SinSquaredDeg	src/src/universal/com_math.cpp	reference
+00443390	QuatDiffAxisLengthSq	src/src/universal/com_math.cpp	reference
+004433e0	RotationToYaw	src/src/universal/com_math.cpp	retail exe
+004434a0	QuatFromPitch	src/src/universal/com_math.cpp	reference
+004434f0	QuatFromYaw	src/src/universal/com_math.cpp	reference
+00443540	QuatFromRoll	src/src/universal/com_math.cpp	reference
+00443580	QuatFromAxisAngle	src/src/universal/com_math.cpp	reference
+004435e0	MatrixRotationX	src/src/universal/com_math.cpp	reference
+00443650	MatrixRotationY	src/src/universal/com_math.cpp	reference
+004436c0	MatrixRotationZ	src/src/universal/com_math.cpp	reference
+00443730	InfinitePerspectiveMatrix	src/src/universal/com_math.cpp	retail exe
+00443840	OrthographicMatrix	src/src/universal/com_math.cpp	retail exe
+004439b0	MatrixForViewer	src/src/universal/com_math.cpp	retail exe
+00443b30	ColorBytesFromRGB	src/src/universal/com_math.cpp	reference
+00443b70	ColorBytesFromRGBA	src/src/universal/com_math.cpp	reference
+00443bc0	Vec3NormalizeByMax	src/src/universal/com_math.cpp	reference
+00443c40	AngleMod	src/src/universal/com_math.cpp	reference
+00443c70	LerpAngle	src/src/universal/com_math.cpp	reference
+00443cd0	AngleSubtract	src/src/universal/com_math.cpp	reference
+00443d50	AnglesSubtract	src/src/universal/com_math.cpp	reference
+00443d90	AngleNormalize360	src/src/universal/com_math.cpp	reference
+00443dc0	AngleNormalize180	src/src/universal/com_math.cpp	reference
+00443e10	AngleNormalize360Accurate	src/src/universal/com_math.cpp	reference
+00443e80	AngleNormalize180Accurate	src/src/universal/com_math.cpp	reference
+00443ef0	AngleDelta	src/src/universal/com_math.cpp	reference
+00443f40	RadiusFromBounds	src/src/universal/com_math.cpp	reference
+00444030	RadiusFromBounds2D	src/src/universal/com_math.cpp	reference
+004440e0	ExpandBoundsByDelta	src/src/universal/com_math.cpp	reference
+00444160	ExpandBoundsToWidth	src/src/universal/com_math.cpp	retail exe
+004442c0	ShrinkBoundsToHeight	src/src/universal/com_math.cpp	retail exe
+00444430	ClearBounds	src/src/universal/com_math.cpp	reference
+00444460	ClearBounds2D	src/src/universal/com_math.cpp	reference
+00444490	AddPointToBounds	src/src/universal/com_math.cpp	reference
+00444510	AddPointToBounds2D	src/src/universal/com_math.cpp	reference
+00444570	PointInBounds	src/src/universal/com_math.cpp	retail exe
+004446a0	PointInBounds2D	src/src/universal/com_math.cpp	retail exe
+004447b0	BoundsOverlap	src/src/universal/com_math.cpp	reference
+00444820	BoundsOverlap2D	src/src/universal/com_math.cpp	reference
+00444870	BoundsOverlapEpsilon	src/src/universal/com_math.cpp	reference
+004448f0	BoundsOverlapEpsilon2D	src/src/universal/com_math.cpp	reference
+00444950	ExpandBounds	src/src/universal/com_math.cpp	reference
+004449d0	ExpandBounds2D	src/src/universal/com_math.cpp	reference
+00444a30	TransformBounds	src/src/universal/com_math.cpp	reference
+00444af0	TransformBoundsExpand	src/src/universal/com_math.cpp	reference
+00444b30	AxisIdentity	src/src/universal/com_math.cpp	reference
+00444b60	AxisCopy	src/src/universal/com_math.cpp	reference
+00444ba0	MatrixTranspose	src/src/universal/com_math.cpp	retail exe
+00444c30	AxisTransformComponents	src/src/universal/com_math.cpp	reference
+00444c90	AnglesToAxis	src/src/universal/com_math.cpp	reference
+00444ce0	YawToAxis	src/src/universal/com_math.cpp	reference
+00444d40	AxisToAngles	src/src/universal/com_math.cpp	reference
+00444e60	AxisToSignedAngles	src/src/universal/com_math.cpp	reference
+00444f80	IntersectPlanes	src/src/universal/com_math.cpp	reference
+00445100	SnapPointToIntersectingPlanes	src/src/universal/com_math.cpp	reference
+00445350	SnapPointToPlanes	src/src/universal/com_math.cpp	reference
+004458a0	PointInPolygon	src/src/universal/com_math.cpp	reference
+00445980	PlaneFromPoints	src/src/universal/com_math.cpp	reference
+00445a40	ProjectPointOnPlane	src/src/universal/com_math.cpp	reference
+00445b50	SetPlaneSignbits	src/src/universal/com_math.cpp	reference
+00445ba0	BoxOnPlaneSide	src/src/universal/com_math.cpp	reference
+00445e30	PointInCylinderArc	src/src/universal/com_math.cpp	retail exe
+00445fa0	BoxDistSqrdExceeds	src/src/universal/com_math.cpp	reference
+004460f0	Q_round	src/src/universal/com_math.cpp	reference
+00446120	Vec3ScaleToUnitMax	src/src/universal/com_math.cpp	reference
+004461b0	VectorRotate	src/src/universal/com_math.cpp	reference
+004462b0	VectorRotateAroundOrigin	src/src/universal/com_math.cpp	reference
+00446310	SphericalToCartesian	src/src/universal/com_math.cpp	reference
+00446380	PitchForYawOnNormal	src/src/universal/com_math.cpp	retail exe
+00446460	Rand_Init	src/src/universal/com_math.cpp	reference
+00446470	flrand	src/src/universal/com_math.cpp	reference
+004464c0	irand	src/src/universal/com_math.cpp	reference
+004464f0	TransformVectorByAnimMat	src/src/universal/com_math.cpp	reference
+00446500	AxisToQuat	src/src/universal/com_math.cpp	retail exe
+00446730	SinCosDegrees	src/src/universal/com_math.cpp	retail exe
+00446870	SnapFloatBits	src/src/universal/com_math.cpp	reference
+004468c0	SnapFloatToGrid	src/src/universal/com_math.cpp	reference
+00446a90	LinearTrackAngle	src/src/universal/com_math.cpp	reference
+00446b70	DiffTrackAngle	src/src/universal/com_math.cpp	reference
+00446c50	RotatePointAroundVector	src/src/universal/com_math.cpp	reference
+00446f60	AxisFromForwardYaw	src/src/universal/com_math.cpp	reference
+00446ff0	MatrixInverseOrthogonal43	src/src/universal/com_math.cpp	reference
+00447040	Z_FreeInternal	src/src/universal/com_memory.cpp	reference
+00447050	Z_VirtualFreeInternal	src/src/universal/com_memory.cpp	reference
+00447070	Z_VirtualDecommit	src/src/universal/com_memory.cpp	reference
+00447090	Z_MallocFailed	src/src/universal/com_memory.cpp	reference
+00447100	Z_MallocRaw	src/src/universal/com_memory.cpp	reference
+00447110	Z_TryMallocInternal	src/src/universal/com_memory.cpp	reference
+00447140	Z_MallocInternal	src/src/universal/com_memory.cpp	reference
+00447180	Z_MallocGarbageInternal	src/src/universal/com_memory.cpp	reference
+004471b0	CommitMemory	src/src/universal/com_memory.cpp	ours (original unknown)
+004471d0	Z_VirtualAllocInternal	src/src/universal/com_memory.cpp	reference
+00447260	Z_VirtualReserve	src/src/universal/com_memory.cpp	reference
+00447280	Z_VirtualCommitInternal	src/src/universal/com_memory.cpp	reference
+00447310	CopyStringInternal	src/src/universal/com_memory.cpp	reference
+00447370	ReplaceStringInternal	src/src/universal/com_memory.cpp	reference
+00447400	Hunk_Shutdown	src/src/universal/com_memory.cpp	reference
+00447520	Hunk_FindDataForFileInternal	src/src/universal/com_memory.cpp	reference
+00447560	Hunk_FindDataForFile	src/src/universal/com_memory.cpp	reference
+00447590	Hunk_DataOnHunk	src/src/universal/com_memory.cpp	reference
+00447650	Hunk_SetDataForFile	src/src/universal/com_memory.cpp	reference
+004477a0	Hunk_AddData	src/src/universal/com_memory.cpp	reference
+00447870	Hunk_OverrideDataForFile	src/src/universal/com_memory.cpp	reference
+00447960	Hunk_ClearDataFor	src/src/universal/com_memory.cpp	reference
+004479d0	Hunk_ClearData	src/src/universal/com_memory.cpp	reference
+00447a70	DB_EnumXAssetsFor	src/src/universal/com_memory.cpp	reference
+00447ab0	DB_EnumXAssets	src/src/universal/com_memory.cpp	reference
+00447b00	Hunk_Clear	src/src/universal/com_memory.cpp	reference
+00447b70	Hunk_Used	src/src/universal/com_memory.cpp	reference
+00447be0	Hunk_AllocateTempMemoryHighInternal	src/src/universal/com_memory.cpp	reference
+00447d40	Hunk_ClearTempMemoryHighInternal	src/src/universal/com_memory.cpp	reference
+00447db0	Hunk_ConvertTempToPermLowInternal	src/src/universal/com_memory.cpp	retail exe
+00447eb0	Hunk_AllocateTempMemoryInternal	src/src/universal/com_memory.cpp	retail exe
+00448010	Hunk_ReallocateTempMemoryInternal	src/src/universal/com_memory.cpp	retail exe
+00448120	Hunk_FreeTempMemory	src/src/universal/com_memory.cpp	retail exe
+00448220	Hunk_ClearTempMemoryInternal	src/src/universal/com_memory.cpp	reference
+00448280	Hunk_CheckTempMemoryClear	src/src/universal/com_memory.cpp	reference
+00448360	Hunk_CheckTempMemoryHighClear	src/src/universal/com_memory.cpp	reference
+00448440	Hunk_HideTempMemory	src/src/universal/com_memory.cpp	reference
+004484b0	Hunk_ShowTempMemory	src/src/universal/com_memory.cpp	reference
+00448520	Hunk_HideTempMemoryHigh	src/src/universal/com_memory.cpp	reference
+00448590	Hunk_ShowTempMemoryHigh	src/src/universal/com_memory.cpp	reference
+00448600	Com_InitHunkMemory	src/src/universal/com_memory.cpp	retail exe
+00448750	Hunk_SetMark	src/src/universal/com_memory.cpp	reference
+004487b0	Hunk_ClearHigh	src/src/universal/com_memory.cpp	reference
+00448820	Hunk_GetLowPermanent	src/src/universal/com_memory.cpp	reference
+00448880	Hunk_ClearLow	src/src/universal/com_memory.cpp	reference
+004488f0	Hunk_AllocAlignInternal	src/src/universal/com_memory.cpp	reference
+00448af0	Hunk_AllocLowAlignInternal	src/src/universal/com_memory.cpp	reference
+00448cf0	Hunk_AllocInternal	src/src/universal/com_memory.cpp	reference
+00448d60	Hunk_AllocLowInternal	src/src/universal/com_memory.cpp	reference
+00448dd0	Com_StringContains	src/src/universal/com_shared.cpp	reference
+00448e30	Com_Filter	src/src/universal/com_shared.cpp	reference
+00449050	Com_FilterPath	src/src/universal/com_shared.cpp	reference
+004490f0	Com_HashKey	src/src/universal/com_shared.cpp	reference
+00449140	Com_RealTime	src/src/universal/com_shared.cpp	reference
+004491b0	_copyDWord	src/src/universal/com_shared.cpp	reference
+00449240	Com_Memset	src/src/universal/com_shared.cpp	reference
+004492f0	Com_Memcmp	src/src/universal/com_shared.cpp	reference
+00449390	Com_Prefetch	src/src/universal/com_shared.cpp	reference
+004493d0	Com_Memcpy	src/src/universal/com_shared.cpp	reference
+00449590	Vector2Compare	src/src/universal/dvar.cpp	reference
+004495c0	Vector4Clear	src/src/universal/dvar.cpp	reference
+004495e0	VectorCopy4	src/src/universal/dvar.cpp	reference
+00449610	Vector4Compare	src/src/universal/dvar.cpp	reference
+00449660	Byte4Compare	src/src/universal/dvar.cpp	reference
+00449680	Dvar_SetInAutoExec	src/src/universal/dvar.cpp	reference
+00449690	Dvar_IsSystemActive	src/src/universal/dvar.cpp	reference
+004496a0	generateHashValue	src/src/universal/dvar.cpp	retail exe
+004496f0	Dvar_IsValidName	src/src/universal/dvar.cpp	reference
+00449740	Dvar_AllocVector	src/src/universal/dvar.cpp	retail exe
+00449800	Dvar_AllocVectors	src/src/universal/dvar.cpp	retail exe
+00449830	Dvar_FreeVectors	src/src/universal/dvar.cpp	reference
+00449840	Dvar_AllocNameString	src/src/universal/dvar.cpp	retail exe
+00449850	Dvar_FreeNameString	src/src/universal/dvar.cpp	reference
+00449860	Dvar_InternString	src/src/universal/dvar.cpp	retail exe
+00449920	Dvar_FreeInternString	src/src/universal/dvar.cpp	reference
+00449950	Dvar_FreeCurrentString	src/src/universal/dvar.cpp	reference
+004499a0	Dvar_FreeLatchedString	src/src/universal/dvar.cpp	reference
+004499f0	Dvar_FreeResetString	src/src/universal/dvar.cpp	reference
+00449a40	Dvar_SetCurrentStringValue	src/src/universal/dvar.cpp	reference
+00449af0	Dvar_SetLatchedStringValue	src/src/universal/dvar.cpp	reference
+00449ba0	Dvar_SetResetStringValue	src/src/universal/dvar.cpp	retail exe
+00449c80	Dvar_EnumToString	src/src/universal/dvar.cpp	retail exe
+00449e20	Dvar_IndexStringToEnumString	src/src/universal/dvar.cpp	retail exe
+0044a060	Dvar_ValueToString	src/src/universal/dvar.cpp	retail exe
+0044a320	Dvar_StringToBool	src/src/universal/dvar.cpp	reference
+0044a380	Dvar_StringToInt	src/src/universal/dvar.cpp	reference
+0044a3e0	Dvar_StringToFloat	src/src/universal/dvar.cpp	reference
+0044a430	Dvar_StringToVec2	src/src/universal/dvar.cpp	retail exe
+0044a4c0	Dvar_StringToVec3	src/src/universal/dvar.cpp	retail exe
+0044a550	Dvar_StringToVec4	src/src/universal/dvar.cpp	retail exe
+0044a5f0	Dvar_StringToEnum	src/src/universal/dvar.cpp	retail exe
+0044a720	Dvar_StringToColor	src/src/universal/dvar.cpp	reference
+0044a8e0	Dvar_StringToValue	src/src/universal/dvar.cpp	retail exe
+0044aa40	Dvar_DisplayableValue	src/src/universal/dvar.cpp	retail exe
+0044aab0	Dvar_DisplayableResetValue	src/src/universal/dvar.cpp	retail exe
+0044ab20	Dvar_DisplayableLatchedValue	src/src/universal/dvar.cpp	retail exe
+0044ab90	Dvar_ClampVectorToDomain	src/src/universal/dvar.cpp	retail exe
+0044abd0	Dvar_VectorInDomain	src/src/universal/dvar.cpp	reference
+0044ac10	Dvar_ClampValueToDomain	src/src/universal/dvar.cpp	retail exe
+0044af90	Dvar_ValueInDomain	src/src/universal/dvar.cpp	retail exe
+0044b1b0	Dvar_VectorDomainToString	src/src/universal/dvar.cpp	reference
+0044b250	Dvar_DomainToString_Internal	src/src/universal/dvar.cpp	retail exe
+0044b610	Dvar_DomainToString	src/src/universal/dvar.cpp	reference
+0044b640	Dvar_DomainToString_GetLines	src/src/universal/dvar.cpp	retail exe
+0044b6b0	Dvar_PrintDomain	src/src/universal/dvar.cpp	reference
+0044b700	Dvar_ValuesEqual	src/src/universal/dvar.cpp	reference
+0044b8c0	Dvar_SetLatchedValue	src/src/universal/dvar.cpp	retail exe
+0044b960	Dvar_HasLatchedValue	src/src/universal/dvar.cpp	retail exe
+0044b980	Dvar_IsAtDefaultValue	src/src/universal/dvar.cpp	reference
+0044b9a0	Dvar_SetVariant	src/src/universal/dvar.cpp	retail exe
+0044bd50	Dvar_FindMalleableVar	src/src/universal/dvar.cpp	retail exe
+0044bd90	Dvar_FindVar	src/src/universal/dvar.cpp	retail exe
+0044bde0	Dvar_ClearModified	src/src/universal/dvar.cpp	reference
+0044be40	Dvar_SetModified	src/src/universal/dvar.cpp	reference
+0044bea0	Dvar_UpdateEnumDomain	src/src/universal/dvar.cpp	reference
+0044c090	Dvar_GetBool	src/src/universal/dvar.cpp	reference
+0044c130	Dvar_GetInt	src/src/universal/dvar.cpp	reference
+0044c1d0	Dvar_GetFloat	src/src/universal/dvar.cpp	reference
+0044c270	Dvar_GetVec2	src/src/universal/dvar.cpp	retail exe
+0044c310	Dvar_GetVec3	src/src/universal/dvar.cpp	retail exe
+0044c3b0	Dvar_GetVec4	src/src/universal/dvar.cpp	retail exe
+0044c450	Dvar_GetString	src/src/universal/dvar.cpp	reference
+0044c4f0	Dvar_GetVariantString	src/src/universal/dvar.cpp	reference
+0044c520	Dvar_GetUnpackedColor	src/src/universal/dvar.cpp	retail exe
+0044c640	Dvar_GetUnpackedColorByName	src/src/universal/dvar.cpp	retail exe
+0044c690	Dvar_Shutdown	src/src/universal/dvar.cpp	reference
+0044c7e0	Dvar_PerformUnregistration	src/src/universal/dvar.cpp	retail exe
+0044c8b0	Dvar_ClearFlags	src/src/universal/dvar.cpp	retail exe
+0044ca30	Dvar_ClearFlagsFromAll	src/src/universal/dvar.cpp	reference
+0044cab0	Dvar_UpdateResetValue	src/src/universal/dvar.cpp	retail exe
+0044cb90	Dvar_ChangeResetValue	src/src/universal/dvar.cpp	reference
+0044cc90	Dvar_UpdateValue	src/src/universal/dvar.cpp	retail exe
+0044cd80	Dvar_MakeExplicitType	src/src/universal/dvar.cpp	reference
+0044cf30	Dvar_GetReinterpretedResetValue	src/src/universal/dvar.cpp	retail exe
+0044cf70	Dvar_ReinterpretDvar	src/src/universal/dvar.cpp	reference
+0044d060	Dvar_UpdateRegistration	src/src/universal/dvar.cpp	retail exe
+0044d090	Dvar_MakeLatchedValueCurrent	src/src/universal/dvar.cpp	reference
+0044d0b0	Dvar_ClearLatchedValue	src/src/universal/dvar.cpp	reference
+0044d0e0	Dvar_Reregister	src/src/universal/dvar.cpp	reference
+0044d400	Dvar_RegisterNew	src/src/universal/dvar.cpp	reference
+0044d5e0	Dvar_RegisterVariant	src/src/universal/dvar.cpp	retail exe
+0044d700	Dvar_RegisterBool	src/src/universal/dvar.cpp	reference
+0044d730	Dvar_RegisterInt	src/src/universal/dvar.cpp	reference
+0044d760	Dvar_RegisterFloat	src/src/universal/dvar.cpp	reference
+0044d7a0	Dvar_RegisterVec2	src/src/universal/dvar.cpp	reference
+0044d7e0	Dvar_RegisterVec3	src/src/universal/dvar.cpp	reference
+0044d830	Dvar_RegisterVec4	src/src/universal/dvar.cpp	reference
+0044d880	Dvar_RegisterString	src/src/universal/dvar.cpp	retail exe
+0044d990	Dvar_RegisterEnum	src/src/universal/dvar.cpp	reference
+0044dab0	Dvar_RegisterColor	src/src/universal/dvar.cpp	reference
+0044dc40	Dvar_SetBoolFromSource	src/src/universal/dvar.cpp	retail exe
+0044dd70	Dvar_SetIntFromSource	src/src/universal/dvar.cpp	retail exe
+0044deb0	Dvar_SetFloatFromSource	src/src/universal/dvar.cpp	retail exe
+0044dff0	Dvar_SetVec2FromSource	src/src/universal/dvar.cpp	retail exe
+0044e140	Dvar_SetVec3FromSource	src/src/universal/dvar.cpp	retail exe
+0044e2a0	Dvar_SetVec4FromSource	src/src/universal/dvar.cpp	retail exe
+0044e420	Dvar_SetStringFromSource	src/src/universal/dvar.cpp	retail exe
+0044e600	Dvar_SetColorFromSource	src/src/universal/dvar.cpp	retail exe
+0044e910	Dvar_SetBool	src/src/universal/dvar.cpp	reference
+0044e930	Dvar_SetInt	src/src/universal/dvar.cpp	reference
+0044e950	Dvar_SetFloat	src/src/universal/dvar.cpp	reference
+0044e970	Dvar_SetVec2	src/src/universal/dvar.cpp	reference
+0044e990	Dvar_SetVec3	src/src/universal/dvar.cpp	reference
+0044e9b0	Dvar_SetVec4	src/src/universal/dvar.cpp	reference
+0044e9e0	Dvar_SetString	src/src/universal/dvar.cpp	reference
+0044ea00	Dvar_SetColor	src/src/universal/dvar.cpp	reference
+0044ea30	Dvar_SetFromStringFromSource	src/src/universal/dvar.cpp	reference
+0044ead0	Dvar_SetFromString	src/src/universal/dvar.cpp	reference
+0044eaf0	Dvar_SetBoolByName	src/src/universal/dvar.cpp	reference
+0044eb40	Dvar_SetIntByName	src/src/universal/dvar.cpp	reference
+0044ebb0	Dvar_SetFloatByName	src/src/universal/dvar.cpp	reference
+0044ec00	Dvar_SetVec2ByName	src/src/universal/dvar.cpp	reference
+0044ec60	Dvar_SetVec3ByName	src/src/universal/dvar.cpp	reference
+0044ecd0	Dvar_SetVec4ByName	src/src/universal/dvar.cpp	reference
+0044ed40	Dvar_SetStringByName	src/src/universal/dvar.cpp	reference
+0044ed80	Dvar_SetColorByName	src/src/universal/dvar.cpp	reference
+0044ee20	Dvar_SetFromStringByNameFromSource	src/src/universal/dvar.cpp	reference
+0044ee70	Dvar_SetFromStringByName	src/src/universal/dvar.cpp	reference
+0044eeb0	Dvar_AddFlags	src/src/universal/dvar.cpp	retail exe
+0044ef60	Dvar_Reset	src/src/universal/dvar.cpp	retail exe
+0044efc0	Dvar_SetCheatsToReset	src/src/universal/dvar.cpp	reference
+0044eff0	Dvar_Init	src/src/universal/dvar.cpp	reference
+0044f030	Dvar_AnyLatchedValues	src/src/universal/dvar.cpp	reference
+0044f070	Dvar_SaveDvars	src/src/universal/dvar.cpp	retail exe
+0044f1d0	Dvar_LoadDvarsFromBuffer	src/src/universal/dvar.cpp	retail exe
+0044f310	Dvar_ResetDvars	src/src/universal/dvar.cpp	reference
+0044f350	Com_SaveDvarsToBuffer	src/src/universal/dvar.cpp	retail exe
+0044f480	Com_LoadDvarsFromBuffer	src/src/universal/dvar.cpp	retail exe
+0044f7f0	Dvar_SetCommand	src/src/universal/dvar.cpp	retail exe
+0044f860	Com_GetParseThreadInfo	src/src/universal/q_parse.cpp	reference
+0044f870	Com_InitParseInfo	src/src/universal/q_parse.cpp	reference
+0044f8c0	Com_BeginParseSession	src/src/universal/q_parse.cpp	reference
+0044f9a0	Com_EndParseSession	src/src/universal/q_parse.cpp	reference
+0044f9c0	Com_ResetParseSessions	src/src/universal/q_parse.cpp	reference
+0044f9d0	Com_SetSpaceDelimited	src/src/universal/q_parse.cpp	reference
+0044f9f0	Com_SetKeepStringQuotes	src/src/universal/q_parse.cpp	reference
+0044fa10	Com_SetCSV	src/src/universal/q_parse.cpp	reference
+0044fa30	Com_SetParseNegativeNumbers	src/src/universal/q_parse.cpp	reference
+0044fa50	Com_GetCurrentParseLine	src/src/universal/q_parse.cpp	reference
+0044fa70	Com_SetScriptWarningPrefix	src/src/universal/q_parse.cpp	retail exe
+0044fb40	Com_SetScriptErrorPrefix	src/src/universal/q_parse.cpp	retail exe
+0044fc10	Com_ScriptError	src/src/universal/q_parse.cpp	reference
+0044fcc0	Com_ScriptWarning	src/src/universal/q_parse.cpp	reference
+0044fd70	Com_UngetToken	src/src/universal/q_parse.cpp	reference
+0044fdd0	Com_ParseSetMark	src/src/universal/q_parse.cpp	reference
+0044fea0	Com_ParseReturnToMark	src/src/universal/q_parse.cpp	reference
+0044ff70	SkipWhitespace	src/src/universal/q_parse.cpp	reference
+0044ffc0	Com_Compress	src/src/universal/q_parse.cpp	reference
+00450060	Com_GetLastTokenPos	src/src/universal/q_parse.cpp	reference
+00450070	Com_ParseCSV	src/src/universal/q_parse.cpp	reference
+00450140	Com_ParseExt	src/src/universal/q_parse.cpp	reference
+00450500	Com_Parse	src/src/universal/q_parse.cpp	reference
+00450550	Com_ParseOnLine	src/src/universal/q_parse.cpp	reference
+004505b0	Com_MatchToken	src/src/universal/q_parse.cpp	reference
+00450670	Com_SkipBracedSection	src/src/universal/q_parse.cpp	reference
+00450710	Com_SkipRestOfLine	src/src/universal/q_parse.cpp	reference
+00450760	Com_GetArgCountOnLine	src/src/universal/q_parse.cpp	reference
+004507f0	Com_ParseRestOfLine	src/src/universal/q_parse.cpp	reference
+004508a0	Com_ParseFloat	src/src/universal/q_parse.cpp	reference
+004508f0	Com_ParseFloatOnLine	src/src/universal/q_parse.cpp	reference
+00450910	Com_ParseInt	src/src/universal/q_parse.cpp	reference
+00450960	Com_ParseIntOnLine	src/src/universal/q_parse.cpp	reference
+00450980	Com_Parse1DMatrix	src/src/universal/q_parse.cpp	reference
+00450a70	Com_Parse2DMatrix	src/src/universal/q_parse.cpp	reference
+00450b20	Com_Parse3DMatrix	src/src/universal/q_parse.cpp	reference
+00450be0	FloatIdentity2	src/src/universal/q_parse.cpp	ours (original unknown)
+00450bf0	ColorIndex	src/src/universal/q_shared.cpp	reference
+00450c10	Com_GetFilenameSubString	src/src/universal/q_shared.cpp	reference
+00450c40	Com_AssembleFilepath	src/src/universal/q_shared.cpp	retail exe
+00450e50	Com_GetExtensionSubString	src/src/universal/q_shared.cpp	retail exe
+00450ed0	Com_StripExtension	src/src/universal/q_shared.cpp	reference
+00450f00	Com_StripFilename	src/src/universal/q_shared.cpp	reference
+00450f50	BigShort	src/src/universal/q_shared.cpp	reference
+00450f60	BigLong	src/src/universal/q_shared.cpp	reference
+00450f70	LittleLong64	src/src/universal/q_shared.cpp	reference
+00450f90	LittleShort	src/src/universal/q_shared.cpp	reference
+00450fa0	LittleLong	src/src/universal/q_shared.cpp	reference
+00450fb0	LittleFloat	src/src/universal/q_shared.cpp	reference
+00450fc0	LittleFloatAsInt	src/src/universal/q_shared.cpp	reference
+00450fd0	LittleShortRuntime	src/src/universal/q_shared.cpp	reference
+00450fe0	LittleLongRuntime	src/src/universal/q_shared.cpp	reference
+00450ff0	LittleFloatRead	src/src/universal/q_shared.cpp	reference
+00451000	LittleFloatWrite	src/src/universal/q_shared.cpp	reference
+00451010	ShortSwap	src/src/universal/q_shared.cpp	reference
+00451030	ShortNoSwap	src/src/universal/q_shared.cpp	reference
+00451040	LongSwap	src/src/universal/q_shared.cpp	reference
+00451070	LongNoSwap	src/src/universal/q_shared.cpp	reference
+00451080	Long64Swap	src/src/universal/q_shared.cpp	reference
+00451190	Long64NoSwap	src/src/universal/q_shared.cpp	reference
+004511a0	FloatReadSwap	src/src/universal/q_shared.cpp	reference
+004511d0	FloatReadNoSwap	src/src/universal/q_shared.cpp	reference
+004511e0	FloatWriteSwap	src/src/universal/q_shared.cpp	reference
+00451210	FloatWriteNoSwap	src/src/universal/q_shared.cpp	reference
+00451220	Swap_InitLittleEndian	src/src/universal/q_shared.cpp	reference
+00451270	Swap_InitBigEndian	src/src/universal/q_shared.cpp	reference
+004512c0	Swap_Init	src/src/universal/q_shared.cpp	reference
+00451370	I_isprint	src/src/universal/q_shared.cpp	reference
+00451390	I_islower	src/src/universal/q_shared.cpp	reference
+004513b0	I_isupper	src/src/universal/q_shared.cpp	reference
+004513d0	I_isalpha	src/src/universal/q_shared.cpp	reference
+00451400	I_isdigit	src/src/universal/q_shared.cpp	reference
+00451420	I_isalnum	src/src/universal/q_shared.cpp	reference
+00451450	I_isforfilename	src/src/universal/q_shared.cpp	reference
+00451490	I_strnicmp	src/src/universal/q_shared.cpp	reference
+004514f0	I_strncmp	src/src/universal/q_shared.cpp	reference
+00451530	I_stricmp	src/src/universal/q_shared.cpp	reference
+004515e0	I_strcmp	src/src/universal/q_shared.cpp	reference
+004516b0	I_stricmpwild	src/src/universal/q_shared.cpp	retail exe
+004517b0	I_strlwr	src/src/universal/q_shared.cpp	reference
+004517e0	I_strupr	src/src/universal/q_shared.cpp	reference
+00451810	I_DrawStrlen	src/src/universal/q_shared.cpp	reference
+00451850	Com_sprintf	src/src/universal/q_shared.cpp	reference
+00451880	CanKeepStringPointer	src/src/universal/q_shared.cpp	reference
+004518c0	va	src/src/universal/q_shared.cpp	reference
+00451950	Com_WideToNarrow	src/src/universal/q_shared.cpp	reference
+00451990	Info_ValueForKey	src/src/universal/q_shared.cpp	reference
+00451ab0	Info_NextPair	src/src/universal/q_shared.cpp	reference
+00451b10	Info_RemoveKey	src/src/universal/q_shared.cpp	reference
+00451c40	Info_RemoveKey_Big	src/src/universal/q_shared.cpp	reference
+00451d70	Info_Validate	src/src/universal/q_shared.cpp	reference
+00451da0	Info_SetValueForKey	src/src/universal/q_shared.cpp	retail exe
+00452070	Info_SetValueForKey_Big	src/src/universal/q_shared.cpp	retail exe
+00452340	OrientationPosToWorld	src/src/universal/q_shared.cpp	reference
+004523f0	OrientationDirToWorld	src/src/universal/q_shared.cpp	reference
+00452490	OrientationPlaneToWorld	src/src/universal/q_shared.cpp	reference
+00452510	OrientationPosToLocal	src/src/universal/q_shared.cpp	reference
+004525c0	OrientationDirToLocal	src/src/universal/q_shared.cpp	reference
+00452660	OrientationConcatenate	src/src/universal/q_shared.cpp	retail exe
+00452730	OrientationPlaneToLocal	src/src/universal/q_shared.cpp	reference
+004527b0	ScaledOrientationPosToWorld	src/src/universal/q_shared.cpp	reference
+00452860	OrientationPlaneToWorldScaled	src/src/universal/q_shared.cpp	reference
+004528e0	OrientationPosToLocalScaled	src/src/universal/q_shared.cpp	retail exe
+004529f0	OrientationPlaneToLocalScaled	src/src/universal/q_shared.cpp	reference
+00452a70	I_strncpyz	src/src/universal/q_shared.cpp	reference
+00452b70	I_strncat	src/src/universal/q_shared.cpp	retail exe
+00452c10	ParseConfigStringToStruct	src/src/universal/q_shared.cpp	retail exe
+00452ef0	Com_DefaultExtension	src/src/universal/q_shared.cpp	reference
+00452f70	Sys_InitMainThread	src/src/universal/win_threads.cpp	likely, CoD4 editor
+00452f80	Sys_IsRenderThread	src/src/universal/win_threads.cpp	likely, CoD4 editor
+00452f90	Sys_IsMainThread	src/src/universal/win_threads.cpp	likely, CoD4 editor
+00452fa0	Sys_SetValue	src/src/universal/win_threads.cpp	reference
+00452fc0	Sys_GetValue	src/src/universal/win_threads.cpp	reference
+00452fd0	Sys_ReturnFalse1	src/src/universal/win_threads.cpp	ours (original unknown)
+00452fe0	Sys_ReturnFalse2	src/src/universal/win_threads.cpp	ours (original unknown)
+00452ff0	Sys_Mkdir	src/src/universal/win_common.cpp	reference
+00453000	Sys_RemoveDirTree	src/src/universal/win_common.cpp	reference
+00453180	Sys_Cwd	src/src/universal/win_common.cpp	reference
+004531a0	Sys_DefaultCDPath	src/src/universal/win_common.cpp	reference
+004531b0	Sys_DefaultHomePath	src/src/universal/win_common.cpp	reference
+004531c0	Sys_DefaultInstallPath	src/src/universal/win_common.cpp	reference
+00453220	Sys_ListFilteredFiles	src/src/universal/win_common.cpp	reference
+004533e0	HasFileExtension	src/src/universal/win_common.cpp	reference
+00453430	Sys_ListFiles	src/src/universal/win_common.cpp	reference
+00453680	Sys_FreeFileList	src/src/universal/win_common.cpp	reference
+004536c0	Sys_DirectoryHasContents	src/src/universal/win_common.cpp	reference
+004537b0	Sys_InitStreamThread	src/src/universal/win_common.cpp	reference
+004537c0	Sys_ShutdownStreamThread	src/src/universal/win_common.cpp	reference
+004537d0	Sys_BeginStreamedFile	src/src/universal/win_common.cpp	reference
+004537e0	Sys_EndStreamedFile	src/src/universal/win_common.cpp	reference
+004537f0	Sys_StreamedRead	src/src/universal/win_common.cpp	reference
+00453810	Sys_StreamSeek	src/src/universal/win_common.cpp	reference
+00453820	IEffectPlay::~IEffectPlay	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00453860	IEffectPlay::IEffectPlay	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00453b50	EffectPlay::Clear	src/src/EffectsCore/EffectPlay.cpp	MFC
+00453c10	EffectPlay::~EffectPlay	src/src/EffectsCore/EffectPlay.cpp	retail exe
+00453c80	EffectPlay::LoadSettings	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00453dc0	EffectPlay::Unparse	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00453de0	EffectPlay::PreReload	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00453e10	EffectPlay::PostReload	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00453e30	EffectPlay::GetAxis	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00453e40	EffectPlay::SetAxis	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00453e60	EffectPlay::IsPlaying	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00453e70	EffectPlay::CanPlay	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00453ea0	EffectPlay::IsPaused	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00453ee0	EffectPlay::IsActive	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00453f00	EffectPlay::TogglePlay	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00453fe0	EffectPlay::TogglePause	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00453ff0	EffectPlay::Stop	src/src/EffectsCore/EffectPlay.cpp	MFC
+00454010	EffectPlay::SetExternalPause	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454020	EffectPlay::GetRepeatMode	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454030	EffectPlay::SetRepeatMode	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454060	EffectPlay::GetRepeatRate	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454070	EffectPlay::SetRepeatRate	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004540b0	EffectPlay::GetPlayDuration	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004540c0	EffectPlay::SetPlayDuration	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454190	EffectPlay::GetPerframeRespawn	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004541a0	EffectPlay::SetPerframeRespawn	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004541c0	EffectPlay::GetAnimateSpawnPoint	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004541d0	EffectPlay::SetAnimateSpawnPoint	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004541f0	EffectPlay::GetSpawnVelocity	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454210	EffectPlay::GetSpawnOrigin	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454230	EffectPlay::SetSpawnOrigin	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454250	EffectPlay::SetSpawnVelocity	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004542a0	EffectPlay::GetSpawnResetDuration	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004542b0	EffectPlay::SetSpawnResetDuration	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454380	EffectPlay::GetTimeScale	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454390	EffectPlay::IsPreviewing	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004543a0	EffectPlay::SetPreviewing	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004543b0	EffectPlay::SetPreviewMaterial	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004543c0	EffectPlay::GetPreviewMaterial	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004543d0	EffectPlay::SetTimeScale	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454400	EffectPlay::ResetTick	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454410	EffectPlay::AdvanceSpawn	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004544e0	EffectPlay::Tick	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004546f0	EffectPlay::CheckValid	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454710	EffectPlay::SetFlag	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454740	EffectPlay::AddSegmentType	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004547a0	EffectPlay::LoadEffect	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+004547f0	EffectPlay::HasSegments	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454810	EffectPlay::RemoveSegment	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454930	EffectPlay::EffectPlay	src/src/EffectsCore/EffectPlay.cpp	retail exe
+004549f0	GetEffectPlay	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454a50	EffectPlay::AddSegment	src/src/EffectsCore/EffectPlay.cpp	ours (original unknown)
+00454b80	FxMem_Init	src/src/EffectsCore/FxMemMgr.cpp	reference
+00454bb0	FxMem_AllocBlock	src/src/EffectsCore/FxMemMgr.cpp	reference
+00454c90	FxMem_UnlinkBlock	src/src/EffectsCore/FxMemMgr.cpp	reference
+00454ce0	FxMem_FreeBlock	src/src/EffectsCore/FxMemMgr.cpp	reference
+00454d30	FxMem_FreeItem	src/src/EffectsCore/FxMemMgr.cpp	reference
+00454e50	CEffectSegment::~CEffectSegment	src/src/EffectsCore/CEffectSegment.cpp	retail exe
+00454e90	SegmentType_GetInfo	src/src/EffectsCore/CEffectSegment.cpp	ours (original unknown)
+00454f10	SegmentType_FindPrimType	src/src/EffectsCore/CEffectSegment.cpp	ours (original unknown)
+00454f90	SegmentType_GetPrimName	src/src/EffectsCore/CEffectSegment.cpp	ours (original unknown)
+00454fa0	SegmentType_GetPrimType	src/src/EffectsCore/CEffectSegment.cpp	ours (original unknown)
+00455030	CEffectSegment_ResetIds	src/src/EffectsCore/CEffectSegment.cpp	ours (original unknown)
+00455040	CEffectSegment::CEffectSegment	src/src/EffectsCore/CEffectSegment.cpp	retail exe
+00455050	CEffectSegmentImpl::CEffectSegmentImpl	src/src/EffectsCore/CEffectSegment.cpp	ours (original unknown)
+00455110	CEffectSegmentImpl::RemoveFromEffect	src/src/EffectsCore/CEffectSegment.cpp	ours (original unknown)
+00455130	CEffectSegmentImpl::GetId	src/src/EffectsCore/CEffectSegment.cpp	ours (original unknown)
+00455140	CEffectSegmentImpl::GetType	src/src/EffectsCore/CEffectSegment.cpp	MFC
+00455150	CEffectSegmentImpl::GetDelayString	src/src/EffectsCore/CEffectSegment.cpp	ours (original unknown)
+004551a0	CEffectSegmentImpl::GetLifeString	src/src/EffectsCore/CEffectSegment.cpp	ours (original unknown)
+004551f0	CEffectSegmentImpl::GetAvgDelay	src/src/EffectsCore/CEffectSegment.cpp	ours (original unknown)
+00455210	CEffectSegmentImpl::GetAvgLife	src/src/EffectsCore/CEffectSegment.cpp	ours (original unknown)
+00455230	CEffectSegmentImpl::IsEnabled	src/src/EffectsCore/CEffectSegment.cpp	MFC
+00455240	CEffectSegmentImpl::SetEnabled	src/src/EffectsCore/CEffectSegment.cpp	MFC
+00455260	CEffectSegmentImpl::GetPrim	src/src/EffectsCore/CEffectSegment.cpp	ours (original unknown)
+00455270	CEffectSegmentImpl::GetName	src/src/EffectsCore/CEffectSegment.cpp	MFC
+004552b0	CEffectSegmentImpl::~CEffectSegmentImpl	src/src/EffectsCore/CEffectSegment.cpp	ours (original unknown)
+004552f0	CEffectSegmentImpl::SetName	src/src/EffectsCore/CEffectSegment.cpp	MFC
+00455340	CEffectSegment_Create	src/src/EffectsCore/CEffectSegment.cpp	ours (original unknown)
+004553b0	Vec3CopyOrClear	src/src/EffectsCore/FxUtil.cpp	reference
+004553e0	Vec3Lerp	src/src/EffectsCore/FxUtil.cpp	reference
+00455420	Net_LocalClientNum	src/src/EffectsCore/FxUtil.cpp	reference
+00455430	FxBoltFramePtr::Get	src/src/EffectsCore/FxUtil.cpp	reference
+00455480	FxBoltFramePtr::IsValid	src/src/EffectsCore/FxUtil.cpp	reference
+00455490	Effect::ClearFlags	src/src/EffectsCore/FxUtil.cpp	reference
+004554b0	Effect::SetMin	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+004554e0	Effect::SetMax	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455510	Effect::SetOrigin1	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+004555c0	Effect::SetFlags	src/src/EffectsCore/FxUtil.cpp	reference
+004555d0	Effect::SetGroupFlags	src/src/EffectsCore/FxUtil.cpp	reference
+004555e0	Effect::SetImpactFx	src/src/EffectsCore/FxUtil.cpp	reference
+004555f0	Effect::SetDeathFx	src/src/EffectsCore/FxUtil.cpp	reference
+00455600	Effect::SetFx	src/src/EffectsCore/FxUtil.cpp	reference
+00455610	Effect::SetPrimIndex	src/src/EffectsCore/FxUtil.cpp	reference
+00455620	Effect::GetLifeTime	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455630	Light::SetRandomColorsWeight	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455640	Light::SetRandomSizeWeight	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455650	Flash::Flash	src/src/EffectsCore/FxUtil.cpp	retail exe
+00455670	Effect::GetVisibility	src/src/EffectsCore/FxUtil.cpp	reference
+00455680	Flash::Cull	src/src/EffectsCore/FxUtil.cpp	reference
+00455690	Flash::SetMaterial	src/src/EffectsCore/FxUtil.cpp	reference
+004556a0	Particle::SetMaterial	src/src/EffectsCore/FxUtil.cpp	reference
+004556b0	Particle::SetGravity	src/src/EffectsCore/FxUtil.cpp	reference
+004556c0	Particle::SetRotation	src/src/EffectsCore/FxUtil.cpp	reference
+004556d0	Particle::SetElasticity	src/src/EffectsCore/FxUtil.cpp	reference
+004556e0	Particle::SetNonUniformScale	src/src/EffectsCore/FxUtil.cpp	reference
+004556f0	Particle::SetStartFrame	src/src/EffectsCore/FxUtil.cpp	reference
+00455700	Particle::SetPlayRate	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455710	Particle::SetLoopMode	src/src/EffectsCore/FxUtil.cpp	reference
+00455720	Particle::SetLoopTimes	src/src/EffectsCore/FxUtil.cpp	reference
+00455730	Particle::SetRandomColorsWeight	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455740	Particle::SetRandomAlphaWeight	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455750	Particle::SetRandomSizeWeight	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455760	Particle::SetRandomSize2Weight	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455770	Particle::SetRandomRotationDeltaWeight	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455780	Particle::SetWindWeight	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455790	Line::SetOrigin2	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+004557c0	OrientedParticle::SetNormal	src/src/EffectsCore/FxUtil.cpp	reference
+004557f0	Tail::SetOldOrigin	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455860	Cylinder::SetNormal	src/src/EffectsCore/FxUtil.cpp	reference
+00455880	Emitter::SetModel	src/src/EffectsCore/FxUtil.cpp	reference
+00455890	Emitter::SetAngles	src/src/EffectsCore/FxUtil.cpp	reference
+004558d0	Emitter::SetAngleDelta	src/src/EffectsCore/FxUtil.cpp	reference
+00455910	Emitter::SetEmitterFx	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455920	Emitter::SetDensity	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455930	Emitter::SetVariance	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455940	Emitter::SetOldTime	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455950	Emitter::SetLastOrg	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455a20	Emitter::SetLastVel	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455a60	Emitter::SetLastBindOrg	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455aa0	Emitter::PickStep	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455ae0	FxScheduler::SetLimitWarned	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455af0	FxScheduler::WasLimitWarned	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00455b30	FX_GetCluster	src/src/EffectsCore/FxUtil.cpp	reference
+00455c30	FX_FreeEffectInCluster	src/src/EffectsCore/FxUtil.cpp	reference
+00455d90	FX_UtilUnused	src/src/EffectsCore/FxUtil.cpp	reference
+00455de0	FX_KillAllEffects	src/src/EffectsCore/FxUtil.cpp	reference
+00455ea0	FX_Free	src/src/EffectsCore/FxUtil.cpp	reference
+00455ef0	FX_Reset	src/src/EffectsCore/FxUtil.cpp	reference
+00455f10	FX_GetBoneOrientation	src/src/EffectsCore/FxUtil.cpp	reference
+00455f20	FX_Init	src/src/EffectsCore/FxUtil.cpp	reference
+004560c0	FX_SwapBolt	src/src/EffectsCore/FxUtil.cpp	reference
+004560e0	FX_SwapNonBolt	src/src/EffectsCore/FxUtil.cpp	reference
+00456100	FX_RemoveEffect	src/src/EffectsCore/FxUtil.cpp	reference
+00456120	FX_RemoveBolt	src/src/EffectsCore/FxUtil.cpp	reference
+004561c0	FX_RemoveNonBolt	src/src/EffectsCore/FxUtil.cpp	reference
+00456260	FX_EffectLimitReached	src/src/EffectsCore/FxUtil.cpp	reference
+004562c0	FX_AllocBolt	src/src/EffectsCore/FxUtil.cpp	reference
+00456350	FX_AllocNonBolt	src/src/EffectsCore/FxUtil.cpp	reference
+004563e0	FX_EffectsActive	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00456400	FX_FreeRemovedBolt	src/src/EffectsCore/FxUtil.cpp	reference
+00456500	FX_FreeRemovedNonBolt	src/src/EffectsCore/FxUtil.cpp	reference
+00456600	CompareSortedEffects	src/src/EffectsCore/FxUtil.cpp	reference
+00456670	CompareSortedClusters	src/src/EffectsCore/FxUtil.cpp	reference
+004566a0	FX_SortEffects	src/src/EffectsCore/FxUtil.cpp	reference
+00456770	FX_UpdateAllBeforeDrawBolt	src/src/EffectsCore/FxUtil.cpp	reference
+00456830	FX_CollectVisibleBolt	src/src/EffectsCore/FxUtil.cpp	reference
+004568f0	FX_UpdateAllBeforeDrawNonBolt	src/src/EffectsCore/FxUtil.cpp	reference
+004569b0	FX_CollectVisibleNonBolt	src/src/EffectsCore/FxUtil.cpp	reference
+00456a70	FX_DrawAll	src/src/EffectsCore/FxUtil.cpp	reference
+00456b50	FX_CalcOriginAndAxis	src/src/EffectsCore/FxUtil.cpp	reference
+00457290	FX_CalcOrigin2	src/src/EffectsCore/FxUtil.cpp	reference
+00457520	FX_ApplyLateStart	src/src/EffectsCore/FxUtil.cpp	reference
+00457620	FX_AddPrimitive	src/src/EffectsCore/FxUtil.cpp	reference
+00457850	FX_SetSortGroup	src/src/EffectsCore/FxUtil.cpp	reference
+00457890	FX_SetMaterialAndSequenceParams	src/src/EffectsCore/FxUtil.cpp	reference
+00457c30	FX_InitParticle	src/src/EffectsCore/FxUtil.cpp	reference
+00457e70	FX_AddDecal	src/src/EffectsCore/FxUtil.cpp	reference
+00457eb0	FX_AddFxRunner	src/src/EffectsCore/FxUtil.cpp	reference
+00457fa0	FX_AddCameraShake	src/src/EffectsCore/FxUtil.cpp	reference
+00458090	FX_CountScheduledEffects	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00458110	FX_PrepareDrawNonBolt	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00458130	FX_PrepareDrawBolt	src/src/EffectsCore/FxUtil.cpp	ours (original unknown)
+00459d90	Flash::~Flash	src/src/EffectsCore/FxUtil.cpp	retail exe
+00459f80	FX_AddParticle	src/src/EffectsCore/FxUtil.cpp	reference
+0045a0b0	FX_AddLine	src/src/EffectsCore/FxUtil.cpp	reference
+0045a3d0	FX_AddTail	src/src/EffectsCore/FxUtil.cpp	reference
+0045a540	FX_AddCylinder	src/src/EffectsCore/FxUtil.cpp	reference
+0045a700	FX_AddEmitter	src/src/EffectsCore/FxUtil.cpp	reference
+0045aa70	FX_AddLight	src/src/EffectsCore/FxUtil.cpp	reference
+0045abf0	FX_AddOrientedParticle	src/src/EffectsCore/FxUtil.cpp	reference
+0045ae10	FX_AddFlash	src/src/EffectsCore/FxUtil.cpp	reference
+0045afe0	FX_AddCloud	src/src/EffectsCore/FxUtil.cpp	reference
+0045b170	FX_AddScheduledEffects	src/src/EffectsCore/FxUtil.cpp	reference
+0045b2b0	FX_DrawScheduledEffects	src/src/EffectsCore/FxUtil.cpp	reference
+0045b350	GPObject::GetName	src/src/EffectsCore/FxTemplate.cpp	reference
+0045b360	GPObject::GetNext	src/src/EffectsCore/FxTemplate.cpp	reference
+0045b370	GPValue::GetNext	src/src/EffectsCore/FxTemplate.cpp	reference
+0045b380	GPValue::GetList	src/src/EffectsCore/FxTemplate.cpp	reference
+0045b390	GPGroup::GetNext	src/src/EffectsCore/FxTemplate.cpp	reference
+0045b3a0	GPGroup::GetPairs	src/src/EffectsCore/FxTemplate.cpp	reference
+0045b3b0	GPGroup::GetSubGroups	src/src/EffectsCore/FxTemplate.cpp	reference
+0045b3c0	FX_GetAttributeFlagMask	src/src/EffectsCore/FxTemplate.cpp	ours (original unknown)
+0045b410	PrimitiveTemplate::Shutdown	src/src/EffectsCore/FxTemplate.cpp	reference
+0045b450	PrimitiveTemplate::CopyTo	src/src/EffectsCore/FxTemplate.cpp	ours (original unknown)
+0045b960	PrimitiveTemplate::ParseFloat	src/src/EffectsCore/FxTemplate.cpp	reference
+0045b9b0	PrimitiveTemplate::ParseVector	src/src/EffectsCore/FxTemplate.cpp	reference
+0045ba40	PrimitiveTemplate::ParseGroupFlags	src/src/EffectsCore/FxTemplate.cpp	reference
+0045bc00	PrimitiveTemplate::ParseMin	src/src/EffectsCore/FxTemplate.cpp	reference
+0045bc60	PrimitiveTemplate::ParseMax	src/src/EffectsCore/FxTemplate.cpp	reference
+0045bcc0	PrimitiveTemplate::GetBackCompatibleRange	src/src/EffectsCore/FxTemplate.cpp	reference
+0045bd30	PrimitiveTemplate::ParseFlag	src/src/EffectsCore/FxTemplate.cpp	reference
+0045bdf0	PrimitiveTemplate::ParseFlags	src/src/EffectsCore/FxTemplate.cpp	reference
+0045bf90	PrimitiveTemplate::ParseAttributeFlags	src/src/EffectsCore/FxTemplate.cpp	reference
+0045bfb0	PrimitiveTemplate::ParseSpawnFlags	src/src/EffectsCore/FxTemplate.cpp	reference
+0045bfd0	PrimitiveTemplate::ParseSequenceStartFrameMode	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c000	PrimitiveTemplate::ParseSequenceFixedFrameValue	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c030	PrimitiveTemplate::ParseSequencePlayRateMode	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c060	PrimitiveTemplate::ParseSequenceFixedFpsValue	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c0a0	PrimitiveTemplate::ParseSequenceLoopMode	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c0d0	PrimitiveTemplate::ParseSequenceLoopTimes	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c100	PrimitiveTemplate::ParseSpawnFrustumCullRadius	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c180	PrimitiveTemplate::ParseBackCompatibleFlags	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c200	PrimitiveTemplate::ParseChannelRgbCurve	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c2a0	PrimitiveTemplate::ParseChannelCurve	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c330	PrimitiveTemplate::ParseMaterialImpact	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c350	FX_Print	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c3c0	FX_RegisterMaterial	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c3e0	FX_ModelRegister	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c410	FX_GetPrimMediaType	src/src/EffectsCore/FxTemplate.cpp	retail exe
+0045c4b0	FxRange::SetRange	src/src/EffectsCore/FxTemplate.cpp	MFC
+0045c4d0	FxRange::GetVal	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c500	FxRange::GetValPct	src/src/EffectsCore/FxTemplate.cpp	ours (original unknown)
+0045c540	PrimitiveTemplate::Init	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c780	PrimitiveTemplate::InitBackCompatibleParameters	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c7e0	PrimitiveTemplate::MigrateBackCompatibleParameters	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c8a0	PrimitiveTemplate::ParseLife	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c900	PrimitiveTemplate::ParseSpawnRange	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c960	PrimitiveTemplate::ParseDelay	src/src/EffectsCore/FxTemplate.cpp	reference
+0045c9c0	PrimitiveTemplate::ParseCount	src/src/EffectsCore/FxTemplate.cpp	reference
+0045ca20	PrimitiveTemplate::ParseElasticity	src/src/EffectsCore/FxTemplate.cpp	reference
+0045cad0	PrimitiveTemplate::ParseOrigin1	src/src/EffectsCore/FxTemplate.cpp	reference
+0045cb40	PrimitiveTemplate::ParseOrigin2	src/src/EffectsCore/FxTemplate.cpp	reference
+0045cbb0	PrimitiveTemplate::ParseRadius	src/src/EffectsCore/FxTemplate.cpp	reference
+0045cc10	PrimitiveTemplate::ParseHeight	src/src/EffectsCore/FxTemplate.cpp	reference
+0045cc70	PrimitiveTemplate::ParseWindModifier	src/src/EffectsCore/FxTemplate.cpp	reference
+0045ccd0	PrimitiveTemplate::ParseRotation	src/src/EffectsCore/FxTemplate.cpp	reference
+0045cd30	PrimitiveTemplate::CreateBackCompatibleRotationDeltaCurve	src/src/EffectsCore/FxTemplate.cpp	reference
+0045cff0	PrimitiveTemplate::CreateBackCompatibleVelocityCurve	src/src/EffectsCore/FxTemplate.cpp	reference
+0045d080	PrimitiveTemplate::CreateBackCompatibleAccelerationCurve	src/src/EffectsCore/FxTemplate.cpp	reference
+0045d120	PrimitiveTemplate::ParseRotationDelta	src/src/EffectsCore/FxTemplate.cpp	reference
+0045d1f0	PrimitiveTemplate::ParseAngle	src/src/EffectsCore/FxTemplate.cpp	reference
+0045d260	PrimitiveTemplate::ParseAngleDelta	src/src/EffectsCore/FxTemplate.cpp	reference
+0045d2d0	PrimitiveTemplate::ParseVelocity	src/src/EffectsCore/FxTemplate.cpp	reference
+0045d480	PrimitiveTemplate::ParseAcceleration	src/src/EffectsCore/FxTemplate.cpp	reference
+0045d650	PrimitiveTemplate::ParseGravity	src/src/EffectsCore/FxTemplate.cpp	reference
+0045d6b0	PrimitiveTemplate::ParseDensity	src/src/EffectsCore/FxTemplate.cpp	reference
+0045d710	PrimitiveTemplate::ParseVariance	src/src/EffectsCore/FxTemplate.cpp	reference
+0045d770	PrimitiveTemplate::ParseBackCompatibleStart3	src/src/EffectsCore/FxTemplate.cpp	reference
+0045d810	PrimitiveTemplate::ParseBackCompatibleEnd3	src/src/EffectsCore/FxTemplate.cpp	reference
+0045d8b0	PrimitiveTemplate::ParseBackCompatibleStart	src/src/EffectsCore/FxTemplate.cpp	reference
+0045d970	PrimitiveTemplate::ParseBackCompatibleEnd	src/src/EffectsCore/FxTemplate.cpp	reference
+0045da30	PrimitiveTemplate::ParseBackCompatibleParm	src/src/EffectsCore/FxTemplate.cpp	reference
+0045dad0	PrimitiveTemplate::ParseMaterials	src/src/EffectsCore/FxTemplate.cpp	reference
+0045dbb0	PrimitiveTemplate::ParseModels	src/src/EffectsCore/FxTemplate.cpp	reference
+0045dc90	PrimitiveTemplate::ParseImpactFxStrings	src/src/EffectsCore/FxTemplate.cpp	reference
+0045dd40	PrimitiveTemplate::ParseDeathFxStrings	src/src/EffectsCore/FxTemplate.cpp	reference
+0045ddf0	PrimitiveTemplate::ParseEmitterFxStrings	src/src/EffectsCore/FxTemplate.cpp	reference
+0045dea0	PrimitiveTemplate::ParsePlayFxStrings	src/src/EffectsCore/FxTemplate.cpp	reference
+0045df40	PrimitiveTemplate::ParseChannelScale	src/src/EffectsCore/FxTemplate.cpp	reference
+0045df90	PrimitiveTemplate::ParseChannel	src/src/EffectsCore/FxTemplate.cpp	reference
+0045e170	PrimitiveTemplate::ParsePrimitiveInternal	src/src/EffectsCore/FxTemplate.cpp	reference
+0045ec40	PrimitiveTemplate::ParsePrimitive	src/src/EffectsCore/FxTemplate.cpp	reference
+0045ec80	I_clamp	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045eca0	ClampFloat	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045ed20	Vec3LerpFrom	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045ed60	Byte4PackRgba	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045ee80	FxCurve_Interpolate1d	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045ef50	FxCurve_Interpolate3d	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045f040	FxCurveIterator_MoveToTime	src/src/EffectsCore/FxPrimitives.cpp	ours (original unknown)
+0045f390	FxCurveIterator_SampleTime	src/src/EffectsCore/FxPrimitives.cpp	ours (original unknown)
+0045f480	FxCurveIterator_SampleTimeVec3	src/src/EffectsCore/FxPrimitives.cpp	ours (original unknown)
+0045f570	FxChannelInstance_GetValue1d	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045f590	FxChannelInstance_GetValue3d	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045f5d0	FxChannelInstance_Blend1d	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045f6f0	FxChannelInstance_Blend3d	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045f8a0	FxChannelInstance_Integrate	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045f8c0	FxChannelInstance_IntegrateBlend	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045f9f0	FxBoltFrame::AddRef	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fa00	FxBoltFramePtr::FxBoltFramePtr	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fa10	FxBoltFramePtr::FxBoltFramePtr	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fa20	FX_ColorToBytes	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fa70	FxBoltFrame::GetOrientation	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fac0	FxBoltFrame::FxBoltFrame	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fb00	FxModelAlloc	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fb10	FX_XModelPrecache	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fb30	Effect::Die	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fb40	Effect::Cull	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fb50	Effect::Draw	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fb60	Effect::GetBoltOrientation	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fbe0	Effect::GetCullPlaneCount	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fc20	Effect::Update	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fce0	Effect::SetTimeStartEnd	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fd60	Effect::GetAge	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fdd0	FX_AddFxToScene	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045fec0	Particle::Die	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045ffa0	Particle::Cull	src/src/EffectsCore/FxPrimitives.cpp	reference
+0045ffe0	Particle::Draw	src/src/EffectsCore/FxPrimitives.cpp	reference
+00460020	Particle::SetAxis	src/src/EffectsCore/FxPrimitives.cpp	reference
+004602b0	FxChannelInstance_Create	src/src/EffectsCore/FxPrimitives.cpp	reference
+00460360	Particle::CreateChannelInstances	src/src/EffectsCore/FxPrimitives.cpp	reference
+00460560	Particle::SetRandomVelocityWeights	src/src/EffectsCore/FxPrimitives.cpp	reference
+004607d0	Particle::SetRandomVelocity2Weights	src/src/EffectsCore/FxPrimitives.cpp	reference
+00460a40	Particle::GetVisibility	src/src/EffectsCore/FxPrimitives.cpp	reference
+00460b50	Particle::GetNormalizedDuration	src/src/EffectsCore/FxPrimitives.cpp	ours (original unknown)
+00460cb0	FX_ShouldStopMoving	src/src/EffectsCore/FxPrimitives.cpp	reference
+00460d10	Particle::StopPhysics	src/src/EffectsCore/FxPrimitives.cpp	ours (original unknown)
+00460d30	FX_TraceHit	src/src/EffectsCore/FxPrimitives.cpp	reference
+00460d90	Particle::CalcVelocityValue	src/src/EffectsCore/FxPrimitives.cpp	reference
+00460ee0	Particle::CalcVelocity2Value	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461030	Particle::CalcWindValue	src/src/EffectsCore/FxPrimitives.cpp	ours (original unknown)
+00461080	Particle::IntegrateVelocity	src/src/EffectsCore/FxPrimitives.cpp	reference
+004611b0	Particle::IntegrateVelocity2	src/src/EffectsCore/FxPrimitives.cpp	reference
+004612e0	Particle::IntegrateGravity	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461370	Particle::IntegrateTotalVelocity	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461520	Particle::UpdateSize	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461590	Particle::UpdateSize2	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461620	Particle::UpdateRGB	src/src/EffectsCore/FxPrimitives.cpp	reference
+004616b0	Particle::UpdateAlpha	src/src/EffectsCore/FxPrimitives.cpp	reference
+004617c0	Particle::UpdateRotation	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461830	Particle::UpdateSubimage	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461a50	OrientedParticle::Cull	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461a90	OrientedParticle::Draw	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461aa0	Cloud::Die	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461ab0	Cloud::Cull	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461b20	Cloud::GenerateRandomTumbleAxis	src/src/EffectsCore/FxPrimitives.cpp	ours (original unknown)
+00461bf0	Cloud::Draw	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461c00	Cloud::CreateChannelInstances	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461c80	Cloud::UpdateLength	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461d00	Line::Die	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461d10	Line::Cull	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461d60	Line::Draw	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461d70	Line::Update	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461e30	Tail::Cull	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461e80	Tail::CreateChannelInstances	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461f00	Tail::Draw	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461f10	Tail::UpdateLength	src/src/EffectsCore/FxPrimitives.cpp	reference
+00461f80	Tail::CalcNewEndpoint	src/src/EffectsCore/FxPrimitives.cpp	reference
+00462070	Cylinder::Cull	src/src/EffectsCore/FxPrimitives.cpp	reference
+004620c0	Cylinder::Draw	src/src/EffectsCore/FxPrimitives.cpp	reference
+004620d0	Cylinder::Update	src/src/EffectsCore/FxPrimitives.cpp	reference
+004621d0	Emitter::Cull	src/src/EffectsCore/FxPrimitives.cpp	reference
+004621e0	Emitter::Draw	src/src/EffectsCore/FxPrimitives.cpp	reference
+00462260	Emitter::UpdateAngles	src/src/EffectsCore/FxPrimitives.cpp	reference
+004622b0	Light::CreateChannelInstances	src/src/EffectsCore/FxPrimitives.cpp	reference
+00462350	Light::Cull	src/src/EffectsCore/FxPrimitives.cpp	reference
+00462390	Light::Draw	src/src/EffectsCore/FxPrimitives.cpp	reference
+004623c0	Light::UpdateSize	src/src/EffectsCore/FxPrimitives.cpp	reference
+00462430	Light::UpdateRGB	src/src/EffectsCore/FxPrimitives.cpp	reference
+004624a0	Flash::Update	src/src/EffectsCore/FxPrimitives.cpp	reference
+004624c0	Flash::Init	src/src/EffectsCore/FxPrimitives.cpp	reference
+00462580	Flash::Draw	src/src/EffectsCore/FxPrimitives.cpp	reference
+00462730	Particle::CalcGravityValue	src/src/EffectsCore/FxPrimitives.cpp	reference
+004627a0	Particle::GetTotalVelocity	src/src/EffectsCore/FxPrimitives.cpp	reference
+00462950	Tail::InitEndPoint	src/src/EffectsCore/FxPrimitives.cpp	reference
+00462970	Emitter::UpdateEmitFx	src/src/EffectsCore/FxPrimitives.cpp	reference
+004637a0	Light::Update	src/src/EffectsCore/FxPrimitives.cpp	reference
+00463b80	FxBoltFrame::Release	src/src/EffectsCore/FxPrimitives.cpp	reference
+00463bc0	Particle::ApplyImpact	src/src/EffectsCore/FxPrimitives.cpp	reference
+004640a0	Particle::UpdateOrigin	src/src/EffectsCore/FxPrimitives.cpp	reference
+00464760	Particle::GetTotalVelocityAtTime0	src/src/EffectsCore/FxPrimitives.cpp	reference
+004647c0	OrientedParticle::Update	src/src/EffectsCore/FxPrimitives.cpp	reference
+004648a0	Cloud::Update	src/src/EffectsCore/FxPrimitives.cpp	reference
+00464a30	Tail::Update	src/src/EffectsCore/FxPrimitives.cpp	reference
+00464b60	Emitter::Update	src/src/EffectsCore/FxPrimitives.cpp	reference
+00464fc0	FxBoltFramePtr::~FxBoltFramePtr	src/src/EffectsCore/FxPrimitives.cpp	reference
+00465010	FxBoltFrame::Acquire	src/src/EffectsCore/FxPrimitives.cpp	reference
+004650b0	Effect::Effect	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+004650d0	Effect::~Effect	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+004650f0	Effect::SetBoltFrame	src/src/EffectsCore/FxPrimitives.cpp	reference
+00465170	Particle::Particle	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+004651a0	Particle::~Particle	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+004651c0	Particle::Update	src/src/EffectsCore/FxPrimitives.cpp	reference
+00465290	OrientedParticle::OrientedParticle	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+004652c0	OrientedParticle::~OrientedParticle	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+004652e0	Cloud::Cloud	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+00465340	Cloud::~Cloud	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+00465360	Line::Line	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+00465390	Line::~Line	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+004653b0	Tail::Tail	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+004653e0	Tail::~Tail	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+00465400	Cylinder::Cylinder	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+00465430	Cylinder::~Cylinder	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+00465450	Emitter::Emitter	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+00465480	Emitter::~Emitter	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+004654a0	Light::Light	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+004654c0	Light::~Light	src/src/EffectsCore/FxPrimitives.cpp	retail exe
+00465720	FxCurve_GetKeyCount	src/src/EffectsCore/FxCurve.cpp	ours (original unknown)
+004657d0	FxCurve_GetKeys	src/src/EffectsCore/FxCurve.cpp	ours (original unknown)
+00465970	FxCurve_Release	src/src/EffectsCore/FxCurve.cpp	ours (original unknown)
+00465a10	FxCurveIterator_Create	src/src/EffectsCore/FxCurve.cpp	reference
+00465bd0	FxCurveIterator_Release	src/src/EffectsCore/FxCurve.cpp	reference
+00465c70	FxCurve_IntegrateSegment	src/src/EffectsCore/FxCurve.cpp	reference
+00465c90	FxCurve_Integrate	src/src/EffectsCore/FxCurve.cpp	reference
+00465e50	FxCurve_AllocAndCreateWithKeys	src/src/EffectsCore/FxCurve_load_obj.cpp	reference
+004661d0	FxCurve_Reference	src/src/EffectsCore/FxCurve_load_obj.cpp	reference
+00466270	GenericParser2::GetBaseParseGroup	src/src/EffectsCore/FxScheduler_load_obj.cpp	reference
+00466280	FX_AllocMem	src/src/EffectsCore/FxScheduler_load_obj.cpp	ours (original unknown)
+00466290	FX_FreeMem	src/src/EffectsCore/FxScheduler_load_obj.cpp	ours (original unknown)
+004662a0	FX_CleanTemplate	src/src/EffectsCore/FxScheduler_load_obj.cpp	reference
+004662f0	FX_LoadEffectFile	src/src/EffectsCore/FxScheduler_load_obj.cpp	reference
+00466400	FX_EmptyStub	src/src/EffectsCore/FxScheduler_load_obj.cpp	ours (original unknown)
+00466410	FX_AddPrimitiveToEffect	src/src/EffectsCore/FxScheduler_load_obj.cpp	reference
+00466440	FxScheduler::AddEditorSegments	src/src/EffectsCore/FxScheduler_load_obj.cpp	ours (original unknown)
+00466480	FxScheduler::AddPrimitive	src/src/EffectsCore/FxScheduler_load_obj.cpp	ours (original unknown)
+004664f0	FxScheduler::SyncDepthHack	src/src/EffectsCore/FxScheduler_load_obj.cpp	ours (original unknown)
+00466600	FxScheduler::HasDepthHack	src/src/EffectsCore/FxScheduler_load_obj.cpp	ours (original unknown)
+004666c0	FxScheduler::SetDepthHack	src/src/EffectsCore/FxScheduler_load_obj.cpp	ours (original unknown)
+004667a0	FX_ValidatePrimitive	src/src/EffectsCore/FxScheduler_load_obj.cpp	reference
+004667f0	FX_ParseEffect	src/src/EffectsCore/FxScheduler_load_obj.cpp	reference
+00466a70	MediaHandles::Shutdown	src/src/EffectsCore/FxScheduler_load_obj.cpp	reference
+00466aa0	MediaHandles::AddHandle	src/src/EffectsCore/FxScheduler_load_obj.cpp	reference
+00466b70	MediaHandles::AddEffect	src/src/EffectsCore/FxScheduler_load_obj.cpp	reference
+00466b80	FX_StripExtensionLower	src/src/EffectsCore/FxScheduler_load_obj.cpp	reference
+00466c30	FX_RegisterEffect	src/src/EffectsCore/FxScheduler_load_obj.cpp	reference
+00466cd0	FxScheduler::RemovePrimitive	src/src/EffectsCore/FxScheduler_load_obj.cpp	ours (original unknown)
+00466d70	MediaHandles::Reload	src/src/EffectsCore/FxScheduler_load_obj.cpp	MFC
+00466e20	FxScheduler::ReloadMedia	src/src/EffectsCore/FxScheduler_load_obj.cpp	ours (original unknown)
+00466eb0	MediaHandles::SaveNames	src/src/EffectsCore/FxScheduler_load_obj.cpp	ours (original unknown)
+00467030	FxScheduler::SaveMediaNames	src/src/EffectsCore/FxScheduler_load_obj.cpp	ours (original unknown)
+004670e0	VectorNegate	src/src/EffectsCore/FxSystem.cpp	reference
+00467110	FxHelper::FxHelper	src/src/EffectsCore/FxSystem.cpp	reference
+00467130	FxHelper::Init	src/src/EffectsCore/FxSystem.cpp	reference
+00467150	FxHelper::AdjustTime	src/src/EffectsCore/FxSystem.cpp	reference
+004671b0	FxHelper::CalcFrustumPlanes	src/src/EffectsCore/FxSystem.cpp	reference
+004674a0	FxHelper::AdjustCamera	src/src/EffectsCore/FxSystem.cpp	reference
+004675c0	FxHelper::CullSphere	src/src/EffectsCore/FxSystem.cpp	reference
+004678c0	FxHelper::CullSpherePreviousFrame	src/src/EffectsCore/FxSystem.cpp	reference
+00467ba0	FxHelper::CullCylinder	src/src/EffectsCore/FxSystem.cpp	reference
+00467f40	FxHelper::Trace	src/src/EffectsCore/FxSystem.cpp	reference
+00467f70	FxHelper::AddFxToScene	src/src/EffectsCore/FxSystem.cpp	reference
+00467f90	FxHelper::GetMaterialSubimageCount	src/src/EffectsCore/FxSystem.cpp	reference
+00468000	FxHelper::IsMaterialRefractive	src/src/EffectsCore/FxSystem.cpp	reference
+00468070	FxHelper::AddLightToScene	src/src/EffectsCore/FxSystem.cpp	reference
+004680e0	FxHelper::AddPolyToScene	src/src/EffectsCore/FxSystem.cpp	reference
+00468150	FxHelper::CameraShake	src/src/EffectsCore/FxSystem.cpp	reference
+004681a0	MediaHandles::GetHandleArray	src/src/EffectsCore/FxUnparse.cpp	retail exe
+004681b0	FxUnparseWriter::~FxUnparseWriter	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+004681f0	FxUnparseWriter::FxUnparseWriter	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00468210	FxUnparseWriter::ClearLineDone	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00468220	FxRange_IsEqual	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00468550	FxUnparseWriter::WriteIndent	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+004685b0	FxUnparseWriter::WriteValueTab	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00468680	FxUnparseWriter::WriteSeparator	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+004686a0	FxUnparseWriter::WriteText	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+004686e0	FxUnparseWriter::WriteNewLine	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00468700	FxUnparseWriter::BeginBlock	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+004687c0	FxUnparseWriter::EndBlock	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00468800	FxUnparseWriter::WriteString	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+004688e0	FxUnparseWriter::WriteRange	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00468a10	FxUnparseWriter::WriteRange3	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00468b80	FxUnparseWriter::WriteVector	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00468c80	FxUnparseWriter::WriteInt	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00468d70	FxUnparseWriter::WriteFloat	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00468e60	FxUnparseWriter::WriteFlags	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00469060	FxUnparseWriter::WriteChannelFlags	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+004691a0	FxUnparseWriter::BeginList	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00469260	FxUnparseWriter::EndList	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+004692a0	FxUnparseWriter::WriteLine	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00469320	FxUnparse::UnparseRange	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00469360	FxUnparse::UnparseRange3	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+004693f0	FxUnparse::UnparseVector	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00469440	FxUnparse::UnparseChannelFlags	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00469460	FxUnparse::UnparseChannel	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00469700	FxUnparse::UnparseMedia	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+00469820	FxUnparse::UnparsePrimitive	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+0046a290	MediaHandles::~MediaHandles	src/src/EffectsCore/FxUnparse.cpp	reference
+0046a2e0	MediaHandles::MediaHandles	src/src/EffectsCore/FxUnparse.cpp	reference
+0046a2f0	PrimitiveTemplate::~PrimitiveTemplate	src/src/EffectsCore/FxUnparse.cpp	retail exe
+0046a400	PrimitiveTemplate::PrimitiveTemplate	src/src/EffectsCore/FxUnparse.cpp	retail exe
+0046a480	FxUnparse::~FxUnparse	src/src/EffectsCore/FxUnparse.cpp	retail exe
+0046a4d0	FxUnparse::FxUnparse	src/src/EffectsCore/FxUnparse.cpp	retail exe
+0046a550	FX_UnparseEffect	src/src/EffectsCore/FxUnparse.cpp	ours (original unknown)
+0046a660	Vec3IsOrthogonal	src/src/EffectsCore/FxScheduler.cpp	retail exe
+0046a6a0	MediaHandles::CopyFrom	src/src/EffectsCore/FxScheduler.cpp	ours (original unknown)
+0046a6f0	MediaHandles::GetHandle	src/src/EffectsCore/FxScheduler.cpp	reference
+0046a730	FxScheduler::FxScheduler	src/src/EffectsCore/FxScheduler.cpp	retail exe
+0046a740	FX_PrintInvalidEffect	src/src/EffectsCore/FxScheduler.cpp	reference
+0046a7b0	FX_IsInSpawnRange	src/src/EffectsCore/FxScheduler.cpp	reference
+0046a8f0	FxScheduler::GetEffectLength	src/src/EffectsCore/FxScheduler.cpp	reference
+0046a9c0	FxScheduler::GetDecalColor	src/src/EffectsCore/FxScheduler.cpp	reference
+0046aaa0	FxScheduler::GetDecalAlpha	src/src/EffectsCore/FxScheduler.cpp	reference
+0046ab70	FxScheduler::GetDecalSize	src/src/EffectsCore/FxScheduler.cpp	reference
+0046ac30	FxScheduler::CreateDecalEffect	src/src/EffectsCore/FxScheduler.cpp	reference
+0046ad40	FX_RandomizeRoll	src/src/EffectsCore/FxScheduler.cpp	reference
+0046af40	FX_AddPrimitive	src/src/EffectsCore/FxScheduler.cpp	reference
+0046b360	EffectPrimitive::EffectPrimitive	src/src/EffectsCore/FxScheduler.cpp	reference
+0046b370	EffectPrimitive::~EffectPrimitive	src/src/EffectsCore/FxScheduler.cpp	reference
+0046b380	FX_InitTemplates	src/src/EffectsCore/FxScheduler.cpp	reference
+0046b390	FX_FindRegisteredEffect	src/src/EffectsCore/FxScheduler.cpp	reference
+0046b530	FX_AddRegisteredEffect	src/src/EffectsCore/FxScheduler.cpp	reference
+0046b600	FX_TryRegisterEffect	src/src/EffectsCore/FxScheduler.cpp	reference
+0046b6e0	FxScheduler::CreateUntitledEffect	src/src/EffectsCore/FxScheduler.cpp	ours (original unknown)
+0046b7d0	FX_FreeTemplates	src/src/EffectsCore/FxScheduler.cpp	reference
+0046b940	MediaHandles::GetEffect	src/src/EffectsCore/FxScheduler.cpp	reference
+0046b970	FX_GetBoltingFrame	src/src/EffectsCore/FxScheduler.cpp	reference
+0046bab0	FxScheduler::CreateEffect	src/src/EffectsCore/FxScheduler.cpp	reference
+0046be50	FxScheduler::Clean	src/src/EffectsCore/FxScheduler.cpp	reference
+0046bee0	FxScheduler::PlayEffect	src/src/EffectsCore/FxScheduler.cpp	reference
+0046c370	FxScheduler::PlayEffect	src/src/EffectsCore/FxScheduler.cpp	reference
+0046c3d0	FxScheduler::PlayEffect	src/src/EffectsCore/FxScheduler.cpp	reference
+0046c680	FxScheduler::PlayEffect	src/src/EffectsCore/FxScheduler.cpp	reference
+0046ca80	FxChannel_CreateDefault	src/src/EffectsCore/FxChannel.cpp	reference
+0046cbc0	FxChannel_Copy	src/src/EffectsCore/FxChannel.cpp	reference
+0046cc60	FxChannel_CreateLinear	src/src/EffectsCore/FxChannel.cpp	reference
+0046cd20	FxChannel_CreateDelayed	src/src/EffectsCore/FxChannel.cpp	reference
+0046cdf0	FxChannel_CreateSampled	src/src/EffectsCore/FxChannel.cpp	reference
+0046d020	FxChannel_CreateViaMigration	src/src/EffectsCore/FxChannel.cpp	reference
+0046d1f0	TextPool::GetNext	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d200	TextPool::SetNext	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d210	GPObject::SetNext	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d220	GPObject::GetInOrderNext	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d230	GPObject::SetInOrderNext	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d240	GPObject::SetInOrderPrevious	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d250	GPGroup::SetWriteable	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d260	GenericParser2::SetWriteable	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d270	GetToken	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d420	TextPool::TextPool	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d450	TextPool::~TextPool	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d460	TextPool::AllocText	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d570	GPObject::GPObject	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d590	GPObject::WriteText	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d600	GPValue::~GPValue	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d630	GPValue::IsList	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d650	GPValue::GetTopValue	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d660	GPValue::AddValue	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d700	GPValue::Parse	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d780	GPValue::Write	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d8f0	GPGroup::GPGroup	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d930	GPGroup::~GPGroup	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d940	GPGroup::GetNumSubGroups	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d950	GPGroup::GetNumPairs	src/src/EffectsCore/GenericParser2.cpp	reference
+0046d9d0	GPGroup::SortObject	src/src/EffectsCore/GenericParser2.cpp	reference
+0046da60	GPGroup::AddPair	src/src/EffectsCore/GenericParser2.cpp	reference
+0046da80	GPGroup::AddGroup	src/src/EffectsCore/GenericParser2.cpp	reference
+0046daa0	GPGroup::FindSubGroup	src/src/EffectsCore/GenericParser2.cpp	reference
+0046dae0	GPGroup::Write	src/src/EffectsCore/GenericParser2.cpp	reference
+0046dbd0	GPGroup::FindPair	src/src/EffectsCore/GenericParser2.cpp	reference
+0046dc10	GPGroup::FindPairValue	src/src/EffectsCore/GenericParser2.cpp	reference
+0046dc40	GenericParser2::GenericParser2	src/src/EffectsCore/GenericParser2.cpp	reference
+0046dc80	GenericParser2::Write	src/src/EffectsCore/GenericParser2.cpp	reference
+0046dcd0	CleanTextPool	src/src/EffectsCore/GenericParser2.cpp	reference
+0046dd00	GPValue::GPValue	src/src/EffectsCore/GenericParser2.cpp	reference
+0046dd30	GPValue::Duplicate	src/src/EffectsCore/GenericParser2.cpp	reference
+0046de50	GPGroup::Clean	src/src/EffectsCore/GenericParser2.cpp	reference
+0046def0	GPGroup::Duplicate	src/src/EffectsCore/GenericParser2.cpp	reference
+0046dfb0	GPGroup::AddPair	src/src/EffectsCore/GenericParser2.cpp	reference
+0046e070	GPGroup::AddGroup	src/src/EffectsCore/GenericParser2.cpp	reference
+0046e0f0	GPGroup::Parse	src/src/EffectsCore/GenericParser2.cpp	reference
+0046e210	GenericParser2::Clean	src/src/EffectsCore/GenericParser2.cpp	reference
+0046e230	GenericParser2::~GenericParser2	src/src/EffectsCore/GenericParser2.cpp	reference
+0046e290	GenericParser2::Parse	src/src/EffectsCore/GenericParser2.cpp	reference
