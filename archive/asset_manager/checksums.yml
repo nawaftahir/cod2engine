@@ -1,0 +1,12 @@
+# The binary this target rebuilds. Measured values only.
+asset_manager.exe:
+  platform: windows x86 (PE32 GUI, fixed image base 0x400000)
+  compiler: Visual C++ .NET 2003 (cl 13.10.3077) /O2, link 7.10, MFC 7.1 and C runtime as DLLs
+  size: 299008
+  sha256: ca6c64fe2c2872ab6d24faf52670452239ea1255e4b8f1fdf1340050f349dbb9
+  sections:
+    .text:  225280    # @ 0x00401000
+    .rdata: 53248     # @ 0x00438000
+    .data:  8192      # @ 0x00445000
+    .rsrc:  8192      # @ 0x00466000
+  status: identical

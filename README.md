@@ -17,6 +17,7 @@ A byte-accurate reconstruction of the Call of Duty 2 engine source.
 | `archive/gfxtools` | Call of Duty 2 tools renderer (Windows, gfx_d3d_tools.dll, loaded by CoD2Radiant and EffectsEd) | MSVC 7.1 /O2 | SHA-identical |
 | `archive/cod2rad` | Call of Duty 2 light compiler 1.0 (Windows, cod2rad.exe) | MSVC 7.1 /O2 | SHA-identical |
 | `archive/effectsed` | Call of Duty 2 effects editor 1.0 (Windows, CoD2_EffectsEd.exe) | MSVC 7.1 /O2 | SHA-identical |
+| `archive/asset_manager` | Call of Duty 2 asset manager 1.0 (Windows, asset_manager.exe) | MSVC 7.1 /O2 | SHA-identical |
 
 ## Building
 

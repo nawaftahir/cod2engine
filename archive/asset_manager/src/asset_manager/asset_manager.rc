@@ -1,0 +1,195 @@
+// Dialogs, menus and toolbar of asset_manager.exe. The original id names are unknown, so ids are numbers.
+#include <windows.h>
+LANGUAGE 9, 1
+
+128 ICON "icon_128.ico"
+
+128 BITMAP "bitmap_128.bmp"
+
+128 TOOLBAR 16, 15
+BEGIN
+    BUTTON 57635
+    BUTTON 57634
+    BUTTON 57637
+    SEPARATOR
+    BUTTON 57607
+    SEPARATOR
+    BUTTON 57664
+END
+
+128 MENU
+BEGIN
+    POPUP "&File"
+    BEGIN
+        MENUITEM "&New", 57600
+        MENUITEM "&Open", 57601
+        MENUITEM SEPARATOR
+        MENUITEM "&Save", 57603
+        MENUITEM "Save &As...", 32774
+        MENUITEM SEPARATOR
+        MENUITEM "E&xit", 57665
+    END
+    POPUP "&View"
+    BEGIN
+        MENUITEM "&Toolbar", 59392
+        MENUITEM "&Status Bar", 59393
+    END
+    POPUP "Xenon Convert"
+    BEGIN
+        MENUITEM "Current Asset Only\tF6", 32794
+        MENUITEM SEPARATOR
+        MENUITEM "All Assets\tF7", 32792
+    END
+    POPUP "PC Convert"
+    BEGIN
+        MENUITEM " Current Asset Only\tF10", 32795
+        MENUITEM SEPARATOR
+        MENUITEM "All Assets\tF11", 32796
+    END
+    POPUP "&Help"
+    BEGIN
+        MENUITEM "&About asset_manager...", 57664
+    END
+END
+
+128 ACCELERATORS
+BEGIN
+    116, 57680, VIRTKEY, NOINVERT
+    122, 32796, VIRTKEY, NOINVERT
+    121, 32795, VIRTKEY, NOINVERT
+    116, 57681, VIRTKEY, NOINVERT, SHIFT
+    118, 32792, VIRTKEY, NOINVERT
+    117, 32794, VIRTKEY, NOINVERT
+END
+
+100 DIALOG 0, 0, 235, 55
+STYLE 0x80c800c0
+CAPTION "About asset_manager"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL 128, 65535, "Static", 0x50000003, 11, 17, 20, 20
+    CONTROL "asset_manager Version 1.0", 65535, "Static", 0x50020080, 40, 10, 119, 8
+    CONTROL "Copyright (C) 2002", 65535, "Static", 0x50020000, 40, 25, 119, 8
+    CONTROL "OK", 1, "Button", 0x50030001, 178, 7, 50, 14
+END
+
+101 DIALOG 0, 0, 185, 93
+STYLE 0x40000040
+FONT 8, "MS Sans Serif"
+BEGIN
+END
+
+134 DIALOG 0, 0, 186, 95
+STYLE 0x80c800c0
+CAPTION "New Entry"
+FONT 8, "MS Sans Serif"
+BEGIN
+    CONTROL "OK", 1, "Button", 0x50010001, 129, 7, 50, 14
+    CONTROL "Cancel", 2, "Button", 0x50010000, 129, 24, 50, 14
+    CONTROL "", 1015, "Edit", 0x50810080, 13, 7, 106, 18
+END
+
+1 VERSIONINFO
+ FILEVERSION 1,0,0,1
+ PRODUCTVERSION 1,0,0,1
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS 0x4L
+ FILETYPE 0x1L
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "asset_manager MFC Application"
+            VALUE "FileVersion", "1, 0, 0, 1"
+            VALUE "InternalName", "asset_manager"
+            VALUE "LegalCopyright", "Copyright (C) 2002"
+            VALUE "OriginalFilename", "asset_manager.EXE"
+            VALUE "ProductName", "asset_manager Application"
+            VALUE "ProductVersion", "1, 0, 0, 1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 0x4b0
+    END
+END
+
+STRINGTABLE
+BEGIN
+    128, "asset_manager"
+END
+
+STRINGTABLE
+BEGIN
+    57344, "asset_manager"
+    57345, "Ready"
+END
+
+STRINGTABLE
+BEGIN
+    59136, "EXT"
+    59137, "CAP"
+    59138, "NUM"
+    59139, "SCRL"
+    59140, "OVR"
+    59141, "REC"
+END
+
+STRINGTABLE
+BEGIN
+    57664, "Display program information, version number and copyright\nAbout"
+    57665, "Quit the application; prompts to save documents\nExit"
+END
+
+STRINGTABLE
+BEGIN
+    57680, "Switch to the next window pane\nNext Pane"
+    57681, "Switch back to the previous window pane\nPrevious Pane"
+END
+
+STRINGTABLE
+BEGIN
+    57653, "Split the active window into panes\nSplit"
+END
+
+STRINGTABLE
+BEGIN
+    57632, "Erase the selection\nErase"
+    57633, "Erase everything\nErase All"
+    57634, "Copy the selection and put it on the Clipboard\nCopy"
+    57635, "Cut the selection and put it on the Clipboard\nCut"
+    57636, "Find the specified text\nFind"
+    57637, "Insert Clipboard contents\nPaste"
+    57640, "Repeat the last action\nRepeat"
+    57641, "Replace specific text with different text\nReplace"
+    57642, "Select the entire document\nSelect All"
+    57643, "Undo the last action\nUndo"
+    57644, "Redo the previously undone action\nRedo"
+END
+
+STRINGTABLE
+BEGIN
+    59392, "Show or hide the toolbar\nToggle ToolBar"
+    59393, "Show or hide the status bar\nToggle StatusBar"
+END
+
+STRINGTABLE
+BEGIN
+    61184, "Change the window size"
+    61185, "Change the window position"
+    61186, "Reduce the window to an icon"
+    61187, "Enlarge the window to full size"
+    61188, "Switch to the next document window"
+    61189, "Switch to the previous document window"
+    61190, "Close the active window and prompts to save the documents"
+END
+
+STRINGTABLE
+BEGIN
+    61202, "Restore the window to normal size"
+    61203, "Activate Task List"
+END
+
