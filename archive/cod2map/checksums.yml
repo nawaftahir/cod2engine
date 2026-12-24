@@ -1,0 +1,11 @@
+# The binary this target rebuilds. Measured values only.
+cod2map.exe:
+  platform: windows x86 (PE32 console, fixed image base 0x400000)
+  compiler: Visual C++ .NET 2003 (cl 13.10.3077) /O2, link 7.10, static CRT (libcmt)
+  size: 602112
+  sha256: 7a89d84dffd383a7e9c228fde1a812ab5b42341c923b03178e220574c70547ca
+  sections:
+    .text:   491520  # @ 0x00401000
+    .rdata:  73728   # @ 0x00479000
+    .data:   32768   # @ 0x0048b000
+  status: identical

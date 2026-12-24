@@ -15,6 +15,7 @@ A byte-accurate reconstruction of the Call of Duty 2 engine source.
 | `archive/mp-1.3` | Call of Duty 2 multiplayer renderer 1.3 (Windows, gfx_d3d_mp_x86_s.dll) | MSVC 7.1 /GL + /LTCG | SHA-identical |
 | `archive/cod2radiant` | Call of Duty 2 map editor 1.0 (Windows, CoD2Radiant.exe) | MSVC 7.1 /GL + /LTCG | SHA-identical |
 | `archive/gfxtools` | Call of Duty 2 tools renderer (Windows, gfx_d3d_tools.dll, loaded by CoD2Radiant and EffectsEd) | MSVC 7.1 /O2 | SHA-identical |
+| `archive/cod2map` | Call of Duty 2 map compiler 1.0 (Windows, cod2map.exe) | MSVC 7.1 /O2 | SHA-identical |
 | `archive/cod2rad` | Call of Duty 2 light compiler 1.0 (Windows, cod2rad.exe) | MSVC 7.1 /O2 | SHA-identical |
 | `archive/effectsed` | Call of Duty 2 effects editor 1.0 (Windows, CoD2_EffectsEd.exe) | MSVC 7.1 /O2 | SHA-identical |
 | `archive/asset_manager` | Call of Duty 2 asset manager 1.0 (Windows, asset_manager.exe) | MSVC 7.1 /O2 | SHA-identical |
@@ -38,6 +39,7 @@ See each target's `README.md` for details.
 
 - [CoD2rev_Server](https://github.com/voron00/CoD2rev_Server): the server decompilation this work builds on
 - [Quake III Arena](https://github.com/id-Software/Quake-III-Arena): id Software's GPL release, the engine's ancestor
+- [cod2map](https://github.com/7894752/cod2map) by [Rose](https://github.com/7894752)
 - [opencod2](https://github.com/opencod2/opencod2)
 - [KisakCOD](https://github.com/SwagSoftware/KisakCOD)
 - [cod2-mp-macho](https://github.com/yctn/cod2-mp-macho): the Mac 1.3 client, whose debug info supplies names and types

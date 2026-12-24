@@ -1,0 +1,1707 @@
+address	symbol	source file	name from
+00401000	_CompareFunction	cod2map/aabbtree.cpp	unproven
+00401070	?I_fsel@@YAMMMM@Z	cod2map/aabbtree.cpp	finished CoD2 target
+00401090	?I_fmin@@YAMMM@Z	cod2map/aabbtree.cpp	finished CoD2 target
+004010b0	?I_fround@@YAHM@Z	cod2map/aabbtree.cpp	finished CoD2 target
+004010d0	?I_fceil@@YAHM@Z	cod2map/aabbtree.cpp	finished CoD2 target
+004010f0	?VectorCopy@@YAXQBMQAM@Z	cod2map/aabbtree.cpp	Quake III source
+00401f90	_AabbBuildTree_r	cod2map/aabbtree.cpp	finished CoD2 target
+00402100	_AabbBuildTree	cod2map/aabbtree.cpp	finished CoD2 target
+00402370	_FixWindowsDesktop	src/universal/assertive.cpp	finished CoD2 target
+004023f0	??0LineNode@@QAE@PAU0@@Z	src/universal/assertive.cpp	finished CoD2 target
+00402400	?freeChainA@LineNode@@QAEXXZ	src/universal/assertive.cpp	finished CoD2 target
+00402420	?destroyA@LineNode@@QAEPAU1@H@Z	src/universal/assertive.cpp	finished CoD2 target
+00402450	??0SymNode@@QAE@PAU0@@Z	src/universal/assertive.cpp	finished CoD2 target
+00402460	?freeChainB@SymNode@@QAEXXZ	src/universal/assertive.cpp	finished CoD2 target
+00402480	?destroyB@SymNode@@QAEPAU1@H@Z	src/universal/assertive.cpp	finished CoD2 target
+004024b0	?freeChain@HashNode@@QAEXXZ	src/universal/assertive.cpp	finished CoD2 target
+004024e0	?destroy@HashNode@@QAEPAU1@H@Z	src/universal/assertive.cpp	Mac debug info
+00402520	??0StrTable@@QAE@XZ	src/universal/assertive.cpp	finished CoD2 target
+00402550	?freeAll@StrTable@@QAEXXZ	src/universal/assertive.cpp	finished CoD2 target
+00402610	?destroy@StrTable@@QAEPAU1@H@Z	src/universal/assertive.cpp	Mac debug info
+004029f0	_Assert_Stub	src/universal/assertive.cpp	finished CoD2 target
+00402a00	_SetAssertHandler	src/universal/assertive.cpp	finished CoD2 target
+00402a10	_CopyMessageToClipboard	src/universal/assertive.cpp	finished CoD2 target
+00402af0	_RefreshQuitOnErrorCondition	src/universal/assertive.cpp	finished CoD2 target
+00402b00	_QuitOnError	src/universal/assertive.cpp	finished CoD2 target
+00402b10	_OutOfMemory	src/universal/assertive.cpp	finished CoD2 target
+00402b30	??0HashNode@@QAE@PBDHPAU0@@Z	src/universal/assertive.cpp	finished CoD2 target
+00402b90	?InternString@@YAPADPAUStrTable@@PBD@Z	src/universal/assertive.cpp	finished CoD2 target
+00403400	?LoadMapFilesForDir@@YAXPBD@Z	src/universal/assertive.cpp	finished CoD2 target
+00403630	?LoadMapFiles@@YAXXZ	src/universal/assertive.cpp	finished CoD2 target
+00403640	?DoStackTrace@@YAHPADHH@Z	src/universal/assertive.cpp	finished CoD2 target
+00403790	_MyAssertHandler	src/universal/assertive.cpp	finished CoD2 target
+004038e0	_CountBrushList	cod2map/brush.c	Quake III source
+00403900	_AllocBrush	cod2map/brush.c	Quake III source
+00403950	_FreeBrush	cod2map/brush.c	Quake III source
+004039c0	_FreeBrushList	cod2map/brush.c	Quake III source
+004039f0	_CopyBrush	cod2map/brush.c	Quake III source
+00403b20	_CopyCollisionBrush	cod2map/brush.c	unproven
+00403c80	_BoundBrush	cod2map/brush.c	Quake III source
+00403d60	_VectorCopy	cod2map/brush.c	Quake III source
+00403d80	_VectorSubtract	cod2map/brush.c	Quake III source
+00404040	_Vec3Dot	cod2map/brush.c	text in the exe
+00404060	_VectorLength	cod2map/brush.c	Quake III source
+00404090	_Vec3Equal	cod2map/brush.c	unproven
+004040b0	_Vec3CompareEpsilon	cod2map/brush.c	finished CoD2 target
+00404240	_BrushVolume	cod2map/brush.c	Quake III source
+00404310	_WriteBspBrushMap	cod2map/brush.c	Quake III source
+00404490	_AllocTree	cod2map/brush.c	Quake III source
+004044d0	_AllocNode	cod2map/brush.c	Quake III source
+004044f0	_WindingIsTiny	cod2map/brush.c	Quake III source
+00404580	_WindingIsHuge	cod2map/brush.c	Quake III source
+004045e0	_BrushMostlyOnSide	cod2map/brush.c	Quake III source
+00404800	_SplitBrush	cod2map/brush.c	Quake III source
+00404e70	_TestBrushAgainstPlane	cod2map/brush.c	unproven
+00405690	_AddBrushPoint	cod2map/brush.c	unproven
+004057a0	_AddBrushPointCapsule	cod2map/brush.c	unproven
+00405fb0	_CreateBrushWindings	cod2map/brush.c	Quake III source
+00406110	_FilterDetailBrushesIntoTree	cod2map/brush.c	Quake III source
+004061a0	_FilterStructuralBrushesIntoTree	cod2map/brush.c	Quake III source
+00406400	_RemoveRedundantBrushPlanes	cod2map/brush.c	unproven
+00406860	_AddBrushNeighborBevels	cod2map/brush.c	unproven
+00406a70	_ProcessWorldModel	cod2map/bsp.c	Quake III source
+00406c10	_ProcessSubModel	cod2map/bsp.c	Quake III source
+00406cc0	_ProcessModels	cod2map/bsp.c	Quake III source
+00406d60	_Com_Error	cod2map/bsp.c	Quake III source
+00406db0	_UNNAMED_00406db0	cod2map/bsp.c	unproven
+00406dc0	_FS_Startup_Simple	cod2map/bsp.c	unproven
+00406de0	_Bspinfo	cod2map/bsp.c	Quake III source
+00406ee0	_OnlyEnts	cod2map/bsp.c	Quake III source
+00406fb0	_Com_FatalError	cod2map/bsp.c	unproven
+00406ff0	_ParseSmoothAngle	cod2map/bsp.c	unproven
+004070b0	_BSP_SetTargetPlatform	cod2map/bsp.c	unproven
+00407260	_Opt_OnlyEnts	cod2map/bsp.c	unproven
+00407280	_Opt_Verbose	cod2map/bsp.c	unproven
+00407290	_Opt_VerboseEntities	cod2map/bsp.c	unproven
+004072b0	_Opt_NoWater	cod2map/bsp.c	unproven
+004072d0	_Opt_NoCurves	cod2map/bsp.c	unproven
+004072f0	_Opt_NoDetail	cod2map/bsp.c	unproven
+00407310	_Opt_FullDetail	cod2map/bsp.c	unproven
+00407330	_Opt_NoSubdivide	cod2map/bsp.c	unproven
+00407350	_Opt_LeakTest	cod2map/bsp.c	unproven
+00407370	_Opt_ExpandPlayer	cod2map/bsp.c	unproven
+00407390	_Opt_ExpandBullet	cod2map/bsp.c	unproven
+004073b0	_Opt_DebugPortals	cod2map/bsp.c	unproven
+004073c0	_Opt_NoReorderTris	cod2map/bsp.c	unproven
+004073d0	_Opt_PcToXenon	cod2map/bsp.c	unproven
+00407400	_Opt_XenonToPc	cod2map/bsp.c	unproven
+00407430	_PrintUsage	cod2map/bsp.c	finished CoD2 target
+00407570	_main	cod2map/bsp.c	Quake III source
+00407820	_Opt_loadFrom	cod2map/bsp.c	unproven
+00407860	_Opt_blockSize	cod2map/bsp.c	unproven
+00407910	_Opt_sampleScale	cod2map/bsp.c	unproven
+00407980	_Opt_brushSmoothAngle	cod2map/bsp.c	unproven
+004079b0	_Opt_curveSmoothAngle	cod2map/bsp.c	unproven
+004079e0	_Opt_terrainSmoothAngle	cod2map/bsp.c	unproven
+00407a10	_Opt_subdivisions	cod2map/bsp.c	unproven
+00407aa0	_Opt_brushMethod	cod2map/bsp.c	unproven
+00407b60	_HandlePlatformOption	cod2map/bsp.c	unproven
+00408520	_SwapLumpData	common/bspfile.c	finished CoD2 target
+004087b0	_SwapBSPFile	common/bspfile.c	Quake III source
+0040a2d0	_GetLumpCount	common/bspfile.c	ours
+0040a310	_SwapAndLoadLump	common/bspfile.c	finished CoD2 target
+0040a370	_SwapBSPFileHeader	common/bspfile.c	unproven
+0040a5d0	_CopyLump	common/bspfile.c	Quake III source
+0040a640	_LoadBSPFile	common/bspfile.c	Quake III source
+0040ab60	_AddLump	common/bspfile.c	Quake III source
+0040abc0	_WriteBSPFile	common/bspfile.c	Quake III source
+0040b240	_PrintBSPLumpSize	common/bspfile.c	finished CoD2 target
+0040b2b0	_StripTrailing	common/bspfile.c	Quake III source
+0040b2f0	_ParseEpair	common/bspfile.c	Quake III source
+0040b4b0	_ParseEntity	common/bspfile.c	Quake III source
+0040b580	_ParseEntities	common/bspfile.c	Quake III source
+0040b5c0	_UnparseEntities	common/bspfile.c	Quake III source
+0040b880	_UnparseEntitiesWithOrigins	common/bspfile.c	finished CoD2 target
+0040bcc0	_PrintEntity	common/bspfile.c	Quake III source
+0040bd00	_SetKeyValue	common/bspfile.c	Quake III source
+0040bda0	_ValueForKey	common/bspfile.c	Quake III source
+0040be00	_FloatForKey	common/bspfile.c	Quake III source
+0040be20	_GetVectorForKey	common/bspfile.c	Quake III source
+0040bed0	_LoadAndWriteBSPFile	common/bspfile.c	finished CoD2 target
+0040bef0	_IsBSPBigEndian	common/bspfile.c	unproven
+0040bf50	_SetBSPFileExtensions	common/bspfile.c	finished CoD2 target
+0040c090	_GetBSPFileExtension	common/bspfile.c	finished CoD2 target
+0040c0e0	_GetPRTFileExtension	common/bspfile.c	finished CoD2 target
+0040c130	_GetPolyFileExtension	common/bspfile.c	finished CoD2 target
+0040c180	_PrintBSPFileSizes	common/bspfile.c	Quake III source
+0040c5d0	_Error	libs/cmdlib/cmdlib.cpp	Quake III source
+0040c5f0	?Printf@@YAXPBDZZ	libs/cmdlib/cmdlib.cpp	Quake III source
+0040c610	?ErrorNum@@YAXHPBDZZ	libs/cmdlib/cmdlib.cpp	Quake III source
+0040c630	?PrintfNum@@YAXHPBDZZ	libs/cmdlib/cmdlib.cpp	Quake III source
+0040c650	_SetErrorHandler	libs/cmdlib/cmdlib.cpp	Quake III source
+0040c660	?SetPrintfHandler@@YAXP6AXPBDPAD@Z@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040c670	?SetErrorHandlerNum@@YAXP6AXHPBDPAD@Z@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040c680	?SetPrintfHandler@@YAXP6AXHPBDPAD@Z@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040c6e0	?qmalloc@@YAPAXI@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040c710	_Q_filelength	libs/cmdlib/cmdlib.cpp	Quake III source
+0040c750	?SafeOpenWrite@@YAPAU_iobuf@@PBD@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040c790	_SafeOpenRead	libs/cmdlib/cmdlib.cpp	Quake III source
+0040c7d0	_SafeRead	libs/cmdlib/cmdlib.cpp	Quake III source
+0040c850	_SafeWrite	libs/cmdlib/cmdlib.cpp	Quake III source
+0040c8d0	_LoadFile	libs/cmdlib/cmdlib.cpp	Quake III source
+0040c960	?LoadFileNoCrash@@YAHPBDPAPAX@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040ca00	?SaveFile@@YAXPBDPAXH@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040ca60	_DefaultExtension	libs/cmdlib/cmdlib.cpp	Quake III source
+0040cad0	?DefaultPath@@YAXPAD0@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040cb50	?ExtractFilePath@@YAXPBDPAD@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040cba0	_ExtractFileName	libs/cmdlib/cmdlib.cpp	Quake III source
+0040cc00	?ExtractFileBase@@YAXPBDPAD@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040cc60	?ExtractFileExtension@@YAXPBDPAD@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040ccc0	?ConvertDOSToUnixName@@YAXPADPBD@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040ccf0	?StrDup@@YAPADPAD@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040cd30	?StrDup@@YAPADPBD@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040cd70	_qprintf	libs/cmdlib/cmdlib.cpp	Quake III source
+0040cd90	__printf	libs/cmdlib/cmdlib.cpp	Quake III source
+0040ce40	?FindPrevDirComponent@@YAPBDPBD0@Z	libs/cmdlib/cmdlib.cpp	finished CoD2 target
+0040cf50	_ExpandPath	libs/cmdlib/cmdlib.cpp	Quake III source
+0040cfb0	_ExpandGamePath	libs/cmdlib/cmdlib.cpp	Quake III source
+0040d010	_copystring	libs/cmdlib/cmdlib.cpp	Quake III source
+0040d050	_I_FloatTime	libs/cmdlib/cmdlib.cpp	Quake III source
+0040d070	_Q_getwd	libs/cmdlib/cmdlib.cpp	Quake III source
+0040d0c0	_Com_Printf	libs/cmdlib/cmdlib.cpp	Quake III source
+0040d0e0	?UNNAMED_0040d0e0@@YAXXZ	libs/cmdlib/cmdlib.cpp	unproven
+0040d0f0	?I_strlen@@YAHPBD@Z	libs/cmdlib/cmdlib.cpp	finished CoD2 target
+0040d110	?StripFilename@@YAXPAD@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040d150	_StripExtension	libs/cmdlib/cmdlib.cpp	Quake III source
+0040d190	_CreatePathFromMaps	libs/cmdlib/cmdlib.cpp	finished CoD2 target
+0040d380	_ReplacePathComponent	libs/cmdlib/cmdlib.cpp	finished CoD2 target
+0040d530	_ExpandArg	libs/cmdlib/cmdlib.cpp	Quake III source
+0040d5b0	_CM_AllocCollisionTri	cod2map/collision.cpp	unproven
+0040d610	_CM_PartitionTris	cod2map/collision.cpp	unproven
+0040d970	_CM_CompareTrisByMaterial	cod2map/collision.cpp	unproven
+0040dab0	?I_fmax@@YAMMM@Z	cod2map/collision.cpp	finished CoD2 target
+0040dad0	_CM_SortTrisByPartition	cod2map/collision.cpp	unproven
+0040e1f0	?Dot2Product@@YAMQBM0@Z	cod2map/collision.cpp	finished CoD2 target
+0040e280	?VectorSet@@YAXQAMMMM@Z	cod2map/collision.cpp	Quake III source
+0040e2a0	?VectorNegate@@YAXQBMQAM@Z	cod2map/collision.cpp	Quake III source
+0040e2d0	_CM_ForEachPartitionGroup	cod2map/collision.cpp	unproven
+0040e340	?VectorSubtract@@YAXQBM0QAM@Z	cod2map/collision.cpp	Quake III source
+0040e370	_CM_ComparePartitionId	cod2map/collision.cpp	unproven
+0040e380	_CM_SortTrisByPartitionId	cod2map/collision.cpp	unproven
+0040e3b0	_CM_FilterWindingIntoTree	cod2map/collision.cpp	unproven
+0040e550	?Vec3Dot@@YAMQBM0@Z	cod2map/collision.cpp	text in the exe
+0040e570	?Vec3Compare@@YA_NQBM0@Z	cod2map/collision.cpp	text in the exe
+0040e5b0	_CM_BuildTriWindings	cod2map/collision.cpp	unproven
+0040e730	_CM_ComparePartitions	cod2map/collision.cpp	unproven
+0040e7b0	?VectorCopy4@@YAXQBMQAM@Z	cod2map/collision.cpp	Quake III source
+0040e7e0	_CM_BuildLeafCollision	cod2map/collision.cpp	unproven
+0040ea20	_CM_BuildNodeCollision_r	cod2map/collision.cpp	unproven
+0040ea90	_CM_EmitCollisionVerts	cod2map/collision.cpp	unproven
+0040eb30	_CM_EmitCollisionEdges	cod2map/collision.cpp	unproven
+0040eee0	_CM_EmitCollisionPartitions	cod2map/collision.cpp	unproven
+0040efe0	_CM_EmitCollision	cod2map/collision.cpp	ours
+0040eff0	_CollisionBegin	cod2map/collision.cpp	unproven
+0040f760	_CollisionAddPatchTris	cod2map/collision.cpp	unproven
+0040fbc0	_CM_BuildCollisionTreeSplitRecursive	cod2map/collision.cpp	unproven
+0040fc10	_CM_BuildCollisionTreeLeaf	cod2map/collision.cpp	unproven
+0040fc60	_CM_BuildCollisionTree	cod2map/collision.cpp	unproven
+0040fcb0	_EmitLeafBrushes	cod2map/collision.cpp	unproven
+0040fe30	?MakeCollisionVecs@@YAXPBM000PAM1@Z	common/collvec.cpp	finished CoD2 target
+0040feb0	_Z_FreeInternal	src/universal/com_memory.cpp	Mac debug info
+0040fec0	?Z_VirtualFreeInternal@@YAXPAX@Z	src/universal/com_memory.cpp	Mac debug info
+0040fee0	?Z_VirtualDecommit@@YAXPAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
+0040ff80	?Z_TryMallocInternal@@YAPAXH@Z	src/universal/com_memory.cpp	Mac debug info
+0040ffb0	_Z_MallocInternal	src/universal/com_memory.cpp	Mac debug info
+0040fff0	?Z_MallocGarbageInternal@@YAPAXH@Z	src/universal/com_memory.cpp	Mac debug info
+00410020	?CommitMemory@@YAPAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
+00410040	?Z_VirtualAllocInternal@@YAPAXI@Z	src/universal/com_memory.cpp	Mac debug info
+004100d0	?Z_VirtualReserve@@YAPAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
+004100f0	?Z_VirtualCommitInternal@@YAXPAXH@Z	src/universal/com_memory.cpp	Mac debug info
+00410180	?Hunk_Shutdown@@YAXXZ	src/universal/com_memory.cpp	finished CoD2 target
+004102e0	?Hunk_FindDataForFile@@YAPAXHPBD@Z	src/universal/com_memory.cpp	Mac debug info
+00410310	?Hunk_DataOnHunk@@YAHPAX@Z	src/universal/com_memory.cpp	Mac debug info
+004103d0	?Hunk_AddData@@YAXHPAXP6APAXH@Z@Z	src/universal/com_memory.cpp	Mac debug info
+004104a0	?Hunk_OverrideDataForFile@@YAXHPBDPAX@Z	src/universal/com_memory.cpp	Mac debug info
+00410600	?Hunk_ClearData@@YAXXZ	src/universal/com_memory.cpp	finished CoD2 target
+004106e0	?DB_EnumXAssets@@YAXW4XAssetType@@P6AXTXAssetHeader@@PAX@Z2_N@Z	src/universal/com_memory.cpp	Mac debug info
+00410730	?Hunk_Clear@@YAXXZ	src/universal/com_memory.cpp	Quake III source
+004107a0	?Hunk_Used@@YAHXZ	src/universal/com_memory.cpp	Mac debug info
+00410810	?Hunk_AllocateTempMemoryHighInternal@@YAPAXH@Z	src/universal/com_memory.cpp	Mac debug info
+00410970	?Hunk_ClearTempMemoryHighInternal@@YAXXZ	src/universal/com_memory.cpp	finished CoD2 target
+004109e0	?Hunk_ConvertTempToPermLowInternal@@YAXXZ	src/universal/com_memory.cpp	finished CoD2 target
+00410ae0	_Hunk_AllocateTempMemory	src/universal/com_memory.cpp	Quake III source
+00410c40	?Hunk_ReallocateTempMemoryInternal@@YAPAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
+00410d50	_Hunk_FreeTempMemory	src/universal/com_memory.cpp	Quake III source
+00410e50	?Hunk_ClearTempMemoryInternal@@YAXXZ	src/universal/com_memory.cpp	finished CoD2 target
+00410eb0	?Hunk_CheckTempMemoryClear@@YAXXZ	src/universal/com_memory.cpp	finished CoD2 target
+00410f90	?Hunk_CheckTempMemoryHighClear@@YAXXZ	src/universal/com_memory.cpp	finished CoD2 target
+00411070	?Hunk_HideTempMemory@@YAHXZ	src/universal/com_memory.cpp	Mac debug info
+004110e0	?Hunk_ShowTempMemory@@YAXH@Z	src/universal/com_memory.cpp	Mac debug info
+00411150	?Hunk_HideTempMemoryHigh@@YAHXZ	src/universal/com_memory.cpp	finished CoD2 target
+004111c0	?Hunk_ShowTempMemoryHigh@@YAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
+00411230	_CopyStringInternal	src/universal/com_memory.cpp	Mac debug info
+00411290	?ReplaceStringInternal@@YAXPAPBDPBD@Z	src/universal/com_memory.cpp	Mac debug info
+00411320	?Com_InitHunkMemory@@YAXXZ	src/universal/com_memory.cpp	Quake III source
+00411470	?Hunk_SetDataForFile@@YAPBDHPBDPAXP6APAXH@Z@Z	src/universal/com_memory.cpp	Mac debug info
+004115c0	?Hunk_SetMark@@YAHXZ	src/universal/com_memory.cpp	Quake III source
+00411620	?Hunk_ClearHigh@@YAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
+00411690	?Hunk_GetLowPermanent@@YAHXZ	src/universal/com_memory.cpp	finished CoD2 target
+004116f0	?Hunk_ClearLow@@YAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
+00411760	?Hunk_AllocAlignInternal@@YAPAXHH@Z	src/universal/com_memory.cpp	Mac debug info
+00411960	?Hunk_AllocLowAlignInternal@@YAPAXHH@Z	src/universal/com_memory.cpp	finished CoD2 target
+00411b60	?Hunk_AllocInternal@@YAPAXH@Z	src/universal/com_memory.cpp	Mac debug info
+00411bd0	?Hunk_AllocLowInternal@@YAPAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
+00411c60	_FreeBspFace	cod2map/facebsp.c	Quake III source
+00411ca0	_I_fround	cod2map/facebsp.c	finished CoD2 target
+00411cc0	_FloatCompare	cod2map/facebsp.c	unproven
+00411d00	_VectorClear	cod2map/facebsp.c	Quake III source
+00411d20	_CountFaceList	cod2map/facebsp.c	Quake III source
+00411d40	_VectorCopy4	cod2map/facebsp.c	Quake III source
+00411d70	_BspFaceForPortal	cod2map/facebsp.c	Quake III source
+00411dc0	_MakeStructuralBspFaceList	cod2map/facebsp.c	Quake III source
+00411e70	_MakeVisibleBspFaceList	cod2map/facebsp.c	Quake III source
+00412950	_SelectSplitPlaneNum	cod2map/facebsp.c	Quake III source
+00412be0	_BuildFaceTree_r	cod2map/facebsp.c	Quake III source
+00412e30	_FaceBSP	cod2map/facebsp.c	Quake III source
+00412f90	_LeakFile	cod2map/leakfile.c	Quake III source
+00413200	_FloodLeakPath_r	cod2map/leakfile.c	unproven
+004132c0	_VectorMA	cod2map/leakfile.c	Quake III source
+004132f0	_PortalLeakFile	cod2map/leakfile.c	unproven
+00413620	_Vector2Copy	cod2map/lightmaps.c	finished CoD2 target
+00413640	_Vector2Subtract	cod2map/lightmaps.c	finished CoD2 target
+00413660	_AllocFreeBlock	cod2map/lightmaps.c	unproven
+00413670	_Vec2CompareEpsilon	cod2map/lightmaps.c	unproven
+00413c60	_AllocLMBlock	cod2map/lightmaps.c	Quake III source
+00413cf0	_AddAllowedLightmap	cod2map/lightmaps.c	unproven
+00413d30	_FreeAllowedList	cod2map/lightmaps.c	unproven
+00413d60	_LightmapFloor	cod2map/lightmaps.c	unproven
+00413d90	_LightmapCeil	cod2map/lightmaps.c	unproven
+00413dc0	_LightmapTexelSize	cod2map/lightmaps.c	unproven
+00413e10	_PrepareGroupLightmapUVs	cod2map/lightmaps.c	unproven
+00415000	_CompareMaterialGroupsByArea	cod2map/lightmaps.c	unproven
+00415020	_AllocateLightmaps	cod2map/lightmaps.c	Quake III source
+00415390	_PlaneEqual	cod2map/map.c	Quake III source
+00415400	_AddPlaneToHash	cod2map/map.c	Quake III source
+00415440	_SetBrushContents	cod2map/map.c	Quake III source
+004155e0	_RemoveSidesWithoutWindings	cod2map/map.c	ours
+00415650	_VectorSet	cod2map/map.c	Quake III source
+00415670	_VectorNegate	cod2map/map.c	Quake III source
+004156a0	_VectorAdd	cod2map/map.c	Quake III source
+004156d0	_VectorScale	cod2map/map.c	Quake III source
+00415700	_Vec3Compare	cod2map/map.c	text in the exe
+00415740	_Perp2D	cod2map/map.c	ours
+00415760	_RemoveDuplicateBrushPlanes	cod2map/map.c	Quake III source
+004158e0	_VectorScale4	cod2map/map.c	Quake III source
+00415910	_MoveBrushesToWorld	cod2map/map.c	Quake III source
+00415ac0	_CreateNewFloatPlane	cod2map/map.c	Quake III source
+00415db0	_SnapPlane	cod2map/map.c	Quake III source
+00415df0	_FindFloatPlane	cod2map/map.c	Quake III source
+00415ef0	_MapPlaneFromPoints	cod2map/map.c	Quake III source
+00416130	_AddEdgeBevels	cod2map/map.c	unproven
+00416390	_AddBrushBevels	cod2map/map.c	Quake III source
+00416c20	_AdjustBrushesForOrigin	cod2map/map.c	Quake III source
+00417480	_ParseCollMapEntity	cod2map/map.c	text in the exe
+00417760	_ProcessMiscModels	cod2map/map.c	unproven
+004178a0	_ParseVehicleCollMap	cod2map/map.c	text in the exe
+00417b50	_ProcessScriptVehicles	cod2map/map.c	unproven
+00417d00	_TestExpandBrushes	cod2map/map.c	Quake III source
+00417e20	_ParseMapFile	cod2map/map.c	Quake III source
+00417ed0	_LoadMapFile	cod2map/map.c	Quake III source
+00418100	_ParseFlagTokens	common/mapfile.cpp	unproven
+00418200	_ParseContentsFlags	common/mapfile.cpp	unproven
+00418220	_ParseToolFlags	common/mapfile.cpp	finished CoD2 target
+00418240	_Map_BeginParseSession	common/mapfile.cpp	unproven
+00418260	_Map_EndParseSession	common/mapfile.cpp	unproven
+00418270	_FindMaterialInCache	cod2map/materials.cpp	finished CoD2 target
+004182e0	_Materials_Unused0	cod2map/materials.cpp	ours
+004182f0	_Materials_Unused1	cod2map/materials.cpp	ours
+00418300	_Material_ByteSwap	cod2map/materials.cpp	finished CoD2 target
+004183e0	_LoadMaterial	cod2map/materials.cpp	finished CoD2 target
+00418660	_LerpDrawVert	cod2map/mesh.c	Quake III source
+00418720	_FreeMesh	cod2map/mesh.c	Quake III source
+00418730	_CopyMesh	cod2map/mesh.c	Quake III source
+00418780	_TransposeMesh	cod2map/mesh.c	Quake III source
+00418810	_InvertMesh	cod2map/mesh.c	Quake III source
+004188f0	_PutMeshOnCurve	cod2map/mesh.c	Quake III source
+00418a40	_RemoveLinearMeshColumnsRows	cod2map/mesh.c	Quake III source
+00418e50	_LerpDrawVertAmount	cod2map/mesh.c	Quake III source
+00418f90	_SubdivideMeshQuads	cod2map/mesh.c	Quake III source
+00419530	_MakeMeshNormals	cod2map/mesh.c	Quake III source
+00419880	_GuessPatchPlane	cod2map/mesh.c	unproven
+00419ba0	_SubdivideMesh	cod2map/mesh.c	Quake III source
+0041a440	_MutexLock	cod2map/mutex.c	Quake III source
+0041a450	_MutexUnlock	cod2map/mutex.c	Quake III source
+0041a460	_MutexAlloc	cod2map/mutex.c	Quake III source
+0041a490	_PrintCtrl	cod2map/patch.c	Quake III source
+0041a520	_I_ffloor	cod2map/patch.c	finished CoD2 target
+0041a540	_GrowGroup_r	cod2map/patch.c	Quake III source
+0041a5e0	_ComparePatchSurfaces	cod2map/patch.c	unproven
+0041a640	_PackColor	cod2map/patch.c	unproven
+0041a900	_DrawSurfaceForMesh	cod2map/patch.c	Quake III source
+0041ac00	_ParsePatch	cod2map/patch.c	Quake III source
+0041b2c0	_DrawSurfaceForTerrain	cod2map/patch.c	unproven
+0041bbd0	_EmitTerrainGroup	cod2map/patch.c	unproven
+0041bd50	_ProcessEntityPatches	cod2map/patch.c	unproven
+0041bf10	_PatchMapDrawSurfs	cod2map/patch.c	Quake III source
+0041c3c0	_pw	common/polylib.c	Quake III source
+0041c410	_AllocWinding	common/polylib.c	Quake III source
+0041c490	_AllocWindingDouble	common/polylib.c	unproven
+0041c510	_FreeWinding	common/polylib.c	Quake III source
+0041c550	_FreeWindingDouble	common/polylib.c	unproven
+0041c590	_Vec2Scale	common/polylib.c	finished CoD2 target
+0041c5b0	_Dot2Product	common/polylib.c	finished CoD2 target
+0041c5d0	_CopyWinding	common/polylib.c	Quake III source
+0041c610	_ReverseWinding	common/polylib.c	Quake III source
+0041c660	_Vec3LengthSq	common/polylib.c	finished CoD2 target
+0041c690	_VectorLength2D	common/polylib.c	ours
+0041c6b0	_ChopWindingInPlace	common/polylib.c	Quake III source
+0041c980	_ChopWindingInPlaceDouble	common/polylib.c	ours
+0041ccc0	_WindingPlaneDistExtent	common/polylib.c	unproven
+0041cd40	_WindingOnPlaneSide	common/polylib.c	Quake III source
+0041cde0	_WindingIsOnPlane	common/polylib.c	unproven
+0041ce40	_SnapWindingToPlane	common/polylib.c	unproven
+0041cf50	_AddWindingToConvexHull	common/polylib.c	Quake III source
+0041d3d0	_SnapWindingToPlaneDouble	common/polylib.c	unproven
+0041d4f0	_CheckWindingInPlane	common/polylib.c	unproven
+0041d5e0	_ColinearEdge	common/polylib.c	Quake III source
+0041d6b0	_PointOnLine2D	common/polylib.c	unproven
+0041d750	_CheckPointsAgainstPlane	common/polylib.c	unproven
+0041d7b0	_CheckPointsAgainstPlaneReversed	common/polylib.c	unproven
+0041d800	_CheckWindingSeparation	common/polylib.c	unproven
+0041d8c0	_CoplanarWindingsDisjoint	common/polylib.c	text in the exe
+0041d910	_CheckWindingContainment	common/polylib.c	unproven
+0041d9d0	_WindingsEqual	common/polylib.c	unproven
+0041da20	_WindingLargestTriangleArea	common/polylib.c	unproven
+0041db60	_AnyPointsInsideWinding	common/polylib.c	unproven
+0041dd60	_RemoveDuplicatePoints	common/polylib.c	unproven
+0041df20	_RemoveColinearPoints	common/polylib.c	Quake III source
+0041e060	_WindingPlane	common/polylib.c	Quake III source
+0041e0e0	_WindingPlaneAverage	common/polylib.c	ours
+0041e1d0	_WindingArea	common/polylib.c	Quake III source
+0041e280	_WindingAreaWithKnownNormal	common/polylib.c	text in the exe
+0041e330	_WindingBounds	common/polylib.c	Quake III source
+0041e470	_WindingCenter	common/polylib.c	Quake III source
+0041e4f0	_BaseWindingForPlane	common/polylib.c	Quake III source
+0041e740	_BaseWindingForPlaneDouble	common/polylib.c	unproven
+0041e940	_WindingFromDouble	common/polylib.c	unproven
+0041ea40	_ClipWindingEpsilon	common/polylib.c	Quake III source
+0041f110	_ChopWinding	common/polylib.c	Quake III source
+0041f1b0	_CheckWinding	common/polylib.c	Quake III source
+0041f3b0	_AllocPortal	cod2map/portals.c	Quake III source
+0041f3f0	_FreePortal	cod2map/portals.c	Quake III source
+0041f430	_Portal_Passable	cod2map/portals.c	Quake III source
+0041f480	_AddPortalToNodes	cod2map/portals.c	Quake III source
+0041f4d0	_RemovePortalFromNode	cod2map/portals.c	Quake III source
+0041f550	_PrintPortal	cod2map/portals.c	Quake III source
+0041f5b0	_MakeHeadnodePortals	cod2map/portals.c	Quake III source
+0041f780	_CalcNodeBounds	cod2map/portals.c	Quake III source
+0041f800	_FloodPortals_r	cod2map/portals.c	Quake III source
+0041f8d0	_FloodAreas_r	cod2map/portals.c	Quake III source
+0041f960	_FindAreas_r	cod2map/portals.c	Quake III source
+0041f9b0	_CheckAreas_r	cod2map/portals.c	Quake III source
+0041fa00	_FloodAreas	cod2map/portals.c	Quake III source
+0041fa40	_FillOutside_r	cod2map/portals.c	Quake III source
+0041faa0	_FillOutside	cod2map/portals.c	Quake III source
+0041fd30	_AssignPortalFace	cod2map/portals.c	ours
+00420050	_AssignPortalBrushSide_r	cod2map/portals.c	ours
+00420420	_InitNodeCells_r	cod2map/portals.c	ours
+00420510	_FloodOutsideCells_r	cod2map/portals.c	ours
+00420580	_FloodCell_r	cod2map/portals.c	ours
+00420730	_AssignBspCells	cod2map/portals.c	ours
+004207a0	_IgnoreSameCellPortals_r	cod2map/portals.c	ours
+00420880	_AddLeafCellPortals_r	cod2map/portals.c	ours
+00420b10	_EmitOccluders	cod2map/portals.c	ours
+00421150	_LeafBoundaryPlaneOrientation	cod2map/portals.c	ours
+00421280	_EmitCellPortals	cod2map/portals.c	ours
+004215a0	_EmitCellPortalsAndOccluders	cod2map/portals.c	ours
+004215d0	_RemapPortalPlanes	cod2map/portals.c	ours
+004216f0	_RemapOccluderPlanes	cod2map/portals.c	ours
+00421810	_PropagateCellNum_r	cod2map/portals.c	unproven
+00421ad0	_WritePortalBrushes_r	cod2map/portals.c	ours
+00421c20	_PortalizeWorld	cod2map/portals.c	unproven
+00421c60	_BaseWindingForNode	cod2map/portals.c	Quake III source
+00421d10	_MakeNodePortal	cod2map/portals.c	Quake III source
+00421ea0	_SplitNodePortals	cod2map/portals.c	Quake III source
+004222d0	_MakeTreePortals_r	cod2map/portals.c	Quake III source
+004223a0	_MakeTreePortals	cod2map/portals.c	Quake III source
+004223e0	_PlaceOccupant	cod2map/portals.c	Quake III source
+00422450	_FloodEntities	cod2map/portals.c	Quake III source
+00422590	_WriteFloat	cod2map/prtfile.c	Quake III source
+004225f0	_WriteFaceFile_r	cod2map/prtfile.c	Quake III source
+004227e0	_NumberLeafs_r	cod2map/prtfile.c	Quake III source
+00422890	_NumberClusters	cod2map/prtfile.c	Quake III source
+004228f0	_WritePortalFile_r	cod2map/prtfile.c	Quake III source
+00422a70	_WritePortalFile	cod2map/prtfile.c	Quake III source
+00422b80	_AddShadowCluster	cod2map/shadows.cpp	ours
+00422bd0	_AddShadowSource	cod2map/shadows.cpp	ours
+00422c20	_AllocShadowAABB	cod2map/shadows.cpp	unproven
+00423040	_ShadowPartitionCompareMaxs	cod2map/shadows.cpp	unproven
+004230b0	_ShadowPartitionCompareMins	cod2map/shadows.cpp	unproven
+00423120	_SplitShadowPartition	cod2map/shadows.cpp	unproven
+00423390	_ShadowClusterCompareSize	cod2map/shadows.cpp	unproven
+004233b0	_BuildShadowClusters	cod2map/shadows.cpp	unproven
+00423640	?I_sel@@YAHHHH@Z	cod2map/shadows.cpp	finished CoD2 target
+00423660	?I_max@@YAHHH@Z	cod2map/shadows.cpp	finished CoD2 target
+00423680	_ShadowTriPartitionCompare	cod2map/shadows.cpp	unproven
+004236c0	_PartitionShadowTris_r	cod2map/shadows.cpp	unproven
+00423810	_ShadowTriSortCompare	cod2map/shadows.cpp	unproven
+004238a0	_CreateShadowAabbLeaves	cod2map/shadows.cpp	unproven
+00423cc0	_BuildShadowAabbTrees	cod2map/shadows.cpp	unproven
+00423e30	_FindSmallestEnclosingAabb	cod2map/shadows.cpp	unproven
+004240d0	?DotProduct4@@YAMQBM0@Z	cod2map/shadows.cpp	Quake III source
+00424130	_EmitSharedShadowIndices	cod2map/shadows.cpp	unproven
+004244f0	_ShadowInit	cod2map/shadows.cpp	unproven
+004245b0	_ShouldCastShadow	cod2map/shadows.cpp	unproven
+00424630	_AddShadowTri	cod2map/shadows.cpp	unproven
+00424830	_EmitShadowTriIndices	cod2map/shadows.cpp	unproven
+004248c0	_ChooseSplitAxes	cod2map/shadows.cpp	unproven
+004249f0	_PartitionShadowVerts	cod2map/shadows.cpp	unproven
+00424a60	_SortAndRemapShadowVerts	cod2map/shadows.cpp	unproven
+00424fe0	_BuildShadowPartitions	cod2map/shadows.cpp	unproven
+00425600	_FindShadowCasters	cod2map/shadows.cpp	unproven
+00425730	_ChopConcaveCasterWindings	cod2map/shadows_midpoint.cpp	unproven
+004257b0	_ShadowMid_InitCasters	cod2map/shadows_midpoint.cpp	ours
+00425850	_ShadowMid_Shutdown	cod2map/shadows_midpoint.cpp	unproven
+004258e0	_ceilf	cod2map/shadows_midpoint.cpp	finished CoD2 target
+00425900	_fabsf	cod2map/shadows_midpoint.cpp	finished CoD2 target
+00425910	?ceil@@YAMM@Z	cod2map/shadows_midpoint.cpp	Quake III source
+00425930	?fabs@@YAMM@Z	cod2map/shadows_midpoint.cpp	Quake III source
+00425990	_SM_WindingFromCasterTri	cod2map/shadows_midpoint.cpp	ours
+004259c0	_ShadowMid_ClipWindingByOccluders_r	cod2map/shadows_midpoint.cpp	unproven
+00425ba0	_ShadowMid_CompareOccluderEntries	cod2map/shadows_midpoint.cpp	unproven
+00425c00	?Vector2Subtract@@YAXQBM0QAM@Z	cod2map/shadows_midpoint.cpp	finished CoD2 target
+00425c50	?VectorAdd@@YAXQBM0QAM@Z	cod2map/shadows_midpoint.cpp	Quake III source
+00425c80	?Vec3Lerp@@YAXQBM0MQAM@Z	cod2map/shadows_midpoint.cpp	finished CoD2 target
+00425cc0	?VectorScale@@YAXQBMMQAM@Z	cod2map/shadows_midpoint.cpp	Quake III source
+00425d20	?VectorMA@@YAXQBMM0QAM@Z	cod2map/shadows_midpoint.cpp	Quake III source
+00425d50	_SM_SurfBoundsOverlap	cod2map/shadows_midpoint.cpp	ours
+00425ec0	?Vec3Equal@@YAHPBM0@Z	cod2map/shadows_midpoint.cpp	unproven
+00425ee0	?Vector4Clear@@YAXQAM@Z	cod2map/shadows_midpoint.cpp	finished CoD2 target
+00425f00	?Vector4Set@@YAXQAMMMMM@Z	cod2map/shadows_midpoint.cpp	finished CoD2 target
+00425f20	?Vec4Negate@@YAXQBMQAM@Z	cod2map/shadows_midpoint.cpp	ours
+00425f50	_ShadowMid_FixTJunctions	cod2map/shadows_midpoint.cpp	unproven
+00426110	_ShadowMid_SimplifyConcaveHoles	cod2map/shadows_midpoint.cpp	unproven
+00426640	_SM_FragmentBoundsOverlap	cod2map/shadows_midpoint.cpp	ours
+00426670	_ShadowMid_PlugNotchesInWinding	cod2map/shadows_midpoint.cpp	unproven
+00426880	_ShadowMid_WindingBehindPlane	cod2map/shadows_midpoint.cpp	unproven
+00426960	_ShadowMid_IsConvex	cod2map/shadows_midpoint.cpp	unproven
+00426cc0	_ShadowMid_TriangulateConcaveCasters	cod2map/shadows_midpoint.cpp	unproven
+00426d30	_ShadowMid_ComputeNodeBounds	cod2map/shadows_midpoint.cpp	unproven
+00426dd0	_ShadowMid_SortShadowTris	cod2map/shadows_midpoint.cpp	unproven
+00426fb0	_ShadowMid_SnapAndMergeVerts	cod2map/shadows_midpoint.cpp	unproven
+00427250	_ShadowMid_AlwaysAccept	cod2map/shadows_midpoint.cpp	unproven
+00427260	_ShadowMid_ReturnThird	cod2map/shadows_midpoint.cpp	ours
+00427270	_ShadowMid_NullCallback	cod2map/shadows_midpoint.cpp	ours
+004276c0	_SM_BuildProjectionMatrix	cod2map/shadows_midpoint.cpp	unproven
+00427840	_ShadowMid_SetLight	cod2map/shadows_midpoint.cpp	ours
+00427bf0	_SM_AddCasterTriangle	cod2map/shadows_midpoint.cpp	unproven
+004280d0	_SM_AllocProjectedPoints	cod2map/shadows_midpoint.cpp	unproven
+00428150	_SM_ProjectWindingThroughOccluders	cod2map/shadows_midpoint.cpp	unproven
+00428550	_SM_ProjectWindingThroughOccluders_r	cod2map/shadows_midpoint.cpp	unproven
+00428b90	_ShadowMid_FindMinimalCastingTris	cod2map/shadows_midpoint.cpp	unproven
+00428d00	_SM_CanMergeSurfaces	cod2map/shadows_midpoint.cpp	unproven
+00428df0	_SM_InterpolateVert	cod2map/shadows_midpoint.cpp	unproven
+00429130	_MergeShadowCasterGroup	cod2map/shadows_midpoint.cpp	unproven
+00429170	_SM_BuildFlangeWinding	cod2map/shadows_midpoint.cpp	unproven
+00429520	_SM_MergeSurfacesCallback	cod2map/shadows_midpoint.cpp	unproven
+00429560	_SM_PlugNotchesCallback	cod2map/shadows_midpoint.cpp	unproven
+004295c0	_MergeShadowCasters	cod2map/shadows_midpoint.cpp	unproven
+00429620	_PlugShadowCasterNotches	cod2map/shadows_midpoint.cpp	unproven
+004296f0	_BuildMidpointShadowCasters	cod2map/shadows_midpoint.cpp	unproven
+00429770	_AllocDrawSurf	cod2map/surface.c	Quake III source
+004297b0	_OpenDebugFile	cod2map/surface.c	unproven
+00429810	_CloseDebugFile	cod2map/surface.c	unproven
+00429830	_WriteDebugSurfaceToFile	cod2map/surface.c	unproven
+004298f0	_ClipSideIntoTree_r	cod2map/surface.c	Quake III source
+004299d0	_DrawSurfaceForSide	cod2map/surface.c	Quake III source
+00429c40	_WriteDebugWindingToFile	cod2map/surface.c	unproven
+00429d10	_SubdivideDrawSurf	cod2map/surface.c	Quake III source
+00429ec0	_WindingFromDrawSurf	cod2map/surface.c	Quake III source
+00429f20	_SubdivideDrawSurfs	cod2map/surface.c	Quake III source
+00429fc0	_ClipSidesIntoTree	cod2map/surface.c	Quake III source
+0042a0e0	?Com_SurfaceTypeFromName@@YAHPBD@Z	src/universal/surfaceflags.cpp	finished CoD2 target
+0042a140	?Com_SurfaceTypeToName@@YAPBDH@Z	src/universal/surfaceflags.cpp	finished CoD2 target
+0042a1d0	_TangentSpaceCalcTBForTriangle	src/universal/tangentspace.cpp	finished CoD2 target
+0042a370	_acosf	src/universal/tangentspace.cpp	finished CoD2 target
+0042a380	?acos@@YAMM@Z	src/universal/tangentspace.cpp	Quake III source
+0042a390	?VectorClear@@YAXQAM@Z	src/universal/tangentspace.cpp	Quake III source
+0042a510	_TangentSpaceGenerate	src/universal/tangentspace.cpp	finished CoD2 target
+0042aaa0	_GetPlatformById	common/targetplatform.cpp	finished CoD2 target
+0042ab60	_SetTargetPlatformByName	common/targetplatform.cpp	finished CoD2 target
+0042ac30	?FindPlatformById@@YAPBUPlatformEntry_s@@H@Z	common/targetplatform.cpp	unproven
+0042ac60	?PrintTargetPlatforms@@YAXXZ	common/targetplatform.cpp	unproven
+0042ac90	_ValidatePlatformSet	common/targetplatform.cpp	finished CoD2 target
+0042ace0	_atan2f	common/texturevecs.cpp	unproven
+0042acf0	_sqrtf	common/texturevecs.cpp	finished CoD2 target
+0042ad00	?atan2@@YAMMM@Z	common/texturevecs.cpp	Quake III source
+0042ad10	?sqrt@@YAMM@Z	common/texturevecs.cpp	Quake III source
+0042ad20	?I_sqrt@@YAMM@Z	common/texturevecs.cpp	finished CoD2 target
+0042ad30	?Vector2Copy@@YAXQBMQAM@Z	common/texturevecs.cpp	finished CoD2 target
+0042ad50	?Vec3LengthSq@@YAMQBM@Z	common/texturevecs.cpp	finished CoD2 target
+0042ad80	?VectorLength@@YAMQBM@Z	common/texturevecs.cpp	Quake III source
+0042adb0	_TexturePlanesFromBasis	common/texturevecs.cpp	unproven
+0042aef0	_TextureVecsForNormal	common/texturevecs.cpp	finished CoD2 target
+0042b0d0	_ExtractTextureVecs	common/texturevecs.cpp	unproven
+0042b640	_BuildTextureVecs	common/texturevecs.cpp	finished CoD2 target
+0042ba20	_ThreadSetDefault	cod2map/threads.c	Quake III source
+0042ba70	_ThreadLock	cod2map/threads.c	Quake III source
+0042bab0	_ThreadUnlock	cod2map/threads.c	Quake III source
+0042baf0	_RunThreadsOn	cod2map/threads.c	Quake III source
+0042bc00	_GetThreadWork	cod2map/threads.c	Quake III source
+0042bd00	_ThreadWorkerFunction	cod2map/threads.c	Quake III source
+0042bd40	_RunThreadsOnIndividual	cod2map/threads.c	Quake III source
+0042bd70	_FreeTreePortals_r	cod2map/tree.c	Quake III source
+0042bde0	_FreeTree_r	cod2map/tree.c	Quake III source
+0042be40	_FreeTree	cod2map/tree.c	Quake III source
+0042be70	_PrintTree_r	cod2map/tree.c	Quake III source
+0042bf30	_NodeForPoint	cod2map/tree.c	Quake III source
+0042bfa0	_GetTrisTransientMode	cod2map/tris.cpp	text in the exe
+0042bfb0	_SetTrisTransientMode	cod2map/tris.cpp	unproven
+0042c060	_FreeVerts	cod2map/tris.cpp	unproven
+0042c0d0	_CopyVerts	cod2map/tris.cpp	unproven
+0042c200	_NullLerpAuxDataCallback	cod2map/tris.cpp	text in the exe
+0042c250	?I_fabs@@YAMM@Z	cod2map/tris.cpp	finished CoD2 target
+0042c260	_GetTrisCount	cod2map/tris.cpp	unproven
+0042c270	_ForEachSurf	cod2map/tris.cpp	unproven
+0042c2f0	_UnlinkAndFreeSurf	cod2map/tris.cpp	unproven
+0042c380	_FreeTriSurf	cod2map/tris.cpp	unproven
+0042c420	?ClampFloat@@YAMMMM@Z	cod2map/tris.cpp	finished CoD2 target
+0042c4a0	?I_ffloor@@YAHM@Z	cod2map/tris.cpp	finished CoD2 target
+0042c4c0	?Vec2Multiply@@YAMQBM@Z	cod2map/tris.cpp	finished CoD2 target
+0042c4e0	?Vec3IsNormalized@@YAHQBM@Z	cod2map/tris.cpp	finished CoD2 target
+0042c530	_FreeAllTriSurfs	cod2map/tris.cpp	unproven
+0042c640	_PlanesMatch	cod2map/tris.cpp	unproven
+0042c780	_TriSurfPropsGroupable	cod2map/tris.cpp	unproven
+0042c9e0	_TriSurfGroupableCallback	cod2map/tris.cpp	unproven
+0042ca00	?Byte4Copy@@YAXPBEPAE@Z	cod2map/tris.cpp	finished CoD2 target
+0042cd00	_CopyTriSurfProps	cod2map/tris.cpp	ours
+0042ce50	_EmitShadowcasterTriSurface	cod2map/tris.cpp	unproven
+0042ceb0	_EmitTriSurface_r	cod2map/tris.cpp	unproven
+0042d440	?AuxDataElem@@YAPADHPADH@Z	cod2map/tris.cpp	unproven
+0042d450	?AuxDataElem@@YAPBDHPBDH@Z	cod2map/tris.cpp	unproven
+0042de40	_TrisResetMergeLists	cod2map/tris.cpp	unproven
+0042df50	_TrisCanCoalesceWindings	cod2map/tris.cpp	unproven
+0042dff0	_TrisComputeWindingBounds	cod2map/tris.cpp	unproven
+0042e0f0	_TrisSetupTJunctionKDTree	cod2map/tris.cpp	unproven
+0042e350	_TrisGenerateAllVertices	cod2map/tris.cpp	unproven
+0042e730	_TrisSnapWindingToVertices	cod2map/tris.cpp	unproven
+0042eba0	_TrisTimerCheck	cod2map/tris.cpp	unproven
+0042ec00	_TrisTimerStart	cod2map/tris.cpp	unproven
+0042ef80	_CompareVertsByIndexMap	cod2map/tris.cpp	unproven
+0042efa0	_SmoothVertexNormals	cod2map/tris.cpp	unproven
+0042f150	_CompareTrisByMaterialAndVertexIndices	cod2map/tris.cpp	unproven
+0042f180	_CompareTrisByGroupId	cod2map/tris.cpp	unproven
+0042f340	_CompareSortedTriIndices	cod2map/tris.cpp	unproven
+0042f360	_GroupAdjacentTris	cod2map/tris.cpp	unproven
+0042f5d0	_MergeTriGroups	cod2map/tris.cpp	unproven
+0042fa00	_GroupTriSurfsIntoSubgroups	cod2map/tris.cpp	unproven
+0042fd30	_MarkCullGroupCells_r	cod2map/tris.cpp	ours
+004304b0	_AdjustTriangleUVs_r	cod2map/tris.cpp	unproven
+00430e30	_GroupTriangles	cod2map/tris.cpp	unproven
+00431620	_SplitSoupOnAxis	cod2map/tris.cpp	unproven
+00431c60	_PartitionTriSoupRecursive	cod2map/tris.cpp	unproven
+00431df0	_EmitTriangleSoup	cod2map/tris.cpp	unproven
+004321a0	_BuildTriSoupAABBTree	cod2map/tris.cpp	unproven
+00432440	_Tris_EmitTriangles	cod2map/tris.cpp	unproven
+00433220	_Tris_ReorderSortCompare	cod2map/tris.cpp	unproven
+00433450	_Tris_ReorderDrawVerts	cod2map/tris.cpp	unproven
+00433910	_ValidateTriSurfLmapCoords	cod2map/tris.cpp	unproven
+00433a90	_AuxDataOverlaps	cod2map/tris.cpp	text in the exe
+00433ad0	_AllocTriSurf	cod2map/tris.cpp	unproven
+00433b20	_CopyTriSurf	cod2map/tris.cpp	unproven
+00433c40	_PrependTriSurf	cod2map/tris.cpp	unproven
+00433cf0	_InsertTriSurfAfter	cod2map/tris.cpp	unproven
+00433da0	_EmitPatchSurface	cod2map/tris.cpp	unproven
+004347a0	_TriangulateSurf	cod2map/tris.cpp	unproven
+00434cb0	?AuxDataCopy@@YAXHPBDHHPADH@Z	cod2map/tris.cpp	unproven
+00434d40	_Tris_FindPatchWindings	cod2map/tris.cpp	unproven
+00435790	_Tris_TriangulateWindings	cod2map/tris.cpp	unproven
+00435840	_Tris_SortWindingsComparatorPass	cod2map/tris.cpp	unproven
+00435880	_ClipTriWinding	cod2map/tris.cpp	unproven
+00436090	_Tris_FixTJunctions	cod2map/tris.cpp	unproven
+00436370	_EmitDrawSurfaces	cod2map/tris.cpp	unproven
+00436490	_CoalesceTreeSearch	cod2map/tris_coalesce.cpp	unproven
+00436520	_CoalesceLeafRemove	cod2map/tris_coalesce.cpp	unproven
+00436560	_CoalesceLeafInsert	cod2map/tris_coalesce.cpp	unproven
+00436590	_CollectCoalesceLeaves	cod2map/tris_coalesce.cpp	unproven
+004367b0	_BuildCoalesceChain	cod2map/tris_coalesce.cpp	unproven
+00436880	_FreeCoalesceTree	cod2map/tris_coalesce.cpp	unproven
+00436e70	_BuildCoalesceBspNode	cod2map/tris_coalesce.cpp	unproven
+00436f30	_BuildCoalesceBspTree	cod2map/tris_coalesce.cpp	unproven
+00437730	_FindAndMergeSurfInLeaf	cod2map/tris_coalesce.cpp	unproven
+004377a0	_CoalesceVisGroup	cod2map/tris_coalesce.cpp	unproven
+00437910	_GridTree_FindNode	cod2map/tris_gridtree.cpp	unproven
+00437a70	_GridTree_Insert	cod2map/tris_gridtree.cpp	unproven
+00437af0	_GridTree_Remove	cod2map/tris_gridtree.cpp	unproven
+00437ba0	_GridTree_ForEach_r	cod2map/tris_gridtree.cpp	unproven
+00437c60	_GridTree_ForEach	cod2map/tris_gridtree.cpp	unproven
+00437c80	_GridTree_CountIntersecting_r	cod2map/tris_gridtree.cpp	unproven
+00437d60	_GridTree_CountIntersecting	cod2map/tris_gridtree.cpp	unproven
+00437d80	_GridTree_Init	cod2map/tris_gridtree.cpp	unproven
+00437df0	_GridTree_Shutdown	cod2map/tris_gridtree.cpp	unproven
+00437e50	_SetGridDivisionPoints_r	cod2map/tris_gridtree.cpp	unproven
+00437ef0	_SetGridDivisionPoints	cod2map/tris_gridtree.cpp	unproven
+00437f50	?I_min@@YAHHH@Z	cod2map/tris_mergeconcave.cpp	finished CoD2 target
+00437f70	_AllocIntWinding	cod2map/tris_mergeconcave.cpp	unproven
+00438090	_FreeIntWinding	cod2map/tris_mergeconcave.cpp	unproven
+004380f0	_CopyIntWinding	cod2map/tris_mergeconcave.cpp	unproven
+004381e0	_IntWindingToWinding	cod2map/tris_mergeconcave.cpp	unproven
+004382a0	?Vec3CompareEpsilon@@YAHPBM0M@Z	cod2map/tris_mergeconcave.cpp	finished CoD2 target
+00438320	_FreeMergeVertMap	cod2map/tris_mergeconcave.cpp	unproven
+00438390	_AddWindingWithoutOverlap_r	cod2map/tris_mergeconcave.cpp	text in the exe
+004386c0	_CompareSurfaces	cod2map/tris_mergeconcave.cpp	unproven
+004387e0	_FindSharedEdge	cod2map/tris_mergeconcave.cpp	unproven
+00438930	?AuxDataMove@@YAXHPADHHH@Z	cod2map/tris_mergeconcave.cpp	unproven
+00438970	_Merge_ClearSurfs	cod2map/tris_mergeconcave.cpp	ours
+00438980	_Merge_HasSurfs	cod2map/tris_mergeconcave.cpp	ours
+00438990	_MergeConcave_PushSurf	cod2map/tris_mergeconcave.cpp	unproven
+00438a20	_MergeConcave_AddSurf	cod2map/tris_mergeconcave.cpp	unproven
+00438ab0	_Merge_SurfCount	cod2map/tris_mergeconcave.cpp	ours
+00438ac0	_MergeConcave_TruncateTo	cod2map/tris_mergeconcave.cpp	unproven
+00438b70	_MergeCheckGroupCallback	cod2map/tris_mergeconcave.cpp	unproven
+00438d40	_MergeMarkGroupCallback	cod2map/tris_mergeconcave.cpp	unproven
+00438df0	_MergeConcave_PropagateGroup	cod2map/tris_mergeconcave.cpp	unproven
+00438f10	_MergeConcave_BuildGridTree	cod2map/tris_mergeconcave.cpp	unproven
+00438fb0	_MergeSurfaces_Init	cod2map/tris_mergeconcave.cpp	unproven
+00439090	_MergeSurfaces_Shutdown	cod2map/tris_mergeconcave.cpp	unproven
+00439100	_WindingEdgesIntersect	cod2map/tris_mergeconcave.cpp	unproven
+00439300	_WindingHasCrossingEdge	cod2map/tris_mergeconcave.cpp	unproven
+0043a940	_WindingInsideBSP	cod2map/tris_mergeconcave.cpp	unproven
+0043aaf0	_CollectHoles	cod2map/tris_mergeconcave.cpp	unproven
+0043ac50	_MergeHoles	cod2map/tris_mergeconcave.cpp	unproven
+0043aef0	_RemoveDuplicateIndices	cod2map/tris_mergeconcave.cpp	unproven
+0043b5b0	_ValidateHoles	cod2map/tris_mergeconcave.cpp	unproven
+0043b6d0	_RemoveSharedBoundaryPoints	cod2map/tris_mergeconcave.cpp	unproven
+0043b8d0	_SpliceWindingsAtSharedEdge	cod2map/tris_mergeconcave.cpp	unproven
+0043bac0	_MergeGroupSurfaces	cod2map/tris_mergeconcave.cpp	unproven
+0043bcc0	_MergeReturnSurfaces	cod2map/tris_mergeconcave.cpp	unproven
+0043bd50	_MergeVisGroupList	cod2map/tris_mergeconcave.cpp	unproven
+0043bf30	_PlugNotchesInList	cod2map/tris_mergeconcave.cpp	unproven
+0043c040	_FreeSurface	cod2map/tris_mergeverts.cpp	unproven
+0043c0e0	_UNNAMED_0043c0e0	cod2map/tris_mergeverts.cpp	unproven
+0043c3a0	_HashVert	cod2map/tris_mergeverts.cpp	unproven
+0043c410	_BuildMergeMap	cod2map/tris_mergeverts.cpp	unproven
+0043c8f0	_ApplyMergeMap	cod2map/tris_mergeverts.cpp	unproven
+0043cc50	_RemoveLoops	cod2map/tris_mergeverts.cpp	unproven
+0043cdd0	_SnapAndMergeWinding	cod2map/tris_mergeverts.cpp	unproven
+0043ced0	_SignedDistanceAlongSide	cod2map/tris_tesselate.cpp	text in the exe
+0043cf00	_SignedDistanceFromSide	cod2map/tris_tesselate.cpp	unproven
+0043cfa0	_SetupTriSide	cod2map/tris_tesselate.cpp	unproven
+0043d710	_TrisLoadWindingBin	cod2map/tris_tesselate.cpp	unproven
+0043d7f0	?Vec3Avg@@YAXQBM0QAM@Z	cod2map/tris_tesselate.cpp	finished CoD2 target
+0043d830	_TesselateInsertVertices	cod2map/tris_tesselate.cpp	unproven
+0043e650	_TesselateClipEar	cod2map/tris_tesselate.cpp	unproven
+0043e9a0	_TesselateWinding	cod2map/tris_tesselate.cpp	unproven
+0043eb30	_TrisTestWindingBin	cod2map/tris_tesselate.cpp	unproven
+0043eba0	_TjuncReset	cod2map/tris_tjunc.cpp	unproven
+0043ee40	_TJunc_AddSurfListToGrid	cod2map/tris_tjunc.cpp	ours
+0043ee70	_TJunc_ProcessBrushList	cod2map/tris_tjunc.cpp	unproven
+0043eea0	_TJunc_SetBounds	cod2map/tris_tjunc.cpp	unproven
+0043eee0	_TJunc_SetSnapTolerance	cod2map/tris_tjunc.cpp	unproven
+0043ef10	_TJunc_SetCreateNonAxial	cod2map/tris_tjunc.cpp	unproven
+0043ef20	_TJunc_Init	cod2map/tris_tjunc.cpp	unproven
+0043f370	_TJunc_AddEdgeLine	cod2map/tris_tjunc.cpp	unproven
+0043fb90	_TJunc_ProcessSurface	cod2map/tris_tjunc.cpp	unproven
+0043fc50	_FixSurfaceJunctions	cod2map/tris_tjunc.cpp	Quake III source
+0043fff0	_TJunc_ForEachPointOnEdge	cod2map/tris_tjunc.cpp	ours
+00440120	_TjuncFixSurfaceEdges	cod2map/tris_tjunc.cpp	unproven
+00440180	_TjuncFixFaces	cod2map/tris_tjunc.cpp	unproven
+00440510	_RemoveDegenerateEdgesForFace	cod2map/tris_tjunc.cpp	unproven
+00440550	_TjuncProcessFace	cod2map/tris_tjunc.cpp	unproven
+004406f0	_TjuncFixAll	cod2map/tris_tjunc.cpp	unproven
+00440710	_NewWinding	cod2map/vis.c	Quake III source
+00440760	_prl	cod2map/vis.c	Quake III source
+004407f0	_PComp	cod2map/vis.c	Quake III source
+00440820	_SortPortals	cod2map/vis.c	Quake III source
+00440870	_LeafVectorFromPortalVector	cod2map/vis.c	Quake III source
+00440970	_ClusterMerge	cod2map/vis.c	Quake III source
+00440b60	_CalcPortalVis	cod2map/vis.c	Quake III source
+00440b80	_CalcPassagePortalVis	cod2map/vis.c	Quake III source
+00440bc0	_CalcFastVis	cod2map/vis.c	Quake III source
+00440c00	_CalcVis	cod2map/vis.c	Quake III source
+00440cd0	_UpdatePortals	cod2map/vis.c	Quake III source
+00440d90	_WritePortals	cod2map/vis.c	Quake III source
+00440f00	_CalcPHS	cod2map/vis.c	Quake III source
+004410b0	_PlaneFromWinding	cod2map/vis.c	Quake III source
+00441130	_SetPortalSphere	cod2map/vis.c	Quake III source
+00441290	_Winding_PlanesConcave	cod2map/vis.c	Quake III source
+00441350	_TryMergeLeaves	cod2map/vis.c	Quake III source
+00441570	_MergeLeaves	cod2map/vis.c	Quake III source
+00441630	_TryMergeWinding	cod2map/vis.c	Quake III source
+004419d0	_MergeLeafPortals	cod2map/vis.c	Quake III source
+00441b10	_LoadPortals	cod2map/vis.c	Quake III source
+00442220	_VisMain	cod2map/vis.c	Quake III source
+004426c0	_CountBits	cod2map/flow.c	Quake III source
+00442700	_CheckStack	cod2map/flow.c	Quake III source
+00442780	_AllocStackWinding	cod2map/flow.c	Quake III source
+004427d0	_FreeStackWinding	cod2map/flow.c	Quake III source
+00442830	_RecursivePassageFlow	cod2map/flow.c	Quake III source
+00442a40	_PassageFlow	cod2map/flow.c	Quake III source
+00442b20	_PassageChopWinding	cod2map/flow.c	Quake III source
+00442d60	_AddSeperators	cod2map/flow.c	Quake III source
+00443170	_CreatePassages	cod2map/flow.c	Quake III source
+00443540	_PassageMemory	cod2map/flow.c	Quake III source
+004435d0	_SimpleFlood	cod2map/flow.c	Quake III source
+00443690	_BasePortalVis	cod2map/flow.c	Quake III source
+00443a80	_RecursiveLeafBitFlow	cod2map/flow.c	Quake III source
+00443c00	_BetterPortalVis	cod2map/flow.c	Quake III source
+00443c60	_VisChopWinding	cod2map/flow.c	Quake III source
+00443fb0	_ClipToSeperators	cod2map/flow.c	Quake III source
+00444430	_RecursiveLeafFlow	cod2map/flow.c	Quake III source
+004448c0	_PortalFlow	cod2map/flow.c	Quake III source
+00444a40	_RecursivePassagePortalFlow	cod2map/flow.c	Quake III source
+00444f10	_PassagePortalFlow	cod2map/flow.c	Quake III source
+00444ff0	_EmitMaterial	cod2map/writebsp.c	unproven
+004450b0	_RemapNodePlanes	cod2map/writebsp.c	unproven
+004451a0	_SetModelNumbers	cod2map/writebsp.c	Quake III source
+00445220	_ProcessCoronaLights	cod2map/writebsp.c	unproven
+00445360	_BeginBSPFile	cod2map/writebsp.c	Quake III source
+00445390	_RemapBrushSidePlanes	cod2map/writebsp.c	unproven
+004454f0	_EmitBrushes	cod2map/writebsp.c	Quake III source
+004456d0	_Vec3Mid	cod2map/writebsp.c	unproven
+00445710	_BeginModel	cod2map/writebsp.c	Quake III source
+00445840	_EmitPlanes	cod2map/writebsp.c	Quake III source
+004458f0	_EmitCollisionAABBs_r	cod2map/writebsp.c	unproven
+00445a20	_EmitLeaf	cod2map/writebsp.c	Quake III source
+00445b00	_EmitDrawNode_r	cod2map/writebsp.c	Quake III source
+00445c20	_EndBSPFile	cod2map/writebsp.c	Quake III source
+00445ce0	_EndModel	cod2map/writebsp.c	Quake III source
+00445d60	?FS_Initialized@@YAHXZ	src/universal/com_files.cpp	Quake III source
+00445d90	_FS_LoadStack	src/universal/com_files.cpp	Quake III source
+00445da0	?FS_UseSearchPath@@YAHPBUsearchpath_t@@@Z	src/universal/com_files.cpp	finished CoD2 target
+00445dd0	?FS_LanguageHasAssets@@YAHH@Z	src/universal/com_files.cpp	finished CoD2 target
+00445e00	_FS_HashFileName	src/universal/com_files.cpp	Quake III source
+00445e70	?FS_HandleForFile@@YAHW4FsThread@@@Z	src/universal/com_files.cpp	Quake III source
+00445f40	?FS_FileForHandle@@YAPAU_iobuf@@H@Z	src/universal/com_files.cpp	Quake III source
+00446040	?FS_filelength@@YAHH@Z	src/universal/com_files.cpp	Quake III source
+00446140	?FS_CreatePath@@YAHPAD@Z	src/universal/com_files.cpp	Quake III source
+004461b0	?FS_CopyFile@@YAXPAD0@Z	src/universal/com_files.cpp	Quake III source
+00446290	?FS_Remove@@YAXPBD@Z	src/universal/com_files.cpp	Quake III source
+004462a0	?FS_FCloseFile@@YAXH@Z	src/universal/com_files.cpp	Quake III source
+004463b0	?FS_FilenameCompare@@YAHPBD0@Z	src/universal/com_files.cpp	Quake III source
+00446430	?FS_FileCompare@@YAHPBD0@Z	src/universal/com_files.cpp	finished CoD2 target
+004465c0	?FS_ShiftedStrStr@@YAPADPBD0H@Z	src/universal/com_files.cpp	Quake III source
+00446900	_FS_Read	src/universal/com_files.cpp	Quake III source
+004469f0	?FS_Write@@YAHPBXHH@Z	src/universal/com_files.cpp	Quake III source
+00446aa0	?FS_SeekInternal@@YAHHHH@Z	src/universal/com_files.cpp	finished CoD2 target
+00446d70	?FS_ClearLoadStack@@YAXXZ	src/universal/com_files.cpp	finished CoD2 target
+00446d80	_FS_FreeFile	src/universal/com_files.cpp	Quake III source
+00446f60	?FS_FreeFileList@@YAXPAPAD@Z	src/universal/com_files.cpp	Quake III source
+00446fb0	?FS_ConvertPath@@YAXPAD@Z	src/universal/com_files.cpp	Quake III source
+00446fe0	?FS_PathCmp@@YAHPBD0@Z	src/universal/com_files.cpp	Quake III source
+00447060	?FS_SortFileList@@YAXPAPADH@Z	src/universal/com_files.cpp	Quake III source
+00447110	?FS_DisplayPath@@YAXH@Z	src/universal/com_files.cpp	finished CoD2 target
+004471e0	?FS_FullPath_f@@YAXXZ	src/universal/com_files.cpp	finished CoD2 target
+004471f0	?FS_Path_f@@YAXXZ	src/universal/com_files.cpp	Quake III source
+004472a0	?iwdsort@@YAHPBX0@Z	src/universal/com_files.cpp	finished CoD2 target
+004473d0	?FS_Shutdown@@YAXH@Z	src/universal/com_files.cpp	Quake III source
+00447520	?FS_ClearIwdReferences@@YAXXZ	src/universal/com_files.cpp	finished CoD2 target
+00447550	?FS_FTell@@YAHH@Z	src/universal/com_files.cpp	Quake III source
+00447590	?FS_Flush@@YAXH@Z	src/universal/com_files.cpp	Quake III source
+004475b0	?GetBspExtension@@YAPBDXZ	src/universal/com_files.cpp	finished CoD2 target
+004477e0	?FS_BuildOSPath@@YAXPBD00PAD@Z	src/universal/com_files.cpp	Quake III source
+00447800	?FS_FileExists@@YAHPBD@Z	src/universal/com_files.cpp	Quake III source
+00447880	?FS_Rename@@YAXPBD0@Z	src/universal/com_files.cpp	Quake III source
+00447990	?FS_FOpenFileWrite@@YAHPBD@Z	src/universal/com_files.cpp	Quake III source
+00447a50	?FS_FOpenTextFileWrite@@YAHPBD@Z	src/universal/com_files.cpp	finished CoD2 target
+00447b60	?FS_FOpenFileAppend@@YAHPBD@Z	src/universal/com_files.cpp	Quake III source
+00447c60	?FS_FilesAreLoadedGlobally@@YA_NPBD@Z	src/universal/com_files.cpp	finished CoD2 target
+00448260	?FS_FOpenFileReadStream@@YAHPBDPAHH@Z	src/universal/com_files.cpp	finished CoD2 target
+00448280	?FS_FOpenFileRead@@YAHPBDPAHH@Z	src/universal/com_files.cpp	Quake III source
+004482b0	?FS_TouchFile@@YAHPBD@Z	src/universal/com_files.cpp	finished CoD2 target
+004482f0	?FS_FindOSPathDir@@YAPBDPBD@Z	src/universal/com_files.cpp	finished CoD2 target
+004483a0	?FS_Delete@@YAHPBD@Z	src/universal/com_files.cpp	finished CoD2 target
+00448470	?FS_SetWritable@@YAHPBDH@Z	src/universal/com_files.cpp	finished CoD2 target
+00448560	?FS_Printf@@YAXHPBDZZ	src/universal/com_files.cpp	Quake III source
+004485d0	_FS_ReadFile	src/universal/com_files.cpp	Quake III source
+00448690	?FS_WriteFile@@YAHPBDPBXH@Z	src/universal/com_files.cpp	Quake III source
+00448790	?FS_GetOSPath@@YAHPBDPAD@Z	src/universal/com_files.cpp	finished CoD2 target
+004488d0	?FS_OpenFileForWrite@@YAHPBD@Z	src/universal/com_files.cpp	finished CoD2 target
+004489e0	?FS_LoadZipFile@@YAPAUiwd_t@@PADPBD@Z	src/universal/com_files.cpp	Quake III source
+00448d50	?FS_ListFilteredFiles@@YAPAHPAUsearchpath_t@@PBDPAD2HPAHH@Z	src/universal/com_files.cpp	Quake III source
+00449200	?FS_ListFilesAll@@YAPAHPBDPADHPAHH@Z	src/universal/com_files.cpp	finished CoD2 target
+00449230	?FS_ListFiles@@YAPAHPBDPAD1HPAHHH@Z	src/universal/com_files.cpp	Quake III source
+00449360	?FS_GetFileList@@YAHPBDPADH1H@Z	src/universal/com_files.cpp	Quake III source
+00449930	?FS_Startup@@YAXPBD@Z	src/universal/com_files.cpp	Quake III source
+00449df0	?FS_FindDefaultConfig@@YAPBDXZ	src/universal/com_files.cpp	finished CoD2 target
+00449eb0	?FS_DefaultConfigExists@@YA_NXZ	src/universal/com_files.cpp	finished CoD2 target
+00449ec0	_FS_InitFilesystem	src/universal/com_files.cpp	Quake III source
+00449f30	?FS_Restart@@YAXH@Z	src/universal/com_files.cpp	Quake III source
+0044a0b0	?FS_ConditionalRestart@@YAHH@Z	src/universal/com_files.cpp	Quake III source
+0044a0e0	?FS_FOpenFileByMode@@YAHPBDPAHW4fsMode_t@@@Z	src/universal/com_files.cpp	Quake III source
+0044a1b0	?FS_ListFilesNoFilter@@YAPAHPBDPADHPAHHH@Z	src/universal/com_files.cpp	finished CoD2 target
+0044a1e0	?randomf@@YAMXZ	src/universal/com_math.cpp	finished CoD2 target
+0044a200	?crandom@@YAMXZ	src/universal/com_math.cpp	Quake III source
+0044a230	_floorf	src/universal/com_math.cpp	finished CoD2 target
+0044a250	_logf	src/universal/com_math.cpp	finished CoD2 target
+0044a260	_sinf	src/universal/com_math.cpp	finished CoD2 target
+0044a270	_tanf	src/universal/com_math.cpp	finished CoD2 target
+0044a280	?GraphGetValueFromFraction@@YAMHPAY01$$CBMM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044a5d0	?floor@@YAMM@Z	src/universal/com_math.cpp	Quake III source
+0044a5f0	?log@@YAMM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044a600	?sin@@YAMM@Z	src/universal/com_math.cpp	Quake III source
+0044a610	?Q_log2@@YAHH@Z	src/universal/com_math.cpp	Quake III source
+0044a630	?tan@@YAMM@Z	src/universal/com_math.cpp	Quake III source
+0044a640	?Q_acos@@YAMM@Z	src/universal/com_math.cpp	Quake III source
+0044a690	?ClampChar@@YADH@Z	src/universal/com_math.cpp	Quake III source
+0044a6b0	?ClampShort@@YAFH@Z	src/universal/com_math.cpp	Quake III source
+0044a6d0	_VecNCompareCustomEpsilon	src/universal/com_math.cpp	Mac debug info
+0044a730	_Vec3Cross	src/universal/com_math.cpp	Mac debug info
+0044a770	_Vec3Normalize	src/universal/com_math.cpp	Mac debug info
+0044a800	?I_fclamp@@YAMMMM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044a840	_Vec2Normalize	src/universal/com_math.cpp	Mac debug info
+0044a8b0	?Vec4Normalize@@YAMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044a950	?Vec3UnpackUnitVec@@YAXHQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044a9b0	?Vec3MaxComponent@@YAMQBM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044a9f0	?Vec3Rotate@@YAXQBMQAY02$$CBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044aa90	?FastSinCos@@YAXMPAM0@Z	src/universal/com_math.cpp	finished CoD2 target
+0044aab0	?SinCos@@YAXNPAN0@Z	src/universal/com_math.cpp	finished CoD2 target
+0044aad0	?MatrixTransformVectorCols@@YAXQBMQAY02$$CBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044ab70	?Vector2Clear@@YAXQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044ab90	?Vector2Set@@YAXQAMMM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044abb0	?Vec2Length@@YAMQBM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044abd0	?vectoyaw@@YAMQBM@Z	src/universal/com_math.cpp	Quake III source
+0044ac60	?vectosignedyaw@@YAMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044ad70	?vectopitch@@YAMQBM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044ae40	?vectosignedpitch@@YAMQBM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044af00	_vectoangles	src/universal/com_math.cpp	Quake III source
+0044b030	?Vec3Mul@@YAXQBM0QAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044b060	?vectoanglessigned@@YAXQBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044b170	_AngleVectors	src/universal/com_math.cpp	Quake III source
+0044b2b0	?YawVectors@@YAXMQAM0@Z	src/universal/com_math.cpp	finished CoD2 target
+0044b320	_PerpendicularVector	src/universal/com_math.cpp	Quake III source
+0044b480	?PlaneNormalFromPoints@@YAXQBM00QAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044b520	_ProjectPointOntoLine	src/universal/com_math.cpp	finished CoD2 target
+0044b5f0	?PointToLineDistSq@@YAMQBM00@Z	src/universal/com_math.cpp	finished CoD2 target
+0044b700	?PointToBoxDistSq@@YAMQBM00@Z	src/universal/com_math.cpp	Mac debug info
+0044b7e0	?AxisClear@@YAXQAY02M@Z	src/universal/com_math.cpp	Quake III source
+0044b860	?VectorScale4@@YAXQBMMQAM@Z	src/universal/com_math.cpp	Quake III source
+0044b890	?MatrixIdentity44@@YAXQAY03M@Z	src/universal/com_math.cpp	Mac debug info
+0044b900	?MatrixSet44@@YAXQAY03MQBMQAY02$$CBMM@Z	src/universal/com_math.cpp	Mac debug info
+0044b980	?MatrixMultiply@@YAXQAY02$$CBM0QAY02M@Z	src/universal/com_math.cpp	Quake III source
+0044ba70	?Vec4LengthSq@@YAMQBM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044bab0	?MatrixMultiplyInPlace@@YAXQAY02$$CBMQAY02M@Z	src/universal/com_math.cpp	finished CoD2 target
+0044bbc0	?MatrixMultiply34@@YAXQAY03$$CBM0QAY03M@Z	src/universal/com_math.cpp	finished CoD2 target
+0044bd90	?MatrixMultiply43@@YAXQAY02$$CBM0QAY02M@Z	src/universal/com_math.cpp	Mac debug info
+0044bf60	?MatrixMultiply44@@YAXQAY03$$CBM0QAY03M@Z	src/universal/com_math.cpp	Mac debug info
+0044c200	?AxisTranspose@@YAXQAY02$$CBMQAY02M@Z	src/universal/com_math.cpp	finished CoD2 target
+0044c290	?MatrixTranspose44@@YAXQAY03$$CBMQAY03M@Z	src/universal/com_math.cpp	Mac debug info
+0044c340	?MatrixInverse@@YAXQAY02$$CBMQAY02M@Z	src/universal/com_math.cpp	Mac debug info
+0044c4e0	?ConvertQuatToMat@@YAXPBUDObjAnimMat@@QAY02M@Z	src/universal/com_math.cpp	finished CoD2 target
+0044c6e0	?MatrixInverse44@@YAXPBMPAM@Z	src/universal/com_math.cpp	Mac debug info
+0044cc60	?MatrixTransformVectorQuatTrans@@YAXPBMPBUDObjAnimMat@@PAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044cce0	?MatrixTransformVector@@YAXQBMQAY02$$CBMQAM@Z	src/universal/com_math.cpp	Quake III source
+0044cd80	?MatrixTransformVector44@@YAXQBMQAY03$$CBMQAM@Z	src/universal/com_math.cpp	Mac debug info
+0044ce60	?MatrixTransposeTransformVector@@YAXQBMQAY02$$CBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044cf00	?MatrixTransformVector43@@YAXQBMQAY02$$CBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044cfb0	?MatrixTransposeTransformVector43@@YAXQBMQAY02$$CBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d070	?MatrixTransformVector43Equals@@YAXQAMQAY02$$CBM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d0e0	?RotateVec2@@YAXQAMM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d140	?QuatMultiply@@YAXPBM0PAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d1d0	?QuatInverse@@YAXQBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d200	?QuatToAxis@@YAXQBMQAY02M@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d380	?QuatAxisLengthSq@@YAMQBM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d420	?SinSquaredDeg@@YAMM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d450	?QuatDiffAxisLengthSq@@YAMQBM0@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d4a0	?RotationToYaw@@YAMQBM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d560	?QuatFromPitch@@YAXMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d5b0	?QuatFromYaw@@YAXMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d600	?QuatFromRoll@@YAXMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d640	?QuatFromAxisAngle@@YAXMQBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d6a0	?MatrixRotationX@@YAXQAY02MM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d710	?MatrixRotationY@@YAXQAY02MM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d780	?MatrixRotationZ@@YAXQAY02MM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d7f0	?InfinitePerspectiveMatrix@@YAXQAY03MMMM@Z	src/universal/com_math.cpp	Mac debug info
+0044d900	?OrthographicMatrix@@YAXQAY03MMMM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044da70	?MatrixForViewer@@YAXQAY03MQBMQAY02$$CBM@Z	src/universal/com_math.cpp	Mac debug info
+0044dbf0	?ColorBytesFromRGB@@YAIMMM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044dc30	?ColorBytesFromRGBA@@YAIMMMM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044dc80	?Vec3NormalizeByMax@@YAMQBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044dd00	?AngleMod@@YAMM@Z	src/universal/com_math.cpp	Quake III source
+0044dd30	?LerpAngle@@YAMMMM@Z	src/universal/com_math.cpp	Quake III source
+0044dd90	?AngleSubtract@@YAMMM@Z	src/universal/com_math.cpp	Quake III source
+0044de10	?AnglesSubtract@@YAXQBM0QAM@Z	src/universal/com_math.cpp	Quake III source
+0044de50	?AngleNormalize360@@YAMM@Z	src/universal/com_math.cpp	Quake III source
+0044de80	?AngleNormalize180@@YAMM@Z	src/universal/com_math.cpp	Quake III source
+0044ded0	?AngleNormalize360Accurate@@YAMM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044df40	?AngleNormalize180Accurate@@YAMM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044dfb0	?AngleDelta@@YAMMM@Z	src/universal/com_math.cpp	Quake III source
+0044e000	?RadiusFromBounds@@YAMQBM0@Z	src/universal/com_math.cpp	Quake III source
+0044e0f0	?RadiusFromBounds2D@@YAMQBM0@Z	src/universal/com_math.cpp	finished CoD2 target
+0044e1a0	?ExpandBoundsByDelta@@YAXQAM0QBM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044e220	?ExpandBoundsToWidth@@YAXQAM0@Z	src/universal/com_math.cpp	finished CoD2 target
+0044e380	?ShrinkBoundsToHeight@@YAXQAM0@Z	src/universal/com_math.cpp	finished CoD2 target
+0044e4f0	_ClearBounds	src/universal/com_math.cpp	Quake III source
+0044e520	_ClearBounds2D	src/universal/com_math.cpp	finished CoD2 target
+0044e550	_AddPointToBounds	src/universal/com_math.cpp	Quake III source
+0044e5d0	_AddPointToBounds2D	src/universal/com_math.cpp	finished CoD2 target
+0044e630	_PointInBounds	src/universal/com_math.cpp	finished CoD2 target
+0044e760	?PointInBounds2D@@YAHQBM00@Z	src/universal/com_math.cpp	finished CoD2 target
+0044e870	_BoundsOverlap	src/universal/com_math.cpp	finished CoD2 target
+0044e8e0	?BoundsOverlap2D@@YAHQBM000@Z	src/universal/com_math.cpp	finished CoD2 target
+0044e930	_BoundsOverlapEpsilon	src/universal/com_math.cpp	finished CoD2 target
+0044e9b0	?BoundsOverlapEpsilon2D@@YAHQBM000M@Z	src/universal/com_math.cpp	finished CoD2 target
+0044ea10	_ExpandBounds	src/universal/com_math.cpp	Mac debug info
+0044ea90	?ExpandBounds2D@@YAXQBM0QAM1@Z	src/universal/com_math.cpp	finished CoD2 target
+0044eaf0	?TransformBounds@@YAXQAY02$$CBMQBM0QAY02M@Z	src/universal/com_math.cpp	finished CoD2 target
+0044ebb0	?TransformBoundsExpand@@YAXQAY02$$CBMQBM0QAY02M@Z	src/universal/com_math.cpp	finished CoD2 target
+0044ebf0	?AxisIdentity@@YAXQAY02M@Z	src/universal/com_math.cpp	finished CoD2 target
+0044ec20	_AxisCopy	src/universal/com_math.cpp	Quake III source
+0044ec60	?MatrixTranspose@@YAXQAY02$$CBMQAY02M@Z	src/universal/com_math.cpp	Mac debug info
+0044ecf0	?AxisTransformComponents@@YAXQAY02$$CBMMMMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044ed50	_AnglesToAxis	src/universal/com_math.cpp	Quake III source
+0044eda0	?YawToAxis@@YAXMQAY02M@Z	src/universal/com_math.cpp	Mac debug info
+0044ee00	_AxisToAngles	src/universal/com_math.cpp	Mac debug info
+0044ef20	?AxisToSignedAngles@@YAXQAY02$$CBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044f040	_IntersectPlanes	src/universal/com_math.cpp	finished CoD2 target
+0044f1c0	_SnapPointToIntersectingPlanes	src/universal/com_math.cpp	finished CoD2 target
+0044f410	_SnapPointToPlanes	src/universal/com_math.cpp	finished CoD2 target
+0044f960	_PlaneFromPoints	src/universal/com_math.cpp	Quake III source
+0044fa20	?ProjectPointOnPlane@@YAXQBM0QAM@Z	src/universal/com_math.cpp	Quake III source
+0044fb30	_SetPlaneSignbits	src/universal/com_math.cpp	Quake III source
+0044fb80	_BoxOnPlaneSide	src/universal/com_math.cpp	Quake III source
+0044fe10	?PointInCylinderArc@@YAHQBMM0MMMM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044ff80	?BoxDistSqrdExceeds@@YAHQBM00M@Z	src/universal/com_math.cpp	finished CoD2 target
+004500d0	_Q_round	src/universal/com_math.cpp	finished CoD2 target
+00450100	?Vec3ScaleToUnitMax@@YAMQBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+00450190	?VectorRotate@@YAXQBM0QAM@Z	src/universal/com_math.cpp	Quake III source
+00450290	?VectorRotateAroundOrigin@@YAXQBM00QAM@Z	src/universal/com_math.cpp	finished CoD2 target
+004502f0	?SphericalToCartesian@@YAXQAMMM@Z	src/universal/com_math.cpp	finished CoD2 target
+00450360	?PitchForYawOnNormal@@YAMMQBM@Z	src/universal/com_math.cpp	finished CoD2 target
+00450440	?Rand_Init@@YAXH@Z	src/universal/com_math.cpp	finished CoD2 target
+00450450	?flrand@@YAMMM@Z	src/universal/com_math.cpp	finished CoD2 target
+004504a0	?irand@@YAHHH@Z	src/universal/com_math.cpp	finished CoD2 target
+004504d0	?TransformVectorByAnimMat@@YAXPBMPBUDObjAnimMat@@PAM@Z	src/universal/com_math.cpp	finished CoD2 target
+004504e0	?AxisToQuat@@YAXQAY02$$CBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+00450710	?SinCosDegrees@@YAXMPAM0@Z	src/universal/com_math.cpp	finished CoD2 target
+00450850	_SnapFloatBits	src/universal/com_math.cpp	finished CoD2 target
+004508a0	?SnapFloatToGrid@@YAMMMM@Z	src/universal/com_math.cpp	finished CoD2 target
+00450a70	?GaussianRandom@@YAXPAM0@Z	src/universal/com_math.cpp	finished CoD2 target
+00450bb0	?PointInCircleFromUniformDeviates@@YAXMMPAM@Z	src/universal/com_math.cpp	finished CoD2 target
+00450c10	?PointOnSphereFromUniformDeviates@@YAXMMPAM@Z	src/universal/com_math.cpp	finished CoD2 target
+00450c90	?PointOnHemisphereFromUniformDeviates@@YAXMMPAM@Z	src/universal/com_math.cpp	finished CoD2 target
+00450d00	?SpiralPointsInCircle@@YAXHPAMH@Z	src/universal/com_math.cpp	finished CoD2 target
+00450e30	?SpiralPointsOnHemisphere@@YAXHPAMH@Z	src/universal/com_math.cpp	finished CoD2 target
+00450f70	?SpiralPointsOnSphere@@YAXHPAMH@Z	src/universal/com_math.cpp	finished CoD2 target
+004510d0	?LinearTrack@@YAMMMMM@Z	src/universal/com_math.cpp	finished CoD2 target
+00451140	?LinearTrackAngle@@YAMMMMM@Z	src/universal/com_math.cpp	finished CoD2 target
+00451220	?DiffTrack@@YAMMMMM@Z	src/universal/com_math.cpp	finished CoD2 target
+00451280	?DiffTrackAngle@@YAMMMMM@Z	src/universal/com_math.cpp	finished CoD2 target
+00451360	?DirToByte@@YAEQBM@Z	src/universal/com_math.cpp	Quake III source
+004513c0	?ByteToDir@@YAXHQAM@Z	src/universal/com_math.cpp	Quake III source
+00451410	_Vec3Distance	src/universal/com_math.cpp	Mac debug info
+00451460	_Vec3DistanceSq	src/universal/com_math.cpp	Mac debug info
+004514a0	?DistSqToSegment@@YAMQBM00M@Z	src/universal/com_math.cpp	finished CoD2 target
+00451580	?Vec2Distance@@YAMQBM0@Z	src/universal/com_math.cpp	finished CoD2 target
+004515c0	?Vec2DistanceSq@@YAMQBM0@Z	src/universal/com_math.cpp	finished CoD2 target
+004515f0	_Vec3MajorAxis	src/universal/com_math.cpp	Mac debug info
+004516a0	_PickProjectionAxes	src/universal/com_math.cpp	finished CoD2 target
+004517c0	_Vec3NormalizeTo	src/universal/com_math.cpp	Mac debug info
+00451860	?Vec2NormalizeTo@@YAMQBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+004518e0	?Vec3PackUnitVec@@YAHQBM@Z	src/universal/com_math.cpp	finished CoD2 target
+00451970	?RotatePointAroundVector@@YAXQAMQBM1M@Z	src/universal/com_math.cpp	Quake III source
+00451c80	?AxisFromForwardYaw@@YAXQAY02MM@Z	src/universal/com_math.cpp	finished CoD2 target
+00451d10	_MakeNormalVectors	src/universal/com_math.cpp	Quake III source
+00451db0	?MatrixInverseOrthogonal43@@YAXQAY02$$CBMQAY02M@Z	src/universal/com_math.cpp	Mac debug info
+00451e00	?PointInPolygon@@YAHPAY02$$CBMHQBM1@Z	src/universal/com_math.cpp	finished CoD2 target
+00451ee0	?Com_HashKey@@YAHPBDH@Z	src/universal/com_shared.cpp	Quake III source
+00451f30	?Com_RealTime@@YAHPAUqtime_s@@@Z	src/universal/com_shared.cpp	Quake III source
+00452030	_Com_Memset	src/universal/com_shared.cpp	Quake III source
+004520e0	?Com_Memcmp@@YAHPBX0I@Z	src/universal/com_shared.cpp	Quake III source
+00452180	?Com_Prefetch@@YAXPBXHW4e_prefetch@@@Z	src/universal/com_shared.cpp	Quake III source
+00452220	?Com_Filter@@YA_NPBD0H@Z	src/universal/com_shared.cpp	Quake III source
+00452440	?Com_FilterPath@@YA_NPBD0H@Z	src/universal/com_shared.cpp	Quake III source
+004524e0	_Com_Memcpy	src/universal/com_shared.cpp	Quake III source
+004526a0	?Dvar_SetInAutoExec@@YAX_N@Z	src/universal/dvar.cpp	finished CoD2 target
+004526b0	?Dvar_IsSystemActive@@YA_NXZ	src/universal/dvar.cpp	finished CoD2 target
+00452710	?Dvar_IsValidName@@YA_NPBD@Z	src/universal/dvar.cpp	finished CoD2 target
+004529a0	?Dvar_EnumToString@@YAPBDPBUdvar_s@@@Z	src/universal/dvar.cpp	Mac debug info
+00452f10	?Dvar_DisplayableValue@@YAPBDPBUdvar_s@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00452f80	?Dvar_DisplayableResetValue@@YAPBDPBUdvar_s@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00452ff0	?Dvar_DisplayableLatchedValue@@YAPBDPBUdvar_s@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00453460	?Dvar_ValueInDomain@@YA_NEUDvarValue@@TDvarLimits@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00453680	?Vector2Compare@@YA_NQBM0@Z	src/universal/dvar.cpp	finished CoD2 target
+00453b10	?Dvar_DomainToString@@YAPBDETDvarLimits@@PADH@Z	src/universal/dvar.cpp	finished CoD2 target
+00453b40	?Dvar_DomainToString_GetLines@@YAPBDETDvarLimits@@PADHPAH@Z	src/universal/dvar.cpp	finished CoD2 target
+00453bb0	?Dvar_PrintDomain@@YAXETDvarLimits@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00453c40	?Dvar_FindVar@@YAPAUdvar_s@@PBD@Z	src/universal/dvar.cpp	Mac debug info
+00453c90	?Vector4Compare@@YA_NQBM0@Z	src/universal/dvar.cpp	finished CoD2 target
+00453ce0	_Dvar_ClearModified	src/universal/dvar.cpp	Mac debug info
+00453d40	?Dvar_SetModified@@YAXPAUdvar_s@@@Z	src/universal/dvar.cpp	Mac debug info
+00453da0	?Dvar_UpdateEnumDomain@@YAXPBUdvar_s@@PAPBD@Z	src/universal/dvar.cpp	Mac debug info
+00453f90	?Byte4Compare@@YA_NPBE0@Z	src/universal/dvar.cpp	finished CoD2 target
+00453fb0	?Dvar_GetBool@@YA_NPBD@Z	src/universal/dvar.cpp	Mac debug info
+00454050	?Dvar_GetInt@@YAHPBD@Z	src/universal/dvar.cpp	Mac debug info
+004540f0	?Dvar_GetFloat@@YAMPBD@Z	src/universal/dvar.cpp	Mac debug info
+00454190	_Dvar_GetString	src/universal/dvar.cpp	Mac debug info
+00454230	?Dvar_GetVariantString@@YAPBDPBD@Z	src/universal/dvar.cpp	Mac debug info
+00454260	?Dvar_Shutdown@@YAXXZ	src/universal/dvar.cpp	finished CoD2 target
+004543e0	?Dvar_AddFlags@@YAXPAUdvar_s@@H@Z	src/universal/dvar.cpp	finished CoD2 target
+00454490	?Dvar_SaveDvars@@YAHPADH@Z	src/universal/dvar.cpp	finished CoD2 target
+004545f0	?Com_SaveDvarsToBuffer@@YAHPAPBDHPADH@Z	src/universal/dvar.cpp	Mac debug info
+00454a20	?Dvar_IndexStringToEnumString@@YAPBDPBUdvar_s@@PBD@Z	src/universal/dvar.cpp	finished CoD2 target
+004554d0	?Dvar_HasLatchedValue@@YA_NPBUdvar_s@@@Z	src/universal/dvar.cpp	finished CoD2 target
+004554f0	?Dvar_IsAtDefaultValue@@YA_NPBUdvar_s@@@Z	src/universal/dvar.cpp	Mac debug info
+004558c0	?Dvar_GetVec2@@YAPBMPBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00455960	?Dvar_GetVec3@@YAPBMPBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00455a00	?Dvar_GetVec4@@YAPBMPBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00455aa0	?Dvar_GetUnpackedColor@@YAXPBUdvar_s@@PAM@Z	src/universal/dvar.cpp	finished CoD2 target
+00455bc0	?Dvar_GetUnpackedColorByName@@YAXPBDPAM@Z	src/universal/dvar.cpp	finished CoD2 target
+00455ce0	?Dvar_ClearFlags@@YAXPBUdvar_s@@H@Z	src/universal/dvar.cpp	finished CoD2 target
+00455e60	?Dvar_ClearFlagsFromAll@@YAXH@Z	src/universal/dvar.cpp	finished CoD2 target
+00455fc0	?Dvar_ChangeResetValue@@YAXPAUdvar_s@@UDvarValue@@@Z	src/universal/dvar.cpp	Mac debug info
+00456490	?Dvar_MakeLatchedValueCurrent@@YAXPAUdvar_s@@@Z	src/universal/dvar.cpp	finished CoD2 target
+004564b0	?Dvar_ClearLatchedValue@@YAXPAUdvar_s@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00456b00	_Dvar_RegisterBool	src/universal/dvar.cpp	Mac debug info
+00456b30	_Dvar_RegisterInt	src/universal/dvar.cpp	Mac debug info
+00456b60	?Dvar_RegisterFloat@@YAPAUdvar_s@@PBDMMMG@Z	src/universal/dvar.cpp	Mac debug info
+00456ba0	?Dvar_RegisterVec2@@YAPAUdvar_s@@PBDMMMMG@Z	src/universal/dvar.cpp	Mac debug info
+00456be0	?Dvar_RegisterVec3@@YAPAUdvar_s@@PBDMMMMMG@Z	src/universal/dvar.cpp	Mac debug info
+00456c30	?Dvar_RegisterVec4@@YAPAUdvar_s@@PBDMMMMMMG@Z	src/universal/dvar.cpp	Mac debug info
+00456c80	_Dvar_RegisterString	src/universal/dvar.cpp	Mac debug info
+00456d90	?Dvar_RegisterEnum@@YAPAUdvar_s@@PBDPAPBDHG@Z	src/universal/dvar.cpp	Mac debug info
+00456eb0	?Dvar_RegisterColor@@YAPAUdvar_s@@PBDMMMMG@Z	src/universal/dvar.cpp	Mac debug info
+00457040	?Dvar_SetBoolFromSource@@YAXPAUdvar_s@@_NW4DvarSetSource@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00457170	?Dvar_SetIntFromSource@@YAXPAUdvar_s@@HW4DvarSetSource@@@Z	src/universal/dvar.cpp	finished CoD2 target
+004572b0	?Dvar_SetFloatFromSource@@YAXPAUdvar_s@@MW4DvarSetSource@@@Z	src/universal/dvar.cpp	finished CoD2 target
+004573f0	?Dvar_SetVec2FromSource@@YAXPAUdvar_s@@MMW4DvarSetSource@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00457540	?Dvar_SetVec3FromSource@@YAXPAUdvar_s@@MMMW4DvarSetSource@@@Z	src/universal/dvar.cpp	finished CoD2 target
+004576a0	?Dvar_SetVec4FromSource@@YAXPAUdvar_s@@MMMMW4DvarSetSource@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00457a00	?Dvar_SetColorFromSource@@YAXPAUdvar_s@@MMMMW4DvarSetSource@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00457d10	?Dvar_SetBool@@YAXPAUdvar_s@@_N@Z	src/universal/dvar.cpp	Mac debug info
+00457d30	?Dvar_SetInt@@YAXPAUdvar_s@@H@Z	src/universal/dvar.cpp	Mac debug info
+00457d50	?Dvar_SetFloat@@YAXPAUdvar_s@@M@Z	src/universal/dvar.cpp	Mac debug info
+00457d70	?Dvar_SetVec2@@YAXPAUdvar_s@@MM@Z	src/universal/dvar.cpp	Mac debug info
+00457d90	?Dvar_SetVec3@@YAXPAUdvar_s@@MMM@Z	src/universal/dvar.cpp	Mac debug info
+00457db0	?Dvar_SetVec4@@YAXPAUdvar_s@@MMMM@Z	src/universal/dvar.cpp	Mac debug info
+00457de0	?Dvar_SetString@@YAXPAUdvar_s@@PBD@Z	src/universal/dvar.cpp	Mac debug info
+00457e00	?Dvar_SetColor@@YAXPAUdvar_s@@MMMM@Z	src/universal/dvar.cpp	Mac debug info
+00457ed0	?Dvar_SetFromString@@YAXPAUdvar_s@@PBD@Z	src/universal/dvar.cpp	Mac debug info
+00457ef0	?Dvar_SetBoolByName@@YAXPBD_N@Z	src/universal/dvar.cpp	Mac debug info
+00457f40	?Dvar_SetIntByName@@YAXPBDH@Z	src/universal/dvar.cpp	Mac debug info
+00457fb0	?Dvar_SetFloatByName@@YAXPBDM@Z	src/universal/dvar.cpp	Mac debug info
+00458000	?Dvar_SetVec2ByName@@YAXPBDMM@Z	src/universal/dvar.cpp	Mac debug info
+00458060	?Dvar_SetVec3ByName@@YAXPBDMMM@Z	src/universal/dvar.cpp	Mac debug info
+004580d0	?Dvar_SetVec4ByName@@YAXPBDMMMM@Z	src/universal/dvar.cpp	Mac debug info
+00458140	_Dvar_SetStringByName	src/universal/dvar.cpp	Mac debug info
+00458180	?Dvar_SetColorByName@@YAXPBDEEEE@Z	src/universal/dvar.cpp	Mac debug info
+00458220	?Dvar_SetFromStringByNameFromSource@@YAPAUdvar_s@@PBD0W4DvarSetSource@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00458270	?Dvar_SetFromStringByName@@YAXPBD0@Z	src/universal/dvar.cpp	Mac debug info
+004582b0	?Dvar_SetCommand@@YAXPBD0@Z	src/universal/dvar.cpp	finished CoD2 target
+00458320	?Dvar_Reset@@YAXPAUdvar_s@@W4DvarSetSource@@@Z	src/universal/dvar.cpp	Mac debug info
+00458380	?Dvar_SetCheatsToReset@@YAXXZ	src/universal/dvar.cpp	finished CoD2 target
+004583b0	_Dvar_Init	src/universal/dvar.cpp	finished CoD2 target
+004583f0	?Dvar_AnyLatchedValues@@YA_NXZ	src/universal/dvar.cpp	finished CoD2 target
+00458430	?Dvar_LoadDvarsFromBuffer@@YAXPBDH@Z	src/universal/dvar.cpp	finished CoD2 target
+00458570	?Dvar_ResetDvars@@YAXHW4DvarSetSource@@@Z	src/universal/dvar.cpp	finished CoD2 target
+004585b0	?Com_LoadDvarsFromBuffer@@YAHPAPBDHPBD1@Z	src/universal/dvar.cpp	Mac debug info
+00458920	?Com_GetParseThreadInfo@@YAPAUParseThreadInfo@@XZ	src/universal/q_parse.cpp	finished CoD2 target
+00458980	_Com_BeginParseSession	src/universal/q_parse.cpp	Quake III source
+00458a60	_Com_EndParseSession	src/universal/q_parse.cpp	Quake III source
+00458a80	?Com_ResetParseSessions@@YAXXZ	src/universal/q_parse.cpp	Mac debug info
+00458a90	_Com_SetSpaceDelimited	src/universal/q_parse.cpp	Mac debug info
+00458ab0	?Com_SetKeepStringQuotes@@YAXH@Z	src/universal/q_parse.cpp	Mac debug info
+00458ad0	?Com_SetCSV@@YAXH@Z	src/universal/q_parse.cpp	Mac debug info
+00458af0	_Com_SetParseNegativeNumbers	src/universal/q_parse.cpp	finished CoD2 target
+00458b10	_Com_GetCurrentParseLine	src/universal/q_parse.cpp	Quake III source
+00458b30	?Com_SetScriptWarningPrefix@@YAXPBD@Z	src/universal/q_parse.cpp	finished CoD2 target
+00458c00	?Com_SetScriptErrorPrefix@@YAXPBD@Z	src/universal/q_parse.cpp	finished CoD2 target
+00458cd0	?Com_ScriptError@@YAXPBDZZ	src/universal/q_parse.cpp	Quake III source
+00458d80	?Com_ScriptWarning@@YAXPBDZZ	src/universal/q_parse.cpp	Quake III source
+00458e30	_Com_UngetToken	src/universal/q_parse.cpp	Quake III source
+00458e90	?Com_ParseSetMark@@YAXPAPBDPAUcom_parse_mark_t@@@Z	src/universal/q_parse.cpp	finished CoD2 target
+00458f60	?Com_ParseReturnToMark@@YAXPAPBDPAUcom_parse_mark_t@@@Z	src/universal/q_parse.cpp	finished CoD2 target
+00459080	?Com_Compress@@YAHPAD@Z	src/universal/q_parse.cpp	finished CoD2 target
+00459120	?Com_GetLastTokenPos@@YAPBDXZ	src/universal/q_parse.cpp	finished CoD2 target
+00459200	_Com_SkipRestOfLine	src/universal/q_parse.cpp	Quake III source
+00459610	_Com_Parse	src/universal/q_parse.cpp	Quake III source
+00459660	_Com_ParseOnLine	src/universal/q_parse.cpp	Quake III source
+004596c0	_Com_MatchToken	src/universal/q_parse.cpp	Quake III source
+00459780	?Com_SkipBracedSection@@YAHPAPBDH@Z	src/universal/q_parse.cpp	Quake III source
+00459820	?Com_GetArgCountOnLine@@YAHPAPBD@Z	src/universal/q_parse.cpp	finished CoD2 target
+004598b0	?Com_ParseRestOfLine@@YAPBDPAPBD@Z	src/universal/q_parse.cpp	Quake III source
+00459960	?Com_ParseFloat@@YAMPAPBD@Z	src/universal/q_parse.cpp	Quake III source
+004599b0	_Com_ParseFloatOnLine	src/universal/q_parse.cpp	finished CoD2 target
+004599d0	_Com_ParseInt	src/universal/q_parse.cpp	Quake III source
+00459a20	_Com_ParseIntOnLine	src/universal/q_parse.cpp	finished CoD2 target
+00459a40	_Com_Parse1DMatrix	src/universal/q_parse.cpp	Quake III source
+00459b30	?Com_Parse2DMatrix@@YAXPAPBDHHPAM@Z	src/universal/q_parse.cpp	Quake III source
+00459be0	?Com_Parse3DMatrix@@YAXPAPBDHHHPAM@Z	src/universal/q_parse.cpp	Quake III source
+00459ca0	_ColorIndex	src/universal/q_shared.cpp	Quake III source
+00459cc0	_Com_GetFilenameSubString	src/universal/q_shared.cpp	finished CoD2 target
+00459cf0	_COM_GetExtension	src/universal/q_shared.cpp	finished CoD2 target
+00459d70	_Com_StripExtension	src/universal/q_shared.cpp	Quake III source
+00459da0	_Com_StripFilename	src/universal/q_shared.cpp	finished CoD2 target
+00459df0	_BigShort	src/universal/q_shared.cpp	Quake III source
+00459e00	_BigLong	src/universal/q_shared.cpp	Quake III source
+00459e10	_LittleLong64	src/universal/q_shared.cpp	finished CoD2 target
+00459e30	_LittleShort	src/universal/q_shared.cpp	Quake III source
+00459e40	_LittleLong	src/universal/q_shared.cpp	Quake III source
+00459e50	_LittleFloat	src/universal/q_shared.cpp	Quake III source
+00459e60	_LittleFloatAsInt	src/universal/q_shared.cpp	finished CoD2 target
+00459e70	_UNNAMED_00459e70	src/universal/q_shared.cpp	unproven
+00459e80	_UNNAMED_00459e80	src/universal/q_shared.cpp	unproven
+00459e90	_UNNAMED_00459e90	src/universal/q_shared.cpp	unproven
+00459ea0	_UNNAMED_00459ea0	src/universal/q_shared.cpp	unproven
+00459eb0	_ShortSwap	src/universal/q_shared.cpp	Quake III source
+00459ed0	_ShortNoSwap	src/universal/q_shared.cpp	Quake III source
+00459ee0	_LongSwap	src/universal/q_shared.cpp	Quake III source
+00459f10	_LongNoSwap	src/universal/q_shared.cpp	Quake III source
+00459f20	_Long64Swap	src/universal/q_shared.cpp	Quake III source
+0045a030	_Long64NoSwap	src/universal/q_shared.cpp	Quake III source
+0045a040	_FloatReadSwap	src/universal/q_shared.cpp	finished CoD2 target
+0045a070	_FloatWriteSwap	src/universal/q_shared.cpp	finished CoD2 target
+0045a0a0	_Swap_InitBigEndian	src/universal/q_shared.cpp	finished CoD2 target
+0045a0f0	_Q_isprint	src/universal/q_shared.cpp	Quake III source
+0045a110	_I_islower	src/universal/q_shared.cpp	finished CoD2 target
+0045a130	_Q_isupper	src/universal/q_shared.cpp	Quake III source
+0045a150	_Q_isalpha	src/universal/q_shared.cpp	Quake III source
+0045a180	_Q_isdigit	src/universal/q_shared.cpp	finished CoD2 target
+0045a1a0	_Q_isalnum	src/universal/q_shared.cpp	finished CoD2 target
+0045a1d0	_Q_isforfilename	src/universal/q_shared.cpp	finished CoD2 target
+0045a210	_I_strnicmp	src/universal/q_shared.cpp	Mac debug info
+0045a270	_I_strncmp	src/universal/q_shared.cpp	Mac debug info
+0045a2b0	_I_stricmp	src/universal/q_shared.cpp	Mac debug info
+0045a360	_I_strcmp	src/universal/q_shared.cpp	Mac debug info
+0045a430	_I_stricmpwild	src/universal/q_shared.cpp	finished CoD2 target
+0045a530	_I_strlwr	src/universal/q_shared.cpp	finished CoD2 target
+0045a560	_I_strupr	src/universal/q_shared.cpp	finished CoD2 target
+0045a590	_I_DrawStrlen	src/universal/q_shared.cpp	finished CoD2 target
+0045a5d0	_Com_sprintf	src/universal/q_shared.cpp	Quake III source
+0045a600	_CanKeepStringPointer	src/universal/q_shared.cpp	finished CoD2 target
+0045a640	_va	src/universal/q_shared.cpp	Quake III source
+0045a6d0	_Com_WideToNarrow	src/universal/q_shared.cpp	finished CoD2 target
+0045a710	_Info_ValueForKey	src/universal/q_shared.cpp	Quake III source
+0045a830	_GetLeanFraction	src/universal/q_shared.cpp	finished CoD2 target
+0045a840	_Info_NextPair	src/universal/q_shared.cpp	Quake III source
+0045a8a0	_Info_RemoveKey	src/universal/q_shared.cpp	Quake III source
+0045a9d0	_Info_RemoveKey_Big	src/universal/q_shared.cpp	Quake III source
+0045ab00	_Info_Validate	src/universal/q_shared.cpp	Quake III source
+0045ab30	_Info_SetValueForKey	src/universal/q_shared.cpp	Quake III source
+0045ae00	_Info_SetValueForKey_Big	src/universal/q_shared.cpp	Quake III source
+0045b0d0	_OrientationPosToWorld	src/universal/q_shared.cpp	finished CoD2 target
+0045b180	_OrientationDirToWorld	src/universal/q_shared.cpp	finished CoD2 target
+0045b220	_OrientationPlaneToWorld	src/universal/q_shared.cpp	finished CoD2 target
+0045b2a0	_OrientationPosToLocal	src/universal/q_shared.cpp	finished CoD2 target
+0045b350	_OrientationDirToLocal	src/universal/q_shared.cpp	finished CoD2 target
+0045b3f0	_TransformPoint	src/universal/q_shared.cpp	finished CoD2 target
+0045b4c0	_OrientationPlaneToLocal	src/universal/q_shared.cpp	finished CoD2 target
+0045b540	_MatrixVecScaleAddTransform43	src/universal/q_shared.cpp	finished CoD2 target
+0045b5f0	_TransformPlane	src/universal/q_shared.cpp	finished CoD2 target
+0045b670	_OrientationPosToLocalScaled	src/universal/q_shared.cpp	finished CoD2 target
+0045b780	_OrientationPlaneToLocalScaled	src/universal/q_shared.cpp	finished CoD2 target
+0045b800	_Com_AssembleFilepath	src/universal/q_shared.cpp	finished CoD2 target
+0045ba10	_FloatReadNoSwap	src/universal/q_shared.cpp	finished CoD2 target
+0045ba20	_FloatWriteNoSwap	src/universal/q_shared.cpp	finished CoD2 target
+0045ba30	_Swap_InitLittleEndian	src/universal/q_shared.cpp	finished CoD2 target
+0045ba80	_Swap_Init	src/universal/q_shared.cpp	Quake III source
+0045bb30	_I_strncpyz	src/universal/q_shared.cpp	finished CoD2 target
+0045bc30	_I_strncat	src/universal/q_shared.cpp	finished CoD2 target
+0045bcd0	_ParseConfigStringToStruct	src/universal/q_shared.cpp	finished CoD2 target
+0045bfb0	_Com_DefaultExtension	src/universal/q_shared.cpp	Quake III source
+0045c030	?Sys_Mkdir@@YAXPBD@Z	src/universal/win_common.cpp	Quake III source
+0045c040	?Sys_Cwd@@YAPADXZ	src/universal/win_common.cpp	Quake III source
+0045c060	?Sys_DefaultCDPath@@YAPBDXZ	src/universal/win_common.cpp	Quake III source
+0045c070	?Sys_DefaultHomePath@@YAPBDXZ	src/universal/win_common.cpp	Quake III source
+0045c080	?Sys_DefaultInstallPath@@YAPADXZ	src/universal/win_common.cpp	Quake III source
+0045c0e0	?Sys_ListFilteredFiles@@YAXPBD00PAPADPAH@Z	src/universal/win_common.cpp	finished CoD2 target
+0045c2a0	?HasFileExtension@@YA_NPBD0@Z	src/universal/win_common.cpp	finished CoD2 target
+0045c2f0	?Sys_ListFiles@@YAPAPADPBD00PAHH@Z	src/universal/win_common.cpp	Quake III source
+0045c540	?Sys_FreeFileList@@YAXPAPAD@Z	src/universal/win_common.cpp	Quake III source
+0045c580	?Sys_DirectoryHasContents@@YAHPBD@Z	src/universal/win_common.cpp	finished CoD2 target
+0045c670	?Sys_InitStreamThread@@YAXXZ	src/universal/win_common.cpp	finished CoD2 target
+0045c680	?Sys_ShutdownStreamThread@@YAXXZ	src/universal/win_common.cpp	finished CoD2 target
+0045c690	?Sys_BeginStreamedFile@@YAXHH@Z	src/universal/win_common.cpp	Quake III source
+0045c6a0	?Sys_EndStreamedFile@@YAXH@Z	src/universal/win_common.cpp	Quake III source
+0045c6b0	?Sys_StreamedRead@@YAHPAXHHH@Z	src/universal/win_common.cpp	Quake III source
+0045c6d0	?Sys_StreamSeek@@YAHHHH@Z	src/universal/win_common.cpp	Quake III source
+0045c6e0	?Sys_RemoveDirTree@@YAHPBD@Z	src/universal/win_common.cpp	finished CoD2 target
+0045c860	?Sys_InitMainThread@@YAXXZ	src/universal/win_threads.cpp	finished CoD2 target
+0045c870	?Sys_IsRenderThread@@YA_NXZ	src/universal/win_threads.cpp	finished CoD2 target
+0045c880	?Sys_IsMainThread@@YA_NXZ	src/universal/win_threads.cpp	finished CoD2 target
+0045c890	?Sys_SetValue@@YAXHPAX@Z	src/universal/win_threads.cpp	finished CoD2 target
+0045c8b0	?Sys_GetValue@@YAPAXH@Z	src/universal/win_threads.cpp	finished CoD2 target
+0045c8c0	_adler32	src/zlib/adler32.c	Quake III source
+0045c9f0	_compress2	src/zlib/compress.c	finished CoD2 target
+0045caa0	_compress	src/zlib/compress.c	finished CoD2 target
+0045cac0	_deflateSetDictionary	src/zlib/deflate.c	finished CoD2 target
+0045cc50	_deflate	src/zlib/deflate.c	finished CoD2 target
+0045cee0	_deflateEnd	src/zlib/deflate.c	finished CoD2 target
+0045cfa0	_deflateCopy	src/zlib/deflate.c	finished CoD2 target
+0045dec0	_deflateReset	src/zlib/deflate.c	finished CoD2 target
+0045df40	_deflateParams	src/zlib/deflate.c	finished CoD2 target
+0045e1c0	_deflateInit2_	src/zlib/deflate.c	Quake III source
+0045e3b0	_deflateInit_	src/zlib/deflate.c	Quake III source
+0045e3e0	_inflate_blocks_reset	src/zlib/infblock.c	Quake III source
+0045e460	_inflate_blocks_new	src/zlib/infblock.c	Quake III source
+0045e500	_inflate_blocks	src/zlib/infblock.c	Quake III source
+0045f090	_inflate_blocks_free	src/zlib/infblock.c	Quake III source
+0045f120	_inflate_set_dictionary	src/zlib/infblock.c	Quake III source
+0045f160	_inflate_blocks_sync_point	src/zlib/infblock.c	Quake III source
+0045f170	_inflate_codes_new	src/zlib/infcodes.c	Quake III source
+0045f1b0	_inflate_codes	src/zlib/infcodes.c	Quake III source
+0045f8d0	_inflate_codes_free	src/zlib/infcodes.c	Quake III source
+0045f8f0	_inflate_fast	src/zlib/inffast.c	Quake III source
+0045fc90	_inflateReset	src/zlib/inflate.c	Quake III source
+0045fce0	_inflateEnd	src/zlib/inflate.c	Quake III source
+0045fd30	_inflateInit2_	src/zlib/inflate.c	Quake III source
+0045fe30	_inflateInit_	src/zlib/inflate.c	Quake III source
+0045fe50	_inflate	src/zlib/inflate.c	Quake III source
+00460250	_inflateSetDictionary	src/zlib/inflate.c	Quake III source
+004602e0	_inflateSync	src/zlib/inflate.c	Quake III source
+004603b0	_inflateSyncPoint	src/zlib/inflate.c	Quake III source
+004608d0	_inflate_trees_bits	src/zlib/inftrees.c	Quake III source
+00460980	_inflate_trees_dynamic	src/zlib/inftrees.c	Quake III source
+00460b10	_inflate_trees_fixed	src/zlib/inftrees.c	Quake III source
+00460b40	_inflate_flush	src/zlib/infutil.c	Quake III source
+00461870	__tr_tally	src/zlib/trees.c	finished CoD2 target
+00461f70	__tr_init	src/zlib/trees.c	finished CoD2 target
+004622e0	__tr_stored_block	src/zlib/trees.c	finished CoD2 target
+00462380	__tr_align	src/zlib/trees.c	finished CoD2 target
+00462580	__tr_flush_block	src/zlib/trees.c	finished CoD2 target
+00462770	_uncompress	src/zlib/uncompr.c	finished CoD2 target
+004628b0	_unzStringFileNameCompare	src/zlib/unzip.c	Quake III source
+00462910	_unzlocal_SearchCentralDir	src/zlib/unzip.c	Quake III source
+00462a40	_unzReOpen	src/zlib/unzip.c	Quake III source
+00462a90	_unzGetGlobalInfo	src/zlib/unzip.c	Quake III source
+00462e70	_unzGetCurrentFileInfo	src/zlib/unzip.c	Quake III source
+00462ea0	_unzGoToFirstFile	src/zlib/unzip.c	Quake III source
+00462ef0	_unzGoToNextFile	src/zlib/unzip.c	Quake III source
+00462f70	_unzGetCurrentFileInfoPosition	src/zlib/unzip.c	Quake III source
+00462f90	_unzSetCurrentFileInfoPosition	src/zlib/unzip.c	Quake III source
+00462fe0	_unzLocateFile	src/zlib/unzip.c	Quake III source
+004632d0	_unzReadCurrentFile	src/zlib/unzip.c	Quake III source
+00463490	_unztell	src/zlib/unzip.c	Quake III source
+004634b0	_unzeof	src/zlib/unzip.c	Quake III source
+004634e0	_unzGetLocalExtrafield	src/zlib/unzip.c	Quake III source
+00463570	_unzCloseCurrentFile	src/zlib/unzip.c	Quake III source
+004635e0	_unzGetGlobalComment	src/zlib/unzip.c	Quake III source
+00463660	_unzOpen	src/zlib/unzip.c	Quake III source
+004637e0	_unzClose	src/zlib/unzip.c	Quake III source
+00463820	_unzOpenCurrentFile	src/zlib/unzip.c	Quake III source
+00463930	_zlibVersion	src/zlib/zutil.c	Quake III source
+00463940	_zError	src/zlib/zutil.c	finished CoD2 target
+00463960	_zcalloc	src/zlib/zutil.c	Quake III source
+00463980	_zcfree	src/zlib/zutil.c	Quake III source
+004639a0	_InitFilesystem	common/initfilesystem.cpp	finished CoD2 target
+00463a00	?ShutdownFilesystem@@YAXXZ	common/initfilesystem.cpp	ours
+00401040	_AabbAllocNode	cod2map/aabbtree.cpp	finished CoD2 target
+00401110	_AabbFindBestSplitPlane	cod2map/aabbtree.cpp	finished CoD2 target
+00401890	_AabbAddedVolume	cod2map/aabbtree.cpp	finished CoD2 target
+00401900	_AabbPartitionItems	cod2map/aabbtree.cpp	finished CoD2 target
+00401e60	_AabbBuildSubtree	cod2map/aabbtree.cpp	finished CoD2 target
+00402640	?HashString@@YAHPBD@Z	src/universal/assertive.cpp	finished CoD2 target
+00402670	?MapParseError@@YAXPBD@Z	src/universal/assertive.cpp	finished CoD2 target
+00402690	?ReadMapLine@@YA_NPAU_iobuf@@PADH_N@Z	src/universal/assertive.cpp	finished CoD2 target
+004026d0	?SkipMapLines@@YA_NPADHPAU_iobuf@@H@Z	src/universal/assertive.cpp	finished CoD2 target
+00402720	?GetModuleBase@@YAPAUHINSTANCE__@@PBD@Z	src/universal/assertive.cpp	finished CoD2 target
+004027e0	?DescribeCodeAddress@@YAHPADI0@Z	src/universal/assertive.cpp	finished CoD2 target
+00402a90	?AssertNotify@@YAHHH@Z	src/universal/assertive.cpp	finished CoD2 target
+00402cc0	?ParseMapFile@@YA_NPAUStrTable@@PAU_iobuf@@H@Z	src/universal/assertive.cpp	Quake III source
+004036c0	?BuildAssertMessage@@YAXPBD0PADHH@Z	src/universal/assertive.cpp	finished CoD2 target
+00403db0	_PlaneProjectionAxes	cod2map/brush.c	unproven
+00403e00	_SignedArea2D	cod2map/brush.c	unproven
+00403e30	_ReplacePointInWinding	cod2map/brush.c	unproven
+004040d0	_AddPointToWinding	cod2map/brush.c	unproven
+00405020	_CountPointsOnSides	cod2map/brush.c	unproven
+004050b0	_CullSideFromPoints	cod2map/brush.c	unproven
+004051e0	_FindNextSoloSide	cod2map/brush.c	unproven
+00405250	_AddBevelSideForNeighbor	cod2map/brush.c	unproven
+00405400	_AddNeighborBevelsForBrushPair	cod2map/brush.c	unproven
+00405470	_BrushBoundsOverlap	cod2map/brush.c	unproven
+004054c0	_FindBrushNeighbors	cod2map/brush.c	unproven
+00405660	_ExpandPlaneForCapsule	cod2map/brush.c	unproven
+00405760	_FindPointInBuffer	cod2map/brush.c	unproven
+00405a40	_BrushToPoints	cod2map/brush.c	unproven
+00405cb0	_PointListContains	cod2map/brush.c	ours
+00405cf0	_FilterPointsOnPlane	cod2map/brush.c	unproven
+00405dc0	_GetWindingFromPoints	cod2map/brush.c	unproven
+00406090	_FilterBrushIntoTree_r	cod2map/brush.c	Quake III source
+00406230	_BrushPointsAllInsidePlanes	cod2map/brush.c	unproven
+004062e0	_FilterBrushPointsAndTestBrushes	cod2map/brush.c	unproven
+00406550	_RemoveRedundantCollisionPlanes	cod2map/brush.c	unproven
+00406fe0	_BSP_InitErrorHandler	cod2map/bsp.c	ours
+004070a0	_BSP_SetFileExtensions	cod2map/bsp.c	ours
+00407160	_BSP_ByteSwap	cod2map/bsp.c	unproven
+00407480	_ParseBSPOption	cod2map/bsp.c	unproven
+004074e0	_ProcessBSPArguments	cod2map/bsp.c	unproven
+00407b90	_LongSwap	common/bspfile.c	Quake III source
+00407bc0	_SwapLongInPlace	common/bspfile.c	ours
+00407bd0	_SwapVec3InPlace	common/bspfile.c	ours
+00407c00	_SwapBlock	common/bspfile.c	Quake III source
+00407c30	_SwapShortBlock	common/bspfile.c	finished CoD2 target
+00407ce0	_SwapDrawSurfLumpData	common/bspfile.c	finished CoD2 target
+00407e30	_SwapMaterialLumpData	common/bspfile.c	finished CoD2 target
+00407f00	_SwapTriangleLumpData	common/bspfile.c	finished CoD2 target
+00408000	_SwapOccluderLumpData	common/bspfile.c	finished CoD2 target
+00408100	_SwapCollisionPartitionLumpData	common/bspfile.c	finished CoD2 target
+004081e0	_SwapCollisionAabbLumpData	common/bspfile.c	finished CoD2 target
+00408300	_SwapLightGridEntryLumpData	common/bspfile.c	finished CoD2 target
+004083c0	_SwapShortCount	common/bspfile.c	ours
+004083f0	_SwapVisData	common/bspfile.c	finished CoD2 target
+0040c690	?qblockmalloc@@YAPAXH@Z	libs/cmdlib/cmdlib.cpp	Quake III source
+0040d5f0	_CM_HashEdge	cod2map/collision.cpp	ours
+0040dbc0	_SwapTris	cod2map/collision.cpp	unproven
+0040dc00	_CM_AssignTriToPartitionSide	cod2map/collision.cpp	unproven
+0040de30	_CM_SubdivideTriArray	cod2map/collision.cpp	unproven
+0040e210	_CM_GetAxisSortOrder	cod2map/collision.cpp	unproven
+0040e6c0	_CM_MakeParentBox	cod2map/collision.cpp	unproven
+0040e710	_CM_PartitionMaterialDiff	cod2map/collision.cpp	unproven
+0040e760	_CM_NewCollideBox	cod2map/collision.cpp	unproven
+0040ec00	_CM_EmitCollisionTris	cod2map/collision.cpp	unproven
+0040ed30	_CM_EmitCollisionBorders	cod2map/collision.cpp	unproven
+0040f110	_CollisionAddVertex	cod2map/collision.cpp	unproven
+0040f1c0	_CollisionEdgeIsConvex	cod2map/collision.cpp	unproven
+0040f2a0	_CollisionAddEdge	cod2map/collision.cpp	unproven
+0040f510	_CollisionAddTriangle	cod2map/collision.cpp	unproven
+0040f8a0	_CollisionAddMeshTris	cod2map/collision.cpp	unproven
+0040f8f0	_CollisionAddSurfaces	cod2map/collision.cpp	unproven
+0040fa60	_CollisionComputePartitionBounds	cod2map/collision.cpp	unproven
+0040fac0	_CollisionPartitionTris	cod2map/collision.cpp	unproven
+0040fd20	?MakeCollisionVec@@YAXPBM0000PAM@Z	common/collvec.cpp	finished CoD2 target
+0040ff00	?Z_MallocFailed@@YAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
+0040ff70	?Z_MallocRaw@@YAPAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
+004102a0	?Hunk_FindDataForFileInternal@@YAPAXHPBDH@Z	src/universal/com_memory.cpp	finished CoD2 target
+00410590	?Hunk_ClearDataFor@@YAXPAPAUfileData_s@@PAE1@Z	src/universal/com_memory.cpp	finished CoD2 target
+004106a0	?DB_EnumXAssetsFor@@YAXPAUfileData_s@@HP6AXTXAssetHeader@@PAX@Z2@Z	src/universal/com_memory.cpp	finished CoD2 target
+00411c40	_AllocBspFace	cod2map/facebsp.c	Quake III source
+00411c90	_FaceScore	cod2map/facebsp.c	unproven
+00411f40	_ClassifyWindingAgainstPlane	cod2map/facebsp.c	unproven
+00412040	_CheckPlaneAgainstAllWindings	cod2map/facebsp.c	unproven
+00412080	_SelectSplitPlane_DirectEval	cod2map/facebsp.c	unproven
+00412190	_SelectSplitPlane_EvaluateAxes	cod2map/facebsp.c	unproven
+00412880	_SelectSplitPlane_Optimized	cod2map/facebsp.c	unproven
+00413690	_FreeBlockRemove	cod2map/lightmaps.c	unproven
+004136d0	_MergeFreeBlocks	cod2map/lightmaps.c	unproven
+00413830	_SplitFreeBlock	cod2map/lightmaps.c	unproven
+00413970	_FindFreeBlock	cod2map/lightmaps.c	unproven
+00413be0	_AllocNewLightmap	cod2map/lightmaps.c	unproven
+00414100	_AllocateAndBakeGroupLightmap	cod2map/lightmaps.c	unproven
+00414390	_CollectTerrainVertsInBounds	cod2map/lightmaps.c	unproven
+00414420	_CollectNormalVertsInBounds	cod2map/lightmaps.c	unproven
+00414460	_CollectVertsInBounds	cod2map/lightmaps.c	unproven
+00414490	_CheckVertexPairCompatibility	cod2map/lightmaps.c	unproven
+004147a0	_TestSurfacesTouch	cod2map/lightmaps.c	unproven
+004148f0	_SurfaceSmoothAngle	cod2map/lightmaps.c	ours
+00414930	_TestTouchingAgainstGroupList	cod2map/lightmaps.c	unproven
+004149f0	_TestTouchingAcrossGroup	cod2map/lightmaps.c	unproven
+00414a40	_ComputeSurfaceLightmapBounds	cod2map/lightmaps.c	unproven
+00414b20	_AddNewLightmapGroup	cod2map/lightmaps.c	text in the exe
+00414b80	_AbsorbLightmapGroup	cod2map/lightmaps.c	unproven
+00414c20	_TryMergeSurfaceGroups	cod2map/lightmaps.c	unproven
+00414d30	_BuildLightmapGroups	cod2map/lightmaps.c	unproven
+00414e20	_ValidateLightmapGroups	cod2map/lightmaps.c	unproven
+00414ef0	_CompareLightmapSurfaces	cod2map/lightmaps.c	ours
+00414f10	_MergeSortLightmapSurfaces	cod2map/lightmaps.c	unproven
+00415980	_LoadPrefab	cod2map/map.c	unproven
+00415d40	_SnapVector	cod2map/map.c	Quake III source
+00415f80	_BestSideMaterialForNormal	cod2map/map.c	unproven
+00416600	_FinishBrush	cod2map/map.c	Quake III source
+004167e0	_ParseBrushSideTexture	cod2map/map.c	unproven
+00416940	_ParseRawBrush	cod2map/map.c	Quake III source
+00416b70	_ParseBrush	cod2map/map.c	Quake III source
+00416e20	_ParseMapEntity	cod2map/map.c	Quake III source
+00417690	_LoadCollisionMap	cod2map/map.c	unproven
+0041a4f0	_AllocOrUseStack	cod2map/patch.c	unproven
+0041a510	_FreeIfNotStack	cod2map/patch.c	unproven
+0041a5a0	_ExpandPatchBounds	cod2map/patch.c	unproven
+0041a660	_CenterPatchLightmapCoords	cod2map/patch.c	unproven
+0041aa90	_ParsePatchVertex	cod2map/patch.c	unproven
+0041af00	_FindSharedVertex	cod2map/patch.c	unproven
+0041afe0	_EmitTriangle	cod2map/patch.c	unproven
+0041b0c0	_MeshToTriangles	cod2map/patch.c	unproven
+0041b3a0	_SubdivideTerrain	cod2map/patch.c	unproven
+0041f870	_IsExcludedEntity	cod2map/portals.c	unproven
+0041fb00	_PortalWarning	cod2map/portals.c	unproven
+0041fc10	_SnapNormal	cod2map/portals.c	unproven
+00420200	_AssignPortalBrushSides	cod2map/portals.c	ours
+004209a0	_AddOccluderEdge	cod2map/portals.c	ours
+00421200	_CellPortalPlaneForLeaf	cod2map/portals.c	ours
+00421850	_PortalizeNode	cod2map/portals.c	unproven
+00421900	_WriteBrushFace	cod2map/portals.c	unproven
+00421970	_WritePortalBrush	cod2map/portals.c	unproven
+00421b60	_WritePortalMap	cod2map/portals.c	ours
+00422c70	_ShadowAABB_Unlink	cod2map/shadows.cpp	unproven
+00422d00	_ShadowAABB_Insert	cod2map/shadows.cpp	unproven
+00422e80	_GetMaterialShadowCategory	cod2map/shadows.cpp	unproven
+00422fb0	_PlaneFromPointsReversed	cod2map/shadows.cpp	unproven
+00422fd0	_ComputeShadowAABBBounds	cod2map/shadows.cpp	unproven
+00423820	_ComputeShadowTriBounds	cod2map/shadows.cpp	unproven
+00423ff0	_FindEnclosingAabb	cod2map/shadows.cpp	ours
+00424020	_NestShadowAabbs	cod2map/shadows.cpp	unproven
+004240c0	_BuildNestedShadowAabbs	cod2map/shadows.cpp	ours
+00424100	_AabbListContainsTri	cod2map/shadows.cpp	ours
+00424310	_EmitSharedShadowIndices_Siblings	cod2map/shadows.cpp	unproven
+00424340	_EmitShadowAabb	cod2map/shadows.cpp	unproven
+00424430	_EmitShadowAabbTree_r	cod2map/shadows.cpp	unproven
+004244b0	_EmitShadowAabbTree	cod2map/shadows.cpp	ours
+00424570	_FreeShadowGlob	cod2map/shadows.cpp	ours
+004246f0	_ShadowVertHash	cod2map/shadows.cpp	unproven
+00424770	_FindOrAddShadowVert	cod2map/shadows.cpp	unproven
+00425260	_TestTriFacingLight	cod2map/shadows.cpp	unproven
+004252c0	_ClassifyShadowTriSoup	cod2map/shadows.cpp	unproven
+00425470	_CollectShadowTris	cod2map/shadows.cpp	unproven
+00425510	_BuildShadowCluster	cod2map/shadows.cpp	unproven
+00425940	_SM_ClassifyWinding	cod2map/shadows_midpoint.cpp	ours
+00425b50	_SM_BoundsOverlapZ	cod2map/shadows_midpoint.cpp	unproven
+00425c20	_SM_FreeOccluderWindings	cod2map/shadows_midpoint.cpp	ours
+00425cf0	_SM_GetProjectedBounds	cod2map/shadows_midpoint.cpp	ours
+00425d80	_ShadowMid_ComputeEdgePlane	cod2map/shadows_midpoint.cpp	unproven
+00425e00	_ShadowMid_ComputeCornerVertex	cod2map/shadows_midpoint.cpp	unproven
+00426150	_ShadowMid_IsPointInsideTriangle2D	cod2map/shadows_midpoint.cpp	unproven
+00426250	_ShadowMid_ComputeNotchArea	cod2map/shadows_midpoint.cpp	unproven
+004264f0	_ShadowMid_FindBestNotch	cod2map/shadows_midpoint.cpp	unproven
+004265f0	_ShadowMid_WindingFromAuxData	cod2map/shadows_midpoint.cpp	unproven
+00426b60	_ShadowMid_EmitTriCallback	cod2map/shadows_midpoint.cpp	unproven
+00427280	_ShadowMid_TryMergeConcavePair	cod2map/shadows_midpoint.cpp	unproven
+00427480	_ShadowMid_TryMergeNotchPair	cod2map/shadows_midpoint.cpp	unproven
+00427680	_SM_BuildLightAxis	cod2map/shadows_midpoint.cpp	ours
+00427a10	_SM_ProjectPoint	cod2map/shadows_midpoint.cpp	unproven
+00427b70	_SM_ProjectTriRecord	cod2map/shadows_midpoint.cpp	unproven
+00427d70	_SM_CreateFragment	cod2map/shadows_midpoint.cpp	unproven
+00427f20	_SM_LightDirForPoint	cod2map/shadows_midpoint.cpp	ours
+00427f70	_SM_ComputeSidePlane	cod2map/shadows_midpoint.cpp	unproven
+00428040	_SM_RayPlaneIntersect	cod2map/shadows_midpoint.cpp	unproven
+00428570	_SM_ProjectCasterTri	cod2map/shadows_midpoint.cpp	ours
+004285b0	_SM_InitOccluder	cod2map/shadows_midpoint.cpp	unproven
+004288d0	_SM_FindOccluders_r	cod2map/shadows_midpoint.cpp	unproven
+00428ad0	_SM_FindOccluders	cod2map/shadows_midpoint.cpp	unproven
+00428b00	_SM_FindOccludersFlipped	cod2map/shadows_midpoint.cpp	unproven
+00428f30	_SM_FlattenSurfToWinding	cod2map/shadows_midpoint.cpp	unproven
+00429020	_SM_RestoreSurfFromWinding	cod2map/shadows_midpoint.cpp	unproven
+004290f0	_SM_FlattenFragments	cod2map/shadows_midpoint.cpp	ours
+00429110	_SM_RestoreFragments	cod2map/shadows_midpoint.cpp	ours
+0042a1c0	_MulAdd	src/universal/tangentspace.cpp	finished CoD2 target
+0042a310	_TangentSpaceCalcTBForTriangleFromSources	src/universal/tangentspace.cpp	finished CoD2 target
+0042a3b0	_TangentSpaceAccumulate	src/universal/tangentspace.cpp	finished CoD2 target
+0042a3e0	_TangentSpaceAngleBetweenVectors	src/universal/tangentspace.cpp	finished CoD2 target
+0042a440	_TangentSpaceCalcTriangleAngles	src/universal/tangentspace.cpp	finished CoD2 target
+0042bf80	_GetTrisCellCount	cod2map/tris.cpp	unproven
+0042c570	_TriSurfPlanesMatch	cod2map/tris.cpp	unproven
+0042c5c0	_TriSurfPlanesMatchScaled	cod2map/tris.cpp	unproven
+0042c690	_CoalesceChainLength	cod2map/tris.cpp	unproven
+0042c6a0	_CoalesceChainGroupable	cod2map/tris.cpp	unproven
+0042ca10	_EmitTriSurface	cod2map/tris.cpp	unproven
+0042cde0	_EmitTriSurfaceForDrawSurf	cod2map/tris.cpp	unproven
+0042d0b0	_LUDecompose	cod2map/tris.cpp	finished CoD2 target
+0042d460	_LUSolve	cod2map/tris.cpp	finished CoD2 target
+0042d620	_LinearMapping_Refine	cod2map/tris.cpp	finished CoD2 target
+0042d690	_SolveTextureVector	cod2map/tris.cpp	unproven
+0042d710	_DeriveTextureVectors	cod2map/tris.cpp	text in the exe
+0042da50	_PickBestTriangle	cod2map/tris.cpp	unproven
+0042dcc0	_SurfacesCoplanar	cod2map/tris.cpp	unproven
+0042dd90	_TexVecsMatch	cod2map/tris.cpp	unproven
+0042de10	_TexVecsMatchOnWindings	cod2map/tris.cpp	ours
+0042de90	_TrisCheckLightmapCellMatch	cod2map/tris.cpp	unproven
+0042e1c0	_TrisGenerateVerticesFromWinding	cod2map/tris.cpp	unproven
+0042e400	_MergeMapEntries	cod2map/tris.cpp	unproven
+0042e430	_CountCoalesceProps	cod2map/tris.cpp	unproven
+0042e450	_Tris_BuildVertexMergeMap	cod2map/tris.cpp	unproven
+0042e470	_TrisSnapNearbyVertices	cod2map/tris.cpp	unproven
+0042ec30	_Tris_GridTreeInit	cod2map/tris.cpp	ours
+0042ec40	_Tris_GridTreeShutdown	cod2map/tris.cpp	ours
+0042ec50	_SmoothVertexNormalsForGroup	cod2map/tris.cpp	unproven
+0042f1a0	_SortTriVertIndices	cod2map/tris.cpp	unproven
+0042f2d0	_SortedTrisShareEdge	cod2map/tris.cpp	unproven
+0042fd10	_GroupAndMergeTriSubgroups	cod2map/tris.cpp	unproven
+0042fe80	_CopyVertexToDrawVert	cod2map/tris.cpp	unproven
+0042fed0	_CanMergeVerts	cod2map/tris.cpp	unproven
+00430010	_EmitDrawVert	cod2map/tris.cpp	unproven
+004300c0	_MatchVertWithUVOffset	cod2map/tris.cpp	unproven
+004301f0	_CheckTriangleUVCompatibility	cod2map/tris.cpp	unproven
+00430300	_FindTriangleNeighbors	cod2map/tris.cpp	unproven
+00430630	_StitchTriangleUVs	cod2map/tris.cpp	unproven
+004306d0	_CenterTextureCoordinates	cod2map/tris.cpp	unproven
+004309f0	_MergeDuplicateVerts	cod2map/tris.cpp	text in the exe
+00430b70	_Tris_FinishGroupVerts	cod2map/tris.cpp	ours
+00430bc0	_TriEdgesShareVerts	cod2map/tris.cpp	unproven
+00430cf0	_Tris_RenumberTriGroup	cod2map/tris.cpp	ours
+00430d10	_CountTriGroups	cod2map/tris.cpp	unproven
+00431130	_ClassifyTriVertsByAxis	cod2map/tris.cpp	unproven
+00431310	_Tris_MapSplitVert	cod2map/tris.cpp	ours
+00431370	_SplitTrisByClassification	cod2map/tris.cpp	unproven
+00431990	_EmitTriSoupRecord	cod2map/tris.cpp	unproven
+004323e0	_Tris_AddNoDrawShadowTris	cod2map/tris.cpp	unproven
+004327e0	_Tris_BuildMaterialRemapTable	cod2map/tris.cpp	unproven
+00432840	_Tris_CopyVertexToDrawVerts	cod2map/tris.cpp	unproven
+00432b40	_Tris_ReorderAddSurfaceVerts	cod2map/tris.cpp	unproven
+00432c90	_Tris_ReorderAndOptimizeVerts	cod2map/tris.cpp	unproven
+00433240	_Tris_ReorderTriSurfaces	cod2map/tris.cpp	unproven
+004333c0	_Tris_FindNextEntity	cod2map/tris.cpp	unproven
+00433720	_TryMergeWindingPair	cod2map/tris.cpp	unproven
+00433f90	_EmitTriangleRecord	cod2map/tris.cpp	unproven
+00434960	_EmitTriSurfForProps	cod2map/tris.cpp	unproven
+00434c00	_Tris_EmitWindingAsDrawSurf	cod2map/tris.cpp	unproven
+00435290	_Tris_FindIndexedMeshWindings	cod2map/tris.cpp	unproven
+00435430	_Tris_FindBrushWindings	cod2map/tris.cpp	unproven
+00435690	_Tris_FindWindings	cod2map/tris.cpp	unproven
+00436120	_TriangulateEntity	cod2map/tris.cpp	unproven
+00436460	_CoalesceSurfSide	cod2map/tris_coalesce.cpp	unproven
+004366b0	_CoalesceChainMatchesArray	cod2map/tris_coalesce.cpp	unproven
+004367f0	_CoalescePropsHash	cod2map/tris_coalesce.cpp	ours
+00436820	_InitBspLeafNode	cod2map/tris_coalesce.cpp	unproven
+00436920	_CoalesceFreeTree	cod2map/tris_coalesce.cpp	ours
+00436940	_InsertCoalescedSurf	cod2map/tris_coalesce.cpp	unproven
+00436990	_ValidateVisGroupList	cod2map/tris_coalesce.cpp	unproven
+00436a80	_FindOrCreateCoalescedSurfProps	cod2map/tris_coalesce.cpp	unproven
+00436d10	_BuildBspSplitNode	cod2map/tris_coalesce.cpp	unproven
+00436fe0	_SurfsAreMergeable	cod2map/tris_coalesce.cpp	unproven
+00437140	_ClipSurfToWinding	cod2map/tris_coalesce.cpp	unproven
+00437380	_MergeCoplanarSurfs	cod2map/tris_coalesce.cpp	unproven
+00437820	_GridTree_ChildIndex	cod2map/tris_gridtree.cpp	unproven
+00437880	_GridTree_ClassifyNode	cod2map/tris_gridtree.cpp	unproven
+004382c0	_GetOrAddMergeVertex	cod2map/tris_mergeconcave.cpp	unproven
+00438750	_RemoveOverlappingWindings	cod2map/tris_mergeconcave.cpp	unproven
+00438c00	_MergeConcave_FindMergeGroup	cod2map/tris_mergeconcave.cpp	unproven
+00439370	_AnyWindingHasCrossingEdge	cod2map/tris_mergeconcave.cpp	unproven
+004393b0	_FindWindingDiagonal	cod2map/tris_mergeconcave.cpp	unproven
+00439570	_WindingCopyArc	cod2map/tris_mergeconcave.cpp	unproven
+004396a0	_AllocWindingForArc	cod2map/tris_mergeconcave.cpp	unproven
+00439710	_IsEdgeConcave	cod2map/tris_mergeconcave.cpp	unproven
+00439940	_MergeWindingsAtBridge	cod2map/tris_mergeconcave.cpp	unproven
+00439d50	_FindBestBridgeEdge	cod2map/tris_mergeconcave.cpp	unproven
+0043a0f0	_InsertHole	cod2map/tris_mergeconcave.cpp	unproven
+0043a540	_FindHoles	cod2map/tris_mergeconcave.cpp	unproven
+0043aa60	_IsValidHole	cod2map/tris_mergeconcave.cpp	unproven
+0043b0a0	_BuildIndexList	cod2map/tris_mergeconcave.cpp	unproven
+0043b230	_InitVertMap	cod2map/tris_mergeconcave.cpp	unproven
+0043b390	_CanRemoveVert	cod2map/tris_mergeconcave.cpp	unproven
+0043b410	_CollapseCollinearVerts	cod2map/tris_mergeconcave.cpp	unproven
+0043c000	_HashVertCell	cod2map/tris_mergeverts.cpp	ours
+0043c020	_VertAtIndex	cod2map/tris_mergeverts.cpp	ours
+0043c030	_NextVert	cod2map/tris_mergeverts.cpp	ours
+0043c050	_FindLoopLength	cod2map/tris_mergeverts.cpp	unproven
+0043c0f0	_FindLoops	cod2map/tris_mergeverts.cpp	unproven
+0043c330	_LoopMatches	cod2map/tris_mergeverts.cpp	unproven
+0043cd40	_RemoveDuplicateLoops	cod2map/tris_mergeverts.cpp	unproven
+0043ce90	_TessSplitPointCompare	cod2map/tris_tesselate.cpp	unproven
+0043cf30	_PointOutsideSide	cod2map/tris_tesselate.cpp	unproven
+0043cf70	_PointBehindSide	cod2map/tris_tesselate.cpp	unproven
+0043d0e0	_PointOutsideTriangle	cod2map/tris_tesselate.cpp	unproven
+0043d150	_TrisCheckBothEdges	cod2map/tris_tesselate.cpp	unproven
+0043d190	_TrisVerticesCoincident2D	cod2map/tris_tesselate.cpp	unproven
+0043d220	_TrisLargestAngleCosine	cod2map/tris_tesselate.cpp	unproven
+0043d2c0	_TrisSetupTrianglePlanes	cod2map/tris_tesselate.cpp	unproven
+0043d3e0	_TesselateCheckEarValidity	cod2map/tris_tesselate.cpp	unproven
+0043d7e0	_TesselateNoopCallback	cod2map/tris_tesselate.cpp	unproven
+0043dc40	_TesselateFindSplitCandidates	cod2map/tris_tesselate.cpp	unproven
+0043de70	_TesselateRemoveDegenerateEdges	cod2map/tris_tesselate.cpp	unproven
+0043e0a0	_TesselateEdgesIntersect	cod2map/tris_tesselate.cpp	unproven
+0043e2d0	_TesselateFixIntersections	cod2map/tris_tesselate.cpp	unproven
+0043e570	_TesselateRemoveVertex	cod2map/tris_tesselate.cpp	unproven
+0043eb70	_TJunc_ClearHashes	cod2map/tris_tjunc.cpp	ours
+0043ebe0	_TJuncResetPoints	cod2map/tris_tjunc.cpp	unproven
+0043ec10	_TjuncClampNode	cod2map/tris_tjunc.cpp	unproven
+0043efb0	_TJunc_MergePoint	cod2map/tris_tjunc.cpp	ours
+0043f060	_TJunc_InsertPoint	cod2map/tris_tjunc.cpp	unproven
+0043f170	_TJunc_ClassifyAndInsertEdge	cod2map/tris_tjunc.cpp	unproven
+0043f220	_TJunc_HashLookup	cod2map/tris_tjunc.cpp	unproven
+0043f2f0	_TJunc_DirectionToHashKey	cod2map/tris_tjunc.cpp	unproven
+0043f4c0	_TJunc_DistToEdgeLine	cod2map/tris_tjunc.cpp	unproven
+0043f5d0	_TJunc_FindBestInBucket	cod2map/tris_tjunc.cpp	unproven
+0043f620	_TJunc_FindEdgeLineByHash	cod2map/tris_tjunc.cpp	unproven
+0043f6e0	_TJunc_FindEdgeLineBrute	cod2map/tris_tjunc.cpp	unproven
+0043f740	_TJunc_FindMatchingEdgeLine	cod2map/tris_tjunc.cpp	unproven
+0043f790	_TJunc_FindEdgeLineByIndex	cod2map/tris_tjunc.cpp	unproven
+0043f7e0	_TJunc_FindEdge	cod2map/tris_tjunc.cpp	unproven
+0043f8b0	_TJunc_ClassifyEdgeAxis	cod2map/tris_tjunc.cpp	unproven
+0043f970	_TJunc_AddEdge	cod2map/tris_tjunc.cpp	unproven
+0043f9e0	_TJunc_ProcessWinding	cod2map/tris_tjunc.cpp	unproven
+0043fc30	_TJunc_ProcessSurfaceList	cod2map/tris_tjunc.cpp	unproven
+004402f0	_RemoveDegenerateEdges	cod2map/tris_tjunc.cpp	unproven
+00440570	_TjuncOctreeProcess	cod2map/tris_tjunc.cpp	unproven
+00440d50	_CountActivePortals	cod2map/vis.c	Quake III source
+00445d70	?FS_CheckFileSystemStarted@@YAXXZ	src/universal/com_files.cpp	finished CoD2 target
+00446100	?FS_ReplaceSeparators@@YAXPAD@Z	src/universal/com_files.cpp	Quake III source
+00446340	?FS_GetHandleAndOpenFile@@YAHPBD00W4FsThread@@@Z	src/universal/com_files.cpp	finished CoD2 target
+00446630	?FS_IsBackupSubStr@@YA_NPBD@Z	src/universal/com_files.cpp	finished CoD2 target
+00446650	?FS_IsPathSepChar@@YAHD@Z	src/universal/com_files.cpp	finished CoD2 target
+00446670	?FS_SanitizeFilename@@YA_NPBDPADH@Z	src/universal/com_files.cpp	finished CoD2 target
+00446e00	?FS_ReturnPath@@YAHPBDPADPAH@Z	src/universal/com_files.cpp	Quake III source
+00446e60	?FS_AddFileToList@@YAHPBDPAPADH@Z	src/universal/com_files.cpp	Quake III source
+00446eb0	?FS_IsGameDirAllowed@@YA_NHPBD@Z	src/universal/com_files.cpp	finished CoD2 target
+00447200	?IwdFileLanguage@@YAPBDPBD@Z	src/universal/com_files.cpp	finished CoD2 target
+00447340	?FS_AddSearchPath@@YAXPAUsearchpath_t@@@Z	src/universal/com_files.cpp	finished CoD2 target
+00447370	?FS_ShutdownSearchPaths@@YAXPAUsearchpath_t@@@Z	src/universal/com_files.cpp	finished CoD2 target
+00447420	?FS_RegisterDvars@@YA_NXZ	src/universal/com_files.cpp	finished CoD2 target
+00447630	?FS_BuildOSPath_Internal@@YAXPBD00PADW4FsThread@@@Z	src/universal/com_files.cpp	finished CoD2 target
+00447d10	?FS_FOpenFileRead_Internal@@YAHPAHPBDHW4FsThread@@@Z	src/universal/com_files.cpp	finished CoD2 target
+00449440	?FS_AddIwdFilesForGameDirectory@@YAXPBD0@Z	src/universal/com_files.cpp	finished CoD2 target
+004496e0	?FS_AddGameDirectoryInternal@@YAXPBD0HH@Z	src/universal/com_files.cpp	finished CoD2 target
+00449900	?FS_AddGameDirectory@@YAXPBD0@Z	src/universal/com_files.cpp	Quake III source
+00451fa0	?_copyDWord@@YAXPAIII@Z	src/universal/com_shared.cpp	Quake III source
+004521c0	?Com_StringContains@@YAPBDPBD0P6AH00@Z@Z	src/universal/com_shared.cpp	Quake III source
+004526c0	?generateHashValue@@YAHPBD@Z	src/universal/dvar.cpp	Quake III source
+00452760	?Dvar_AllocVector@@YAPAMH@Z	src/universal/dvar.cpp	finished CoD2 target
+00452820	?Dvar_AllocVectors@@YAXPAUdvar_s@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00452850	?Dvar_FreeVectors@@YAXPAUdvar_s@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00452860	?Dvar_AllocNameString@@YAPBDPBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00452870	?Dvar_FreeNameString@@YAXPBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00452880	?Dvar_FreeInternString@@YAXPBD@Z	src/universal/dvar.cpp	finished CoD2 target
+004528b0	?Dvar_FreeCurrentString@@YAXPAUdvar_s@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00452900	?Dvar_FreeLatchedString@@YAXPAUdvar_s@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00452950	?Dvar_FreeResetString@@YAXPAUdvar_s@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00452b40	?Dvar_ValueToString@@YAPBDPBUdvar_s@@UDvarValue@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00452e00	?Dvar_StringToBool@@YA_NPBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00452e60	?Dvar_StringToInt@@YAHPBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00452ec0	?Dvar_StringToFloat@@YAMPBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00453060	?Dvar_ClampVectorToDomain@@YAXPAMHMM@Z	src/universal/dvar.cpp	finished CoD2 target
+004530a0	?Dvar_VectorInDomain@@YA_NPBMHMM@Z	src/universal/dvar.cpp	finished CoD2 target
+004530e0	?Dvar_ClampValueToDomain@@YA?AUDvarValue@@EU1@U1@TDvarLimits@@@Z	src/universal/dvar.cpp	finished CoD2 target
+004536b0	?Dvar_VectorDomainToString@@YAXHTDvarLimits@@PADH@Z	src/universal/dvar.cpp	finished CoD2 target
+00453750	?Dvar_DomainToString_Internal@@YAPBDETDvarLimits@@PADHPAH@Z	src/universal/dvar.cpp	finished CoD2 target
+00453c00	?Dvar_FindMalleableVar@@YAPAUdvar_s@@PBD@Z	src/universal/dvar.cpp	finished CoD2 target
+004543b0	?Dvar_UpdateRegistration@@YAXPAUdvar_s@@PBDEGUDvarValue@@TDvarLimits@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00454720	?Dvar_InternString@@YAPBDPBD@Z	src/universal/dvar.cpp	finished CoD2 target
+004547e0	?Dvar_SetCurrentStringValue@@YAXPAUdvar_s@@PBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00454890	?Dvar_SetLatchedStringValue@@YAXPAUdvar_s@@PBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00454940	?Dvar_SetResetStringValue@@YAXPAUdvar_s@@PBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00454c60	?Dvar_StringToVec2@@YAPAMPBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00454cf0	?Dvar_StringToVec3@@YAPAMPBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00454d80	?Dvar_StringToVec4@@YAPAMPBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00454e20	?Dvar_StringToEnum@@YAHPBTDvarLimits@@PBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00454f50	?Dvar_StringToColor@@YAXPBDPAE@Z	src/universal/dvar.cpp	finished CoD2 target
+00455110	?Dvar_StringToValue@@YA?AUDvarValue@@ETDvarLimits@@PBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00455270	?Dvar_ValuesEqual@@YA_NEUDvarValue@@0@Z	src/universal/dvar.cpp	finished CoD2 target
+00455430	?Dvar_SetLatchedValue@@YAXPAUdvar_s@@UDvarValue@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00455510	?Dvar_SetVariant@@YAXPAUdvar_s@@UDvarValue@@W4DvarSetSource@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00455c10	?Dvar_PerformUnregistration@@YAXPAUdvar_s@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00455ee0	?Dvar_UpdateResetValue@@YAXPAUdvar_s@@UDvarValue@@@Z	src/universal/dvar.cpp	finished CoD2 target
+004560c0	?Dvar_UpdateValue@@YAXPAUdvar_s@@UDvarValue@@@Z	src/universal/dvar.cpp	finished CoD2 target
+004561b0	?Dvar_MakeExplicitType@@YAXPAUdvar_s@@PBDEGUDvarValue@@TDvarLimits@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00456360	?Dvar_GetReinterpretedResetValue@@YA?AUDvarValue@@PAUdvar_s@@U1@EGTDvarLimits@@@Z	src/universal/dvar.cpp	finished CoD2 target
+004563a0	?Dvar_ReinterpretDvar@@YAXPAUdvar_s@@PBDEGUDvarValue@@TDvarLimits@@@Z	src/universal/dvar.cpp	finished CoD2 target
+004564e0	?Dvar_Reregister@@YAXPAUdvar_s@@PBDEGUDvarValue@@TDvarLimits@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00456800	?Dvar_RegisterNew@@YAPAUdvar_s@@PBDEGUDvarValue@@TDvarLimits@@@Z	src/universal/dvar.cpp	finished CoD2 target
+004569e0	?Dvar_RegisterVariant@@YAPAUdvar_s@@PBDEGUDvarValue@@TDvarLimits@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00457820	?Dvar_SetStringFromSource@@YAXPAUdvar_s@@PBDW4DvarSetSource@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00457e30	?Dvar_SetFromStringFromSource@@YAXPAUdvar_s@@PBDW4DvarSetSource@@@Z	src/universal/dvar.cpp	finished CoD2 target
+00458930	?Com_InitParseInfo@@YAXPAUparseInfo_t@@@Z	src/universal/q_parse.cpp	finished CoD2 target
+00459030	?SkipWhitespace@@YAPBDPBDPAH@Z	src/universal/q_parse.cpp	Quake III source
+00459130	?Com_ParseCSV@@YAPADPAPBDH@Z	src/universal/q_parse.cpp	finished CoD2 target
+00459250	?Com_ParseExt@@YAPADPAPBDH@Z	src/universal/q_parse.cpp	Quake III source
+0045cbb0	_putShortMSB	src/zlib/deflate.c	finished CoD2 target
+0045cbe0	_flush_pending	src/zlib/deflate.c	finished CoD2 target
+0045d150	_read_buf	src/zlib/deflate.c	finished CoD2 target
+0045d1c0	_lm_init	src/zlib/deflate.c	finished CoD2 target
+0045d250	_longest_match	src/zlib/deflate.c	finished CoD2 target
+0045d3c0	_fill_window	src/zlib/deflate.c	finished CoD2 target
+0045d550	_deflate_stored	src/zlib/deflate.c	finished CoD2 target
+0045d760	_deflate_fast	src/zlib/deflate.c	finished CoD2 target
+0045dad0	_deflate_slow	src/zlib/deflate.c	finished CoD2 target
+004603e0	_huft_build	src/zlib/inftrees.c	Quake III source
+00460c80	_tr_static_init	src/zlib/trees.c	finished CoD2 target
+00460c90	_init_block	src/zlib/trees.c	finished CoD2 target
+00460d00	_pqdownheap	src/zlib/trees.c	finished CoD2 target
+00460dd0	_gen_bitlen	src/zlib/trees.c	finished CoD2 target
+00461010	_scan_tree	src/zlib/trees.c	finished CoD2 target
+004610f0	_send_tree	src/zlib/trees.c	finished CoD2 target
+00461600	_send_all_trees	src/zlib/trees.c	finished CoD2 target
+00461920	_compress_block	src/zlib/trees.c	finished CoD2 target
+00461d40	_set_data_type	src/zlib/trees.c	finished CoD2 target
+00461dd0	_bi_reverse	src/zlib/trees.c	finished CoD2 target
+00461df0	_bi_flush	src/zlib/trees.c	finished CoD2 target
+00461e70	_bi_windup	src/zlib/trees.c	finished CoD2 target
+00461ee0	_copy_block	src/zlib/trees.c	finished CoD2 target
+00461fe0	_gen_codes	src/zlib/trees.c	finished CoD2 target
+00462070	_build_tree	src/zlib/trees.c	finished CoD2 target
+00462270	_build_bl_tree	src/zlib/trees.c	finished CoD2 target
+00462810	_unzlocal_getShort	src/zlib/unzip.c	Quake III source
+00462840	_unzlocal_getLong	src/zlib/unzip.c	Quake III source
+00462870	_strcmpcasenosensitive_internal	src/zlib/unzip.c	Quake III source
+00462ac0	_unzlocal_DosDateToTmuDate	src/zlib/unzip.c	Quake III source
+00462b10	_unzlocal_GetCurrentFileInfoInternal	src/zlib/unzip.c	Quake III source
+00463130	_unzlocal_CheckCurrentFileCoherencyHeader	src/zlib/unzip.c	Quake III source
+00478a50	$L56602	src/universal/assertive.cpp	finished CoD2 target
+00478a5b	__ehhandler$?InternString@@YAPADPAUStrTable@@PBD@Z	src/universal/assertive.cpp	finished CoD2 target
