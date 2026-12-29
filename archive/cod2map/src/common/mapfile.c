@@ -1,5 +1,5 @@
 /*
-mapfile.cpp: map file parsing shared by the tools
+mapfile.c: map file parsing shared by the tools
 */
 
 #include "cod2map.h"

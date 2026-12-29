@@ -11,7 +11,7 @@
 dvar_t *sortedDvars;
 int dvar_modifiedFlags;
 int dvarCount;
-int dvarCountUnused; // not referenced in retail, original name unknown
+int marker_dvar;
 dvar_t *dvar_cheats;
 dvar_t dvarPool[MAX_DVARS];
 

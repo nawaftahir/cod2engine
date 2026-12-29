@@ -7,7 +7,7 @@ void PerpendicularVector( vec3_t dst, const vec3_t src );
 const vec2_t vec2_origin = { 0, 0 };
 const vec3_t vec3_origin = { 0, 0, 0 };
 const vec4_t vec4_origin = { 0, 0, 0, 0 };
-int com_math_unused; // not referenced in retail, original name unknown
+int marker_com_math;
 vec3_t bytedirs[] =
 {
 	{ -0.52573103,  0.0,  0.85065103 },
@@ -2927,13 +2927,13 @@ void ExpandBounds2D( const vec2_t addedmins, const vec2_t addedmaxs, vec2_t mins
 
 /*
 ==============
-TransformBounds
+GetRotatedBounds
 
 Axis-aligned bounds of a box after rotating by axis and moving to origin;
 the sign bit of each axis entry picks the min or max corner.
 ==============
 */
-void TransformBounds( const vec3_t bounds[2], const vec3_t origin, const vec3_t axis[3], vec3_t out[2] )
+void GetRotatedBounds( const vec3_t bounds[2], const vec3_t origin, const vec3_t axis[3], vec3_t out[2] )
 {
 	int i;
 	int offset;
@@ -2966,7 +2966,7 @@ void TransformBoundsExpand( const vec3_t bounds[2], const vec3_t origin, const v
 {
 	vec3_t transformed[2];
 
-	TransformBounds(bounds, origin, axis, transformed);
+	GetRotatedBounds(bounds, origin, axis, transformed);
 	ExpandBounds(transformed[0], transformed[1], out[0], out[1]);
 }
 

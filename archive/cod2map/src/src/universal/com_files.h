@@ -175,7 +175,7 @@ EXTERN_C int FS_Read(void *buffer, int len, fileHandle_t h);
 EXTERN_C int FS_ReadFile(const char* qpath, void** buffer);
 EXTERN_C void FS_FreeFile(void* buffer);
 fileHandle_t FS_FOpenFileWrite(const char *filename);
-int FS_OpenFileForWrite(const char *filename);
+int FS_OpenFileOverwrite(const char *filename);
 fileHandle_t FS_FOpenTextFileWrite(const char* filename);
 fileHandle_t FS_FOpenFileAppend(const char *filename);
 int FS_FOpenFileByMode(const char *qpath, fileHandle_t *f, fsMode_t mode);

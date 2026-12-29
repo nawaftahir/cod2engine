@@ -23,7 +23,7 @@ Dependencies
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
-#include <stdbool.h>
+#include "../src/universal/com_bool.h"
 #ifdef __cplusplus
 /* unused here, original name unknown */
 inline int I_abs(const int x)
@@ -156,16 +156,22 @@ __declspec(dllimport) void __stdcall DebugBreak(void); /* C++ gets it from asser
 #include <direct.h>
 #include <sys/stat.h>
 #include <fcntl.h>
-#include <stdbool.h>
-#include <stdint.h>
+typedef signed char int8_t;
+typedef short int16_t;
+typedef int int32_t;
+typedef __int64 int64_t;
+typedef unsigned char uint8_t;
+typedef unsigned short uint16_t;
+typedef unsigned int uint32_t;
+typedef unsigned __int64 uint64_t;
+typedef int intptr_t;
+typedef unsigned int uintptr_t;
 #include <float.h>
 #include <limits.h>
 #include <time.h>
-#include <corecrt_stdio_config.h>
 
 #if defined(_MSC_VER) && _MSC_VER < 1400
 /* MSVC 7.1 CRT has no printf option bits; it already prints the old way */
-static unsigned int _CRT_INTERNAL_LOCAL_PRINTF_OPTIONS;
 #endif
 
 #include "zlib.h"
@@ -202,6 +208,9 @@ typedef vec_t vec3_t[3];
 typedef vec_t vec4_t[4];
 
 typedef unsigned char byte;
+typedef int fileHandle_t;
+typedef int clipHandle_t;
+typedef vec_t vec5_t[5];
 typedef int qboolean;
 #define qtrue  1
 #define qfalse 0
@@ -2085,7 +2094,7 @@ float SnapFloatBits(float f, int tolerance, int bits);
 float Vec3Distance(const vec3_t v1, const vec3_t v2);
 float Vec3DistanceSq(const vec3_t v1, const vec3_t v2);
 int Vec3MajorAxis(const float *dir);
-void PickProjectionAxes(const vec3_t normal, int *i, int *j);
+void Vec3ProjectionCoords(const vec3_t normal, int *i, int *j);
 #ifndef __cplusplus
 vec_t Vec3NormalizeTo(const vec3_t v, vec3_t out);
 #endif
@@ -2144,8 +2153,8 @@ void Info_RemoveKey_Big(const char *s, const char *key);
 #ifndef __cplusplus
 #endif
 void TransformPoint(const orientation_t *orFirst, const orientation_t *orSecond, orientation_t *out);
-void MatrixVecScaleAddTransform43(const orientation_t *orient, float scale, const float *pos, float *out);
-void TransformPlane(const orientation_t *orient, float scale, const float *plane, float *out);
+void ScaledOrientationPosToWorldPos(const orientation_t *orient, float scale, const float *pos, float *out);
+void ScaledOrientationPlaneToWorldPlane(const orientation_t *orient, float scale, const float *plane, float *out);
 void I_strncpyz(char *dest, const char *src, int destsize);
 void I_strncat(char *dest, int size, const char *src);
 

@@ -1379,14 +1379,14 @@ int DObjGetSurfaceCount(const DObj_s *obj, const char *lods)
 	return count;
 }
 
-void *DObjGetModelSurface(const DObj *obj, int modelIndex, int surfIndex, int lod)
+void *DObjGetSurface(const DObj *obj, int modelIndex, int surfIndex, int lod)
 {
 #line 1511
 	assert(lod >= 0);
 	return ((void **)obj->models[modelIndex]->lodInfo[lod].surfs->surf)[surfIndex];
 }
 
-const char *DObjGetModelSurfaceName(const DObj *obj, int modelIndex, int subMatIndex, int lod)
+const char *DObjGetSurfaceName(const DObj *obj, int modelIndex, int subMatIndex, int lod)
 {
 	unsigned short name;
 
@@ -1403,7 +1403,7 @@ const char *DObjGetModelSurfaceName(const DObj *obj, int modelIndex, int subMatI
 	return "DEFAULT";
 }
 
-int DObjGetSurfaceList(const DObj *obj, DObjSurfRef *list, unsigned int *surfPartBits, const char *lods)
+int DObjGetSurfaces(const DObj *obj, DObjSurfRef *list, unsigned int *surfPartBits, const char *lods)
 {
 	int numModels;
 	int surfIndex;

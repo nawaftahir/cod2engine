@@ -9,7 +9,7 @@ static const char *punctuation[] =
 };
 
 static ParseThreadInfo g_parse = { { { "", 1, false, true, false, false, true, false, "", "", 1, NULL } } };
-int q_parse_unused; // not referenced in retail, original name unknown
+int marker_q_parse;
 ParseThreadInfo *Com_GetParseThreadInfo()
 {
 	return &g_parse;
@@ -125,7 +125,7 @@ int Com_GetCurrentParseLine( void )
 	return pi->lines;
 }
 
-void Com_SetScriptWarningPrefix( const char *prefix )
+void Com_SetScriptErrorPrefix( const char *prefix )
 {
 	parseInfo_t *pi;
 	ParseThreadInfo *parse;
@@ -138,7 +138,7 @@ void Com_SetScriptWarningPrefix( const char *prefix )
 	pi->errorPrefix = prefix;
 }
 
-void Com_SetScriptErrorPrefix( const char *prefix )
+void Com_SetScriptWarningPrefix( const char *prefix )
 {
 	parseInfo_t *pi;
 	ParseThreadInfo *parse;

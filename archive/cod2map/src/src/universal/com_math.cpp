@@ -6,7 +6,7 @@
 const vec2_t vec2_origin = { 0, 0 };
 const vec3_t vec3_origin = { 0, 0, 0 };
 const vec4_t vec4_origin = { 0, 0, 0, 0 };
-int com_math_unused; // not referenced in retail, original name unknown
+int marker_com_math;
 vec3_t bytedirs[] =
 {
 	{ -0.52573103,  0.0,  0.85065103 },
@@ -310,7 +310,7 @@ void SpiralPointsInCircle( int count, float *points, int stride )
 	}
 }
 
-void SpiralPointsOnHemisphere( int count, float *points, int stride )
+void UniformPointsOnHemisphere( int count, float *points, int stride )
 {
 	int i;
 	float spiralSin;
@@ -670,7 +670,7 @@ float Vec3DistanceSq( const vec3_t v1, const vec3_t v2 )
 
 
 
-float DistSqToSegment( const vec3_t p, const vec3_t start, const vec3_t dir, float length )
+float Vec3DistanceSqToSegment( const vec3_t p, const vec3_t start, const vec3_t dir, float length )
 {
 	vec3_t diff;
 	vec3_t closest;
@@ -744,12 +744,12 @@ extern "C" int Vec3MajorAxis( const float *dir )
 
 /*
 ==============
-PickProjectionAxes
+Vec3ProjectionCoords
 
 Picks the two axes of the plane most facing normal, wound to keep its facing.
 ==============
 */
-void PickProjectionAxes( const vec3_t normal, int *i, int *j )
+void Vec3ProjectionCoords( const vec3_t normal, int *i, int *j )
 {
 	vec3_t sq;
 
@@ -927,7 +927,7 @@ vec_t Vec2NormalizeTo( const vec2_t v, vec2_t out )
 Vec3UnpackUnitVec
 ==============
 */
-int Vec3PackUnitVec( const vec3_t v )
+int Vec3PackNormalized( const vec3_t v )
 {
 	int x;
 	int y;
@@ -1080,10 +1080,10 @@ void RotatePointAroundVector( vec3_t dst, const vec3_t dir, const vec3_t point, 
 
 /*
 ==============
-AxisFromForwardYaw
+RotateAroundDirection
 ==============
 */
-void AxisFromForwardYaw( vec3_t axis[3], float yaw )
+void RotateAroundDirection( vec3_t axis[3], float yaw )
 {
 	PerpendicularVector( axis[0], axis[1] );
 
@@ -1235,10 +1235,10 @@ void vectoangles( const vec3_t value1, vec3_t angles )
 
 /*
 ==============
-vectoanglessigned
+vectosignedangles
 ==============
 */
-void vectoanglessigned( const vec3_t value1, vec3_t angles )
+void vectosignedangles( const vec3_t value1, vec3_t angles )
 {
 	float forward;
 	float yaw, pitch;
@@ -1570,12 +1570,12 @@ void MatrixMultiply( const float in1[3][3], const float in2[3][3], float out[3][
 
 /*
 ==============
-MatrixMultiplyInPlace
+MatrixMultiplyEquals
 
 inout = in1 * inout
 ==============
 */
-void MatrixMultiplyInPlace( const float in1[3][3], float inout[3][3] )
+void MatrixMultiplyEquals( const float in1[3][3], float inout[3][3] )
 {
 	float temp[2][3];
 
@@ -1679,7 +1679,7 @@ void MatrixMultiply44( const float in1[4][4], const float in2[4][4], float out[4
 	out[3][3] = in1[3][0] * in2[0][3] + in1[3][1] * in2[1][3] + in1[3][2] * in2[2][3] + in1[3][3] * in2[3][3];
 }
 
-void AxisTranspose( const vec3_t in[3], vec3_t out[3] )
+void MatrixTranspose( const vec3_t in[3], vec3_t out[3] )
 {
 #line 1682
 	assert(in != out);
@@ -1759,7 +1759,7 @@ void MatrixInverseOrthogonal43( const float in[4][3], float out[4][3] )
 {
 	vec3_t origin;
 
-	AxisTranspose(in, out);
+	MatrixTranspose(in, out);
 	VectorSubtract(vec3_origin, in[3], origin);
 	MatrixTransformVector(origin, out, out[3]);
 }
@@ -1936,7 +1936,7 @@ void MatrixTransposeTransformVector43( const vec3_t in1, const float in2[4][3], 
 	out[2] = in2[2][0] * temp[0] + in2[2][1] * temp[1] + in2[2][2] * temp[2];
 }
 
-void MatrixTranspose( const float in[3][3], float out[3][3] );
+void AxisTranspose( const float in[3][3], float out[3][3] );
 
 
 
@@ -1980,7 +1980,7 @@ void MatrixTransformVector43Equals( vec3_t inout, const float in2[4][3] )
 QuatMultiply
 ==============
 */
-void RotateVec2( vec2_t v, float degrees )
+void VectorAngleMultiply( vec2_t v, float degrees )
 {
 	float c;
 	float s;
@@ -2062,12 +2062,12 @@ void QuatToAxis( const vec4_t quat, vec3_t axis[3] )
 
 /*
 ==============
-QuatAxisLengthSq
+QuatEigenTrace
 
 Fraction of a quaternion's squared length held by its axis part.
 ==============
 */
-float QuatAxisLengthSq( const vec4_t q )
+float QuatEigenTrace( const vec4_t q )
 {
 	float x;
 	float y;
@@ -2091,7 +2091,7 @@ float QuatAxisLengthSq( const vec4_t q )
 	return 0;
 }
 
-float SinSquaredDeg( float angle )
+float AngleEigenTrace( float angle )
 {
 	double s = (float)sin(angle * (float)RADINDEG);
 	return s * s;
@@ -2109,7 +2109,7 @@ float QuatDiffAxisLengthSq( const vec4_t a, const vec4_t b )
 
 	QuatInverse(b, inv);
 	QuatMultiply(a, inv, diff);
-	return QuatAxisLengthSq(diff);
+	return QuatEigenTrace(diff);
 }
 
 float RotationToYaw( const vec2_t rot )
@@ -2126,7 +2126,7 @@ float RotationToYaw( const vec2_t rot )
 	return (float)atan2(rot[0] * rot[1] * r, 1.0f - zz * r) * (180.0f / 3.141592741012573f);
 }
 
-void QuatFromPitch( float angle, vec4_t quat )
+void PitchToQuat( float angle, vec4_t quat )
 {
 	angle *= 0.008726646259971648f;
 	quat[0] = 0;
@@ -2142,7 +2142,7 @@ void QuatFromYaw( float angle, vec4_t quat )
 	FastSinCos(angle, &quat[2], &quat[3]);
 }
 
-void QuatFromRoll( float angle, vec4_t quat )
+void RollToQuat( float angle, vec4_t quat )
 {
 	angle *= 0.008726646259971648f;
 	quat[1] = 0;
@@ -2150,7 +2150,7 @@ void QuatFromRoll( float angle, vec4_t quat )
 	FastSinCos(angle, &quat[0], &quat[3]);
 }
 
-void QuatFromAxisAngle( float angle, const vec3_t axis, vec4_t quat )
+void AngleAxisToQuat( float angle, const vec3_t axis, vec4_t quat )
 {
 	float s;
 
@@ -2275,10 +2275,10 @@ void MatrixForViewer( float mtx[4][4], const vec3_t origin, const vec3_t axis[3]
 
 /*
 ==============
-ColorBytesFromRGB
+ColorBytes3
 ==============
 */
-unsigned int ColorBytesFromRGB( float r, float g, float b )
+unsigned int ColorBytes3( float r, float g, float b )
 {
 	unsigned char c[4];
 
@@ -2292,10 +2292,10 @@ unsigned int ColorBytesFromRGB( float r, float g, float b )
 
 /*
 ==============
-ColorBytesFromRGBA
+ColorBytes4
 ==============
 */
-unsigned int ColorBytesFromRGBA( float r, float g, float b, float a )
+unsigned int ColorBytes4( float r, float g, float b, float a )
 {
 	unsigned char c[4];
 
@@ -2309,10 +2309,10 @@ unsigned int ColorBytesFromRGBA( float r, float g, float b, float a )
 
 /*
 ==============
-Vec3NormalizeByMax
+NormalizeColor
 ==============
 */
-float Vec3NormalizeByMax( const vec3_t v, vec3_t out )
+float NormalizeColor( const vec3_t v, vec3_t out )
 {
 	float max;
 
@@ -2541,12 +2541,12 @@ float RadiusFromBounds2D( const vec2_t mins, const vec2_t maxs )
 
 /*
 ==============
-ExpandBoundsByDelta
+ExtendBounds
 
 Grows the bounds along a signed delta.
 ==============
 */
-void ExpandBoundsByDelta( vec3_t mins, vec3_t maxs, const vec3_t delta )
+void ExtendBounds( vec3_t mins, vec3_t maxs, const vec3_t delta )
 {
 	if ( delta[0] > 0 )
 		maxs[0] += delta[0];
@@ -2922,13 +2922,13 @@ void ExpandBounds2D( const vec2_t addedmins, const vec2_t addedmaxs, vec2_t mins
 
 /*
 ==============
-TransformBounds
+GetRotatedBounds
 
 Axis-aligned bounds of a box after rotating by axis and moving to origin;
 the sign bit of each axis entry picks the min or max corner.
 ==============
 */
-void TransformBounds( const vec3_t bounds[2], const vec3_t origin, const vec3_t axis[3], vec3_t out[2] )
+void GetRotatedBounds( const vec3_t bounds[2], const vec3_t origin, const vec3_t axis[3], vec3_t out[2] )
 {
 	int i;
 	int offset;
@@ -2954,14 +2954,14 @@ void TransformBounds( const vec3_t bounds[2], const vec3_t origin, const vec3_t 
 
 /*
 ==============
-TransformBoundsExpand
+ExpandRotatedBounds
 ==============
 */
-void TransformBoundsExpand( const vec3_t bounds[2], const vec3_t origin, const vec3_t axis[3], vec3_t out[2] )
+void ExpandRotatedBounds( const vec3_t bounds[2], const vec3_t origin, const vec3_t axis[3], vec3_t out[2] )
 {
 	vec3_t transformed[2];
 
-	TransformBounds(bounds, origin, axis, transformed);
+	GetRotatedBounds(bounds, origin, axis, transformed);
 	ExpandBounds(transformed[0], transformed[1], out[0], out[1]);
 }
 
@@ -2997,7 +2997,7 @@ void AxisCopy( const vec3_t in[3], vec3_t out[3] )
 
 
 
-void MatrixTranspose( const float in[3][3], float out[3][3] )
+void AxisTranspose( const float in[3][3], float out[3][3] )
 {
 #line 2904
 	assert(in != out);
@@ -3014,12 +3014,12 @@ void MatrixTranspose( const float in[3][3], float out[3][3] )
 #line 1605
 /*
 ==============
-AxisTransformComponents
+AxisTransformVector
 
 x * axis[0] + y * axis[1] + z * axis[2]
 ==============
 */
-void AxisTransformComponents( const vec3_t axis[3], float x, float y, float z, vec3_t out )
+void AxisTransformVector( const vec3_t axis[3], float x, float y, float z, vec3_t out )
 {
 	out[0] = x * axis[0][0] + y * axis[1][0] + z * axis[2][0];
 	out[1] = x * axis[0][1] + y * axis[1][1] + z * axis[2][1];
@@ -3093,7 +3093,7 @@ void AxisToSignedAngles( const vec3_t axis[3], vec3_t angles )
 	float temp;
 	float pitch;
 
-	vectoanglessigned(axis[0], angles);
+	vectosignedangles(axis[0], angles);
 	VectorCopy(axis[1], right);
 
 	a = ((-angles[YAW]) * 0.017453292519943295f);
@@ -3292,12 +3292,12 @@ void SnapPointToPlanes( const vec4_t *planes, int planeCount, vec3_t xyz, float 
 
 /*
 ==============
-PointInPolygon
+WindingContainsCoplanarPoint
 
 True when point lies inside the convex polygon, tested in its dominant plane.
 ==============
 */
-int PointInPolygon( const vec3_t *verts, int vertCount, const vec3_t normal, const vec3_t point )
+int WindingContainsCoplanarPoint( const vec3_t *verts, int vertCount, const vec3_t normal, const vec3_t point )
 {
 	int i;
 	int j;
@@ -3307,7 +3307,7 @@ int PointInPolygon( const vec3_t *verts, int vertCount, const vec3_t normal, con
 	vec2_t delta;
 	float dot;
 
-	PickProjectionAxes(normal, &i, &j);
+	Vec3ProjectionCoords(normal, &i, &j);
 	prev = vertCount - 1;
 
 	for ( k = 0; k < vertCount; k++ )
@@ -3641,7 +3641,7 @@ Lerror:
 }
 #pragma warning( default: 4035 )
 
-int PointInCylinderArc( const vec3_t pos, float radius, const vec3_t arcOrigin, float thickness, float minYaw, float maxYaw, float halfHeight )
+int IsPosInsideArc( const vec3_t pos, float radius, const vec3_t arcOrigin, float thickness, float minYaw, float maxYaw, float halfHeight )
 {
 	vec3_t delta;
 	float dist;
@@ -3774,7 +3774,7 @@ float Vec3ScaleToUnitMax( const vec3_t v, vec3_t out )
 	return max;
 }
 
-void VectorRotate( const vec3_t vIn, const vec3_t vRotation, vec3_t out )
+void VectorRotateAngles( const vec3_t vIn, const vec3_t vRotation, vec3_t out )
 {
 	vec3_t vWork;
 	vec3_t va;
@@ -3810,13 +3810,13 @@ void VectorRotate( const vec3_t vIn, const vec3_t vRotation, vec3_t out )
 	VectorCopy(vWork, out);
 }
 
-void VectorRotateAroundOrigin( const vec3_t point, const vec3_t angles, const vec3_t origin, vec3_t out )
+void VectorRotateAnglesAroundPoint( const vec3_t point, const vec3_t angles, const vec3_t origin, vec3_t out )
 {
 	vec3_t delta;
 	vec3_t rotated;
 
 	VectorSubtract(point, origin, delta);
-	VectorRotate(delta, angles, rotated);
+	VectorRotateAngles(delta, angles, rotated);
 	VectorAdd(rotated, origin, out);
 }
 
@@ -3835,7 +3835,7 @@ void SphericalToCartesian( vec3_t out, float radius, float angle )
 }
 
 
-void VectorRotate( const vec3_t vIn, const vec3_t vRotation, vec3_t out );
+void VectorRotateAngles( const vec3_t vIn, const vec3_t vRotation, vec3_t out );
 
 /*
 ==============
@@ -3909,10 +3909,10 @@ void TransformVectorByAnimMat( const float *in, const DObjAnimMat *mat, float *o
 
 /*
 ==============
-AxisToQuat
+ConvertMatToQuat
 ==============
 */
-void AxisToQuat( const vec3_t mat[3], vec4_t out )
+void ConvertMatToQuat( const vec3_t mat[3], vec4_t out )
 {
 	vec4_t test[4];
 	int i;

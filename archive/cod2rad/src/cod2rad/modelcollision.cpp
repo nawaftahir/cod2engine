@@ -75,7 +75,7 @@ struct ModelCellNode_t
 extern "C" int AabbBuildTree(AabbTreeBuilder_t *builder);
 qboolean CM_TraceBox(TraceExtents *extents, const vec3_t mins, const vec3_t maxs, float fraction);
 #define radAssertVa(cond, flag, fmt, a1) RAD_ASSERT(cond, flag, va("%s\n\t" fmt, #cond, a1))
-void TransformBounds(const float bounds[2][3], const float origin[3], const float axis[3][3], float out[2][3]);
+void GetRotatedBounds(const float bounds[2][3], const float origin[3], const float axis[3][3], float out[2][3]);
 bool FUN_00409d10(const float *plane, const float *vecs, const float *start, const float *end, float *u, float *v);
 bool FUN_004099c0(const MskMaterial_t *mskMtl, const float *st);
 RadModelDef_t *ModelCollision_BuildModelDef(XModel *xmodel);
@@ -317,18 +317,18 @@ RadModelDef_t *ModelCollision_BuildModelDef(XModel *xmodel)
 
 	memset( lods, 0, sizeof( lods ) );
 
-	surfCount = DObjGetSurfaceList( &obj, (DObjSurfRef *)surfs, (unsigned int *)partBits, lods );
+	surfCount = DObjGetSurfaces( &obj, (DObjSurfRef *)surfs, (unsigned int *)partBits, lods );
 	DObjGetMatrixArray( &obj, partBits, skelMats );
 
 	for ( i = 0; i < surfCount; i++ )
 	{
-		const char *name = DObjGetModelSurfaceName( &obj, surfs[i].modelIndex, surfs[i].surfIndex, lods[surfs[i].modelIndex] );
+		const char *name = DObjGetSurfaceName( &obj, surfs[i].modelIndex, surfs[i].surfIndex, lods[surfs[i].modelIndex] );
 		ModelMtlFlags_t *mtl = (ModelMtlFlags_t *)LoadMaterial( name );
 
 		mtls[i] = (MskMaterial_t *)mtl;
 
 		if ( ( mtl->surfaceFlags & 0x2003 ) && !( mtl->contentFlags & 0x40000 ) )
-			triCount += XSurfaceGetNumTris( (XSurface *)DObjGetModelSurface( &obj, surfs[i].modelIndex, surfs[i].surfIndex, lods[surfs[i].modelIndex] ) );
+			triCount += XSurfaceGetNumTris( (XSurface *)DObjGetSurface( &obj, surfs[i].modelIndex, surfs[i].surfIndex, lods[surfs[i].modelIndex] ) );
 		else
 			mtls[i] = NULL;
 	}
@@ -356,7 +356,7 @@ RadModelDef_t *ModelCollision_BuildModelDef(XModel *xmodel)
 		if ( !mtl )
 			continue;
 
-		surf = (XSurface *)DObjGetModelSurface( &obj, surfs[i].modelIndex, surfs[i].surfIndex, lods[surfs[i].modelIndex] );
+		surf = (XSurface *)DObjGetSurface( &obj, surfs[i].modelIndex, surfs[i].surfIndex, lods[surfs[i].modelIndex] );
 
 		XSurfaceGetTris( surf, indices, 0 );
 		XSurfaceGetVerts( surf, skelMats, xyz[0], texCoords[0], NULL );
@@ -413,7 +413,7 @@ void ModelCollision_AddStaticModel(XModel *xmodel, const float *scale, const ori
 	VectorScale( orient->axis[1], scale[1], localAxis[1] );
 	VectorScale( orient->axis[2], scale[2], localAxis[2] );
 
-	TransformBounds( &def->tree->mins, orient->origin, localAxis, absBounds );
+	GetRotatedBounds( &def->tree->mins, orient->origin, localAxis, absBounds );
 
 	outCenter[0] = ( absBounds[1][0] + absBounds[0][0] ) * 0.5f;
 	outCenter[1] = ( absBounds[1][1] + absBounds[0][1] ) * 0.5f;

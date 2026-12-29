@@ -14,7 +14,6 @@ struct _RTL_CRITICAL_SECTION crit;
 int   threaded;
 int   dispatch;
 static int enter;
-int   UNNAMED_151be34[2] = { 0 }; /* not referenced in retail, original name unknown */
 int   oldf;
 int   pacifier;
 int   workcount;

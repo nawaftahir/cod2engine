@@ -35,12 +35,12 @@ void Material_ByteSwap(char *info)
   mat->sortedIndex  = LittleShort(mat->sortedIndex);
   mat->locale       = LittleLong(mat->locale);
   mat->toolFlags    = LittleShort(mat->toolFlags);
-  *(float *)&mat->maxDeformMove = LittleFloat(mat->maxDeformMove);
+  *(float *)&mat->maxDeformMove = LittleFloatRead_Util(mat->maxDeformMove);
   mat->autoTexScaleW = LittleShort(mat->autoTexScaleW);
   mat->autoTexScaleH = LittleShort(mat->autoTexScaleH);
   {
     int t = *(int *)&mat->tessSize;
-    mat->tessSize = LittleFloat(t);
+    mat->tessSize = LittleFloatRead_Util(t);
   }
   mat->surfaceFlags = LittleLong(mat->surfaceFlags);
   mat->contentFlags = LittleLong(mat->contentFlags);

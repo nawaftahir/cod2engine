@@ -21,9 +21,7 @@ typedef struct {
 
 extern "C" {
 
-// 8 bytes of storage before mergeGlob, not referenced in retail, original names unknown
-int UNNAMED_0x13d3132c[2];
-static mergeGlob_t mergeGlob;
+static mergeGlob_t mergeGlob = { 0 };
 
 
 static int GetOrAddMergeVertex(float *v);
@@ -411,7 +409,7 @@ static char FindBestBridgeEdge(float *plane, winding_t *wInner, winding_t *wOute
   Assert( wInner != wOuter );
   Assert( WindingAreaWithKnownNormal( wOuter, plane ) >= 0 );
   Assert( WindingAreaWithKnownNormal( wInner, plane ) <= 0 );
-  PickProjectionAxes(plane, &axisU, &axisV);
+  Vec3ProjectionCoords(plane, &axisU, &axisV);
 
   found = 0;
   for ( iI = 0; iI < wInner->numpoints; iI++ )
@@ -1282,7 +1280,7 @@ int CompareSurfaces(const void *surfA, const void *surfB)
   TriSurf_t *tsA = *(TriSurf_t **)surfA;
   TriSurf_t *tsB = *(TriSurf_t **)surfB;
 
-  PickProjectionAxes(tsA->props->plane, (int *)&surfA, (int *)&surfB);
+  Vec3ProjectionCoords(tsA->props->plane, (int *)&surfA, (int *)&surfB);
 
   if ( tsA->mins[(int)surfA] < tsB->mins[(int)surfA] )
     return -1;
@@ -1384,7 +1382,7 @@ char ValidateHoles(TriSurf_t *ts, float epsilon)
   int axisU, axisV;
   int i;
 
-  PickProjectionAxes(ts->props->plane, &axisU, &axisV);
+  Vec3ProjectionCoords(ts->props->plane, &axisU, &axisV);
   CollapseCollinearVerts(&ts->verts, ts->auxElemSize, axisU, axisV, epsilon);
   if ( ts->verts.w->numpoints < 3 )
     return 0;

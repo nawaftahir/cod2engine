@@ -180,7 +180,7 @@ EXTERN_C void Dvar_Init();
 
 void Dvar_SetModified(dvar_t *dvar);
 void Dvar_UpdateEnumDomain(const dvar_t *dvar, const char **stringTable);
-void Dvar_ClearFlagsFromAll(int sysFlag);
+void Dvar_UnregisterSystem(int sysFlag);
 void Dvar_ChangeResetValue(dvar_t *dvar, DvarValue value);
 void Dvar_SetFromString(dvar_t *dvar, const char *string);
 void Dvar_SetVec4ByName(const char *dvarName, float x, float y, float z, float w);

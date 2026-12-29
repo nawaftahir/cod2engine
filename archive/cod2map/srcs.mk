@@ -13,7 +13,7 @@ SRCS := \
 	cod2map/leakfile.c \
 	cod2map/lightmaps.c \
 	cod2map/map.c \
-	common/mapfile.cpp \
+	common/mapfile.c \
 	cod2map/materials.cpp \
 	cod2map/mesh.c \
 	cod2map/mutex.c \
@@ -30,9 +30,12 @@ SRCS := \
 	common/texturevecs.cpp \
 	cod2map/threads.c \
 	cod2map/tree.c \
+	r_import_db.cpp \
+	src/qcommon/mem_track.cpp \
 	cod2map/tris.cpp \
 	cod2map/tris_coalesce.cpp \
 	cod2map/tris_gridtree.cpp \
+	r_mem_track.cpp \
 	cod2map/tris_mergeconcave.cpp \
 	cod2map/tris_mergeverts.cpp \
 	cod2map/tris_tesselate.cpp \
@@ -48,9 +51,6 @@ SRCS := \
 	src/universal/q_shared.cpp \
 	src/universal/win_common.cpp \
 	src/universal/win_threads.cpp \
-	unknown/before_adler32_1.cpp \
-	unknown/before_adler32_2.cpp \
-	unknown/before_adler32.c \
 	src/zlib/adler32.c \
 	src/zlib/compress.c \
 	src/zlib/deflate.c \
@@ -67,18 +67,17 @@ SRCS := \
 	common/initfilesystem.cpp
 
 # per-file flags; everything else: /O2 /Oy- /GS /MT /Z7
-# zlib: /Za (ANSI mode) is ours; it makes inflate_blocks keep the retail register order; the real zlib flags are unknown
 build/obj/src/universal/assertive.obj: OPT := /O2 /Oy- /GS /MT /EHs /Z7
 build/obj/cod2map/mutex.obj: OPT := /O2 /GS /MT /Z7
 build/obj/cod2map/threads.obj: OPT := /O2 /GS /MT /Z7
-build/obj/src/zlib/adler32.obj: OPT := /O2 /GS /MT /Za /Z7
-build/obj/src/zlib/compress.obj: OPT := /O2 /GS /MT /Za /Z7
-build/obj/src/zlib/deflate.obj: OPT := /O2 /GS /MT /Za /Z7
-build/obj/src/zlib/infblock.obj: OPT := /O2 /GS /MT /Za /Z7
-build/obj/src/zlib/infcodes.obj: OPT := /O2 /GS /MT /Za /Z7
-build/obj/src/zlib/inffast.obj: OPT := /O2 /GS /MT /Za /Z7
-build/obj/src/zlib/inflate.obj: OPT := /O2 /GS /MT /Za /Z7
-build/obj/src/zlib/inftrees.obj: OPT := /O2 /GS /MT /Za /Z7
-build/obj/src/zlib/infutil.obj: OPT := /O2 /GS /MT /Za /Z7
-build/obj/src/zlib/trees.obj: OPT := /O2 /GS /MT /Za /Z7
-build/obj/src/zlib/uncompr.obj: OPT := /O2 /GS /MT /Za /Z7
+build/obj/src/zlib/adler32.obj: OPT := /O2 /GS /MT /Z7
+build/obj/src/zlib/compress.obj: OPT := /O2 /GS /MT /Z7
+build/obj/src/zlib/deflate.obj: OPT := /O2 /GS /MT /Z7
+build/obj/src/zlib/infblock.obj: OPT := /O2 /GS /MT /Z7
+build/obj/src/zlib/infcodes.obj: OPT := /O2 /GS /MT /Z7
+build/obj/src/zlib/inffast.obj: OPT := /O2 /GS /MT /Z7
+build/obj/src/zlib/inflate.obj: OPT := /O2 /GS /MT /Z7
+build/obj/src/zlib/inftrees.obj: OPT := /O2 /GS /MT /Z7
+build/obj/src/zlib/infutil.obj: OPT := /O2 /GS /MT /Z7
+build/obj/src/zlib/trees.obj: OPT := /O2 /GS /MT /Z7
+build/obj/src/zlib/uncompr.obj: OPT := /O2 /GS /MT /Z7

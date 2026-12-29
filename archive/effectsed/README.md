@@ -24,13 +24,15 @@ The folders follow the build machine's tree, `e:\projects\cod2src\`, which the e
 | [names.tsv](names.tsv) | Every function from our objects and where its name comes from |
 
 - File names: 49 are recorded in the exe. The others are named after their class or contents, or follow the finished game trees and zlib.
-- Function names: 1,143 of 2,176 come from the finished game and tool trees, 273 from the exe itself and 141 from MFC.
+- Function names: 1,145 of 2,176 come from the finished game and tool trees, 271 from the exe itself and 141 from MFC.
   607 are ours, because the original is not known; most are in the editor's own code. They say what the function does. Command
   handlers are named after their menu text.
 - The names of class members in the property pages are ours too, taken from the dialog captions.
 - Variables called `…_unreferenced` or `…unused` exist in the exe, but no code uses them, so their names are not known.
 - Inline assembler is used only for a few math, memory copy and stack-walk helpers. `GraphEditButton.cpp` has one
   `#pragma auto_inline`.
+- `marker_<file>`: many shared files hold one unused int. Its place in the exe fits this name; the spelling is from Rose's
+  [cod2map-cod2](https://github.com/7894752/cod2map-cod2), who has it from later link maps.
 
 ## Build
 

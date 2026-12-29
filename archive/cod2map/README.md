@@ -25,8 +25,6 @@ The folders follow the build machine's tree, `c:\trees\cod2src\`, which the exe 
 | `src/common/`, `src/libs/cmdlib/` | Tool code shared with the light compiler and the editor: BSP file I/O, windings, file helpers |
 | `src/src/universal/` | Engine code shared with the game: math, parsing, dvars, files, memory |
 | `src/src/zlib/` | zlib 1.1.4 and unzip 0.15 |
-| `src/unknown/` | Three empty files, see below |
-| `src/compat/` | Three small headers the 2003 compiler does not have, see below |
 | `srcs.mk` | Every compiled file, in retail link order, with the files that need other compiler flags |
 | `guidpin.c` | `LD_PRELOAD` shim: gives the linker's `UuidCreate` the retail PDB GUID |
 | [names.tsv](names.tsv) | Every function from our objects with its address, source file and where its name comes from |
@@ -35,8 +33,8 @@ The folders follow the build machine's tree, `c:\trees\cod2src\`, which the exe 
 
 Identical bytes prove what the code does, not how it was written. This is what is not proven:
 
-- **Function names:** `names.tsv` says for each name where it comes from. 1,080 of 1,706 come from the exe's own text, Quake III, the
-  Mac debug info or a finished target of this repo. The other 626 (`unproven` or `ours`) describe what the function does; most are Rose's, mainly in the
+- **Function names:** `names.tsv` says for each name where it comes from. 1,082 of 1,706 come from the exe's own text, Quake III, the
+  Mac debug info or a finished target of this repo. The other 624 (`unproven` or `ours`) describe what the function does; most are Rose's, mainly in the
   triangle and shadow files. Names written `UNNAMED_` are unknown.
 - **Source text:** 76 of the 190 functions that also exist in Quake III have its exact text apart from renamed fields and
   helpers. The others were changed for Call of Duty 2; the rest of the map compiler has no public ancestor, so its wording is
@@ -44,10 +42,8 @@ Identical bytes prove what the code does, not how it was written. This is what i
 - **Stand-ins:** `UNNAMED_SwapLumpData` (`common/bspfile.c`) and `UNNAMED_PortalAsserts` (`cod2map/portals.c`) stand where the
   exe keeps five assert flags that no code uses. The first was most likely an unused swap function; the second was an unused
   function or checks that are always true. Their names and text are unknown.
-- **Empty objects:** the exe was linked with three more objects that add no code or data. `src/unknown/` holds their places.
-- **`src/compat/`:** `stdint.h`, `stdbool.h` and `corecrt_stdio_config.h` are not from 2003. The number of declarations before a
-  function can change its code, and the original declarations in their place are not known.
-- **zlib** is built with `/Za` (see `srcs.mk`). That flag is ours: it makes the compiler keep the retail register order.
+- **`marker_<file>`:** many shared files hold one unused int. Its place in the exe fits this name; the spelling is from Rose's
+  [cod2map-cod2](https://github.com/7894752/cod2map-cod2), who has it from later link maps.
 
 ## Build
 

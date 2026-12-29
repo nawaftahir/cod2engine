@@ -69,7 +69,7 @@ static int ParsePatchVertex(const char **parsePtr, const orientation_t *orient, 
   pos[0] = Com_ParseFloatOnLine(parsePtr);
   pos[1] = Com_ParseFloatOnLine(parsePtr);
   pos[2] = Com_ParseFloatOnLine(parsePtr);
-  MatrixVecScaleAddTransform43(orient, scale, pos, patchVert->xyz);
+  ScaledOrientationPosToWorldPos(orient, scale, pos, patchVert->xyz);
   color = (unsigned char *)&patchVert->color;
   token = Com_Parse(parsePtr);
   if ( !strcmp(token, "c") )

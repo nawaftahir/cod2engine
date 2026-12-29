@@ -61,7 +61,7 @@ struct XModelLodOverride {
     float dist;
 };
 
-int UNNAMED_057c5804; // unreferenced storage before xmodelLodOverride; name unknown
+int marker_xmodel_utils;
 XModelLodOverride xmodelLodOverride[MAX_LODS];
 
 const char *XModelGetName(const XModel *model) {

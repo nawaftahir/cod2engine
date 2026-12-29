@@ -8,7 +8,7 @@ Reconstructed from cod2map.exe by Rose.
 
 extern "C" {
 
-extern "C" float LittleFloat(int l);
+extern "C" float LittleFloatRead_Util(int l);
 
 MatExpandRegion_t g_matExpandRegion;
 
@@ -52,12 +52,12 @@ void Material_ByteSwap(char *info)
   mat->sortedIndex  = LittleShort(mat->sortedIndex);
   mat->locale       = LittleLong(mat->locale);
   mat->toolFlags    = LittleShort(mat->toolFlags);
-  *(float *)&mat->maxDeformMove = (float)LittleFloat(mat->maxDeformMove);
+  *(float *)&mat->maxDeformMove = (float)LittleFloatRead_Util(mat->maxDeformMove);
   mat->autoTexScaleW = LittleShort(mat->autoTexScaleW);
   mat->autoTexScaleH = LittleShort(mat->autoTexScaleH);
   {
     int t = *(int *)&mat->tessSize;
-    mat->tessSize = (float)LittleFloat(t);
+    mat->tessSize = (float)LittleFloatRead_Util(t);
   }
   mat->surfaceFlags = LittleLong(mat->surfaceFlags);
   mat->contentFlags = LittleLong(mat->contentFlags);

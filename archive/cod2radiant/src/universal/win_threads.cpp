@@ -3,7 +3,7 @@ void Sys_InitMainThread() {}
 bool Sys_IsRenderThread() { return false; }
 bool Sys_IsMainThread() { return true; }
 
-static void *s_sysValues[4];
+static void *s_sysValues[6];
 
 void Sys_SetValue(int valueIndex, void *data)
 {

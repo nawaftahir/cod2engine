@@ -6,7 +6,7 @@ void PerpendicularVector( vec3_t dst, const vec3_t src );
 const vec2_t vec2_origin = { 0, 0 };
 const vec3_t vec3_origin = { 0, 0, 0 };
 const vec4_t vec4_origin = { 0, 0, 0, 0 };
-int com_math_unused[2]; // not referenced in retail, original name unknown
+int marker_com_math;
 vec3_t bytedirs[] =
 {
 	{ -0.52573103,  0.0,  0.85065103 },

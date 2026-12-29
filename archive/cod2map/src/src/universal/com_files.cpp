@@ -601,7 +601,7 @@ int FS_FOpenFileRead(const char *filename, fileHandle_t *file, qboolean uniqueFI
 
 /*
 ==============
-FS_FindOSPathDir
+FS_ShortOSFilePath
 ==============
 */
 
@@ -1430,13 +1430,13 @@ void FS_FreeFile(void* buffer);
 
 /*
 ==============
-FS_GetOSPath
+FS_GetFileOsPath
 ==============
 */
 
 /*
 ==============
-FS_OpenFileForWrite
+FS_OpenFileOverwrite
 ==============
 */
 
@@ -2727,7 +2727,7 @@ int FS_FOpenFileReadStream(const char *filename, int *file, int uniqueFILE);
 
 int FS_TouchFile(const char *filename);
 
-const char *FS_FindOSPathDir(const char *qpath);
+const char *FS_ShortOSFilePath(const char *qpath);
 
 int FS_Delete(const char *filename);
 
@@ -2737,9 +2737,9 @@ void FS_Printf(fileHandle_t h, const char *fmt, ...);
 
 int FS_WriteFile(const char *qpath, const void *buffer, int size);
 
-int FS_GetOSPath(const char *filename, char *ospath);
+int FS_GetFileOsPath(const char *filename, char *ospath);
 
-int FS_OpenFileForWrite(const char *qpath);
+int FS_OpenFileOverwrite(const char *qpath);
 
 
 
@@ -4239,7 +4239,7 @@ int FS_TouchFile(const char *filename)
 	return 1;
 }
 
-const char *FS_FindOSPathDir(const char *qpath)
+const char *FS_ShortOSFilePath(const char *qpath)
 {
 	searchpath_t *search;
 	char netpath[MAX_OSPATH];
@@ -4341,7 +4341,7 @@ int FS_ReadFile(const char* qpath, void** buffer)
 	}
 
 	++fs_loadStack;
-	buf = (char *)Hunk_AllocateTempMemory(len + 1);
+	buf = (char *)Hunk_AllocateTempMemoryInternal(len + 1);
 	*buffer = buf;
 
 	FS_Read(buf, len, h);
@@ -4375,7 +4375,7 @@ int FS_WriteFile(const char *qpath, const void *buffer, int size)
 	return 0;
 }
 
-int FS_GetOSPath(const char *filename, char *ospath)
+int FS_GetFileOsPath(const char *filename, char *ospath)
 {
 	char sanitizedName[MAX_OSPATH];
 	searchpath_t *search;
@@ -4404,7 +4404,7 @@ int FS_GetOSPath(const char *filename, char *ospath)
 	return -1;
 }
 
-int FS_OpenFileForWrite(const char *qpath)
+int FS_OpenFileOverwrite(const char *qpath)
 {
 	char ospath[MAX_OSPATH];
 	unsigned long dwFileAttributes;
@@ -4413,7 +4413,7 @@ int FS_OpenFileForWrite(const char *qpath)
 	FS_CheckFileSystemStarted();
 #line 2259
 	assert( qpath );
-	if ( FS_GetOSPath(qpath, ospath) < 0 )
+	if ( FS_GetFileOsPath(qpath, ospath) < 0 )
 	{
 		Com_Error(ERR_DROP, "FS_FOpenFileOverWrite: Failed to open %s for writing.  It either does not exist or is in a iwd file.", qpath);
 		return 0;

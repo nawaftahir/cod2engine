@@ -263,7 +263,7 @@ bool SkipMapLines(char *buffer, int size, FILE *file, int count)
     return true;
 }
 int g_assertsDisabled = 0;
-char lineBuffer[0x8000]; int lineBufferUnused; // the int is not referenced in retail, original name unknown
+char lineBuffer[0x8000]; int marker_assertive;
 extern "C" bool g_assertUnknownFlag = false; bool g_assertRecursive = false; extern "C" void (*g_assertHandler)(const char *msg) = NULL;
 StrTable *g_mapModules = NULL;
 // reads a linker .map file into table; line numbers are relative to the preferred load address

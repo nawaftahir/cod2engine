@@ -49,7 +49,7 @@ win     = $(subst /,\,$(1))
 # __FILE__ in the asserts records the retail paths: every file is compiled from c:\trees\cod2src\cod2map,
 # its own files as .\X.cpp, the rest as \trees\cod2src\<path>
 TREE := $(HOME)/.wine/drive_c/trees
-INC  := '/I\trees\cod2src\cod2map' '/I\trees\cod2src\src\zlib' '/I\trees\cod2src\compat' /Dinline=__inline
+INC  := '/I\trees\cod2src\cod2map' '/I\trees\cod2src\src\zlib' /Dinline=__inline
 DEPS := Makefile srcs.mk $(shell find src -type f)
 
 # the container is new each time, so the tree is copied to drive C: on every run

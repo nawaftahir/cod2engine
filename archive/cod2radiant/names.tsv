@@ -2917,8 +2917,8 @@ address	function	source file	name from
 00494980	Com_SetCSV	src/universal/q_parse.cpp	reference
 004949a0	Com_SetParseNegativeNumbers	src/universal/q_parse.cpp	reference
 004949c0	Com_GetCurrentParseLine	src/universal/q_parse.cpp	reference
-004949e0	Com_SetScriptWarningPrefix	src/universal/q_parse.cpp	retail exe
-00494aa0	Com_SetScriptErrorPrefix	src/universal/q_parse.cpp	retail exe
+004949e0	Com_SetScriptErrorPrefix	src/universal/q_parse.cpp	reference
+00494aa0	Com_SetScriptWarningPrefix	src/universal/q_parse.cpp	reference
 00494b60	Com_ScriptError	src/universal/q_parse.cpp	reference
 00494c10	Com_ScriptWarning	src/universal/q_parse.cpp	reference
 00494cc0	Com_UngetToken	src/universal/q_parse.cpp	reference

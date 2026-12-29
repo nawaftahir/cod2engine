@@ -5,7 +5,7 @@ void Sys_InitMainThread() {}
 extern "C" bool Sys_IsRenderThread() { return false; }
 extern "C" bool Sys_IsMainThread() { return true; }
 
-static void *s_sysValues[4];
+static void *s_sysValues[6];
 
 void Sys_SetValue(int valueIndex, void *data)
 {

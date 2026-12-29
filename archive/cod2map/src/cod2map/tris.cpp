@@ -2258,7 +2258,7 @@ static void TrisSnapNearbyVertices( int *indexMap )
       int outer, inner, p, offset;
       float d1, d2;
 
-      PickProjectionAxes(ts->props->plane, &projAxis1, &projAxis2);
+      Vec3ProjectionCoords(ts->props->plane, &projAxis1, &projAxis2);
 
       propsCount = CountCoalesceProps(ts->props);
 #line 2021

@@ -534,12 +534,12 @@ static shaderInfo_t *ParseBrushSideTexture(const char **parsePtr, const char *ma
   BuildTextureVecs(rawPlane, texScale, texOffset, texRotation, texAngle, texBuf[0]);
 
   texBuf[0][3] = -texBuf[0][3];
-  TransformPlane(orient, brushScale, texBuf[0], texVecs);
+  ScaledOrientationPlaneToWorldPlane(orient, brushScale, texBuf[0], texVecs);
   VectorScale4(texVecs, texScaleFactor / brushScale, texVecs);
   texVecs[3] = -texVecs[3];
 
   texBuf[1][3] = -texBuf[1][3];
-  TransformPlane(orient, brushScale, texBuf[1], texVecs + 4);
+  ScaledOrientationPlaneToWorldPlane(orient, brushScale, texBuf[1], texVecs + 4);
   texVecs[7] = -texVecs[7];
   VectorScale4(texVecs + 4, texScaleFactor / brushScale, texVecs + 4);
 
@@ -728,7 +728,7 @@ static void ParseRawBrush(const char **parsePtr, const orientation_t *orient, fl
     Com_Parse1DMatrix(parsePtr, 3, planePoints[2]);
 
     PlaneFromPoints(rawPlane, planePoints[0], planePoints[1], planePoints[2]);
-    TransformPlane(orient, brushScale, rawPlane, transformedPlane);
+    ScaledOrientationPlaneToWorldPlane(orient, brushScale, rawPlane, transformedPlane);
     side->planenum = FindFloatPlane(transformedPlane, transformedPlane[3]);
 
     /* texture layer, then lightmap layer */

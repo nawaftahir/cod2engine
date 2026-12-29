@@ -10,7 +10,7 @@ void Hunk_CheckTempMemoryHighClear( void );
 
 static fileData_t *com_fileDataHashTable[FILEDATA_HASH_SIZE];
 static fileData_t *com_hunkData;
-dvar_t *UNNAMED_bss_6; // stand-in at 0x57d3448, name unknown (mp com_dedicated sorts after s_hunkTotal)
+int marker_com_memory;
 
 // storage in its original order; the unreferenced blocks keep that layout
 int g_largeLocalPos;	// unreferenced storage, sized from the layout

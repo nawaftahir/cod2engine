@@ -160,7 +160,7 @@ static void TesselateFindSplitCandidates( winding_t **wPtr, winding_t **wOrigPtr
   float edgeProjOfs, edgePerpOfs;
   tessSplitPoint_t splits[MAX_SPLIT_BUF_SIZE / sizeof(tessSplitPoint_t)];
 
-  PickProjectionAxes( surfNormal, &axisX, &axisY );
+  Vec3ProjectionCoords( surfNormal, &axisX, &axisY );
   numSplits = 0;
 
   prev = (*wPtr)->numpoints - 1;
@@ -727,7 +727,7 @@ void TesselateWinding(TriSurf_t *surf, int cellIndex, int cullGroupIndex, void (
   if ( !WindingPlaneAverage(w->numpoints, w->p[0], normal, &dist) )
     return;
 
-  PickProjectionAxes(normal, &axisX, &axisY);
+  Vec3ProjectionCoords(normal, &axisX, &axisY);
 
   while ( (*verts)->numpoints > 3 )
     TesselateClipEar(surf, cellIndex, cullGroupIndex, axisX, axisY, triCallback);

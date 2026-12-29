@@ -1,5 +1,9 @@
 #include "../qcommon/qcommon.h"
-int q_shared_unreferenced[7]; // unreferenced; its name and split are not known
+// not referenced here; type and name from the Mac debug info
+struct TraceCheckCount { int global; int *edges; int *verts; unsigned short *partitions; };
+struct TraceThreadInfo { TraceCheckCount checkcount; struct cbrush_t *box_brush; struct cmodel_t *box_model; };
+TraceThreadInfo g_traceThreadInfo[1];
+int marker_q_shared;
 const vec4_t colorBlack    = { 0.0f, 0.0f, 0.0f, 1.0f };
 const vec4_t colorRed      = { 1.0f, 0.0f, 0.0f, 1.0f };
 const vec4_t colorGreen    = { 0.0f, 1.0f, 0.0f, 1.0f };

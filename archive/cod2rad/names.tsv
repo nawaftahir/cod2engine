@@ -288,9 +288,9 @@ address	symbol	source file
 004157b0	?DObjCreateSkel@@YAXPAUDObj_s@@PAUDSkel_t@@H@Z	src/xanim/dobj.cpp
 00415830	?DObjGetRotTransArray@@YAPAUDObjAnimMat@@PBUDObj_s@@@Z	src/xanim/dobj.cpp
 00415890	?DObjGetMatrixArray@@YAXPBUDObj_s@@PBHPAUDObjSkelMat_s@@@Z	src/xanim/dobj.cpp
-00415970	?DObjGetModelSurface@@YAPAXPBUDObj_s@@HHH@Z	src/xanim/dobj.cpp
-004159e0	?DObjGetModelSurfaceName@@YAPBDPBUDObj_s@@HHH@Z	src/xanim/dobj.cpp
-00415ab0	?DObjGetSurfaceList@@YAHPBUDObj_s@@PAUDObjSurfRef@@PAIPBD@Z	src/xanim/dobj.cpp
+00415970	?DObjGetSurface@@YAPAXPBUDObj_s@@HHH@Z	src/xanim/dobj.cpp
+004159e0	?DObjGetSurfaceName@@YAPBDPBUDObj_s@@HHH@Z	src/xanim/dobj.cpp
+00415ab0	?DObjGetSurfaces@@YAHPBUDObj_s@@PAUDObjSurfRef@@PAIPBD@Z	src/xanim/dobj.cpp
 00415ce0	?DObjGetBoneName@@YAPBDPBUDObj_s@@H@Z	src/xanim/dobj.cpp
 00415e30	?DObjCalcAnim@@YAXPBUDObj_s@@PAH@Z	src/xanim/dobj.cpp
 00416060	?DObjDumpInfo@@YAXPBUDObj_s@@@Z	src/xanim/dobj.cpp
@@ -406,7 +406,7 @@ address	symbol	source file
 00420730	?AddPointToBounds@@YAXQBMQAM1@Z	src/universal/com_math.cpp
 004207b0	?AddPointToBounds2D@@YAXQBMQAM1@Z	src/universal/com_math.cpp
 00420810	?ExpandBounds@@YAXQBM0QAM1@Z	src/universal/com_math.cpp
-00420890	?TransformBounds@@YAXQAY02$$CBMQBM0QAY02M@Z	src/universal/com_math.cpp
+00420890	?GetRotatedBounds@@YAXQAY02$$CBMQBM0QAY02M@Z	src/universal/com_math.cpp
 00420950	?AnglesToAxis@@YAXQBMQAY02M@Z	src/universal/com_math.cpp
 004209a0	?PlaneFromPoints@@YAHQAMQBM11@Z	src/universal/com_math.cpp
 00420a60	_Z_FreeInternal	src/universal/com_memory.cpp
@@ -483,7 +483,7 @@ address	symbol	source file
 00424f80	?Com_StripExtension@@YAXPBDPAD@Z	src/universal/q_shared.cpp
 00424fc0	_LittleShort	src/universal/q_shared.cpp
 00424fd0	_LittleLong	src/universal/q_shared.cpp
-00424fe0	?LittleFloat@@YAMH@Z	src/universal/q_shared.cpp
+00424fe0	?LittleFloatRead_Util@@YAMH@Z	src/universal/q_shared.cpp
 00424ff0	?ShortSwap@@YAFF@Z	src/universal/q_shared.cpp
 00425010	?ShortNoSwap@@YAFF@Z	src/universal/q_shared.cpp
 00425020	?LongSwap@@YAHH@Z	src/universal/q_shared.cpp
@@ -505,8 +505,8 @@ address	symbol	source file
 00425690	?Com_sprintf@@YAHPADIPBDZZ	src/universal/q_shared.cpp
 004256c0	?CanKeepStringPointer@@YAHPBD@Z	src/universal/q_shared.cpp
 00425700	?va@@YAPADPBDZZ	src/universal/q_shared.cpp
-00425790	?OrientationPosToWorld@@YAXPBUorientation_t@@PBMPAM@Z	src/universal/q_shared.cpp
-00425840	?OrientationDirToWorld@@YAXPBUorientation_t@@PBMPAM@Z	src/universal/q_shared.cpp
+00425790	?OrientationPosToWorldPos@@YAXPBUorientation_t@@PBMPAM@Z	src/universal/q_shared.cpp
+00425840	?OrientationDirToWorldDir@@YAXPBUorientation_t@@PBMPAM@Z	src/universal/q_shared.cpp
 004258e0	?I_strncpyz@@YAXPADPBDH@Z	src/universal/q_shared.cpp
 004259e0	?Sys_Mkdir@@YAXPBD@Z	src/universal/win_common.cpp
 004259f0	?Sys_DefaultCDPath@@YAPBDXZ	src/universal/win_common.cpp

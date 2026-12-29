@@ -11,7 +11,7 @@ void Hunk_CheckTempMemoryHighClear( void );
 
 static fileData_t *com_fileDataHashTable[FILEDATA_HASH_SIZE];
 static fileData_t *com_hunkData;
-
+int marker_com_memory;
 // storage in its original order; the unreferenced blocks keep that layout
 int g_largeLocalPos;	// unreferenced storage, sized from the layout
 __declspec(align(4)) static char mem_unreferenced0[0x58];

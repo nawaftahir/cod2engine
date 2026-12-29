@@ -226,7 +226,7 @@ int LittleLong( int l )
 
 
 // retail 0x424fe0 jumps through the float-read pointer (Material_ByteSwap reads floats with it)
-float LittleFloat( int l )
+float LittleFloatRead_Util( int l )
 {
 	return _LittleFloatRead( l );
 }
@@ -662,13 +662,16 @@ char *va( const char *format, ... )
 	return buf;
 }
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
-int UNNAMED_057f37bc[7] = { 0 };
+// not referenced here; type and name from the Mac debug info
+struct TraceCheckCount { int global; int *edges; int *verts; unsigned short *partitions; };
+struct TraceThreadInfo { TraceCheckCount checkcount; struct cbrush_t *box_brush; struct cmodel_t *box_model; };
+TraceThreadInfo g_traceThreadInfo[1];
+int marker_q_shared;
 #line 1488
 
 
 
-void OrientationPosToWorld( const orientation_t *orient, const float *pos, float *out )
+void OrientationPosToWorldPos( const orientation_t *orient, const float *pos, float *out )
 {
 	assert(pos != out);
 	out[0] = orient->axis[0][0] * pos[0] + orient->axis[1][0] * pos[1] + orient->axis[2][0] * pos[2] + orient->origin[0];
@@ -677,7 +680,7 @@ void OrientationPosToWorld( const orientation_t *orient, const float *pos, float
 }
 
 
-void OrientationDirToWorld( const orientation_t *orient, const float *dir, float *out )
+void OrientationDirToWorldDir( const orientation_t *orient, const float *dir, float *out )
 {
 	assert(dir != out);
 	out[0] = orient->axis[0][0] * dir[0] + orient->axis[1][0] * dir[1] + orient->axis[2][0] * dir[2];

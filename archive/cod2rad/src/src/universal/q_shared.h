@@ -377,7 +377,7 @@ static inline float FloatFromBits( int l )
 	return FloatIdentity( *(float *)&l );
 }
 int64_t LittleLong64( int64_t l );
-float   LittleFloat( int l );
+float   LittleFloatRead_Util( int l );
 
 extern "C" short   LittleShort( short l );
 extern "C" int LittleLong( int l );
@@ -541,8 +541,8 @@ void Com_SetSpaceDelimited(qboolean spaceDelimited);
 void Com_SetParseNegativeNumbers(qboolean negativeNumbers);
 void OrientationPosToLocal(const orientation_t *orient, const float *pos, float *out);
 void OrientationDirToLocal(const orientation_t *orient, const float *dir, float *out);
-void OrientationPosToWorld(const orientation_t *orient, const float *pos, float *out);
-void OrientationDirToWorld(const orientation_t *orient, const float *dir, float *out);
+void OrientationPosToWorldPos(const orientation_t *orient, const float *pos, float *out);
+void OrientationDirToWorldDir(const orientation_t *orient, const float *dir, float *out);
 int Com_ParseInt(const char **buf_p);
 qboolean Com_MatchToken(const char **buf_p, const char *match, qboolean warning);
 float Com_NoiseGet4f(float x, float y, float z, float t);

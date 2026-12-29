@@ -169,7 +169,6 @@ build/obj/universal/assertive.obj build/obj/universal/splines/splines.obj build/
 # zlib is built without /Oy- and /Op
 ZLIB := build/obj/zlib/adler32.obj build/obj/zlib/compress.obj build/obj/zlib/infblock.obj build/obj/zlib/infcodes.obj build/obj/zlib/inffast.obj build/obj/zlib/inflate.obj build/obj/zlib/inftrees.obj build/obj/zlib/infutil.obj build/obj/zlib/trees.obj build/obj/zlib/uncompr.obj build/obj/zlib/deflate.obj
 $(ZLIB): CFLAGS := /nologo /c /O2 /GS /GL
-build/obj/zlib/deflate.obj: TUFLAGS := /Ob1
 
 # __FILE__ in the asserts records the retail paths, so the files are compiled from a drive E: with the retail
 # tree: radiant\ from its own folder as .\X.cpp, everything else as \trees\cod2src\...

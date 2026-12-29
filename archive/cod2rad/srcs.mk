@@ -60,17 +60,17 @@ SRCS := \
 	src/universal/win_threads.cpp
 
 # per-file flags; everything else: /O2 /Oy- /GS /G7 /MT
-# zlib: /Za (ANSI mode) is ours; it makes inflate_blocks keep the retail register order; IW's real zlib flags are unknown
+# zlib uses the plain release flags
 build/obj/cod2rad/modelcollision.obj: OPT := /O2 /Oy- /GS /G7 /MT /Zi
 build/obj/src/universal/assertive.obj: OPT := /O2 /Oy- /GS /G7 /MT /EHs
-build/obj/src/zlib/adler32.obj: OPT := /O2 /GS /G7 /MT /Za
-build/obj/src/zlib/deflate.obj: OPT := /O2 /GS /G7 /MT /Za
-build/obj/src/zlib/infblock.obj: OPT := /O2 /GS /G7 /MT /Za
-build/obj/src/zlib/infcodes.obj: OPT := /O2 /GS /G7 /MT /Za
-build/obj/src/zlib/inffast.obj: OPT := /O2 /GS /G7 /MT /Za
-build/obj/src/zlib/inflate.obj: OPT := /O2 /GS /G7 /MT /Za
-build/obj/src/zlib/inftrees.obj: OPT := /O2 /GS /G7 /MT /Za
-build/obj/src/zlib/infutil.obj: OPT := /O2 /GS /G7 /MT /Za
-build/obj/src/zlib/trees.obj: OPT := /O2 /GS /G7 /MT /Za
-build/obj/src/zlib/compress.obj: OPT := /O2 /GS /G7 /MT /Za
-build/obj/src/zlib/uncompr.obj: OPT := /O2 /GS /G7 /MT /Za
+build/obj/src/zlib/adler32.obj: OPT := /O2 /GS /G7 /MT
+build/obj/src/zlib/deflate.obj: OPT := /O2 /GS /G7 /MT
+build/obj/src/zlib/infblock.obj: OPT := /O2 /GS /G7 /MT
+build/obj/src/zlib/infcodes.obj: OPT := /O2 /GS /G7 /MT
+build/obj/src/zlib/inffast.obj: OPT := /O2 /GS /G7 /MT
+build/obj/src/zlib/inflate.obj: OPT := /O2 /GS /G7 /MT
+build/obj/src/zlib/inftrees.obj: OPT := /O2 /GS /G7 /MT
+build/obj/src/zlib/infutil.obj: OPT := /O2 /GS /G7 /MT
+build/obj/src/zlib/trees.obj: OPT := /O2 /GS /G7 /MT
+build/obj/src/zlib/compress.obj: OPT := /O2 /GS /G7 /MT
+build/obj/src/zlib/uncompr.obj: OPT := /O2 /GS /G7 /MT

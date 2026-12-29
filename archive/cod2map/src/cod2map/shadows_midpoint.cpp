@@ -1145,7 +1145,7 @@ winding_t *SM_BuildFlangeWinding(TriSurf_t *fragment, winding_t *w, SmAuxVert_t 
     return flange;
   }
 
-  PickProjectionAxes(fragment->props->plane, &axisU, &axisV);
+  Vec3ProjectionCoords(fragment->props->plane, &axisU, &axisV);
   if ( !WindingEdgesIntersect(flange->p[1], flange->p[2], flange->p[3], flange->p[0], axisU, axisV) )
     return flange;
 

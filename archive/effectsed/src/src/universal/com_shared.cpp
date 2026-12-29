@@ -1,7 +1,7 @@
 #include "../qcommon/qcommon.h"
 #include "com_memory.h"
 #include <time.h>
-int com_shared_unreferenced; // unreferenced; its name is not known
+int marker_com_shared;
 typedef struct qtime_s
 {
 	int tm_sec;

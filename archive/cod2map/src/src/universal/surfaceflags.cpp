@@ -83,3 +83,5 @@ const char *Com_SurfaceTypeToName(int iTypeIndex)
   assert(SURF_TYPEINDEX( infoParms[iTypeIndex - 1].surfaceFlags ) == iTypeIndex);
   return infoParms[iTypeIndex - 1].name;
 }
+
+int marker_surfaceflags;

@@ -56,7 +56,7 @@ int ColorIndex(unsigned char c)
   return 7;
 }
 
-const char *Com_GetFilenameSubString(const char *pathname)
+const char *Com_SkipPath(const char *pathname)
 {
   const char *last;
 
@@ -70,7 +70,7 @@ const char *Com_GetFilenameSubString(const char *pathname)
   return last;
 }
 
-/* Radiant name: Com_GetExtensionSubString */
+/* Com_GetExtensionSubString in the Mac debug info */
 char *COM_GetExtension(char *filename)
 {
   char *substr;
@@ -106,7 +106,7 @@ void Com_StripFilename(const char *in, char *out)
   const char *filename;
   int len;
 
-  filename = Com_GetFilenameSubString(in);
+  filename = Com_SkipPath(in);
   len = filename - in;
   memcpy(out, in, len);
   out[len] = 0;
@@ -146,17 +146,17 @@ int LittleLong(int l)
   return _LittleLong(l);
 }
 
-float LittleFloat(int l)
+float LittleFloatRead_Util(int l)
 {
   return _LittleFloatRead(l);
 }
 
-int LittleFloatAsInt(float l)
+int LittleFloatWrite_Util(float l)
 {
   return _LittleFloatWrite(l);
 }
 
-// a second set with the same bodies; original names unknown
+// a second set with the same bodies; the first two names are unknown
 short UNNAMED_00459e70(short l)
 {
   return _LittleShort(l);
@@ -167,12 +167,12 @@ int UNNAMED_00459e80(int l)
   return _LittleLong(l);
 }
 
-float UNNAMED_00459e90(int l)
+float LittleFloatRead(int l)
 {
   return _LittleFloatRead(l);
 }
 
-int UNNAMED_00459ea0(float l)
+int LittleFloatWrite(float l)
 {
   return _LittleFloatWrite(l);
 }
@@ -836,12 +836,15 @@ void Info_SetValueForKey_Big(char *s, const char *key, const char *value)
   strcat(s, newi);
 }
 
-// Unreferenced storage, same 28 bytes as in cod2rad; original declarations unknown
-int UNNAMED_14bd559c[7] = { 0 };
+// not referenced here; type and name from the Mac debug info
+struct TraceCheckCount { int global; int *edges; int *verts; unsigned short *partitions; };
+struct TraceThreadInfo { TraceCheckCount checkcount; struct cbrush_t *box_brush; struct cmodel_t *box_model; };
+TraceThreadInfo g_traceThreadInfo[1];
+int marker_q_shared;
 
 
-/* original names unknown */
-void OrientationPosToWorld(const orientation_t *orient, const float *pos, float *out)
+/* names from the Mac debug info */
+void OrientationPosToWorldPos(const orientation_t *orient, const float *pos, float *out)
 {
 #line 1493
   AssertSw(pos != out);
@@ -850,7 +853,7 @@ void OrientationPosToWorld(const orientation_t *orient, const float *pos, float 
   out[2] = orient->axis[0][2] * pos[0] + orient->axis[1][2] * pos[1] + orient->axis[2][2] * pos[2] + orient->origin[2];
 }
 
-void OrientationDirToWorld(const orientation_t *orient, const float *dir, float *out)
+void OrientationDirToWorldDir(const orientation_t *orient, const float *dir, float *out)
 {
 #line 1502
   AssertSw(dir != out);
@@ -859,15 +862,15 @@ void OrientationDirToWorld(const orientation_t *orient, const float *dir, float 
   out[2] = orient->axis[0][2] * dir[0] + orient->axis[1][2] * dir[1] + orient->axis[2][2] * dir[2];
 }
 
-void OrientationPlaneToWorld(const orientation_t *orient, const float *plane, float *out)
+void OrientationPlaneToWorldPlane(const orientation_t *orient, const float *plane, float *out)
 {
 #line 1511
   AssertSw(plane != out);
-  OrientationDirToWorld(orient, plane, out);
+  OrientationDirToWorldDir(orient, plane, out);
   out[3] = orient->origin[0] * out[0] + orient->origin[1] * out[1] + orient->origin[2] * out[2] + plane[3];
 }
 
-void OrientationPosToLocal(const orientation_t *orient, const float *pos, float *out)
+void OrientationPosFromWorldPos(const orientation_t *orient, const float *pos, float *out)
 {
   float d[3];
 
@@ -881,7 +884,7 @@ void OrientationPosToLocal(const orientation_t *orient, const float *pos, float 
   out[2] = d[0] * orient->axis[2][0] + d[1] * orient->axis[2][1] + d[2] * orient->axis[2][2];
 }
 
-void OrientationDirToLocal(const orientation_t *orient, const float *dir, float *out)
+void OrientationDirFromWorldDir(const orientation_t *orient, const float *dir, float *out)
 {
 #line 1536
   AssertSw(dir != out);
@@ -890,28 +893,28 @@ void OrientationDirToLocal(const orientation_t *orient, const float *dir, float 
   out[2] = dir[0] * orient->axis[2][0] + dir[1] * orient->axis[2][1] + dir[2] * orient->axis[2][2];
 }
 
-/* Radiant name: OrientationConcatenate; map.c calls it TransformPoint */
+/* OrientationConcatenate in the Mac debug info; map.c calls it TransformPoint */
 void TransformPoint(const orientation_t *orFirst, const orientation_t *orSecond, orientation_t *out)
 {
 #line 1545
   AssertSw(out != orFirst);
   AssertSw(out != orSecond);
-  OrientationDirToWorld(orSecond, orFirst->axis[0], out->axis[0]);
-  OrientationDirToWorld(orSecond, orFirst->axis[1], out->axis[1]);
-  OrientationDirToWorld(orSecond, orFirst->axis[2], out->axis[2]);
-  OrientationPosToWorld(orSecond, orFirst->origin, out->origin);
+  OrientationDirToWorldDir(orSecond, orFirst->axis[0], out->axis[0]);
+  OrientationDirToWorldDir(orSecond, orFirst->axis[1], out->axis[1]);
+  OrientationDirToWorldDir(orSecond, orFirst->axis[2], out->axis[2]);
+  OrientationPosToWorldPos(orSecond, orFirst->origin, out->origin);
 }
 
-void OrientationPlaneToLocal(const orientation_t *orient, const float *plane, float *out)
+void OrientationPlaneFromWorldPlane(const orientation_t *orient, const float *plane, float *out)
 {
 #line 1557
   AssertSw(plane != out);
-  OrientationDirToLocal(orient, plane, out);
+  OrientationDirFromWorldDir(orient, plane, out);
   out[3] = plane[3] - (orient->origin[0] * plane[0] + orient->origin[1] * plane[1] + orient->origin[2] * plane[2]);
 }
 
-/* Radiant name: ScaledOrientationPosToWorld */
-void MatrixVecScaleAddTransform43(const orientation_t *orient, float scale, const float *pos, float *out)
+
+void ScaledOrientationPosToWorldPos(const orientation_t *orient, float scale, const float *pos, float *out)
 {
 #line 1565
   AssertSw(pos != out);
@@ -920,16 +923,16 @@ void MatrixVecScaleAddTransform43(const orientation_t *orient, float scale, cons
   out[2] = orient->origin[2] + (pos[0] * orient->axis[0][2] + pos[1] * orient->axis[1][2] + pos[2] * orient->axis[2][2]) * scale;
 }
 
-/* Radiant name: OrientationPlaneToWorldScaled */
-void TransformPlane(const orientation_t *orient, float scale, const float *plane, float *out)
+
+void ScaledOrientationPlaneToWorldPlane(const orientation_t *orient, float scale, const float *plane, float *out)
 {
 #line 1574
   AssertSw(plane != out);
-  OrientationDirToWorld(orient, plane, out);
+  OrientationDirToWorldDir(orient, plane, out);
   out[3] = orient->origin[0] * out[0] + orient->origin[1] * out[1] + orient->origin[2] * out[2] + scale * plane[3];
 }
 
-void OrientationPosToLocalScaled(const orientation_t *orient, float scale, const float *pos, float *out)
+void ScaledOrientationPosFromWorldPos(const orientation_t *orient, float scale, const float *pos, float *out)
 {
   float d[3];
 
@@ -945,11 +948,11 @@ void OrientationPosToLocalScaled(const orientation_t *orient, float scale, const
   out[2] = (d[0] * orient->axis[2][0] + d[1] * orient->axis[2][1] + d[2] * orient->axis[2][2]) * scale;
 }
 
-void OrientationPlaneToLocalScaled(const orientation_t *orient, float scale, const float *plane, float *out)
+void ScaledOrientationPlaneFromWorldPlane(const orientation_t *orient, float scale, const float *plane, float *out)
 {
 #line 1602
   AssertSw(plane != out);
-  OrientationDirToLocal(orient, plane, out);
+  OrientationDirFromWorldDir(orient, plane, out);
   out[3] = (plane[3] - (orient->origin[0] * plane[0] + orient->origin[1] * plane[1] + orient->origin[2] * plane[2])) / scale;
 }
 

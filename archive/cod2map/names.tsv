@@ -200,13 +200,13 @@ address	symbol	source file	name from
 0040fe30	?MakeCollisionVecs@@YAXPBM000PAM1@Z	common/collvec.cpp	finished CoD2 target
 0040feb0	_Z_FreeInternal	src/universal/com_memory.cpp	Mac debug info
 0040fec0	?Z_VirtualFreeInternal@@YAXPAX@Z	src/universal/com_memory.cpp	Mac debug info
-0040fee0	?Z_VirtualDecommit@@YAXPAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
+0040fee0	?Z_VirtualDecommitInternal@@YAXPAXH@Z	src/universal/com_memory.cpp	Mac debug info
 0040ff80	?Z_TryMallocInternal@@YAPAXH@Z	src/universal/com_memory.cpp	Mac debug info
 0040ffb0	_Z_MallocInternal	src/universal/com_memory.cpp	Mac debug info
 0040fff0	?Z_MallocGarbageInternal@@YAPAXH@Z	src/universal/com_memory.cpp	Mac debug info
-00410020	?CommitMemory@@YAPAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
+00410020	?Z_TryVirtualAllocInternal@@YAPAXH@Z	src/universal/com_memory.cpp	Mac debug info
 00410040	?Z_VirtualAllocInternal@@YAPAXI@Z	src/universal/com_memory.cpp	Mac debug info
-004100d0	?Z_VirtualReserve@@YAPAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
+004100d0	?Z_VirtualReserveInternal@@YAPAXH@Z	src/universal/com_memory.cpp	Mac debug info
 004100f0	?Z_VirtualCommitInternal@@YAXPAXH@Z	src/universal/com_memory.cpp	Mac debug info
 00410180	?Hunk_Shutdown@@YAXXZ	src/universal/com_memory.cpp	finished CoD2 target
 004102e0	?Hunk_FindDataForFile@@YAPAXHPBD@Z	src/universal/com_memory.cpp	Mac debug info
@@ -220,7 +220,7 @@ address	symbol	source file	name from
 00410810	?Hunk_AllocateTempMemoryHighInternal@@YAPAXH@Z	src/universal/com_memory.cpp	Mac debug info
 00410970	?Hunk_ClearTempMemoryHighInternal@@YAXXZ	src/universal/com_memory.cpp	finished CoD2 target
 004109e0	?Hunk_ConvertTempToPermLowInternal@@YAXXZ	src/universal/com_memory.cpp	finished CoD2 target
-00410ae0	_Hunk_AllocateTempMemory	src/universal/com_memory.cpp	Quake III source
+00410ae0	_Hunk_AllocateTempMemoryInternal	src/universal/com_memory.cpp	Mac debug info
 00410c40	?Hunk_ReallocateTempMemoryInternal@@YAPAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
 00410d50	_Hunk_FreeTempMemory	src/universal/com_memory.cpp	Quake III source
 00410e50	?Hunk_ClearTempMemoryInternal@@YAXXZ	src/universal/com_memory.cpp	finished CoD2 target
@@ -235,9 +235,9 @@ address	symbol	source file	name from
 00411320	?Com_InitHunkMemory@@YAXXZ	src/universal/com_memory.cpp	Quake III source
 00411470	?Hunk_SetDataForFile@@YAPBDHPBDPAXP6APAXH@Z@Z	src/universal/com_memory.cpp	Mac debug info
 004115c0	?Hunk_SetMark@@YAHXZ	src/universal/com_memory.cpp	Quake III source
-00411620	?Hunk_ClearHigh@@YAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
-00411690	?Hunk_GetLowPermanent@@YAHXZ	src/universal/com_memory.cpp	finished CoD2 target
-004116f0	?Hunk_ClearLow@@YAXH@Z	src/universal/com_memory.cpp	finished CoD2 target
+00411620	?Hunk_ClearToMark@@YAXH@Z	src/universal/com_memory.cpp	Mac debug info
+00411690	?Hunk_SetMarkLow@@YAHXZ	src/universal/com_memory.cpp	Mac debug info
+004116f0	?Hunk_ClearToMarkLow@@YAXH@Z	src/universal/com_memory.cpp	Mac debug info
 00411760	?Hunk_AllocAlignInternal@@YAPAXHH@Z	src/universal/com_memory.cpp	Mac debug info
 00411960	?Hunk_AllocLowAlignInternal@@YAPAXHH@Z	src/universal/com_memory.cpp	finished CoD2 target
 00411b60	?Hunk_AllocInternal@@YAPAXH@Z	src/universal/com_memory.cpp	Mac debug info
@@ -298,11 +298,11 @@ address	symbol	source file	name from
 00417d00	_TestExpandBrushes	cod2map/map.c	Quake III source
 00417e20	_ParseMapFile	cod2map/map.c	Quake III source
 00417ed0	_LoadMapFile	cod2map/map.c	Quake III source
-00418100	_ParseFlagTokens	common/mapfile.cpp	unproven
-00418200	_ParseContentsFlags	common/mapfile.cpp	unproven
-00418220	_ParseToolFlags	common/mapfile.cpp	finished CoD2 target
-00418240	_Map_BeginParseSession	common/mapfile.cpp	unproven
-00418260	_Map_EndParseSession	common/mapfile.cpp	unproven
+00418100	_ParseFlagTokens	common/mapfile.c	unproven
+00418200	_ParseContentsFlags	common/mapfile.c	unproven
+00418220	_ParseToolFlags	common/mapfile.c	finished CoD2 target
+00418240	_Map_BeginParseSession	common/mapfile.c	unproven
+00418260	_Map_EndParseSession	common/mapfile.c	unproven
 00418270	_FindMaterialInCache	cod2map/materials.cpp	finished CoD2 target
 004182e0	_Materials_Unused0	cod2map/materials.cpp	ours
 004182f0	_Materials_Unused1	cod2map/materials.cpp	ours
@@ -800,14 +800,14 @@ address	symbol	source file	name from
 00448260	?FS_FOpenFileReadStream@@YAHPBDPAHH@Z	src/universal/com_files.cpp	finished CoD2 target
 00448280	?FS_FOpenFileRead@@YAHPBDPAHH@Z	src/universal/com_files.cpp	Quake III source
 004482b0	?FS_TouchFile@@YAHPBD@Z	src/universal/com_files.cpp	finished CoD2 target
-004482f0	?FS_FindOSPathDir@@YAPBDPBD@Z	src/universal/com_files.cpp	finished CoD2 target
+004482f0	?FS_ShortOSFilePath@@YAPBDPBD@Z	src/universal/com_files.cpp	Mac debug info
 004483a0	?FS_Delete@@YAHPBD@Z	src/universal/com_files.cpp	finished CoD2 target
 00448470	?FS_SetWritable@@YAHPBDH@Z	src/universal/com_files.cpp	finished CoD2 target
 00448560	?FS_Printf@@YAXHPBDZZ	src/universal/com_files.cpp	Quake III source
 004485d0	_FS_ReadFile	src/universal/com_files.cpp	Quake III source
 00448690	?FS_WriteFile@@YAHPBDPBXH@Z	src/universal/com_files.cpp	Quake III source
-00448790	?FS_GetOSPath@@YAHPBDPAD@Z	src/universal/com_files.cpp	finished CoD2 target
-004488d0	?FS_OpenFileForWrite@@YAHPBD@Z	src/universal/com_files.cpp	finished CoD2 target
+00448790	?FS_GetFileOsPath@@YAHPBDPAD@Z	src/universal/com_files.cpp	Mac debug info
+004488d0	?FS_OpenFileOverwrite@@YAHPBD@Z	src/universal/com_files.cpp	Mac debug info
 004489e0	?FS_LoadZipFile@@YAPAUiwd_t@@PADPBD@Z	src/universal/com_files.cpp	Quake III source
 00448d50	?FS_ListFilteredFiles@@YAPAHPAUsearchpath_t@@PBDPAD2HPAHH@Z	src/universal/com_files.cpp	Quake III source
 00449200	?FS_ListFilesAll@@YAPAHPBDPADHPAHH@Z	src/universal/com_files.cpp	finished CoD2 target
@@ -857,7 +857,7 @@ address	symbol	source file	name from
 0044ae40	?vectosignedpitch@@YAMQBM@Z	src/universal/com_math.cpp	finished CoD2 target
 0044af00	_vectoangles	src/universal/com_math.cpp	Quake III source
 0044b030	?Vec3Mul@@YAXQBM0QAM@Z	src/universal/com_math.cpp	finished CoD2 target
-0044b060	?vectoanglessigned@@YAXQBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044b060	?vectosignedangles@@YAXQBMQAM@Z	src/universal/com_math.cpp	Mac debug info
 0044b170	_AngleVectors	src/universal/com_math.cpp	Quake III source
 0044b2b0	?YawVectors@@YAXMQAM0@Z	src/universal/com_math.cpp	finished CoD2 target
 0044b320	_PerpendicularVector	src/universal/com_math.cpp	Quake III source
@@ -871,11 +871,11 @@ address	symbol	source file	name from
 0044b900	?MatrixSet44@@YAXQAY03MQBMQAY02$$CBMM@Z	src/universal/com_math.cpp	Mac debug info
 0044b980	?MatrixMultiply@@YAXQAY02$$CBM0QAY02M@Z	src/universal/com_math.cpp	Quake III source
 0044ba70	?Vec4LengthSq@@YAMQBM@Z	src/universal/com_math.cpp	finished CoD2 target
-0044bab0	?MatrixMultiplyInPlace@@YAXQAY02$$CBMQAY02M@Z	src/universal/com_math.cpp	finished CoD2 target
+0044bab0	?MatrixMultiplyEquals@@YAXQAY02$$CBMQAY02M@Z	src/universal/com_math.cpp	Mac debug info
 0044bbc0	?MatrixMultiply34@@YAXQAY03$$CBM0QAY03M@Z	src/universal/com_math.cpp	finished CoD2 target
 0044bd90	?MatrixMultiply43@@YAXQAY02$$CBM0QAY02M@Z	src/universal/com_math.cpp	Mac debug info
 0044bf60	?MatrixMultiply44@@YAXQAY03$$CBM0QAY03M@Z	src/universal/com_math.cpp	Mac debug info
-0044c200	?AxisTranspose@@YAXQAY02$$CBMQAY02M@Z	src/universal/com_math.cpp	finished CoD2 target
+0044c200	?MatrixTranspose@@YAXQAY02$$CBMQAY02M@Z	src/universal/com_math.cpp	Mac debug info
 0044c290	?MatrixTranspose44@@YAXQAY03$$CBMQAY03M@Z	src/universal/com_math.cpp	Mac debug info
 0044c340	?MatrixInverse@@YAXQAY02$$CBMQAY02M@Z	src/universal/com_math.cpp	Mac debug info
 0044c4e0	?ConvertQuatToMat@@YAXPBUDObjAnimMat@@QAY02M@Z	src/universal/com_math.cpp	finished CoD2 target
@@ -887,27 +887,27 @@ address	symbol	source file	name from
 0044cf00	?MatrixTransformVector43@@YAXQBMQAY02$$CBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
 0044cfb0	?MatrixTransposeTransformVector43@@YAXQBMQAY02$$CBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
 0044d070	?MatrixTransformVector43Equals@@YAXQAMQAY02$$CBM@Z	src/universal/com_math.cpp	finished CoD2 target
-0044d0e0	?RotateVec2@@YAXQAMM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d0e0	?VectorAngleMultiply@@YAXQAMM@Z	src/universal/com_math.cpp	Mac debug info
 0044d140	?QuatMultiply@@YAXPBM0PAM@Z	src/universal/com_math.cpp	finished CoD2 target
 0044d1d0	?QuatInverse@@YAXQBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
 0044d200	?QuatToAxis@@YAXQBMQAY02M@Z	src/universal/com_math.cpp	finished CoD2 target
-0044d380	?QuatAxisLengthSq@@YAMQBM@Z	src/universal/com_math.cpp	finished CoD2 target
-0044d420	?SinSquaredDeg@@YAMM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d380	?QuatEigenTrace@@YAMQBM@Z	src/universal/com_math.cpp	Mac debug info
+0044d420	?AngleEigenTrace@@YAMM@Z	src/universal/com_math.cpp	Mac debug info
 0044d450	?QuatDiffAxisLengthSq@@YAMQBM0@Z	src/universal/com_math.cpp	finished CoD2 target
 0044d4a0	?RotationToYaw@@YAMQBM@Z	src/universal/com_math.cpp	finished CoD2 target
-0044d560	?QuatFromPitch@@YAXMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d560	?PitchToQuat@@YAXMQAM@Z	src/universal/com_math.cpp	Mac debug info
 0044d5b0	?QuatFromYaw@@YAXMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
-0044d600	?QuatFromRoll@@YAXMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
-0044d640	?QuatFromAxisAngle@@YAXMQBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044d600	?RollToQuat@@YAXMQAM@Z	src/universal/com_math.cpp	Mac debug info
+0044d640	?AngleAxisToQuat@@YAXMQBMQAM@Z	src/universal/com_math.cpp	Mac debug info
 0044d6a0	?MatrixRotationX@@YAXQAY02MM@Z	src/universal/com_math.cpp	finished CoD2 target
 0044d710	?MatrixRotationY@@YAXQAY02MM@Z	src/universal/com_math.cpp	finished CoD2 target
 0044d780	?MatrixRotationZ@@YAXQAY02MM@Z	src/universal/com_math.cpp	finished CoD2 target
 0044d7f0	?InfinitePerspectiveMatrix@@YAXQAY03MMMM@Z	src/universal/com_math.cpp	Mac debug info
 0044d900	?OrthographicMatrix@@YAXQAY03MMMM@Z	src/universal/com_math.cpp	finished CoD2 target
 0044da70	?MatrixForViewer@@YAXQAY03MQBMQAY02$$CBM@Z	src/universal/com_math.cpp	Mac debug info
-0044dbf0	?ColorBytesFromRGB@@YAIMMM@Z	src/universal/com_math.cpp	finished CoD2 target
-0044dc30	?ColorBytesFromRGBA@@YAIMMMM@Z	src/universal/com_math.cpp	finished CoD2 target
-0044dc80	?Vec3NormalizeByMax@@YAMQBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044dbf0	?ColorBytes3@@YAIMMM@Z	src/universal/com_math.cpp	Mac debug info
+0044dc30	?ColorBytes4@@YAIMMMM@Z	src/universal/com_math.cpp	Mac debug info
+0044dc80	?NormalizeColor@@YAMQBMQAM@Z	src/universal/com_math.cpp	Mac debug info
 0044dd00	?AngleMod@@YAMM@Z	src/universal/com_math.cpp	Quake III source
 0044dd30	?LerpAngle@@YAMMMM@Z	src/universal/com_math.cpp	Quake III source
 0044dd90	?AngleSubtract@@YAMMM@Z	src/universal/com_math.cpp	Quake III source
@@ -919,7 +919,7 @@ address	symbol	source file	name from
 0044dfb0	?AngleDelta@@YAMMM@Z	src/universal/com_math.cpp	Quake III source
 0044e000	?RadiusFromBounds@@YAMQBM0@Z	src/universal/com_math.cpp	Quake III source
 0044e0f0	?RadiusFromBounds2D@@YAMQBM0@Z	src/universal/com_math.cpp	finished CoD2 target
-0044e1a0	?ExpandBoundsByDelta@@YAXQAM0QBM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044e1a0	?ExtendBounds@@YAXQAM0QBM@Z	src/universal/com_math.cpp	Mac debug info
 0044e220	?ExpandBoundsToWidth@@YAXQAM0@Z	src/universal/com_math.cpp	finished CoD2 target
 0044e380	?ShrinkBoundsToHeight@@YAXQAM0@Z	src/universal/com_math.cpp	finished CoD2 target
 0044e4f0	_ClearBounds	src/universal/com_math.cpp	Quake III source
@@ -934,12 +934,12 @@ address	symbol	source file	name from
 0044e9b0	?BoundsOverlapEpsilon2D@@YAHQBM000M@Z	src/universal/com_math.cpp	finished CoD2 target
 0044ea10	_ExpandBounds	src/universal/com_math.cpp	Mac debug info
 0044ea90	?ExpandBounds2D@@YAXQBM0QAM1@Z	src/universal/com_math.cpp	finished CoD2 target
-0044eaf0	?TransformBounds@@YAXQAY02$$CBMQBM0QAY02M@Z	src/universal/com_math.cpp	finished CoD2 target
-0044ebb0	?TransformBoundsExpand@@YAXQAY02$$CBMQBM0QAY02M@Z	src/universal/com_math.cpp	finished CoD2 target
+0044eaf0	?GetRotatedBounds@@YAXQAY02$$CBMQBM0QAY02M@Z	src/universal/com_math.cpp	Mac debug info
+0044ebb0	?ExpandRotatedBounds@@YAXQAY02$$CBMQBM0QAY02M@Z	src/universal/com_math.cpp	Mac debug info
 0044ebf0	?AxisIdentity@@YAXQAY02M@Z	src/universal/com_math.cpp	finished CoD2 target
 0044ec20	_AxisCopy	src/universal/com_math.cpp	Quake III source
-0044ec60	?MatrixTranspose@@YAXQAY02$$CBMQAY02M@Z	src/universal/com_math.cpp	Mac debug info
-0044ecf0	?AxisTransformComponents@@YAXQAY02$$CBMMMMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044ec60	?AxisTranspose@@YAXQAY02$$CBMQAY02M@Z	src/universal/com_math.cpp	Mac debug info
+0044ecf0	?AxisTransformVector@@YAXQAY02$$CBMMMMQAM@Z	src/universal/com_math.cpp	Mac debug info
 0044ed50	_AnglesToAxis	src/universal/com_math.cpp	Quake III source
 0044eda0	?YawToAxis@@YAXMQAY02M@Z	src/universal/com_math.cpp	Mac debug info
 0044ee00	_AxisToAngles	src/universal/com_math.cpp	Mac debug info
@@ -951,19 +951,19 @@ address	symbol	source file	name from
 0044fa20	?ProjectPointOnPlane@@YAXQBM0QAM@Z	src/universal/com_math.cpp	Quake III source
 0044fb30	_SetPlaneSignbits	src/universal/com_math.cpp	Quake III source
 0044fb80	_BoxOnPlaneSide	src/universal/com_math.cpp	Quake III source
-0044fe10	?PointInCylinderArc@@YAHQBMM0MMMM@Z	src/universal/com_math.cpp	finished CoD2 target
+0044fe10	?IsPosInsideArc@@YAHQBMM0MMMM@Z	src/universal/com_math.cpp	Mac debug info
 0044ff80	?BoxDistSqrdExceeds@@YAHQBM00M@Z	src/universal/com_math.cpp	finished CoD2 target
 004500d0	_Q_round	src/universal/com_math.cpp	finished CoD2 target
 00450100	?Vec3ScaleToUnitMax@@YAMQBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
-00450190	?VectorRotate@@YAXQBM0QAM@Z	src/universal/com_math.cpp	Quake III source
-00450290	?VectorRotateAroundOrigin@@YAXQBM00QAM@Z	src/universal/com_math.cpp	finished CoD2 target
+00450190	?VectorRotateAngles@@YAXQBM0QAM@Z	src/universal/com_math.cpp	Mac debug info
+00450290	?VectorRotateAnglesAroundPoint@@YAXQBM00QAM@Z	src/universal/com_math.cpp	Mac debug info
 004502f0	?SphericalToCartesian@@YAXQAMMM@Z	src/universal/com_math.cpp	finished CoD2 target
 00450360	?PitchForYawOnNormal@@YAMMQBM@Z	src/universal/com_math.cpp	finished CoD2 target
 00450440	?Rand_Init@@YAXH@Z	src/universal/com_math.cpp	finished CoD2 target
 00450450	?flrand@@YAMMM@Z	src/universal/com_math.cpp	finished CoD2 target
 004504a0	?irand@@YAHHH@Z	src/universal/com_math.cpp	finished CoD2 target
 004504d0	?TransformVectorByAnimMat@@YAXPBMPBUDObjAnimMat@@PAM@Z	src/universal/com_math.cpp	finished CoD2 target
-004504e0	?AxisToQuat@@YAXQAY02$$CBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
+004504e0	?ConvertMatToQuat@@YAXQAY02$$CBMQAM@Z	src/universal/com_math.cpp	Mac debug info
 00450710	?SinCosDegrees@@YAXMPAM0@Z	src/universal/com_math.cpp	finished CoD2 target
 00450850	_SnapFloatBits	src/universal/com_math.cpp	finished CoD2 target
 004508a0	?SnapFloatToGrid@@YAMMMM@Z	src/universal/com_math.cpp	finished CoD2 target
@@ -972,7 +972,7 @@ address	symbol	source file	name from
 00450c10	?PointOnSphereFromUniformDeviates@@YAXMMPAM@Z	src/universal/com_math.cpp	finished CoD2 target
 00450c90	?PointOnHemisphereFromUniformDeviates@@YAXMMPAM@Z	src/universal/com_math.cpp	finished CoD2 target
 00450d00	?SpiralPointsInCircle@@YAXHPAMH@Z	src/universal/com_math.cpp	finished CoD2 target
-00450e30	?SpiralPointsOnHemisphere@@YAXHPAMH@Z	src/universal/com_math.cpp	finished CoD2 target
+00450e30	?UniformPointsOnHemisphere@@YAXHPAMH@Z	src/universal/com_math.cpp	Mac debug info
 00450f70	?SpiralPointsOnSphere@@YAXHPAMH@Z	src/universal/com_math.cpp	finished CoD2 target
 004510d0	?LinearTrack@@YAMMMMM@Z	src/universal/com_math.cpp	finished CoD2 target
 00451140	?LinearTrackAngle@@YAMMMMM@Z	src/universal/com_math.cpp	finished CoD2 target
@@ -982,19 +982,19 @@ address	symbol	source file	name from
 004513c0	?ByteToDir@@YAXHQAM@Z	src/universal/com_math.cpp	Quake III source
 00451410	_Vec3Distance	src/universal/com_math.cpp	Mac debug info
 00451460	_Vec3DistanceSq	src/universal/com_math.cpp	Mac debug info
-004514a0	?DistSqToSegment@@YAMQBM00M@Z	src/universal/com_math.cpp	finished CoD2 target
+004514a0	?Vec3DistanceSqToSegment@@YAMQBM00M@Z	src/universal/com_math.cpp	Mac debug info
 00451580	?Vec2Distance@@YAMQBM0@Z	src/universal/com_math.cpp	finished CoD2 target
 004515c0	?Vec2DistanceSq@@YAMQBM0@Z	src/universal/com_math.cpp	finished CoD2 target
 004515f0	_Vec3MajorAxis	src/universal/com_math.cpp	Mac debug info
-004516a0	_PickProjectionAxes	src/universal/com_math.cpp	finished CoD2 target
+004516a0	_Vec3ProjectionCoords	src/universal/com_math.cpp	Mac debug info
 004517c0	_Vec3NormalizeTo	src/universal/com_math.cpp	Mac debug info
 00451860	?Vec2NormalizeTo@@YAMQBMQAM@Z	src/universal/com_math.cpp	finished CoD2 target
-004518e0	?Vec3PackUnitVec@@YAHQBM@Z	src/universal/com_math.cpp	finished CoD2 target
+004518e0	?Vec3PackNormalized@@YAHQBM@Z	src/universal/com_math.cpp	Mac debug info
 00451970	?RotatePointAroundVector@@YAXQAMQBM1M@Z	src/universal/com_math.cpp	Quake III source
-00451c80	?AxisFromForwardYaw@@YAXQAY02MM@Z	src/universal/com_math.cpp	finished CoD2 target
+00451c80	?RotateAroundDirection@@YAXQAY02MM@Z	src/universal/com_math.cpp	Mac debug info
 00451d10	_MakeNormalVectors	src/universal/com_math.cpp	Quake III source
 00451db0	?MatrixInverseOrthogonal43@@YAXQAY02$$CBMQAY02M@Z	src/universal/com_math.cpp	Mac debug info
-00451e00	?PointInPolygon@@YAHPAY02$$CBMHQBM1@Z	src/universal/com_math.cpp	finished CoD2 target
+00451e00	?WindingContainsCoplanarPoint@@YAHPAY02$$CBMHQBM1@Z	src/universal/com_math.cpp	Mac debug info
 00451ee0	?Com_HashKey@@YAHPBDH@Z	src/universal/com_shared.cpp	Quake III source
 00451f30	?Com_RealTime@@YAHPAUqtime_s@@@Z	src/universal/com_shared.cpp	Quake III source
 00452030	_Com_Memset	src/universal/com_shared.cpp	Quake III source
@@ -1039,7 +1039,7 @@ address	symbol	source file	name from
 00455aa0	?Dvar_GetUnpackedColor@@YAXPBUdvar_s@@PAM@Z	src/universal/dvar.cpp	finished CoD2 target
 00455bc0	?Dvar_GetUnpackedColorByName@@YAXPBDPAM@Z	src/universal/dvar.cpp	finished CoD2 target
 00455ce0	?Dvar_ClearFlags@@YAXPBUdvar_s@@H@Z	src/universal/dvar.cpp	finished CoD2 target
-00455e60	?Dvar_ClearFlagsFromAll@@YAXH@Z	src/universal/dvar.cpp	finished CoD2 target
+00455e60	?Dvar_UnregisterSystem@@YAXH@Z	src/universal/dvar.cpp	Mac debug info
 00455fc0	?Dvar_ChangeResetValue@@YAXPAUdvar_s@@UDvarValue@@@Z	src/universal/dvar.cpp	Mac debug info
 00456490	?Dvar_MakeLatchedValueCurrent@@YAXPAUdvar_s@@@Z	src/universal/dvar.cpp	finished CoD2 target
 004564b0	?Dvar_ClearLatchedValue@@YAXPAUdvar_s@@@Z	src/universal/dvar.cpp	finished CoD2 target
@@ -1080,10 +1080,10 @@ address	symbol	source file	name from
 00458270	?Dvar_SetFromStringByName@@YAXPBD0@Z	src/universal/dvar.cpp	Mac debug info
 004582b0	?Dvar_SetCommand@@YAXPBD0@Z	src/universal/dvar.cpp	finished CoD2 target
 00458320	?Dvar_Reset@@YAXPAUdvar_s@@W4DvarSetSource@@@Z	src/universal/dvar.cpp	Mac debug info
-00458380	?Dvar_SetCheatsToReset@@YAXXZ	src/universal/dvar.cpp	finished CoD2 target
+00458380	?Dvar_SetCheatState@@YAXXZ	src/universal/dvar.cpp	Mac debug info
 004583b0	_Dvar_Init	src/universal/dvar.cpp	finished CoD2 target
 004583f0	?Dvar_AnyLatchedValues@@YA_NXZ	src/universal/dvar.cpp	finished CoD2 target
-00458430	?Dvar_LoadDvarsFromBuffer@@YAXPBDH@Z	src/universal/dvar.cpp	finished CoD2 target
+00458430	?Dvar_DeserializeDvars@@YAXPBDH@Z	src/universal/dvar.cpp	Mac debug info
 00458570	?Dvar_ResetDvars@@YAXHW4DvarSetSource@@@Z	src/universal/dvar.cpp	finished CoD2 target
 004585b0	?Com_LoadDvarsFromBuffer@@YAHPAPBDHPBD1@Z	src/universal/dvar.cpp	Mac debug info
 00458920	?Com_GetParseThreadInfo@@YAPAUParseThreadInfo@@XZ	src/universal/q_parse.cpp	finished CoD2 target
@@ -1095,8 +1095,8 @@ address	symbol	source file	name from
 00458ad0	?Com_SetCSV@@YAXH@Z	src/universal/q_parse.cpp	Mac debug info
 00458af0	_Com_SetParseNegativeNumbers	src/universal/q_parse.cpp	finished CoD2 target
 00458b10	_Com_GetCurrentParseLine	src/universal/q_parse.cpp	Quake III source
-00458b30	?Com_SetScriptWarningPrefix@@YAXPBD@Z	src/universal/q_parse.cpp	finished CoD2 target
-00458c00	?Com_SetScriptErrorPrefix@@YAXPBD@Z	src/universal/q_parse.cpp	finished CoD2 target
+00458b30	?Com_SetScriptErrorPrefix@@YAXPBD@Z	src/universal/q_parse.cpp	Mac debug info
+00458c00	?Com_SetScriptWarningPrefix@@YAXPBD@Z	src/universal/q_parse.cpp	Mac debug info
 00458cd0	?Com_ScriptError@@YAXPBDZZ	src/universal/q_parse.cpp	Quake III source
 00458d80	?Com_ScriptWarning@@YAXPBDZZ	src/universal/q_parse.cpp	Quake III source
 00458e30	_Com_UngetToken	src/universal/q_parse.cpp	Quake III source
@@ -1119,7 +1119,7 @@ address	symbol	source file	name from
 00459b30	?Com_Parse2DMatrix@@YAXPAPBDHHPAM@Z	src/universal/q_parse.cpp	Quake III source
 00459be0	?Com_Parse3DMatrix@@YAXPAPBDHHHPAM@Z	src/universal/q_parse.cpp	Quake III source
 00459ca0	_ColorIndex	src/universal/q_shared.cpp	Quake III source
-00459cc0	_Com_GetFilenameSubString	src/universal/q_shared.cpp	finished CoD2 target
+00459cc0	_Com_SkipPath	src/universal/q_shared.cpp	Mac debug info
 00459cf0	_COM_GetExtension	src/universal/q_shared.cpp	finished CoD2 target
 00459d70	_Com_StripExtension	src/universal/q_shared.cpp	Quake III source
 00459da0	_Com_StripFilename	src/universal/q_shared.cpp	finished CoD2 target
@@ -1128,12 +1128,12 @@ address	symbol	source file	name from
 00459e10	_LittleLong64	src/universal/q_shared.cpp	finished CoD2 target
 00459e30	_LittleShort	src/universal/q_shared.cpp	Quake III source
 00459e40	_LittleLong	src/universal/q_shared.cpp	Quake III source
-00459e50	_LittleFloat	src/universal/q_shared.cpp	Quake III source
-00459e60	_LittleFloatAsInt	src/universal/q_shared.cpp	finished CoD2 target
+00459e50	_LittleFloatRead_Util	src/universal/q_shared.cpp	Mac debug info
+00459e60	_LittleFloatWrite_Util	src/universal/q_shared.cpp	Mac debug info
 00459e70	_UNNAMED_00459e70	src/universal/q_shared.cpp	unproven
 00459e80	_UNNAMED_00459e80	src/universal/q_shared.cpp	unproven
-00459e90	_UNNAMED_00459e90	src/universal/q_shared.cpp	unproven
-00459ea0	_UNNAMED_00459ea0	src/universal/q_shared.cpp	unproven
+00459e90	_LittleFloatRead	src/universal/q_shared.cpp	Mac debug info
+00459ea0	_LittleFloatWrite	src/universal/q_shared.cpp	Mac debug info
 00459eb0	_ShortSwap	src/universal/q_shared.cpp	Quake III source
 00459ed0	_ShortNoSwap	src/universal/q_shared.cpp	Quake III source
 00459ee0	_LongSwap	src/universal/q_shared.cpp	Quake III source
@@ -1170,17 +1170,17 @@ address	symbol	source file	name from
 0045ab00	_Info_Validate	src/universal/q_shared.cpp	Quake III source
 0045ab30	_Info_SetValueForKey	src/universal/q_shared.cpp	Quake III source
 0045ae00	_Info_SetValueForKey_Big	src/universal/q_shared.cpp	Quake III source
-0045b0d0	_OrientationPosToWorld	src/universal/q_shared.cpp	finished CoD2 target
-0045b180	_OrientationDirToWorld	src/universal/q_shared.cpp	finished CoD2 target
-0045b220	_OrientationPlaneToWorld	src/universal/q_shared.cpp	finished CoD2 target
-0045b2a0	_OrientationPosToLocal	src/universal/q_shared.cpp	finished CoD2 target
-0045b350	_OrientationDirToLocal	src/universal/q_shared.cpp	finished CoD2 target
+0045b0d0	_OrientationPosToWorldPos	src/universal/q_shared.cpp	Mac debug info
+0045b180	_OrientationDirToWorldDir	src/universal/q_shared.cpp	Mac debug info
+0045b220	_OrientationPlaneToWorldPlane	src/universal/q_shared.cpp	Mac debug info
+0045b2a0	_OrientationPosFromWorldPos	src/universal/q_shared.cpp	Mac debug info
+0045b350	_OrientationDirFromWorldDir	src/universal/q_shared.cpp	Mac debug info
 0045b3f0	_TransformPoint	src/universal/q_shared.cpp	finished CoD2 target
-0045b4c0	_OrientationPlaneToLocal	src/universal/q_shared.cpp	finished CoD2 target
-0045b540	_MatrixVecScaleAddTransform43	src/universal/q_shared.cpp	finished CoD2 target
-0045b5f0	_TransformPlane	src/universal/q_shared.cpp	finished CoD2 target
-0045b670	_OrientationPosToLocalScaled	src/universal/q_shared.cpp	finished CoD2 target
-0045b780	_OrientationPlaneToLocalScaled	src/universal/q_shared.cpp	finished CoD2 target
+0045b4c0	_OrientationPlaneFromWorldPlane	src/universal/q_shared.cpp	Mac debug info
+0045b540	_ScaledOrientationPosToWorldPos	src/universal/q_shared.cpp	Mac debug info
+0045b5f0	_ScaledOrientationPlaneToWorldPlane	src/universal/q_shared.cpp	Mac debug info
+0045b670	_ScaledOrientationPosFromWorldPos	src/universal/q_shared.cpp	Mac debug info
+0045b780	_ScaledOrientationPlaneFromWorldPlane	src/universal/q_shared.cpp	Mac debug info
 0045b800	_Com_AssembleFilepath	src/universal/q_shared.cpp	finished CoD2 target
 0045ba10	_FloatReadNoSwap	src/universal/q_shared.cpp	finished CoD2 target
 0045ba20	_FloatWriteNoSwap	src/universal/q_shared.cpp	finished CoD2 target
@@ -1643,10 +1643,10 @@ address	symbol	source file	name from
 00453750	?Dvar_DomainToString_Internal@@YAPBDETDvarLimits@@PADHPAH@Z	src/universal/dvar.cpp	finished CoD2 target
 00453c00	?Dvar_FindMalleableVar@@YAPAUdvar_s@@PBD@Z	src/universal/dvar.cpp	finished CoD2 target
 004543b0	?Dvar_UpdateRegistration@@YAXPAUdvar_s@@PBDEGUDvarValue@@TDvarLimits@@@Z	src/universal/dvar.cpp	finished CoD2 target
-00454720	?Dvar_InternString@@YAPBDPBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00454720	?Dvar_CopyString@@YAPBDPBD@Z	src/universal/dvar.cpp	Mac debug info
 004547e0	?Dvar_SetCurrentStringValue@@YAXPAUdvar_s@@PBD@Z	src/universal/dvar.cpp	finished CoD2 target
 00454890	?Dvar_SetLatchedStringValue@@YAXPAUdvar_s@@PBD@Z	src/universal/dvar.cpp	finished CoD2 target
-00454940	?Dvar_SetResetStringValue@@YAXPAUdvar_s@@PBD@Z	src/universal/dvar.cpp	finished CoD2 target
+00454940	?Dvar_AssignResetString@@YAXPAUdvar_s@@PBD@Z	src/universal/dvar.cpp	Mac debug info
 00454c60	?Dvar_StringToVec2@@YAPAMPBD@Z	src/universal/dvar.cpp	finished CoD2 target
 00454cf0	?Dvar_StringToVec3@@YAPAMPBD@Z	src/universal/dvar.cpp	finished CoD2 target
 00454d80	?Dvar_StringToVec4@@YAPAMPBD@Z	src/universal/dvar.cpp	finished CoD2 target

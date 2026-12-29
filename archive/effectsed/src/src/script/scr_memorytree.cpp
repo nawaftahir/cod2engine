@@ -4,7 +4,7 @@
 
 scrMemTreePub_t scrMemTreePub;
 scrMemTreeGlob_t scrMemTreeGlob;
-int scrMemTree_unreferenced = 0; // unreferenced; its name is not known
+int marker_scr_memorytree;
 // Debug record of every allocated node: its type and its size class.
 struct scrMemTreeDebugGlob_t
 {

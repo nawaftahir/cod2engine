@@ -3,7 +3,7 @@
 #include <time.h>
 
 // unreferenced storage before the Com_Memcpy flags, as in cod2rad (there 0x8c bytes); name and type unknown
-int UNNAMED_14bb6298;
+int marker_com_shared;
 
 typedef struct qtime_s
 {

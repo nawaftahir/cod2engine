@@ -3,8 +3,6 @@
 #include "../src/universal/dvar.h"
 #include "../src/universal/com_files.h"
 
-int UNNAMED_14bd5800[2]; // not referenced in retail, original name unknown; the owning file is a guess (the last one linked)
-
 // installDir -> fs_basepath, baseGame -> fs_basegame, game -> fs_game
 extern "C" void InitFilesystem(const char *installDir, const char *game, const char *baseGame)
 {

@@ -28,9 +28,10 @@ The folders follow the build machine's tree, `e:\projects\cod2src\`, which the e
   `UNNAMED_<address>` are unknown.
 - Inline assembler is used only where the engine had it: `Com_Memcpy`/`Com_Memset`, float rounding in `com_math.h`, one
   `com_math.cpp` helper and the assert stack walk.
-- Seven places are marked `stand-in`. They do nothing at run time and only make the compiler produce the retail code; the
+- Six places are marked `stand-in`. They do nothing at run time and only make the compiler produce the retail code; the
   original spelling is not known. `geometry.cpp` also has one `#pragma auto_inline`.
-- zlib is built with `/Za` (see `srcs.mk`). That flag is ours: it makes the compiler keep the retail register order in `inflate_blocks`.
+- `marker_<file>`: many shared files hold one unused int. Its place in the exe fits this name; the spelling is from Rose's
+  [cod2map-cod2](https://github.com/7894752/cod2map-cod2), who has it from later link maps.
 
 ## Build
 

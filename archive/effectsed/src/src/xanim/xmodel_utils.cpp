@@ -10,7 +10,7 @@ struct XModelLodOverride {
 };
 
 XModelLodOverride xmodelLodOverride[MAX_LODS];
-int xmodelUtils_unreferenced = 0; // unreferenced; its name is not known
+int marker_xmodel_utils;
 
 const char *XModelGetName(const XModel *model)
 {

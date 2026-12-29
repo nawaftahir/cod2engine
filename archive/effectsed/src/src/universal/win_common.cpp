@@ -6,7 +6,7 @@
 #include <string.h>
 #include "com_files.h"
 #include "com_memory.h"
-int win_common_unused[4]; // not referenced in retail, original name unknown
+int marker_win_shared;
 #define MAX_FOUND_FILES 0x1000
 #define MAX_OSPATH 256
 

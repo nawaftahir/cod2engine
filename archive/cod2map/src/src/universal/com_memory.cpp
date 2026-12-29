@@ -10,7 +10,7 @@ void Hunk_CheckTempMemoryHighClear( void );
 
 static fileData_t *com_fileDataHashTable[FILEDATA_HASH_SIZE];
 static fileData_t *com_hunkData;
-dvar_t *UNNAMED_bss_6; // not referenced in retail, original name unknown
+int marker_com_memory;
 
 // storage in its original order; the unreferenced blocks keep that layout
 int g_largeLocalPos;	// unreferenced storage, sized from the layout
@@ -40,7 +40,7 @@ static void Z_FreeRaw( void *ptr );
 
 
 
-void Z_VirtualDecommit( void *ptr, int size )
+void Z_VirtualDecommitInternal( void *ptr, int size )
 {
 	VirtualFree( ptr, size, MEM_DECOMMIT );
 }
@@ -264,7 +264,7 @@ void *Z_MallocGarbageInternal( int size )
 
 
 
-void *CommitMemory(int size)
+void *Z_TryVirtualAllocInternal(int size)
 {
     return VirtualAlloc(NULL, size, MEM_COMMIT, PAGE_READWRITE);
 }
@@ -520,7 +520,7 @@ void *CommitMemory(int size)
 
 void *Z_VirtualAllocInternal(unsigned int size)
 {
-    void *buf = CommitMemory(size);
+    void *buf = Z_TryVirtualAllocInternal(size);
     if (!buf)
     {
         assertFail(0, "Z_VirtualAlloc: failed to allocate %d bytes", size);
@@ -531,9 +531,9 @@ void *Z_VirtualAllocInternal(unsigned int size)
 }
 
 // unreferenced; its name is not known
-void *Z_VirtualReserve(int size);
+void *Z_VirtualReserveInternal(int size);
 
-void *Z_VirtualReserve(int size)
+void *Z_VirtualReserveInternal(int size)
 {
     return VirtualAlloc(0, size, MEM_RESERVE, PAGE_READWRITE);
 }
@@ -1140,7 +1140,7 @@ int Hunk_SetMark( void )
 }
 #line 1130
 
-void Hunk_ClearHigh( int memory )
+void Hunk_ClearToMark( int memory )
 {
 #line 1226
 	assert( Sys_IsMainThread() );
@@ -1151,7 +1151,7 @@ void Hunk_ClearHigh( int memory )
 }
 #line 1139
 
-int Hunk_GetLowPermanent( void )
+int Hunk_SetMarkLow( void )
 {
 #line 1246
 	assert( Sys_IsMainThread() );
@@ -1160,7 +1160,7 @@ int Hunk_GetLowPermanent( void )
 }
 #line 1146
 
-void Hunk_ClearLow( int memory )
+void Hunk_ClearToMarkLow( int memory )
 {
 #line 1261
 	assert( Sys_IsMainThread() );
@@ -1627,8 +1627,8 @@ void Hunk_ConvertTempToPermLowInternal( void )
 
 
 
-void *Hunk_AllocateTempMemory( int size );
-void *Hunk_AllocateTempMemory( int size )
+void *Hunk_AllocateTempMemoryInternal( int size );
+void *Hunk_AllocateTempMemoryInternal( int size )
 {
 	void *buf;
 	hunkHeader_t *hdr;

@@ -9,7 +9,7 @@
 #define UNDEFINED_PART 255
 
 static int DObjGetBoneIndexInternal(const DObj_s *obj, unsigned int name);
-int dobj_unreferenced = 0; // unreferenced; its name is not known
+int marker_dobj;
 static unsigned int g_empty = 0;
 
 const char *DObjGetBoneName(const DObj_s *obj, int boneIndex);

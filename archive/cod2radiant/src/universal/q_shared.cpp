@@ -1461,11 +1461,11 @@ void OrientationDirToLocal( const orientation_t *orient, const float *dir, float
 
 
 
-
-
-
-// Unreferenced storage; original declarations unknown (sized from the layout).
-static int unusedStorage[2];
+// not referenced here; type and name from the Mac debug info
+struct TraceCheckCount { int global; int *edges; int *verts; unsigned short *partitions; };
+struct TraceThreadInfo { TraceCheckCount checkcount; struct cbrush_t *box_brush; struct cmodel_t *box_model; };
+TraceThreadInfo g_traceThreadInfo[1];
+int marker_q_shared;
 
 qboolean ParseConfigStringToStruct( unsigned char *pStruct, const cspField_t *pFieldList, int iNumFields, const char *pszBuffer, int iMaxFieldTypes,
                                     int ( *parseSpecialFieldType )( unsigned char *, const char *, const int ), void ( *parseStrCpy )( unsigned char *, const char * ) )

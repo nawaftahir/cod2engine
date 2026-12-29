@@ -84,7 +84,7 @@ static void Geo_TransformModelVertex(int vertIndex, const orientation_t *or)
 	radAssertMsg((vertIndex >= 0 && vertIndex < diskVertCount), s_dis1, "(vertIndex) = %i", vertIndex);
 	radAssert(or, s_dis0);
 
-	OrientationPosToWorld(or, geoVertices[vertIndex].xyz, geoGlob.worldSpaceXyz[vertIndex]);
+	OrientationPosToWorldPos(or, geoVertices[vertIndex].xyz, geoGlob.worldSpaceXyz[vertIndex]);
 }
 
 void Lighting_UseLightmap(int lmapIndex);
@@ -1142,9 +1142,9 @@ static bool Geo_BuildTriangleTransport(GeoTriangle_t *tri, TransportTri_t *trans
 		xyz[i] = geoGlob.worldSpaceXyz[tri->indices[i]];
 		lmap[i][1] = geoVertices[tri->indices[i]].lmapSt[1] * 512.0f;
 		lmap[i][2] = 0.0f;
-		OrientationDirToWorld(&geoGlob.modelOrientation[(unsigned short)tri->modelIndex], geoVertices[tri->indices[i]].tangent, tangent[i]);
-		OrientationDirToWorld(&geoGlob.modelOrientation[(unsigned short)tri->modelIndex], geoVertices[tri->indices[i]].binormal, binormal[i]);
-		OrientationDirToWorld(&geoGlob.modelOrientation[(unsigned short)tri->modelIndex], geoVertices[tri->indices[i]].normal, normal[i]);
+		OrientationDirToWorldDir(&geoGlob.modelOrientation[(unsigned short)tri->modelIndex], geoVertices[tri->indices[i]].tangent, tangent[i]);
+		OrientationDirToWorldDir(&geoGlob.modelOrientation[(unsigned short)tri->modelIndex], geoVertices[tri->indices[i]].binormal, binormal[i]);
+		OrientationDirToWorldDir(&geoGlob.modelOrientation[(unsigned short)tri->modelIndex], geoVertices[tri->indices[i]].normal, normal[i]);
 	}
 
 	if (!LinearMapping_Setup(base, lmap[0], lmap[1], lmap[2], &mapping))

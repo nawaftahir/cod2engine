@@ -10,7 +10,7 @@
 dvar_t *sortedDvars;
 int dvar_modifiedFlags;
 int dvarCount;
-int dvarCountUnused; // not referenced in retail, original name unknown
+int marker_dvar;
 dvar_t *dvar_cheats;
 dvar_t dvarPool[MAX_DVARS];
 
@@ -136,7 +136,7 @@ static void Dvar_FreeNameString(const char *name)
 
 
 // the empty string, single digits and "on"/"off" are shared constants
-static const char *Dvar_InternString(const char *string)
+static const char *Dvar_CopyString(const char *string)
 {
 	unsigned int length;
 
@@ -208,7 +208,7 @@ static void Dvar_SetCurrentStringValue(dvar_t *dvar, const char *string)
 	else if ( dvar->reset.string && (string == dvar->reset.string || !strcmp(string, dvar->reset.string)) )
 		dvar->current.string = dvar->reset.string;
 	else
-		dvar->current.string = Dvar_InternString(string);
+		dvar->current.string = Dvar_CopyString(string);
 }
 
 static void Dvar_SetLatchedStringValue(dvar_t *dvar, const char *string)
@@ -218,11 +218,11 @@ static void Dvar_SetLatchedStringValue(dvar_t *dvar, const char *string)
 	else if ( dvar->reset.string && (string == dvar->reset.string || !strcmp(string, dvar->reset.string)) )
 		dvar->latched.string = dvar->reset.string;
 	else
-		dvar->latched.string = Dvar_InternString(string);
+		dvar->latched.string = Dvar_CopyString(string);
 }
 
 
-static void Dvar_SetResetStringValue(dvar_t *dvar, const char *string)
+static void Dvar_AssignResetString(dvar_t *dvar, const char *string)
 {
 	assert( string );
 	if ( dvar->current.string && (string == dvar->current.string || !strcmp(string, dvar->current.string)) )
@@ -230,7 +230,7 @@ static void Dvar_SetResetStringValue(dvar_t *dvar, const char *string)
 	else if ( dvar->latched.string && (string == dvar->latched.string || !strcmp(string, dvar->latched.string)) )
 		dvar->reset.string = dvar->latched.string;
 	else
-		dvar->reset.string = Dvar_InternString(string);
+		dvar->reset.string = Dvar_CopyString(string);
 }
 
 
@@ -1322,9 +1322,9 @@ static void Dvar_PerformUnregistration(dvar_t *dvar)
 	else
 		vector = NULL;
 
-	dvar->current.string = Dvar_InternString(Dvar_DisplayableLatchedValue(dvar));
+	dvar->current.string = Dvar_CopyString(Dvar_DisplayableLatchedValue(dvar));
 	dvar->latched.string = dvar->current.string;
-	Dvar_SetResetStringValue(dvar, Dvar_DisplayableResetValue(dvar));
+	Dvar_AssignResetString(dvar, Dvar_DisplayableResetValue(dvar));
 	dvar->type = DVAR_TYPE_STRING;
 
 	if ( vector )
@@ -1359,7 +1359,7 @@ void Dvar_ClearFlags(const dvar_t *dvar, int sysFlag)
 
 
 
-void Dvar_ClearFlagsFromAll(int sysFlag)
+void Dvar_UnregisterSystem(int sysFlag)
 {
 	dvar_t *dvar;
 
@@ -1379,7 +1379,7 @@ static void Dvar_UpdateResetValue(dvar_t *dvar, DvarValue value)
 	{
 	case DVAR_TYPE_STRING:
 		Dvar_FreeResetString(dvar);
-		Dvar_SetResetStringValue(dvar, value.string);
+		Dvar_AssignResetString(dvar, value.string);
 		break;
 	case DVAR_TYPE_FLOAT_2:
 		Vector2Copy(value.vector, dvar->reset.vector);
@@ -1626,7 +1626,7 @@ static dvar_t *Dvar_RegisterNew(const char *dvarName, unsigned char type, unsign
 	switch ( type )
 	{
 	case DVAR_TYPE_STRING:
-		dvar->current.string = Dvar_InternString(value.string);
+		dvar->current.string = Dvar_CopyString(value.string);
 		dvar->latched.string = dvar->current.string;
 		dvar->reset.string = dvar->current.string;
 		break;
@@ -2334,7 +2334,7 @@ void Dvar_Reset(dvar_t *dvar, DvarSetSource setSource)
 	assert( dvar );
 	Dvar_SetVariant(dvar, dvar->reset, setSource);
 }
-void Dvar_SetCheatsToReset()
+void Dvar_SetCheatState()
 {
 	dvar_t *dvar;
 
@@ -2474,7 +2474,7 @@ int Dvar_SaveDvars(char *buffer, int flags)
 
 
 
-void Dvar_LoadDvarsFromBuffer(const char *buf, int len)
+void Dvar_DeserializeDvars(const char *buf, int len)
 {
 	int pos;
 	const char *dvarName;

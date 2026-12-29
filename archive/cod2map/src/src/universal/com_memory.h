@@ -67,7 +67,7 @@ const char* Hunk_SetDataForFile(int type, const char *name, void *data, void *(*
 qboolean Hunk_DataOnHunk(void *data);
 void* Hunk_AllocAlignInternal(int size, int aligment);
 void *Hunk_AllocInternal( int size );
-EXTERN_C void* Hunk_AllocateTempMemory(int size);
+EXTERN_C void* Hunk_AllocateTempMemoryInternal(int size);
 void* Hunk_AllocateTempMemoryHighInternal(int size);
 void* Hunk_AllocLowAlignInternal(int size, int aligment);
 void* Hunk_AllocLowInternal(int n);
@@ -83,8 +83,8 @@ union XAssetHeader
 void DB_EnumXAssets(XAssetType type, void (*func)(XAssetHeader, void *), void *inData, bool includeOverride);
 void Hunk_ClearTempMemoryInternal();
 void Hunk_ClearTempMemoryHighInternal();
-void Hunk_ClearHigh(int memory);
-void Hunk_ClearLow(int memory);
+void Hunk_ClearToMark(int memory);
+void Hunk_ClearToMarkLow(int memory);
 void Hunk_Clear();
 int Hunk_SetMark();
 void Hunk_ClearTempMemoryHigh();
@@ -106,7 +106,7 @@ void Com_InitHunkMemory( void );
 #define Z_VirtualFree Z_VirtualFreeInternal
 
 #define Hunk_Alloc Hunk_AllocInternal
-#define Hunk_AllocateTempMemory Hunk_AllocateTempMemory
+
 
 #define copystring CopyStringInternal
 #define FreeString Z_FreeInternal
@@ -125,9 +125,9 @@ private:
 	int reserved[3];
 };
 
-void *Z_VirtualReserve(int size);
+void *Z_VirtualReserveInternal(int size);
 void Z_VirtualCommitInternal(void *ptr, int size);
-void Z_VirtualDecommit(void *ptr, int size);
+void Z_VirtualDecommitInternal(void *ptr, int size);
 void Hunk_CheckTempMemoryClear();
 
 #endif

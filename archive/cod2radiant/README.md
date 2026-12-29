@@ -27,6 +27,8 @@ original `mp_matmata.map` and draws all views.
 - Four places are marked `stand-in`. They do nothing at run time and only make the compiler produce the retail code; the original
   spelling is not known. `entity.cpp` also has one `#pragma auto_inline`. Three asserts the compiler
   dropped and one message in `splines.h` have an unknown text.
+- `marker_<file>`: many shared files hold one unused int. Its place in the exe fits this name; the spelling is from Rose's
+  [cod2map-cod2](https://github.com/7894752/cod2map-cod2), who has it from later link maps.
 
 ## Build
 

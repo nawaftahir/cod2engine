@@ -418,7 +418,7 @@ void CM_CalcTraceEntents(TraceExtents *extents);
 // float from its raw little-endian bits
 
 int64_t LittleLong64( int64_t l );
-EXTERN_C float   LittleFloat( int l );
+EXTERN_C float   LittleFloatRead_Util( int l );
 
 EXTERN_C short   LittleShort( short l );
 EXTERN_C int LittleLong( int l );
@@ -463,7 +463,7 @@ qboolean isInteger(const char* string, int size);
 qboolean isVector(const char* string, int size, int dim);
 qboolean strToVect(const char* string, float *vect, int dim);
 int ColorIndex(unsigned char c);
-const char *Com_GetFilenameSubString(const char *pathname);
+const char *Com_SkipPath(const char *pathname);
 const char *Com_GetExtensionSubString(const char *filename);
 void Com_StripExtension(const char *in, char *out);
 char *I_CleanStr(char *string);
@@ -552,15 +552,15 @@ int I_DrawStrlen(const char *str);
 ParseThreadInfo *Com_GetParseThreadInfo();
 EXTERN_C void Com_SetSpaceDelimited(qboolean spaceDelimited);
 EXTERN_C void Com_SetParseNegativeNumbers(qboolean negativeNumbers);
-void OrientationPosToLocal(const orientation_t *orient, const float *pos, float *out);
-void OrientationDirToLocal(const orientation_t *orient, const float *dir, float *out);
-void OrientationPosToWorld(const orientation_t *orient, const float *pos, float *out);
-void OrientationDirToWorld(const orientation_t *orient, const float *dir, float *out);
+void OrientationPosFromWorldPos(const orientation_t *orient, const float *pos, float *out);
+void OrientationDirFromWorldDir(const orientation_t *orient, const float *dir, float *out);
+void OrientationPosToWorldPos(const orientation_t *orient, const float *pos, float *out);
+void OrientationDirToWorldDir(const orientation_t *orient, const float *dir, float *out);
 EXTERN_C int Com_ParseInt(const char **buf_p);
 EXTERN_C qboolean Com_MatchToken(const char **buf_p, const char *match, qboolean warning);
 float Com_NoiseGet4f(float x, float y, float z, float t);
 void OrientationConcatenate(const orientation_t *orFirst, const orientation_t *orSecond, orientation_t *out);
 EXTERN_C void R_NoiseInit();
-void OrientationPlaneToLocal(const orientation_t *orient, const float *plane, float *out);
+void OrientationPlaneFromWorldPlane(const orientation_t *orient, const float *plane, float *out);
 EXTERN_C qboolean CanKeepStringPointer(const char *string);
 EXTERN_C int I_stricmpwild(const char *wild, const char *s);

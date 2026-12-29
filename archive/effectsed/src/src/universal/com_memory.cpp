@@ -23,7 +23,7 @@ static hunkUsed_t hunk_high;
 static byte *s_hunkData = NULL;
 static byte *s_origHunkData = NULL;
 static int s_hunkTotal;
-int com_memory_unreferenced; // unreferenced; its name is not known
+int marker_com_memory;
 void Z_FreeInternal( void *ptr )
 {
 	free( ptr );

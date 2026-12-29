@@ -10,7 +10,6 @@ Reconstructed from cod2map.exe by Rose.
 mapDrawSurface_t mapDrawSurfs[MAX_MAP_DRAW_SURFS];
 int        numMapDrawSurfs;
 FILE      *g_debugPolyFile = 0;
-int        UNNAMED_151be08 = 0; /* not referenced in retail, original name unknown */
 
 
 void SubdivideDrawSurf(mapDrawSurface_t *ds, winding_t *w, float subdivisions);

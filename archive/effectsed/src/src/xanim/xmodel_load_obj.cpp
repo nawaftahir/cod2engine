@@ -12,7 +12,7 @@ struct XSurface;
 #include "../renderer/tr_public.h"
 
 #line 18
-int xmodelLoad_unreferenced = 0; // unreferenced; its name is not known
+int marker_xmodel_load_obj;
 #include "../universal/com_math.h"
 
 
