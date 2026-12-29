@@ -1,26 +1,21 @@
-/* Original: e:\trees\asset_manager\asset_manager\utils.cpp (name from .\utils.cpp) */
-
 #include <windows.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <malloc.h>
 
+#include "utils.h"
 #include "parser.h"
 #include "q_import.h"
 #include "assertive.h"
-#include "utils.h"
 
-/* Original names unknown. */
-int          g_platform;
 
-defFileMap_t g_dataFiles;
-defFileMap_t g_defFiles;
-
-std::string  g_sourceBaseDir;
-std::string  g_tgtBaseDir;
-
-std::string  g_platformDirs[3] =
+int                                 g_platform;
+std::map< std::string, DefFile * >  g_defByName;
+std::map< std::string, DefFile * >  g_defByFile;
+std::string                         g_srcCachePath;
+std::string                         g_tgtCachePath;
+std::string                         platformNames[CONVERTER_PLATFORM_COUNT] =
 {
     "NOT SET",
     "pc",
@@ -28,8 +23,7 @@ std::string  g_platformDirs[3] =
 };
 
 
-/* 0x00424ce0, original name unknown */
-std::string Indent( int indent )
+std::string MakeTabs( int indent )
 {
     std::string str;
 
@@ -43,236 +37,75 @@ std::string Indent( int indent )
 }
 
 
-/* 0x00424d90 */
-std::string EscapeString( std::string str )
+std::string ConvertToFileFormat( std::string str )
 {
     char *buf;
     char *out;
     int   len;
     int   i;
 
-    len = (int)str.size();
+    len = str.length();
     buf = (char *)_alloca( len * 2 + 1 );
     out = buf;
 
     for ( i = 0; i < len; i++ )
     {
-        switch ( str.c_str()[i] )
+        switch ( str[i] )
         {
         case '\n':
             *out++ = '\\';
-            *out = 'n';
+            *out++ = 'n';
             break;
         case '\\':
             *out++ = '\\';
-            *out = '\\';
+            *out++ = '\\';
             break;
         case '\t':
             *out++ = '\\';
-            *out = 't';
+            *out++ = 't';
             break;
         case '\r':
             *out++ = '\\';
-            *out = 'r';
+            *out++ = 'r';
             break;
         case '\"':
             *out++ = '\\';
-            *out = '\"';
+            *out++ = '\"';
             break;
         default:
-            *out = str.c_str()[i];
+            *out++ = str[i];
             break;
         }
-
-        out++;
     }
 
     *out = 0;
 
-    return std::string( buf );
+    return buf;
 }
 
 
-/* 0x00424f00 */
-targetDir_t::targetDir_t()
-{
-}
-
-
-/* 0x00424f10 */
-targetDir_t::~targetDir_t()
-{
-}
-
-
-/* 0x00424f20 */
-std::string MakeRelativePath( std::string base, std::string full )
-{
-    int  base_len;
-    int  full_len;
-    int  base_pos;
-    int  full_pos;
-    char base_char;
-    char full_char;
-
-    base_len = (int)base.size();
-    full_len = (int)full.size();
-    base_pos = 0;
-    full_pos = 0;
-
-    for ( ;; )
-    {
-        base_char = base.c_str()[base_pos];
-
-        if ( base_char == '\\' || base_char == '/' )
-        {
-            do
-            {
-                base_pos++;
-                if ( base_pos >= base_len )
-                {
-                    break;
-                }
-                base_char = base.c_str()[base_pos];
-            }
-            while ( base_char == '\\' || base_char == '/' );
-
-            if ( full_pos >= full_len )
-            {
-                return std::string( "" );
-            }
-
-            full_char = full.c_str()[full_pos];
-            if ( full_char != '\\' && full_char != '/' )
-            {
-                return std::string( "" );
-            }
-
-            do
-            {
-                full_pos++;
-                if ( full_pos >= full_len )
-                {
-                    return std::string( "" );
-                }
-                full_char = full.c_str()[full_pos];
-            }
-            while ( full_char == '\\' || full_char == '/' );
-        }
-
-        if ( base_pos >= base_len )
-        {
-#line 371
-            assert( full_pos <= full_len );
-            return std::string( full.c_str() + full_pos );
-        }
-
-#line 359
-        assert( !(base_char == '\\' || base_char == '/') );
-
-        if ( full_pos >= full_len )
-        {
-            return std::string( "" );
-        }
-
-        if ( strnicmp( base.c_str() + base_pos, full.c_str() + full_pos, 1 ) )
-        {
-            return std::string( "" );
-        }
-
-        base_pos++;
-        full_pos++;
-    }
-}
-
-
-/* 0x00425120, original name unknown */
-bool RunCommand( const char *command )
-{
-    char                path[260];
-    STARTUPINFO         startupInfo;
-    PROCESS_INFORMATION processInfo;
-    int                 i;
-
-    memset( &startupInfo, 0, sizeof( startupInfo ) );
-    startupInfo.cb = sizeof( startupInfo );
-    memset( &processInfo, 0, sizeof( processInfo ) );
-
-    GetModuleFileName( NULL, path, sizeof( path ) );
-
-    for ( i = (int)strlen( path ); i >= 0; i-- )
-    {
-        if ( path[i] == '/' || path[i] == '\\' )
-        {
-            path[i] = 0;
-            break;
-        }
-
-        path[i] = 0;
-    }
-
-    if ( !CreateProcess( NULL, (char *)command, NULL, NULL, FALSE, 0, NULL, path, &startupInfo, &processInfo ) )
-    {
-        return false;
-    }
-
-    CloseHandle( processInfo.hProcess );
-    CloseHandle( processInfo.hThread );
-
-    return true;
-}
-
-
-/* 0x00425690, original name unknown */
-bool CanWriteFile( const std::string &fileName )
-{
-    std::string path;
-    FILE       *fp;
-
-    path = g_sourceDir + fileName;
-
-    fp = fopen( path.c_str(), "wb" );
-
-    if ( !fp )
-    {
-        return false;
-    }
-
-    fclose( fp );
-
-    return true;
-}
-
-
-/* 0x00426bc0 */
-defFile_t::defFile_t()
-{
-}
-
-
-/* 0x00426e80 */
 static void ParseDefFiles( std::string fileName )
 {
-    std::string                token;
-    std::string                path;
-    std::string                name;
-    std::string                platform;
-    std::string                platformDll;
-    std::string                dll;
-    std::string                sourceDir;
-    std::vector< targetDir_t > targetDirs;
-    targetDir_t                targetDir;
-    std::string                fileExt;
-    std::string                dir;
-    bool                       hasFileExt;
-    int                        version;
-    FILE                      *fp;
-    int                        size;
-    char                      *buf;
-    char                      *data;
-    defFile_t                 *defFile;
+    std::string               token;
+    std::string               path;
+    std::string               name;
+    std::string               platform;
+    std::string               platformDll;
+    std::string               dll;
+    std::string               sourceDir;
+    std::vector< TargetDir >  targetDirs;
+    TargetDir                 targetDir;
+    std::string               fileExt;
+    std::string               dir;
+    bool                      hasFileExt;
+    int                       version;
+    FILE                     *fp;
+    int                       size;
+    char                     *buf;
+    char                     *data;
+    DefFile                  *defFile;
 
-    dir  = g_sourceDir + "deffiles" + "/";
+    dir  = g_basedir + "deffiles" + "/";
     path = dir + fileName;
 
     fp = fopen( path.c_str(), "rb" );
@@ -323,7 +156,7 @@ static void ParseDefFiles( std::string fileName )
             platform    = COM_Parse( &data );
             platformDll = COM_Parse( &data );
 
-            if ( g_platform && ( platform == g_platformDirs[g_platform] || ( platform == "all" && dll == "" ) ) )
+            if ( g_platform != CONVERTER_PLATFORM_NOT_SET && ( platform == platformNames[g_platform] || ( platform == "all" && dll == "" ) ) )
             {
                 dll = platformDll;
             }
@@ -376,10 +209,10 @@ static void ParseDefFiles( std::string fileName )
         return;
     }
 
-    defFile = new defFile_t;
+    defFile = new DefFile;
 
-    g_dataFiles[name]     = defFile;
-    g_defFiles[fileName] = defFile;
+    g_defByName[name]     = defFile;
+    g_defByFile[fileName] = defFile;
 
     defFile->fileName   = fileName;
     defFile->name       = name;
@@ -392,22 +225,21 @@ static void ParseDefFiles( std::string fileName )
 }
 
 
-/* 0x00427730, original name unknown */
 static void LoadDefFiles( void )
 {
-    std::string unused1;
-    std::string unused2;
-    std::string dir;
-    char      **files;
-    int         numFiles;
-    int         i;
+    std::string  token;
+    std::string  path;
+    std::string  dir;
+    char       **files;
+    int          numFiles;
+    int          i;
 
-    g_dataFiles.clear();
-    g_defFiles.clear();
+    g_defByName.clear();
+    g_defByFile.clear();
 
-    dir = g_sourceDir + "deffiles" + "/";
+    dir = g_basedir + "deffiles" + "/";
 
-    files = Sys_ListFilteredFiles( dir.c_str(), "*.gdf", &numFiles );
+    files = Sys_ListFiles( dir.c_str(), "*.gdf", &numFiles );
 
     for ( i = 0; i < numFiles; i++ )
     {
@@ -418,8 +250,7 @@ static void LoadDefFiles( void )
 }
 
 
-/* 0x00427920 */
-void SetBaseDir( const char *dir, int levelsUp )
+void FindBasePath( const char *dir, int levelsUp )
 {
     char *currDir;
     char *end;
@@ -451,10 +282,149 @@ void SetBaseDir( const char *dir, int levelsUp )
         *end = 0;
     }
 
-    g_sourceDir = std::string( currDir );
+    g_basedir = std::string( currDir );
 
-    g_sourceBaseDir = std::string( currDir ) + "assetsrccache" + "/";
-    g_tgtBaseDir = std::string( currDir ) + "assettgtcache" + "/";
+    g_srcCachePath = std::string( currDir ) + "assetsrccache" + "/";
+    g_tgtCachePath = std::string( currDir ) + "assettgtcache" + "/";
 
     LoadDefFiles();
+}
+
+
+std::string MakeRelativePath( std::string base, std::string full )
+{
+    int  base_len;
+    int  full_len;
+    int  base_pos;
+    int  full_pos;
+    char base_char;
+    char full_char;
+
+    base_len = base.length();
+    full_len = full.length();
+    base_pos = 0;
+    full_pos = 0;
+
+    while ( 1 )
+    {
+        base_char = base[base_pos];
+
+        if ( base_char == '\\' || base_char == '/' )
+        {
+            do
+            {
+                base_pos++;
+                if ( base_pos >= base_len )
+                {
+                    break;
+                }
+                base_char = base[base_pos];
+            }
+            while ( base_char == '\\' || base_char == '/' );
+
+            if ( full_pos >= full_len )
+            {
+                return "";
+            }
+
+            full_char = full[full_pos];
+            if ( full_char != '\\' && full_char != '/' )
+            {
+                return "";
+            }
+
+            do
+            {
+                full_pos++;
+                if ( full_pos >= full_len )
+                {
+                    return "";
+                }
+                full_char = full[full_pos];
+            }
+            while ( full_char == '\\' || full_char == '/' );
+        }
+
+        if ( base_pos >= base_len )
+        {
+            break;
+        }
+
+#line 359
+        assert( !(base_char == '\\' || base_char == '/') );
+
+        if ( full_pos >= full_len )
+        {
+            return "";
+        }
+
+        if ( strnicmp( &base[base_pos], &full[full_pos], 1 ) )
+        {
+            return "";
+        }
+
+        base_pos++;
+        full_pos++;
+    }
+
+#line 371
+    assert( full_pos <= full_len );
+
+    return &full[full_pos];
+}
+
+
+bool RunCommand( const char *command )
+{
+    char                 path[MAX_PATH];
+    STARTUPINFO          startupInfo;
+    PROCESS_INFORMATION  processInfo;
+    int                  i;
+
+    memset( &startupInfo, 0, sizeof( startupInfo ) );
+    startupInfo.cb = sizeof( startupInfo );
+    memset( &processInfo, 0, sizeof( processInfo ) );
+
+    GetModuleFileName( NULL, path, sizeof( path ) );
+
+    for ( i = strlen( path ); i >= 0; i-- )
+    {
+        if ( path[i] == '/' || path[i] == '\\' )
+        {
+            path[i] = 0;
+            break;
+        }
+
+        path[i] = 0;
+    }
+
+    if ( !CreateProcess( NULL, (char *)command, NULL, NULL, FALSE, 0, NULL, path, &startupInfo, &processInfo ) )
+    {
+        return false;
+    }
+
+    CloseHandle( processInfo.hProcess );
+    CloseHandle( processInfo.hThread );
+
+    return true;
+}
+
+
+bool CanWriteFile( const std::string &fileName )
+{
+    std::string  path;
+    FILE        *fp;
+
+    path = g_basedir + fileName;
+
+    fp = fopen( path.c_str(), "wb" );
+
+    if ( !fp )
+    {
+        return false;
+    }
+
+    fclose( fp );
+
+    return true;
 }

@@ -1,5 +1,3 @@
-/* Header name from Object.cpp. */
-
 #ifndef OBJECT_H
 #define OBJECT_H
 
@@ -10,39 +8,40 @@
 class Variable;
 
 
-/* A command from a resdef file. Class name unknown, members from the ValueMap.cpp asserts. */
+/* A command from a def file and its parameters. */
 class Command
 {
 public:
-    std::string             name;       /* +0x00 */
-    std::vector<Variable *> params;     /* +0x1c */
+    std::string                name;
+    std::vector< Variable * >  params;
 };
 
 
-class Event;
+class ObjectInfo;
 
-typedef std::map< std::string, std::vector< Event * > * > eventTable_t;
+/* The commands of a def file by the name of the event that sends them. */
+typedef std::map< std::string, std::vector< ObjectInfo * > * > eventTable_t;
 
 
-/* Something that can receive a command from a resdef file. Class name from .\Object.cpp. */
+/* Anything that a def file can send commands to. */
 class Object
 {
 public:
-    virtual void HandleEvent( Command *command ) = 0;
+    virtual void ProcessEvent( Command *command ) = 0;
 
-    Event *AddEvent( eventTable_t *eventTable, std::string name );
+    ObjectInfo *AddEvent( eventTable_t *eventTable, std::string name );
 };
 
 
-/* The commands an object runs on a named event. Class name unknown, "eventTable" is from the asserts. */
-class Event
+/* The commands for one object. */
+class ObjectInfo
 {
 public:
-    Event( Object *object );
-    void Fire( void );
+    ObjectInfo( Object *object );
+    void Process( void );
 
-    Object                  *m_object;      /* +0x00 */
-    std::vector<Command *>   m_commands;    /* +0x04 */
+    Object                    *m_object;
+    std::vector< Command * >   m_commands;
 };
 
 void FireEvent( eventTable_t *eventTable, std::string name );

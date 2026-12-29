@@ -1,5 +1,5 @@
 
-/*  A Bison parser, made from grammar.y
+/*  A Bison parser, made from yacc_source.txt
     by GNU Bison version 1.28  */
 
 #define YYBISON 1  /* Identify Bison output.  */
@@ -56,28 +56,26 @@
 #define	TOKEN_KEYENUM	306
 
 
-/* Grammar of the asset definition files. $$ starts as a copy of $1, the rules read it there. Build grammar.c with bison 1.28 and flex 2.5.4a, see gengrammar.sh. */
+/*
+ * Grammar of the asset definition files. $$ starts as a copy of $1, the rules read it there.
+ * bison 1.28 makes yacc_source.txt.tab.c of it, see gengrammar.sh.
+ */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <io.h>
 
-#include "node.h"
-
-typedef struct
-{
-    parseVal_t value;
-    int        pos;
-} stype_t;
+#include "parsetree.h"
 
 #define YYSTYPE stype_t
 
-static int yyerror( const char *msg );
-int        yylex( void );
+static int  yyerror( const char *msg );
+int         yylex( void );
 
-static parseVal_t s_parse_root;       /* 0x00465af8 */
-parseVal_t        s_none;       /* 0x00465bf0 */
-static int        s_braceDepth; /* 0x00465af4 */
+static sval_u  parseValue;
+sval_u         dummyVal;
+static int     braces_count;
 #ifndef YYSTYPE
 #define YYSTYPE int
 #endif
@@ -178,14 +176,14 @@ static const short yyrhs[] = {    51,
 
 #if YYDEBUG != 0
 static const short yyrline[] = { 0,
-    49,    51,    52,    55,    57,    60,    65,    68,    70,    72,
-    74,    76,    78,    80,    82,    84,    86,    88,    90,    92,
-    94,    96,   100,   103,   107,   112,   117,   120,   124,   126,
-   130,   135,   140,   143,   147,   149,   153,   158,   161,   165,
-   168,   170,   174,   177,   181,   184,   186,   188,   190,   192,
-   194,   196,   198,   200,   202,   204,   208,   213,   215,   217,
-   219,   221,   223,   225,   227,   229,   231,   235,   238,   240,
-   244,   247,   251,   254
+    47,    49,    50,    53,    55,    58,    63,    66,    68,    70,
+    72,    74,    76,    78,    80,    82,    84,    86,    88,    90,
+    92,    94,    98,   101,   105,   110,   115,   118,   122,   124,
+   128,   133,   138,   141,   145,   147,   151,   156,   159,   163,
+   166,   168,   172,   175,   179,   182,   184,   186,   188,   190,
+   192,   194,   196,   198,   200,   202,   206,   211,   213,   215,
+   217,   219,   221,   223,   225,   227,   229,   233,   236,   238,
+   242,   245,   249,   252
 };
 #endif
 
@@ -911,202 +909,202 @@ yyreduce:
   switch (yyn) {
 
 case 6:
-{ s_parse_root = node2( ENUM_main, yyvsp[-1].value, yyvsp[0].value ); ;
+{ parseValue = node2( ENUM_main, yyvsp[-1].val, yyvsp[0].val ); ;
     break;}
 case 7:
-{ yyval.value = node2( ENUM_hcontainer, yyvsp[0].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_hcontainer, yyvsp[0].val, node_pos( yyval.pos ) ); ;
     break;}
 case 8:
-{ yyval.value = node2( ENUM_vcontainer, yyvsp[0].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_vcontainer, yyvsp[0].val, node_pos( yyval.pos ) ); ;
     break;}
 case 9:
-{ yyval.value = node2( ENUM_scrollbox, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_scrollbox, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 10:
-{ yyval.value = node2( ENUM_simplelistbox, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_simplelistbox, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 11:
-{ yyval.value = node2( ENUM_edit, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_edit, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 12:
-{ yyval.value = node2( ENUM_multiedit, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_multiedit, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 13:
-{ yyval.value = node4( ENUM_spinedit, yyvsp[-5].value, yyvsp[-3].value, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node4( ENUM_spinedit, yyvsp[-5].val, yyvsp[-3].val, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 14:
-{ yyval.value = node4( ENUM_floatedit, yyvsp[-5].value, yyvsp[-3].value, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node4( ENUM_floatedit, yyvsp[-5].val, yyvsp[-3].val, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 15:
-{ yyval.value = node2( ENUM_fileedit, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_fileedit, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 16:
-{ yyval.value = node2( ENUM_multifileedit, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_multifileedit, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 17:
-{ yyval.value = node3( ENUM_listbox, yyvsp[-3].value, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node3( ENUM_listbox, yyvsp[-3].val, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 18:
-{ yyval.value = node3( ENUM_button, yyvsp[-3].value, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node3( ENUM_button, yyvsp[-3].val, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 19:
-{ yyval.value = node2( ENUM_checkbox, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_checkbox, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 20:
-{ yyval.value = node2( ENUM_colorpicker, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_colorpicker, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 21:
-{ yyval.value = node2( ENUM_dataview, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_dataview, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 22:
-{ yyval.value = node2( ENUM_variable_exec, yyval.value, yyvsp[-1].value ); ;
+{ yyval.val = node2( ENUM_events, yyval.val, yyvsp[-1].val ); ;
     break;}
 case 23:
-{ yyval.value = append_node( yyval.value, yyvsp[0].value ); ;
+{ yyval.val = append_node( yyval.val, yyvsp[0].val ); ;
     break;}
 case 24:
-{ yyval.value = linked_list_end( node0( 0 ) ); ;
+{ yyval.val = linked_list_end( node0( 0 ) ); ;
     break;}
 case 25:
-{ yyval.value = yyvsp[-1].value; ;
+{ yyval.val = yyvsp[-1].val; ;
     break;}
 case 26:
-{ yyval.value = node2( 16, yyval.value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_enum_item, yyval.val, node_pos( yyval.pos ) ); ;
     break;}
 case 27:
-{ yyval.value = append_node( yyval.value, yyvsp[0].value ); ;
+{ yyval.val = append_node( yyval.val, yyvsp[0].val ); ;
     break;}
 case 28:
-{ yyval.value = append_node( linked_list_end( node0( 0 ) ), yyval.value ); ;
+{ yyval.val = append_node( linked_list_end( node0( 0 ) ), yyval.val ); ;
     break;}
 case 30:
-{ yyval.value = linked_list_end( node0( 0 ) ); ;
+{ yyval.val = linked_list_end( node0( 0 ) ); ;
     break;}
 case 31:
-{ s_braceDepth++; ;
+{ braces_count++; ;
     break;}
 case 32:
-{ s_braceDepth--; ;
+{ braces_count--; ;
     break;}
 case 33:
-{ yyval.value = append_node( yyval.value, yyvsp[0].value ); ;
+{ yyval.val = append_node( yyval.val, yyvsp[0].val ); ;
     break;}
 case 34:
-{ yyval.value = append_node( linked_list_end( node0( 0 ) ), yyval.value ); ;
+{ yyval.val = append_node( linked_list_end( node0( 0 ) ), yyval.val ); ;
     break;}
 case 36:
-{ yyval.value = linked_list_end( node0( 0 ) ); ;
+{ yyval.val = linked_list_end( node0( 0 ) ); ;
     break;}
 case 37:
-{ yyval.value = node2( ENUM_command, yyval.value, yyvsp[-1].value ); ;
+{ yyval.val = node2( ENUM_command, yyval.val, yyvsp[-1].val ); ;
     break;}
 case 38:
-{ yyval.value = append_node( yyval.value, yyvsp[0].value ); ;
+{ yyval.val = append_node( yyval.val, yyvsp[0].val ); ;
     break;}
 case 39:
-{ yyval.value = linked_list_end( node0( 0 ) ); ;
+{ yyval.val = linked_list_end( node0( 0 ) ); ;
     break;}
 case 40:
-{ yyval.value = node2( ENUM_event, yyvsp[-3].value, yyvsp[-1].value ); ;
+{ yyval.val = node2( ENUM_event, yyvsp[-3].val, yyvsp[-1].val ); ;
     break;}
 case 41:
-{ yyval.value = node1( ENUM_exec, yyvsp[-1].value ); ;
+{ yyval.val = node1( ENUM_exec, yyvsp[-1].val ); ;
     break;}
 case 42:
-{ yyval.value = node3( ENUM_data_view, yyvsp[-3].value, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node3( ENUM_filter, yyvsp[-3].val, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 43:
-{ yyval.value = append_node( yyval.value, yyvsp[0].value ); ;
+{ yyval.val = append_node( yyval.val, yyvsp[0].val ); ;
     break;}
 case 44:
-{ yyval.value = linked_list_end( node0( 0 ) ); ;
+{ yyval.val = linked_list_end( node0( 0 ) ); ;
     break;}
 case 45:
-{ yyval.value = node2( ENUM_enum, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_enum, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 46:
-{ yyval.value = node4( ENUM_int, yyvsp[-2].value, yyvsp[-1].value, yyvsp[0].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node4( ENUM_int, yyvsp[-2].val, yyvsp[-1].val, yyvsp[0].val, node_pos( yyval.pos ) ); ;
     break;}
 case 47:
-{ yyval.value = node4( ENUM_float, yyvsp[-2].value, yyvsp[-1].value, yyvsp[0].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node4( ENUM_float, yyvsp[-2].val, yyvsp[-1].val, yyvsp[0].val, node_pos( yyval.pos ) ); ;
     break;}
 case 48:
-{ yyval.value = node5( ENUM_color, yyvsp[-3].value, yyvsp[-2].value, yyvsp[-1].value, yyvsp[0].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node5( ENUM_color, yyvsp[-3].val, yyvsp[-2].val, yyvsp[-1].val, yyvsp[0].val, node_pos( yyval.pos ) ); ;
     break;}
 case 49:
-{ yyval.value = node2( ENUM_struct, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_struct, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 50:
-{ yyval.value = node2( ENUM_map, yyvsp[0].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_map, yyvsp[0].val, node_pos( yyval.pos ) ); ;
     break;}
 case 51:
-{ yyval.value = node0( ENUM_string ); ;
+{ yyval.val = node0( ENUM_string ); ;
     break;}
 case 52:
-{ yyval.value = node1( ENUM_string_default, yyvsp[0].value ); ;
+{ yyval.val = node1( ENUM_string_default, yyvsp[0].val ); ;
     break;}
 case 53:
-{ yyval.value = node2( ENUM_ref, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_ref, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 54:
-{ yyval.value = node1( ENUM_data, node_pos( yyval.pos ) ); ;
+{ yyval.val = node1( ENUM_data, node_pos( yyval.pos ) ); ;
     break;}
 case 55:
-{ yyval.value = node1( ENUM_dataname, node_pos( yyval.pos ) ); ;
+{ yyval.val = node1( ENUM_dataname, node_pos( yyval.pos ) ); ;
     break;}
 case 56:
-{ yyval.value = node2( ENUM_keyenum, yyvsp[-1].value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_keyenum, yyvsp[-1].val, node_pos( yyval.pos ) ); ;
     break;}
 case 57:
-{ yyval.value = node2( ENUM_simple_variable, yyval.value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_simple_variable, yyval.val, node_pos( yyval.pos ) ); ;
     break;}
 case 59:
-{ yyval.value = node3( ENUM_equality, yyval.value, yyvsp[0].value, node_pos( yyvsp[-1].pos ) ); ;
+{ yyval.val = node3( ENUM_equality, yyval.val, yyvsp[0].val, node_pos( yyvsp[-1].pos ) ); ;
     break;}
 case 60:
-{ yyval.value = node3( ENUM_inequality, yyval.value, yyvsp[0].value, node_pos( yyvsp[-1].pos ) ); ;
+{ yyval.val = node3( ENUM_inequality, yyval.val, yyvsp[0].val, node_pos( yyvsp[-1].pos ) ); ;
     break;}
 case 61:
-{ yyval.value = node2( ENUM_string_value, yyval.value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_string_value, yyval.val, node_pos( yyval.pos ) ); ;
     break;}
 case 62:
-{ yyval.value = node2( ENUM_int_constant, yyval.value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_int_constant, yyval.val, node_pos( yyval.pos ) ); ;
     break;}
 case 63:
-{ yyval.value = node1( ENUM_null, node_pos( yyval.pos ) ); ;
+{ yyval.val = node1( ENUM_null, node_pos( yyval.pos ) ); ;
     break;}
 case 64:
-{ yyval.value = node4( ENUM_conditional, yyval.value, yyvsp[-2].value, yyvsp[0].value, node_pos( yyvsp[-3].pos ) ); ;
+{ yyval.val = node4( ENUM_conditional, yyval.val, yyvsp[-2].val, yyvsp[0].val, node_pos( yyvsp[-3].pos ) ); ;
     break;}
 case 65:
 { yyval = yyvsp[-1]; ;
     break;}
 case 66:
-{ yyval.value = node3( ENUM_logical_and, yyval.value, yyvsp[0].value, node_pos( yyvsp[-1].pos ) ); ;
+{ yyval.val = node3( ENUM_logical_and, yyval.val, yyvsp[0].val, node_pos( yyvsp[-1].pos ) ); ;
     break;}
 case 67:
-{ yyval.value = node3( ENUM_logical_or, yyval.value, yyvsp[0].value, node_pos( yyvsp[-1].pos ) ); ;
+{ yyval.val = node3( ENUM_logical_or, yyval.val, yyvsp[0].val, node_pos( yyvsp[-1].pos ) ); ;
     break;}
 case 68:
-{ yyval.value = node6( ENUM_variable, yyval.value, yyvsp[0].value, node_pos( yyval.pos ), s_none, s_none, s_none ); ;
+{ yyval.val = node6( ENUM_variable, yyval.val, yyvsp[0].val, node_pos( yyval.pos ), dummyVal, dummyVal, dummyVal ); ;
     break;}
 case 69:
-{ yyval.value = node7( ENUM_variable_param, yyval.value, yyvsp[-3].value, yyvsp[-1].value, node_pos( yyval.pos ), s_none, s_none, s_none ); ;
+{ yyval.val = node7( ENUM_variable_param, yyval.val, yyvsp[-3].val, yyvsp[-1].val, node_pos( yyval.pos ), dummyVal, dummyVal, dummyVal ); ;
     break;}
 case 70:
-{ yyval.value = node2( ENUM_variable_exec, yyval.value, yyvsp[-1].value ); ;
+{ yyval.val = node2( ENUM_events, yyval.val, yyvsp[-1].val ); ;
     break;}
 case 71:
-{ yyval.value = append_node( yyval.value, yyvsp[0].value ); ;
+{ yyval.val = append_node( yyval.val, yyvsp[0].val ); ;
     break;}
 case 72:
-{ yyval.value = linked_list_end( node0( 0 ) ); ;
+{ yyval.val = linked_list_end( node0( 0 ) ); ;
     break;}
 case 73:
-{ yyval.value = node2( ENUM_int_value, yyval.value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_int_value, yyval.val, node_pos( yyval.pos ) ); ;
     break;}
 case 74:
-{ yyval.value = node2( ENUM_float_value, yyval.value, node_pos( yyval.pos ) ); ;
+{ yyval.val = node2( ENUM_float_value, yyval.val, node_pos( yyval.pos ) ); ;
     break;}
 }
    /* the action file gets copied in in place of this dollarsign */
@@ -1332,53 +1330,50 @@ yyerrhandle:
 }
 
 
-#include "grammar_lex.h"
+#include "lex.yy.c"
 
 
-/* 0x0042fbd0 */
 static int yyerror( const char *msg )
 {
-    s_failed = 1;
+    parseError = 1;
 
     if ( !yychar )
     {
-        if ( s_braceDepth )
+        if ( braces_count )
         {
-            Grammar_Error( s_parse_tokPos, "unmatching {} pair" );
+            Error( success_pos, "unmatching {} pair" );
         }
 
-        Grammar_Error( s_parse_tokPos, "unexpected end of file found" );
+        Error( success_pos, "unexpected end of file found" );
         return 0;
     }
 
-    Grammar_Error( s_parse_tokPos, "bad token:\n%s:\n%s\n", s_tokenNames[s_cur_last_token - TOKEN_EOL], yytext );
+    Error( success_pos, "bad token:\n%s:\n%s\n", tokenNames[prev_yylex - TOKEN_EOL], yytext );
     return 0;
 }
 
 
-/* 0x0042fc50 */
 int yywrap( void )
 {
     return 1;
 }
 
 
-/* 0x00431e60 */
-int Grammar_ParseText( char *text, void ( *callback )( const char *name, const char *text ), parseVal_t *root )
+int Parse( char *text, void ( *callback )( const char *name, const char *text ), sval_u *root )
 {
-    s_failed = 0;
-    s_buffer       = text;
-    s_cur_last_token  = TOKEN_EOL;
-    s_tokenFunc   = callback;
-    s_position        = 0;
-    s_parse_tokPos   = 0;
+    parseError          = 0;
+    in_ptr              = text;
+    prev_yylex          = TOKEN_EOL;
+    _scriptDisplayToken = callback;
+    out_pos             = 0;
+    success_pos         = 0;
     BEGIN( IN_CODE );
-    s_braceDepth = 0;
-    g_lineCount = 0;
+    braces_count        = 0;
+    line_count          = 0;
 
-    if ( !yyparse() && !s_failed )
+    if ( !yyparse() && !parseError )
     {
-        *root = s_parse_root;
+        *root = parseValue;
         return 1;
     }
 

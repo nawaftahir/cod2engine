@@ -1,5 +1,3 @@
-/* Original: e:\trees\asset_manager\asset_manager\SimpleListBox.h (name from .\SimpleListBox.cpp) */
-
 #ifndef SIMPLELISTBOX_H
 #define SIMPLELISTBOX_H
 
@@ -31,15 +29,15 @@ public:
     static void Changed( int i );
     static void Init( void );
 
-    static SimpleListBox *list[MAX_SIMPLELISTBOX];  /* 0x00463558 */
-    static bool updating;                           /* 0x004644f8 */
+    static SimpleListBox *list[MAX_SIMPLELISTBOX];
+    static bool updating;
 
-    CStatic  *m_pStatic;                    /* +0x8c */
-    CButton  *m_pButton;                    /* +0x90 */
-    CListBox *m_pListBox;                   /* +0x94 */
-    CEdit    *m_pEdit;                      /* +0x98 */
-    int       m_iIndex;                     /* +0x9c */
-    bool      m_expanded;                   /* +0xa0 */
+    CStatic  *m_pStatic;
+    CButton  *m_pButton;
+    CListBox *m_pListBox;
+    CEdit    *m_pEdit;
+    int       m_iIndex;
+    bool      m_expanded;
 };
 
 #endif

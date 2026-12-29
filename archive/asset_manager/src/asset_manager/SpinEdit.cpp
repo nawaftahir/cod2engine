@@ -1,24 +1,24 @@
-/* Original: e:\trees\asset_manager\asset_manager\SpinEdit.cpp */
-
 #include <stdio.h>
 #include <string.h>
 
 #include "SpinEdit.h"
+#include "TypeInteger.h"
+#include "ValueInteger.h"
 #include "assertive.h"
 
-SpinEdit *SpinEdit::list[MAX_SPINEDIT];    /* 0x00464538 */
+SpinEdit *SpinEdit::list[MAX_SPINEDIT];
 
-bool SpinEdit::updating;                     /* 0x004654d8 */
+bool SpinEdit::updating;
 
 
-/* 0x00422a10, original name unknown */
+/* original name unknown */
 void SpinEdit::Init( void )
 {
     memset( list, 0, sizeof( list ) );
 }
 
 
-/* 0x00422fb0, original name unknown */
+/* original name unknown */
 void SpinEdit::Changed( int i )
 {
 #line 26
@@ -29,7 +29,6 @@ void SpinEdit::Changed( int i )
 }
 
 
-/* 0x00423050 */
 SpinEdit::SpinEdit( int smallStep, int bigStep )
 {
     for ( m_iIndex = 0; m_iIndex < MAX_SPINEDIT; m_iIndex++ )
@@ -54,7 +53,6 @@ SpinEdit::SpinEdit( int smallStep, int bigStep )
 }
 
 
-/* 0x00422a30 */
 SpinEdit::~SpinEdit()
 {
     delete m_pStatic;
@@ -64,14 +62,14 @@ SpinEdit::~SpinEdit()
 }
 
 
-/* 0x00422ad0, original name unknown */
+/* original name unknown */
 CSize SpinEdit::GetExtents( void )
 {
     return CSize( m_width + 12, m_height + 12 );
 }
 
 
-/* 0x00422af0, original name unknown */
+/* original name unknown */
 void SpinEdit::Update( void )
 {
     if ( IsVisible() )
@@ -120,14 +118,14 @@ void SpinEdit::Update( void )
             UDACCEL accel[2] = { { 0, m_smallStep }, { 1, m_bigStep } };
 
             m_pButtons->SetAccel( 2, accel );
-            m_pButtons->SetRange32( m_value->m_type->CastTypeInteger()->GetMin(), ( (TypeInt *)m_value->m_type )->GetMax() );
+            m_pButtons->SetRange32( m_value->m_type->CastTypeInteger()->GetMin(), ( (TypeInteger *)m_value->m_type )->GetMax() );
         }
         else
         {
             m_pButtons->SetWindowPos( m_pEdit, buttonsRect.left, buttonsRect.top, 0, 0, SWP_NOSIZE );
         }
 
-        sprintf( newBuffer, "%i", ( (ValueInt *)m_value->m_value )->GetInt() );
+        sprintf( newBuffer, "%i", ( (ValueInteger *)m_value->m_value )->GetValue() );
         m_pEdit->GetWindowText( buffer, sizeof( buffer ) - 1 );
 
         if ( strcmp( buffer, newBuffer ) )
@@ -176,7 +174,7 @@ void SpinEdit::Update( void )
 }
 
 
-/* 0x00422f40, original name unknown */
+/* original name unknown */
 void SpinEdit::Changed( void )
 {
     char buffer[1025];
@@ -184,7 +182,7 @@ void SpinEdit::Changed( void )
     if ( !updating )
     {
         m_pEdit->GetWindowText( buffer, sizeof( buffer ) - 1 );
-        m_value->SetValue( buffer );
+        m_value->fromString( buffer );
         UpdateLayout();
     }
 }

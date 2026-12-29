@@ -1,19 +1,22 @@
-/* Original: e:\trees\asset_manager\asset_manager\ListBox.cpp */
-
 #include "ListBox.h"
+#include "Type.h"
+#include "ValueInteger.h"
+#include "ValueMap.h"
+#include "ValueString.h"
+#include "resdef.h"
 #include "assertive.h"
 
-ListBox *ListBox::list[MAX_LISTBOX];        /* 0x0044cf48 */
+ListBox *ListBox::list[MAX_LISTBOX];
 
 
-/* 0x00409530, original name unknown */
+/* original name unknown */
 void ListBox::Init( void )
 {
     memset( list, 0, sizeof( list ) );
 }
 
 
-/* 0x00409a50, original name unknown */
+/* original name unknown */
 void ListBox::SelChanged( int i )
 {
 #line 26
@@ -24,7 +27,6 @@ void ListBox::SelChanged( int i )
 }
 
 
-/* 0x00409550 */
 ListBox::ListBox()
 {
     for ( m_iIndex = 0; m_iIndex < MAX_LISTBOX; m_iIndex++ )
@@ -51,7 +53,6 @@ ListBox::ListBox()
 }
 
 
-/* 0x00409f70 */
 ListBox::~ListBox()
 {
     SetVariables( NULL, NULL );
@@ -71,7 +72,7 @@ ListBox::~ListBox()
 }
 
 
-/* 0x00409af0, original name unknown */
+/* original name unknown */
 void ListBox::SetVariables( Variable *mapVal, Variable *selVal )
 {
     if ( m_mapVal )
@@ -105,21 +106,21 @@ void ListBox::SetVariables( Variable *mapVal, Variable *selVal )
 }
 
 
-/* 0x00409660, original name unknown */
+/* original name unknown */
 CSize ListBox::GetExtents( void )
 {
     return CSize( m_width, m_height );
 }
 
 
-/* 0x00409680, original name unknown */
+/* original name unknown */
 bool ListBox::IsVisible( void )
 {
     return Component::IsVisible() && m_mapVal && m_mapVal->m_value;
 }
 
 
-/* 0x00409ba0, original name unknown */
+/* original name unknown */
 void ListBox::Update( void )
 {
     if ( IsVisible() )
@@ -165,7 +166,7 @@ void ListBox::Update( void )
 #line 142
             assert( m_selVal->m_type->CastTypeString() );
 
-            name = ( (ValueString *)m_selVal->m_value )->GetText();
+            name = ( (ValueString *)m_selVal->m_value )->GetValue();
             sel  = m_pListBox->GetCurSel();
 
             if ( sel >= 0 )
@@ -206,7 +207,7 @@ void ListBox::Update( void )
 }
 
 
-/* 0x004096b0, original name unknown */
+/* original name unknown */
 void ListBox::SelChanged( void )
 {
     CString text;
@@ -220,13 +221,13 @@ void ListBox::SelChanged( void )
         assert( m_selVal );
 
         m_pListBox->GetText( sel, text );
-        m_selVal->SetValue( text.GetBuffer( 0 ) );
+        m_selVal->fromString( text.GetBuffer( 0 ) );
         UpdateLayout();
     }
 }
 
 
-/* 0x00409790, original name unknown */
+/* original name unknown */
 void ListBox::Fill( void )
 {
     std::string  name;
@@ -237,18 +238,18 @@ void ListBox::Fill( void )
         m_filling = true;
         m_pListBox->ResetContent();
 
-        for ( variable = ( (ValueMap *)m_mapVal->m_value )->m_scope.m_head.m_next; variable != &( (ValueMap *)m_mapVal->m_value )->m_scope.m_head; variable = variable->m_next )
+        for ( variable = ( (ValueMap *)m_mapVal->m_value )->m_list.m_head.m_next; variable != &( (ValueMap *)m_mapVal->m_value )->m_list.m_head; variable = variable->m_next )
         {
             name = variable->m_name.c_str();
 
             if ( m_iterVar && m_iterExpr && m_iterVar->m_value && m_iterExpr->m_value )
             {
-                m_iterVar->SetValue( name );
+                m_iterVar->fromString( name );
 
 #line 214
                 assert( m_iterExpr->m_type->CastTypeInteger() );
 
-                if ( !( (ValueInt *)m_iterExpr->m_value )->GetInt() )
+                if ( !( (ValueInteger *)m_iterExpr->m_value )->GetValue() )
                 {
                     continue;
                 }
@@ -259,7 +260,7 @@ void ListBox::Fill( void )
 
         if ( m_typeName.length() )
         {
-            m_selVal->SetValue( m_typeName );
+            m_selVal->fromString( m_typeName );
             UpdateLayout();
         }
         else if ( m_unsorted )
@@ -273,8 +274,7 @@ void ListBox::Fill( void )
 }
 
 
-/* 0x00409980, original name unknown */
-void ListBox::OnChange( Variable *value )
+void ListBox::ValueUpdated( Variable *value )
 {
 #line 237
     assert( value == m_mapVal || value == m_selVal || value == m_iterExpr );
@@ -286,8 +286,7 @@ void ListBox::OnChange( Variable *value )
 }
 
 
-/* 0x00409f20, original name unknown */
-void ListBox::OnDestroy( Variable *value )
+void ListBox::ValueDestroyed( Variable *value )
 {
     if ( value == m_mapVal || value == m_selVal )
     {
@@ -295,13 +294,12 @@ void ListBox::OnDestroy( Variable *value )
     }
     else
     {
-        Component::OnDestroy( value );
+        Component::ValueDestroyed( value );
     }
 }
 
 
-/* 0x004099f0, original name unknown */
-void ListBox::HandleEvent( Command *command )
+void ListBox::ProcessEvent( Command *command )
 {
     if ( command->name == "unsorted" )
     {
@@ -313,6 +311,6 @@ void ListBox::HandleEvent( Command *command )
     }
     else
     {
-        Component::HandleEvent( command );
+        Component::ProcessEvent( command );
     }
 }

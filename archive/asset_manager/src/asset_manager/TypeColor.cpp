@@ -1,10 +1,7 @@
-/* Original: e:\trees\asset_manager\asset_manager\TypeColor.cpp */
-
-#include "parser.h"
-#include "assertive.h"
+#include "TypeColor.h"
+#include "ValueColor.h"
 
 
-/* 0x00423340 */
 TypeColor::TypeColor( float red, float green, float blue, float alpha )
 {
     if ( 0.0f > red || 1.0f < red )
@@ -34,14 +31,12 @@ TypeColor::TypeColor( float red, float green, float blue, float alpha )
 }
 
 
-/* 0x004234a0 */
 Value *TypeColor::CreateDefaultValue( Variable *variable )
 {
     return new ValueColor( variable );
 }
 
 
-/* 0x00423500 */
 TypeColor *TypeColor::CastTypeColor( void )
 {
     return this;

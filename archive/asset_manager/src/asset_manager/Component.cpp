@@ -1,14 +1,13 @@
-/* Original: e:\trees\asset_manager\asset_manager\Component.cpp */
-
 #include <stdlib.h>
 
 #include "Component.h"
+#include "Type.h"
+#include "ValueInteger.h"
 #include "assertive.h"
 
-Component *Component::m_Head;               /* 0x00449f74 */
+Component *Component::m_Head;
 
 
-/* 0x00405c30 */
 Component::Component()
 {
     m_Parent             = NULL;
@@ -19,7 +18,6 @@ Component::Component()
 }
 
 
-/* 0x00405610 */
 Component::~Component()
 {
     if ( m_VisibilityVariable )
@@ -35,7 +33,7 @@ Component::~Component()
 }
 
 
-/* 0x00405690, original name unknown */
+/* original name unknown */
 void Component::SetParent( Component *parent )
 {
 #line 34
@@ -45,8 +43,7 @@ void Component::SetParent( Component *parent )
 }
 
 
-/* 0x00405ed0, original name unknown */
-void Component::HandleEvent( Command *command )
+void Component::ProcessEvent( Command *command )
 {
     std::string  value;
     Variable    *variable;
@@ -57,7 +54,7 @@ void Component::HandleEvent( Command *command )
         assert( command->params.size() );
 
         variable = *command->params.begin();
-        value    = variable->m_value->toString();
+        value    = variable->m_value->CastString();
         m_width  = atoi( value.c_str() );
     }
     else if ( command->name == "height" )
@@ -66,7 +63,7 @@ void Component::HandleEvent( Command *command )
         assert( command->params.size() );
 
         variable = *command->params.begin();
-        value    = variable->m_value->toString();
+        value    = variable->m_value->CastString();
         m_height = atoi( value.c_str() );
     }
     else if ( command->name == "tooltip" )
@@ -75,7 +72,7 @@ void Component::HandleEvent( Command *command )
         assert( command->params.size() );
 
         variable  = *command->params.begin();
-        m_tooltip = variable->m_value->toString();
+        m_tooltip = variable->m_value->CastString();
     }
     else if ( command->name == "visible" )
     {
@@ -96,19 +93,19 @@ void Component::HandleEvent( Command *command )
             variable->AddListener( this );
         }
 
-        OnChange( m_VisibilityVariable );
+        ValueUpdated( m_VisibilityVariable );
     }
 }
 
 
-/* 0x00405700, original name unknown */
+/* original name unknown */
 bool Component::IsVisible( void )
 {
     return m_visible && ( !m_Parent || m_Parent->IsVisible() );
 }
 
 
-/* 0x00405730, original name unknown */
+/* original name unknown */
 void Component::SetPos( CPoint pos )
 {
     CRect rect( m_pos.x, m_pos.y, m_pos.x + m_extents.cx, m_pos.y + m_extents.cy );
@@ -146,7 +143,7 @@ void Component::SetPos( CPoint pos )
 }
 
 
-/* 0x00405c90, original name unknown */
+/* original name unknown */
 void Component::SetHead( void )
 {
 #line 144
@@ -161,7 +158,7 @@ void Component::SetHead( void )
 }
 
 
-/* 0x00405820, original name unknown */
+/* original name unknown */
 void Component::UpdateLayout( void )
 {
     CSize extents;
@@ -186,7 +183,7 @@ void Component::UpdateLayout( void )
 }
 
 
-/* 0x004058e0, original name unknown */
+/* original name unknown */
 void Component::ClearHead( void )
 {
 #line 172
@@ -199,14 +196,13 @@ void Component::ClearHead( void )
 }
 
 
-/* 0x00405980, original name unknown */
-void Component::OnChange( Variable *variable )
+void Component::ValueUpdated( Variable *variable )
 {
     bool visible;
 
     if ( m_VisibilityVariable && variable == m_VisibilityVariable )
     {
-        visible = ( (ValueInt *)m_VisibilityVariable->m_value )->GetInt() != 0;
+        visible = ( (ValueInteger *)m_VisibilityVariable->m_value )->GetValue() != 0;
 
         if ( m_visible != visible )
         {
@@ -217,8 +213,7 @@ void Component::OnChange( Variable *variable )
 }
 
 
-/* 0x004059b0, original name unknown */
-void Component::OnDestroy( Variable *variable )
+void Component::ValueDestroyed( Variable *variable )
 {
     if ( m_VisibilityVariable && variable == m_VisibilityVariable )
     {
@@ -228,7 +223,7 @@ void Component::OnDestroy( Variable *variable )
 }
 
 
-/* 0x004059e0, original name unknown */
+/* original name unknown */
 eventTable_t *Component::GetEventTable( void )
 {
 #line 202
@@ -238,21 +233,19 @@ eventTable_t *Component::GetEventTable( void )
 }
 
 
-/* 0x00405d30 */
 ValueComponent::ValueComponent()
 {
     m_value = NULL;
 }
 
 
-/* 0x00405d80 */
 ValueComponent::~ValueComponent()
 {
     SetValue( NULL );
 }
 
 
-/* 0x00405a30 */
+/* original name unknown */
 void ValueComponent::SetValue( Variable *variable )
 {
     if ( m_value )
@@ -267,12 +260,11 @@ void ValueComponent::SetValue( Variable *variable )
         variable->AddListener( this );
     }
 
-    OnChange( m_value );
+    ValueUpdated( m_value );
 }
 
 
-/* 0x00405a60, original name unknown */
-void ValueComponent::OnDestroy( Variable *value )
+void ValueComponent::ValueDestroyed( Variable *value )
 {
 #line 229
     assert( value == m_value || value == m_VisibilityVariable );
@@ -289,14 +281,13 @@ void ValueComponent::OnDestroy( Variable *value )
 }
 
 
-/* 0x00405ad0, original name unknown */
+/* original name unknown */
 bool ValueComponent::IsVisible( void )
 {
     return Component::IsVisible() && m_value && m_value->m_value;
 }
 
 
-/* 0x00405df0 */
 LabelComponent::LabelComponent()
 {
     m_name       = "";
@@ -306,7 +297,7 @@ LabelComponent::LabelComponent()
 }
 
 
-/* 0x00405b10 */
+/* original name unknown */
 void LabelComponent::SetValue( Variable *variable )
 {
     ValueComponent::SetValue( variable );
@@ -334,8 +325,7 @@ void LabelComponent::SetValue( Variable *variable )
 }
 
 
-/* 0x004061b0, original name unknown */
-void LabelComponent::HandleEvent( Command *command )
+void LabelComponent::ProcessEvent( Command *command )
 {
     Variable *variable;
 
@@ -348,23 +338,23 @@ void LabelComponent::HandleEvent( Command *command )
         assert( command->params.size() );
 
         variable     = *command->params.begin();
-        value        = variable->m_value->toString();
+        value        = variable->m_value->CastString();
         m_labelWidth = atoi( value.c_str() );
     }
     else if ( command->name == "label" )
     {
         variable   = *command->params.begin();
-        m_label    = variable->m_value->toString();
+        m_label    = variable->m_value->CastString();
         m_hasLabel = true;
     }
     else
     {
-        ValueComponent::HandleEvent( command );
+        ValueComponent::ProcessEvent( command );
     }
 }
 
 
-/* 0x00405bf0, original name unknown */
+/* original name unknown */
 std::string LabelComponent::GetLabel( void )
 {
     if ( m_hasLabel )

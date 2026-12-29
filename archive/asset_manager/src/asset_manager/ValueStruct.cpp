@@ -1,15 +1,35 @@
-/* Original: e:\trees\asset_manager\asset_manager\ValueStruct.cpp */
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-#include "parser.h"
+#include "ValueStruct.h"
+#include "TypeStruct.h"
+#include "utils.h"
 #include "q_import.h"
 #include "assertive.h"
 
 
-/* 0x0042b6d0 */
+ValueStruct::ValueStruct( Variable *variable ) : Value( variable )
+{
+    std::map< std::string, Type * >::iterator fromVar;
+
+    m_list.m_owner = this;
+
+    for ( fromVar = variable->m_type->CastTypeStruct()->m_members.begin();
+          fromVar != variable->m_type->CastTypeStruct()->m_members.end(); fromVar++ )
+    {
+#line 14
+        assert( fromVar->first.length() );
+
+        m_list.CreateVariable( fromVar->first, fromVar->second );
+    }
+}
+
+
+std::string ValueStruct::toScript( int indent )
+{
+    return "\n" + MakeTabs( indent ) + "{\n"
+        + m_list.toScript( indent + 1 )
+        + MakeTabs( indent ) + "}\n";
+}
+
+
 bool ValueStruct::fromScript( char **text )
 {
     std::string token;
@@ -21,7 +41,7 @@ bool ValueStruct::fromScript( char **text )
         return false;
     }
 
-    if ( !m_scope.fromScript( text ) )
+    if ( !m_list.fromScript( text ) )
     {
         return false;
     }
@@ -33,13 +53,12 @@ bool ValueStruct::fromScript( char **text )
         return false;
     }
 
-    SetModified();
+    Updated();
 
     return true;
 }
 
 
-/* 0x0042b7c0 */
 void ValueStruct::fromString( std::string value )
 {
 #line 48
@@ -47,49 +66,19 @@ void ValueStruct::fromString( std::string value )
 }
 
 
-/* 0x0042b810, original name unknown. Nothing calls it. */
-void ValueStruct::CopyDeclarations( ValueStruct *value )
+void ValueStruct::CopyFrom( ValueStruct *value )
 {
-    m_scope.CopyDeclarations( value ? &value->m_scope : NULL );
+    m_list.CopyFrom( value ? &value->m_list : 0 );
 }
 
 
-/* 0x0042b840 */
-void ValueStruct::Finalize( Variable *variable )
+void ValueStruct::InitValues( Variable *variable )
 {
-    m_scope.Finalize( variable );
+    m_list.InitValues( variable );
 }
 
 
-/* 0x0042b850, original name unknown */
-VariableSpace *ValueStruct::GetSpace( void )
+VariableListBase *ValueStruct::GetList( void )
 {
-    return &m_scope;
-}
-
-
-/* 0x0042b860 */
-std::string ValueStruct::toScript( int indent )
-{
-    return "\n" + Indent( indent ) + "{\n"
-        + m_scope.toScript( indent + 1 )
-        + Indent( indent ) + "}\n";
-}
-
-
-/* 0x0042ba10 */
-ValueStruct::ValueStruct( Variable *variable ) : Value( variable )
-{
-    std::map< std::string, Type * >::iterator fromVar;
-
-    m_scope.m_owner = this;
-
-    for ( fromVar = variable->m_type->CastTypeStruct()->m_members.begin();
-          fromVar != variable->m_type->CastTypeStruct()->m_members.end(); fromVar++ )
-    {
-#line 14
-        assert( fromVar->first.length() );
-
-        m_scope.CreateVariable( fromVar->first, fromVar->second );
-    }
+    return &m_list;
 }

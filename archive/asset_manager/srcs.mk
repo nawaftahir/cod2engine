@@ -6,8 +6,8 @@ SRCS := \
 	CheckBox.cpp \
 	ColorPicker.cpp \
 	Component.cpp \
-	ConstantNull.cpp \
-	ConstantString.cpp \
+	ConstNull.cpp \
+	ConstString.cpp \
 	DataView.cpp \
 	Edit.cpp \
 	FileEdit.cpp \
@@ -24,7 +24,7 @@ SRCS := \
 	OpLogicalAnd.cpp \
 	OpLogicalOr.cpp \
 	parser.cpp \
-	node.cpp \
+	parsetree.cpp \
 	q_import.c \
 	resdef.cpp \
 	ScrollBox.cpp \
@@ -36,7 +36,7 @@ SRCS := \
 	TypeData.cpp \
 	TypeEnum.cpp \
 	TypeFloat.cpp \
-	TypeInt.cpp \
+	TypeInteger.cpp \
 	TypeMap.cpp \
 	TypeRef.cpp \
 	TypeScope.cpp \
@@ -49,7 +49,7 @@ SRCS := \
 	ValueData.cpp \
 	ValueEnum.cpp \
 	ValueFloat.cpp \
-	ValueInt.cpp \
+	ValueInteger.cpp \
 	ValueMap.cpp \
 	ValueScope.cpp \
 	ValueString.cpp \
@@ -57,4 +57,4 @@ SRCS := \
 	Variable.cpp \
 	VariableDataname.cpp \
 	VariableRef.cpp \
-	grammar.c
+	yacc_source.txt.tab.c

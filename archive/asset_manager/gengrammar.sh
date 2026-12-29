@@ -1,9 +1,7 @@
 #!/bin/sh
-# gengrammar.sh: rebuild grammar.c and grammar_lex.h from grammar.y and grammar.l.
-# FLEX = flex 2.5.4a, BISON = bison 1.28, BISON_SIMPLE = its parser skeleton.
+# gengrammar.sh: make yacc_source.txt.tab.c and lex.yy.c from yacc_source.txt and lex_source.txt.
+# FLEX = flex 2.5.4a, BISON = bison 1.28, BISON_SIMPLE = its parser skeleton (bison.simple).
 set -e
 cd "$(dirname "$0")/src/asset_manager"
-"$FLEX" -L -t grammar.l > grammar_lex.tmp
-mv grammar_lex.tmp grammar_lex.h
-"$BISON" -l -o grammar.tab.c grammar.y
-mv grammar.tab.c grammar.c
+"$FLEX" -L -t lex_source.txt > lex.yy.c
+"$BISON" -l yacc_source.txt

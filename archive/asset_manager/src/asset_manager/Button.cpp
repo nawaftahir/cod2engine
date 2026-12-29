@@ -1,18 +1,18 @@
-/* Original: e:\trees\asset_manager\asset_manager\Button.cpp */
-
 #include "Button.h"
+#include "Value.h"
 #include "assertive.h"
 
-Button *Button::list[MAX_BUTTON];           /* 0x00447040 */
+Button *Button::list[MAX_BUTTON];
 
 
+/* original name unknown */
 void Button::Init( void )
 {
     memset( list, 0, sizeof( list ) );
 }
 
 
-/* 0x00404300, original name unknown */
+/* original name unknown */
 void Button::Clicked( int i )
 {
 #line 26
@@ -23,7 +23,6 @@ void Button::Clicked( int i )
 }
 
 
-/* 0x00403df0 */
 Button::Button( std::string text, std::string event )
 {
     for ( m_iIndex = 0; m_iIndex < MAX_BUTTON; m_iIndex++ )
@@ -46,7 +45,6 @@ Button::Button( std::string text, std::string event )
 }
 
 
-/* 0x00403fb0 */
 Button::~Button()
 {
     delete m_pButton;
@@ -54,21 +52,21 @@ Button::~Button()
 }
 
 
-/* 0x00404040, original name unknown */
+/* original name unknown */
 CSize Button::GetExtents( void )
 {
     return CSize( m_width, m_height );
 }
 
 
-/* 0x00404060, original name unknown */
+/* original name unknown */
 bool Button::IsVisible( void )
 {
     return Component::IsVisible();
 }
 
 
-/* 0x00404070, original name unknown */
+/* original name unknown */
 void Button::Update( void )
 {
     if ( IsVisible() )
@@ -107,7 +105,7 @@ void Button::Update( void )
 }
 
 
-/* 0x004041b0, original name unknown */
+/* original name unknown */
 void Button::Clicked( void )
 {
     FireEvent( GetEventTable(), m_event );
@@ -115,8 +113,7 @@ void Button::Clicked( void )
 }
 
 
-/* 0x004043f0, original name unknown */
-void Button::HandleEvent( Command *command )
+void Button::ProcessEvent( Command *command )
 {
     if ( command->name == "setname" )
     {
@@ -127,16 +124,16 @@ void Button::HandleEvent( Command *command )
         assert( command->params.size() );
 
         variable = *command->params.begin();
-        SetText( variable->m_value->toString() );
+        SetText( variable->m_value->CastString() );
     }
     else
     {
-        ValueComponent::HandleEvent( command );
+        ValueComponent::ProcessEvent( command );
     }
 }
 
 
-/* 0x00404210, original name unknown */
+/* original name unknown */
 void Button::SetText( std::string text )
 {
     m_text = text;

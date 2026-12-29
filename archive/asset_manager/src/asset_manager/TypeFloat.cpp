@@ -1,10 +1,7 @@
-/* Original: e:\trees\asset_manager\asset_manager\TypeFloat.cpp */
-
-#include "parser.h"
-#include "assertive.h"
+#include "TypeFloat.h"
+#include "ValueFloat.h"
 
 
-/* 0x00423840 */
 TypeFloat::TypeFloat( float defaultValue, float minValue, float maxValue )
 {
     if ( defaultValue < minValue || defaultValue > maxValue )
@@ -18,14 +15,12 @@ TypeFloat::TypeFloat( float defaultValue, float minValue, float maxValue )
 }
 
 
-/* 0x004238d0 */
 Value *TypeFloat::CreateDefaultValue( Variable *variable )
 {
     return new ValueFloat( variable );
 }
 
 
-/* 0x00423930 */
 TypeFloat *TypeFloat::CastTypeFloat( void )
 {
     return this;

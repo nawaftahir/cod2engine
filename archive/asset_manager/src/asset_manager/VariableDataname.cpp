@@ -1,10 +1,10 @@
-/* Original: e:\trees\asset_manager\asset_manager\VariableDataname.cpp */
-
-#include "parser.h"
+#include "VariableDataname.h"
+#include "Type.h"
+#include "ValueData.h"
+#include "ValueString.h"
 #include "assertive.h"
 
 
-/* 0x0042f4e0 */
 VariableDataname::VariableDataname( Variable *dataVar )
 {
 #line 8
@@ -15,11 +15,10 @@ VariableDataname::VariableDataname( Variable *dataVar )
 
     dataVar->AddListener( this );
 
-    SetModified();
+    Updated();
 }
 
 
-/* 0x0042f280 */
 VariableDataname::~VariableDataname()
 {
     if ( m_dataVar )
@@ -29,18 +28,16 @@ VariableDataname::~VariableDataname()
 }
 
 
-/* 0x0042f2e0, original name unknown */
-void VariableDataname::OnChange( Variable *value )
+void VariableDataname::ValueUpdated( Variable *value )
 {
 #line 26
     assert( value == m_dataVar );
 
-    SetModified();
+    Updated();
 }
 
 
-/* 0x0042f340, original name unknown */
-void VariableDataname::OnDestroy( Variable *value )
+void VariableDataname::ValueDestroyed( Variable *value )
 {
 #line 33
     assert( value == m_dataVar );
@@ -52,8 +49,7 @@ void VariableDataname::OnDestroy( Variable *value )
 }
 
 
-/* 0x0042f3b0 */
-void VariableDataname::SetModified( void )
+void VariableDataname::Updated( void )
 {
     std::string name;
 
@@ -63,7 +59,7 @@ void VariableDataname::SetModified( void )
 
         if ( m_value )
         {
-            if ( m_value->toString() == name )
+            if ( m_value->CastString() == name )
             {
                 return;
             }
@@ -85,5 +81,5 @@ void VariableDataname::SetModified( void )
         m_value = 0;
     }
 
-    Variable::SetModified();
+    Variable::Updated();
 }

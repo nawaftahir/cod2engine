@@ -1,10 +1,9 @@
-/* Original: e:\trees\asset_manager\asset_manager\OpLogicalOr.cpp */
-
-#include "parser.h"
+#include "OpLogicalOr.h"
+#include "TypeInteger.h"
+#include "ValueInteger.h"
 #include "assertive.h"
 
 
-/* 0x00410e40 */
 OpLogicalOr::OpLogicalOr( Variable *var1, Variable *var2 )
 {
 #line 8
@@ -16,18 +15,17 @@ OpLogicalOr::OpLogicalOr( Variable *var1, Variable *var2 )
     m_var1 = var1;
     m_var2 = var2;
 
-    m_type = new TypeInt( 0, 0, 1 );
+    m_type = new TypeInteger( 0, 0, 1 );
     CreateDefaultValue();
     m_result = m_value;
 
     m_var1->AddListener( this );
     m_var2->AddListener( this );
 
-    SetModified();
+    Updated();
 }
 
 
-/* 0x00410d10 */
 OpLogicalOr::~OpLogicalOr()
 {
     m_var1->RemoveListener( this );
@@ -35,28 +33,26 @@ OpLogicalOr::~OpLogicalOr()
 }
 
 
-/* 0x00410d80, original name unknown */
-void OpLogicalOr::OnChange( Variable *value )
+void OpLogicalOr::ValueUpdated( Variable *value )
 {
 #line 34
     assert( value == m_var1 || value == m_var2 );
 
-    SetModified();
+    Updated();
 }
 
 
-/* 0x00410de0 */
-void OpLogicalOr::SetModified( void )
+void OpLogicalOr::Updated( void )
 {
     if ( m_var1->m_value && m_var2->m_value )
     {
         m_value = m_result;
-        ( (ValueInt *)m_value )->m_value = ( (ValueInt *)m_var1->m_value )->GetInt() || ( (ValueInt *)m_var2->m_value )->GetInt();
+        ( (ValueInteger *)m_value )->m_value = ( (ValueInteger *)m_var1->m_value )->m_value || ( (ValueInteger *)m_var2->m_value )->m_value;
     }
     else
     {
         m_value = 0;
     }
 
-    Variable::SetModified();
+    Variable::Updated();
 }

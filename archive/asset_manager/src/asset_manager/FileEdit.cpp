@@ -1,24 +1,25 @@
-/* Original: e:\trees\asset_manager\asset_manager\FileEdit.cpp */
-
 #include "FileEdit.h"
+#include "ValueString.h"
+#include "parser.h"
+#include "utils.h"
 #include "q_import.h"
 #include "assertive.h"
 
-FileEdit *FileEdit::list[MAX_FILEEDIT];     /* 0x0044af90 */
+FileEdit *FileEdit::list[MAX_FILEEDIT];
 
-bool FileEdit::updating;                     /* 0x0044bf30 */
+bool FileEdit::updating;
 
-std::string OpenFileDialog( std::string fileName, const char *filter );    /* 0x0040b990, original name unknown */
+std::string OpenFileDialog( std::string fileName, const char *filter );    /* original name unknown */
 
 
-/* 0x00407350, original name unknown */
+/* original name unknown */
 void FileEdit::Init( void )
 {
     memset( list, 0, sizeof( list ) );
 }
 
 
-/* 0x004079e0, original name unknown */
+/* original name unknown */
 void FileEdit::Changed( int i )
 {
 #line 25
@@ -29,7 +30,7 @@ void FileEdit::Changed( int i )
 }
 
 
-/* 0x00407f30, original name unknown */
+/* original name unknown */
 void FileEdit::Browse( int i )
 {
 #line 33
@@ -40,7 +41,6 @@ void FileEdit::Browse( int i )
 }
 
 
-/* 0x00407a80 */
 FileEdit::FileEdit()
 {
     for ( m_iIndex = 0; m_iIndex < MAX_FILEEDIT; m_iIndex++ )
@@ -63,7 +63,6 @@ FileEdit::FileEdit()
 }
 
 
-/* 0x00407370 */
 FileEdit::~FileEdit()
 {
     delete m_pStatic;
@@ -73,14 +72,14 @@ FileEdit::~FileEdit()
 }
 
 
-/* 0x00407430, original name unknown */
+/* original name unknown */
 CSize FileEdit::GetExtents( void )
 {
     return CSize( m_width + 12, m_height + 12 );
 }
 
 
-/* 0x00407450, original name unknown */
+/* original name unknown */
 void FileEdit::Update( void )
 {
     if ( IsVisible() )
@@ -134,7 +133,7 @@ void FileEdit::Update( void )
             m_pEdit->SetWindowPos( NULL, editRect.left, editRect.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER );
         }
 
-        value = ( (ValueString *)m_value->m_value )->GetText();
+        value = ( (ValueString *)m_value->m_value )->GetValue();
 
         if ( value.length() )
         {
@@ -189,7 +188,7 @@ void FileEdit::Update( void )
 }
 
 
-/* 0x00407910, original name unknown */
+/* original name unknown */
 void FileEdit::Changed( void )
 {
     char buffer[1025];
@@ -203,12 +202,12 @@ void FileEdit::Changed( void )
     assert( m_value );
 
     m_pEdit->GetWindowText( buffer, sizeof( buffer ) - 1 );
-    m_value->SetValue( buffer );
+    m_value->fromString( buffer );
     UpdateLayout();
 }
 
 
-/* 0x00407c30, original name unknown */
+/* original name unknown */
 void FileEdit::Browse( void )
 {
     std::string path;
@@ -218,7 +217,7 @@ void FileEdit::Browse( void )
     assert( m_value );
     assert( m_value->m_value );
 
-    value = ( (ValueString *)m_value->m_value )->GetText();
+    value = ( (ValueString *)m_value->m_value )->GetValue();
 
     if ( !value.length() )
     {
@@ -237,29 +236,28 @@ void FileEdit::Browse( void )
 
     if ( path != "" )
     {
-        m_value->SetValue( path.c_str() );
+        m_value->fromString( path.c_str() );
         UpdateLayout();
     }
     else
     {
-        value = g_sourceDir + m_relDir;
+        value = g_basedir + m_relDir;
         MessageBox( NULL, va( "Filename must be in a subdirectory of '%s'", value.c_str() ), "warning", MB_OK );
     }
 }
 
 
-/* 0x00407fe0, original name unknown */
-void FileEdit::HandleEvent( Command *command )
+void FileEdit::ProcessEvent( Command *command )
 {
     if ( command->name == "reldir" )
     {
 #line 213
         assert( command->params.size() == 1 );
 
-        m_relDir = command->params[0]->m_value->toString();
+        m_relDir = command->params[0]->m_value->CastString();
     }
     else
     {
-        LabelComponent::HandleEvent( command );
+        LabelComponent::ProcessEvent( command );
     }
 }

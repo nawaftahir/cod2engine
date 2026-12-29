@@ -1,19 +1,18 @@
-/* Original: e:\trees\asset_manager\asset_manager\CheckBox.cpp */
-
 #include "CheckBox.h"
+#include "ValueInteger.h"
 #include "assertive.h"
 
-CheckBox *CheckBox::list[MAX_CHECKBOX];     /* 0x00448000 */
+CheckBox *CheckBox::list[MAX_CHECKBOX];
 
 
-/* 0x00404530, original name unknown */
+/* original name unknown */
 void CheckBox::Init( void )
 {
     memset( list, 0, sizeof( list ) );
 }
 
 
-/* 0x00404960, original name unknown */
+/* original name unknown */
 void CheckBox::Clicked( int i )
 {
 #line 26
@@ -24,7 +23,6 @@ void CheckBox::Clicked( int i )
 }
 
 
-/* 0x00404a00 */
 CheckBox::CheckBox()
 {
     for ( m_iIndex = 0; m_iIndex < MAX_CHECKBOX; m_iIndex++ )
@@ -46,7 +44,6 @@ CheckBox::CheckBox()
 }
 
 
-/* 0x004045b0 */
 CheckBox::~CheckBox()
 {
     delete m_pButton;
@@ -54,14 +51,14 @@ CheckBox::~CheckBox()
 }
 
 
-/* 0x00404630, original name unknown */
+/* original name unknown */
 CSize CheckBox::GetExtents( void )
 {
     return CSize( m_labelWidth + 23, m_height + 8 );
 }
 
 
-/* 0x00404650, original name unknown */
+/* original name unknown */
 void CheckBox::Update( void )
 {
     if ( IsVisible() )
@@ -95,7 +92,7 @@ void CheckBox::Update( void )
             m_pButton->SetWindowPos( NULL, rect.left, rect.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER );
         }
 
-        checked = ( (ValueInt *)m_value->m_value )->GetInt() != 0;
+        checked = ( (ValueInteger *)m_value->m_value )->GetValue() != 0;
 
         if ( ( m_pButton->GetState() & 3 ) != checked )
         {
@@ -120,19 +117,18 @@ void CheckBox::Update( void )
 }
 
 
-/* 0x004048a0, original name unknown */
+/* original name unknown */
 void CheckBox::Clicked( void )
 {
 #line 115
     assert( m_value && m_value->m_value );
 
-    ( (ValueInt *)m_value->m_value )->SetInt( m_pButton->GetState() & 3 );
+    ( (ValueInteger *)m_value->m_value )->SetValue( m_pButton->GetState() & 3 );
     UpdateLayout();
 }
 
 
-/* 0x00404920, original name unknown */
-void CheckBox::HandleEvent( Command *command )
+void CheckBox::ProcessEvent( Command *command )
 {
     if ( command->name == "righttext" )
     {
@@ -140,6 +136,6 @@ void CheckBox::HandleEvent( Command *command )
     }
     else
     {
-        LabelComponent::HandleEvent( command );
+        LabelComponent::ProcessEvent( command );
     }
 }

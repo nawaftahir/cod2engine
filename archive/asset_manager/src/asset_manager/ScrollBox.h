@@ -1,5 +1,3 @@
-/* Original: e:\trees\asset_manager\asset_manager\ScrollBox.h (name from .\ScrollBox.cpp) */
-
 #ifndef SCROLLBOX_H
 #define SCROLLBOX_H
 
@@ -21,7 +19,7 @@ class ScrollBox : public LabelComponent
 {
 public:
     ScrollBox();
-    virtual void  HandleEvent( Command *command );
+    virtual void  ProcessEvent( Command *command );
     virtual ~ScrollBox();
     virtual CSize GetExtents( void );
     virtual void  Update( void );
@@ -30,12 +28,12 @@ public:
     static void SelChanged( int i );
     static void Init( void );
 
-    static ScrollBox *list[MAX_SCROLLBOX];  /* 0x00462590 */
+    static ScrollBox *list[MAX_SCROLLBOX];
 
-    CStatic         *m_pStatic;             /* +0x8c */
-    CScrollComboBox *m_pComboBox;           /* +0x90 */
-    bool             m_sorted;              /* +0x94 */
-    int              m_iIndex;              /* +0x98 */
+    CStatic         *m_pStatic;
+    CScrollComboBox *m_pComboBox;
+    bool             m_sorted;
+    int              m_iIndex;
 };
 
 #endif

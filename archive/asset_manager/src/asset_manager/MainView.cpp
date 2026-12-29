@@ -1,5 +1,3 @@
-/* Original: .\MainView.cpp (assert strings). Reference: none. Verified: 1.0 */
-
 #include "MainView.h"
 #include "MainFrm.h"
 #include "resdef.h"
@@ -57,7 +55,7 @@ CMainView::~CMainView()
 }
 
 
-/* 0x0040cd90, original name unknown */
+/* original name unknown */
 void CMainView::OnScrollBoxSelChange( UINT nID )
 {
 #line 116
@@ -67,7 +65,7 @@ void CMainView::OnScrollBoxSelChange( UINT nID )
 }
 
 
-/* 0x0040ce00, original name unknown */
+/* original name unknown */
 void CMainView::OnEditChange( UINT nID )
 {
 #line 123
@@ -77,7 +75,7 @@ void CMainView::OnEditChange( UINT nID )
 }
 
 
-/* 0x0040ce70, original name unknown */
+/* original name unknown */
 void CMainView::OnSpinEditChange( UINT nID )
 {
 #line 130
@@ -87,7 +85,7 @@ void CMainView::OnSpinEditChange( UINT nID )
 }
 
 
-/* 0x0040cee0, original name unknown */
+/* original name unknown */
 void CMainView::OnFloatEditChange( UINT nID )
 {
 #line 137
@@ -97,7 +95,7 @@ void CMainView::OnFloatEditChange( UINT nID )
 }
 
 
-/* 0x0040cf50, original name unknown */
+/* original name unknown */
 void CMainView::OnFloatEditSpin( UINT nID, NMHDR *pNMHDR, LRESULT *pResult )
 {
 #line 144
@@ -107,7 +105,7 @@ void CMainView::OnFloatEditSpin( UINT nID, NMHDR *pNMHDR, LRESULT *pResult )
 }
 
 
-/* 0x0040cfc0, original name unknown */
+/* original name unknown */
 void CMainView::OnFileEditChange( UINT nID )
 {
 #line 151
@@ -117,7 +115,7 @@ void CMainView::OnFileEditChange( UINT nID )
 }
 
 
-/* 0x0040d030, original name unknown */
+/* original name unknown */
 void CMainView::OnFileEditBrowse( UINT nID )
 {
 #line 158
@@ -127,7 +125,7 @@ void CMainView::OnFileEditBrowse( UINT nID )
 }
 
 
-/* 0x0040d0a0, original name unknown */
+/* original name unknown */
 void CMainView::OnMultiFileEditChange( UINT nID )
 {
 #line 165
@@ -137,7 +135,7 @@ void CMainView::OnMultiFileEditChange( UINT nID )
 }
 
 
-/* 0x0040d110, original name unknown */
+/* original name unknown */
 void CMainView::OnMultiFileEditBrowse( UINT nID )
 {
 #line 172
@@ -147,7 +145,7 @@ void CMainView::OnMultiFileEditBrowse( UINT nID )
 }
 
 
-/* 0x0040d180, original name unknown */
+/* original name unknown */
 void CMainView::OnButtonClicked( UINT nID )
 {
 #line 179
@@ -167,7 +165,7 @@ void CMainView::OnButtonClicked( UINT nID )
 }
 
 
-/* 0x0040d220, original name unknown */
+/* original name unknown */
 void CMainView::OnListBoxSelChange( UINT nID )
 {
 #line 194
@@ -177,7 +175,7 @@ void CMainView::OnListBoxSelChange( UINT nID )
 }
 
 
-/* 0x0040d290, original name unknown */
+/* original name unknown */
 void CMainView::OnSimpleListBoxSelChange( UINT nID )
 {
 #line 201
@@ -187,7 +185,7 @@ void CMainView::OnSimpleListBoxSelChange( UINT nID )
 }
 
 
-/* 0x0040d300, original name unknown */
+/* original name unknown */
 void CMainView::OnSimpleListBoxClicked( UINT nID )
 {
 #line 208
@@ -197,7 +195,7 @@ void CMainView::OnSimpleListBoxClicked( UINT nID )
 }
 
 
-/* 0x0040d370, original name unknown */
+/* original name unknown */
 void CMainView::OnSimpleListBoxChange( UINT nID )
 {
 #line 215
@@ -207,7 +205,7 @@ void CMainView::OnSimpleListBoxChange( UINT nID )
 }
 
 
-/* 0x0040d3e0, original name unknown */
+/* original name unknown */
 void CMainView::OnCheckBoxClicked( UINT nID )
 {
 #line 222
@@ -217,7 +215,7 @@ void CMainView::OnCheckBoxClicked( UINT nID )
 }
 
 
-/* 0x0040d450, original name unknown */
+/* original name unknown */
 void CMainView::OnColorPickerClicked( UINT nID )
 {
 #line 229

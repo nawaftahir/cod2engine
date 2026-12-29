@@ -1,5 +1,3 @@
-/* Original: e:\trees\asset_manager\asset_manager\SpinEdit.h (name from .\SpinEdit.cpp) */
-
 #ifndef SPINEDIT_H
 #define SPINEDIT_H
 
@@ -21,15 +19,15 @@ public:
     static void Changed( int i );
     static void Init( void );
 
-    static SpinEdit *list[MAX_SPINEDIT];    /* 0x00464538 */
-    static bool updating;                   /* 0x004654d8 */
+    static SpinEdit *list[MAX_SPINEDIT];
+    static bool updating;
 
-    CStatic         *m_pStatic;             /* +0x8c */
-    CEdit           *m_pEdit;               /* +0x90 */
-    CSpinButtonCtrl *m_pButtons;            /* +0x94 */
-    int              m_iIndex;              /* +0x98 */
-    int              m_smallStep;           /* +0x9c */
-    int              m_bigStep;             /* +0xa0 */
+    CStatic         *m_pStatic;
+    CEdit           *m_pEdit;
+    CSpinButtonCtrl *m_pButtons;
+    int              m_iIndex;
+    int              m_smallStep;
+    int              m_bigStep;
 };
 
 #endif

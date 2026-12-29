@@ -1,21 +1,51 @@
-/* Original: e:\trees\asset_manager\asset_manager\utils.h (name from utils.cpp) */
-
 #ifndef UTILS_H
 #define UTILS_H
 
 #include <string>
+#include <vector>
+#include <map>
 
-/* Platform picked for the converter dlls and its names. Original names unknown. */
-extern int         g_platform;              /* 0x00465530 */
-extern std::string g_platformDirs[3];      /* 0x00465588 */
+enum ConverterPlatform
+{
+    CONVERTER_PLATFORM_NOT_SET,
+    CONVERTER_PLATFORM_PC,
+    CONVERTER_PLATFORM_XENON,
 
-extern std::string g_sourceBaseDir;       /* 0x0046555c */
-extern std::string g_tgtBaseDir;       /* 0x00465534 */
+    CONVERTER_PLATFORM_COUNT
+};
 
-extern defFileMap_t g_dataFiles;             /* 0x00465578 */
+/* A folder that the files of a def file go to. */
+struct TargetDir
+{
+    std::string  dir;
+    bool         assetDir;      /* #target_sub_asset_dir */
+};
 
-bool RunCommand( const char *command );
-bool CanWriteFile( const std::string &fileName );
-void SetBaseDir( const char *currDir, int levelsUp );
+/* The "#" lines at the top of a def file. */
+struct DefFile
+{
+    std::string               fileName;
+    std::string               name;
+    std::string               dll;
+    std::string               sourceDir;
+    std::string               fileExt;
+    bool                      hasFileExt;
+    int                       version;
+    std::vector< TargetDir >  targetDirs;
+};
+
+extern int                                 g_platform;
+extern std::map< std::string, DefFile * >  g_defByName;
+extern std::map< std::string, DefFile * >  g_defByFile;
+extern std::string                         g_srcCachePath;
+extern std::string                         g_tgtCachePath;
+extern std::string                         platformNames[CONVERTER_PLATFORM_COUNT];
+
+std::string  MakeTabs( int indent );
+std::string  ConvertToFileFormat( std::string str );
+std::string  MakeRelativePath( std::string base, std::string full );
+void         FindBasePath( const char *dir, int levelsUp );
+bool         RunCommand( const char *command );
+bool         CanWriteFile( const std::string &fileName );
 
 #endif

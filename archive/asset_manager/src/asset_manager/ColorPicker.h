@@ -1,5 +1,3 @@
-/* Original: e:\trees\asset_manager\asset_manager\ColorPicker.h (name from .\ColorPicker.cpp) */
-
 #ifndef COLORPICKER_H
 #define COLORPICKER_H
 
@@ -21,7 +19,7 @@ public:
     afx_msg HBRUSH CtlColor( CDC *pDC, UINT nCtlColor );
     DECLARE_MESSAGE_MAP()
 
-    CBrush *m_brush;                        /* +0x54 */
+    CBrush *m_brush;
 };
 
 
@@ -29,7 +27,7 @@ class ColorPicker : public LabelComponent
 {
 public:
     ColorPicker();
-    virtual void  OnChange( Variable *variable );
+    virtual void  ValueUpdated( Variable *variable );
     virtual ~ColorPicker();
     virtual CSize GetExtents( void );
     virtual void  Update( void );
@@ -38,11 +36,11 @@ public:
     static void Clicked( int i );
     static void Init( void );
 
-    static ColorPicker *list[MAX_COLORPICKER];  /* 0x00448fb8 */
+    static ColorPicker *list[MAX_COLORPICKER];
 
-    CColorEdit *m_pPreview;                 /* +0x8c */
-    CButton    *m_pButton;                  /* +0x90 */
-    int         m_iIndex;                   /* +0x94 */
+    CColorEdit *m_pPreview;
+    CButton    *m_pButton;
+    int         m_iIndex;
 };
 
 #endif

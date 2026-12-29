@@ -1,15 +1,8 @@
-/* Original: e:\trees\asset_manager\asset_manager\Value.cpp */
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-#include "parser.h"
-#include "q_import.h"
+#include "Value.h"
+#include "Variable.h"
 #include "assertive.h"
 
 
-/* 0x00427b40 */
 Value::Value( Variable *variable )
 {
 #line 7
@@ -19,42 +12,37 @@ Value::Value( Variable *variable )
 }
 
 
-/* 0x00427be0 */
 Value::~Value()
 {
 }
 
 
-/* 0x00427bf0, original name unknown */
-void Value::HandleEvent( Command *command, Variable *variable )
+void Value::ProcessEvent( Command *command, Variable *variable )
 {
 }
 
 
-/* 0x00427c00, original name unknown */
-std::string Value::toString( void )
+std::string Value::CastString( void )
 {
     return "";
 }
 
 
-/* 0x00427c30 */
-void Value::Finalize( Variable *variable )
+void Value::InitValues( Variable *variable )
 {
 }
 
 
-/* 0x00427c40 */
-void Value::SetModified( void )
+void Value::Updated( void )
 {
 #line 31
     assert( m_parent );
 
-    m_parent->SetModified();
+    m_parent->Updated();
 }
 
 
-/* 0x00427c90, original name unknown */
+/* original name unknown */
 void Value::SetScopeModified( void )
 {
 #line 38

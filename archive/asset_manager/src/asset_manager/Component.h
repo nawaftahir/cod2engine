@@ -1,24 +1,23 @@
-/* Original: e:\trees\asset_manager\asset_manager\Component.h */
-
 #ifndef COMPONENT_H
 #define COMPONENT_H
 
 #include <afxwin.h>
 #include <afxcmn.h>
 
-#include "parser.h"
+#include "Variable.h"
+#include "assertive.h"
 
 /* A control of a resdef dialog. Member names from the Component.cpp asserts, methods named by use. */
-class Component : public VariableListener, public Object
+class Component : public ValueListener, public Object
 {
 public:
     Component();
-    virtual void HandleEvent( Command *command );
-    virtual void OnChange( Variable *variable );
-    virtual void OnDestroy( Variable *variable );
+    virtual void ProcessEvent( Command *command );
+    virtual void ValueUpdated( Variable *variable );
+    virtual void ValueDestroyed( Variable *variable );
     virtual void ChildRemoved( Component *child )
     {
-#line 21 "e:\\trees\\asset_manager\\asset_manager\\Component.h"
+#line 21
         assertmsg( false, "ChildRemoved called" );
     }
     virtual bool          IsVisible( void );
@@ -34,16 +33,16 @@ public:
     void        ClearHead( void );
     static void UpdateLayout( void );
 
-    static Component *m_Head;               /* 0x00449f74 */
+    static Component *m_Head;
 
-    Component   *m_Parent;                  /* +0x08 */
-    CPoint       m_pos;                     /* +0x0c */
-    int          m_width;                   /* +0x14 */
-    int          m_height;                  /* +0x18 */
-    std::string  m_tooltip;                 /* +0x1c */
-    Variable    *m_VisibilityVariable;      /* +0x38 */
-    bool         m_visible;                 /* +0x3c */
-    CSize        m_extents;                 /* +0x40 */
+    Component   *m_Parent;
+    CPoint       m_pos;
+    int          m_width;
+    int          m_height;
+    std::string  m_tooltip;
+    Variable    *m_VisibilityVariable;
+    bool         m_visible;
+    CSize        m_extents;
 };
 
 
@@ -52,12 +51,12 @@ class ValueComponent : public Component
 {
 public:
     ValueComponent();
-    virtual void OnDestroy( Variable *variable );
+    virtual void ValueDestroyed( Variable *variable );
     virtual bool IsVisible( void );
     virtual ~ValueComponent();
     virtual void SetValue( Variable *variable );
 
-    Variable *m_value;                      /* +0x48 */
+    Variable *m_value;
 };
 
 
@@ -66,19 +65,19 @@ class LabelComponent : public ValueComponent
 {
 public:
     LabelComponent();
-    virtual void HandleEvent( Command *command );
+    virtual void ProcessEvent( Command *command );
     virtual void SetValue( Variable *variable );
 
     std::string GetLabel( void );
 
-    std::string m_name;                     /* +0x4c */
-    std::string m_label;                    /* +0x68 */
-    bool        m_hasLabel;                 /* +0x84 */
-    int         m_labelWidth;               /* +0x88 */
+    std::string m_name;
+    std::string m_label;
+    bool        m_hasLabel;
+    int         m_labelWidth;
 };
 
 
-extern CScrollView  *g_mainWnd;             /* 0x0044e1ec */
-extern CToolTipCtrl  g_tooltipCtrl;             /* 0x0044df88 */
+extern CScrollView  *g_mainWnd;
+extern CToolTipCtrl  g_tooltipCtrl;
 
 #endif

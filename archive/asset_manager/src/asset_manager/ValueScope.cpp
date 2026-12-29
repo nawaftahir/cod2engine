@@ -1,22 +1,13 @@
-/* Original: e:\trees\asset_manager\asset_manager\ValueScope.cpp */
-
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-#include "parser.h"
-#include "q_import.h"
+#include "ValueScope.h"
 #include "assertive.h"
 
 
-/* 0x0042b300 */
-ValueScope::ValueScope( Variable *variable, VariableScope *scope ) : Value( variable )
+ValueScope::ValueScope( Variable *variable, VariableList *scope ) : Value( variable )
 {
     m_scope = scope;
 }
 
 
-/* 0x0042b320 */
 std::string ValueScope::toScript( int indent )
 {
 #line 13
@@ -26,7 +17,6 @@ std::string ValueScope::toScript( int indent )
 }
 
 
-/* 0x0042b380 */
 bool ValueScope::fromScript( char **text )
 {
 #line 19
@@ -36,7 +26,6 @@ bool ValueScope::fromScript( char **text )
 }
 
 
-/* 0x0042b3c0 */
 void ValueScope::fromString( std::string value )
 {
 #line 25

@@ -1,5 +1,6 @@
 #include <windows.h>
 #include <stdio.h>
+#include <stdarg.h>
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
@@ -10,29 +11,20 @@
 #include "assertive.h"
 
 
-static char  s_token[MAX_TOKEN_CHARS];
-static int   com_lineNumber;
-static int   com_savedLines;
-static char *s_backupScript;
-static int   g_prof_depth = 0;
+static char   com_token[MAX_TOKEN_CHARS];
+static int    com_lines;
+static int    backup_lines;
+static char  *backup_text;
+static int    g_prof_depth = 0;
 
 
-/* 0x0041c870, original name unknown. Nothing calls it. */
-void *AllocMemory( size_t size )
-{
-    return malloc( size );
-}
-
-
-/* COM_RestoreParseSession */
 void COM_RestoreParseSession( char **data_p )
 {
-    com_lineNumber = com_savedLines;
-    *data_p   = s_backupScript;
+    com_lines = backup_lines;
+    *data_p   = backup_text;
 }
 
 
-/* SkipWhitespace */
 char *SkipWhitespace( char *data, qboolean *hasNewLines )
 {
     int c;
@@ -41,7 +33,7 @@ char *SkipWhitespace( char *data, qboolean *hasNewLines )
     {
         if ( c == '\n' )
         {
-            com_lineNumber++;
+            com_lines++;
             *hasNewLines = qtrue;
         }
         else if ( !c )
@@ -56,26 +48,25 @@ char *SkipWhitespace( char *data, qboolean *hasNewLines )
 }
 
 
-/* COM_ParseExt */
 char *COM_ParseExt( char **data_p, qboolean allowLineBreaks )
 {
-    int      c;
-    int      len;
-    qboolean hasNewLines = qfalse;
-    char    *data;
+    int       c;
+    int       len;
+    qboolean  hasNewLines = qfalse;
+    char     *data;
 
     data         = *data_p;
     len          = 0;
-    s_token[0] = 0;
+    com_token[0] = 0;
 
     if ( !data )
     {
         *data_p = NULL;
-        return s_token;
+        return com_token;
     }
 
-    com_savedLines  = com_lineNumber;
-    s_backupScript = *data_p;
+    backup_lines = com_lines;
+    backup_text  = *data_p;
 
     while ( 1 )
     {
@@ -84,13 +75,13 @@ char *COM_ParseExt( char **data_p, qboolean allowLineBreaks )
         if ( !data )
         {
             *data_p = NULL;
-            return s_token;
+            return com_token;
         }
 
         if ( hasNewLines && !allowLineBreaks )
         {
             *data_p = data;
-            return s_token;
+            return com_token;
         }
 
         c = *data;
@@ -131,9 +122,9 @@ char *COM_ParseExt( char **data_p, qboolean allowLineBreaks )
 
             if ( c == '\"' || !c )
             {
-                s_token[len] = 0;
+                com_token[len] = 0;
                 *data_p = data;
-                return s_token;
+                return com_token;
             }
 
             if ( c == '\\' )
@@ -155,15 +146,15 @@ char *COM_ParseExt( char **data_p, qboolean allowLineBreaks )
                     c = '\r';
                     break;
                 default:
-                    s_token[0] = 0;
+                    com_token[0] = 0;
                     *data_p = NULL;
-                    return s_token;
+                    return com_token;
                 }
             }
 
             if ( len < MAX_TOKEN_CHARS )
             {
-                s_token[len] = (char)c;
+                com_token[len] = (char)c;
                 len++;
             }
         }
@@ -173,7 +164,7 @@ char *COM_ParseExt( char **data_p, qboolean allowLineBreaks )
     {
         if ( len < MAX_TOKEN_CHARS )
         {
-            s_token[len] = (char)c;
+            com_token[len] = (char)c;
             len++;
         }
 
@@ -182,7 +173,7 @@ char *COM_ParseExt( char **data_p, qboolean allowLineBreaks )
 
         if ( c == '\n' )
         {
-            com_lineNumber++;
+            com_lines++;
         }
     }
     while ( c > ' ' );
@@ -192,27 +183,25 @@ char *COM_ParseExt( char **data_p, qboolean allowLineBreaks )
         len = 0;
     }
 
-    s_token[len] = 0;
+    com_token[len] = 0;
 
     *data_p = data;
-    return s_token;
+    return com_token;
 }
 
 
-/* COM_Parse */
 char *COM_Parse( char **data_p )
 {
     char *token;
 
-    Prof_Begin( PROF_PARSE_GDT );
+    ProfBegin( PROF_PARSE_GDT );
     token = COM_ParseExt( data_p, qtrue );
-    Prof_End();
+    ProfEnd();
 
     return token;
 }
 
 
-/* Q_strncpyz */
 void Q_strncpyz( char *dest, const char *src, int destsize )
 {
 #line 263
@@ -225,14 +214,12 @@ void Q_strncpyz( char *dest, const char *src, int destsize )
 }
 
 
-/* Q_islower */
 int Q_islower( int c )
 {
     return c >= 'a' && c <= 'z';
 }
 
 
-/* Q_stricmpn */
 int Q_stricmpn( const char *s1, const char *s2, int n )
 {
     int c1;
@@ -270,65 +257,57 @@ int Q_stricmpn( const char *s1, const char *s2, int n )
 }
 
 
-/* Q_stricmp */
 int Q_stricmp( const char *s1, const char *s2 )
 {
-    if ( !s1 || !s2 )
-    {
-        return -1;
-    }
-
-    return Q_stricmpn( s1, s2, 99999 );
+    return ( s1 && s2 ) ? Q_stricmpn( s1, s2, 99999 ) : -1;
 }
 
 
-static char com_vaBigBuffer[BIG_INFO_STRING];
-static char com_vaBuffer[BIG_INFO_STRING];
-static int  com_vaIndex = 0;
+#define MAX_VA_STRING   32000
 
-
-/* va */
 char *va( const char *format, ... )
 {
-    va_list  argptr;
-    char    *buf;
-    int      len;
+    va_list      argptr;
+    static char  temp_buffer[MAX_VA_STRING];
+    static char  string[MAX_VA_STRING];
+    static int   index = 0;
+    char        *buf;
+    int          len;
 
     va_start( argptr, format );
-    vsprintf( com_vaBigBuffer, format, argptr );
+    vsprintf( temp_buffer, format, argptr );
     va_end( argptr );
 
-    len = (int)strlen( com_vaBigBuffer );
+    len = (int)strlen( temp_buffer );
 
 #line 337
-    assertmsg( len < BIG_INFO_STRING, "Attempted to overrun string in call to va()" );
+    assertmsg( len < MAX_VA_STRING, "Attempted to overrun string in call to va()" );
 
-    if ( com_vaIndex + len >= BIG_INFO_STRING - 1 )
+    if ( len + index >= MAX_VA_STRING - 1 )
     {
-        com_vaIndex = 0;
+        index = 0;
     }
 
-    buf = &com_vaBuffer[com_vaIndex];
-    memcpy( buf, com_vaBigBuffer, len + 1 );
-    com_vaIndex += len + 1;
+    buf = &string[index];
+    memcpy( buf, temp_buffer, len + 1 );
+    index += len + 1;
 
     return buf;
 }
 
 
-/* Com_sprintf */
 void Com_sprintf( char *dest, int size, const char *fmt, ... )
 {
-    int     len;
-    va_list argptr;
-    char    bigbuffer[BIG_INFO_STRING];
+    int      len;
+    va_list  argptr;
+    char     bigbuffer[32000];
 
     va_start( argptr, fmt );
     len = vsprintf( bigbuffer, fmt, argptr );
     va_end( argptr );
 
 #line 364
-    assertmsg( (unsigned int)len < BIG_INFO_STRING, "Com_sprintf: overflowed bigbuffer" );
+    assertmsg( len < sizeof( bigbuffer ), "Com_sprintf: overflowed bigbuffer" );
 #line 368
     assertmsg( len < size, va( "Com_sprintf: overflow of %i in %i\n", len, size ) );
 
@@ -336,7 +315,6 @@ void Com_sprintf( char *dest, int size, const char *fmt, ... )
 }
 
 
-/* CopyString */
 char *CopyString( const char *in )
 {
     char *out;
@@ -348,7 +326,6 @@ char *CopyString( const char *in )
 }
 
 
-/* Com_StringContains */
 const char *Com_StringContains( const char *str1, const char *str2, int casesensitive )
 {
     int len;
@@ -387,7 +364,6 @@ const char *Com_StringContains( const char *str1, const char *str2, int casesens
 }
 
 
-/* Com_Filter */
 qboolean Com_Filter( const char *filter, const char *name, int casesensitive )
 {
     char        buf[MAX_TOKEN_CHARS];
@@ -536,11 +512,10 @@ qboolean Com_Filter( const char *filter, const char *name, int casesensitive )
         }
     }
 
-    return *name == 0;
+    return *name == '\0';
 }
 
 
-/* Com_FilterPath */
 qboolean Com_FilterPath( const char *filter, const char *name, int casesensitive )
 {
     int  i;
@@ -577,14 +552,12 @@ qboolean Com_FilterPath( const char *filter, const char *name, int casesensitive
 }
 
 
-/* Sys_ListFilteredFiles_r */
-void Sys_ListFilteredFiles_r( const char *basedir, const char *subdirs, const char *filter,
-                              char **list, int *numfiles, int maxfiles )
+void Sys_ListFilteredFiles( const char *basedir, const char *subdirs, const char *filter, char **list, int *numfiles, int maxfiles )
 {
-    char            search[MAX_OS_PATH];
-    char            filename[MAX_OS_PATH];
-    struct _finddata_t findinfo;
-    long            findhandle;
+    char                search[MAX_OSPATH];
+    char                filename[MAX_OSPATH];
+    struct _finddata_t  findinfo;
+    long                findhandle;
 
     if ( *numfiles >= maxfiles )
     {
@@ -600,9 +573,9 @@ void Sys_ListFilteredFiles_r( const char *basedir, const char *subdirs, const ch
         Com_sprintf( search, sizeof( search ), "%s\\*", basedir );
     }
 
-    Prof_Begin( PROF_FILE_LIST );
+    ProfBegin( PROF_FILE_LIST );
     findhandle = _findfirst( search, &findinfo );
-    Prof_End();
+    ProfEnd();
 
     if ( findhandle == -1 )
     {
@@ -634,47 +607,47 @@ void Sys_ListFilteredFiles_r( const char *basedir, const char *subdirs, const ch
             }
         }
 
-        Prof_Begin( PROF_FILE_LIST );
+        ProfBegin( PROF_FILE_LIST );
         if ( _findnext( findhandle, &findinfo ) == -1 )
         {
-            Prof_End();
+            ProfEnd();
             break;
         }
-        Prof_End();
+        ProfEnd();
     }
 
-    Prof_Begin( PROF_FILE_LIST );
+    ProfBegin( PROF_FILE_LIST );
     _findclose( findhandle );
-    Prof_End();
+    ProfEnd();
 }
 
 
-/* Sys_FreeFileList */
 void Sys_FreeFileList( char **list )
 {
     int i;
 
-    if ( list )
+    if ( !list )
     {
-        for ( i = 0; list[i]; i++ )
-        {
-            free( list[i] );
-        }
-
-        free( list );
+        return;
     }
+
+    for ( i = 0; list[i]; i++ )
+    {
+        free( list[i] );
+    }
+
+    free( list );
 }
 
 
-/* Sys_ListFilteredFiles */
-char **Sys_ListFilteredFiles( const char *basedir, const char *filter, int *numfiles )
+char **Sys_ListFiles( const char *basedir, const char *filter, int *numfiles )
 {
     int    nfiles;
     char  *list[MAX_FOUND_FILES];
     char   buf[MAX_FILTER_LEN];
     char  *pos;
     char  *end;
-    char **files;
+    char **listCopy;
     int    i;
 
 #line 647
@@ -689,11 +662,11 @@ char **Sys_ListFilteredFiles( const char *basedir, const char *filter, int *numf
     while ( ( end = strstr( pos, ";" ) ) != NULL )
     {
         *end = 0;
-        Sys_ListFilteredFiles_r( basedir, "", pos, list, &nfiles, MAX_FOUND_FILES );
+        Sys_ListFilteredFiles( basedir, "", pos, list, &nfiles, MAX_FOUND_FILES );
         pos += strlen( pos ) + 1;
     }
 
-    Sys_ListFilteredFiles_r( basedir, "", pos, list, &nfiles, MAX_FOUND_FILES );
+    Sys_ListFilteredFiles( basedir, "", pos, list, &nfiles, MAX_FOUND_FILES );
 
     list[nfiles] = NULL;
     *numfiles    = nfiles;
@@ -703,27 +676,27 @@ char **Sys_ListFilteredFiles( const char *basedir, const char *filter, int *numf
         return NULL;
     }
 
-    files = (char **)malloc( ( nfiles + 1 ) * sizeof( *files ) );
+    listCopy = (char **)malloc( ( nfiles + 1 ) * sizeof( *listCopy ) );
 
     for ( i = 0; i < nfiles; i++ )
     {
-        files[i] = list[i];
+        listCopy[i] = list[i];
     }
-    files[i] = NULL;
+    listCopy[i] = NULL;
 
-    return files;
+    return listCopy;
 }
 
 
 typedef struct
 {
-    __int64 start;      /* +0x00 */
-    __int64 total;      /* +0x08 */
-    __int64 self;       /* +0x10 */
-    int     type;       /* +0x18 */
-} profEntry_t;
+    __int64  start;
+    __int64  total;
+    __int64  self;
+    int      type;
+} ProfEntry;
 
-static const char *g_profNames[PROF_COUNT] =
+static const char *g_prof_names[PROF_COUNT] =
 {
     "unknown          ",
     "convert misc     ",
@@ -755,49 +728,46 @@ static const char *g_profNames[PROF_COUNT] =
     "server checksum  "
 };
 
-static profEntry_t g_prof_entries[PROF_COUNT];
-static int         g_prof_active[PROF_DEPTH];
-static int         g_prof_startTime;
-static int         g_prof_total;
+static ProfEntry  g_prof[PROF_COUNT];
+static int        g_prof_type[PROF_DEPTH];
+static int        g_prof_start;
+static int        g_prof_total_time;
 
 
-/* Prof_Init */
-void Prof_Init( void )
+void ProfInit( void )
 {
     int i;
 
-    memset( g_prof_entries, 0, sizeof( g_prof_entries ) );
+    memset( g_prof, 0, sizeof( g_prof ) );
     g_prof_depth = 0;
 
     for ( i = 0; i < PROF_COUNT; i++ )
     {
-        g_prof_entries[i].type = i;
+        g_prof[i].type = i;
     }
 
-    g_prof_total = 0;
-    g_prof_startTime = timeGetTime();
+    g_prof_total_time = 0;
+    g_prof_start      = timeGetTime();
 
-    Prof_Begin( PROF_UNKNOWN );
+    ProfBegin( PROF_TOTAL );
 }
 
 
-/* Prof_Finish */
-void Prof_Finish( void )
+void ProfShutdown( void )
 {
-    Prof_End();
+    ProfEnd();
 
 #line 724
     assert( !g_prof_depth );
 
-    g_prof_total += timeGetTime() - g_prof_startTime;
+    g_prof_total_time += timeGetTime() - g_prof_start;
 }
 
 
-/* Prof_Compare */
-int __cdecl Prof_Compare( const void *pa, const void *pb )
+int __cdecl ProfCompare( const void *pa, const void *pb )
 {
-    const profEntry_t *a = (const profEntry_t *)pa;
-    const profEntry_t *b = (const profEntry_t *)pb;
+    const ProfEntry *a = (const ProfEntry *)pa;
+    const ProfEntry *b = (const ProfEntry *)pb;
 
     if ( a->self >= b->self )
     {
@@ -808,39 +778,38 @@ int __cdecl Prof_Compare( const void *pa, const void *pb )
 }
 
 
-/* Prof_Print */
-void Prof_Print( void )
+void ProfPrint( void )
 {
-    __int64 total;
-    float   msec;
-    int     i;
+    __int64  total;
+    float    secs;
+    int      i;
 
     printf( "profile:\n\n" );
 
-    total = g_prof_entries[0].total;
+    total = g_prof[PROF_TOTAL].total;
 
-    qsort( g_prof_entries, PROF_COUNT, sizeof( g_prof_entries[0] ), Prof_Compare );
+    qsort( g_prof, PROF_COUNT, sizeof( g_prof[0] ), ProfCompare );
 
     for ( i = 0; i < PROF_COUNT; i++ )
     {
-        msec = (float)g_prof_entries[i].self * g_prof_total * 0.001f / (float)total;
+        secs = (float)g_prof[i].self * g_prof_total_time * 0.001f / (float)total;
 
-        if ( msec < 1.0f )
+        if ( secs < 1.0f )
         {
             continue;
         }
 
-        printf( "%s: %6.1f\n", g_profNames[g_prof_entries[i].type], msec );
+        printf( "%s: %6.1f\n", g_prof_names[g_prof[i].type], secs );
     }
 
-    printf( "total            : %6.1f\n", g_prof_total * 0.001f );
+    printf( "total            : %6.1f\n", g_prof_total_time * 0.001f );
 }
 
 
-/* Prof_Ticks */
-__int64 Prof_Ticks( void )
+__int64 RDTSC64( void )
 {
-    unsigned int hi, lo;
+    unsigned int  hi;
+    unsigned int  lo;
 
     __asm
     {
@@ -857,83 +826,79 @@ __int64 Prof_Ticks( void )
 }
 
 
-/* Prof_Begin */
-void Prof_Begin( profType_t type )
+void ProfBegin( profType_t type )
 {
 #line 786
     assert( g_prof_depth < PROF_DEPTH );
 
-    g_prof_active[g_prof_depth] = type;
+    g_prof_type[g_prof_depth] = type;
     g_prof_depth++;
 
-    g_prof_entries[type].start = Prof_Ticks();
+    g_prof[type].start = RDTSC64();
 }
 
 
-/* Prof_End */
-void Prof_End( void )
+void ProfEnd( void )
 {
-    __int64      now;
-    __int64      delta;
-    int          type;
+    __int64  now;
+    __int64  delta;
+    int      type;
 
-    now = Prof_Ticks();
+    now = RDTSC64();
 
 #line 800
     assert( g_prof_depth > 0 );
 
     g_prof_depth--;
-    type = g_prof_active[g_prof_depth];
-    delta = now - g_prof_entries[type].start;
+    type  = g_prof_type[g_prof_depth];
+    delta = now - g_prof[type].start;
 
-    g_prof_entries[type].total += delta;
-    g_prof_entries[type].self  += delta;
+    g_prof[type].total += delta;
+    g_prof[type].self  += delta;
 
     if ( g_prof_depth )
     {
-        g_prof_entries[g_prof_active[g_prof_depth - 1]].self -= delta;
+        g_prof[g_prof_type[g_prof_depth - 1]].self -= delta;
     }
 }
 
 
-/* Prof_Pause */
-void Prof_Pause( void )
+void ProfPause( void )
 {
-    __int64      now;
-    __int64      delta;
-    int          i;
+    __int64  now;
+    __int64  delta;
+    int      i;
 
-    now = Prof_Ticks();
+    now = RDTSC64();
 
-    g_prof_total += timeGetTime() - g_prof_startTime;
+    g_prof_total_time += timeGetTime() - g_prof_start;
 
     for ( i = 0; i < g_prof_depth; i++ )
     {
-        delta = now - g_prof_entries[g_prof_active[i]].start;
+        delta = now - g_prof[g_prof_type[i]].start;
 
-        g_prof_entries[g_prof_active[i]].total += delta;
-        g_prof_entries[g_prof_active[i]].self  += delta;
+        g_prof[g_prof_type[i]].total += delta;
+        g_prof[g_prof_type[i]].self  += delta;
 
         if ( i )
         {
-            g_prof_entries[g_prof_active[i - 1]].self -= delta;
+            g_prof[g_prof_type[i - 1]].self -= delta;
         }
     }
 }
 
 
-/* Prof_Resume */
-void Prof_Resume( void )
+void ProfResume( void )
 {
-    __int64 now;
-    int     i;
+    __int64  now;
+    int      i;
 
-    g_prof_startTime = timeGetTime();
+    g_prof_start = timeGetTime();
 
-    now = Prof_Ticks();
+    now = RDTSC64();
 
     for ( i = 0; i < g_prof_depth; i++ )
     {
-        g_prof_entries[g_prof_active[i]].start = now;
+        g_prof[g_prof_type[i]].start = now;
     }
 }

@@ -1,5 +1,3 @@
-/* Original: e:\trees\asset_manager\asset_manager\MultiFileEdit.h (name from .\MultiFileEdit.cpp) */
-
 #ifndef MULTIFILEEDIT_H
 #define MULTIFILEEDIT_H
 
@@ -15,7 +13,7 @@ class MultiFileEdit : public LabelComponent
 {
 public:
     MultiFileEdit();
-    virtual void  HandleEvent( Command *command );
+    virtual void  ProcessEvent( Command *command );
     virtual ~MultiFileEdit();
     virtual CSize GetExtents( void );
     virtual void  Update( void );
@@ -26,15 +24,15 @@ public:
     static void Browse( int i );
     static void Init( void );
 
-    static MultiFileEdit *list[MAX_MULTIFILEEDIT];    /* 0x0044e288 */
-    static bool updating;                   /* 0x0044f228 */
+    static MultiFileEdit *list[MAX_MULTIFILEEDIT];
+    static bool updating;
 
-    std::string  m_lastFile;                /* +0x8c */
-    CStatic     *m_pStatic;                 /* +0xa8 */
-    CButton     *m_pButton;                 /* +0xac */
-    CEdit       *m_pEdit;                   /* +0xb0 */
-    int          m_iIndex;                  /* +0xb4 */
-    std::string  m_relDir;                  /* +0xb8 */
+    std::string  m_lastFile;
+    CStatic     *m_pStatic;
+    CButton     *m_pButton;
+    CEdit       *m_pEdit;
+    int          m_iIndex;
+    std::string  m_relDir;
 };
 
 #endif

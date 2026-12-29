@@ -1,24 +1,24 @@
-/* Original: e:\trees\asset_manager\asset_manager\FloatEdit.cpp */
-
 #include <stdio.h>
 #include <string.h>
 
 #include "FloatEdit.h"
+#include "TypeFloat.h"
+#include "ValueFloat.h"
 #include "assertive.h"
 
-FloatEdit *FloatEdit::list[MAX_FLOATEDIT];  /* 0x0044bf68 */
+FloatEdit *FloatEdit::list[MAX_FLOATEDIT];
 
-bool FloatEdit::updating;                    /* 0x0044cf08 */
+bool FloatEdit::updating;
 
 
-/* 0x004081d0, original name unknown */
+/* original name unknown */
 void FloatEdit::Init( void )
 {
     memset( list, 0, sizeof( list ) );
 }
 
 
-/* 0x00408a90, original name unknown */
+/* original name unknown */
 void FloatEdit::Changed( int i )
 {
 #line 26
@@ -29,7 +29,7 @@ void FloatEdit::Changed( int i )
 }
 
 
-/* 0x00408b30, original name unknown */
+/* original name unknown */
 void FloatEdit::Spin( int i )
 {
 #line 34
@@ -40,7 +40,6 @@ void FloatEdit::Spin( int i )
 }
 
 
-/* 0x00408bd0 */
 FloatEdit::FloatEdit( float smallStep, float bigStep )
 {
     for ( m_iIndex = 0; m_iIndex < MAX_FLOATEDIT; m_iIndex++ )
@@ -68,7 +67,6 @@ FloatEdit::FloatEdit( float smallStep, float bigStep )
 }
 
 
-/* 0x004081f0 */
 FloatEdit::~FloatEdit()
 {
     delete m_pStatic;
@@ -78,14 +76,14 @@ FloatEdit::~FloatEdit()
 }
 
 
-/* 0x00408290, original name unknown */
+/* original name unknown */
 CSize FloatEdit::GetExtents( void )
 {
     return CSize( m_width + 12, m_height + 12 );
 }
 
 
-/* 0x004082b0, original name unknown */
+/* original name unknown */
 void FloatEdit::Update( void )
 {
     if ( IsVisible() )
@@ -159,7 +157,7 @@ void FloatEdit::Update( void )
         }
 
         memset( newBuffer, '0', m_leadingZeros );
-        value = ( (ValueFloat *)m_value->m_value )->GetFloat();
+        value = ( (ValueFloat *)m_value->m_value )->GetValue();
         sprintf( newBuffer + m_leadingZeros, "%.5f", value );
 
 #line 160
@@ -248,7 +246,7 @@ void FloatEdit::Update( void )
 }
 
 
-/* 0x00408850, original name unknown */
+/* original name unknown */
 void FloatEdit::Changed( void )
 {
     char  buffer[1025];
@@ -285,12 +283,12 @@ void FloatEdit::Changed( void )
         }
     }
 
-    m_value->SetValue( text );
+    m_value->fromString( text );
     UpdateLayout();
 }
 
 
-/* 0x00408960, original name unknown */
+/* original name unknown */
 void FloatEdit::Spin( void )
 {
     int    pos;
@@ -302,7 +300,7 @@ void FloatEdit::Spin( void )
     pos = m_pButtons->GetPos();
     m_pButtons->SetPos( 0 );
 
-    value = ( (ValueFloat *)m_value->m_value )->GetFloat();
+    value = ( (ValueFloat *)m_value->m_value )->GetValue();
 
     switch ( (short)pos )
     {
@@ -341,6 +339,6 @@ void FloatEdit::Spin( void )
     m_noLeadingDigit = 0;
     m_leadingZeros   = 0;
     m_trailingZeros  = 0;
-    ( (ValueFloat *)m_value->m_value )->SetFloat( newValue );
+    ( (ValueFloat *)m_value->m_value )->SetValue( newValue );
     UpdateLayout();
 }

@@ -1,5 +1,3 @@
-/* Original: e:\trees\asset_manager\asset_manager\parser.cpp */
-
 #include "ListBox.h"
 #include <stdio.h>
 #include <stdlib.h>
@@ -7,19 +5,34 @@
 #include <string.h>
 #include <ctype.h>
 #include <malloc.h>
-
+#include <map>
 #include <set>
 
 #include "parser.h"
 #include "resdef.h"
+#include "ConstNull.h"
+#include "ConstString.h"
+#include "OpConditional.h"
+#include "OpEquality.h"
+#include "OpInequality.h"
+#include "OpLogicalAnd.h"
+#include "OpLogicalOr.h"
+#include "TypeColor.h"
+#include "TypeData.h"
+#include "TypeEnum.h"
+#include "TypeFloat.h"
+#include "TypeInteger.h"
+#include "TypeMap.h"
+#include "TypeRef.h"
+#include "TypeString.h"
+#include "TypeStruct.h"
+#include "ValueData.h"
+#include "ValueMap.h"
 #include "q_import.h"
 #include "assertive.h"
 
-#define ARRAY_COUNT( array ) ( sizeof( array ) / sizeof( ( array )[0] ) )
 
-#define MAX_GDT_FILES 4096
-
-static const char *sourceDirs[] =               /* 0x0044510c */
+static const char *sourceDirs[] =
 {
     "aitype",
     "model_export",
@@ -30,33 +43,28 @@ static const char *sourceDirs[] =               /* 0x0044510c */
     NULL
 };
 
-static const char *subAssetSourceDirs[] =       /* 0x0044f2a4 */
+static const char *subAssetSourceDirs[] =
 {
     NULL
 };
 
-/* Original names unknown from here to g_sourceDir. */
-bool g_useKeyLists = false;                                                                 /* 0x0044f2a8 */
+bool        g_useKeyLists = false;      /* original name unknown */
+std::string g_basedir;
+std::string g_gamedir;
 
-std::string g_sourceDir;                                                              /* 0x0044f2c4 */
-
-std::string g_subDir;                                                          /* 0x0044f2f8 */
-
-extern eventTable_t *g_eventTable;       /* resdef.cpp */
+extern eventTable_t *g_eventTable;
 
 
-static Type *EmitType( parseVal_t val );
-void GetKeyList( std::vector< std::string > *keys, std::string name );
+static Type *EmitType( sval_u val );
+void         GetKeyList( std::vector< std::string > *keys, std::string name );
 
 
-/* 0x004110a0, original name unknown */
 static void ParseCallback( const char *name, const char *text )
 {
 }
 
 
-/* 0x004110b0 */
-void Grammar_Error( int pos, const char *fmt, ... )
+void Error( int pos, const char *fmt, ... )
 {
     char    buf[1024];
     va_list args;
@@ -66,62 +74,54 @@ void Grammar_Error( int pos, const char *fmt, ... )
     va_end( args );
 
     MessageBox( NULL, buf, "error", MB_OK );
-
     ExitProcess( 0 );
 }
 
 
-/* 0x00411100 */
-static char *GetName( parseVal_t val )
+static char *GetVariableName( sval_u val )
 {
 #line 122
     assert( val.node[0].type == ENUM_simple_variable );
 
-    return val.node[1].string;
+    return val.node[1].stringValue;
 }
 
 
-/* 0x00411150, original name unknown */
-static Variable *EmitEquality( Variable *var1, Variable *var2 )
+static Variable *EmitOpEquality( Variable *var1, Variable *var2 )
 {
     return new OpEquality( var1, var2 );
 }
 
 
-/* 0x004111b0, original name unknown */
-static Variable *EmitInequality( Variable *var1, Variable *var2 )
+static Variable *EmitOpInequality( Variable *var1, Variable *var2 )
 {
     return new OpInequality( var1, var2 );
 }
 
 
-/* 0x00411210, original name unknown */
-static Variable *EmitStringValue( std::string value )
+static Variable *EmitConstString( std::string value )
 {
-    return new VariableLiteral( value );
+    return new ConstString( value );
 }
 
 
-/* 0x00411290, original name unknown */
-static Variable *EmitIntConstant( int value )
+static Variable *EmitConstInt( int value )
 {
     char buf[128];
 
     sprintf( buf, "%d", value );
 
-    return new VariableLiteral( std::string( buf ) );
+    return new ConstString( buf );
 }
 
 
-/* 0x00411330, original name unknown */
-static Variable *EmitNull( void )
+static Variable *EmitConstNull( void )
 {
-    return new VariableNull;
+    return new ConstNull;
 }
 
 
-/* 0x00411390, original name unknown */
-static Variable *EmitConditional( Variable *var1, Variable *var2, Variable *var3 )
+static Variable *EmitOpConditional( Variable *var1, Variable *var2, Variable *var3 )
 {
 #line 157
     assert( var1->m_type->CastTypeInteger() );
@@ -130,52 +130,49 @@ static Variable *EmitConditional( Variable *var1, Variable *var2, Variable *var3
 }
 
 
-/* 0x00411440, original name unknown */
-static Variable *EmitLogicalAnd( Variable *var1, Variable *var2 )
+static Variable *EmitOpLogicalAnd( Variable *var1, Variable *var2 )
 {
     return new OpLogicalAnd( var1, var2 );
 }
 
 
-/* 0x004114a0, original name unknown */
-static Variable *EmitLogicalOr( Variable *var1, Variable *var2 )
+static Variable *EmitOpLogicalOr( Variable *var1, Variable *var2 )
 {
     return new OpLogicalOr( var1, var2 );
 }
 
 
-/* 0x00411500 */
-Variable *GetVariable( parseVal_t val, VariableScope *scope )
+Variable *GetVariable( sval_u val, VariableList *scope )
 {
     switch ( val.node[0].type )
     {
     case ENUM_simple_variable:
-        return scope->GetVariable( val.node[1].string );
+        return scope->GetVariable( val.node[1].stringValue );
 
     case ENUM_equality:
-        return EmitEquality( GetVariable( val.node[1], scope ), GetVariable( val.node[2], scope ) );
+        return EmitOpEquality( GetVariable( val.node[1], scope ), GetVariable( val.node[2], scope ) );
 
     case ENUM_inequality:
-        return EmitInequality( GetVariable( val.node[1], scope ), GetVariable( val.node[2], scope ) );
+        return EmitOpInequality( GetVariable( val.node[1], scope ), GetVariable( val.node[2], scope ) );
 
     case ENUM_string_value:
-        return EmitStringValue( val.node[1].string );
+        return EmitConstString( val.node[1].stringValue );
 
     case ENUM_int_constant:
-        return EmitIntConstant( val.node[1].integer );
+        return EmitConstInt( val.node[1].intValue );
 
     case ENUM_null:
-        return EmitNull();
+        return EmitConstNull();
 
     case ENUM_conditional:
-        return EmitConditional( GetVariable( val.node[1], scope ), GetVariable( val.node[2], scope ),
-                                GetVariable( val.node[3], scope ) );
+        return EmitOpConditional( GetVariable( val.node[1], scope ), GetVariable( val.node[2], scope ),
+                                  GetVariable( val.node[3], scope ) );
 
     case ENUM_logical_and:
-        return EmitLogicalAnd( GetVariable( val.node[1], scope ), GetVariable( val.node[2], scope ) );
+        return EmitOpLogicalAnd( GetVariable( val.node[1], scope ), GetVariable( val.node[2], scope ) );
 
     case ENUM_logical_or:
-        return EmitLogicalOr( GetVariable( val.node[1], scope ), GetVariable( val.node[2], scope ) );
+        return EmitOpLogicalOr( GetVariable( val.node[1], scope ), GetVariable( val.node[2], scope ) );
     }
 
 #line 203
@@ -185,14 +182,13 @@ Variable *GetVariable( parseVal_t val, VariableScope *scope )
 }
 
 
-/* 0x00418bb0 */
-void EmitParameterList( std::vector< Variable * > *variables, parseVal_t val, VariableScope *scope )
+void EmitParameterList( std::vector< Variable * > *variables, sval_u val, VariableList *scope )
 {
-    parseListItem_t *item;
+    sval_u *node;
 
-    for ( item = val.list->head->next; item; item = item->next )
+    for ( node = val.node[0].node[1].node; node; node = node[1].node )
     {
-        Variable *variable = GetVariable( item->value, scope );
+        Variable *variable = GetVariable( node[0], scope );
 
 #line 215
         assert( variable );
@@ -202,43 +198,72 @@ void EmitParameterList( std::vector< Variable * > *variables, parseVal_t val, Va
 }
 
 
-/* 0x004116e0 */
-static Type *EmitEnum( parseVal_t val )
+static Command *EmitCommand( sval_u val, VariableList *scope )
 {
-    parseListItem_t  *item;
-    const char      **names;
-    int               count;
-    int               i;
+    Command *command;
+
+    if ( val.node[0].type != ENUM_command )
+    {
+        return 0;
+    }
+
+    command = new Command;
+
+    command->name = val.node[1].stringValue;
+
+    EmitParameterList( &command->params, val.node[2], scope );
+
+    return command;
+}
+
+
+static void EmitObjectInfoCommands( ObjectInfo *info, sval_u val, VariableList *scope )
+{
+    sval_u *node;
+
+    for ( node = val.node[0].node[1].node; node; node = node[1].node )
+    {
+        info->m_commands.push_back( EmitCommand( node[0], scope ) );
+    }
+}
+
+
+static Type *EmitTypeEnum( sval_u val )
+{
+    sval_u      *node;
+    const char **names;
+    int          count;
+    int          i;
 
     count = 0;
 
-    for ( item = val.list->head->next; item; item = item->next )
+    for ( node = val.node[0].node[1].node; node; node = node[1].node )
     {
         count++;
     }
 
     names = count ? (const char **)_alloca( count * sizeof( *names ) ) : 0;
 
-    for ( item = val.list->head->next, i = 0; item; item = item->next, i++ )
+    for ( node = val.node[0].node[1].node, i = 0; node; node = node[1].node, i++ )
     {
-        names[i] = item->value.node[1].string;
+        names[i] = node[0].node[1].stringValue;
     }
 
     return new TypeEnum( names, count );
 }
 
 
-/* 0x0041b650, original name unknown */
-static Type *EmitKeyEnum( parseVal_t val, parseVal_t pos )
+/* original name unknown */
+static Type *EmitKeyEnum( sval_u val, sval_u pos )
 {
-    parseListItem_t                  *item;
-    std::vector< std::string >        keys;
-    std::set< std::string >           names;
-    std::set< std::string >::iterator it;
-    const char                       *key;
-    const char                      **list;
-    int                               count;
-    unsigned int                      i;
+    sval_u                            *node;
+    std::vector< std::string >         keys;
+    std::set< std::string >            names;
+    std::set< std::string >::iterator  it;
+    const char                        *key;
+    const char                       **list;
+    int                                count;
+    unsigned int                       i;
 
     if ( !g_useKeyLists )
     {
@@ -247,14 +272,14 @@ static Type *EmitKeyEnum( parseVal_t val, parseVal_t pos )
 
     keys.push_back( "" );
 
-    for ( item = val.list->head->next; item; item = item->next )
+    for ( node = val.node[0].node[1].node; node; node = node[1].node )
     {
-        if ( item->value.node[0].type != ENUM_string_value )
+        if ( node[0].node[0].type != ENUM_string_value )
         {
-            Grammar_Error( pos.integer, "keyenum type with bad parameter list" );
+            Error( pos.intValue, "keyenum type with bad parameter list" );
         }
 
-        GetKeyList( &keys, item->value.node[1].string );
+        GetKeyList( &keys, node[0].node[1].stringValue );
     }
 
     for ( i = 0; i < keys.size(); i++ )
@@ -282,109 +307,97 @@ static Type *EmitKeyEnum( parseVal_t val, parseVal_t pos )
 }
 
 
-/* 0x004117a0, original name unknown */
-static Type *EmitInt( int defaultValue, int minValue, int maxValue )
+static Type *EmitTypeInteger( int defaultValue, int minValue, int maxValue )
 {
-    return new TypeInt( defaultValue, minValue, maxValue );
+    return new TypeInteger( defaultValue, minValue, maxValue );
 }
 
 
-/* 0x00411810, original name unknown */
-static Type *EmitFloat( float defaultValue, float minValue, float maxValue )
+static Type *EmitTypeFloat( float defaultValue, float minValue, float maxValue )
 {
     return new TypeFloat( defaultValue, minValue, maxValue );
 }
 
 
-/* 0x00411880, original name unknown */
-static Type *EmitColor( float red, float green, float blue, float alpha )
+static Type *EmitTypeColor( float red, float green, float blue, float alpha )
 {
     return new TypeColor( red, green, blue, alpha );
 }
 
 
-/* 0x004196b0 */
-static void EmitStructMembers( TypeStruct *type, parseVal_t val )
+void EmitTypeStructFields( TypeStruct *type, sval_u val )
 {
-    parseListItem_t *item;
-    std::string      name;
+    sval_u      *node;
+    std::string  name;
 
-    for ( item = val.list->head->next; item; item = item->next )
+    for ( node = val.node[0].node[1].node; node; node = node[1].node )
     {
-        parseVal_t member = item->value;
+        sval_u member = node[0];
 
-        name = GetName( member.node[2] );
+        name = GetVariableName( member.node[2] );
 
         type->m_members[name] = EmitType( member.node[1] );
     }
 }
 
 
-/* 0x004197a0 */
-static Type *EmitStruct( parseVal_t val )
+static Type *EmitTypeStruct( sval_u val )
 {
     TypeStruct *type;
 
     type = new TypeStruct;
 
-    EmitStructMembers( type, val );
+    EmitTypeStructFields( type, val );
 
     return type;
 }
 
 
-/* 0x004118f0, original name unknown */
-static Type *EmitMap( parseVal_t val )
+static Type *EmitTypeMap( sval_u val )
 {
     return new TypeMap( EmitType( val ) );
 }
 
 
-/* 0x00411950, original name unknown */
-static Type *EmitString( void )
+static Type *EmitTypeString( void )
 {
     return new TypeString( "" );
 }
 
 
-/* 0x004119b0, original name unknown */
-static Type *EmitStringDefault( const char *value )
+Type *EmitTypeStringDefault( const char *value )
 {
     return new TypeString( value );
 }
 
 
-/* 0x00411a10, original name unknown */
-static Type *EmitRef( parseVal_t val )
+static Type *EmitTypeRef( sval_u val )
 {
     return new TypeRef( EmitType( val ) );
 }
 
 
-/* 0x00411a70, original name unknown */
-static Type *EmitData( void )
+static Type *EmitTypeData( void )
 {
     return new TypeData;
 }
 
 
-/* 0x00411ad0, original name unknown */
-static Type *EmitDataname( void )
+static Type *EmitTypeDataname( void )
 {
     return new TypeDataname;
 }
 
 
-/* 0x00411b30 */
-float GetFloat( parseVal_t val )
+float GetFloat( sval_u val )
 {
     switch ( val.node[0].type )
     {
     case ENUM_float_value:
-        return val.node[1].number;
+        return val.node[1].floatValue;
 
     case ENUM_int_value:
-        return (float)val.node[1].integer;
+        return (float)val.node[1].intValue;
     }
 
 #line 379
@@ -394,44 +407,43 @@ float GetFloat( parseVal_t val )
 }
 
 
-/* 0x0041b950 */
-static Type *EmitType( parseVal_t val )
+static Type *EmitType( sval_u val )
 {
     switch ( val.node[0].type )
     {
     case ENUM_enum:
-        return EmitEnum( val.node[1] );
+        return EmitTypeEnum( val.node[1] );
 
     case ENUM_int:
-        return EmitInt( val.node[1].integer, val.node[2].integer, val.node[3].integer );
+        return EmitTypeInteger( val.node[1].intValue, val.node[2].intValue, val.node[3].intValue );
 
     case ENUM_float:
-        return EmitFloat( GetFloat( val.node[1] ), GetFloat( val.node[2] ), GetFloat( val.node[3] ) );
+        return EmitTypeFloat( GetFloat( val.node[1] ), GetFloat( val.node[2] ), GetFloat( val.node[3] ) );
 
     case ENUM_color:
-        return EmitColor( GetFloat( val.node[1] ), GetFloat( val.node[2] ), GetFloat( val.node[3] ),
-                          GetFloat( val.node[4] ) );
+        return EmitTypeColor( GetFloat( val.node[1] ), GetFloat( val.node[2] ), GetFloat( val.node[3] ),
+                              GetFloat( val.node[4] ) );
 
     case ENUM_struct:
-        return EmitStruct( val.node[1] );
+        return EmitTypeStruct( val.node[1] );
 
     case ENUM_map:
-        return EmitMap( val.node[1] );
+        return EmitTypeMap( val.node[1] );
 
     case ENUM_string:
-        return EmitString();
+        return EmitTypeString();
 
     case ENUM_string_default:
-        return EmitStringDefault( val.node[1].string );
+        return EmitTypeStringDefault( val.node[1].stringValue );
 
     case ENUM_ref:
-        return EmitRef( val.node[1] );
+        return EmitTypeRef( val.node[1] );
 
     case ENUM_data:
-        return EmitData();
+        return EmitTypeData();
 
     case ENUM_dataname:
-        return EmitDataname();
+        return EmitTypeDataname();
 
     case ENUM_keyenum:
         return EmitKeyEnum( val.node[1], val.node[2] );
@@ -444,8 +456,7 @@ static Type *EmitType( parseVal_t val )
 }
 
 
-/* 0x00411b90, original name unknown */
-static Variable *AddVariable( parseVal_t nameVal, const char *name, Type *type, VariableScope *scope )
+static Variable *CreateVariable( sval_u nameVal, const char *name, Type *type, VariableList *scope )
 {
     try
     {
@@ -453,15 +464,14 @@ static Variable *AddVariable( parseVal_t nameVal, const char *name, Type *type, 
     }
     catch ( const char *error )
     {
-        Grammar_Error( 0, "%s\nwhile processing '%s'\n", error, name );
+        Error( 0, "%s\nwhile processing '%s'\n", error, name );
     }
 
     return 0;
 }
 
 
-/* 0x0041baf0 */
-static Variable *EmitVariable( parseVal_t val, VariableScope *scope )
+static Variable *EmitVariable( sval_u val, VariableList *scope )
 {
     Variable *variable;
     Type     *type;
@@ -471,12 +481,12 @@ static Variable *EmitVariable( parseVal_t val, VariableScope *scope )
 
     switch ( val.node[0].type )
     {
-    case ENUM_variable_exec:
+    case ENUM_events:
         variable = EmitVariable( val.node[1], scope );
 
-        variable->m_events          = new parseInfo_t();
-        variable->m_events->m_val   = val.node[2];
-        variable->m_events->m_scope = scope;
+        variable->m_initExpr          = new InitExpr();
+        variable->m_initExpr->m_val   = val.node[2];
+        variable->m_initExpr->m_scope = scope;
 
         return variable;
 
@@ -485,6 +495,7 @@ static Variable *EmitVariable( parseVal_t val, VariableScope *scope )
         {
             TypeEnum *typeEnum = val.node[5].typeDef->CastTypeEnum();
 
+            /* made before the key lists were read */
             if ( typeEnum && !typeEnum->m_values )
             {
                 delete typeEnum;
@@ -494,41 +505,40 @@ static Variable *EmitVariable( parseVal_t val, VariableScope *scope )
 
         if ( !val.node[5].typeDef )
         {
-            val.node[4].string  = GetName( val.node[2] );
-            val.node[5].typeDef = EmitType( val.node[1] );
+            val.node[4].stringValue = GetVariableName( val.node[2] );
+            val.node[5].typeDef     = EmitType( val.node[1] );
         }
 
-        return AddVariable( val.node[2], val.node[4].string, val.node[5].typeDef, scope );
+        return CreateVariable( val.node[2], val.node[4].stringValue, val.node[5].typeDef, scope );
 
     case ENUM_variable_param:
         type = val.node[6].typeDef;
 
         if ( !type )
         {
-            val.node[5].string  = GetName( val.node[2] );
-            type                = EmitType( val.node[1] );
-            val.node[6].typeDef = type;
-            type->m_param       = new parseInfo_t();
-            type->m_param->m_val = val.node[3];
+            val.node[5].stringValue = GetVariableName( val.node[2] );
+            type                    = EmitType( val.node[1] );
+            val.node[6].typeDef     = type;
+            type->m_param           = new InitExpr();
+            type->m_param->m_val    = val.node[3];
         }
 
         type->m_param->m_scope = scope;
 
-        return AddVariable( val.node[2], val.node[5].string, val.node[6].typeDef, scope );
+        return CreateVariable( val.node[2], val.node[5].stringValue, val.node[6].typeDef, scope );
     }
 
     return 0;
 }
 
 
-/* 0x0041bc70 */
-void EmitVariables( parseVal_t val, VariableScope *scope, std::vector< Variable * > *vars )
+void EmitVariables( sval_u val, VariableList *scope, std::vector< Variable * > *vars )
 {
-    parseListItem_t *item;
+    sval_u *node;
 
-    for ( item = val.list->head->next; item; item = item->next )
+    for ( node = val.node[0].node[1].node; node; node = node[1].node )
     {
-        Variable *variable = EmitVariable( item->value, scope );
+        Variable *variable = EmitVariable( node[0], scope );
 
         if ( vars )
         {
@@ -538,40 +548,38 @@ void EmitVariables( parseVal_t val, VariableScope *scope, std::vector< Variable 
 }
 
 
-static std::map< std::string, parseVal_t > g_parseData;                             /* 0x0044f2e0 */
+static std::map< std::string, sval_u > g_parsedDefData;
+static std::map< std::string, bool >   g_parsedDefValid;
 
-static std::map< std::string, bool > g_processed;                                      /* 0x0044f2b8 */
 
-
-/* 0x00419800 */
-parseVal_t *GetParseData( std::string fileName )
+sval_u *GetParseData( std::string fileName )
 {
     std::map< std::string, bool >::iterator  it;
     std::string                              path;
     FILE                                    *f;
     int                                      len;
     char                                    *buf;
-    parseVal_t                               root;
+    sval_u                                   root;
 
-    it = g_processed.find( fileName );
+    it = g_parsedDefValid.find( fileName );
 
-    if ( it != g_processed.end() )
+    if ( it != g_parsedDefValid.end() )
     {
         if ( !it->second )
         {
             return 0;
         }
 
-        return &g_parseData[fileName];
+        return &g_parsedDefData[fileName];
     }
 
-    path = g_sourceDir + "deffiles" + "/" + fileName;
+    path = g_basedir + "deffiles" + "/" + fileName;
 
     f = fopen( path.c_str(), "rb" );
 
     if ( !f )
     {
-        g_processed[fileName] = false;
+        g_parsedDefValid[fileName] = false;
         return 0;
     }
 
@@ -580,7 +588,7 @@ parseVal_t *GetParseData( std::string fileName )
 
     if ( len <= 0 )
     {
-        g_processed[fileName] = false;
+        g_parsedDefValid[fileName] = false;
         return 0;
     }
 
@@ -594,31 +602,30 @@ parseVal_t *GetParseData( std::string fileName )
     fread( buf, 1, len, f );
     fclose( f );
 
-    if ( !Grammar_ParseText( buf, ParseCallback, &root ) )
+    if ( !Parse( buf, ParseCallback, &root ) )
     {
-        g_processed[fileName] = false;
+        g_parsedDefValid[fileName] = false;
         return 0;
     }
 
-    g_processed[fileName]    = true;
-    g_parseData[fileName] = root;
+    g_parsedDefValid[fileName] = true;
+    g_parsedDefData[fileName]  = root;
 
-    return &g_parseData[fileName];
+    return &g_parsedDefData[fileName];
 }
 
 
-/* 0x0041bd00 */
 bool EmitDef( ValueData *data )
 {
-    parseVal_t                *parseData;
-    std::vector< Variable * >  vars;
-    std::vector< Variable * >::iterator it;
-    eventTable_t              *old;
+    sval_u                              *parseData;
+    std::vector< Variable * >            vars;
+    std::vector< Variable * >::iterator  it;
+    eventTable_t                        *old;
 
     old          = g_eventTable;
     g_eventTable = data->m_eventTable;
 
-    parseData = GetParseData( data->GetFileName() );
+    parseData = GetParseData( data->getFilename() );
 
     if ( !parseData )
     {
@@ -631,7 +638,7 @@ bool EmitDef( ValueData *data )
 
     EmitVariables( parseData->node[1], data->m_list, &vars );
 
-    data->m_list->Finalize( 0 );
+    data->m_list->InitValues( 0 );
 
     g_eventTable = old;
 
@@ -639,61 +646,28 @@ bool EmitDef( ValueData *data )
 }
 
 
-/* 0x00418c70, original name unknown */
-static Command *EmitCommand( parseVal_t val, VariableScope *scope )
-{
-    Command *command;
-
-    if ( val.node[0].type != ENUM_command )
-    {
-        return 0;
-    }
-
-    command = new Command;
-
-    command->name = val.node[1].string;
-
-    EmitParameterList( &command->params, val.node[2], scope );
-
-    return command;
-}
-
-
-/* 0x00418d00, original name unknown */
-static void EmitCommands( Event *event, parseVal_t val, VariableScope *scope )
-{
-    parseListItem_t *item;
-
-    for ( item = val.list->head->next; item; item = item->next )
-    {
-        event->m_commands.push_back( EmitCommand( item->value, scope ) );
-    }
-}
-
-
-/* 0x00418d80 */
-static void EmitObjectInfo( Object *object, parseVal_t val, VariableScope *scope )
+static void EmitObjectInfo( Object *object, sval_u val, VariableList *scope )
 {
     switch ( val.node[0].type )
     {
     case ENUM_event:
         {
-            Event *event = object->AddEvent( g_eventTable, val.node[1].string );
+            ObjectInfo *info = object->AddEvent( g_eventTable, val.node[1].stringValue );
 
-            EmitCommands( event, val.node[2], scope );
+            EmitObjectInfoCommands( info, val.node[2], scope );
         }
         return;
 
     case ENUM_exec:
         {
-            Event event( object );
+            ObjectInfo info( object );
 
-            EmitCommands( &event, val.node[1], scope );
-            event.Fire();
+            EmitObjectInfoCommands( &info, val.node[1], scope );
+            info.Process();
         }
         return;
 
-    case ENUM_data_view:
+    case ENUM_filter:
         SetDataVariables( static_cast< ListBox * >( object ), val.node[1], val.node[2], scope );
         return;
     }
@@ -703,20 +677,18 @@ static void EmitObjectInfo( Object *object, parseVal_t val, VariableScope *scope
 }
 
 
-/* 0x00418ed0 */
-void EmitInfoList( Object *object, parseVal_t val, VariableScope *scope )
+void EmitObjectInfoList( Object *object, sval_u val, VariableList *scope )
 {
-    parseListItem_t *item;
+    sval_u *node;
 
-    for ( item = val.list->head->next; item; item = item->next )
+    for ( node = val.node[0].node[1].node; node; node = node[1].node )
     {
-        EmitObjectInfo( object, item->value, scope );
+        EmitObjectInfo( object, node[0], scope );
     }
 }
 
 
-/* 0x00411c20 */
-void GetParseErrorLine( const char *text, const char *pos, int *line, std::string *lineText, std::string *marker )
+void GetErrorLineInfo( const char *text, const char *pos, int *line, std::string *lineText, std::string *marker )
 {
     const char *p;
     const char *lineStart;
@@ -747,7 +719,7 @@ void GetParseErrorLine( const char *text, const char *pos, int *line, std::strin
     {
     }
 
-    len = (int)( end - lineStart );
+    len = end - lineStart;
     buf = (char *)_alloca( len + 2 );
 
     memcpy( buf, lineStart, len );
@@ -765,13 +737,12 @@ void GetParseErrorLine( const char *text, const char *pos, int *line, std::strin
 }
 
 
-static std::map< std::string, std::vector< std::string > > g_keyLists;              /* 0x0044f2ec */
+static std::map< std::string, std::vector< std::string > >       g_keyLists;     /* original name unknown */
+std::map< std::string, std::map< std::string, std::string > >    g_gdfs;         /* original name unknown */
 
-std::map< std::string, std::map< std::string, std::string > > g_gdfs;         /* 0x0044f2ac */
 
-
-/* 0x0041c010, original name unknown */
-void AddGdfEntries( std::string fileName, VariableScope *scope )
+/* original name unknown */
+void AddGdfEntries( std::string fileName, VariableList *scope )
 {
     std::string  path;
     Variable    *variable;
@@ -788,7 +759,7 @@ void AddGdfEntries( std::string fileName, VariableScope *scope )
 }
 
 
-/* 0x0041b3b0, original name unknown */
+/* original name unknown */
 void GetKeyList( std::vector< std::string > *keys, std::string name )
 {
     std::vector< std::string >           &list = g_keyLists[name];
@@ -801,8 +772,8 @@ void GetKeyList( std::vector< std::string > *keys, std::string name )
 }
 
 
-/* 0x0041c120, original name unknown */
-static void AddKeys( std::string fileName, VariableScope *scope )
+/* original name unknown */
+static void AddKeys( std::string fileName, VariableList *scope )
 {
     std::string  path;
     Variable    *variable;
@@ -827,7 +798,6 @@ static void AddKeys( std::string fileName, VariableScope *scope )
 }
 
 
-/* 0x0041c280 */
 void AddKeyList( std::string fileName )
 {
     TypeMap      mapType;
@@ -839,7 +809,7 @@ void AddKeyList( std::string fileName )
     char        *text;
     Variable    *variable;
 
-    path = g_sourceDir + fileName;
+    path = g_basedir + fileName;
 
     f = fopen( path.c_str(), "rb" );
 
@@ -874,8 +844,7 @@ void AddKeyList( std::string fileName )
     buf[len] = 0;
 
     mapType.m_type = &dataType;
-
-    variable = mapType.CreateVariable();
+    variable       = mapType.CreateVariable();
 
     if ( !variable->fromScript( &text ) )
     {
@@ -888,40 +857,37 @@ void AddKeyList( std::string fileName )
 
     free( buf );
 
-    AddKeys( path, &( (ValueMap *)variable->m_value )->m_scope );
+    AddKeys( path, &( (ValueMap *)variable->m_value )->m_list );
 
     delete variable;
 }
 
 
-
-/* MainFrm.cpp */
-void OpenCommandLineFile( void );       /* 0x0040a2e0, original name unknown */
+void OpenCommandLineFile( void );
 
 
-/* 0x0041c4d0, original name unknown */
+/* original name unknown */
 void LoadGdtFiles( void )
 {
     if ( !g_useKeyLists )
     {
         g_keyLists.clear();
-        GetGdtFiles( AddKeyList, 0 );
+        ProcessAllGdtDirs( AddKeyList, 0 );
         g_useKeyLists = true;
         OpenCommandLineFile();
     }
 }
 
 
-/* 0x00413a50, original name unknown */
-static void ListGdtFiles( gdtCallback_t callback, std::string dir )
+static void ProcessGdtDir( void ( *callback )( std::string ), std::string dir )
 {
-    char *list[MAX_GDT_FILES];
+    char *list[MAX_FOUND_FILES];
     int   count;
     int   i;
 
     count = 0;
 
-    Sys_ListFilteredFiles_r( ( g_sourceDir + dir ).c_str(), "", "*.gdt", list, &count, MAX_GDT_FILES );
+    Sys_ListFilteredFiles( ( g_basedir + dir ).c_str(), "", "*.gdt", list, &count, MAX_FOUND_FILES );
 
     for ( i = 0; i < count; i++ )
     {
@@ -931,8 +897,7 @@ static void ListGdtFiles( gdtCallback_t callback, std::string dir )
 }
 
 
-/* 0x00413b90, original name unknown */
-void GetGdtFiles( gdtCallback_t callback, int stageId )
+void ProcessAllGdtDirs( void ( *callback )( std::string ), int stageId )
 {
     std::string dir;
     int         i;
@@ -948,18 +913,23 @@ void GetGdtFiles( gdtCallback_t callback, int stageId )
         for ( i = 0; sourceDirs[i]; i++ )
         {
             dir = sourceDirs[i];
-            ListGdtFiles( callback, dir );
+            ProcessGdtDir( callback, dir );
         }
     }
-    else if ( g_subDir.size() )
+    else
     {
+        if ( !g_gamedir.length() )
+        {
+            return;
+        }
+
 #line 899
         assert( subAssetSourceDirs[ ARRAY_COUNT( subAssetSourceDirs ) - 1 ] == NULL );
 
         for ( i = 0; subAssetSourceDirs[i]; i++ )
         {
-            dir = "sub_assets\\" + g_subDir + subAssetSourceDirs[i];
-            ListGdtFiles( callback, dir );
+            dir = "sub_assets\\" + g_gamedir + subAssetSourceDirs[i];
+            ProcessGdtDir( callback, dir );
         }
     }
 }

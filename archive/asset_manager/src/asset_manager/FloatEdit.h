@@ -1,5 +1,3 @@
-/* Original: e:\trees\asset_manager\asset_manager\FloatEdit.h (name from .\FloatEdit.cpp) */
-
 #ifndef FLOATEDIT_H
 #define FLOATEDIT_H
 
@@ -25,18 +23,18 @@ public:
     static void Spin( int i );
     static void Init( void );
 
-    static FloatEdit *list[MAX_FLOATEDIT];  /* 0x0044bf68 */
-    static bool updating;                   /* 0x0044cf08 */
+    static FloatEdit *list[MAX_FLOATEDIT];
+    static bool updating;
 
-    CStatic         *m_pStatic;             /* +0x8c */
-    CEdit           *m_pEdit;               /* +0x90 */
-    CSpinButtonCtrl *m_pButtons;            /* +0x94 */
-    int              m_iIndex;              /* +0x98 */
-    int              m_noLeadingDigit;      /* +0x9c, the text starts with the dot */
-    int              m_leadingZeros;        /* +0xa0 */
-    int              m_trailingZeros;       /* +0xa4 */
-    float            m_smallStep;           /* +0xa8 */
-    float            m_bigStep;             /* +0xac */
+    CStatic         *m_pStatic;
+    CEdit           *m_pEdit;
+    CSpinButtonCtrl *m_pButtons;
+    int              m_iIndex;
+    int              m_noLeadingDigit;      /* the text starts with the dot */
+    int              m_leadingZeros;
+    int              m_trailingZeros;
+    float            m_smallStep;
+    float            m_bigStep;
 };
 
 #endif

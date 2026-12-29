@@ -1,64 +1,60 @@
-/* Original: e:\trees\asset_manager\asset_manager\Object.cpp */
-
 #include "Object.h"
 #include "assertive.h"
 
 
-/* 0x0040f3c0, original name unknown */
-void Event::Fire( void )
-{
-    std::vector< Command * >::iterator it;
-
-    for ( it = m_commands.begin(); it != m_commands.end(); it++ )
-    {
-        m_object->HandleEvent( *it );
-    }
-}
-
-
-/* 0x0040fb00 */
-Event::Event( Object *object )
+ObjectInfo::ObjectInfo( Object *object )
 {
     m_object = object;
 }
 
 
-/* 0x0040fdd0, original name unknown */
-Event *Object::AddEvent( eventTable_t *eventTable, std::string name )
+void ObjectInfo::Process( void )
 {
-    Event                  *event;
-    std::vector< Event * > *events;
-    eventTable_t::iterator  it;
+    std::vector< Command * >::iterator it;
+
+    for ( it = m_commands.begin(); it != m_commands.end(); it++ )
+    {
+        m_object->ProcessEvent( *it );
+    }
+}
+
+
+/* original name unknown */
+ObjectInfo *Object::AddEvent( eventTable_t *eventTable, std::string name )
+{
+    ObjectInfo                   *info;
+    std::vector< ObjectInfo * >  *infos;
+    eventTable_t::iterator        it;
 
 #line 24
     assert( eventTable );
 
-    event           = new Event( this );
-    event->m_object = this;
+    info           = new ObjectInfo( this );
+    info->m_object = this;
 
     it = eventTable->find( name );
 
     if ( it == eventTable->end() )
     {
-        events                  = new std::vector< Event * >;
-        ( *eventTable )[ name ] = events;
+        infos                   = new std::vector< ObjectInfo * >;
+        ( *eventTable )[ name ] = infos;
     }
     else
     {
-        events = it->second;
+        infos = it->second;
     }
 
-    events->push_back( event );
+    infos->push_back( info );
 
-    return event;
+    return info;
 }
 
 
-/* 0x0040f8a0, original name unknown */
+/* original name unknown */
 void FireEvent( eventTable_t *eventTable, std::string name )
 {
-    eventTable_t::iterator           it;
-    std::vector< Event * >::iterator event;
+    eventTable_t::iterator                  it;
+    std::vector< ObjectInfo * >::iterator   info;
 
     it = eventTable->find( name );
 
@@ -67,8 +63,8 @@ void FireEvent( eventTable_t *eventTable, std::string name )
         return;
     }
 
-    for ( event = it->second->begin(); event != it->second->end(); event++ )
+    for ( info = it->second->begin(); info != it->second->end(); info++ )
     {
-        ( *event )->Fire();
+        ( *info )->Process();
     }
 }

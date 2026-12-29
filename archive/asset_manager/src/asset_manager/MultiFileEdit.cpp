@@ -1,26 +1,27 @@
-/* Original: e:\trees\asset_manager\asset_manager\MultiFileEdit.cpp */
-
 #include "MultiFileEdit.h"
+#include "ValueString.h"
+#include "parser.h"
+#include "utils.h"
 #include "q_import.h"
 #include "assertive.h"
 
 #define MAX_OPEN_FILES 1024
 
-MultiFileEdit *MultiFileEdit::list[MAX_MULTIFILEEDIT];     /* 0x0044e288 */
+MultiFileEdit *MultiFileEdit::list[MAX_MULTIFILEEDIT];
 
-bool MultiFileEdit::updating;                     /* 0x0044f228 */
+bool MultiFileEdit::updating;
 
-int OpenFileDialog( std::string *fileNames, int maxFiles, const char *filter );    /* 0x0040b1a0, original name unknown */
+int OpenFileDialog( std::string *fileNames, int maxFiles, const char *filter );    /* original name unknown */
 
 
-/* 0x0040d580, original name unknown */
+/* original name unknown */
 void MultiFileEdit::Init( void )
 {
     memset( list, 0, sizeof( list ) );
 }
 
 
-/* 0x0040dbf0, original name unknown */
+/* original name unknown */
 void MultiFileEdit::Changed( int i )
 {
 #line 25
@@ -31,7 +32,7 @@ void MultiFileEdit::Changed( int i )
 }
 
 
-/* 0x0040e380, original name unknown */
+/* original name unknown */
 void MultiFileEdit::Browse( int i )
 {
 #line 33
@@ -42,7 +43,6 @@ void MultiFileEdit::Browse( int i )
 }
 
 
-/* 0x0040dc90 */
 MultiFileEdit::MultiFileEdit()
 {
     for ( m_iIndex = 0; m_iIndex < MAX_MULTIFILEEDIT; m_iIndex++ )
@@ -65,7 +65,6 @@ MultiFileEdit::MultiFileEdit()
 }
 
 
-/* 0x0040d5a0 */
 MultiFileEdit::~MultiFileEdit()
 {
     delete m_pStatic;
@@ -75,14 +74,14 @@ MultiFileEdit::~MultiFileEdit()
 }
 
 
-/* 0x0040d660, original name unknown */
+/* original name unknown */
 CSize MultiFileEdit::GetExtents( void )
 {
     return CSize( m_width + 12, m_height + 12 );
 }
 
 
-/* 0x0040d680, original name unknown */
+/* original name unknown */
 void MultiFileEdit::Update( void )
 {
     if ( IsVisible() )
@@ -136,7 +135,7 @@ void MultiFileEdit::Update( void )
             m_pEdit->SetWindowPos( NULL, editRect.left, editRect.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER );
         }
 
-        value = ( (ValueString *)m_value->m_value )->GetText();
+        value = ( (ValueString *)m_value->m_value )->GetValue();
 
         if ( value.length() )
         {
@@ -191,7 +190,7 @@ void MultiFileEdit::Update( void )
 }
 
 
-/* 0x0040db40, original name unknown */
+/* original name unknown */
 void MultiFileEdit::Changed( void )
 {
     char buffer[1025];
@@ -205,21 +204,21 @@ void MultiFileEdit::Changed( void )
     assert( m_value );
 
     m_pEdit->GetWindowText( buffer, sizeof( buffer ) - 1 );
-    m_value->SetValue( buffer );
+    m_value->fromString( buffer );
     UpdateLayout();
 }
 
 
-/* 0x0040de40, original name unknown */
+/* original name unknown */
 void MultiFileEdit::Browse( void )
 {
-    std::string files[MAX_OPEN_FILES];
-    std::string path;
-    std::string value;
-    int         count;
-    int         start;
-    int         end;
-    int         i;
+    std::string  files[MAX_OPEN_FILES];
+    std::string  path;
+    std::string  value;
+    int          count;
+    int          start;
+    int          end;
+    int          i;
     unsigned int k;
     unsigned int dirLength;
 
@@ -227,7 +226,7 @@ void MultiFileEdit::Browse( void )
     assert( m_value );
     assert( m_value->m_value );
 
-    value = ( (ValueString *)m_value->m_value )->GetText();
+    value = ( (ValueString *)m_value->m_value )->GetValue();
 
     if ( path.length() )
     {
@@ -280,30 +279,29 @@ void MultiFileEdit::Browse( void )
             path = value.substr( 0, start ) + path + value.substr( end );
         }
 
-        m_value->SetValue( path );
+        m_value->fromString( path );
         UpdateLayout();
         return;
     }
     else
     {
-        path = g_sourceDir + m_relDir;
+        path = g_basedir + m_relDir;
         MessageBox( NULL, va( "Filename must be in a subdirectory of '%s'", path.c_str() ), "warning", MB_OK );
     }
 }
 
 
-/* 0x0040e420, original name unknown */
-void MultiFileEdit::HandleEvent( Command *command )
+void MultiFileEdit::ProcessEvent( Command *command )
 {
     if ( command->name == "reldir" )
     {
 #line 244
         assert( command->params.size() == 1 );
 
-        m_relDir = command->params[0]->m_value->toString();
+        m_relDir = command->params[0]->m_value->CastString();
     }
     else
     {
-        LabelComponent::HandleEvent( command );
+        LabelComponent::ProcessEvent( command );
     }
 }

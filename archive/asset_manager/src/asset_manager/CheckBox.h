@@ -1,5 +1,3 @@
-/* Original: e:\trees\asset_manager\asset_manager\CheckBox.h (name from .\CheckBox.cpp) */
-
 #ifndef CHECKBOX_H
 #define CHECKBOX_H
 
@@ -13,7 +11,7 @@ class CheckBox : public LabelComponent
 {
 public:
     CheckBox();
-    virtual void  HandleEvent( Command *command );
+    virtual void  ProcessEvent( Command *command );
     virtual ~CheckBox();
     virtual CSize GetExtents( void );
     virtual void  Update( void );
@@ -22,11 +20,11 @@ public:
     static void Clicked( int i );
     static void Init( void );
 
-    static CheckBox *list[MAX_CHECKBOX];    /* 0x00448000 */
+    static CheckBox *list[MAX_CHECKBOX];
 
-    CButton *m_pButton;                     /* +0x8c */
-    bool     m_rightText;                   /* +0x90 */
-    int      m_iIndex;                      /* +0x94 */
+    CButton *m_pButton;
+    bool     m_rightText;
+    int      m_iIndex;
 };
 
 #endif

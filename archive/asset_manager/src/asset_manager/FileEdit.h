@@ -1,5 +1,3 @@
-/* Original: e:\trees\asset_manager\asset_manager\FileEdit.h (name from .\FileEdit.cpp) */
-
 #ifndef FILEEDIT_H
 #define FILEEDIT_H
 
@@ -15,7 +13,7 @@ class FileEdit : public LabelComponent
 {
 public:
     FileEdit();
-    virtual void  HandleEvent( Command *command );
+    virtual void  ProcessEvent( Command *command );
     virtual ~FileEdit();
     virtual CSize GetExtents( void );
     virtual void  Update( void );
@@ -26,15 +24,15 @@ public:
     static void Browse( int i );
     static void Init( void );
 
-    static FileEdit *list[MAX_FILEEDIT];    /* 0x0044af90 */
-    static bool updating;                   /* 0x0044bf30 */
+    static FileEdit *list[MAX_FILEEDIT];
+    static bool updating;
 
-    std::string  m_lastFile;                /* +0x8c */
-    CStatic     *m_pStatic;                 /* +0xa8 */
-    CButton     *m_pButton;                 /* +0xac */
-    CEdit       *m_pEdit;                   /* +0xb0 */
-    int          m_iIndex;                  /* +0xb4 */
-    std::string  m_relDir;                  /* +0xb8 */
+    std::string  m_lastFile;
+    CStatic     *m_pStatic;
+    CButton     *m_pButton;
+    CEdit       *m_pEdit;
+    int          m_iIndex;
+    std::string  m_relDir;
 };
 
 #endif

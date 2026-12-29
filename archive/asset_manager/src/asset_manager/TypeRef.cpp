@@ -1,17 +1,19 @@
-/* Original: e:\trees\asset_manager\asset_manager\TypeRef.cpp */
+#include <vector>
 
+#include "TypeRef.h"
+#include "TypeString.h"
+#include "VariableDataname.h"
+#include "VariableRef.h"
 #include "parser.h"
 #include "assertive.h"
 
 
-/* 0x00423bb0 */
 TypeIndirect::TypeIndirect()
 {
     m_type = 0;
 }
 
 
-/* 0x00423be0, original name unknown */
 TypeVoid *TypeIndirect::CastTypeVoid( void )
 {
 #line 12
@@ -21,7 +23,6 @@ TypeVoid *TypeIndirect::CastTypeVoid( void )
 }
 
 
-/* 0x00423c30 */
 TypeColor *TypeIndirect::CastTypeColor( void )
 {
 #line 18
@@ -31,7 +32,6 @@ TypeColor *TypeIndirect::CastTypeColor( void )
 }
 
 
-/* 0x00423c80 */
 TypeData *TypeIndirect::CastTypeData( void )
 {
 #line 24
@@ -41,7 +41,6 @@ TypeData *TypeIndirect::CastTypeData( void )
 }
 
 
-/* 0x00423cd0 */
 TypeEnum *TypeIndirect::CastTypeEnum( void )
 {
 #line 30
@@ -51,7 +50,6 @@ TypeEnum *TypeIndirect::CastTypeEnum( void )
 }
 
 
-/* 0x00423d20 */
 TypeFloat *TypeIndirect::CastTypeFloat( void )
 {
 #line 36
@@ -61,8 +59,7 @@ TypeFloat *TypeIndirect::CastTypeFloat( void )
 }
 
 
-/* 0x00423d70 */
-TypeInt *TypeIndirect::CastTypeInteger( void )
+TypeInteger *TypeIndirect::CastTypeInteger( void )
 {
 #line 42
     assert( m_type );
@@ -71,7 +68,6 @@ TypeInt *TypeIndirect::CastTypeInteger( void )
 }
 
 
-/* 0x00423dc0 */
 TypeMap *TypeIndirect::CastTypeMap( void )
 {
 #line 48
@@ -81,7 +77,6 @@ TypeMap *TypeIndirect::CastTypeMap( void )
 }
 
 
-/* 0x00423e10 */
 TypeString *TypeIndirect::CastTypeString( void )
 {
 #line 54
@@ -91,7 +86,6 @@ TypeString *TypeIndirect::CastTypeString( void )
 }
 
 
-/* 0x00423e60 */
 TypeStruct *TypeIndirect::CastTypeStruct( void )
 {
 #line 60
@@ -101,7 +95,6 @@ TypeStruct *TypeIndirect::CastTypeStruct( void )
 }
 
 
-/* 0x00423eb0 */
 Value *TypeIndirect::CreateDefaultValue( Variable *variable )
 {
 #line 66
@@ -111,7 +104,6 @@ Value *TypeIndirect::CreateDefaultValue( Variable *variable )
 }
 
 
-/* 0x00423ef0 */
 TypeRef::TypeRef( Type *type )
 {
     m_type     = type;
@@ -119,7 +111,6 @@ TypeRef::TypeRef( Type *type )
 }
 
 
-/* 0x00424020 */
 Variable *TypeRef::CreateVariable( void )
 {
     std::vector< Variable * >  variables;
@@ -137,7 +128,6 @@ Variable *TypeRef::CreateVariable( void )
 }
 
 
-/* 0x00423f10 */
 TypeDataname::TypeDataname()
 {
     m_type     = new TypeString( "" );
@@ -145,7 +135,6 @@ TypeDataname::TypeDataname()
 }
 
 
-/* 0x004240f0 */
 Variable *TypeDataname::CreateVariable( void )
 {
     std::vector< Variable * >  variables;

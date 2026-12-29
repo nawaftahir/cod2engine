@@ -1,10 +1,7 @@
-/* Original: e:\trees\asset_manager\asset_manager\TypeEnum.cpp */
-
-#include "parser.h"
-#include "assertive.h"
+#include "TypeEnum.h"
+#include "ValueEnum.h"
 
 
-/* 0x004235f0 */
 TypeEnum::TypeEnum( const char **valueNames, int numValues )
 {
     int i;
@@ -27,21 +24,18 @@ TypeEnum::TypeEnum( const char **valueNames, int numValues )
 }
 
 
-/* 0x00423730 */
 TypeEnum::~TypeEnum()
 {
     delete[] m_values;
 }
 
 
-/* 0x004237b0 */
 Value *TypeEnum::CreateDefaultValue( Variable *variable )
 {
     return new ValueEnum( variable );
 }
 
 
-/* 0x00423810 */
 TypeEnum *TypeEnum::CastTypeEnum( void )
 {
     return this;

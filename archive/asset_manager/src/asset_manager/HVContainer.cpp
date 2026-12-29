@@ -1,10 +1,8 @@
-/* Original: e:\trees\asset_manager\asset_manager\HVContainer.cpp */
-
 #include "HVContainer.h"
+#include "Value.h"
 #include "assertive.h"
 
 
-/* 0x00409260 */
 HVContainer::HVContainer( Component **children, bool horizontal )
 {
     m_horizontal  = horizontal;
@@ -16,7 +14,6 @@ HVContainer::HVContainer( Component **children, bool horizontal )
 }
 
 
-/* 0x00408de0 */
 HVContainer::~HVContainer()
 {
     int i;
@@ -34,7 +31,7 @@ HVContainer::~HVContainer()
 }
 
 
-/* 0x00408ea0, original name unknown */
+/* original name unknown */
 CSize HVContainer::GetExtents( void )
 {
     int border;
@@ -93,7 +90,7 @@ CSize HVContainer::GetExtents( void )
 }
 
 
-/* 0x00408f70, original name unknown */
+/* original name unknown */
 void HVContainer::Update( void )
 {
     int i;
@@ -145,7 +142,6 @@ void HVContainer::Update( void )
 }
 
 
-/* 0x00409120 */
 void HVContainer::ChildRemoved( Component *child )
 {
     int i;
@@ -165,7 +161,7 @@ void HVContainer::ChildRemoved( Component *child )
 }
 
 
-/* 0x00409170, original name unknown */
+/* original name unknown */
 void HVContainer::AddChild( Component *c )
 {
 #line 140
@@ -177,7 +173,7 @@ void HVContainer::AddChild( Component *c )
 }
 
 
-/* 0x004091e0, original name unknown */
+/* original name unknown */
 void HVContainer::AddChildren( Component **children )
 {
     while ( *children )
@@ -188,8 +184,7 @@ void HVContainer::AddChildren( Component **children )
 }
 
 
-/* 0x00409340, original name unknown */
-void HVContainer::HandleEvent( Command *command )
+void HVContainer::ProcessEvent( Command *command )
 {
     Variable *variable;
 
@@ -199,11 +194,11 @@ void HVContainer::HandleEvent( Command *command )
         assert( command->params.size() );
 
         variable      = command->params[0];
-        m_title       = variable->m_value->toString();
+        m_title       = variable->m_value->CastString();
         m_hasGroupBox = true;
     }
     else
     {
-        Component::HandleEvent( command );
+        Component::ProcessEvent( command );
     }
 }

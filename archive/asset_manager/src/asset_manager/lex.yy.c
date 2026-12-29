@@ -528,35 +528,36 @@ static char *yy_last_accepting_cpos;
 #define YY_RESTORE_YY_MORE_OFFSET
 char *yytext;
 #define INITIAL 0
-/* Turn the text of a definition file into tokens. Included by grammar.y. */
+/*
+ * Turns the text of a definition file into tokens. flex 2.5.4a makes lex.yy.c of it,
+ * yacc_source.txt includes that file.
+ */
 
-#define YY_NEVER_INTERACTIVE 0
-
-#define YY_USER_ACTION              \
-    yylval.pos = s_position;             \
-    s_parse_tokPos = s_position;             \
-    s_position += yyleng;
+#define YY_USER_ACTION          \
+    yylval.pos  = out_pos;      \
+    success_pos = out_pos;      \
+    out_pos    += yyleng;
 
 #define YY_INPUT( buf, result, max_size )                                       \
     {                                                                           \
         char c = '*';                                                           \
         int  n;                                                                 \
-        for ( n = 0; n < max_size && ( c = *s_buffer++ ) != 0 && c != '\n'; ++n ) \
-            buf[n] = (char)c;                                                   \
+        for ( n = 0; n < max_size && ( c = *in_ptr++ ) != 0 && c != '\n'; ++n ) \
+            buf[n] = c;                                                         \
         if ( c == '\n' )                                                        \
-            buf[n++] = (char)c;                                                 \
+            buf[n++] = c;                                                       \
         else if ( c == 0 )                                                      \
-            s_buffer--;                                                           \
+            in_ptr--;                                                           \
         result = n;                                                             \
     }
 
-#define RETURN( token )                                        \
-    s_cur_last_token = token;                                       \
-    if ( s_tokenFunc )                                          \
-        TokenCallback();                                       \
+#define RETURN( token )         \
+    prev_yylex = token;         \
+    if ( _scriptDisplayToken )  \
+        TokenCallback();        \
     return token;
 
-static const char *s_tokenNames[] =     /* 0x00446e40 */
+static const char *tokenNames[] =
 {
     "TOKEN_EOL",
     "TOKEN_IDENTIFIER",
@@ -610,39 +611,36 @@ static const char *s_tokenNames[] =     /* 0x00446e40 */
     "TOKEN_KEYENUM"
 };
 
-static int         s_failed;        /* 0x00465b0c */
-static const char *s_buffer;              /* 0x00465b08 */
-static int         s_cur_last_token;         /* 0x00465aec */
-static int         s_position;               /* 0x00465b04 */
-static int         s_parse_tokPos;          /* 0x00465ae8 */
-int                g_lineCount;        /* 0x00465bec */
+static int          parseError;
+static const char  *in_ptr;
+static int          prev_yylex;
+static int          out_pos;
+static int          success_pos;
+int                 line_count;
 
-static void ( *s_tokenFunc )( const char *name, const char *text );  /* 0x00465afc */
+static void ( *_scriptDisplayToken )( const char *name, const char *text );
 
 
-/* 0x0042f870 */
 void TokenCallback( void )
 {
-    s_tokenFunc( s_tokenNames[s_cur_last_token - TOKEN_EOL], yytext );
+    _scriptDisplayToken( tokenNames[prev_yylex - TOKEN_EOL], yytext );
 }
 
 
-/* 0x0042f890 */
 void TextValue( const char *text, int len )
 {
-    yylval.value.string = (char *)malloc( len + 1 );
-    strncpy( yylval.value.string, text, len );
-    yylval.value.string[len] = 0;
+    yylval.val.stringValue = (char *)malloc( len + 1 );
+    strncpy( yylval.val.stringValue, text, len );
+    yylval.val.stringValue[len] = 0;
 }
 
 
-/* 0x0042f8c0 */
 static void StringValue( const char *text, int len )
 {
     char *out;
 
-    out                 = (char *)malloc( len + 1 );
-    yylval.value.string = out;
+    out = (char *)malloc( len + 1 );
+    yylval.val.stringValue = out;
 
     while ( len )
     {
@@ -692,17 +690,15 @@ static void StringValue( const char *text, int len )
 }
 
 
-/* 0x0042f930 */
-void IntValue( const char *text )
+void IntegerValue( const char *text )
 {
-    sscanf( text, "%d", &yylval.value );
+    sscanf( text, "%d", &yylval.val.intValue );
 }
 
 
-/* 0x0042f950 */
 void FloatValue( const char *text )
 {
-    sscanf( text, "%f", &yylval.value );
+    sscanf( text, "%f", &yylval.val.floatValue );
 }
 
 #define IN_CODE 1
@@ -945,7 +941,7 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-{ g_lineCount++; }
+{ line_count++; }
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
@@ -1009,7 +1005,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-{ IntValue( yytext ); RETURN( TOKEN_INTEGER ); }
+{ IntegerValue( yytext ); RETURN( TOKEN_INTEGER ); }
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
@@ -1189,7 +1185,7 @@ YY_RULE_SETUP
 	YY_BREAK
 case 62:
 YY_RULE_SETUP
-{ s_failed = 1; Grammar_Error( s_parse_tokPos, "bad token:\n%s:\n%s\n", s_tokenNames[s_cur_last_token - TOKEN_EOL], yytext ); }
+{ parseError = 1; Error( success_pos, "bad token:\n%s:\n%s\n", tokenNames[prev_yylex - TOKEN_EOL], yytext ); }
 	YY_BREAK
 case 63:
 YY_RULE_SETUP

@@ -1,11 +1,10 @@
-/* Original: e:\trees\asset_manager\asset_manager\DataView.cpp */
-
 #include "DataView.h"
+#include "Type.h"
+#include "ValueData.h"
 #include "resdef.h"
 #include "assertive.h"
 
 
-/* 0x00406630 */
 DataView::DataView()
 {
     m_component = NULL;
@@ -13,14 +12,13 @@ DataView::DataView()
 }
 
 
-/* 0x004066a0 */
 DataView::~DataView()
 {
     delete m_component;
 }
 
 
-/* 0x00406710, original name unknown */
+/* original name unknown */
 CSize DataView::GetExtents( void )
 {
 #line 25
@@ -32,14 +30,14 @@ CSize DataView::GetExtents( void )
 }
 
 
-/* 0x00406780, original name unknown */
+/* original name unknown */
 bool DataView::IsVisible( void )
 {
     return ValueComponent::IsVisible() && m_component;
 }
 
 
-/* 0x004067a0, original name unknown */
+/* original name unknown */
 void DataView::Update( void )
 {
     if ( m_component )
@@ -49,7 +47,6 @@ void DataView::Update( void )
 }
 
 
-/* 0x004067b0 */
 void DataView::ChildRemoved( Component *child )
 {
     m_component = NULL;
@@ -57,8 +54,7 @@ void DataView::ChildRemoved( Component *child )
 }
 
 
-/* 0x004067c0, original name unknown */
-void DataView::OnChange( Variable *source )
+void DataView::ValueUpdated( Variable *source )
 {
     std::string  fileName;
     ValueData   *value;
@@ -67,7 +63,7 @@ void DataView::OnChange( Variable *source )
     assert( source == m_value );
 
     value    = (ValueData *)m_value->m_value;
-    fileName = value ? value->GetFileName() : "";
+    fileName = value ? value->getFilename() : "";
 
     if ( m_fileName != fileName )
     {
@@ -106,7 +102,7 @@ void DataView::OnChange( Variable *source )
 }
 
 
-/* 0x004069d0, original name unknown */
+/* original name unknown */
 eventTable_t *DataView::GetEventTable( void )
 {
 #line 96

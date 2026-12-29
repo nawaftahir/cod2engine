@@ -1,5 +1,3 @@
-/* Original: e:\trees\asset_manager\asset_manager\MainView.h (name from .\MainView.cpp) */
-
 #ifndef MAINVIEW_H
 #define MAINVIEW_H
 

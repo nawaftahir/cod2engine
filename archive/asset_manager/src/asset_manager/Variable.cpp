@@ -1,40 +1,40 @@
-/* Original: e:\trees\asset_manager\asset_manager\Variable.cpp */
+#include <vector>
 
-#include <stdio.h>
-#include <string.h>
-
+#include "Variable.h"
+#include "Type.h"
+#include "Value.h"
 #include "parser.h"
+#include "utils.h"
 #include "q_import.h"
 #include "assertive.h"
 
-std::string         g_missingName;       /* 0x00465a5c */
-Variable           *archiveData;        /* 0x00465a58 */
+
+std::string  g_missingName;     /* original name unknown */
+Variable    *archiveData;
 
 
-static bool SkipBraces( char **text );
+static bool SkipBlock( char **text );
 
 
-/* 0x0042cc80 */
 Variable::Variable()
 {
     m_listeners = 0;
     m_scope     = 0;
     m_value     = 0;
     m_type      = 0;
-    m_events    = 0;
-    m_archive   = false;
-    m_modified  = false;
     m_next      = this;
     m_prev      = this;
+    m_initExpr  = 0;
+    m_archive   = false;
+    m_modified  = false;
 }
 
 
-/* 0x0042d390 */
 Variable::~Variable()
 {
     while ( m_listeners )
     {
-        m_listeners->m_listener->OnDestroy( this );
+        m_listeners->m_listener->ValueDestroyed( this );
     }
 
     SetScopeModified();
@@ -51,14 +51,12 @@ Variable::~Variable()
 }
 
 
-/* 0x0042bb80, original name unknown */
-void VariableListener::OnDestroy( Variable *variable )
+void ValueListener::ValueDestroyed( Variable *variable )
 {
     variable->RemoveListener( this );
 }
 
 
-/* 0x0042bb90, original name unknown */
 void Variable::DestroyValue( void )
 {
     if ( m_value )
@@ -69,8 +67,7 @@ void Variable::DestroyValue( void )
 }
 
 
-/* 0x0042bbb0, original name unknown */
-void Variable::InsertBefore( Variable *next )
+void Variable::AddBefore( Variable *next )
 {
     m_prev               = next->m_prev;
     m_next               = next;
@@ -79,8 +76,7 @@ void Variable::InsertBefore( Variable *next )
 }
 
 
-/* 0x0042bbd0, original name unknown */
-void Variable::Unlink( void )
+void Variable::Remove( void )
 {
     m_prev->m_next = m_next;
     m_next->m_prev = m_prev;
@@ -89,19 +85,17 @@ void Variable::Unlink( void )
 }
 
 
-/* 0x0042bbf0 */
 std::string Variable::GetName( void )
 {
     return m_name;
 }
 
 
-/* 0x0042bc20, original name unknown */
-void Variable::AddListener( VariableListener *listener )
+void Variable::AddListener( ValueListener *listener )
 {
-    listenerNode_t *newListener;
+    ValueListenerNode *newListener;
 
-    newListener = new listenerNode_t();
+    newListener = new ValueListenerNode();
 
     newListener->m_listener = listener;
 
@@ -120,10 +114,9 @@ void Variable::AddListener( VariableListener *listener )
 }
 
 
-/* 0x0042bc80, original name unknown */
-void Variable::RemoveListener( VariableListener *listener )
+void Variable::RemoveListener( ValueListener *listener )
 {
-    listenerNode_t *oldListener;
+    ValueListenerNode *oldListener;
 
     if ( !m_listeners )
     {
@@ -164,29 +157,23 @@ void Variable::RemoveListener( VariableListener *listener )
 }
 
 
-/* 0x0042bd20 */
-void Variable::CreateDefaultValue( void )
+/* original name unknown */
+void Variable::SetScopeModified( void )
 {
-#line 164
-    assert( !m_value );
+    m_modified = true;
 
-    m_value = m_type->CreateDefaultValue( this );
+    if ( m_scope )
+    {
+        m_scope->SetScopeModified();
+    }
 }
 
 
-/* 0x0042bd80 */
-void Variable::SetValue( std::string value )
+void Variable::Updated( void )
 {
-    m_value->fromString( value );
-}
-
-
-/* 0x0042e860 */
-void Variable::SetModified( void )
-{
-    std::vector< VariableListener * >            listeners;
-    std::vector< VariableListener * >::iterator  it;
-    listenerNode_t                              *node;
+    std::vector< ValueListener * >            listeners;
+    std::vector< ValueListener * >::iterator  it;
+    ValueListenerNode                        *node;
 
     SetScopeModified();
 
@@ -203,28 +190,51 @@ void Variable::SetModified( void )
 
         for ( it = listeners.begin(); it != listeners.end(); it++ )
         {
-            ( *it )->OnChange( this );
+            ( *it )->ValueUpdated( this );
         }
     }
 }
 
 
-/* 0x0042bdf0 */
+void Variable::CreateDefaultValue( void )
+{
+#line 164
+    assert( !m_value );
+
+    m_value = m_type->CreateDefaultValue( this );
+}
+
+
+void Variable::fromString( std::string value )
+{
+    m_value->fromString( value );
+}
+
+
+std::string Variable::toScript( int indent )
+{
+    if ( !HasValue() )
+    {
+        return "";
+    }
+
+    return MakeTabs( indent ) + std::string( "\"" ) + ConvertToFileFormat( m_name ) + "\" " + m_value->toScript( indent );
+}
+
+
 bool Variable::fromScript( char **text )
 {
     return m_value->fromScript( text );
 }
 
 
-/* 0x0042be00, original name unknown */
 bool Variable::HasValue( void )
 {
     return m_value && m_type->m_hasValue;
 }
 
 
-/* 0x0042be20, original name unknown */
-void Variable::HandleEvent( Command *command )
+void Variable::ProcessEvent( Command *command )
 {
 #line 197
     assert( m_value );
@@ -236,43 +246,17 @@ void Variable::HandleEvent( Command *command )
         return;
     }
 
-    m_value->HandleEvent( command, this );
+    m_value->ProcessEvent( command, this );
 }
 
 
-/* 0x0042ccd0, original name unknown */
-void Variable::SetScopeModified( void )
+void Variable::ValueUpdated( Variable *variable )
 {
-    m_modified = true;
-
-    if ( m_scope )
-    {
-        m_scope->SetScopeModified();
-    }
+    Updated();
 }
 
 
-/* 0x0042ccf0 */
-std::string Variable::toScript( int indent )
-{
-    if ( !HasValue() )
-    {
-        return "";
-    }
-
-    return Indent( indent ) + std::string( "\"" ) + EscapeString( m_name ) + "\" " + m_value->toScript( indent );
-}
-
-
-/* 0x0042bea0, original name unknown */
-void Variable::OnChange( Variable *variable )
-{
-    SetModified();
-}
-
-
-/* 0x0042beb0, original name unknown */
-void Op::RemoveListener( VariableListener *listener )
+void TempVariable::RemoveListener( ValueListener *listener )
 {
     Variable::RemoveListener( listener );
 
@@ -283,29 +267,25 @@ void Op::RemoveListener( VariableListener *listener )
 }
 
 
-/* 0x0042bee0, original name unknown */
-void Op::OnDestroy( Variable *variable )
+void TempVariable::ValueDestroyed( Variable *variable )
 {
     delete this;
 }
 
 
-/* 0x0042f0d0 */
-VariableScope::VariableScope()
+VariableList::VariableList()
 {
     m_owner = 0;
 }
 
 
-/* 0x0042f180 */
-VariableScope::~VariableScope()
+VariableList::~VariableList()
 {
     Clear();
 }
 
 
-/* 0x0042eac0 */
-Variable *VariableScope::CreateVariable( std::string name, Type *type )
+Variable *VariableList::CreateVariable( std::string name, Type *type )
 {
     Variable *variable;
 
@@ -321,7 +301,7 @@ Variable *VariableScope::CreateVariable( std::string name, Type *type )
     variable->m_name  = name;
     variable->m_scope = this;
 
-    variable->InsertBefore( &m_head );
+    variable->AddBefore( &m_head );
 
     variable->m_type = type;
 
@@ -329,8 +309,7 @@ Variable *VariableScope::CreateVariable( std::string name, Type *type )
 }
 
 
-/* 0x0042ec50, original name unknown */
-void VariableScope::RemoveVariable( std::string name )
+void VariableList::RemoveVariable( std::string name )
 {
     std::map< std::string, Variable * >::iterator  iter;
     Variable                                      *variable;
@@ -343,7 +322,7 @@ void VariableScope::RemoveVariable( std::string name )
 #line 260
     assert( variable );
 
-    variable->Unlink();
+    variable->Remove();
 
     set.erase( name );
 
@@ -351,8 +330,7 @@ void VariableScope::RemoveVariable( std::string name )
 }
 
 
-/* 0x0042eda0, original name unknown */
-void VariableScope::RenameVariable( std::string oldName, std::string newName )
+void VariableList::RenameVariable( std::string oldName, std::string newName )
 {
     std::map< std::string, Variable * >::iterator  iter;
     Variable                                      *variable;
@@ -375,12 +353,12 @@ void VariableScope::RenameVariable( std::string oldName, std::string newName )
 }
 
 
-/* 0x0042dcd0, original name unknown */
-void VariableScope::CopyVariable( std::string srcName, std::string dstName )
+void VariableList::DuplicateVariable( std::string srcName, std::string dstName )
 {
     std::map< std::string, Variable * >::iterator  iter;
     Variable                                      *variable;
     std::string                                    script;
+    char                                          *text;
 
     iter = set.find( srcName );
 #line 291
@@ -400,13 +378,12 @@ void VariableScope::CopyVariable( std::string srcName, std::string dstName )
 #line 302
     assert( variable );
 
-    char *text = (char *)script.c_str();
+    text = (char *)script.c_str();
     variable->fromScript( &text );
 }
 
 
-/* 0x0042df20, original name unknown */
-Variable *VariableScope::GetNeighbor( std::string name )
+Variable *VariableList::GetNextVariable( std::string name )
 {
     std::map< std::string, Variable * >::iterator iter;
 
@@ -436,8 +413,7 @@ Variable *VariableScope::GetNeighbor( std::string name )
 }
 
 
-/* 0x0042e0a0 */
-Variable *VariableScope::GetVariable( std::string name )
+Variable *VariableList::GetVariable( std::string name )
 {
     std::map< std::string, Variable * >::iterator iter;
 
@@ -454,8 +430,7 @@ Variable *VariableScope::GetVariable( std::string name )
 }
 
 
-/* 0x0042ced0 */
-std::string VariableScope::toScript( int indent )
+std::string VariableList::toScript( int indent )
 {
     std::string  text;
     Variable    *variable;
@@ -472,8 +447,7 @@ std::string VariableScope::toScript( int indent )
 }
 
 
-/* 0x0042bf00 */
-static bool SkipParens( char **text )
+static bool SkipParameters( char **text )
 {
     std::string token;
 
@@ -494,7 +468,14 @@ static bool SkipParens( char **text )
         switch ( token[0] )
         {
         case '{':
-            if ( !SkipBraces( text ) )
+            if ( !SkipBlock( text ) )
+            {
+                return false;
+            }
+            break;
+
+        case '(':
+            if ( !SkipParameters( text ) )
             {
                 return false;
             }
@@ -503,13 +484,6 @@ static bool SkipParens( char **text )
         case '}':
             return false;
 
-        case '(':
-            if ( !SkipParens( text ) )
-            {
-                return false;
-            }
-            break;
-
         case ')':
             return true;
         }
@@ -517,8 +491,7 @@ static bool SkipParens( char **text )
 }
 
 
-/* 0x0042c060 */
-static bool SkipBraces( char **text )
+static bool SkipBlock( char **text )
 {
     std::string token;
 
@@ -539,7 +512,7 @@ static bool SkipBraces( char **text )
         switch ( token[0] )
         {
         case '{':
-            if ( !SkipBraces( text ) )
+            if ( !SkipBlock( text ) )
             {
                 return false;
             }
@@ -549,7 +522,7 @@ static bool SkipBraces( char **text )
             return true;
 
         case '(':
-            if ( !SkipParens( text ) )
+            if ( !SkipParameters( text ) )
             {
                 return false;
             }
@@ -562,7 +535,6 @@ static bool SkipBraces( char **text )
 }
 
 
-/* 0x0042c1c0 */
 bool SkipValue( char **text )
 {
     std::string token;
@@ -582,10 +554,10 @@ bool SkipValue( char **text )
     switch ( token[0] )
     {
     case '{':
-        return SkipBraces( text );
+        return SkipBlock( text );
 
     case '(':
-        return SkipParens( text );
+        return SkipParameters( text );
 
     case '}':
     case ')':
@@ -596,8 +568,7 @@ bool SkipValue( char **text )
 }
 
 
-/* 0x0042c350 */
-bool VariableScope::fromScript( char **text )
+bool VariableList::fromScript( char **text )
 {
     std::string  token;
     Variable    *variable;
@@ -636,20 +607,7 @@ bool VariableScope::fromScript( char **text )
 }
 
 
-/* 0x0042c470, original name unknown. Nothing calls it. */
-void VariableScope::CreateDefaultValues( void )
-{
-    Variable *variable;
-
-    for ( variable = m_head.m_next; variable != &m_head; variable = variable->m_next )
-    {
-        variable->CreateDefaultValue();
-    }
-}
-
-
-/* 0x0042ef40, original name unknown */
-void VariableScope::Clear( void )
+void VariableList::Clear( void )
 {
     Variable *variable;
 
@@ -657,7 +615,7 @@ void VariableScope::Clear( void )
     {
         variable = m_head.m_next;
 
-        variable->Unlink();
+        variable->Remove();
 
         set.erase( variable->GetName() );
 
@@ -669,31 +627,41 @@ void VariableScope::Clear( void )
 }
 
 
-/* 0x0042c4a0 */
-void VariableScope::Finalize( Variable *owner )
+void VariableList::CreateDefaultValues( void )
 {
     Variable *variable;
 
     for ( variable = m_head.m_next; variable != &m_head; variable = variable->m_next )
     {
-        if ( variable->m_events )
+        variable->CreateDefaultValue();
+    }
+}
+
+
+void VariableList::InitValues( Variable *owner )
+{
+    Variable *variable;
+
+    for ( variable = m_head.m_next; variable != &m_head; variable = variable->m_next )
+    {
+        if ( variable->m_initExpr )
         {
-            EmitInfoList( variable, variable->m_events->m_val, variable->m_events->m_scope );
-            variable->m_events = 0;
+            EmitObjectInfoList( variable, variable->m_initExpr->m_val, variable->m_initExpr->m_scope );
+            variable->m_initExpr = 0;
         }
 
         if ( variable->m_value )
         {
-            variable->m_value->Finalize( variable );
+            variable->m_value->InitValues( variable );
         }
     }
 }
 
 
-/* 0x0042c4f0, original name unknown. Declares the variables of another scope here. */
-void VariableScope::CopyDeclarations( VariableScope *value )
+void VariableList::CopyFrom( VariableList *value )
 {
     Variable *fromVar;
+    Variable *variable;
 
 #line 527
     assert( value );
@@ -708,13 +676,14 @@ void VariableScope::CopyDeclarations( VariableScope *value )
             continue;
         }
 
-        CreateVariable( fromVar->m_name, fromVar->m_type )->m_events = fromVar->m_events;
+        variable             = CreateVariable( fromVar->m_name, fromVar->m_type );
+        variable->m_initExpr = fromVar->m_initExpr;
     }
 }
 
 
-/* 0x0042c5d0, original name unknown */
-void VariableScope::SetScopeModified( void )
+/* original name unknown */
+void VariableList::SetScopeModified( void )
 {
     if ( m_owner )
     {
@@ -723,7 +692,6 @@ void VariableScope::SetScopeModified( void )
 }
 
 
-/* 0x0042c5e0 */
 void VariableIndirect::CreateDefaultValue( void )
 {
 #line 550
@@ -731,7 +699,6 @@ void VariableIndirect::CreateDefaultValue( void )
 }
 
 
-/* 0x0042c620, original name unknown */
 void VariableIndirect::DestroyValue( void )
 {
     m_value = 0;

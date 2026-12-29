@@ -38,7 +38,6 @@ clean:
 
 else
 
-MAKEFLAGS += -r   # no built-in yacc rule for grammar.y
 include srcs.mk
 OBJS := $(patsubst %,build/obj/%.obj,$(basename $(SRCS)))
 

@@ -1,5 +1,3 @@
-/* Original: e:\trees\asset_manager\asset_manager\Button.h (name from .\Button.cpp) */
-
 #ifndef BUTTON_H
 #define BUTTON_H
 
@@ -13,7 +11,7 @@ class Button : public ValueComponent
 {
 public:
     Button( std::string text, std::string event );
-    virtual void  HandleEvent( Command *command );
+    virtual void  ProcessEvent( Command *command );
     virtual ~Button();
     virtual CSize GetExtents( void );
     virtual bool  IsVisible( void );
@@ -24,12 +22,12 @@ public:
     static void Clicked( int i );
     static void Init( void );
 
-    static Button *list[MAX_BUTTON];        /* 0x00447040 */
+    static Button *list[MAX_BUTTON];
 
-    CButton     *m_pButton;                 /* +0x4c */
-    std::string  m_text;                    /* +0x50 */
-    std::string  m_event;                   /* +0x6c */
-    int          m_iIndex;                  /* +0x88 */
+    CButton     *m_pButton;
+    std::string  m_text;
+    std::string  m_event;
+    int          m_iIndex;
 };
 
 #endif

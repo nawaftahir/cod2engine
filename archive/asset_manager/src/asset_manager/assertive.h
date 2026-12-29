@@ -5,7 +5,7 @@
 extern "C" {
 #endif
 
-int  AssertFailed( const char *expression, const char *file, int line, int notification );
+int  MyAssertHandler( const char *expression, const char *file, int line, int notification );
 
 #ifdef __cplusplus
 }
@@ -21,7 +21,7 @@ int  AssertFailed( const char *expression, const char *file, int line, int notif
         static int s_ignore = 0; \
         if ( !s_ignore && !( exp ) ) \
         { \
-            int result = AssertFailed( #exp, __FILE__, __LINE__, 0 ); \
+            int result = MyAssertHandler( #exp, __FILE__, __LINE__, 0 ); \
             if ( result < 0 ) \
             { \
                 s_ignore = 1; \
@@ -40,7 +40,7 @@ int  AssertFailed( const char *expression, const char *file, int line, int notif
         static int s_ignore = 0; \
         if ( !( exp ) && !s_ignore ) \
         { \
-            int result = AssertFailed( msg, __FILE__, __LINE__, 0 ); \
+            int result = MyAssertHandler( msg, __FILE__, __LINE__, 0 ); \
             if ( result < 0 ) \
             { \
                 s_ignore = 1; \

@@ -1,21 +1,21 @@
-/* Original: e:\trees\asset_manager\asset_manager\SimpleListBox.cpp */
-
 #include "SimpleListBox.h"
+#include "TypeEnum.h"
+#include "ValueEnum.h"
 #include "assertive.h"
 
-SimpleListBox *SimpleListBox::list[MAX_SIMPLELISTBOX];    /* 0x00463558 */
+SimpleListBox *SimpleListBox::list[MAX_SIMPLELISTBOX];
 
-bool SimpleListBox::updating;                /* 0x004644f8 */
+bool SimpleListBox::updating;
 
 
-/* 0x00421ab0, original name unknown */
+/* original name unknown */
 void SimpleListBox::Init( void )
 {
     memset( list, 0, sizeof( list ) );
 }
 
 
-/* 0x00422620, original name unknown */
+/* original name unknown */
 void SimpleListBox::SelChanged( int i )
 {
 #line 28
@@ -26,7 +26,7 @@ void SimpleListBox::SelChanged( int i )
 }
 
 
-/* 0x004226c0, original name unknown */
+/* original name unknown */
 void SimpleListBox::Clicked( int i )
 {
 #line 36
@@ -37,7 +37,7 @@ void SimpleListBox::Clicked( int i )
 }
 
 
-/* 0x00422760, original name unknown */
+/* original name unknown */
 void SimpleListBox::Changed( int i )
 {
 #line 44
@@ -48,7 +48,6 @@ void SimpleListBox::Changed( int i )
 }
 
 
-/* 0x00422800 */
 SimpleListBox::SimpleListBox()
 {
     for ( m_iIndex = 0; m_iIndex < MAX_SIMPLELISTBOX; m_iIndex++ )
@@ -73,7 +72,6 @@ SimpleListBox::SimpleListBox()
 }
 
 
-/* 0x00421ad0 */
 SimpleListBox::~SimpleListBox()
 {
     delete m_pStatic;
@@ -84,21 +82,21 @@ SimpleListBox::~SimpleListBox()
 }
 
 
-/* 0x00421b80, original name unknown */
+/* original name unknown */
 CSize SimpleListBox::GetExtents( void )
 {
     return CSize( m_width + 12, ( m_expanded ? m_height : 20 ) + 12 );
 }
 
 
-/* 0x00421bc0, original name unknown */
+/* original name unknown */
 bool SimpleListBox::IsVisible( void )
 {
     return Component::IsVisible();
 }
 
 
-/* 0x00421bd0, original name unknown */
+/* original name unknown */
 void SimpleListBox::Update( void )
 {
     if ( IsVisible() )
@@ -182,7 +180,7 @@ void SimpleListBox::Update( void )
 #line 171
         assert( m_value->m_type->CastTypeEnum() );
 
-        name = ( (ValueEnum *)m_value->m_value )->GetText();
+        name = ( (ValueEnum *)m_value->m_value )->GetValue();
         m_pEdit->GetWindowText( buffer, sizeof( buffer ) - 1 );
 
         if ( strcmp( buffer, name.c_str() ) )
@@ -231,7 +229,7 @@ void SimpleListBox::Update( void )
                 m_pListBox->AddString( m_value->m_type->CastTypeEnum()->m_values[i].c_str() );
             }
 
-            OnChange( m_value );
+            ValueUpdated( m_value );
         }
         else
         {
@@ -244,7 +242,7 @@ void SimpleListBox::Update( void )
 #line 220
         assert( m_value->m_type->CastTypeEnum() );
 
-        name = ( (ValueEnum *)m_value->m_value )->GetText();
+        name = ( (ValueEnum *)m_value->m_value )->GetValue();
         sel  = m_pListBox->GetCurSel();
 
         if ( sel >= 0 )
@@ -284,7 +282,7 @@ void SimpleListBox::Update( void )
 }
 
 
-/* 0x004224b0, original name unknown */
+/* original name unknown */
 void SimpleListBox::SelChanged( void )
 {
     CString text;
@@ -298,12 +296,12 @@ void SimpleListBox::SelChanged( void )
     }
 
     m_pListBox->GetText( sel, text );
-    m_value->SetValue( text.GetBuffer( 0 ) );
+    m_value->fromString( text.GetBuffer( 0 ) );
     UpdateLayout();
 }
 
 
-/* 0x00422550, original name unknown */
+/* original name unknown */
 void SimpleListBox::Clicked( void )
 {
     m_expanded = !m_expanded;
@@ -311,7 +309,7 @@ void SimpleListBox::Clicked( void )
 }
 
 
-/* 0x00422570, original name unknown */
+/* original name unknown */
 void SimpleListBox::Changed( void )
 {
     char buffer[1025];
@@ -325,6 +323,6 @@ void SimpleListBox::Changed( void )
     assert( m_value );
 
     m_pEdit->GetWindowText( buffer, sizeof( buffer ) - 1 );
-    m_value->SetValue( buffer );
+    m_value->fromString( buffer );
     UpdateLayout();
 }

@@ -1,10 +1,14 @@
-/* Original: e:\trees\asset_manager\asset_manager\ValueMap.cpp */
-
 #include <afxwin.h>
 #include <stdio.h>
 #include <string.h>
 
+#include "ValueMap.h"
+#include "Component.h"
+#include "Type.h"
+#include "ValueData.h"
 #include "parser.h"
+#include "resdef.h"
+#include "utils.h"
 #include "q_import.h"
 #include "assertive.h"
 
@@ -14,38 +18,33 @@
 #define IDD_ENTRYNAME       134
 #define IDC_ENTRYNAME       1015
 
-typedef std::map< std::string, std::string >    stringMap_t;
-typedef std::map< std::string, stringMap_t >    gdfMap_t;
 
-extern CScrollView *g_mainWnd;          /* 0x0044e1ec */
-extern gdfMap_t     g_gdfs;       /* 0x0044f2ac */
-extern ValueMap    *g_defFileMap;       /* 0x00462564 */
-extern defFileMap_t g_dataFiles;         /* 0x00465578 */
+/* For each def file, the entries that use it and the file each entry is in. */
+extern std::map< std::string, std::map< std::string, std::string > > g_gdfs;
 
-static char        s_entryName[ENTRYNAME_LENGTH];   /* 0x00465608 */
-static const char *s_entryTitle = NULL;                    /* 0x00465a08 */
+/* original names unknown */
+static char        s_entryName[ENTRYNAME_LENGTH];
+static const char *s_entryTitle = NULL;
 
 
-/* 0x00429d60 */
 std::string ValueMap::toScript( int indent )
 {
     std::string  script;
     Variable    *var;
 
-    script += "\n" + Indent( indent ) + "{\n";
+    script += "\n" + MakeTabs( indent ) + "{\n";
 
-    for ( var = m_scope.m_head.m_next; var != &m_scope.m_head; var = var->m_next )
+    for ( var = m_list.m_head.m_next; var != &m_list.m_head; var = var->m_next )
     {
         script += var->toScript( indent + 1 );
     }
 
-    script += Indent( indent ) + "}\n";
+    script += MakeTabs( indent ) + "}\n";
 
     return script;
 }
 
 
-/* 0x00429f30 */
 bool ValueMap::fromScript( char **text )
 {
     std::string  token;
@@ -58,7 +57,7 @@ bool ValueMap::fromScript( char **text )
         return false;
     }
 
-    for ( ;; )
+    while ( 1 )
     {
         token = COM_Parse( text );
 
@@ -73,15 +72,20 @@ bool ValueMap::fromScript( char **text )
             break;
         }
 
-        if ( m_scope.GetVariable( token ) )
+        if ( m_list.GetVariable( token ) )
         {
             printf( "duplicate entry '%s'\n", token.c_str() );
             return false;
         }
 
-        var = AddEntry( token );
+        var = CreateEntry( token );
 
-        if ( !var || !var->fromScript( text ) )
+        if ( !var )
+        {
+            return false;
+        }
+
+        if ( !var->fromScript( text ) )
         {
             return false;
         }
@@ -94,21 +98,20 @@ bool ValueMap::fromScript( char **text )
         return false;
     }
 
-    SetModified();
+    Updated();
 
     return true;
 }
 
 
-/* 0x00429a50 */
 ValueMap::ValueMap( Variable *variable, Type *valueType ) : Value( variable )
 {
-    m_valueType     = valueType;
-    m_scope.m_owner = this;
+    m_valueType    = valueType;
+    m_list.m_owner = this;
 }
 
 
-/* 0x00429ab0, original name unknown */
+/* original name unknown */
 static INT_PTR CALLBACK EntryNameProc( HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam )
 {
     char message[260];
@@ -153,44 +156,7 @@ static INT_PTR CALLBACK EntryNameProc( HWND hwnd, UINT msg, WPARAM wParam, LPARA
 }
 
 
-/* 0x00429c10 */
-void ValueMap::fromString( std::string value )
-{
-#line 430
-    assertmsg( false, "ValueMap::fromString called" );
-}
-
-
-/* 0x00429c60, original name unknown */
-void ValueMap::Clear( void )
-{
-    m_scope.Clear();
-}
-
-
-/* 0x00429c70 */
-void ValueMap::Finalize( Variable *variable )
-{
-    m_scope.Finalize( variable );
-}
-
-
-/* 0x00429c80 */
-Variable *ValueMap::AddEntry( std::string name )
-{
-    return m_scope.CreateVariable( name, m_valueType );
-}
-
-
-/* 0x00429cf0 */
-ValueMap::~ValueMap()
-{
-    m_scope.Clear();
-}
-
-
-/* 0x0042a1f0, original name unknown */
-void ValueMap::HandleEvent( Command *command, Variable *variable )
+void ValueMap::ProcessEvent( Command *command, Variable *variable )
 {
     if ( command->name == "newentry" )
     {
@@ -199,37 +165,38 @@ void ValueMap::HandleEvent( Command *command, Variable *variable )
 #line 159
         assert( command->params.size() == 1 );
 
-        key = command->params[0]->m_value->toString();
+        key = command->params[0]->m_value->CastString();
 
-        if ( !m_scope.GetVariable( key ) )
+        if ( !m_list.GetVariable( key ) )
         {
-            AddEntry( key );
-            SetModified();
+            CreateEntry( key );
+            Updated();
         }
         return;
     }
+
     if ( command->name == "newentry2" )
     {
-        std::string            key;
-        std::string            type;
-        defFileMap_t::iterator def;
-        Variable              *selVar;
-        Variable              *dataVar;
+        std::string                                   key;
+        std::string                                   type;
+        std::map< std::string, DefFile * >::iterator  def;
+        Variable                                     *selVar;
+        Variable                                     *dataVar;
 
 #line 180
         assert( command->params.size() == 2 );
 
-        type = command->params[1]->m_value->toString();
-        def  = g_dataFiles.find( type );
+        type = command->params[1]->m_value->CastString();
+        def  = g_defByName.find( type );
 
-        if ( def == g_dataFiles.end() )
+        if ( def == g_defByName.end() )
         {
             MessageBox( NULL, va( "No type selected" ), "warning", MB_OK );
             return;
         }
 
         selVar = command->params[0];
-        key    = selVar->m_value->toString();
+        key    = selVar->m_value->CastString();
 
 #line 193
         assert( key.length() < ENTRYNAME_LENGTH );
@@ -250,13 +217,13 @@ void ValueMap::HandleEvent( Command *command, Variable *variable )
             return;
         }
 
-        if ( m_scope.GetVariable( key ) )
+        if ( m_list.GetVariable( key ) )
         {
             MessageBox( NULL, va( "'%s' already exists", key.c_str() ), "warning", MB_OK );
             return;
         }
 
-        dataVar = AddEntry( key );
+        dataVar = CreateEntry( key );
 
 #line 213
         assert( dataVar->m_type->CastTypeData() );
@@ -264,47 +231,48 @@ void ValueMap::HandleEvent( Command *command, Variable *variable )
         ( (ValueData *)dataVar->m_value )->setFilename( def->second->fileName );
 
         selVar->m_value->fromString( key );
-        SetModified();
+        Updated();
         return;
     }
+
     if ( command->name == "deleteEntry" )
     {
-        std::string            key;
-        std::string            newKey;
-        std::string            type;
-        defFileMap_t::iterator def;
-        Variable              *selVar;
-        Variable              *dataVar;
-        Variable              *neighbor;
+        std::string                                   key;
+        std::string                                   newKey;
+        std::string                                   type;
+        std::map< std::string, DefFile * >::iterator  def;
+        Variable                                     *selVar;
+        Variable                                     *dataVar;
+        Variable                                     *neighbor;
 
 #line 231
         assert( command->params.size() == 2 );
 
-        type = command->params[1]->m_value->toString();
-        def  = g_dataFiles.find( type );
+        type = command->params[1]->m_value->CastString();
+        def  = g_defByName.find( type );
 
-        if ( def == g_dataFiles.end() )
+        if ( def == g_defByName.end() )
         {
             MessageBox( NULL, va( "No type selected" ), "warning", MB_OK );
             return;
         }
 
         selVar = command->params[0];
-        key    = selVar->m_value->toString();
+        key    = selVar->m_value->CastString();
 
         if ( key == "" )
-            {
-                MessageBox( NULL, va( "No entry selected" ), "warning", MB_OK );
-                return;
-            }
+        {
+            MessageBox( NULL, va( "No entry selected" ), "warning", MB_OK );
+            return;
+        }
 
-            dataVar = m_scope.GetVariable( key );
+        dataVar = m_list.GetVariable( key );
 
-            if ( !dataVar )
-            {
-                MessageBox( NULL, va( "No entry selected" ), "warning", MB_OK );
-                return;
-            }
+        if ( !dataVar )
+        {
+            MessageBox( NULL, va( "No entry selected" ), "warning", MB_OK );
+            return;
+        }
 
         if ( MessageBox( NULL, va( "Are you sure you want to delete the entry '%s'?", key.c_str() ), va( "Confirm delete of '%s'", key.c_str() ), MB_YESNO ) != IDYES )
         {
@@ -314,41 +282,42 @@ void ValueMap::HandleEvent( Command *command, Variable *variable )
 #line 260
         assert( dataVar->m_type->CastTypeData() );
 
-        neighbor = m_scope.GetNeighbor( key );
-        m_scope.RemoveVariable( key );
+        neighbor = m_list.GetNextVariable( key );
+        m_list.RemoveVariable( key );
 
         if ( neighbor )
         {
             selVar->m_value->fromString( neighbor->m_name );
         }
 
-        SetModified();
+        Updated();
         return;
     }
+
     if ( command->name == "renameEntry" )
     {
-        std::string            key;
-        std::string            newKey;
-        std::string            type;
-        defFileMap_t::iterator def;
-        Variable              *selVar;
+        std::string                                   key;
+        std::string                                   newKey;
+        std::string                                   type;
+        std::map< std::string, DefFile * >::iterator  def;
+        Variable                                     *selVar;
 
 #line 281
         assert( command->params.size() == 2 );
 
-        type = command->params[1]->m_value->toString();
-        def  = g_dataFiles.find( type );
+        type = command->params[1]->m_value->CastString();
+        def  = g_defByName.find( type );
 
-        if ( def == g_dataFiles.end() )
+        if ( def == g_defByName.end() )
         {
             MessageBox( NULL, va( "No type selected" ), "warning", MB_OK );
             return;
         }
 
         selVar = command->params[0];
-        key    = selVar->m_value->toString();
+        key    = selVar->m_value->CastString();
 
-        if ( key == "" || !m_scope.GetVariable( key ) )
+        if ( key == "" || !m_list.GetVariable( key ) )
         {
             MessageBox( NULL, va( "No entry selected" ), "warning", MB_OK );
         }
@@ -370,47 +339,47 @@ void ValueMap::HandleEvent( Command *command, Variable *variable )
                     return;
                 }
 
-                if ( m_scope.GetVariable( newKey ) )
+                if ( m_list.GetVariable( newKey ) )
                 {
                     MessageBox( NULL, va( "'%s' already exists", newKey.c_str() ), "warning", MB_OK );
                     return;
                 }
 
-                m_scope.RenameVariable( key, newKey );
+                m_list.RenameVariable( key, newKey );
 
                 selVar->m_value->fromString( newKey );
-                SetModified();
+                Updated();
                 return;
             }
-
         }
         return;
     }
+
     if ( command->name == "copyEntry" )
     {
-        std::string            key;
-        std::string            newKey;
-        std::string            type;
-        defFileMap_t::iterator def;
-        Variable              *selVar;
-        Variable              *dataVar;
+        std::string                                   key;
+        std::string                                   newKey;
+        std::string                                   type;
+        std::map< std::string, DefFile * >::iterator  def;
+        Variable                                     *selVar;
+        Variable                                     *dataVar;
 
 #line 335
         assert( command->params.size() == 2 );
 
-        type = command->params[1]->m_value->toString();
-        def  = g_dataFiles.find( type );
+        type = command->params[1]->m_value->CastString();
+        def  = g_defByName.find( type );
 
-        if ( def == g_dataFiles.end() )
+        if ( def == g_defByName.end() )
         {
             MessageBox( NULL, va( "No type selected" ), "warning", MB_OK );
             return;
         }
 
         selVar = command->params[0];
-        key    = selVar->m_value->toString();
+        key    = selVar->m_value->CastString();
 
-        if ( key == "" || !m_scope.GetVariable( key ) )
+        if ( key == "" || !m_list.GetVariable( key ) )
         {
             MessageBox( NULL, va( "No entry selected" ), "warning", MB_OK );
             return;
@@ -435,38 +404,39 @@ void ValueMap::HandleEvent( Command *command, Variable *variable )
             return;
         }
 
-        if ( m_scope.GetVariable( newKey ) )
+        if ( m_list.GetVariable( newKey ) )
         {
             MessageBox( NULL, va( "'%s' already exists", newKey.c_str() ), "warning", MB_OK );
             return;
         }
 
-        dataVar = AddEntry( newKey );
+        dataVar = CreateEntry( newKey );
 
 #line 374
         assert( dataVar->m_type->CastTypeData() );
 
-        m_scope.CopyVariable( key, newKey );
+        m_list.DuplicateVariable( key, newKey );
 
         selVar->m_value->fromString( newKey );
-        SetModified();
+        Updated();
         return;
     }
+
     if ( command->name == "findEntry" )
     {
-        std::string            unused;
-        std::string            unused2;
-        std::string            type;
-        std::string            fileName;
-        std::string            key;
-        gdfMap_t::iterator     gdf;
-        stringMap_t::iterator  entry;
-        Variable              *selVar;
+        std::string                                                              unused;
+        std::string                                                              unused2;
+        std::string                                                              type;
+        std::string                                                              fileName;
+        std::string                                                              key;
+        std::map< std::string, std::map< std::string, std::string > >::iterator  gdf;
+        std::map< std::string, std::string >::iterator                           entry;
+        Variable                                                                *selVar;
 
 #line 395
         assert( command->params.size() == 2 );
 
-        type = command->params[1]->m_value->toString();
+        type = command->params[1]->m_value->CastString();
         gdf  = g_gdfs.find( type + ".gdf" );
 
         if ( gdf == g_gdfs.end() )
@@ -475,7 +445,7 @@ void ValueMap::HandleEvent( Command *command, Variable *variable )
         }
 
         selVar = command->params[0];
-        key    = selVar->m_value->toString();
+        key    = selVar->m_value->CastString();
         entry  = gdf->second.find( key );
 
         if ( entry == gdf->second.end() )
@@ -483,7 +453,7 @@ void ValueMap::HandleEvent( Command *command, Variable *variable )
             return;
         }
 
-        fileName = MakeRelativePath( g_sourceDir, entry->second );
+        fileName = MakeRelativePath( g_basedir, entry->second );
 
         if ( fileName == "" )
         {
@@ -495,10 +465,43 @@ void ValueMap::HandleEvent( Command *command, Variable *variable )
         g_openEntryType = type;
         return;
     }
+
     if ( command->name == "deffile" )
     {
         g_defFileMap = this;
         return;
     }
-    Value::HandleEvent( command, variable );
+
+    Value::ProcessEvent( command, variable );
+}
+
+
+void ValueMap::fromString( std::string value )
+{
+#line 430
+    assertmsg( false, "ValueMap::fromString called" );
+}
+
+
+void ValueMap::Clear( void )
+{
+    m_list.Clear();
+}
+
+
+void ValueMap::InitValues( Variable *variable )
+{
+    m_list.InitValues( variable );
+}
+
+
+Variable *ValueMap::CreateEntry( std::string name )
+{
+    return m_list.CreateVariable( name, m_valueType );
+}
+
+
+ValueMap::~ValueMap()
+{
+    Clear();
 }

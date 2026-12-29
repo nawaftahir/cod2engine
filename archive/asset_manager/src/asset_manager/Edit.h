@@ -1,5 +1,3 @@
-/* Original: e:\trees\asset_manager\asset_manager\Edit.h (name from .\Edit.cpp) */
-
 #ifndef EDIT_H
 #define EDIT_H
 
@@ -13,7 +11,7 @@ class Edit : public LabelComponent
 {
 public:
     Edit( int multiLine );
-    virtual void  HandleEvent( Command *command );
+    virtual void  ProcessEvent( Command *command );
     virtual ~Edit();
     virtual CSize GetExtents( void );
     virtual void  Update( void );
@@ -23,13 +21,13 @@ public:
     static void GetText( const char *staticText, char *editText, int size );
     static void Init( void );
 
-    static Edit *list[MAX_EDIT];            /* 0x00449fc8 */
-    static bool updating;                   /* 0x0044af68 */
+    static Edit *list[MAX_EDIT];
+    static bool updating;
 
-    CStatic *m_pStatic;                     /* +0x8c */
-    CEdit   *m_pEdit;                       /* +0x90 */
-    int      m_iIndex;                      /* +0x94 */
-    int      m_multiLine;                   /* +0x98 */
+    CStatic *m_pStatic;
+    CEdit   *m_pEdit;
+    int      m_iIndex;
+    int      m_multiLine;
 };
 
 #endif

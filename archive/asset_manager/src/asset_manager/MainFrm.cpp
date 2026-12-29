@@ -1,5 +1,3 @@
-/* Original: .\MainFrm.cpp (assert strings). Reference: MFC application template. Verified: 1.0 */
-
 #include <afxdlgs.h>
 #include <io.h>
 #include "MainFrm.h"
@@ -11,12 +9,13 @@
 #include "MultiFileEdit.h"
 #include "ListBox.h"
 #include "Button.h"
+#include "Variable.h"
+#include "parser.h"
 #include "resdef.h"
 #include "utils.h"
 #include "q_import.h"
 #include "assertive.h"
 
-#define ARRAY_COUNT( array ) ( sizeof( array ) / sizeof( array[0] ) )
 
 #define IDR_MAINFRAME               128
 #define ID_FILE_SAVEAS              0x8006
@@ -39,14 +38,14 @@ struct mruFile_t
 /* Names from the asserts: mru.list, mru.list[0].name. */
 struct mru_t
 {
-    mruFile_t   list[8];            /* +0x000 */
-    std::string entryType;          /* +0x1c0 */
-    bool        isOpen;             /* +0x1dc, list[0] is the open file */
+    mruFile_t   list[8];
+    std::string entryType;
+    bool        isOpen;             /* list[0] is the open file */
 };
 
-static OPENFILENAME g_ofn;          /* 0x0044df30 */
-static mru_t        mru;            /* 0x0044dff8 */
-CToolTipCtrl        g_tooltipCtrl;      /* 0x0044df88 */
+static OPENFILENAME g_ofn;
+static mru_t        mru;
+CToolTipCtrl        g_tooltipCtrl;
 
 std::string FixSlashes( std::string path );
 void        UpdateRecentMenu( void );
@@ -78,7 +77,6 @@ static UINT indicators[] =
 };
 
 
-/* 0x0040a1c0 */
 CMainFrame::CMainFrame()
 {
     Button::Init();
@@ -91,13 +89,12 @@ CMainFrame::CMainFrame()
 }
 
 
-/* 0x0040a260 */
 CMainFrame::~CMainFrame()
 {
 }
 
 
-/* 0x0040a2e0, original name unknown */
+/* original name unknown */
 void OpenCommandLineFile( void )
 {
     char        fileName[2048];
@@ -129,11 +126,10 @@ void OpenCommandLineFile( void )
         strcpy( fileName, str );
     }
 
-    OpenGuiContext( MakeRelativePath( g_sourceDir, fileName ) );
+    OpenGuiContext( MakeRelativePath( g_basedir, fileName ) );
 }
 
 
-/* 0x0040a460 */
 BOOL CMainFrame::PreCreateWindow( CREATESTRUCT &cs )
 {
     if ( !CFrameWnd::PreCreateWindow( cs ) )
@@ -148,7 +144,6 @@ BOOL CMainFrame::PreCreateWindow( CREATESTRUCT &cs )
 }
 
 
-/* 0x0040a4a0 */
 BOOL CMainFrame::PreTranslateMessage( MSG *pMsg )
 {
     g_tooltipCtrl.RelayEvent( pMsg );
@@ -157,7 +152,7 @@ BOOL CMainFrame::PreTranslateMessage( MSG *pMsg )
 }
 
 
-/* 0x0040a4d0, original name unknown */
+/* original name unknown */
 bool CanLoseChanges( void )
 {
     return !( currentGuiContext->m_archive && currentGuiContext->m_archive->m_modified
@@ -165,7 +160,6 @@ bool CanLoseChanges( void )
 }
 
 
-/* 0x0040a510 */
 void CMainFrame::OnSetFocus( CWnd *pOldWnd )
 {
     LoadGdtFiles();
@@ -173,7 +167,6 @@ void CMainFrame::OnSetFocus( CWnd *pOldWnd )
 }
 
 
-/* 0x0040a530 */
 BOOL CMainFrame::OnCmdMsg( UINT nID, int nCode, void *pExtra, AFX_CMDHANDLERINFO *pHandlerInfo )
 {
     if ( m_wndView.OnCmdMsg( nID, nCode, pExtra, pHandlerInfo ) )
@@ -185,13 +178,13 @@ BOOL CMainFrame::OnCmdMsg( UINT nID, int nCode, void *pExtra, AFX_CMDHANDLERINFO
 }
 
 
-/* 0x0040a580, original name unknown. Nothing calls it. */
+/* Original name unknown. Nothing calls it. */
 void EmptyFunction( void )
 {
 }
 
 
-/* 0x0040a590, original name unknown */
+/* original name unknown */
 void UpdateRecentMenu( void )
 {
     char         text[1024];
@@ -237,7 +230,7 @@ void UpdateRecentMenu( void )
 }
 
 
-/* 0x0040a6a0, original name unknown */
+/* original name unknown */
 char *ParseToken( char **text )
 {
     char *s = *text;
@@ -280,14 +273,14 @@ char *ParseToken( char **text )
 }
 
 
-/* 0x0040a720, original name unknown */
+/* original name unknown */
 void SaveRecentFiles( void )
 {
     char         path[MAX_PATH];
     FILE        *file;
     unsigned int i;
 
-    sprintf( path, "%sbin\\AssetManagerMru.txt", g_sourceDir.c_str() );
+    sprintf( path, "%sbin\\AssetManagerMru.txt", g_basedir.c_str() );
     file = fopen( path, "wt" );
 
     if ( !file )
@@ -309,13 +302,13 @@ void SaveRecentFiles( void )
 }
 
 
-/* 0x0040acb0, original name unknown */
+/* original name unknown */
 bool FileExists( const std::string &fileName )
 {
     std::string path;
     FILE       *file;
 
-    path = g_sourceDir + fileName;
+    path = g_basedir + fileName;
     file = fopen( path.c_str(), "rb" );
 
     if ( !file )
@@ -329,7 +322,7 @@ bool FileExists( const std::string &fileName )
 }
 
 
-/* 0x0040ad90, original name unknown */
+/* original name unknown */
 void LoadRecentFiles( void )
 {
     char         line[1024];
@@ -338,7 +331,7 @@ void LoadRecentFiles( void )
     FILE        *file;
     unsigned int i;
 
-    sprintf( path, "%sbin\\AssetManagerMru.txt", g_sourceDir.c_str() );
+    sprintf( path, "%sbin\\AssetManagerMru.txt", g_basedir.c_str() );
     file = fopen( path, "rt" );
 
     if ( !file )
@@ -369,7 +362,7 @@ void LoadRecentFiles( void )
 }
 
 
-/* 0x0040aef0, original name unknown */
+/* original name unknown */
 void AddRecentFile( std::string name, std::string entryType )
 {
     int i;
@@ -406,14 +399,14 @@ void AddRecentFile( std::string name, std::string entryType )
 }
 
 
-/* 0x0040b010, original name unknown */
+/* original name unknown */
 void AddRecentFile( std::string name )
 {
     AddRecentFile( name, "" );
 }
 
 
-/* 0x0040a820, original name unknown */
+/* original name unknown */
 void RemoveRecentFile( int index )
 {
 #line 441
@@ -435,7 +428,7 @@ void RemoveRecentFile( int index )
 }
 
 
-/* 0x0040b090, original name unknown */
+/* original name unknown */
 void SetSavedFile( std::string name )
 {
     if ( !mru.isOpen )
@@ -452,7 +445,7 @@ void SetSavedFile( std::string name )
 }
 
 
-/* 0x0040b1a0, original name unknown */
+/* original name unknown */
 int OpenFileDialog( std::string *filenameList, int filenameLimit, const char *filter )
 {
     char        szFile[8192];
@@ -479,7 +472,7 @@ int OpenFileDialog( std::string *filenameList, int filenameLimit, const char *fi
 
     if ( filenameList[0] != "" )
     {
-        fullname = FixSlashes( g_sourceDir + filenameList[0] );
+        fullname = FixSlashes( g_basedir + filenameList[0] );
 
 #line 535
         assert( fullname.length() < sizeof( szFile ) );
@@ -529,13 +522,13 @@ int OpenFileDialog( std::string *filenameList, int filenameLimit, const char *fi
     }
 
     single = !g_ofn.nFileOffset || g_ofn.lpstrFile[g_ofn.nFileOffset - 1];
-    name   = MakeRelativePath( g_sourceDir, g_ofn.lpstrFile );
+    name   = MakeRelativePath( g_basedir, g_ofn.lpstrFile );
 
     if ( name == "" )
     {
-        if ( single || MakeRelativePath( g_sourceDir, std::string( g_ofn.lpstrFile ) + "\\@" ) != "@" )
+        if ( single || MakeRelativePath( g_basedir, std::string( g_ofn.lpstrFile ) + "\\@" ) != "@" )
         {
-            path = g_sourceDir + filenameList[0];
+            path = g_basedir + filenameList[0];
             MessageBox( NULL, va( "Filename must be in a subdirectory of '%s'", path.c_str() ), "warning", MB_OK );
 
             return 0;
@@ -587,7 +580,7 @@ int OpenFileDialog( std::string *filenameList, int filenameLimit, const char *fi
 }
 
 
-/* 0x0040b990, original name unknown */
+/* original name unknown */
 std::string OpenFileDialog( std::string fileName, const char *filter )
 {
     if ( OpenFileDialog( &fileName, 1, filter ) )
@@ -599,7 +592,7 @@ std::string OpenFileDialog( std::string fileName, const char *filter )
 }
 
 
-/* 0x0040ba20, original name unknown */
+/* original name unknown */
 std::string SaveFileDialog( std::string fileName, const char *filter )
 {
     char        szFile[1024];
@@ -615,7 +608,7 @@ std::string SaveFileDialog( std::string fileName, const char *filter )
 
     if ( fileName != "" )
     {
-        fullname = FixSlashes( g_sourceDir + fileName );
+        fullname = FixSlashes( g_basedir + fileName );
 
 #line 646
         assert( fullname.length() < 1024 );
@@ -659,7 +652,7 @@ std::string SaveFileDialog( std::string fileName, const char *filter )
         return "";
     }
 
-    name = MakeRelativePath( g_sourceDir, g_ofn.lpstrFile );
+    name = MakeRelativePath( g_basedir, g_ofn.lpstrFile );
 
     if ( name != currentGuiContext->m_name )
     {
@@ -678,7 +671,6 @@ std::string SaveFileDialog( std::string fileName, const char *filter )
 }
 
 
-/* 0x0040be50 */
 void CMainFrame::OnFileOpen( void )
 {
     std::string fileName;
@@ -699,7 +691,7 @@ void CMainFrame::OnFileOpen( void )
 }
 
 
-/* 0x0040bf60, original name unknown */
+/* original name unknown */
 void CMainFrame::OnRecentFile( UINT nID )
 {
     std::string fileName;
@@ -733,14 +725,14 @@ void CMainFrame::OnRecentFile( UINT nID )
 }
 
 
-/* 0x0040c0f0, original name unknown */
+/* original name unknown */
 bool IsFileUnchanged( void )
 {
     _finddata_t findData;
     std::string path;
     long        handle;
 
-    path   = g_sourceDir + currentGuiContext->m_name;
+    path   = g_basedir + currentGuiContext->m_name;
     handle = _findfirst( path.c_str(), &findData );
 
     if ( handle != -1 && findData.time_write != currentGuiContext->m_fileTime )
@@ -752,7 +744,7 @@ bool IsFileUnchanged( void )
 }
 
 
-/* 0x0040c1f0, original name unknown */
+/* original name unknown */
 bool CanSaveOver( void )
 {
     bool unchanged;
@@ -768,14 +760,14 @@ bool CanSaveOver( void )
 }
 
 
-/* 0x0040c240, original name unknown */
+/* original name unknown */
 void UpdateFileStatus( void )
 {
     _finddata_t findData;
     std::string path;
     long        handle;
 
-    path   = g_sourceDir + currentGuiContext->m_name;
+    path   = g_basedir + currentGuiContext->m_name;
     handle = _findfirst( path.c_str(), &findData );
 
     if ( handle == -1 )
@@ -787,7 +779,6 @@ void UpdateFileStatus( void )
 }
 
 
-/* 0x0040c320 */
 void CMainFrame::OnFileSaveAs( void )
 {
     std::string fileName;
@@ -813,7 +804,6 @@ void CMainFrame::OnFileSaveAs( void )
 }
 
 
-/* 0x0040c440 */
 void CMainFrame::OnFileSave( void )
 {
     std::string fileName;
@@ -841,7 +831,7 @@ void CMainFrame::OnFileSave( void )
 }
 
 
-/* 0x0040c5a0, original name unknown */
+/* original name unknown */
 void CMainFrame::OnPcConvertCurrent( void )
 {
     std::string fileName;
@@ -877,7 +867,7 @@ void CMainFrame::OnPcConvertCurrent( void )
 }
 
 
-/* 0x0040c710, original name unknown */
+/* original name unknown */
 void CMainFrame::OnPcConvertAll( void )
 {
     std::string entryName = "";
@@ -893,7 +883,7 @@ void CMainFrame::OnPcConvertAll( void )
 }
 
 
-/* 0x0040c850, original name unknown */
+/* original name unknown */
 void CMainFrame::OnXenonConvertCurrent( void )
 {
     std::string fileName;
@@ -935,7 +925,7 @@ void CMainFrame::OnXenonConvertCurrent( void )
 }
 
 
-/* 0x0040ca30, original name unknown */
+/* original name unknown */
 void CMainFrame::OnXenonConvertAll( void )
 {
     SaveChanges( true );
@@ -947,7 +937,6 @@ void CMainFrame::OnXenonConvertAll( void )
 }
 
 
-/* 0x0040ca70 */
 int CMainFrame::OnCreate( LPCREATESTRUCT lpCreateStruct )
 {
     std::vector< mruFile_t >::iterator iter;     /* unused, element type unknown */
@@ -981,7 +970,7 @@ int CMainFrame::OnCreate( LPCREATESTRUCT lpCreateStruct )
     g_tooltipCtrl.Create( &m_wndView, TTS_ALWAYSTIP );
     g_tooltipCtrl.Activate( TRUE );
 
-    SetBaseDir( AfxGetApp()->m_pszHelpFilePath, 1 );
+    FindBasePath( AfxGetApp()->m_pszHelpFilePath, 1 );
     NewGuiContext();
     LoadRecentFiles();
 
@@ -989,7 +978,6 @@ int CMainFrame::OnCreate( LPCREATESTRUCT lpCreateStruct )
 }
 
 
-/* 0x0040cbe0 */
 void CMainFrame::OnFileNew( void )
 {
     std::vector< mruFile_t >::iterator iter;     /* unused, element type unknown */
@@ -1002,7 +990,7 @@ void CMainFrame::OnFileNew( void )
 }
 
 
-/* 0x0040a910, original name unknown */
+/* original name unknown */
 void SetFrameTypeName( std::string name )
 {
     mru.entryType = name;
@@ -1015,7 +1003,7 @@ void SetFrameTypeName( std::string name )
 }
 
 
-/* 0x0040a980, original name unknown */
+/* original name unknown */
 std::string FixSlashes( std::string path )
 {
     std::string result;
@@ -1040,14 +1028,13 @@ std::string FixSlashes( std::string path )
 }
 
 
-/* 0x0040aa60, original name unknown */
+/* original name unknown */
 void CMainFrame::OnUpdateRecentFile( CCmdUI *pCmdUI )
 {
     pCmdUI->Enable( TRUE );
 }
 
 
-/* 0x0040aa70 */
 void CMainFrame::OnClose( void )
 {
     if ( CanLoseChanges() )
@@ -1057,7 +1044,7 @@ void CMainFrame::OnClose( void )
 }
 
 
-/* 0x0040aac0, original name unknown */
+/* original name unknown */
 void CMainFrame::SaveChanges( bool needName )
 {
     std::string msg;

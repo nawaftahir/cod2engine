@@ -1,12 +1,11 @@
-/* Original: e:\trees\asset_manager\asset_manager\ScrollBox.cpp */
-
 #include "ScrollBox.h"
+#include "TypeEnum.h"
+#include "ValueEnum.h"
 #include "assertive.h"
 
-ScrollBox *ScrollBox::list[MAX_SCROLLBOX];    /* 0x00462590 */
+ScrollBox *ScrollBox::list[MAX_SCROLLBOX];
 
 
-/* 0x00421110 */
 LRESULT CScrollComboBox::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 {
     if ( message == WM_MOUSEWHEEL )
@@ -18,14 +17,14 @@ LRESULT CScrollComboBox::WindowProc( UINT message, WPARAM wParam, LPARAM lParam 
 }
 
 
-/* 0x00421150, original name unknown */
+/* original name unknown */
 void ScrollBox::Init( void )
 {
     memset( list, 0, sizeof( list ) );
 }
 
 
-/* 0x004217e0, original name unknown */
+/* original name unknown */
 void ScrollBox::SelChanged( int i )
 {
 #line 39
@@ -36,7 +35,6 @@ void ScrollBox::SelChanged( int i )
 }
 
 
-/* 0x00421880 */
 ScrollBox::ScrollBox()
 {
     for ( m_iIndex = 0; m_iIndex < MAX_SCROLLBOX; m_iIndex++ )
@@ -59,7 +57,6 @@ ScrollBox::ScrollBox()
 }
 
 
-/* 0x00421190 */
 ScrollBox::~ScrollBox()
 {
     delete m_pStatic;
@@ -68,14 +65,14 @@ ScrollBox::~ScrollBox()
 }
 
 
-/* 0x00421220, original name unknown */
+/* original name unknown */
 CSize ScrollBox::GetExtents( void )
 {
     return CSize( m_width + 12, m_height + 12 );
 }
 
 
-/* 0x00421240, original name unknown */
+/* original name unknown */
 void ScrollBox::Update( void )
 {
     if ( IsVisible() )
@@ -119,7 +116,7 @@ void ScrollBox::Update( void )
                 m_pComboBox->AddString( m_value->m_type->CastTypeEnum()->m_values[i].c_str() );
             }
 
-            OnChange( m_value );
+            ValueUpdated( m_value );
 
             if ( m_tooltip.length() )
             {
@@ -134,7 +131,7 @@ void ScrollBox::Update( void )
 #line 128
         assert( m_value->m_type->CastTypeEnum() );
 
-        name = ( (ValueEnum *)m_value->m_value )->GetText();
+        name = ( (ValueEnum *)m_value->m_value )->GetValue();
         sel  = m_pComboBox->GetCurSel();
 
         if ( sel != -1 )
@@ -183,7 +180,7 @@ void ScrollBox::Update( void )
 }
 
 
-/* 0x00421700, original name unknown */
+/* original name unknown */
 void ScrollBox::SelChanged( void )
 {
     CString text;
@@ -197,14 +194,13 @@ void ScrollBox::SelChanged( void )
         assert( m_value );
 
         m_pComboBox->GetLBText( sel, text );
-        m_value->SetValue( text.GetBuffer( 0 ) );
+        m_value->fromString( text.GetBuffer( 0 ) );
         UpdateLayout();
     }
 }
 
 
-/* 0x00421a20, original name unknown */
-void ScrollBox::HandleEvent( Command *command )
+void ScrollBox::ProcessEvent( Command *command )
 {
     if ( command->name == "unsorted" )
     {
@@ -215,6 +211,6 @@ void ScrollBox::HandleEvent( Command *command )
     }
     else
     {
-        LabelComponent::HandleEvent( command );
+        LabelComponent::ProcessEvent( command );
     }
 }

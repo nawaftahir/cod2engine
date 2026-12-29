@@ -1,10 +1,10 @@
-/* Original: e:\trees\asset_manager\asset_manager\VariableRef.cpp */
-
-#include "parser.h"
+#include "VariableRef.h"
+#include "Type.h"
+#include "ValueMap.h"
+#include "ValueString.h"
 #include "assertive.h"
 
 
-/* 0x0042f770 */
 VariableRef::VariableRef( Variable *mapVar, Variable *selVar )
 {
 #line 8
@@ -17,11 +17,10 @@ VariableRef::VariableRef( Variable *mapVar, Variable *selVar )
     m_mapVar->AddListener( this );
     m_selVar->AddListener( this );
 
-    SetModified();
+    Updated();
 }
 
 
-/* 0x0042f5b0 */
 VariableRef::~VariableRef()
 {
     if ( m_selVar )
@@ -36,18 +35,16 @@ VariableRef::~VariableRef()
 }
 
 
-/* 0x0042f620, original name unknown */
-void VariableRef::OnChange( Variable *value )
+void VariableRef::ValueUpdated( Variable *value )
 {
 #line 32
     assert( value == m_mapVar || value == m_selVar );
 
-    SetModified();
+    Updated();
 }
 
 
-/* 0x0042f680, original name unknown */
-void VariableRef::OnDestroy( Variable *value )
+void VariableRef::ValueDestroyed( Variable *value )
 {
 #line 39
     assert( value == m_mapVar || value == m_selVar );
@@ -62,8 +59,7 @@ void VariableRef::OnDestroy( Variable *value )
 }
 
 
-/* 0x0042f710 */
-void VariableRef::SetModified( void )
+void VariableRef::Updated( void )
 {
     Variable *variable;
 
@@ -71,10 +67,10 @@ void VariableRef::SetModified( void )
 
     if ( m_mapVar->m_value && m_selVar->m_value )
     {
-        variable = ( (ValueMap *)m_mapVar->m_value )->m_scope.GetVariable( ( (ValueString *)m_selVar->m_value )->GetText() );
+        variable = ( (ValueMap *)m_mapVar->m_value )->m_list.GetVariable( ( (ValueString *)m_selVar->m_value )->GetValue() );
     }
 
     m_value = variable ? variable->m_value : 0;
 
-    Variable::SetModified();
+    Variable::Updated();
 }

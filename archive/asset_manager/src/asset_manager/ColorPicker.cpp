@@ -1,11 +1,10 @@
-/* Original: e:\trees\asset_manager\asset_manager\ColorPicker.cpp */
-
 #include <afxdlgs.h>
 
 #include "ColorPicker.h"
+#include "ValueColor.h"
 #include "assertive.h"
 
-ColorPicker *ColorPicker::list[MAX_COLORPICKER];    /* 0x00448fb8 */
+ColorPicker *ColorPicker::list[MAX_COLORPICKER];
 
 
 BEGIN_MESSAGE_MAP( CColorEdit, CEdit )
@@ -13,14 +12,12 @@ BEGIN_MESSAGE_MAP( CColorEdit, CEdit )
 END_MESSAGE_MAP()
 
 
-/* 0x00404c40 */
 CColorEdit::CColorEdit()
 {
     m_brush = new CBrush( (COLORREF)0 );
 }
 
 
-/* 0x00404cc0 */
 CColorEdit::~CColorEdit()
 {
     delete m_brush;
@@ -28,7 +25,6 @@ CColorEdit::~CColorEdit()
 }
 
 
-/* 0x00404d20 */
 void CColorEdit::SetColor( COLORREF color )
 {
     delete m_brush;
@@ -48,21 +44,20 @@ void CColorEdit::SetColor( COLORREF color )
 }
 
 
-/* 0x00404de0 */
 HBRUSH CColorEdit::CtlColor( CDC *pDC, UINT nCtlColor )
 {
     return (HBRUSH)m_brush->GetSafeHandle();
 }
 
 
-/* 0x00404df0, original name unknown */
+/* original name unknown */
 void ColorPicker::Init( void )
 {
     memset( list, 0, sizeof( list ) );
 }
 
 
-/* 0x00405490, original name unknown */
+/* original name unknown */
 void ColorPicker::Clicked( int i )
 {
 #line 66
@@ -73,7 +68,6 @@ void ColorPicker::Clicked( int i )
 }
 
 
-/* 0x00405260 */
 ColorPicker::ColorPicker()
 {
     for ( m_iIndex = 0; m_iIndex < MAX_COLORPICKER; m_iIndex++ )
@@ -95,7 +89,6 @@ ColorPicker::ColorPicker()
 }
 
 
-/* 0x00404e10 */
 ColorPicker::~ColorPicker()
 {
     delete m_pPreview;
@@ -104,14 +97,14 @@ ColorPicker::~ColorPicker()
 }
 
 
-/* 0x00404ea0, original name unknown */
+/* original name unknown */
 CSize ColorPicker::GetExtents( void )
 {
     return CSize( m_labelWidth + 74, m_height + 12 );
 }
 
 
-/* 0x00404ec0, original name unknown */
+/* original name unknown */
 void ColorPicker::Update( void )
 {
     if ( IsVisible() )
@@ -171,7 +164,7 @@ void ColorPicker::Update( void )
 }
 
 
-/* 0x004053c0, original name unknown */
+/* original name unknown */
 void ColorPicker::Clicked( void )
 {
     ValueColor *value;
@@ -190,13 +183,12 @@ void ColorPicker::Clicked( void )
 }
 
 
-/* 0x00405190, original name unknown */
-void ColorPicker::OnChange( Variable *value )
+void ColorPicker::ValueUpdated( Variable *value )
 {
 #line 180
     assert( value == m_value || value == m_VisibilityVariable );
 
-    Component::OnChange( value );
+    Component::ValueUpdated( value );
 
     if ( m_value && value == m_value )
     {

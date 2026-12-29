@@ -1,5 +1,3 @@
-/* Original: e:\trees\asset_manager\asset_manager\MainFrm.h (name from .\MainFrm.cpp) */
-
 #ifndef MAINFRM_H
 #define MAINFRM_H
 
@@ -18,9 +16,9 @@ public:
 
     void         SaveChanges( bool needName );      /* original name unknown */
 
-    CStatusBar   m_wndStatusBar;                    /* +0xd4 */
-    CToolBar     m_wndToolBar;                      /* +0x16c */
-    CMainView    m_wndView;                         /* +0x224 */
+    CStatusBar   m_wndStatusBar;
+    CToolBar     m_wndToolBar;
+    CMainView    m_wndView;
 
 protected:
     DECLARE_DYNAMIC( CMainFrame )
@@ -44,14 +42,14 @@ protected:
 };
 
 /* Original names unknown. */
-bool        CanLoseChanges( void );                                                     /* 0x0040a4d0 */
-void        OpenCommandLineFile( void );                                                /* 0x0040a2e0 */
-void        SetFrameTypeName( std::string name );                                       /* 0x0040a910 */
-void        AddRecentFile( std::string name );                                          /* 0x0040b010 */
-void        SetSavedFile( std::string name );                                           /* 0x0040b090 */
-void        UpdateFileStatus( void );                                                   /* 0x0040c240 */
-int         OpenFileDialog( std::string *filenameList, int filenameLimit, const char *filter );  /* 0x0040b1a0 */
-std::string OpenFileDialog( std::string fileName, const char *filter );                 /* 0x0040b990 */
-std::string SaveFileDialog( std::string fileName, const char *filter );                 /* 0x0040ba20 */
+bool        CanLoseChanges( void );
+void        OpenCommandLineFile( void );
+void        SetFrameTypeName( std::string name );
+void        AddRecentFile( std::string name );
+void        SetSavedFile( std::string name );
+void        UpdateFileStatus( void );
+int         OpenFileDialog( std::string *filenameList, int filenameLimit, const char *filter );
+std::string OpenFileDialog( std::string fileName, const char *filter );
+std::string SaveFileDialog( std::string fileName, const char *filter );
 
 #endif
