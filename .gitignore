@@ -14,6 +14,7 @@ binaries/**
 core.*
 # Microsoft toolchain, never committed
 vc70/
+vc6/
 # compiler temp files
 _CL_*
 # Perforce client API and packed compiler, never committed

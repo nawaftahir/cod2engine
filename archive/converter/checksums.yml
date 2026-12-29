@@ -1,0 +1,11 @@
+# The binary this target rebuilds. Measured values only.
+converter.exe:
+  platform: windows x86 (PE32 console, fixed image base 0x400000)
+  compiler: Visual C++ .NET 2003 (cl 13.10.3077) /O2, link 7.10, static CRT (libcmt)
+  size: 593920
+  sha256: 556ce57a069574e67571a40ebe3b1c6441ee2b93e175076eef5959212142c071
+  sections:
+    .text:  339968    # @ 0x00401000
+    .rdata: 57344     # @ 0x00454000
+    .data:  192512    # @ 0x00462000
+  status: identical
