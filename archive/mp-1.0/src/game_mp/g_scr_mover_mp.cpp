@@ -140,11 +140,6 @@ void ScriptEntCmd_Solid( scr_entref_t entref );
 void ScriptEntCmd_NotSolid( scr_entref_t entref );
 void (*ScriptEnt_GetMethod( const char **pName ))( scr_entref_t );
 
-/*
-===============
-ScriptMover_SetupMove
-===============
-*/
 void ScriptMover_SetupMove( trajectory_t *pTr, const vec3_t vPos, float fTotalTime, float fAccelTime, float fDecelTime,
                             vec3_t vCurrPos, float *pfSpeed, float *pfMidTime, float *pfDecelTime,
                             vec3_t vPos1, vec3_t vPos2, vec3_t vPos3 )
@@ -288,16 +283,6 @@ void ScriptMover_SetupMoveSpeed( trajectory_t *pTr, const float *vSpeed, float f
 	BG_EvaluateTrajectory(pTr, level.time, vCurrPos);
 }
 
-/*
-===============
-Reached_ScriptMover
-===============
-*/
-/*
-===============
-ScriptMover_Move
-===============
-*/
 void ScriptMover_Move( gentity_s *pEnt, const vec3_t vPos, float fTotalTime, float fAccelTime, float fDecelTime )
 {
 	ScriptMover_SetupMove(
@@ -334,11 +319,6 @@ void ScriptMover_GravityMove( gentity_t *mover, const vec3_t velocity, float tot
 	SV_LinkEntity(mover);
 }
 
-/*
-===============
-ScriptMover_Rotate
-===============
-*/
 void ScriptMover_Rotate( gentity_t *pEnt, const vec3_t vRot, float fTotalTime, float fAccelTime, float fDecelTime )
 {
 	ScriptMover_SetupMove(
@@ -358,11 +338,6 @@ void ScriptMover_Rotate( gentity_t *pEnt, const vec3_t vRot, float fTotalTime, f
 	SV_LinkEntity(pEnt);
 }
 
-/*
-===============
-ScriptMover_RotateSpeed
-===============
-*/
 void ScriptMover_RotateSpeed( gentity_t *pEnt, const float *vRotSpeed, float fTotalTime, float fAccelTime, float fDecelTime )
 {
 	ScriptMover_SetupMoveSpeed(
@@ -382,11 +357,6 @@ void ScriptMover_RotateSpeed( gentity_t *pEnt, const float *vRotSpeed, float fTo
 	SV_LinkEntity(pEnt);
 }
 
-/*
-===============
-InitScriptMover
-===============
-*/
 void InitScriptMover( gentity_t *pSelf )
 {
 	if ( level.spawnVar.spawnVarsValid )
@@ -439,11 +409,6 @@ void InitScriptMover( gentity_t *pSelf )
 	pSelf->flags |= FL_SUPPORTS_LINKTO;
 }
 
-/*
-===============
-SP_script_brushmodel
-===============
-*/
 void SP_script_brushmodel( gentity_t *pSelf )
 {
 	SV_SetBrushModel(pSelf);
@@ -453,11 +418,6 @@ void SP_script_brushmodel( gentity_t *pSelf )
 	SV_LinkEntity(pSelf);
 }
 
-/*
-===============
-SP_script_model
-===============
-*/
 void SP_script_model( gentity_t *pSelf )
 {
 	G_DObjUpdate(pSelf);
@@ -469,11 +429,6 @@ void SP_script_model( gentity_t *pSelf )
 	SV_LinkEntity(pSelf);
 }
 
-/*
-===============
-SP_script_origin
-===============
-*/
 void SP_script_origin( gentity_t *pSelf )
 {
 	InitScriptMover(pSelf);
@@ -489,11 +444,6 @@ void SP_script_origin( gentity_t *pSelf )
 	pSelf->r.svFlags |= SVF_NOCLIENT;
 }
 
-/*
-===============
-ScriptEntCmdGetCommandTimes
-===============
-*/
 void ScriptEntCmdGetCommandTimes( float *pfTotalTime, float *pfAccelTime, float *pfDecelTime )
 {
 	*pfTotalTime = Scr_GetFloat(1);
@@ -542,11 +492,6 @@ void ScriptEntCmdGetCommandTimes( float *pfTotalTime, float *pfAccelTime, float 
 
 void ScriptEntCmd_RotateVelocity( scr_entref_t entref );
 
-/*
-===============
-ScriptEntCmd_MoveTo
-===============
-*/
 void ScriptEntCmd_MoveTo( scr_entref_t entref )
 {
 	float fTotalTime;
@@ -576,11 +521,6 @@ void ScriptEntCmd_MoveTo( scr_entref_t entref )
 	ScriptMover_Move(pSelf, vPos, fTotalTime, fAccelTime, fDecelTime);
 }
 
-/*
-===============
-ScriptEntCmd_GravityMove
-===============
-*/
 void ScriptEntCmd_GravityMove( scr_entref_t entref )
 {
 	float fTime;
@@ -638,41 +578,21 @@ void ScriptEnt_MoveAxis( scr_entref_t entref, int iAxis )
 	ScriptMover_Move(pSelf, vPos, fTotalTime, fAccelTime, fDecelTime);
 }
 
-/*
-===============
-ScriptEntCmd_MoveX
-===============
-*/
 void ScriptEntCmd_MoveX( scr_entref_t entref )
 {
 	ScriptEnt_MoveAxis(entref, X);
 }
 
-/*
-===============
-ScriptEntCmd_MoveY
-===============
-*/
 void ScriptEntCmd_MoveY( scr_entref_t entref )
 {
 	ScriptEnt_MoveAxis(entref, Y);
 }
 
-/*
-===============
-ScriptEntCmd_MoveZ
-===============
-*/
 void ScriptEntCmd_MoveZ( scr_entref_t entref )
 {
 	ScriptEnt_MoveAxis(entref, Z);
 }
 
-/*
-===============
-ScriptEntCmd_RotateTo
-===============
-*/
 void ScriptEntCmd_RotateTo( scr_entref_t entref )
 {
 	int i;
@@ -741,31 +661,16 @@ void ScriptEnt_RotateAxis( scr_entref_t entref, int iAxis )
 	ScriptMover_Rotate(pSelf, vRot, fTotalTime, fAccelTime, fDecelTime);
 }
 
-/*
-===============
-ScriptEntCmd_RotatePitch
-===============
-*/
 void ScriptEntCmd_RotatePitch( scr_entref_t entref )
 {
 	ScriptEnt_RotateAxis(entref, PITCH);
 }
 
-/*
-===============
-ScriptEntCmd_RotateYaw
-===============
-*/
 void ScriptEntCmd_RotateYaw( scr_entref_t entref )
 {
 	ScriptEnt_RotateAxis(entref, YAW);
 }
 
-/*
-===============
-ScriptEntCmd_RotateRoll
-===============
-*/
 void ScriptEntCmd_RotateRoll( scr_entref_t entref )
 {
 	ScriptEnt_RotateAxis(entref, ROLL);
@@ -801,21 +706,10 @@ void ScriptEntCmd_RotateVelocity( scr_entref_t entref )
 	ScriptMover_RotateSpeed(pSelf, vSpeed, fTotalTime, fAccelTime, fDecelTime);
 }
 
-/*
-===============
-ScriptEntCmd_RotateVelocity
-===============
-*/
-/*
-===============
-ScriptEntCmd_Solid
-===============
-*/
 void ScriptEntCmd_Solid( scr_entref_t entref )
 {
 	gentity_t *pSelf;
 
-	// same if/else fall-through shape as ScriptEntCmd_NotSolid
 	if ( entref.classnum == CLASS_NUM_ENTITY )
 	{
 		assert(entref.entnum < MAX_GENTITIES);
@@ -851,11 +745,6 @@ void ScriptEntCmd_Solid( scr_entref_t entref )
 	SV_LinkEntity(pSelf);
 }
 
-/*
-===============
-ScriptEntCmd_NotSolid
-===============
-*/
 void ScriptEntCmd_NotSolid( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -892,12 +781,7 @@ void ScriptEntCmd_NotSolid( scr_entref_t entref )
 	SV_LinkEntity(pSelf);
 }
 
-/*
-===============
-ScriptEnt_GetMethod
-===============
-*/
-/* retail 0x561638: unreferenced 8192.0f before the method table (owner unknown) */
+// unknown
 extern const float g_unk_561638[2];
 const float g_unk_561638[2] = { 8192.0f, 0.0f };
 static const scr_method_t scriptent_methods[] =

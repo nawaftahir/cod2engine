@@ -41,11 +41,7 @@ const char *var_typename[] =
 	"array",
 	"removed thread"
 };
-/*
-==============
-Scr_DumpScriptThreads
-==============
-*/
+
 void *Z_TryMallocInternal( int size );
 
 unsigned short Scr_GetThreadNotifyName( unsigned int startLocalId );
@@ -77,32 +73,16 @@ float Scr_GetObjectUsage( unsigned int parentId );
 float Scr_GetThreadUsage( VariableStackBuffer *stackBuf, float *endonUsage );
 void Scr_AddFields( const char *path, const char *extension );
 
-/*
-==============
-IsObjectValue
-==============
-*/
 bool IsObjectValue( VariableValueInternal *entryValue )
 {
 	return IsObject( entryValue );
 }
 
-
-/*
-==============
-IsObjectId
-==============
-*/
 bool IsObjectId( unsigned int id )
 {
 	return GetObjectType( id ) >= VAR_THREAD;
 }
 
-/*
-==============
-ThreadInfoCompare
-==============
-*/
 int ThreadInfoCompare( const void *info1, const void *info2 )
 {
 	int i;
@@ -279,21 +259,10 @@ void Scr_DumpScriptThreads()
 	Com_Printf("********************************\n");
 }
 
-/*
-==============
-Scr_DumpScriptVariablesDefault
-==============
-*/
 void Scr_DumpScriptVariablesDefault()
 {
 }
 
-
-/*
-==============
-InitVariables
-==============
-*/
 void InitVariables()
 {
 	unsigned int index;
@@ -324,12 +293,6 @@ void InitVariables()
 	value->hash.u.prev = prev;
 }
 
-
-/*
-==============
-Var_Init
-==============
-*/
 void Var_Init()
 {
 	int i;
@@ -343,12 +306,6 @@ void Var_Init()
 	}
 }
 
-
-/*
-==============
-Var_Shutdown
-==============
-*/
 void Var_Shutdown()
 {
 	if ( scrVarPub.gameId )
@@ -358,33 +315,16 @@ void Var_Shutdown()
 	}
 }
 
-
-/*
-==============
-Scr_GetNumScriptVars
-==============
-*/
 unsigned int Scr_GetNumScriptVars()
 {
 	return 0;
 }
 
-
-/*
-==============
-GetVariableKeyObject
-==============
-*/
 unsigned int GetVariableKeyObject( unsigned int id )
 {
 	return ( scrVarGlob.variableList[id].w.name >> VAR_NAME_BITS ) - SL_MAX_STRING_INDEX;
 }
 
-/*
-==============
-FindVariableIndexInternal
-==============
-*/
 unsigned int FindVariableIndexInternal( unsigned int name, unsigned int index )
 {
 	VariableValueInternal *entryValue;
@@ -421,12 +361,6 @@ unsigned int FindVariableIndexInternal( unsigned int name, unsigned int index )
 	return 0;
 }
 
-
-/*
-==============
-FindVariableIndexHash
-==============
-*/
 unsigned int FindVariableIndexHash( unsigned int parentId, unsigned int name )
 {
 	unsigned short hash;
@@ -435,11 +369,6 @@ unsigned int FindVariableIndexHash( unsigned int parentId, unsigned int name )
 	return FindVariableIndexInternal( name, hash );
 }
 
-/*
-==============
-GetNewVariableIndexInternal3
-==============
-*/
 unsigned int GetNewVariableIndexInternal3( unsigned int parentId, unsigned int name, unsigned int index )
 {
 	VariableValueInternal *entryValue, *entry;
@@ -627,12 +556,6 @@ unsigned int GetNewVariableIndexInternal3( unsigned int parentId, unsigned int n
 	return index;
 }
 
-
-/*
-==============
-GetNewVariableIndexInternal2
-==============
-*/
 unsigned int GetNewVariableIndexInternal2( unsigned int parentId, unsigned int name, unsigned int index )
 {
 	VariableValueInternal *entry;
@@ -654,11 +577,6 @@ unsigned int GetNewVariableIndexInternal2( unsigned int parentId, unsigned int n
 	return index;
 }
 
-/*
-==============
-GetNewVariableIndexReverseInternal2
-==============
-*/
 unsigned int GetNewVariableIndexReverseInternal2( unsigned int parentId, unsigned int name, unsigned int index )
 {
 	VariableValueInternal *entry, *entryValue;
@@ -685,12 +603,6 @@ unsigned int GetNewVariableIndexReverseInternal2( unsigned int parentId, unsigne
 	return index;
 }
 
-
-/*
-==============
-GetNewVariableIndexInternal
-==============
-*/
 unsigned int GetNewVariableIndexInternal( unsigned int parentId, unsigned int name )
 {
 	unsigned int hash;
@@ -699,12 +611,6 @@ unsigned int GetNewVariableIndexInternal( unsigned int parentId, unsigned int na
 	return GetNewVariableIndexInternal2( parentId, name, hash );
 }
 
-
-/*
-==============
-GetNewVariableIndexReverseInternal
-==============
-*/
 unsigned int GetNewVariableIndexReverseInternal( unsigned int parentId, unsigned int name )
 {
 	unsigned int hash;
@@ -713,12 +619,6 @@ unsigned int GetNewVariableIndexReverseInternal( unsigned int parentId, unsigned
 	return GetNewVariableIndexReverseInternal2( parentId, name, hash );
 }
 
-
-/*
-==============
-GetVariableIndexInternal
-==============
-*/
 unsigned int GetVariableIndexInternal( unsigned int parentId, unsigned int name )
 {
 	unsigned int hash;
@@ -737,11 +637,6 @@ unsigned int GetVariableIndexInternal( unsigned int parentId, unsigned int name 
 	return result;
 }
 
-/*
-==============
-MakeVariableExternal
-==============
-*/
 void MakeVariableExternal( VariableValueInternal *entry, VariableValueInternal *parentValue )
 {
 	unsigned int oldIndex;
@@ -828,11 +723,6 @@ void MakeVariableExternal( VariableValueInternal *entry, VariableValueInternal *
 	entryValue->v.index = index;
 }
 
-/*
-==============
-ClearObjectInternal
-==============
-*/
 void ClearObjectInternal( unsigned int parentId )
 {
 	VariableValueInternal *entryValue, *parentValue;
@@ -843,8 +733,6 @@ void ClearObjectInternal( unsigned int parentId )
 	assert(IsObject( parentValue ));
 
 	entryValue = &scrVarGlob.variableList[parentValue->nextSibling];
-	//assert((entryValue->w.status & VAR_STAT_MASK) != VAR_STAT_FREE);
-	//assert(!IsObject( entryValue ));
 
 	for ( nextId = entryValue->hash.id; nextId != parentId; nextId = entryValue->hash.id )
 	{
@@ -862,11 +750,6 @@ void ClearObjectInternal( unsigned int parentId )
 	}
 }
 
-/*
-==============
-ClearObject
-==============
-*/
 void ClearObject( unsigned int parentId )
 {
 	assert((scrVarGlob.variableList[parentId].w.status & VAR_STAT_MASK) != VAR_STAT_FREE);
@@ -876,11 +759,6 @@ void ClearObject( unsigned int parentId )
 	RemoveRefToEmptyObject(parentId);
 }
 
-/*
-==============
-Scr_SetThreadNotifyName
-==============
-*/
 void Scr_SetThreadNotifyName( unsigned int startLocalId, unsigned int notifyName )
 {
 	VariableValueInternal *entryValue = &scrVarGlob.variableList[startLocalId];
@@ -895,11 +773,6 @@ void Scr_SetThreadNotifyName( unsigned int startLocalId, unsigned int notifyName
 	entryValue->w.notifyName |= notifyName << VAR_NAME_BITS;
 }
 
-/*
-==============
-Scr_ClearThread
-==============
-*/
 void Scr_ClearThread( unsigned int parentId )
 {
 	VariableValueInternal *parentValue;
@@ -918,11 +791,6 @@ void Scr_ClearThread( unsigned int parentId )
 	RemoveRefToObject(parentValue->u.o.u.self);
 }
 
-/*
-==============
-Scr_StopThread
-==============
-*/
 void Scr_StopThread( unsigned int threadId )
 {
 	assert(threadId);
@@ -932,11 +800,6 @@ void Scr_StopThread( unsigned int threadId )
 	AddRefToObject(scrVarPub.levelId);
 }
 
-/*
-==============
-Scr_RemoveThreadNotifyName
-==============
-*/
 void Scr_RemoveThreadNotifyName( unsigned int startLocalId )
 {
 	unsigned short stringValue;
@@ -956,12 +819,6 @@ void Scr_RemoveThreadNotifyName( unsigned int startLocalId )
 	entryValue->w.type |= VAR_THREAD;
 }
 
-
-/*
-==============
-Scr_RemoveThreadEmptyNotifyName
-==============
-*/
 void Scr_RemoveThreadEmptyNotifyName( unsigned int startLocalId )
 {
 	VariableValueInternal *entryValue;
@@ -971,22 +828,11 @@ void Scr_RemoveThreadEmptyNotifyName( unsigned int startLocalId )
 	entryValue->w.status |= VAR_THREAD;
 }
 
-
-/*
-==============
-Scr_GetThreadNotifyName
-==============
-*/
 unsigned short Scr_GetThreadNotifyName( unsigned int startLocalId )
 {
 	return scrVarGlob.variableList[startLocalId].w.notifyName >> VAR_NAME_BITS;
 }
 
-/*
-==============
-Scr_SetThreadWaitTime
-==============
-*/
 void Scr_SetThreadWaitTime( unsigned int startLocalId, unsigned int waitTime )
 {
 	VariableValueInternal *entryValue = &scrVarGlob.variableList[startLocalId];
@@ -1001,11 +847,6 @@ void Scr_SetThreadWaitTime( unsigned int startLocalId, unsigned int waitTime )
 	scrVarGlob.variableList[startLocalId].w.waitTime |= waitTime << VAR_NAME_BITS;
 }
 
-/*
-==============
-Scr_ClearWaitTime
-==============
-*/
 void Scr_ClearWaitTime( unsigned int startLocalId )
 {
 	VariableValueInternal *entryValue = &scrVarGlob.variableList[startLocalId];
@@ -1017,34 +858,16 @@ void Scr_ClearWaitTime( unsigned int startLocalId )
 	entryValue->w.type |= VAR_THREAD;
 }
 
-
-/*
-==============
-Scr_GetThreadWaitTime
-==============
-*/
 unsigned int Scr_GetThreadWaitTime( unsigned int startLocalId )
 {
 	return scrVarGlob.variableList[startLocalId].w.waitTime >> VAR_NAME_BITS;
 }
 
-
-/*
-==============
-GetParentLocalId
-==============
-*/
 unsigned int GetParentLocalId( unsigned int threadId )
 {
 	return scrVarGlob.variableList[threadId].w.parentLocalId >> VAR_NAME_BITS;
 }
 
-
-/*
-==============
-GetSafeParentLocalId
-==============
-*/
 unsigned int GetSafeParentLocalId( unsigned int threadId )
 {
 	if ( ( scrVarGlob.variableList[threadId].w.type & VAR_MASK ) == VAR_CHILD_THREAD )
@@ -1055,11 +878,6 @@ unsigned int GetSafeParentLocalId( unsigned int threadId )
 	return 0;
 }
 
-/*
-==============
-GetStartLocalId
-==============
-*/
 unsigned int GetStartLocalId( unsigned int threadId )
 {
 	assert((scrVarGlob.variableList[threadId].w.status & VAR_STAT_MASK) == VAR_STAT_EXTERNAL);
@@ -1076,11 +894,6 @@ unsigned int GetStartLocalId( unsigned int threadId )
 	return threadId;
 }
 
-/*
-==============
-Scr_KillThread
-==============
-*/
 void Scr_KillThread( unsigned int parentId )
 {
 	VariableValueInternal *parentValue;
@@ -1112,7 +925,6 @@ void Scr_KillThread( unsigned int parentId )
 
 			name = scrVarGlob.variableList[notifyListEntry].w.name >> VAR_NAME_BITS;
 			nameIndex = (unsigned short)name;
-			//assert((name - SL_MAX_STRING_INDEX) < (1 << 16));
 
 			VM_CancelNotify(GetVariableValueAddress(FindObjectVariable(selfNameId, nameIndex))->pointerValue, nameIndex);
 			Scr_KillEndonThread(nameIndex);
@@ -1126,11 +938,6 @@ void Scr_KillThread( unsigned int parentId )
 	parentValue->w.type |= VAR_DEAD_THREAD;
 }
 
-/*
-==============
-Scr_KillEndonThread
-==============
-*/
 void Scr_KillEndonThread( unsigned int threadId )
 {
 	VariableValueInternal *parentValue;
@@ -1138,7 +945,6 @@ void Scr_KillEndonThread( unsigned int threadId )
 	parentValue = &scrVarGlob.variableList[threadId];
 	assert((parentValue->w.status & VAR_STAT_MASK) == VAR_STAT_EXTERNAL);
 	assert((parentValue->w.type & VAR_MASK) == VAR_THREAD);
-	//assert(!parentValue->nextSibling);
 
 	RemoveRefToObject(parentValue->u.o.u.self);
 	assert(!FindObjectVariable( scrVarPub.pauseArrayId, threadId ));
@@ -1147,11 +953,6 @@ void Scr_KillEndonThread( unsigned int threadId )
 	parentValue->w.type |= VAR_DEAD_THREAD;
 }
 
-/*
-==============
-AllocVariable
-==============
-*/
 unsigned short AllocVariable()
 {
 	unsigned short index;
@@ -1196,11 +997,6 @@ unsigned short AllocVariable()
 	return entry->hash.id;
 }
 
-/*
-==============
-FreeVariable
-==============
-*/
 void FreeVariable( unsigned int id )
 {
 	VariableValueInternal *entry, *entryValue;
@@ -1227,12 +1023,6 @@ void FreeVariable( unsigned int id )
 	scrVarGlob.variableList[0].u.next = index;
 }
 
-
-/*
-==============
-AllocValue
-==============
-*/
 unsigned int AllocValue()
 {
 	unsigned int id;
@@ -1247,12 +1037,6 @@ unsigned int AllocValue()
 	return id;
 }
 
-
-/*
-==============
-AllocObject
-==============
-*/
 unsigned int AllocObject()
 {
 	unsigned int id;
@@ -1266,12 +1050,6 @@ unsigned int AllocObject()
 	return id;
 }
 
-
-/*
-==============
-AllocEntity
-==============
-*/
 unsigned int AllocEntity( int classnum, unsigned short entnum )
 {
 	unsigned int id;
@@ -1287,12 +1065,6 @@ unsigned int AllocEntity( int classnum, unsigned short entnum )
 	return id;
 }
 
-
-/*
-==============
-Scr_AllocArray
-==============
-*/
 unsigned int Scr_AllocArray()
 {
 	unsigned int id;
@@ -1307,12 +1079,6 @@ unsigned int Scr_AllocArray()
 	return id;
 }
 
-
-/*
-==============
-AllocThread
-==============
-*/
 unsigned int AllocThread( unsigned int self )
 {
 	unsigned int id;
@@ -1327,11 +1093,6 @@ unsigned int AllocThread( unsigned int self )
 	return id;
 }
 
-/*
-==============
-AllocChildThread
-==============
-*/
 unsigned int AllocChildThread( unsigned int self, unsigned int parentLocalId )
 {
 	unsigned int id;
@@ -1354,22 +1115,11 @@ unsigned int AllocChildThread( unsigned int self, unsigned int parentLocalId )
 	return id;
 }
 
-
-/*
-==============
-Scr_GetSelf
-==============
-*/
 unsigned int Scr_GetSelf( unsigned int threadId )
 {
 	return scrVarGlob.variableList[threadId].u.o.u.self;
 }
 
-/*
-==============
-FreeValue
-==============
-*/
 void FreeValue( unsigned int id )
 {
 	VariableValueInternal *entryValue = &scrVarGlob.variableList[id];
@@ -1383,22 +1133,11 @@ void FreeValue( unsigned int id )
 	FreeVariable(id);
 }
 
-
-/*
-==============
-AddRefToObject
-==============
-*/
 void AddRefToObject( unsigned int id )
 {
 	++scrVarGlob.variableList[id].u.o.refCount;
 }
 
-/*
-==============
-RemoveRefToObject
-==============
-*/
 void RemoveRefToObject( unsigned int id )
 {
 	VariableValueInternal *entryValue;
@@ -1439,12 +1178,6 @@ void RemoveRefToObject( unsigned int id )
 	}
 }
 
-
-/*
-==============
-RemoveRefToEmptyObject
-==============
-*/
 void RemoveRefToEmptyObject( unsigned int id )
 {
 	VariableValueInternal *entryValue = &scrVarGlob.variableList[id];
@@ -1459,11 +1192,6 @@ void RemoveRefToEmptyObject( unsigned int id )
 	}
 }
 
-/*
-==============
-Scr_GetRefCountToObject
-==============
-*/
 int Scr_GetRefCountToObject( unsigned int id )
 {
 	VariableValueInternal *entryValue = &scrVarGlob.variableList[id];
@@ -1475,12 +1203,6 @@ int Scr_GetRefCountToObject( unsigned int id )
 	return entryValue->u.o.refCount;
 }
 
-
-/*
-==============
-Scr_AllocVectorInternal
-==============
-*/
 float *Scr_AllocVectorInternal()
 {
 	float *vec;
@@ -1490,12 +1212,6 @@ float *Scr_AllocVectorInternal()
 	return vec;
 }
 
-
-/*
-==============
-Scr_AllocVector
-==============
-*/
 float *Scr_AllocVector( const float *v )
 {
 	float *result;
@@ -1507,15 +1223,8 @@ float *Scr_AllocVector( const float *v )
 	return result;
 }
 
-
-/*
-==============
-AddRefToVector
-==============
-*/
 void AddRefToVector( const float *vectorValue )
 {
-	// byteLen is the high byte of the header, refCount its low half
 	if ( ( (const unsigned char *)vectorValue )[-1] )
 	{
 		return;
@@ -1524,11 +1233,6 @@ void AddRefToVector( const float *vectorValue )
 	( (unsigned short *)vectorValue )[-2]++;
 }
 
-/*
-==============
-RemoveRefToVector
-==============
-*/
 void RemoveRefToVector( const vec3_t vectorValue )
 {
 	if ( *((byte *)vectorValue - 1) )
@@ -1545,11 +1249,6 @@ void RemoveRefToVector( const vec3_t vectorValue )
 	MT_Free( (void *)((byte *)vectorValue - 4), 16 );
 }
 
-/*
-==============
-AddRefToValue
-==============
-*/
 void AddRefToValue( int type, VariableUnion u )
 {
 	switch ( type )
@@ -1570,11 +1269,6 @@ void AddRefToValue( int type, VariableUnion u )
 	}
 }
 
-/*
-==============
-RemoveRefToValue
-==============
-*/
 void RemoveRefToValue( int type, VariableUnion u )
 {
 	switch ( type )
@@ -1595,96 +1289,50 @@ void RemoveRefToValue( int type, VariableUnion u )
 	}
 }
 
-
-/*
-==============
-IsValidArrayIndex
-==============
-*/
 bool IsValidArrayIndex( unsigned int index )
 {
 	return index + 0x7E0002 <= 0xFE0001;
 }
 
-/*
-==============
-GetInternalVariableIndex
-==============
-*/
 unsigned int GetInternalVariableIndex( unsigned int index )
 {
 	assert(IsValidArrayIndex( index ));
 	return ( index + MAX_ARRAYINDEX ) & VAR_NAME_LOW_MASK;
 }
 
-/*
-==============
-FindArrayVariableIndex
-==============
-*/
 unsigned int FindArrayVariableIndex( unsigned int parentId, unsigned int index )
 {
 	assert(IsValidArrayIndex( index ));
 	return FindVariableIndexHash( parentId, ( index + MAX_ARRAYINDEX ) & VAR_NAME_LOW_MASK );
 }
 
-/*
-==============
-FindArrayVariable
-==============
-*/
 unsigned int FindArrayVariable( unsigned int parentId, unsigned int index )
 {
 	return scrVarGlob.variableList[ FindArrayVariableIndex( parentId, index ) ].hash.id;
 }
 
-/*
-==============
-FindVariable
-==============
-*/
 unsigned int FindVariable( unsigned int parentId, unsigned int index )
 {
 	return scrVarGlob.variableList[FindVariableIndexHash(parentId, index)].hash.id;
 }
 
-/*
-==============
-FindObjectVariable
-==============
-*/
 unsigned int FindObjectVariable( unsigned int parentId, unsigned int id )
 {
 	return scrVarGlob.variableList[FindVariableIndexHash(parentId, id + SL_MAX_STRING_INDEX)].hash.id;
 }
 
-/*
-==============
-GetArrayVariableIndex
-==============
-*/
 unsigned int GetArrayVariableIndex( unsigned int parentId, unsigned int index )
 {
 	assert(IsValidArrayIndex( index ));
 	return GetVariableIndexInternal( parentId, ( index + MAX_ARRAYINDEX ) & VAR_NAME_LOW_MASK );
 }
 
-/*
-==============
-GetNewArrayVariableIndex
-==============
-*/
 unsigned int GetNewArrayVariableIndex( unsigned int parentId, unsigned int index )
 {
 	assert(IsValidArrayIndex( index ));
 	return GetNewVariableIndexInternal( parentId, ( index + MAX_ARRAYINDEX ) & VAR_NAME_LOW_MASK );
 }
 
-/*
-==============
-GetVariable
-==============
-*/
 unsigned int Scr_GetVariableField( unsigned int parentId, unsigned int name )
 {
 	unsigned int index;
@@ -1723,11 +1371,6 @@ unsigned int Scr_GetVariableField( unsigned int parentId, unsigned int name )
 	return 0;
 }
 
-/*
-==============
-Scr_FindVariableField
-==============
-*/
 VariableValue Scr_FindVariableField( unsigned int parentId, unsigned int name )
 {
 	unsigned int id;
@@ -1754,12 +1397,6 @@ VariableValue Scr_FindVariableField( unsigned int parentId, unsigned int name )
 	return Scr_EvalVariableEntityField(parentId, name);
 }
 
-
-/*
-==============
-Scr_FindAllVariableField
-==============
-*/
 unsigned int Scr_FindAllVariableField( unsigned int parentId, unsigned int *names )
 {
 	VariableValueInternal *parentValue;
@@ -1833,11 +1470,6 @@ unsigned int Scr_FindAllVariableField( unsigned int parentId, unsigned int *name
 	return count;
 }
 
-/*
-==============
-SetNewVariableValue
-==============
-*/
 VariableValue Scr_GetArrayIndexValue( unsigned int name )
 {
 	VariableValue value;
@@ -1863,11 +1495,6 @@ VariableValue Scr_GetArrayIndexValue( unsigned int name )
 	return value;
 }
 
-/*
-==============
-ClearVariableField
-==============
-*/
 void ClearVariableField( unsigned int parentId, unsigned int name, VariableValue *value )
 {
 	unsigned int index;
@@ -1908,84 +1535,44 @@ void ClearVariableField( unsigned int parentId, unsigned int name, VariableValue
 	SetEntityFieldValue( classnum, parentValue->u.o.u.entnum, scrVarGlob.variableList[fieldId].u.u.entityOffset, value );
 }
 
-/*
-==============
-GetArrayVariable
-==============
-*/
 unsigned int GetArrayVariable( unsigned int parentId, unsigned int name )
 {
 	return scrVarGlob.variableList[ GetArrayVariableIndex( parentId, name ) ].hash.id;
 }
 
-/*
-==============
-GetNewArrayVariable
-==============
-*/
 unsigned int GetNewArrayVariable( unsigned int parentId, unsigned int name )
 {
 	return scrVarGlob.variableList[ GetNewArrayVariableIndex( parentId, name ) ].hash.id;
 }
 
-/*
-==============
-GetVariable
-==============
-*/
 unsigned int GetVariable( unsigned int parentId, unsigned int name )
 {
 	return scrVarGlob.variableList[ GetVariableIndexInternal( parentId, name ) ].hash.id;
 }
 
-/*
-==============
-GetNewVariable
-==============
-*/
 unsigned int GetNewVariable( unsigned int parentId, unsigned int name )
 {
 	return scrVarGlob.variableList[ GetNewVariableIndexInternal( parentId, name ) ].hash.id;
 }
 
-/*
-==============
-GetObjectVariable
-==============
-*/
 unsigned int GetObjectVariable( unsigned int parentId, unsigned int id )
 {
 	assert((scrVarGlob.variableList[parentId].w.type & VAR_MASK) == VAR_ARRAY);
 	return scrVarGlob.variableList[ GetVariableIndexInternal( parentId, id + SL_MAX_STRING_INDEX ) ].hash.id;
 }
 
-/*
-==============
-GetNewObjectVariable
-==============
-*/
 unsigned int GetNewObjectVariable( unsigned int parentId, unsigned int id )
 {
 	assert((scrVarGlob.variableList[parentId].w.type & VAR_MASK) == VAR_ARRAY);
 	return scrVarGlob.variableList[ GetNewVariableIndexInternal( parentId, id + SL_MAX_STRING_INDEX ) ].hash.id;
 }
 
-/*
-==============
-GetNewObjectVariableReverse
-==============
-*/
 unsigned int GetNewObjectVariableReverse( unsigned int parentId, unsigned int id )
 {
 	assert((scrVarGlob.variableList[parentId].w.type & VAR_MASK) == VAR_ARRAY);
 	return scrVarGlob.variableList[ GetNewVariableIndexReverseInternal( parentId, id + SL_MAX_STRING_INDEX ) ].hash.id;
 }
 
-/*
-==============
-RemoveVariable
-==============
-*/
 void RemoveVariable( unsigned int parentId, unsigned int name )
 {
 	VariableValueInternal *entryValue;
@@ -2003,11 +1590,6 @@ void RemoveVariable( unsigned int parentId, unsigned int name )
 	FreeValue(id);
 }
 
-/*
-==============
-RemoveNextVariable
-==============
-*/
 void RemoveNextVariable( unsigned int parentId )
 {
 	VariableValueInternal *entryValue;
@@ -2025,45 +1607,24 @@ void RemoveNextVariable( unsigned int parentId )
 	FreeValue(id);
 }
 
-/*
-==============
-RemoveObjectVariable
-==============
-*/
 void RemoveObjectVariable( unsigned int parentId, unsigned int id )
 {
 	assert((scrVarGlob.variableList[parentId].w.type & VAR_MASK) == VAR_ARRAY);
 	RemoveVariable(parentId, id + SL_MAX_STRING_INDEX);
 }
 
-/*
-==============
-SafeRemoveArrayVariable
-==============
-*/
 void SafeRemoveArrayVariable( unsigned int parentId, unsigned int index )
 {
 	assert(IsValidArrayIndex( index ));
 	SafeRemoveVariable( parentId, ( index + MAX_ARRAYINDEX ) & VAR_NAME_LOW_MASK );
 }
 
-/*
-==============
-RemoveArrayVariable
-==============
-*/
 void RemoveArrayVariable( unsigned int parentId, unsigned int index )
 {
 	assert(IsValidArrayIndex( index ));
 	RemoveVariable( parentId, ( index + MAX_ARRAYINDEX ) & VAR_NAME_LOW_MASK );
 }
 
-
-/*
-==============
-SafeRemoveVariable
-==============
-*/
 void SafeRemoveVariable( unsigned int parentId, unsigned int name )
 {
 	VariableValueInternal *entryValue;
@@ -2084,11 +1645,6 @@ void SafeRemoveVariable( unsigned int parentId, unsigned int name )
 	FreeValue( id );
 }
 
-/*
-==============
-CopyArray
-==============
-*/
 void CopyArray( unsigned int parentId, unsigned int newParentId )
 {
 	VariableValueInternal *parentValue;
@@ -2140,11 +1696,6 @@ void CopyArray( unsigned int parentId, unsigned int newParentId )
 	}
 }
 
-/*
-==============
-SetVariableValue
-==============
-*/
 void SetVariableValue( unsigned int id, VariableValue *value )
 {
 	VariableValueInternal *entryValue;
@@ -2168,11 +1719,6 @@ void SetVariableValue( unsigned int id, VariableValue *value )
 	entryValue->u.u = value->u;
 }
 
-/*
-==============
-SetNewVariableValue
-==============
-*/
 void SetNewVariableValue( unsigned int id, VariableValue *value )
 {
 	VariableValueInternal *entryValue;
@@ -2191,11 +1737,6 @@ void SetNewVariableValue( unsigned int id, VariableValue *value )
 	entryValue->u.u = value->u;
 }
 
-/*
-==============
-GetVariableValueAddress
-==============
-*/
 VariableUnion *GetVariableValueAddress( unsigned int id )
 {
 	VariableValueInternal *entryValue;
@@ -2210,11 +1751,6 @@ VariableUnion *GetVariableValueAddress( unsigned int id )
 	return &entryValue->u.u;
 }
 
-/*
-==============
-SetVariableEntityFieldValue
-==============
-*/
 void SetVariableEntityFieldValue( unsigned int entId, unsigned int fieldName, VariableValue *value )
 {
 	VariableValueInternal *entryValue;
@@ -2245,11 +1781,6 @@ void SetVariableEntityFieldValue( unsigned int entId, unsigned int fieldName, Va
 	entryValue->u.u = value->u;
 }
 
-/*
-==============
-ClearVariableValue
-==============
-*/
 void ClearVariableValue( unsigned int id )
 {
 	VariableValueInternal *entryValue;
@@ -2268,12 +1799,6 @@ void ClearVariableValue( unsigned int id )
 	assert((entryValue->w.type & VAR_MASK) == VAR_UNDEFINED);
 }
 
-
-/*
-==============
-SetVariableFieldValue
-==============
-*/
 void SetVariableFieldValue( unsigned int id, VariableValue *value )
 {
 	if ( id != VARIABLELIST_CHILD_SIZE )
@@ -2285,11 +1810,6 @@ void SetVariableFieldValue( unsigned int id, VariableValue *value )
 	SetVariableEntityFieldValue( scrVarPub.entId, scrVarPub.entFieldName, value );
 }
 
-/*
-==============
-Scr_EvalVariable
-==============
-*/
 VariableValue Scr_EvalVariable( unsigned int id )
 {
 	VariableValueInternal *entryValue;
@@ -2307,11 +1827,6 @@ VariableValue Scr_EvalVariable( unsigned int id )
 	return value;
 }
 
-/*
-==============
-Scr_EvalVariableObject
-==============
-*/
 unsigned int Scr_EvalVariableObject( unsigned int id )
 {
 	VariableValueInternal *entryValue;
@@ -2337,11 +1852,6 @@ unsigned int Scr_EvalVariableObject( unsigned int id )
 	return 0;
 }
 
-/*
-==============
-Scr_EvalVariableEntityField
-==============
-*/
 VariableValue Scr_EvalVariableEntityField( unsigned int entId, unsigned int name )
 {
 	VariableValueInternal *entryValue, *entValue;
@@ -2385,11 +1895,6 @@ VariableValue Scr_EvalVariableEntityField( unsigned int entId, unsigned int name
 	return value;
 }
 
-/*
-==============
-Scr_EvalVariableFieldInternal
-==============
-*/
 VariableValue Scr_EvalVariableFieldInternal( unsigned int id )
 {
 	return id != VARIABLELIST_CHILD_SIZE
@@ -2397,11 +1902,6 @@ VariableValue Scr_EvalVariableFieldInternal( unsigned int id )
 	       : Scr_EvalVariableEntityField(scrVarPub.entId, scrVarPub.entFieldName);
 }
 
-/*
-==============
-Scr_EvalSizeValue
-==============
-*/
 void Scr_EvalSizeValue( VariableValue *value )
 {
 	VariableValueInternal *entryValue;
@@ -2433,11 +1933,6 @@ void Scr_EvalSizeValue( VariableValue *value )
 	}
 }
 
-/*
-==============
-GetArraySize
-==============
-*/
 unsigned int GetArraySize( unsigned int id )
 {
 	VariableValueInternal *entryValue;
@@ -2449,12 +1944,6 @@ unsigned int GetArraySize( unsigned int id )
 	return entryValue->u.o.u.size;
 }
 
-
-/*
-==============
-FindNextSibling
-==============
-*/
 unsigned int FindNextSibling( unsigned int id )
 {
 	unsigned int childId;
@@ -2469,12 +1958,6 @@ unsigned int FindNextSibling( unsigned int id )
 	return 0;
 }
 
-
-/*
-==============
-FindPrevSibling
-==============
-*/
 unsigned int FindPrevSibling( unsigned int id )
 {
 	unsigned int childId;
@@ -2489,22 +1972,11 @@ unsigned int FindPrevSibling( unsigned int id )
 	return 0;
 }
 
-
-/*
-==============
-GetVariableName
-==============
-*/
 unsigned int GetVariableName( unsigned int id )
 {
 	return scrVarGlob.variableList[id].w.name >> VAR_NAME_BITS;
 }
 
-/*
-==============
-GetObjectA
-==============
-*/
 unsigned int GetObjectA( unsigned int id )
 {
 	VariableValueInternal *entryValue;
@@ -2524,11 +1996,6 @@ unsigned int GetObjectA( unsigned int id )
 	return entryValue->u.u.pointerValue;
 }
 
-/*
-==============
-GetArray
-==============
-*/
 unsigned int GetArray( unsigned int id )
 {
 	assert(id);
@@ -2549,11 +2016,6 @@ unsigned int GetArray( unsigned int id )
 	return entryValue->u.u.pointerValue;
 }
 
-/*
-==============
-FindObject
-==============
-*/
 unsigned int FindObject( unsigned int id )
 {
 	VariableValueInternal *entryValue;
@@ -2567,11 +2029,6 @@ unsigned int FindObject( unsigned int id )
 	return entryValue->u.u.pointerValue;
 }
 
-/*
-==============
-IsFieldObject
-==============
-*/
 bool IsFieldObject( unsigned int id )
 {
 	VariableValueInternal *entryValue;
@@ -2585,11 +2042,6 @@ bool IsFieldObject( unsigned int id )
 	return (entryValue->w.type & VAR_MASK) < VAR_ARRAY;
 }
 
-/*
-==============
-Scr_IsThreadAlive
-==============
-*/
 int Scr_IsThreadAlive( unsigned int thread )
 {
 	VariableValueInternal *entryValue;
@@ -2603,11 +2055,6 @@ int Scr_IsThreadAlive( unsigned int thread )
 	return (entryValue->w.type & VAR_MASK) != VAR_DEAD_THREAD;
 }
 
-/*
-==============
-Scr_EvalBoolNot
-==============
-*/
 void Scr_EvalBoolNot( VariableValue *value )
 {
 	Scr_CastBool(value);
@@ -2618,11 +2065,6 @@ void Scr_EvalBoolNot( VariableValue *value )
 	}
 }
 
-/*
-==============
-Scr_EvalBoolComplement
-==============
-*/
 void Scr_EvalBoolComplement( VariableValue *value )
 {
 	int type;
@@ -2639,11 +2081,6 @@ void Scr_EvalBoolComplement( VariableValue *value )
 	Scr_Error(va("~ cannot be applied to \"%s\"", var_typename[type]));
 }
 
-/*
-==============
-Scr_CastBool
-==============
-*/
 void Scr_CastBool( VariableValue *value )
 {
 	int type;
@@ -2666,11 +2103,6 @@ void Scr_CastBool( VariableValue *value )
 	}
 }
 
-/*
-==============
-Scr_CastString
-==============
-*/
 bool Scr_CastString( VariableValue *value )
 {
 	const float *constTempVector;
@@ -2711,14 +2143,8 @@ bool Scr_CastString( VariableValue *value )
 	return false;
 }
 
-/*
-==============
-Scr_CastDebugString
-==============
-*/
 void Scr_CastDebugString( VariableValue *value )
 {
-	// the animation payload is read as two 16-bit halves of the union word
 	union
 	{
 		VariableUnion u;
@@ -2768,33 +2194,18 @@ void Scr_CastDebugString( VariableValue *value )
 	value->u.stringValue = stringValue;
 }
 
-/*
-==============
-Scr_GetEntClassId
-==============
-*/
 char Scr_GetEntClassId( unsigned int id )
 {
 	assert(GetObjectType( id ) == VAR_ENTITY);
 	return scrClassMap[scrVarGlob.variableList[id].w.name >> VAR_NAME_BITS].charId;
 }
 
-/*
-==============
-Scr_GetEntNum
-==============
-*/
 int Scr_GetEntNum( unsigned int id )
 {
 	assert(GetObjectType( id ) == VAR_ENTITY);
 	return scrVarGlob.variableList[id].u.o.u.entnum;
 }
 
-/*
-==============
-Scr_ClearVector
-==============
-*/
 void Scr_ClearVector( VariableValue *value )
 {
 	for ( int i = 2; i >= 0; i-- )
@@ -2805,11 +2216,6 @@ void Scr_ClearVector( VariableValue *value )
 	value->type = VAR_UNDEFINED;
 }
 
-/*
-==============
-Scr_CastVector
-==============
-*/
 void Scr_CastVector( VariableValue *value )
 {
 	vec3_t vec;
@@ -2841,11 +2247,6 @@ void Scr_CastVector( VariableValue *value )
 	value->u.vectorValue = Scr_AllocVector(vec);
 }
 
-/*
-==============
-Scr_EvalFieldObject
-==============
-*/
 unsigned int Scr_EvalFieldObject( unsigned int tempVariable, VariableValue *value )
 {
 	int type;
@@ -2874,11 +2275,6 @@ unsigned int Scr_EvalFieldObject( unsigned int tempVariable, VariableValue *valu
 	return 0;
 }
 
-/*
-==============
-Scr_UnmatchingTypesError
-==============
-*/
 void Scr_UnmatchingTypesError( VariableValue *value1, VariableValue *value2 )
 {
 	int type1, type2;
@@ -2915,11 +2311,6 @@ void Scr_UnmatchingTypesError( VariableValue *value1, VariableValue *value2 )
 	Scr_Error(error_message);
 }
 
-/*
-==============
-Scr_CastWeakerPair
-==============
-*/
 void Scr_CastWeakerPair( VariableValue *value1, VariableValue *value2 )
 {
 	int type1, type2;
@@ -2949,11 +2340,6 @@ void Scr_CastWeakerPair( VariableValue *value1, VariableValue *value2 )
 	Scr_UnmatchingTypesError(value1, value2);
 }
 
-/*
-==============
-Scr_CastWeakerStringPair
-==============
-*/
 void Scr_CastWeakerStringPair( VariableValue *value1, VariableValue *value2 )
 {
 	int type1, type2;
@@ -3041,12 +2427,6 @@ void Scr_CastWeakerStringPair( VariableValue *value1, VariableValue *value2 )
 	Scr_UnmatchingTypesError(value1, value2);
 }
 
-
-/*
-==============
-Scr_EvalOr
-==============
-*/
 void Scr_EvalOr( VariableValue *value1, VariableValue *value2 )
 {
 	if ( value1->type == VAR_INTEGER && value2->type == VAR_INTEGER )
@@ -3059,12 +2439,6 @@ void Scr_EvalOr( VariableValue *value1, VariableValue *value2 )
 	}
 }
 
-
-/*
-==============
-Scr_EvalExOr
-==============
-*/
 void Scr_EvalExOr( VariableValue *value1, VariableValue *value2 )
 {
 	if ( value1->type == VAR_INTEGER && value2->type == VAR_INTEGER )
@@ -3077,12 +2451,6 @@ void Scr_EvalExOr( VariableValue *value1, VariableValue *value2 )
 	}
 }
 
-
-/*
-==============
-Scr_EvalAnd
-==============
-*/
 void Scr_EvalAnd( VariableValue *value1, VariableValue *value2 )
 {
 	if ( value1->type == VAR_INTEGER && value2->type == VAR_INTEGER )
@@ -3095,11 +2463,6 @@ void Scr_EvalAnd( VariableValue *value1, VariableValue *value2 )
 	}
 }
 
-/*
-==============
-Scr_EvalEquality
-==============
-*/
 void Scr_EvalEquality( VariableValue *value1, VariableValue *value2 )
 {
 	int equal;
@@ -3180,11 +2543,6 @@ unmatched:
 	}
 }
 
-/*
-==============
-Scr_EvalInequality
-==============
-*/
 void Scr_EvalInequality( VariableValue *value1, VariableValue *value2 )
 {
 	Scr_EvalEquality(value1, value2);
@@ -3193,11 +2551,6 @@ void Scr_EvalInequality( VariableValue *value1, VariableValue *value2 )
 	value1->u.intValue = value1->u.intValue == 0;
 }
 
-/*
-==============
-Scr_EvalLess
-==============
-*/
 void Scr_EvalLess(VariableValue *value1, VariableValue *value2)
 {
 	Scr_CastWeakerPair(value1, value2);
@@ -3220,11 +2573,6 @@ void Scr_EvalLess(VariableValue *value1, VariableValue *value2)
 	}
 }
 
-/*
-==============
-Scr_EvalGreaterEqual
-==============
-*/
 void Scr_EvalGreaterEqual( VariableValue *value1, VariableValue *value2 )
 {
 	Scr_EvalLess(value1, value2);
@@ -3233,11 +2581,6 @@ void Scr_EvalGreaterEqual( VariableValue *value1, VariableValue *value2 )
 	value1->u.intValue = value1->u.intValue == 0;
 }
 
-/*
-==============
-Scr_EvalGreater
-==============
-*/
 void Scr_EvalGreater( VariableValue *value1, VariableValue *value2 )
 {
 	Scr_CastWeakerPair(value1, value2);
@@ -3260,11 +2603,6 @@ void Scr_EvalGreater( VariableValue *value1, VariableValue *value2 )
 	}
 }
 
-/*
-==============
-Scr_EvalLessEqual
-==============
-*/
 void Scr_EvalLessEqual( VariableValue *value1, VariableValue *value2 )
 {
 	Scr_EvalGreater(value1, value2);
@@ -3273,11 +2611,6 @@ void Scr_EvalLessEqual( VariableValue *value1, VariableValue *value2 )
 	value1->u.intValue = value1->u.intValue == 0;
 }
 
-/*
-==============
-Scr_EvalShiftLeft
-==============
-*/
 void Scr_EvalShiftLeft( VariableValue *value1, VariableValue *value2 )
 {
 	if ( value1->type == VAR_INTEGER && value2->type == VAR_INTEGER )
@@ -3290,11 +2623,6 @@ void Scr_EvalShiftLeft( VariableValue *value1, VariableValue *value2 )
 	}
 }
 
-/*
-==============
-Scr_EvalShiftRight
-==============
-*/
 void Scr_EvalShiftRight( VariableValue *value1, VariableValue *value2 )
 {
 	if ( value1->type == VAR_INTEGER && value2->type == VAR_INTEGER )
@@ -3307,11 +2635,6 @@ void Scr_EvalShiftRight( VariableValue *value1, VariableValue *value2 )
 	}
 }
 
-/*
-==============
-Scr_EvalPlus
-==============
-*/
 void Scr_EvalPlus( VariableValue *value1, VariableValue *value2 )
 {
 	unsigned int s;
@@ -3339,9 +2662,6 @@ void Scr_EvalPlus( VariableValue *value1, VariableValue *value2 )
 		s1len = SL_GetStringLen(value1->u.stringValue);
 		len = s1len + SL_GetStringLen(value2->u.stringValue) + 1;
 
-		// the target tests the FIRST string's length against the 8192 literal
-		// (signed cmp/jle against 0x2000 on the s1len slot), not the concatenated
-		// length -- reproduced as the binary has it.
 		if ( s1len > 8192 )
 		{
 			SL_RemoveRefToString(value1->u.stringValue);
@@ -3384,11 +2704,6 @@ void Scr_EvalPlus( VariableValue *value1, VariableValue *value2 )
 	}
 }
 
-/*
-==============
-Scr_EvalMinus
-==============
-*/
 void Scr_EvalMinus( VariableValue *value1, VariableValue *value2 )
 {
 	float *tempVector;
@@ -3424,11 +2739,6 @@ void Scr_EvalMinus( VariableValue *value1, VariableValue *value2 )
 	}
 }
 
-/*
-==============
-Scr_EvalMultiply
-==============
-*/
 void Scr_EvalMultiply( VariableValue *value1, VariableValue *value2 )
 {
 	Scr_CastWeakerPair(value1, value2);
@@ -3449,11 +2759,6 @@ void Scr_EvalMultiply( VariableValue *value1, VariableValue *value2 )
 	}
 }
 
-/*
-==============
-Scr_EvalDivide
-==============
-*/
 void Scr_EvalDivide( VariableValue *value1, VariableValue *value2 )
 {
 	Scr_CastWeakerPair(value1, value2);
@@ -3492,11 +2797,6 @@ void Scr_EvalDivide( VariableValue *value1, VariableValue *value2 )
 	}
 }
 
-/*
-==============
-Scr_EvalMod
-==============
-*/
 void Scr_EvalMod( VariableValue *value1, VariableValue *value2 )
 {
 	if ( value1->type == VAR_INTEGER && value2->type == VAR_INTEGER )
@@ -3517,11 +2817,6 @@ void Scr_EvalMod( VariableValue *value1, VariableValue *value2 )
 	}
 }
 
-/*
-==============
-Scr_EvalBinaryOperator
-==============
-*/
 void Scr_EvalBinaryOperator( int op, VariableValue *value1, VariableValue *value2 )
 {
 	switch ( op )
@@ -3592,31 +2887,16 @@ void Scr_EvalBinaryOperator( int op, VariableValue *value1, VariableValue *value
 	}
 }
 
-/*
-==============
-IsObjectFree
-==============
-*/
 bool IsObjectFree( unsigned int id )
 {
 	return ( scrVarGlob.variableList[id].w.status & VAR_STAT_MASK ) == VAR_STAT_FREE;
 }
 
-/*
-==============
-GetObjectType
-==============
-*/
 int GetObjectType( unsigned int id )
 {
 	return scrVarGlob.variableList[id].w.type & VAR_MASK;
 }
 
-/*
-==============
-Scr_FreeEntityNum
-==============
-*/
 void Scr_FreeEntityNum( int entnum, int classnum )
 {
 	unsigned int entArrayId, entnumId, entId;
@@ -3655,11 +2935,6 @@ void Scr_FreeEntityNum( int entnum, int classnum )
 	RemoveArrayVariable(entArrayId, entnum);
 }
 
-/*
-==============
-Scr_FreeEntityList
-==============
-*/
 void Scr_FreeEntityList()
 {
 	unsigned int register entId;
@@ -3684,11 +2959,6 @@ void Scr_FreeEntityList()
 	}
 }
 
-/*
-==============
-Scr_FreeObjects
-==============
-*/
 void Scr_FreeObjects()
 {
 	unsigned int id;
@@ -3711,11 +2981,6 @@ void Scr_FreeObjects()
 	}
 }
 
-/*
-==============
-Scr_SetClassMap
-==============
-*/
 void Scr_SetClassMap( int classnum )
 {
 	assert(!scrClassMap[classnum].entArrayId);
@@ -3725,11 +2990,6 @@ void Scr_SetClassMap( int classnum )
 	scrClassMap[classnum].id = Scr_AllocArray();
 }
 
-/*
-==============
-Scr_RemoveClassMap
-==============
-*/
 void Scr_RemoveClassMap( int classnum )
 {
 	if ( !scrVarPub.bInited )
@@ -3744,11 +3004,6 @@ void Scr_RemoveClassMap( int classnum )
 	scrClassMap[classnum].id = 0;
 }
 
-/*
-==============
-Scr_AddClassField
-==============
-*/
 void Scr_AddClassField( int classnum, const char *name, unsigned int offset )
 {
 	unsigned int fieldId;
@@ -3780,12 +3035,6 @@ void Scr_AddClassField( int classnum, const char *name, unsigned int offset )
 	entryValue->u.u.intValue = (unsigned short)offset;
 }
 
-
-/*
-==============
-Scr_GetOffset
-==============
-*/
 int Scr_GetOffset( unsigned int classnum, const char *name )
 {
 	unsigned int fieldId;
@@ -3797,11 +3046,6 @@ int Scr_GetOffset( unsigned int classnum, const char *name )
 	return fieldId ? scrVarGlob.variableList[fieldId].u.u.entityOffset : -1;
 }
 
-/*
-==============
-FindEntityId
-==============
-*/
 unsigned int FindEntityId( int entnum, int classnum )
 {
 	unsigned int entArrayId, id;
@@ -3827,12 +3071,6 @@ unsigned int FindEntityId( int entnum, int classnum )
 	return entryValue->u.u.pointerValue;
 }
 
-
-/*
-==============
-Scr_GetEntityId
-==============
-*/
 unsigned int Scr_GetEntityId( int entnum, int classnum )
 {
 	unsigned int entArrayId;
@@ -3862,11 +3100,6 @@ unsigned int Scr_GetEntityId( int entnum, int classnum )
 	return result;
 }
 
-/*
-==============
-Scr_EvalArrayIndex
-==============
-*/
 unsigned int Scr_EvalArrayIndex( unsigned int parentId, VariableValue *index )
 {
 	unsigned int stringValue;
@@ -3891,11 +3124,6 @@ unsigned int Scr_EvalArrayIndex( unsigned int parentId, VariableValue *index )
 	return 0;
 }
 
-/*
-==============
-Scr_FindArrayIndex
-==============
-*/
 unsigned int Scr_FindArrayIndex( unsigned int parentId, VariableValue *index )
 {
 	unsigned int id;
@@ -3922,11 +3150,6 @@ unsigned int Scr_FindArrayIndex( unsigned int parentId, VariableValue *index )
 	return 0;
 }
 
-/*
-==============
-Scr_EvalArray
-==============
-*/
 void Scr_EvalArray( VariableValue *value, VariableValue *index )
 {
 	VariableValueInternal *entryValue;
@@ -4031,11 +3254,6 @@ void Scr_EvalArray( VariableValue *value, VariableValue *index )
 	}
 }
 
-/*
-==============
-Scr_EvalArrayRef
-==============
-*/
 unsigned int Scr_EvalArrayRef( unsigned int parentId )
 {
 	VariableValueInternal *parentValue, *entryValue, *entValue;
@@ -4051,7 +3269,6 @@ unsigned int Scr_EvalArrayRef( unsigned int parentId )
 
 		fieldId = FindArrayVariable(scrClassMap[(entValue->w.classnum >> VAR_NAME_BITS)].id, scrVarPub.entFieldName);
 
-		// both arms share the alloc/undefined exits below
 		if ( fieldId )
 		{
 			varValue = GetEntityFieldValue(entValue->w.classnum >> VAR_NAME_BITS, entValue->u.o.u.entnum, scrVarGlob.variableList[fieldId].u.u.entityOffset);
@@ -4136,11 +3353,6 @@ haveArray:
 	return varValue.u.pointerValue;
 }
 
-/*
-==============
-ClearArray
-==============
-*/
 void ClearArray( unsigned int parentId, VariableValue *value )
 {
 	VariableValueInternal *parentValue, *entryValue, *entValue;
@@ -4246,11 +3458,6 @@ notArray:
 	}
 }
 
-/*
-==============
-SetEmptyArray
-==============
-*/
 void SetEmptyArray( unsigned int parentId )
 {
 	VariableValue tempValue;
@@ -4261,11 +3468,6 @@ void SetEmptyArray( unsigned int parentId )
 	SetVariableValue(parentId, &tempValue);
 }
 
-/*
-==============
-Scr_GetEntityIdRef
-==============
-*/
 scr_entref_t Scr_GetEntityIdRef( unsigned int entId )
 {
 	scr_entref_t entref;
@@ -4282,11 +3484,6 @@ scr_entref_t Scr_GetEntityIdRef( unsigned int entId )
 	return entref;
 }
 
-/*
-==============
-CopyEntity
-==============
-*/
 void CopyEntity( unsigned int parentId, unsigned int newParentId )
 {
 	VariableValueInternal *parentValue;
@@ -4344,11 +3541,6 @@ void CopyEntity( unsigned int parentId, unsigned int newParentId )
 	}
 }
 
-/*
-==============
-Scr_CopyEntityNum
-==============
-*/
 void Scr_CopyEntityNum( int fromEntnum, int toEntnum, int classnum )
 {
 	unsigned int fromEntId = FindEntityId( fromEntnum, classnum );
@@ -4365,12 +3557,6 @@ void Scr_CopyEntityNum( int fromEntnum, int toEntnum, int classnum )
 	}
 }
 
-
-/*
-==============
-Scr_GetEntryUsage
-==============
-*/
 float Scr_GetEntryUsage( unsigned int type, VariableUnion u )
 {
 	VariableValueInternal *parentValue;
@@ -4389,22 +3575,11 @@ float Scr_GetEntryUsage( unsigned int type, VariableUnion u )
 	return 0;
 }
 
-
-/*
-==============
-Scr_GetEntryUsage
-==============
-*/
 float Scr_GetEntryUsage( VariableValueInternal *entryValue )
 {
 	return Scr_GetEntryUsage( entryValue->w.type & VAR_MASK, entryValue->u.u ) + 1.0f;
 }
 
-/*
-==============
-Scr_GetEndonUsage
-==============
-*/
 float Scr_GetEndonUsage( unsigned int parentId )
 {
 	VariableValueInternal *parentValue;
@@ -4426,12 +3601,6 @@ float Scr_GetEndonUsage( unsigned int parentId )
 	}
 }
 
-
-/*
-==============
-Scr_GetObjectUsage
-==============
-*/
 float Scr_GetObjectUsage( unsigned int parentId )
 {
 	VariableValueInternal *parentValue;
@@ -4449,11 +3618,6 @@ float Scr_GetObjectUsage( unsigned int parentId )
 	return usage;
 }
 
-/*
-==============
-Scr_GetThreadUsage
-==============
-*/
 float Scr_GetThreadUsage( VariableStackBuffer *stackBuf, float *endonUsage )
 {
 	VariableUnion u;
@@ -4497,11 +3661,6 @@ float Scr_GetThreadUsage( VariableStackBuffer *stackBuf, float *endonUsage )
 	return usage;
 }
 
-/*
-==============
-Scr_FindField
-==============
-*/
 unsigned int Scr_FindField( const char *name, int *type )
 {
 	const char *pos;
@@ -4533,11 +3692,6 @@ unsigned int Scr_FindField( const char *name, int *type )
 	return 0;
 }
 
-/*
-==============
-Scr_AddFieldsForFile
-==============
-*/
 void Scr_AddFieldsForFile( const char *filename )
 {
 	int len;
@@ -4620,7 +3774,6 @@ void Scr_AddFieldsForFile( const char *filename )
 			Com_Error(ERR_DROP, "\x15" "duplicate key '%s' in '%s'", token, filename);
 		}
 
-		//assert(targetPos == TempMalloc( 0 ) - 1);
 		lenPlus3 = len + 3;
 		targetPos = TempMalloc(lenPlus3);
 		strcpy(targetPos, token);
@@ -4639,11 +3792,6 @@ void Scr_AddFieldsForFile( const char *filename )
 	Hunk_ClearTempMemoryHighInternal();
 }
 
-/*
-==============
-Scr_AddFields
-==============
-*/
 void Scr_AddFields( const char *path, const char *extension )
 {
 	int numFiles;
@@ -4676,22 +3824,12 @@ void Scr_AddFields( const char *path, const char *extension )
 	Hunk_ConvertTempToPermLowInternal();
 }
 
-/*
-==============
-Scr_FreeValue
-==============
-*/
 void Scr_FreeValue( unsigned int id )
 {
 	assert(id);
 	RemoveRefToObject(id);
 }
 
-/*
-==============
-Scr_MakeValuePrimitive
-==============
-*/
 int Scr_MakeValuePrimitive( unsigned int parentId )
 {
 	VariableValueInternal *parentValue;
@@ -4743,11 +3881,6 @@ restart:
 	return 1;
 }
 
-/*
-==============
-Scr_AllocGameVariable
-==============
-*/
 void Scr_AllocGameVariable()
 {
 	if ( scrVarPub.gameId )
@@ -4759,11 +3892,6 @@ void Scr_AllocGameVariable()
 	SetEmptyArray(scrVarPub.gameId);
 }
 
-/*
-==============
-Scr_FreeGameVariable
-==============
-*/
 void Scr_FreeGameVariable( int bComplete )
 {
 	VariableValueInternal *entryValue;
@@ -4783,12 +3911,6 @@ void Scr_FreeGameVariable( int bComplete )
 	Scr_MakeValuePrimitive(entryValue->u.u.pointerValue);
 }
 
-
-/*
-==============
-Scr_GetChecksum
-==============
-*/
 void Scr_GetChecksum( int *checksum )
 {
 	checksum[0] = scrVarPub.checksum;
@@ -4796,11 +3918,6 @@ void Scr_GetChecksum( int *checksum )
 	checksum[2] = scrVarPub.endScriptBuffer - scrVarPub.programBuffer;
 }
 
-/*
-==============
-Scr_GetClassnumForCharId
-==============
-*/
 int Scr_GetClassnumForCharId( char charId )
 {
 	for ( int i = 0; i < CLASS_NUM_COUNT; i++ )
@@ -4814,23 +3931,11 @@ int Scr_GetClassnumForCharId( char charId )
 	return -1;
 }
 
-
-/*
-==============
-Scr_InitStringSet
-==============
-*/
 unsigned int Scr_InitStringSet()
 {
 	return Scr_AllocArray();
 }
 
-
-/*
-==============
-Scr_AddStringSet
-==============
-*/
 int Scr_AddStringSet( unsigned int setId, const char *string )
 {
 	unsigned int name;
@@ -4858,16 +3963,10 @@ int Scr_AddStringSet( unsigned int setId, const char *string )
 	return result;
 }
 
-
-/*
-==============
-Scr_ShutdownStringSet
-==============
-*/
 void Scr_ShutdownStringSet( unsigned int setId )
 {
 	RemoveRefToObject( setId );
 }
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static char unusedStorage[262304];

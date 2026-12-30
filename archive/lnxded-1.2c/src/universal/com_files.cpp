@@ -39,10 +39,9 @@ const char *fs_serverReferencedIwdNames[MAX_IWDFILES];
 
 char lastValidBase[MAX_OSPATH];
 char lastValidGame[MAX_OSPATH];
-// unreferenced 1.2 .bss object at 0x84a7640 (<= 0x20 bytes); name, type and size unknown
+// original name unknown
 int fs_unknown_84a7640;
 
-// 1.2 prefers the localized default config
 #define DEFAULT_LOCALIZE_CONFIG "default_localize_mp.cfg"
 
 void SEH_Init_StringEd();
@@ -107,11 +106,6 @@ qboolean FS_UseSearchPath(const searchpath_t *pSearch)
 	return qfalse;
 }
 
-/*
-==============
-FS_LanguageHasAssets
-==============
-*/
 bool FS_LanguageHasAssets( int language )
 {
 	searchpath_t *search;
@@ -374,12 +368,6 @@ void FS_Remove( const char *osPath )
 	remove(osPath);
 }
 
-
-/*
-==============
-FS_FileExists
-==============
-*/
 qboolean FS_FileExists( const char *file )
 {
 	FILE *f;
@@ -611,12 +599,6 @@ int FS_FilenameCompare(const char *s1, const char *s2)
 	return 0;       // strings are equal
 }
 
-
-/*
-==============
-FS_FileCompare
-==============
-*/
 qboolean FS_FileCompare( const char *filename1, const char *filename2 )
 {
 	FILE *f1;
@@ -752,7 +734,6 @@ static bool FS_IsPathSepChar(char c)
 	return c == '/' || c == '\\';
 }
 
-// size is unused
 static bool FS_SanitizeFilename(const char *filename, char *sanitizedName, int size)
 {
 	int srcIndex;
@@ -857,7 +838,6 @@ static int FS_FOpenFileRead_Internal(const char *filename, int *file, qboolean u
 				continue;
 			}
 
-			// look through all the iwd file elements
 			if (i->iwd)
 			{
 				hash = FS_HashFileName(src, i->iwd->hashSize);
@@ -873,7 +853,6 @@ static int FS_FOpenFileRead_Internal(const char *filename, int *file, qboolean u
 				{
 					if (!FS_FilenameCompare(iwdFile->name, src))
 					{
-						// found it!
 						return 1;
 					}
 
@@ -924,7 +903,6 @@ static int FS_FOpenFileRead_Internal(const char *filename, int *file, qboolean u
 			continue;
 		}
 
-		// look through all the iwd file elements
 		iwd = i->iwd;
 		if (iwd)
 		{
@@ -940,7 +918,6 @@ static int FS_FOpenFileRead_Internal(const char *filename, int *file, qboolean u
 			{
 				if (!FS_FilenameCompare(iwdFile->name, src))
 				{
-					// found it!
 					if (!i->localized && !FS_IwdIsPure(iwd))
 					{
 						impureIwd = iwd;
@@ -1134,12 +1111,6 @@ int FS_TouchFile( const char *filename )
 	return 1;
 }
 
-
-/*
-==============
-FS_FindOSPathDir
-==============
-*/
 const char *FS_FindOSPathDir( const char *qpath )
 {
 	searchpath_t *search;
@@ -1183,12 +1154,6 @@ static int FS_Delete(const char *filename)
 	return 0;
 }
 
-
-/*
-==============
-FS_SetWritable
-==============
-*/
 bool FS_SetWritable( const char *filename, int writable )
 {
 	char ospath[MAX_OSPATH];
@@ -1533,12 +1498,6 @@ int FS_WriteFile(const char* filename, const void* buffer, int size)
 	return 0;
 }
 
-
-/*
-==============
-FS_GetFileOsPath
-==============
-*/
 int FS_GetFileOsPath( const char *qpath, char *ospath )
 {
 	char sanitizedName[MAX_OSPATH];
@@ -1567,12 +1526,6 @@ int FS_GetFileOsPath( const char *qpath, char *ospath )
 	return -1;
 }
 
-
-/*
-==============
-FS_OpenFileForWrite
-==============
-*/
 int FS_OpenFileForWrite( const char *filename )
 {
 	return 0;
@@ -1643,7 +1596,6 @@ static iwd_t *FS_LoadZipFile( char *zipfile, const char *basename )
 	Q_strncpyz( iwd->iwdFilename, zipfile, sizeof( iwd->iwdFilename ) );
 	Q_strncpyz( iwd->iwdBasename, basename, sizeof( iwd->iwdBasename ) );
 
-	// strip .iwd if needed
 	if ( strlen( iwd->iwdBasename ) > 4 && !Q_stricmp( iwd->iwdBasename + strlen( iwd->iwdBasename ) - 4, ".iwd" ) )
 	{
 		iwd->iwdBasename[strlen( iwd->iwdBasename ) - 4] = 0;
@@ -1671,7 +1623,6 @@ static iwd_t *FS_LoadZipFile( char *zipfile, const char *basename )
 		namePtr += strlen( filename_inzip ) + 1;
 		// store the file position in the zip
 		unzGetCurrentFileInfoPosition( uf, &buildBuffer[i].pos );
-		//
 		buildBuffer[i].next = iwd->hashTable[hash];
 		iwd->hashTable[hash] = &buildBuffer[i];
 		unzGoToNextFile( uf );
@@ -1715,7 +1666,6 @@ static int FS_ReturnPath( const char *zname, char *zpath, int *depth )
 	return len;
 }
 
-// allocType is unused
 static int FS_AddFileToList( char *name, char *list[MAX_FOUND_FILES], int nfiles, int allocType )
 {
 	int i;
@@ -1820,7 +1770,6 @@ char **FS_ListFilteredFiles(searchpath_t *searchPath, const char *path, const ch
 
 					// check for directory match
 					name = buildBuffer[i].name;
-					//
 					if ( filter )
 					{
 						// case insensitive
@@ -1869,7 +1818,7 @@ char **FS_ListFilteredFiles(searchpath_t *searchPath, const char *path, const ch
 						temp = pathLength;
 						if ( pathLength )
 						{
-							temp++;     // include the '/'
+							temp++;
 						}
 
 						if ( isDirSearch )
@@ -1928,23 +1877,11 @@ char** FS_ListFiles(const char* path, const char* extension, FsListBehavior beha
 	return FS_ListFilteredFiles(fs_searchpaths, path, extension, 0, behavior, numfiles, allocType);
 }
 
-
-/*
-==============
-FS_ListFilesOfDirType
-==============
-*/
 char **FS_ListFilesOfDirType( const char *path, const char *extension, FsListBehavior behavior, int *numfiles, int dirTypes, int flags )
 {
 	return FS_ListFilteredFilesOfDirType(path, extension, NULL, behavior, numfiles, dirTypes, flags);
 }
 
-
-/*
-==============
-FS_IsBaseGameDirOfType
-==============
-*/
 bool FS_IsBaseGameDirOfType( const char *dir, int dirTypes )
 {
 	if ( dirTypes == 0x3f )
@@ -1964,12 +1901,6 @@ bool FS_IsBaseGameDirOfType( const char *dir, int dirTypes )
 	return false;
 }
 
-
-/*
-==============
-FS_ListFilteredFilesOfDirType
-==============
-*/
 char **FS_ListFilteredFilesOfDirType( const char *path, const char *extension, const char *filter, FsListBehavior behavior, int *numfiles, int dirTypes, int flags )
 {
 	char **fileList;
@@ -2023,7 +1954,6 @@ char **FS_ListFilteredFilesOfDirType( const char *path, const char *extension, c
 	return fileList;
 }
 
-// second argument is the same memory-tag id threaded through FS_ListFiles; unused here
 void FS_FreeFileList( char **list, int allocType )
 {
 	int i;
@@ -2452,7 +2382,6 @@ static void FS_AddGameDirectoryInternal(const char *path, const char *dir, int b
 
 	if (bLanguageDirectory)
 	{
-		// find all iwd files in this directory
 		FS_BuildOSPath(path, szGameFolder, "", ospath);
 		ospath[strlen(ospath) - 1] = 0; // strip the trailing slash
 		if (!Sys_DirectoryHasContents(ospath))
@@ -2545,7 +2474,6 @@ void FS_ShutdownServerReferencedIwds()
 	fs_numServerReferencedIwds = 0;
 }
 
-// closemfp is unused
 void SEH_Shutdown_StringEd();
 
 void FS_Shutdown( int closemfp )
@@ -2677,7 +2605,6 @@ void FS_ClearIwdReferences()
 
 	for ( search = fs_searchpaths; search; search = search->next )
 	{
-		// is the element a iwd file and has it been referenced?
 		if ( search->iwd )
 		{
 			search->iwd->referenced = 0;
@@ -2766,12 +2693,6 @@ void FS_Restart(int checksumFeed)
 	I_strncpyz(lastValidGame, fs_gameDirVar->current.string, sizeof(lastValidGame));
 }
 
-
-/*
-==============
-FS_ConditionalRestart
-==============
-*/
 int FS_ConditionalRestart( int checksumFeed )
 {
 	if ( com_sv_running->current.boolean )
@@ -2794,7 +2715,6 @@ int FS_ConditionalRestart( int checksumFeed )
 
 int FS_FOpenFileByMode( const char *qpath, fileHandle_t *f, fsMode_t mode )
 {
-	// sentinel for an unhandled mode
 	int r = 6969;
 	qboolean sync;
 
@@ -2844,12 +2764,6 @@ int FS_FOpenFileByMode( const char *qpath, fileHandle_t *f, fsMode_t mode )
 	return r;
 }
 
-
-/*
-==============
-FS_FTell
-==============
-*/
 int FS_FTell( int f )
 {
 	int pos;
@@ -2867,12 +2781,6 @@ void FS_Flush(fileHandle_t f)
 	fflush(FS_FileForHandle(f));
 }
 
-
-/*
-==============
-GetBspExtension
-==============
-*/
 const char *GetBspExtension()
 {
 	const char *string = Dvar_GetString("gfx_driver");

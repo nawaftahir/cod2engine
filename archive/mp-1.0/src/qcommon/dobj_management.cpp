@@ -2,14 +2,11 @@
 
 #define DOBJ_HANDLE_MAX (2 << 10)
 
-// unreferenced; fills retail 0xafe580..0xafe600 after objAlloced
 char objBufPad[0x80];
 static ALIGNED(128) DObj objBuf[DOBJ_HANDLE_MAX];
 static ALIGNED(128) bool objAlloced[DOBJ_HANDLE_MAX];
 static int objFreeCount;
 
-// the maps are entity-indexed, not handle-indexed: the client side carries the
-// extra per-client view slots, the server side is one entry per gentity
 static ALIGNED(128) short clientObjMap[MAX_GENTITIES + 2 * MAX_CLIENTS];
 static ALIGNED(128) short serverObjMap[MAX_GENTITIES];
 
@@ -26,11 +23,6 @@ void Com_SafeServerDObjFree( int handle );
 void Com_ShutdownDObj(void);
 void Com_AbortDObj();
 
-/*
-==================
-Com_SafeClientDObjFree
-==================
-*/
 DObj* Com_GetClientDObj( int handle, int localClientNum )
 {
 	handle += 1152 * localClientNum;
@@ -41,11 +33,6 @@ DObj* Com_GetClientDObj( int handle, int localClientNum )
 		return NULL;
 }
 
-/*
-==================
-Com_GetServerDObj
-==================
-*/
 DObj* Com_GetServerDObj( int handle )
 {
 	assert((unsigned)handle < ARRAY_COUNT(serverObjMap));
@@ -111,11 +98,6 @@ void Com_ClientDObjClearAllSkel()
 	}
 }
 
-/*
-==================
-Com_ServerDObjCreate
-==================
-*/
 void Com_ServerDObjCreate( DObjModel_s *dobjModels, unsigned short numModels, XAnimTree_s *tree, int handle )
 {
 	int index;
@@ -160,11 +142,7 @@ void Com_SafeClientDObjFree( int handle )
 
 	DObjFree(&objBuf[index]);
 }
-/*
-==================
-Com_SafeServerDObjFree
-==================
-*/
+
 void Com_SafeServerDObjFree( int handle )
 {
 	int index;
@@ -186,11 +164,6 @@ void Com_SafeServerDObjFree( int handle )
 	DObjFree(&objBuf[index]);
 }
 
-/*
-==================
-Com_ShutdownDObj
-==================
-*/
 void Com_InitDObj()
 {
 	Com_Memset(objAlloced, 0, sizeof(objAlloced));
@@ -211,11 +184,6 @@ void Com_ShutdownDObj(void)
 	g_bDObjInited = qfalse;
 }
 
-/*
-==================
-Com_AbortDObj
-==================
-*/
 void Com_AbortDObj()
 {
 	g_bDObjInited = qfalse;

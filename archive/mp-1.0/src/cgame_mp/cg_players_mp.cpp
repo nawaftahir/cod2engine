@@ -65,7 +65,7 @@ void CG_Corpse(centity_t *cent);
 
 void CG_Player(centity_t *cent);
 
-// retail 0x4d5690, unreferenced; name unknown
+// original name unknown
 void CG_SetByte4_4d5690(unsigned char *out, unsigned char r, unsigned char g, unsigned char b, unsigned char a)
 {
     out[0] = r;
@@ -198,7 +198,6 @@ void CG_PlayerSprites(centity_t *cent)
     CG_PlayerFloatSprite(cent, material, ((((const dvar_t *)cg_voiceIconSize))->current.value), height, 0);
 }
 
-// ease an anim toward a goal weight over one frame
 #define CG_TURRET_GOAL_WEIGHT(anim, weight) do { \
     float rate = (float)fabs(XAnimGetWeight(pAnimTree, (anim)) - (weight)) * (1000.0f / (float)cg->frametime); \
     XAnimSetGoalWeight(pAnimTree, (anim), (weight), rate > 0.0f ? 1.0f / rate : 0.0f, 1.0f, 0, 0, 0); \

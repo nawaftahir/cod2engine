@@ -13,7 +13,6 @@ typedef struct
 int			cmd_wait;
 cmd_t		s_cmdText;
 cmd_t		&cmd_text = s_cmdText;
-// each command buffer sits on a 128-byte boundary
 byte		cmd_text_buf[MAX_CMD_BUFFER] __attribute__((aligned(128)));
 
 typedef struct cmd_function_s
@@ -38,7 +37,7 @@ void Cmd_TokenizeString( const char *text_in );
 void Cmd_ExecuteString( const char *text );
 void PbSvAddEvent( int event, int clientIndex, int dataLen, char *data );
 
-// unreferenced; original name unknown
+// original name unknown
 void Cmd_EmptyStub( void )
 {
 }
@@ -165,12 +164,6 @@ void Cbuf_ExecuteText( int exec_when, const char *text )
 	}
 }
 
-
-/*
-============
-Cbuf_ExecuteInternal
-============
-*/
 void Cbuf_ExecuteInternal( void )
 {
 	int i;
@@ -242,11 +235,6 @@ void Cbuf_Execute( void )
 	Cbuf_ExecuteInternal();
 }
 
-/*
-===============
-Cmd_Exec_f
-===============
-*/
 bool Cmd_ExecFromDisk( const char *filename )
 {
 	char *text;
@@ -263,6 +251,11 @@ bool Cmd_ExecFromDisk( const char *filename )
 	return true;
 }
 
+/*
+===============
+Cmd_Exec_f
+===============
+*/
 void Cmd_Exec_f( void )
 {
 	char filename[MAX_QPATH];
@@ -347,9 +340,6 @@ int Cmd_Argc( void )
 	return cmd_argc;
 }
 
-
-// the server command context: same token table, separate entry points
-
 int SV_Cmd_Argc( void )
 {
 	return cmd_argc;
@@ -423,26 +413,11 @@ char *Cmd_Args( int start )
 	return cmd_args;
 }
 
-
-/*
-============
-Cmd_ArgsBuffer
-============
-*/
 void Cmd_ArgsBuffer( char *buffer, int bufferLength )
 {
 	I_strncpyz( buffer, Cmd_Args( 1 ), bufferLength );
 }
 
-/*
-============
-Cmd_TokenizeString
-Parses the given string into command line tokens.
-The text is copied to a seperate buffer and 0 characters
-are inserted in the apropriate place, The argv array
-will point into this temporary buffer.
-============
-*/
 int Cmd_TokenizeStringInternal( const char *text_in, int max_tokens, char **argv, char *textOut )
 {
 	const char *str;
@@ -595,6 +570,15 @@ void SV_Cmd_TokenizeStringWithLimit( const char *text_in, int max_tokens )
 	cmd_argc = Cmd_TokenizeStringInternal(text_in, max_tokens, cmd_argv, cmd_tokenized);
 }
 
+/*
+============
+Cmd_TokenizeString
+Parses the given string into command line tokens.
+The text is copied to a seperate buffer and 0 characters
+are inserted in the apropriate place, The argv array
+will point into this temporary buffer.
+============
+*/
 void Cmd_TokenizeString( const char *text_in )
 {
 	Cmd_TokenizeString2(text_in, 0);
@@ -606,11 +590,6 @@ void SV_Cmd_TokenizeString( const char *text_in )
 	SV_Cmd_TokenizeStringWithLimit(text_in, 0);
 }
 
-/*
-==============
-Cmd_FindCommand
-==============
-*/
 cmd_function_t* Cmd_FindCommand( const char *cmdName )
 {
 	cmd_function_t *cmd;
@@ -679,11 +658,6 @@ void Cmd_RemoveCommand(const char *cmd_name)
 	}
 }
 
-/*
-==============
-Cmd_SetAutoComplete
-==============
-*/
 void Cmd_SetAutoComplete( const char *cmdName, const char *dir, const char *ext )
 {
 	cmd_function_t* cmd;
@@ -693,11 +667,6 @@ void Cmd_SetAutoComplete( const char *cmdName, const char *dir, const char *ext 
 	cmd->autoCompleteExt = ext;
 }
 
-/*
-==============
-Cmd_Shutdown
-==============
-*/
 void Cmd_Shutdown()
 {
 	cmd_function_t *func;
@@ -711,11 +680,6 @@ void Cmd_Shutdown()
 	}
 }
 
-/*
-============
-Cmd_ForEach
-============
-*/
 void Cmd_ForEach( void(*callback)(const char *s) )
 {
 	cmd_function_t	*cmd;
@@ -726,12 +690,6 @@ void Cmd_ForEach( void(*callback)(const char *s) )
 	}
 }
 
-
-/*
-============
-Cmd_GetAutoCompleteFileList
-============
-*/
 const char **Cmd_GetAutoCompleteFileList( const char *cmdName, int *fileCount, int allocTrackType )
 {
 	cmd_function_t *cmd;
@@ -790,7 +748,6 @@ void Cmd_ExecuteString( const char *text )
 		}
 	}
 
-	// PunkBuster: pb_sv_* goes to the PB server, other pb_ commands are dropped
 	if ( !I_strnicmp( text, "pb_", 3 ) )
 	{
 		if ( !I_strnicmp( text + 3, "sv_", 3 ) )
@@ -800,7 +757,6 @@ void Cmd_ExecuteString( const char *text )
 		return;
 	}
 
-	// check dvars
 	if ( Dvar_Command() )
 	{
 		return;

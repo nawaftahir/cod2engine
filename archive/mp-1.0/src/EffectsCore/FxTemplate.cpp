@@ -53,14 +53,13 @@ struct FxChannel
 	FxRange scaleRange;
 };
 
-// Pre-curve channel description kept for old effect files.
 struct FxChannelBackwardCompatible
 {
 	FxRange start[3];
 	FxRange end[3];
 	FxRange parm;
 	int flags;
-	// Set once any key of the channel was parsed; original name unknown.
+	// original name unknown
 	bool used;
 };
 
@@ -399,7 +398,6 @@ static const FxFlagEntry fxSpawnFlags[13] =
 	{ "absoluteAccel", { FX_ABSOLUTE_VEL2, 0 } }
 };
 
-// Renderer exports; only the slot used here (client re 0x60f080).
 struct refexport_t
 {
 	void *unused0[4];
@@ -450,7 +448,7 @@ void PrimitiveTemplate::Init()
 	spawnFrustumCullRadius = 0.0f;
 }
 
-// Original name unknown.
+// original name unknown
 template<class T> inline void Swap( T &a, T &b )
 {
 	T temp;
@@ -469,7 +467,7 @@ void PrimitiveTemplate::Shutdown()
 	mPlayFxHandles.Shutdown();
 }
 
-// Original name unknown.
+// original name unknown
 void PrimitiveTemplate::InitBackCompatibleParameters( BackCompatibleParameters *bcp )
 {
 	int channelId;
@@ -487,7 +485,7 @@ void PrimitiveTemplate::InitBackCompatibleParameters( BackCompatibleParameters *
 	}
 }
 
-// Original name unknown.
+// original name unknown
 void PrimitiveTemplate::MigrateBackCompatibleParameters( BackCompatibleParameters *bcp )
 {
 	bool forceUnitScale;
@@ -753,7 +751,7 @@ bool PrimitiveTemplate::ParseRotation( const char *val )
 	return false;
 }
 
-// Original name unknown.
+// original name unknown
 float PrimitiveTemplate::GetBackCompatibleRange( float min, float max )
 {
 	float range;
@@ -795,7 +793,7 @@ void PrimitiveTemplate::CreateBackCompatibleRotationDeltaCurve( float initialVal
 	Vector2Set( &mFxChannels[channelId].scaleRange.min, graphScale, graphScale );
 }
 
-// Original name unknown.
+// original name unknown
 void PrimitiveTemplate::CreateBackCompatibleVelocityCurve( float initialValue, float keyScale, int channelId, float graphScale )
 {
 	const int keyCount = 2;
@@ -812,7 +810,7 @@ void PrimitiveTemplate::CreateBackCompatibleVelocityCurve( float initialValue, f
 	Vector2Set( &mFxChannels[channelId].scaleRange.min, graphScale, graphScale );
 }
 
-// Original name unknown.
+// original name unknown
 void PrimitiveTemplate::CreateBackCompatibleAccelerationCurve( float initialValue, float keyScale, float lifetime, int channelId, float graphScale )
 {
 	const int keyCount = 2;
@@ -920,7 +918,7 @@ bool PrimitiveTemplate::ParseVelocity( const char *val )
 	return false;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseFlag( const char *flag, const FxFlagEntry *flagEntries, int flagEntryCount )
 {
 	int i;
@@ -975,13 +973,13 @@ bool PrimitiveTemplate::ParseFlags( const char *line, const FxFlagEntry *flagEnt
 	return ok;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseAttributeFlags( const char *val )
 {
 	return ParseFlags(val, fxAttributeFlags, ARRAY_COUNT(fxAttributeFlags));
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseSpawnFlags( const char *val )
 {
 	return ParseFlags(val, fxSpawnFlags, ARRAY_COUNT(fxSpawnFlags));
@@ -1134,7 +1132,7 @@ bool PrimitiveTemplate::ParseSpawnFrustumCullRadius( const char *val )
 	return true;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseBackCompatibleStart3( BackCompatibleParameters *bcp, const char *val, FxChannelId channelId )
 {
 	vec3_t min;
@@ -1151,7 +1149,7 @@ bool PrimitiveTemplate::ParseBackCompatibleStart3( BackCompatibleParameters *bcp
 	return false;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseBackCompatibleEnd3( BackCompatibleParameters *bcp, const char *val, FxChannelId channelId )
 {
 	vec3_t min;
@@ -1168,7 +1166,7 @@ bool PrimitiveTemplate::ParseBackCompatibleEnd3( BackCompatibleParameters *bcp, 
 	return false;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseBackCompatibleStart( BackCompatibleParameters *bcp, const char *val, FxChannelId channelId )
 {
 	float min;
@@ -1185,7 +1183,7 @@ bool PrimitiveTemplate::ParseBackCompatibleStart( BackCompatibleParameters *bcp,
 	return false;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseBackCompatibleEnd( BackCompatibleParameters *bcp, const char *val, FxChannelId channelId )
 {
 	float min;
@@ -1202,7 +1200,7 @@ bool PrimitiveTemplate::ParseBackCompatibleEnd( BackCompatibleParameters *bcp, c
 	return false;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseBackCompatibleParm( BackCompatibleParameters *bcp, const char *val, FxChannelId channelId )
 {
 	float min;
@@ -1217,7 +1215,7 @@ bool PrimitiveTemplate::ParseBackCompatibleParm( BackCompatibleParameters *bcp, 
 	return false;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseBackCompatibleFlags( BackCompatibleParameters *bcp, const char *val, FxChannelId channelId )
 {
 	int flags;
@@ -1543,7 +1541,7 @@ void PrimitiveTemplate::ParseChannelCurve( GPValue *pairs, FxChannelId channel )
 	Hunk_FreeTempMemory(keys);
 }
 
-// Original name unknown.
+// original name unknown
 void PrimitiveTemplate::ParseChannelScale( const char *val, FxChannelId channel )
 {
 	float min;
@@ -1604,7 +1602,7 @@ bool PrimitiveTemplate::ParseChannel( BackCompatibleParameters *bcp, GPGroup *gr
 	return true;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseMaterialImpact( const char *val )
 {
 	I_strncpyz(mMaterialImpact, val, sizeof(mMaterialImpact));
@@ -2029,8 +2027,7 @@ XModel *FX_ModelRegister( const char *name )
 	return model;
 }
 
-// Never called; original name unknown.
-// retail returns int (mov eax,1)
+// original name unknown
 int FX_PrimTypeIsEmitter( PrimType type )
 {
 	switch ( type )
@@ -2048,7 +2045,7 @@ int FX_PrimTypeIsEmitter( PrimType type )
 	}
 }
 
-// retail 0x49b650, unreferenced; name unknown (ret 8 = stdcall like FxRange_GetValPct)
+// original name unknown
 void __stdcall FxRange_Set_49b650( FxRange *range, float min, float max )
 {
 	range->min = min;

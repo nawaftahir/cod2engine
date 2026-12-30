@@ -23,12 +23,6 @@ extern int CL_ClearStaticDownload(void);
 
 int cl_connectedToPureServer;
 
-/* svc_strings: server-command name table. Migrated from the ILP32 data blob
- * (build/native_gen/data32.c) to a typed C definition so it re-lays-out per
- * target -- 256 char* is 1024 B on x86 (byte-identical to the old blob) and
- * 2048 B on x64. The 8 live entries point at the reconstructed string literals
- * in common.c; entries [8..255] are NULL. (x64 port Stage 2 pilot; cf. the
- * noticeErrors / holdrand typed-data migrations.) */
 static char *svc_strings[256] = {
     "svc_nop",
     "svc_gamestate",
@@ -38,7 +32,6 @@ static char *svc_strings[256] = {
     "svc_download",
     "svc_snapshot",
     "svc_EOF",
-    /* [8 .. 255] implicitly NULL */
 };
 
 extern clientActive_t clients[1];
@@ -84,7 +77,6 @@ extern void Com_Error(errorParm_t level, const char *fmt, ...);
 extern void Com_Printf(const char *fmt, ...);
 extern void Com_DPrintf(const char *fmt, ...);
 
-// retail 0x411b50, unreferenced; Q3 name
 void SHOWNET(msg_t *msg, const char *s)
 {
     if (cl_shownet->current.integer >= 2)
@@ -129,7 +121,6 @@ static void CL_DeltaEntity(msg_t *msg, clSnapshot_t *frame, int newnum, entitySt
     if (unchanged) {
         *state = *old;
     } else if (MSG_ReadDeltaEntity(msg, old, state, newnum)) {
-        // entity was removed
         return;
     }
 
@@ -361,7 +352,6 @@ void CL_ParseSnapshot(msg_t *msg)
     }
     newSnap->snapFlags = MSG_ReadByte(msg);
 
-    // an uncompressed frame is always valid
     if (newSnap->deltaNum <= 0) {
         newSnap->valid = 1;
         old = NULL;

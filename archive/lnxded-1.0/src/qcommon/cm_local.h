@@ -10,7 +10,7 @@
 // to allow boxes to be treated as brush models, we allocate
 // some extra indexes along with those needed by the map
 #define BOX_BRUSHES         1
-#define BOX_LEAF_BRUSHES    2   // ydnar
+#define BOX_LEAF_BRUSHES    2
 
 #define RADIUS_EPSILON 1.0f
 #define TRACE_EPSILON 0.001f
@@ -297,7 +297,6 @@ typedef struct clipMap_s
 
 struct dheader_t;
 
-// separate global, cleared together with the bsp base pointer that follows it
 typedef struct
 {
 	int planeCount;

@@ -1,5 +1,3 @@
-// 1.2 restores the ET-derived www-download path (downloadURL, wwwOk, downloadingWWW,
-// clientDownloadingWWW, wwwFallback) that the 1.0 Linux dedicated server dropped.
 #include "../qcommon/qcommon.h"
 #include "../qcommon/netchan.h"
 
@@ -16,8 +14,6 @@ typedef struct
 
 void SV_ExecuteClientCommand( client_t *cl, const char *s, qboolean clientOK );
 
-// 1.0 reads the reliable command into msg's own scratch buffer; the
-// caller-buffer MSG_ReadString form came later.
 extern char *MSG_ReadCommandString( msg_t *msg );
 
 char *PbAuthClient( char *fromAddr, int cl_pb, char *cl_guid );
@@ -27,11 +23,6 @@ void SV_CloseDownload( client_t *cl );
 void SV_WriteDownloadToClient( client_t *cl, msg_t *msg );
 void SV_UserinfoChanged( client_t *cl );
 
-/*
-=================
-SV_UpdateLastTimeMasterServerCommunicated
-=================
-*/
 void SV_UpdateLastTimeMasterServerCommunicated( netadr_t from )
 {
 	if ( !NET_CompareBaseAdr( from, *SV_MasterAddress() ) )
@@ -42,11 +33,6 @@ void SV_UpdateLastTimeMasterServerCommunicated( netadr_t from )
 	svs.sv_lastTimeMasterServerCommunicated = svs.time;
 }
 
-/*
-=================
-SV_AuthorizeRequest
-=================
-*/
 void SV_AuthorizeRequest( netadr_t from, int challenge, const char *PBguid )
 {
 	dvar_t *fs_game;
@@ -186,11 +172,6 @@ void SV_GetChallenge( netadr_t from )
 	SV_AuthorizeRequest(from, svs.challenges[i].challenge, guid);
 }
 
-/*
-=================
-SV_IsTempBannedGuid
-=================
-*/
 qboolean SV_IsTempBannedGuid( int guid )
 {
 	unsigned int banSlot;
@@ -214,11 +195,6 @@ qboolean SV_IsTempBannedGuid( int guid )
 	return qfalse;
 }
 
-/*
-=================
-SV_IsBannedGuid
-=================
-*/
 qboolean SV_IsBannedGuid( int guid )
 {
 	char *file;
@@ -259,11 +235,6 @@ qboolean SV_IsBannedGuid( int guid )
 	return banned;
 }
 
-/*
-=================
-SV_FindFreeTempBanSlot
-=================
-*/
 unsigned int SV_FindFreeTempBanSlot()
 {
 	unsigned int banSlot;
@@ -283,11 +254,6 @@ unsigned int SV_FindFreeTempBanSlot()
 	return oldestSlot;
 }
 
-/*
-=================
-SV_BanGuidBriefly
-=================
-*/
 void SV_BanGuidBriefly( int guid )
 {
 	unsigned int slot;
@@ -298,11 +264,6 @@ void SV_BanGuidBriefly( int guid )
 	svs.tempBans[slot].banTime = svs.time;
 }
 
-/*
-=================
-SV_BanClient
-=================
-*/
 void SV_BanClient( client_t *cl )
 {
 	int file;
@@ -341,11 +302,6 @@ void SV_BanClient( client_t *cl )
 	cl->lastPacketTime = svs.time;
 }
 
-/*
-=================
-SV_UnbanClient
-=================
-*/
 void SV_UnbanClient( const char *name )
 {
 	char cleanName[64];
@@ -505,7 +461,6 @@ void SV_AuthorizeIpPacket( netadr_t from )
 		return;
 	}
 
-	// authorization denied
 	if ( !Q_stricmp( s, "deny" ) )
 	{
 		if ( !r || !r[0] )
@@ -557,11 +512,6 @@ done:
 	memset( &svs.challenges[i], 0, sizeof( svs.challenges[i] ) );
 }
 
-/*
-==================
-SV_FreeClient
-==================
-*/
 void SV_FreeClient( client_t *cl )
 {
 	assert(cl->state > CS_ZOMBIE);
@@ -579,11 +529,6 @@ void SV_FreeClient( client_t *cl )
 	SV_FreeClientScriptId(cl);
 }
 
-/*
-==================
-SV_FreeClients
-==================
-*/
 void SV_FreeClients()
 {
 	int i;
@@ -748,8 +693,7 @@ void SV_DirectConnect( netadr_t from )
 
 			if ( cl->state > CS_ZOMBIE )
 			{
-				// HYPOTHESIS form: retail has a dead guid test (cmp; jne next insn). Only a body
-				// that reload deletes keeps it at -O0; the original statement is unknown.
+				// original statement unknown
 				register int regA, regB;
 
 				if ( !guid )
@@ -893,12 +837,6 @@ gotnewcl:
 	}
 }
 
-/*
-==================
-SV_FreeClientScriptPers
-Free client .pers array
-==================
-*/
 void SV_FreeClientScriptPers()
 {
 	int i;
@@ -960,7 +898,6 @@ void SV_DropClient( client_t *drop, const char *reason )
 		}
 	}
 
-	// PunkBuster kick reasons are plain text, not StringEd references
 	isStringEd = SEH_StringEd_GetString(reason) != NULL;
 
 	// tell everyone why they got dropped
@@ -1000,11 +937,6 @@ void SV_DropClient( client_t *drop, const char *reason )
 	}
 }
 
-/*
-=================
-SV_DelayDropClient
-=================
-*/
 void SV_DelayDropClient( client_t *drop, const char *reason )
 {
 	assert(drop);
@@ -1018,13 +950,12 @@ void SV_DelayDropClient( client_t *drop, const char *reason )
 
 	if ( drop->dropReason )
 	{
-		return; // keep the first reason
+		return;
 	}
 
 	drop->dropReason = reason;
 }
 
-// Name and signature from the CoD2 Mac 1.3 symbols.
 void PB_DropClient( int clientNum, char *reason )
 {
 	SV_DropClient( svs.clients + clientNum, reason );
@@ -1345,11 +1276,6 @@ static void SV_WWWDownload_f( client_t *cl )
 	SV_DropClient(cl, "PC_PATCH_1_1_UNEXPECTEDDOWLOADMESSAGE");
 }
 
-/*
-=================
-SV_WWWRedirectClient
-=================
-*/
 qboolean SV_WWWRedirectClient( client_t *cl, msg_t *msg )
 {
 	fileHandle_t handle;
@@ -1360,14 +1286,14 @@ qboolean SV_WWWRedirectClient( client_t *cl, msg_t *msg )
 
 	if ( downloadSize )
 	{
-		FS_FCloseFile(handle); // only the size is needed
+		FS_FCloseFile(handle);
 
 		I_strncpyz(cl->downloadURL, va("%s/%s", sv_wwwBaseURL->current.string, cl->downloadName), sizeof(cl->downloadURL));
 		Com_Printf("Redirecting client '%s' to %s\n", cl->name, cl->downloadURL);
 
 		cl->downloadingWWW = qtrue;
 		MSG_WriteByte( msg, svc_download );
-		MSG_WriteShort( msg, -1 ); // block -1 means http download
+		MSG_WriteShort( msg, -1 );
 		MSG_WriteString( msg, cl->downloadURL );
 		MSG_WriteLong( msg, downloadSize );
 		if ( sv_wwwDlDisconnected->current.boolean )
@@ -1379,12 +1305,11 @@ qboolean SV_WWWRedirectClient( client_t *cl, msg_t *msg )
 		return qtrue;
 	}
 
-	// retail passes only the file name for the two %s
 	Com_Printf("ERROR: Client '%s': couldn't extract file size for %s\n", cl->downloadName);
 	return qfalse;
 }
 
-// Original name unknown; the Mac 1.3 build inlines it into SV_WriteDownloadToClient.
+// original name unknown
 void SV_WriteDownloadErrorToClient( client_t *cl, msg_t *msg, const char *errorMessage )
 {
 	MSG_WriteByte( msg, svc_download );
@@ -1472,7 +1397,6 @@ void SV_WriteDownloadToClient( client_t *cl, msg_t *msg )
 
 		if ( cl->downloadSize <= 0 )
 		{
-			// the iwd is referenced, so this only happens on a filesystem bug
 			Com_Printf("clientDownload: %d : \"%s\" file not found on server\n", cl - svs.clients, cl->downloadName);
 			Com_sprintf(errorMessage, sizeof(errorMessage), "EXE_AUTODL_FILENOTONSERVER\x15%s", cl->downloadName);
 			SV_WriteDownloadErrorToClient(cl, msg, errorMessage);
@@ -1831,13 +1755,11 @@ void SV_UserinfoChanged( client_t *cl )
 		cl->snapshotMsec = 50;
 	}
 
-	// voice command
 	val = Info_ValueForKey (cl->userinfo, "cl_voice");
 	cl->sendVoice = atoi(val) > 0;
 	if ( cl->rate < 5000 )
 		cl->sendVoice = 0;
 
-	// www download redirect
 	val = Info_ValueForKey (cl->userinfo, "cl_wwwDownload");
 	cl->wwwOk = qfalse;
 	if (*val)
@@ -1864,47 +1786,30 @@ static void SV_UpdateUserinfo_f( client_t *cl )
 	ClientUserinfoChanged(cl - svs.clients);
 }
 
-/*
-==================
-SV_MutePlayer_f
-==================
-*/
 static void SV_MutePlayer_f( client_t *cl )
 {
 	int muteClient;
 
 	muteClient = atoi( SV_Cmd_Argv( 1 ) );
 
-	// accepts MAX_CLIENTS itself
 	if ( muteClient < 0 || muteClient > MAX_CLIENTS )
 		Com_Printf( "Invalid mute client %i\n", muteClient );
 	else
 		cl->muteList[muteClient] = true;
 }
 
-/*
-==================
-SV_UnmutePlayer_f
-==================
-*/
 static void SV_UnmutePlayer_f( client_t *cl )
 {
 	int muteClient;
 
 	muteClient = atoi( SV_Cmd_Argv( 1 ) );
 
-	// accepts MAX_CLIENTS itself
 	if ( muteClient < 0 || muteClient > MAX_CLIENTS )
 		Com_Printf( "Invalid unmute client %i\n", muteClient );
 	else
 		cl->muteList[muteClient] = false;
 }
 
-/*
-=================
-SV_FX_GetVisibility
-=================
-*/
 float SV_FX_GetVisibility( const vec3_t start, const vec3_t end )
 {
 	return FX_GetServerVisibility( start, end );
@@ -2213,8 +2118,6 @@ void SV_ExecuteClientMessage( client_t *cl, msg_t *msg )
 	{
 		if ( (cl->serverId & 0xF0) == (sv_serverId_value & 0xF0) )   // TTimo - use a comparison here to catch multiple map_restart
 		{
-			// they just haven't caught the map_restart yet
-			// Com_DPrintf( "%s : ignoring pre map_restart / outdated client message\n", cl->name );
 			if ( cl->state == CS_PRIMED )
 				SV_ClientEnterWorld(cl, &cl->lastUsercmd);
 			return;
@@ -2361,7 +2264,7 @@ nextclient:
 	return SV_GentityNum(num);
 }
 
-// Original name unknown; unreferenced.
+// original name unknown
 static int unusedTable[72] =
 {
 	0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 1, 0,

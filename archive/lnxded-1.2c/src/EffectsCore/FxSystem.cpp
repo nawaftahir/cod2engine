@@ -3,7 +3,6 @@
 struct GfxEntity;
 struct Material;
 
-// Only the leading fields are read here.
 struct refdef_t
 {
 	int x;
@@ -257,7 +256,6 @@ void FxHelper::Trace( trace_t *tr, const vec3_t start, const vec3_t mins, const 
 	tr->entityNum = tr->fraction != 1.0f ? ENTITYNUM_NONE - 1 : ENTITYNUM_NONE;
 }
 
-// Effects are not drawn on the dedicated server.
 void FxHelper::AddFxToScene( GfxEntity *ent, XModel *model )
 {
 }
@@ -295,7 +293,7 @@ void FxHelper::AddLightToScene( const vec3_t org, float radius, float red, float
 {
 }
 
-// Empty and never called; original name unknown.
+// original name unknown
 void FxHelper::Unused()
 {
 }

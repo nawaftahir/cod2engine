@@ -16,31 +16,30 @@ void CalcSplitScreenTextOffset(FontHandle font, float *y);
 void SetScreenScaling(float safeAreaRatioHorizontal, float safeAreaRatioVertical, float viewportX, float viewportY, float viewportWidth, float viewportHeight);
 void CalcScreenPlacement(float *x, float *y, float *w, float *h, int horzAlign, int vertAlign);
 
-// retail 0x449a60, unreferenced; name unknown
+// original name unknown
 float ScrPlace_ViewableWidth_449a60(void)
 {
     return SP->virtualViewableMax[0] - SP->virtualViewableMin[0];
 }
 
-// retail 0x449a70, unreferenced; name unknown
+// original name unknown
 float ScrPlace_ViewableHeight_449a70(void)
 {
     return SP->virtualViewableMax[1] - SP->virtualViewableMin[1];
 }
 
-// retail 0x449a80, unreferenced; name unknown
+// original name unknown
 float ScrPlace_RealViewableWidth_449a80(void)
 {
     return SP->realViewableMax[0] - SP->realViewableMin[0];
 }
 
-// retail 0x449a90, unreferenced; name unknown
+// original name unknown
 float ScrPlace_RealViewableHeight_449a90(void)
 {
     return SP->realViewableMax[1] - SP->realViewableMin[1];
 }
 
-// com_math.h
 inline float I_fmax(const float x, const float y)
 {
     return I_fsel(x - y, x, y);
@@ -50,7 +49,6 @@ inline float I_fmin(const float x, const float y)
     return I_fsel(y - x, x, y);
 }
 
-// retail 0x449aa0; name from KisakCOD (SUPPORTED)
 static void ScrPlace_CalcSafeAreaOffsets(float safeAreaRatioHorz, float safeAreaRatioVert,
                                          float viewportX, float viewportY, float viewportWidth, float viewportHeight,
                                          float horzAspectScale, float *realViewableMin, float *realViewableMax,
@@ -99,7 +97,7 @@ void SetScreenScaling(float safeAreaRatioHorizontal, float safeAreaRatioVertical
     SP->subScreenLeft = (viewportWidth - adjustedRealWidth) * 0.5f;
     SP->virtualScreenOffsetX = 640.0f - SP->scaleRealToVirtual[0] * adjustedRealWidth;
 }
-// retail 0x449cd0, unreferenced; name unknown
+// original name unknown
 void SetScreenScalingInt(float safeAreaRatioHorizontal, float safeAreaRatioVertical,
                          int viewportX, int viewportY, int viewportWidth, int viewportHeight)
 {
@@ -211,7 +209,7 @@ void CalcSplitScreenTextOffset(FontHandle font, float *y)
 
 }
 
-// retail 0x449ed0, empty and unreferenced; name unknown
+// original name unknown
 void ScrPlace_Stub_449ed0(void)
 {
 }

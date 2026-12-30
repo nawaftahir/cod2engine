@@ -23,7 +23,7 @@ struct FxScheduler
 
 extern FxHelper *theFxHelper;
 extern FxScheduler *theFxScheduler;
-// Original name unknown.
+// original name unknown
 extern FxScheduler *theFxSchedulers[1];
 
 volatile qboolean fx_camera_valid;
@@ -38,7 +38,7 @@ int DObjGetBoneIndex( const DObj *obj, unsigned int name );
 int FX_Init( bool rendererExists );
 void FX_Free( bool bRemoveTemplates );
 
-// Nothing to switch on the dedicated server. Original name unknown.
+// original name unknown
 static void FX_SwitchToScheduler( int index )
 {
 }
@@ -77,7 +77,7 @@ void FX_PlayEffect( const FxEffectDef *fx, const float *origin, const float *dir
 	theFxScheduler->PlayEffect(fx, origin, dir);
 }
 
-// Original name unknown.
+// original name unknown
 void FX_PlayOrientedEffect( const FxEffectDef *fx, const float *origin, const float *forward, const float *up )
 {
 	theFxScheduler->PlayEffect(fx, origin, forward, up);
@@ -127,6 +127,4 @@ float FX_GetEffectLength( const FxEffectDef *fx )
 	return theFxScheduler->GetEffectLength(fx);
 }
 
-
-// unreferenced in retail, keeps the .bss layout
 int fxExportPad3, fxExportPad13, fxExportPad2, fxExportPad22;

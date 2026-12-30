@@ -25,12 +25,6 @@ void G_FreeTurret( gentity_t *self );
 qboolean G_IsTurretUsable( gentity_t *self, gentity_t *owner );
 void G_SpawnTurret( gentity_t *self, const char *weaponinfoname );
 
-/*
-==============
-turret_use
-==============
-*/
-
 /*QUAKED info_null (0 0.5 0) (-4 -4 -4) (4 4 4)
 Used as a positional target for calculations in the utilities (spotlights, etc), but removed during gameplay.
 */
@@ -48,11 +42,6 @@ void SP_info_notnull( gentity_t *self )
 	G_SetOrigin( self, self->r.currentOrigin );
 }
 
-/*
-==============
-SP_light
-==============
-*/
 void SP_light( gentity_t *self )
 {
 	G_FreeEntity( self );
@@ -98,22 +87,11 @@ void TeleportPlayer( gentity_t *player, vec3_t origin, vec3_t angles )
 	}
 }
 
-/*
-==============
-SP_misc_model
-==============
-*/
 void SP_misc_model( gentity_t *self )
 {
 	G_FreeEntity( self );
 }
 
-/*
- * @brief So level designers can toggle them on/off
- * @param[in,out] ent
- * @param other - unused
- * @param activator - unused
- */
 void use_corona( gentity_t *ent, gentity_t *other, gentity_t *activator )
 {
 	if (ent->r.linked)
@@ -137,11 +115,6 @@ void SP_corona( gentity_t *self )
 	G_FreeEntity( self );
 }
 
-/*
-==============
-G_InitTurrets
-==============
-*/
 void G_InitTurrets()
 {
 	for ( int i = 0; i < MAX_TURRETS; i++ )
@@ -150,11 +123,6 @@ void G_InitTurrets()
 	}
 }
 
-/*
-==============
-Turret_FillWeaponParms
-==============
-*/
 void Turret_FillWeaponParms( gentity_t *ent, gentity_t *activator, weaponParms *wp )
 {
 	float flashTag[4][3];
@@ -182,8 +150,6 @@ void Turret_FillWeaponParms( gentity_t *ent, gentity_t *activator, weaponParms *
 Fire_Lead
 ==============
 */
-// the third argument is pushed as a constant 0 by the only call site and is never
-// read in the body; its meaning is not pinned
 void Fire_Lead( gentity_t *ent, gentity_t *activator, int unusedFlag )
 {
 	weaponParms wp;
@@ -210,11 +176,6 @@ void Fire_Lead( gentity_t *ent, gentity_t *activator, int unusedFlag )
 	G_AddEvent(ent, EV_FIRE_WEAPON_MG42, attacker->s.number);
 }
 
-/*
-==============
-G_PlayerTurretPositionAndBlend
-==============
-*/
 void G_PlayerTurretPositionAndBlend( gentity_t *ent, gentity_t *pTurretEnt )
 {
 	int i;
@@ -424,11 +385,6 @@ void G_PlayerTurretPositionAndBlend( gentity_t *ent, gentity_t *pTurretEnt )
 	SV_LinkEntity(ent);
 }
 
-/*
-==============
-turret_clientaim
-==============
-*/
 void turret_clientaim( gentity_t *self, gentity_t *other )
 {
 	turretInfo_s *pTurretInfo;
@@ -464,11 +420,6 @@ void turret_clientaim( gentity_t *self, gentity_t *other )
 	}
 }
 
-/*
-==============
-turret_shoot_internal
-==============
-*/
 void turret_shoot_internal( gentity_t *self, gentity_t *other )
 {
 	assert(self->pTurretInfo);
@@ -483,11 +434,6 @@ void turret_shoot_internal( gentity_t *self, gentity_t *other )
 	}
 }
 
-/*
-==============
-turret_track
-==============
-*/
 void turret_track( gentity_t *self, gentity_t *other )
 {
 	turretInfo_s *turretInfo;
@@ -520,11 +466,6 @@ void turret_track( gentity_t *self, gentity_t *other )
 	}
 }
 
-/*
-==============
-turret_UpdateSound
-==============
-*/
 void turret_UpdateSound( gentity_t *self )
 {
 	turretInfo_s *pTurretInfo;
@@ -547,11 +488,6 @@ void turret_UpdateSound( gentity_t *self )
 	}
 }
 
-/*
-==============
-G_ClientStopUsingTurret
-==============
-*/
 void G_ClientStopUsingTurret( gentity_t *self )
 {
 	gentity_t *owner;
@@ -600,11 +536,6 @@ void G_ClientStopUsingTurret( gentity_t *self )
 	pTurretInfo->flags &= ~0x800;
 }
 
-/*
-==============
-turret_think_client
-==============
-*/
 void turret_think_client( gentity_t *self )
 {
 	gentity_t *owner;
@@ -717,11 +648,6 @@ int turret_UpdateTargetAngles( gentity_t *self, const vec3_t desiredAngles, qboo
 	return bComplete;
 }
 
-/*
-==============
-turret_ReturnToDefaultPos
-==============
-*/
 int turret_ReturnToDefaultPos( gentity_t *self, qboolean bManned )
 {
 	turretInfo_s *pTurretInfo;
@@ -735,11 +661,6 @@ int turret_ReturnToDefaultPos( gentity_t *self, qboolean bManned )
 	return turret_UpdateTargetAngles( self, desiredAngles, bManned );
 }
 
-/*
-==============
-turret_think
-==============
-*/
 void turret_think( gentity_t *self )
 {
 	gentity_t *owner;
@@ -763,11 +684,6 @@ void turret_think( gentity_t *self )
 	}
 }
 
-/*
-==============
-turret_think_init
-==============
-*/
 void turret_think_init( gentity_t *self )
 {
 	const int numSteps = 30;
@@ -833,11 +749,6 @@ void turret_think_init( gentity_t *self )
 	}
 }
 
-/*
-==============
-turret_controller
-==============
-*/
 void turret_controller( gentity_t *self, int *partBits )
 {
 	vec3_t angles;
@@ -858,11 +769,6 @@ void turret_controller( gentity_t *self, int *partBits )
 	DObjSetControlTagAngles(obj, partBits, scr_const.tag_flash, angles);
 }
 
-/*
-==============
-turret_behind
-==============
-*/
 qboolean turret_behind( gentity_t *self, gentity_t *other )
 {
 	turretInfo_s *pTurretInfo;
@@ -901,11 +807,6 @@ qboolean turret_behind( gentity_t *self, gentity_t *other )
 	return qtrue;
 }
 
-/*
-==============
-G_FreeTurret
-==============
-*/
 void G_FreeTurret( gentity_t *self )
 {
 	gentity_t *owner;
@@ -926,11 +827,6 @@ void G_FreeTurret( gentity_t *self )
 	self->pTurretInfo = NULL;
 }
 
-/*
-==============
-G_IsTurretUsable
-==============
-*/
 qboolean G_IsTurretUsable( gentity_t *self, gentity_t *owner )
 {
 	if ( self->active || !self->pTurretInfo )
@@ -955,7 +851,7 @@ qboolean G_IsTurretUsable( gentity_t *self, gentity_t *owner )
 
 	return qtrue;
 }
-void turret_use( gentity_t *self, gentity_t *owner, gentity_t *activator ) // no activator for cod2
+void turret_use( gentity_t *self, gentity_t *owner, gentity_t *activator )
 {
 	turretInfo_s *pTurretInfo;
 	playerState_t *ps;
@@ -996,7 +892,6 @@ void turret_use( gentity_t *self, gentity_t *owner, gentity_t *activator ) // no
 	{
 		ps->eFlags |= EF_TURRET_ACTIVE;
 	}
-	// Compensating for the difference between the players view at the time of use and the start angles that the gun object has
 	self->s.angles2[PITCH] = AngleSubtract(ps->viewangles[PITCH], self->r.currentAngles[PITCH]);
 	self->s.angles2[PITCH] = I_fclamp(self->s.angles2[PITCH], pTurretInfo->arcmin[PITCH], pTurretInfo->arcmax[PITCH]);
 	self->s.angles2[YAW] = AngleSubtract(ps->viewangles[YAW], self->r.currentAngles[YAW]);
@@ -1010,11 +905,6 @@ void turret_use( gentity_t *self, gentity_t *owner, gentity_t *activator ) // no
 	ps->viewAngleClampBase[YAW] = AngleNormalize360Accurate(ps->viewAngleClampBase[YAW] - ps->viewAngleClampRange[YAW]);
 }
 
-/*
-==============
-G_SpawnTurret
-==============
-*/
 void G_SpawnTurret( gentity_t *self, const char *weaponinfoname )
 {
 	WeaponDef *weapDef;

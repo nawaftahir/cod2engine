@@ -1,7 +1,7 @@
 #include "../qcommon/qcommon.h"
 #include "bg_public.h"
 
-// Original name unknown; unreferenced.
+// original name unknown
 static const int unusedConstant = 366;
 
 static int g_playerAnimTypeNamesCount;
@@ -436,28 +436,14 @@ cspField_t weaponDefFields[] =
 	{ WEF( fireRumble ), CSPFT_STRING, },
 	{ WEF( meleeImpactRumble ), CSPFT_STRING, },
 };
-/*
-===============
-BG_LoadDefaultWeaponDef
-===============
-*/
+
 WeaponDef bg_defaultWeaponDefs;
 
-/*
-===============
-BG_GetWeaponTypeName
-===============
-*/
 const char *BG_GetWeaponTypeName( int weapType )
 {
 	return szWeapTypeNames[weapType];
 }
 
-/*
-===============
-BG_GetWeaponSlotForName
-===============
-*/
 int BG_GetWeaponSlotForName( const char *name )
 {
 	int slot;
@@ -473,22 +459,12 @@ int BG_GetWeaponSlotForName( const char *name )
 	return SLOT_NONE;
 }
 
-/*
-===============
-BG_GetWeaponSlotNameForIndex
-===============
-*/
 const char *BG_GetWeaponSlotNameForIndex( int iSlot )
 {
 	assert( iSlot >= SLOT_NONE && iSlot < SLOT_COUNT );
 	return szWeapSlotNames[iSlot];
 }
 
-/*
-===============
-BG_LoadWeaponStrings
-===============
-*/
 void BG_LoadWeaponStrings()
 {
 	for ( int i = 0; i < g_playerAnimTypeNamesCount; i++ )
@@ -497,11 +473,6 @@ void BG_LoadWeaponStrings()
 	}
 }
 
-/*
-===============
-BG_LoadPlayerAnimTypes
-===============
-*/
 void BG_LoadPlayerAnimTypes()
 {
 	const char *buftrav;
@@ -555,11 +526,6 @@ void BG_LoadPlayerAnimTypes()
 	Com_EndParseSession();
 }
 
-/*
-===============
-Weapon_GetStringArrayIndex
-===============
-*/
 static int Weapon_GetStringArrayIndex( const char *value, const char **stringArray, int arraySize )
 {
 	assert(value);
@@ -576,11 +542,6 @@ static int Weapon_GetStringArrayIndex( const char *value, const char **stringArr
 	return -1;
 }
 
-/*
-===============
-BG_ParseWeaponDefSpecificFieldType
-===============
-*/
 static qboolean BG_ParseWeaponDefSpecificFieldType( unsigned char *pStruct, const char *pValue, int iFieldType )
 {
 	WeaponDef *weapDef;
@@ -657,11 +618,6 @@ static qboolean BG_ParseWeaponDefSpecificFieldType( unsigned char *pStruct, cons
 	return qtrue;
 }
 
-/*
-===============
-BG_SetupTransitionTimes
-===============
-*/
 static void BG_SetupTransitionTimes( WeaponDef *weapDef )
 {
 	const float DEFAULT_ADS_TRANS_IN_TIME = 300;
@@ -678,11 +634,6 @@ static void BG_SetupTransitionTimes( WeaponDef *weapDef )
 		weapDef->OOPosAnimLength[1] = 1.0f / DEFAULT_ADS_TRANS_OUT_TIME;
 }
 
-/*
-===============
-BG_CheckWeaponDamageRanges
-===============
-*/
 static void BG_CheckWeaponDamageRanges( WeaponDef *weapDef )
 {
 	const int MAX_DAMAGE_RANGE = 999999;
@@ -694,11 +645,6 @@ static void BG_CheckWeaponDamageRanges( WeaponDef *weapDef )
 		weapDef->minDamageRange = 999999.12;
 }
 
-/*
-===============
-BG_CheckProjectileValues
-===============
-*/
 static void BG_CheckProjectileValues( WeaponDef *weapDef )
 {
 	assert(weapDef->weaponType == WEAPTYPE_PROJECTILE);
@@ -745,11 +691,6 @@ void SetConfigString2(unsigned char *pMember, const char *pszKeyValue)
 	SetConfigString((char **)pMember, pszKeyValue);
 }
 
-/*
-===============
-InitWeaponDef
-===============
-*/
 static void InitWeaponDef( WeaponDef *weapDef )
 {
 	int iField;
@@ -767,12 +708,6 @@ static void InitWeaponDef( WeaponDef *weapDef )
 		}
 	}
 }
-
-/*
-===============
-BG_LoadWeaponDefInternal
-===============
-*/
 
 WeaponDef* BG_LoadWeaponDefInternal( const char *folder, const char *name )
 {

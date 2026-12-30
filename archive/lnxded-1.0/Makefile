@@ -23,7 +23,7 @@ verify: all
 	tools/verify.sh
 
 toolchain:
-	docker build --platform linux/386 --build-arg JOBS=$$(nproc) -t $(IMAGE) ../toolchains/linux-2005
+	docker build --platform linux/386 --build-arg JOBS=$$(nproc) -t $(IMAGE) ../../toolchains/linux-2005
 
 clean:
 	rm -rf build

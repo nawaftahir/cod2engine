@@ -1,4 +1,3 @@
-// Delayed draw groups.
 #include "gfx.h"
 
 struct GfxDrawGroupState

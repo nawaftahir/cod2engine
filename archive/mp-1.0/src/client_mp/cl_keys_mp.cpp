@@ -298,7 +298,6 @@ static keyname_t keynames_localized[96] = {
     { 0, 0x0 }
 };
 
-// French keyboard number row (CP1252), retail 0x58b700 after the key name tables
 static char *frenchNumberKeysMap[10] = {
     "\xe0",
     "&",
@@ -849,7 +848,6 @@ void Console_Key(int key)
 
     // enter finishes the line
     if (key == K_ENTER || key == K_KP_ENTER) {
-        // if not in the game explicitly prepend a slash if needed
         if (::clc.state != CA_ACTIVE && g_consoleField.buffer[0] != '\\' && g_consoleField.buffer[0] != '/') {
             char temp[1024];
 
@@ -1009,7 +1007,6 @@ void Key_SetOverstrikeMode(qboolean state)
     *key_overstrikeMode = state;
 }
 
-// retail 0x40a490, unreferenced; Q3 Key_IsDown (SUPPORTED)
 qboolean Key_IsDown(int keynum)
 {
     if (keynum == -1)
@@ -1123,7 +1120,6 @@ char *Key_GetBinding(int keynum)
     return keys[keynum].binding;
 }
 
-// retail 0x40a6e0, unreferenced; Q3 Key_GetKey (SUPPORTED)
 int Key_GetKey(const char *binding)
 {
     int i;
@@ -1266,10 +1262,9 @@ void CL_InitKeyCommands(void)
     Cmd_AddCommand("bindlist", Key_Bindlist_f);
 }
 
-// retail 0x40acf0
 void CL_KeyEvent(int key, const qboolean down, const unsigned int time)
 {
-    qboolean (*setActiveMenu)(int) = UI_SetActiveMenu;  // retail calls it here
+    qboolean (*setActiveMenu)(int) = UI_SetActiveMenu;
 #define KE_RETURN return
 #include "cl_keyevent.inl"
 #undef KE_RETURN
@@ -1311,7 +1306,6 @@ void Key_ClearStates(void)
 
     for (i = 0; i < 256; i++) {
         if (keys[i].down) {
-            // retail inlines CL_KeyEvent(i, 0, 0) here
             int key = i;
             const qboolean down = 0;
             const unsigned int time = 0;
@@ -1341,12 +1335,12 @@ void Key_Shutdown(void)
     }
 }
 
-// retail 0x40b440, empty and unreferenced; name unknown
+// original name unknown
 void Key_Stub_40b440(void)
 {
 }
 
-// retail 0x40b450, unreferenced; name unknown
+// original name unknown
 int Key_Zero_40b450(void)
 {
     return 0;

@@ -128,8 +128,6 @@
 
 #endif
 
-//=============================================================
-
 #define qboolean int
 #define qtrue 1
 #define qfalse 0
@@ -357,8 +355,6 @@ char *Com_ParseOnLine( const char *( *data_p ) );
 char *Com_ParseExt( const char **data_p, qboolean allowLineBreaks );
 ParseThreadInfo *Com_GetParseThreadInfo();
 
-// Com_Parse as retail inlines it at some sites (no out-of-line copy)
-// forceinline body lives in q_parse.cpp
 void Com_ParseReturnToMark( const char *( *text ), com_parse_mark_t *mark );
 int Com_Compress( char *data_p );
 void Com_ParseSetMark( const char *( *text ), com_parse_mark_t *mark );
@@ -375,12 +371,11 @@ inline short LittleShort( short l )
 	return l;
 }
 
-__inline int LittleLong( int l )   /* little-endian host: identity */
+__inline int LittleLong( int l )
 {
 	return l;
 }
 
-// float from its raw little-endian bits
 static inline float FloatFromBits( int l )
 {
 	union
@@ -414,8 +409,7 @@ qboolean I_isintegral( float f );
 qboolean I_isprintstring( char* s );
 void I_strncpyz( char *dest, const char *src, int destsize );
 int I_strnicmp(const char *s0, const char *s1, int n);
-// Case-insensitive compare of at most count chars, one copy inlined into
-// each user (sv_client, sv_game, com_math block, fx_name); original name unknown.
+// original name unknown
 static inline int I_strnicmpInline( const char *a, const char *b, int count )
 {
 	char ca;
@@ -465,8 +459,6 @@ const char *Com_GetExtensionSubString(const char *filename);
 void Com_StripExtension(const char *in, char *out);
 char *I_CleanStr(char *string);
 
-// I_strcmp is a real function that forwards to I_strncmp with INT_MAX,
-// mirroring I_stricmp; it is not the libc strcmp.
 int I_strcmp( const char *s1, const char *s2 );
 #define I_strcpy strcpy
 #ifdef GFX_DLL

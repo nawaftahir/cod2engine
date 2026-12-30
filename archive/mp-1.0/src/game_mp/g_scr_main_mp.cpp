@@ -3,31 +3,16 @@
 #include "../script/script_public.h"
 #include "../stringed/stringed_public.h"
 
-// Original name unknown; unreferenced.
+// original name unknown
 static const float unusedConstant = 0.2f;
 
 
 ALIGNED(128) scr_data_t g_scr_data;
 
-/*
-===============
-Scr_ParseGameTypeList
-===============
-*/
 char *strlwr( char *s );
 
-/*
-===============
-GScr_print3d
-===============
-*/
 extern void G_AddDebugString( const vec3_t xyz, const vec4_t color, float scale, const char *pszText );
 
-/*
-===============
-SetObjectiveIcon
-===============
-*/
 #define MAX_ICON_NAME_LEN 64
 
 #define Scr_PlayFX_Error( msg, fxId ) \
@@ -39,12 +24,6 @@ SetObjectiveIcon
 			strcpy( fxName, "not successfully loaded" ); \
 		Scr_Error( va( msg " (effect = %s)\n", fxName ) ); \
 	} while ( 0 )
-
-/*
-===============
-Scr_BulletTracePassed
-===============
-*/
 
 void ScrCmd_GetAttachTagName( scr_entref_t entref );
 void ClearObjective( objective_t *obj );
@@ -293,132 +272,11 @@ int GScr_Stub();
 
 void CL_AddDebugLine( const float *start, const float *end, const float *color, int depthTest, int duration, int fromServer );
 
-
-/*
-===============
-GScr_AllocString
-===============
-*/
-
-/*
-===============
-ScrCmd_PlayRumble
-===============
-*/
-
-/*
-===============
-ScrCmd_PlayLoopRumble
-===============
-*/
-
-/*
-===============
-ScrCmd_StopRumble
-===============
-*/
-
-/*
-===============
-GScr_asin
-===============
-*/
-
-/*
-===============
-GScr_acos
-===============
-*/
-
-/*
-===============
-Scr_ToLower
-===============
-*/
-
-/*
-===============
-Scr_PrecacheRumble
-===============
-*/
-
-/*
-===============
-GScr_KickPlayer
-===============
-*/
-
-/*
-===============
-GScr_BanPlayer
-===============
-*/
-
-/*
-===============
-Scr_PlayRumbleOnPos
-===============
-*/
-
-/*
-===============
-Scr_PlayLoopRumbleOnPos
-===============
-*/
-
-/*
-===============
-Scr_StopAllRumbles
-===============
-*/
-
-/*
-===============
-GScr_MatchEnd
-===============
-*/
-
-/*
-===============
-GScr_SetPlayerTeamRank
-===============
-*/
-
-/*
-===============
-GScr_SendXboxLiveRanks
-===============
-*/
-
-/*
-===============
-Scr_IsValidGameType
-===============
-*/
-
-/*
-===============
-Scr_PlayerConnect
-===============
-*/
-
-/*
-===============
-Scr_PlayerDisconnect
-===============
-*/
-
-
 unsigned int GScr_AllocString( const char *s )
 {
 	return Scr_AllocString(s, 1);
 }
 
-/*
-===============
-Scr_LoadLevel
-===============
-*/
 void Scr_LoadLevel()
 {
 	unsigned short handle;
@@ -432,11 +290,6 @@ void Scr_LoadLevel()
 	Scr_FreeThread( handle );
 }
 
-/*
-===============
-GScr_LoadScriptAndLabel
-===============
-*/
 int GScr_LoadScriptAndLabel( const char *filename, const char *name, qboolean bEnforceExists )
 {
 	if ( !Scr_LoadScript(filename) && bEnforceExists )
@@ -454,11 +307,6 @@ int GScr_LoadScriptAndLabel( const char *filename, const char *name, qboolean bE
 	return handle;
 }
 
-/*
-===============
-GScr_LoadGameTypeScript
-===============
-*/
 void GScr_LoadGameTypeScript()
 {
 	char filename[MAX_QPATH];
@@ -474,11 +322,6 @@ void GScr_LoadGameTypeScript()
 
 }
 
-/*
-===============
-GScr_LoadLevelScript
-===============
-*/
 void GScr_LoadLevelScript()
 {
 	char filename[MAX_QPATH];
@@ -488,11 +331,6 @@ void GScr_LoadLevelScript()
 	g_scr_data.levelscript = GScr_LoadScriptAndLabel(filename, "main", qfalse);
 }
 
-/*
-===============
-GScr_PostLoadScripts
-===============
-*/
 void GScr_PostLoadScripts()
 {
 	for ( int classnum = 0; classnum < CLASS_NUM_COUNT; classnum++ )
@@ -505,11 +343,6 @@ void GScr_PostLoadScripts()
 	GScr_AddFieldsForRadiant();
 }
 
-/*
-===============
-GScr_LoadScripts
-===============
-*/
 void GScr_LoadScripts()
 {
 	Scr_BeginLoadScripts();
@@ -527,11 +360,6 @@ void GScr_LoadScripts()
 	Scr_EndLoadScripts();
 }
 
-/*
-===============
-GScr_FreeScripts
-===============
-*/
 void GScr_FreeScripts()
 {
 	for ( int classnum = 0; classnum < CLASS_NUM_COUNT; classnum++ )
@@ -540,11 +368,6 @@ void GScr_FreeScripts()
 	}
 }
 
-/*
-===============
-GetEntity
-===============
-*/
 gentity_t* GetEntity( scr_entref_t entref )
 {
 	if ( entref.classnum == CLASS_NUM_ENTITY )
@@ -557,11 +380,6 @@ gentity_t* GetEntity( scr_entref_t entref )
 	return NULL;
 }
 
-/*
-===============
-GetPlayerEntity
-===============
-*/
 gentity_t* GetPlayerEntity( scr_entref_t entref )
 {
 	gentity_t *ent;
@@ -582,61 +400,31 @@ gentity_t* GetPlayerEntity( scr_entref_t entref )
 	return ent;
 }
 
-/*
-===============
-ScrCmd_GetClanId
-===============
-*/
 void ScrCmd_GetClanId( scr_entref_t entref )
 {
 	Scr_AddString("0");
 }
 
-/*
-===============
-ScrCmd_GetClanName
-===============
-*/
 void ScrCmd_GetClanName( scr_entref_t entref )
 {
 	Scr_AddString("");
 }
 
-/*
-===============
-ScrCmd_GetClanMotto
-===============
-*/
 void ScrCmd_GetClanMotto( scr_entref_t entref )
 {
 	Scr_AddString("");
 }
 
-/*
-===============
-ScrCmd_GetClanDescription
-===============
-*/
 void ScrCmd_GetClanDescription( scr_entref_t entref )
 {
 	Scr_AddString("");
 }
 
-/*
-===============
-ScrCmd_GetClanURL
-===============
-*/
 void ScrCmd_GetClanURL( scr_entref_t entref )
 {
 	Scr_AddString("");
 }
 
-/*
-===============
-print
-===============
-*/
 void print()
 {
 	int numParams;
@@ -655,11 +443,6 @@ void print()
 	}
 }
 
-/*
-===============
-println
-===============
-*/
 void println()
 {
 	if ( gnP1->current.boolean )
@@ -671,21 +454,11 @@ void println()
 	Com_Printf("\n");
 }
 
-/*
-===============
-Scr_LocalizationError
-===============
-*/
 void Scr_LocalizationError( int iParm, const char *pszErrorMessage )
 {
 	Com_Error(ERR_LOCALIZATION, pszErrorMessage);
 }
 
-/*
-===============
-Scr_ValidateLocalizedStringRef
-===============
-*/
 void Scr_ValidateLocalizedStringRef( int parmIndex, const char *token, int tokenLen )
 {
 	assert(token);
@@ -705,11 +478,6 @@ void Scr_ValidateLocalizedStringRef( int parmIndex, const char *token, int token
 	}
 }
 
-/*
-===============
-Scr_ConstructMessageString
-===============
-*/
 void Scr_ConstructMessageString( int firstParmIndex, int lastParmIndex, const char *errorContext, char *string, int stringLimit )
 {
 	int charIndex;
@@ -834,11 +602,6 @@ void Scr_ConstructMessageString( int firstParmIndex, int lastParmIndex, const ch
 	string[stringLen] = 0;
 }
 
-/*
-===============
-Scr_MakeGameMessage
-===============
-*/
 void Scr_MakeGameMessage( int iClientNum, const char *pszCmd )
 {
 	char string[MAX_STRING_CHARS];
@@ -847,21 +610,11 @@ void Scr_MakeGameMessage( int iClientNum, const char *pszCmd )
 	SV_GameSendServerCommand(iClientNum, SV_CMD_CAN_IGNORE, va("%s \"%s\"", pszCmd, string));
 }
 
-/*
-===============
-iprintln
-===============
-*/
 void iprintln()
 {
 	Scr_MakeGameMessage(-1, va("%c", 102));
 }
 
-/*
-===============
-iprintlnbold
-===============
-*/
 void iprintlnbold()
 {
 	Scr_MakeGameMessage(-1, va("%c", 103));
@@ -897,11 +650,6 @@ void GScr_print3d()
 	}
 }
 
-/*
-===============
-GScr_line
-===============
-*/
 void GScr_line()
 {
 	vec3_t start;
@@ -932,11 +680,6 @@ void GScr_line()
 	}
 }
 
-/*
-===============
-assertCmd
-===============
-*/
 void assertCmd()
 {
 	if ( Scr_GetInt(0) )
@@ -947,11 +690,6 @@ void assertCmd()
 	Scr_Error("assert fail");
 }
 
-/*
-===============
-assertexCmd
-===============
-*/
 void assertexCmd()
 {
 	if ( Scr_GetInt(0) )
@@ -962,21 +700,11 @@ void assertexCmd()
 	Scr_Error(va("assert fail: %s", Scr_GetString(1)));
 }
 
-/*
-===============
-assertmsgCmd
-===============
-*/
 void assertmsgCmd()
 {
 	Scr_Error(va("assert fail: %s", Scr_GetString(0)));
 }
 
-/*
-===============
-GScr_IsDefined
-===============
-*/
 void GScr_IsDefined()
 {
 	int type = Scr_GetType(0);
@@ -993,21 +721,11 @@ void GScr_IsDefined()
 	Scr_AddInt( type != VAR_UNDEFINED );
 }
 
-/*
-===============
-GScr_IsString
-===============
-*/
 void GScr_IsString()
 {
 	Scr_AddInt( Scr_GetType(0) == VAR_STRING );
 }
 
-/*
-===============
-GScr_IsAlive
-===============
-*/
 void GScr_IsAlive()
 {
 	gentity_t *ent;
@@ -1035,11 +753,6 @@ void GScr_IsAlive()
 	}
 }
 
-/*
-===============
-GScr_GetDvar
-===============
-*/
 void GScr_GetDvar()
 {
 	const char *v2;
@@ -1050,11 +763,6 @@ void GScr_GetDvar()
 	Scr_AddString(s);
 }
 
-/*
-===============
-GScr_GetDvarInt
-===============
-*/
 void GScr_GetDvarInt()
 {
 	const char *name;
@@ -1065,21 +773,11 @@ void GScr_GetDvarInt()
 	Scr_AddInt(atoi(value));
 }
 
-/*
-===============
-GScr_GetDvarFloat
-===============
-*/
 void GScr_GetDvarFloat()
 {
 	Scr_AddFloat( atof( Dvar_GetVariantString( Scr_GetString(0) ) ) );
 }
 
-/*
-===============
-GScr_SetDvar
-===============
-*/
 void GScr_SetDvar()
 {
 	int i;
@@ -1106,7 +804,6 @@ void GScr_SetDvar()
 		dvarValue = Scr_GetString(1);
 	}
 
-	// no bounds check against outString's size
 	len = strlen(dvarValue);
 	p = outString;
 	memset(outString, 0, sizeof(outString));
@@ -1133,27 +830,16 @@ void GScr_SetDvar()
 
 	if ( flags )
 	{
-		// noupdate flag example: setcvar("sv_hostname", "localhost", 1);
 		dvar = Dvar_FindVar(dvarName);
 		Dvar_AddFlags(dvar, DVAR_SERVERINFO_NOUPDATE);
 	}
 }
 
-/*
-===============
-GScr_GetTime
-===============
-*/
 void GScr_GetTime()
 {
 	Scr_AddInt(level.time);
 }
 
-/*
-===============
-Scr_GetEntByNum
-===============
-*/
 void Scr_GetEntByNum()
 {
 	unsigned int v1;
@@ -1175,11 +861,6 @@ void Scr_GetEntByNum()
 	Scr_AddEntity(ent);
 }
 
-/*
-===============
-Scr_GetWeaponModel
-===============
-*/
 void Scr_GetWeaponModel()
 {
 	const char *pszWeaponName = Scr_GetString(0);
@@ -1202,11 +883,6 @@ void Scr_GetWeaponModel()
 	Scr_AddString(BG_GetWeaponDef(iWeaponIndex)->worldModel);
 }
 
-/*
-===============
-GScr_GetAmmoCount
-===============
-*/
 void GScr_GetAmmoCount( scr_entref_t entref )
 {
 	const char *name;
@@ -1229,11 +905,6 @@ void GScr_GetAmmoCount( scr_entref_t entref )
 	Scr_AddInt(BG_WeaponAmmo(&ent->client->ps, weaponIndex));
 }
 
-/*
-===============
-GScr_GetAnimLength
-===============
-*/
 void GScr_GetAnimLength()
 {
 	scr_anim_s anim;
@@ -1250,11 +921,6 @@ void GScr_GetAnimLength()
 	Scr_AddFloat( XAnimGetLength(anims, anim.index) );
 }
 
-/*
-===============
-GScr_AnimHasNotetrack
-===============
-*/
 void GScr_AnimHasNotetrack()
 {
 	scr_anim_s anim;
@@ -1266,11 +932,6 @@ void GScr_AnimHasNotetrack()
 	Scr_AddBool( XAnimNotetrackExists( Scr_GetAnims(anim.tree), anim.index, notetrack ) );
 }
 
-/*
-===============
-GScr_GetBrushModelCenter
-===============
-*/
 void GScr_GetBrushModelCenter()
 {
 	vec3_t vCenter;
@@ -1283,11 +944,6 @@ void GScr_GetBrushModelCenter()
 	Scr_AddVector(vCenter);
 }
 
-/*
-===============
-GScr_Spawn
-===============
-*/
 void GScr_Spawn()
 {
 	unsigned short classname;
@@ -1323,11 +979,6 @@ void GScr_Spawn()
 	}
 }
 
-/*
-===============
-GScr_SpawnTurret
-===============
-*/
 void GScr_SpawnTurret()
 {
 	unsigned short classname;
@@ -1348,11 +999,6 @@ void GScr_SpawnTurret()
 	Scr_AddEntity(ent);
 }
 
-/*
-===============
-GScr_PrecacheTurret
-===============
-*/
 void GScr_PrecacheTurret()
 {
 	const char *name;
@@ -1366,11 +1012,6 @@ void GScr_PrecacheTurret()
 	G_GetWeaponIndexForName(name);
 }
 
-/*
-===============
-ScrCmd_attach
-===============
-*/
 void ScrCmd_attach( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -1389,11 +1030,6 @@ void ScrCmd_attach( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-ScrCmd_detach
-===============
-*/
 void ScrCmd_detach( scr_entref_t entref )
 {
 	gentity_t *ent;
@@ -1429,11 +1065,6 @@ void ScrCmd_detach( scr_entref_t entref )
 	Scr_Error(va("failed to detach model '%s' from tag '%s'", modelName, SL_ConvertToString(tag)));
 }
 
-/*
-===============
-ScrCmd_detachAll
-===============
-*/
 void ScrCmd_detachAll( scr_entref_t entref )
 {
 	gentity_t *ent;
@@ -1442,11 +1073,6 @@ void ScrCmd_detachAll( scr_entref_t entref )
 	G_EntDetachAll(ent);
 }
 
-/*
-===============
-ScrCmd_GetAttachSize
-===============
-*/
 void ScrCmd_GetAttachSize( scr_entref_t entref )
 {
 	int i;
@@ -1463,11 +1089,6 @@ void ScrCmd_GetAttachSize( scr_entref_t entref )
 	Scr_AddInt(i);
 }
 
-/*
-===============
-ScrCmd_GetAttachTagName
-===============
-*/
 void ScrCmd_GetAttachModelName( scr_entref_t entref )
 {
 	unsigned int i;
@@ -1484,11 +1105,6 @@ void ScrCmd_GetAttachModelName( scr_entref_t entref )
 	Scr_AddString(G_ModelName(ent->attachModelNames[i]));
 }
 
-/*
-===============
-ScrCmd_GetAttachTagName
-===============
-*/
 void ScrCmd_GetAttachTagName( scr_entref_t entref )
 {
 	unsigned int i;
@@ -1506,11 +1122,6 @@ void ScrCmd_GetAttachTagName( scr_entref_t entref )
 	Scr_AddConstString(ent->attachTagNames[i]);
 }
 
-/*
-===============
-ScrCmd_GetAttachIgnoreCollision
-===============
-*/
 void ScrCmd_GetAttachIgnoreCollision( scr_entref_t entref )
 {
 	unsigned int i;
@@ -1527,11 +1138,6 @@ void ScrCmd_GetAttachIgnoreCollision( scr_entref_t entref )
 	Scr_AddBool( ( ent->attachIgnoreCollision & ( 1 << i ) ) != 0 );
 }
 
-/*
-===============
-ScrCmd_LinkTo
-===============
-*/
 void ScrCmd_LinkTo( scr_entref_t entref )
 {
 	gentity_t *ent;
@@ -1609,11 +1215,6 @@ void ScrCmd_LinkTo( scr_entref_t entref )
 	Scr_Error("failed to link entity due to link cycle");
 }
 
-/*
-===============
-ScrCmd_Unlink
-===============
-*/
 void ScrCmd_Unlink( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -1621,11 +1222,6 @@ void ScrCmd_Unlink( scr_entref_t entref )
 	G_EntUnlink(ent);
 }
 
-/*
-===============
-ScrCmd_EnableLinkTo
-===============
-*/
 void ScrCmd_EnableLinkTo( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -1644,11 +1240,6 @@ void ScrCmd_EnableLinkTo( scr_entref_t entref )
 	ent->flags |= FL_SUPPORTS_LINKTO;
 }
 
-/*
-===============
-ScrCmd_GetOrigin
-===============
-*/
 void ScrCmd_GetOrigin( scr_entref_t entref )
 {
 	gentity_t *ent;
@@ -1660,11 +1251,6 @@ void ScrCmd_GetOrigin( scr_entref_t entref )
 	Scr_AddVector(origin);
 }
 
-/*
-===============
-ScrCmd_GetEye
-===============
-*/
 void ScrCmd_GetEye( scr_entref_t entref )
 {
 	gentity_t *ent;
@@ -1676,11 +1262,6 @@ void ScrCmd_GetEye( scr_entref_t entref )
 	Scr_AddVector(origin);
 }
 
-/*
-===============
-ScrCmd_UseBy
-===============
-*/
 void ScrCmd_UseBy( scr_entref_t entref )
 {
 	gentity_t *pEnt;
@@ -1701,11 +1282,6 @@ void ScrCmd_UseBy( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-ScrCmd_IsTouching
-===============
-*/
 void ScrCmd_IsTouching( scr_entref_t entref )
 {
 	gentity_t *pEnt;
@@ -1748,11 +1324,6 @@ void ScrCmd_IsTouching( scr_entref_t entref )
 	Scr_AddInt( bTouching );
 }
 
-/*
-===============
-ScrCmd_SoundExists
-===============
-*/
 void ScrCmd_SoundExists()
 {
 	const char *name;
@@ -1761,11 +1332,6 @@ void ScrCmd_SoundExists()
 	Scr_AddBool(Com_FindSoundAlias(name) != 0);
 }
 
-/*
-===============
-ScrCmd_PlaySound
-===============
-*/
 void ScrCmd_PlaySound( scr_entref_t entref )
 {
 	gentity_t *ent;
@@ -1783,11 +1349,6 @@ void ScrCmd_PlaySound( scr_entref_t entref )
 	tempEnt->s.eventParm = soundIndex;
 }
 
-/*
-===============
-ScrCmd_PlaySoundAsMaster
-===============
-*/
 void ScrCmd_PlaySoundAsMaster(scr_entref_t entref)
 {
 	gentity_t *ent;
@@ -1805,11 +1366,6 @@ void ScrCmd_PlaySoundAsMaster(scr_entref_t entref)
 	tempEnt->s.eventParm = soundIndex;
 }
 
-/*
-===============
-ScrCmd_PlayLoopSound
-===============
-*/
 void ScrCmd_PlayLoopSound( scr_entref_t entref )
 {
 	gentity_t *pEnt;
@@ -1824,11 +1380,6 @@ void ScrCmd_PlayLoopSound( scr_entref_t entref )
 	pEnt->s.loopSound = soundIndex;
 }
 
-/*
-===============
-ScrCmd_StopLoopSound
-===============
-*/
 void ScrCmd_StopLoopSound( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -1849,11 +1400,6 @@ void ScrCmd_StopRumble( scr_entref_t entref )
 	;
 }
 
-/*
-===============
-ScrCmd_Delete
-===============
-*/
 void ScrCmd_Delete( scr_entref_t entref )
 {
 	gentity_t *pEnt = GetEntity(entref);
@@ -1872,11 +1418,6 @@ void ScrCmd_Delete( scr_entref_t entref )
 	G_FreeEntity(pEnt);
 }
 
-/*
-===============
-ScrCmd_SetModel
-===============
-*/
 void ScrCmd_SetModel( scr_entref_t entref )
 {
 	gentity_t *pEnt;
@@ -1890,11 +1431,6 @@ void ScrCmd_SetModel( scr_entref_t entref )
 	SV_LinkEntity(pEnt);
 }
 
-/*
-===============
-ScrCmd_GetNormalHealth
-===============
-*/
 void ScrCmd_GetNormalHealth( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -1916,11 +1452,6 @@ void ScrCmd_GetNormalHealth( scr_entref_t entref )
 	Scr_AddFloat(ent->health);
 }
 
-/*
-===============
-ScrCmd_SetNormalHealth
-===============
-*/
 void ScrCmd_SetNormalHealth( scr_entref_t entref )
 {
 	gentity_t *ent;
@@ -1958,11 +1489,6 @@ void ScrCmd_SetNormalHealth( scr_entref_t entref )
 	ent->health = newHealth;
 }
 
-/*
-===============
-ScrCmd_Show
-===============
-*/
 void ScrCmd_Show( scr_entref_t entref )
 {
 	gentity_t *pEnt = GetEntity(entref);
@@ -1973,11 +1499,6 @@ void ScrCmd_Show( scr_entref_t entref )
 	pEnt->r.clientMask[1] = 0;
 }
 
-/*
-===============
-ScrCmd_Hide
-===============
-*/
 void ScrCmd_Hide( scr_entref_t entref )
 {
 	gentity_t *pEnt = GetEntity(entref);
@@ -1988,11 +1509,6 @@ void ScrCmd_Hide( scr_entref_t entref )
 	pEnt->r.clientMask[1] = -1;
 }
 
-/*
-===============
-ScrCmd_ShowToPlayer
-===============
-*/
 void ScrCmd_ShowToPlayer( scr_entref_t entref )
 {
 	gentity_t *pEnt = GetEntity(entref);
@@ -2008,11 +1524,6 @@ void ScrCmd_ShowToPlayer( scr_entref_t entref )
 	pEnt->r.clientMask[clientEnt->s.number >> 5] &= ~(1 << (clientEnt->s.number & 0x1F));
 }
 
-/*
-===============
-ScrCmd_SetContents
-===============
-*/
 void ScrCmd_SetContents( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -2024,11 +1535,6 @@ void ScrCmd_SetContents( scr_entref_t entref )
 	SV_LinkEntity(ent);
 }
 
-/*
-===============
-Scr_SetStableMissile
-===============
-*/
 void Scr_SetStableMissile( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -2045,11 +1551,6 @@ void Scr_SetStableMissile( scr_entref_t entref )
 		ent->flags &= ~FL_STABLE_MISSILES;
 }
 
-/*
-===============
-GScr_SetCursorHint
-===============
-*/
 void GScr_SetCursorHint( scr_entref_t entref )
 {
 	int i;
@@ -2069,7 +1570,6 @@ void GScr_SetCursorHint( scr_entref_t entref )
 		}
 	}
 
-	// the bound exceeds the table; the NULL entry ends the scan
 	for ( i = 1; i < 133 && hintStrings[i]; i++ )
 	{
 		if ( !I_stricmp(pszHint, hintStrings[i]) )
@@ -2094,11 +1594,6 @@ void GScr_SetCursorHint( scr_entref_t entref )
 	Scr_Error(va("%s is not a valid hint type. See above for list of valid hint types\n", pszHint));
 }
 
-/*
-===============
-G_GetHintStringIndex
-===============
-*/
 int G_GetHintStringIndex( int *piIndex, const char *pszString )
 {
 	int iConfigNum;
@@ -2126,11 +1621,6 @@ int G_GetHintStringIndex( int *piIndex, const char *pszString )
 	return 0;
 }
 
-/*
-===============
-GScr_SetHintString
-===============
-*/
 void GScr_SetHintString( scr_entref_t entref )
 {
 	int i;
@@ -2163,11 +1653,6 @@ void GScr_SetHintString( scr_entref_t entref )
 	pEnt->s.hintString = (byte)i;
 }
 
-/*
-===============
-GScr_GetEntityNumber
-===============
-*/
 void GScr_GetEntityNumber( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -2175,11 +1660,6 @@ void GScr_GetEntityNumber( scr_entref_t entref )
 	Scr_AddInt( ent->s.number );
 }
 
-/*
-===============
-GScr_EnableGrenadeTouchDamage
-===============
-*/
 void GScr_EnableGrenadeTouchDamage( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -2192,11 +1672,6 @@ void GScr_EnableGrenadeTouchDamage( scr_entref_t entref )
 	ent->flags |= FL_GRENADE_TOUCH_DAMAGE;
 }
 
-/*
-===============
-GScr_DisableGrenadeTouchDamage
-===============
-*/
 void GScr_DisableGrenadeTouchDamage( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -2209,11 +1684,6 @@ void GScr_DisableGrenadeTouchDamage( scr_entref_t entref )
 	ent->flags &= ~FL_GRENADE_TOUCH_DAMAGE;
 }
 
-/*
-===============
-GScr_EnableGrenadeBounce
-===============
-*/
 void GScr_EnableGrenadeBounce( scr_entref_t entref )
 {
 	gentity_t *ent;
@@ -2222,11 +1692,6 @@ void GScr_EnableGrenadeBounce( scr_entref_t entref )
 	ent->flags &= ~FL_GRENADE_BOUNCE;
 }
 
-/*
-===============
-GScr_DisableGrenadeBounce
-===============
-*/
 void GScr_DisableGrenadeBounce( scr_entref_t entref )
 {
 	gentity_t *ent;
@@ -2235,11 +1700,6 @@ void GScr_DisableGrenadeBounce( scr_entref_t entref )
 	ent->flags |= FL_GRENADE_BOUNCE;
 }
 
-/*
-===============
-GScr_EnableAimAssist
-===============
-*/
 void GScr_EnableAimAssist( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -2252,11 +1712,6 @@ void GScr_EnableAimAssist( scr_entref_t entref )
 	ent->s.eFlags |= EF_AIMASSIST;
 }
 
-/*
-===============
-GScr_DisableAimAssist
-===============
-*/
 void GScr_DisableAimAssist( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -2269,11 +1724,6 @@ void GScr_DisableAimAssist( scr_entref_t entref )
 	ent->s.eFlags &= ~EF_AIMASSIST;
 }
 
-/*
-===============
-G_InitObjectives
-===============
-*/
 void G_InitObjectives()
 {
 	for ( int i = 0; i < MAX_OBJECTIVES; i++ )
@@ -2282,11 +1732,6 @@ void G_InitObjectives()
 	}
 }
 
-/*
-===============
-ObjectiveStateIndexFromString
-===============
-*/
 qboolean ObjectiveStateIndexFromString( int *piStateIndex, unsigned int stateString )
 {
 	if ( stateString == scr_const.empty )
@@ -2310,11 +1755,6 @@ qboolean ObjectiveStateIndexFromString( int *piStateIndex, unsigned int stateStr
 	return qtrue;
 }
 
-/*
-===============
-ClearObjective_OnEntity
-===============
-*/
 void ClearObjective_OnEntity( objective_t *obj )
 {
 	gentity_t *pEnt;
@@ -2332,11 +1772,6 @@ void ClearObjective_OnEntity( objective_t *obj )
 	}
 }
 
-/*
-===============
-ClearObjective
-===============
-*/
 void ClearObjective( objective_t *obj )
 {
 	obj->state = OBJST_EMPTY;
@@ -2369,11 +1804,6 @@ void SetObjectiveIcon( objective_t *obj, int paramNum )
 	obj->icon = G_ShaderIndex(shaderName);
 }
 
-/*
-===============
-Scr_Objective_Add
-===============
-*/
 void Scr_Objective_Add()
 {
 	int numParam = Scr_GetNumParam();
@@ -2419,11 +1849,6 @@ void Scr_Objective_Add()
 	obj->teamNum = TEAM_NONE;
 }
 
-/*
-===============
-Scr_Objective_Delete
-===============
-*/
 void Scr_Objective_Delete()
 {
 	int objNum = Scr_GetInt(0);
@@ -2437,11 +1862,6 @@ void Scr_Objective_Delete()
 	ClearObjective(&level.objectives[objNum]);
 }
 
-/*
-===============
-Scr_Objective_State
-===============
-*/
 void Scr_Objective_State()
 {
 	int objNum;
@@ -2472,11 +1892,6 @@ void Scr_Objective_State()
 	}
 }
 
-/*
-===============
-Scr_Objective_Icon
-===============
-*/
 void Scr_Objective_Icon()
 {
 	int objNum = Scr_GetInt(0);
@@ -2489,11 +1904,6 @@ void Scr_Objective_Icon()
 	SetObjectiveIcon(&level.objectives[objNum], 1);
 }
 
-/*
-===============
-Scr_Objective_Position
-===============
-*/
 void Scr_Objective_Position()
 {
 	int objNum;
@@ -2514,11 +1924,6 @@ void Scr_Objective_Position()
 	SnapVector(obj->origin);
 }
 
-/*
-===============
-Scr_Objective_OnEntity
-===============
-*/
 void Scr_Objective_OnEntity()
 {
 	int objNum;
@@ -2542,11 +1947,6 @@ void Scr_Objective_OnEntity()
 	obj->entNum = ent->s.number;
 }
 
-/*
-===============
-GScr_SetArchive
-===============
-*/
 void Scr_Objective_Current()
 {
 	int i;
@@ -2587,11 +1987,6 @@ void Scr_Objective_Current()
 	}
 }
 
-/*
-===============
-GScr_Objective_Team
-===============
-*/
 void GScr_Objective_Team()
 {
 	int objNum;
@@ -2626,11 +2021,6 @@ void GScr_Objective_Team()
 	}
 }
 
-/*
-===============
-GScr_LogPrint
-===============
-*/
 void GScr_LogPrint()
 {
 	int i;
@@ -2664,21 +2054,11 @@ void GScr_LogPrint()
 	G_LogPrintf(string);
 }
 
-/*
-===============
-GScr_WorldEntNumber
-===============
-*/
 void GScr_WorldEntNumber()
 {
 	Scr_AddInt(ENTITYNUM_WORLD);
 }
 
-/*
-===============
-GScr_Obituary
-===============
-*/
 void GScr_Obituary()
 {
 	gentity_t *pOtherEnt;
@@ -2723,11 +2103,6 @@ void GScr_Obituary()
 	}
 }
 
-/*
-===============
-GScr_positionWouldTelefrag
-===============
-*/
 void GScr_positionWouldTelefrag()
 {
 	int i, num;
@@ -2761,21 +2136,11 @@ void GScr_positionWouldTelefrag()
 	Scr_AddInt(false);
 }
 
-/*
-===============
-GScr_getStartTime
-===============
-*/
 void GScr_getStartTime()
 {
 	Scr_AddInt(level.startTime);
 }
 
-/*
-===============
-GScr_PrecacheMenu
-===============
-*/
 void GScr_PrecacheMenu()
 {
 	int iConfigNum;
@@ -2813,11 +2178,6 @@ void GScr_PrecacheMenu()
 	SV_SetConfigstring(iConfigNum + CS_SCRIPT_MENUS, pszNewMenu);
 }
 
-/*
-===============
-GScr_GetScriptMenuIndex
-===============
-*/
 int GScr_GetScriptMenuIndex( const char *pszMenu )
 {
 	int iConfigNum;
@@ -2837,11 +2197,6 @@ int GScr_GetScriptMenuIndex( const char *pszMenu )
 	return 0;
 }
 
-/*
-===============
-GScr_PrecacheStatusIcon
-===============
-*/
 void GScr_PrecacheStatusIcon()
 {
 	int iConfigNum;
@@ -2879,11 +2234,6 @@ void GScr_PrecacheStatusIcon()
 	SV_SetConfigstring(iConfigNum + CS_STATUS_ICONS, pszNewIcon);
 }
 
-/*
-===============
-GScr_GetStatusIconIndex
-===============
-*/
 int GScr_GetStatusIconIndex( const char *pszIcon )
 {
 	int iConfigNum;
@@ -2908,11 +2258,6 @@ int GScr_GetStatusIconIndex( const char *pszIcon )
 	return 0;
 }
 
-/*
-===============
-GScr_PrecacheHeadIcon
-===============
-*/
 void GScr_PrecacheHeadIcon()
 {
 	int iConfigNum;
@@ -2950,11 +2295,6 @@ void GScr_PrecacheHeadIcon()
 	SV_SetConfigstring(iConfigNum + CS_HEAD_ICONS, pszNewIcon);
 }
 
-/*
-===============
-GScr_GetHeadIconIndex
-===============
-*/
 int GScr_GetHeadIconIndex( const char *pszIcon )
 {
 	int iConfigNum;
@@ -2979,11 +2319,6 @@ int GScr_GetHeadIconIndex( const char *pszIcon )
 	return 0;
 }
 
-/*
-===============
-Scr_BulletTrace
-===============
-*/
 void Scr_BulletTrace()
 {
 	vec3_t vStart;
@@ -3081,11 +2416,6 @@ void Scr_BulletTracePassed()
 	Scr_AddBool(G_LocationalTracePassed(vStart, vEnd, iIgnoreEntNum, iClipMask));
 }
 
-/*
-===============
-Scr_SightTracePassed
-===============
-*/
 void Scr_SightTracePassed()
 {
 	vec3_t vStart;
@@ -3129,11 +2459,6 @@ void Scr_SightTracePassed()
 	Scr_AddBool(hitNum == 0);
 }
 
-/*
-===============
-Scr_PhysicsTrace
-===============
-*/
 void Scr_PhysicsTrace()
 {
 	vec3_t start;
@@ -3150,11 +2475,6 @@ void Scr_PhysicsTrace()
 	Scr_AddVector(endpos);
 }
 
-/*
-===============
-Scr_RandomInt
-===============
-*/
 void Scr_RandomInt()
 {
 	int iMax = Scr_GetInt(0);
@@ -3170,11 +2490,6 @@ void Scr_RandomInt()
 	}
 }
 
-/*
-===============
-Scr_RandomFloat
-===============
-*/
 void Scr_RandomFloat()
 {
 	float max;
@@ -3183,11 +2498,6 @@ void Scr_RandomFloat()
 	Scr_AddFloat(flrand(0, max));
 }
 
-/*
-===============
-Scr_RandomIntRange
-===============
-*/
 void Scr_RandomIntRange()
 {
 	int iMin = Scr_GetInt(0);
@@ -3202,11 +2512,6 @@ void Scr_RandomIntRange()
 	Scr_AddInt( irand(iMin, iMax) );
 }
 
-/*
-===============
-Scr_RandomFloatRange
-===============
-*/
 void Scr_RandomFloatRange()
 {
 	float fMin = Scr_GetFloat(0);
@@ -3221,31 +2526,16 @@ void Scr_RandomFloatRange()
 	Scr_AddFloat( flrand(fMin, fMax) );
 }
 
-/*
-===============
-GScr_sin
-===============
-*/
 void GScr_sin()
 {
 	Scr_AddFloat( sin(Scr_GetFloat(0) * RADINDEG) );
 }
 
-/*
-===============
-GScr_cos
-===============
-*/
 void GScr_cos()
 {
 	Scr_AddFloat( cos(Scr_GetFloat(0) * RADINDEG) );
 }
 
-/*
-===============
-GScr_tan
-===============
-*/
 void GScr_tan()
 {
 	float sinT;
@@ -3292,11 +2582,6 @@ void GScr_acos()
 	Scr_AddFloat(v4);
 }
 
-/*
-===============
-GScr_atan
-===============
-*/
 void GScr_atan()
 {
 	int v3;
@@ -3306,11 +2591,6 @@ void GScr_atan()
 	Scr_AddFloat(*(float *)&v3);
 }
 
-/*
-===============
-GScr_CastInt
-===============
-*/
 void GScr_CastInt()
 {
 	switch ( Scr_GetType(0) )
@@ -3329,11 +2609,6 @@ void GScr_CastInt()
 	Scr_ParamError(0, va("cannot cast %s to int", Scr_GetTypeName(0)));
 }
 
-/*
-===============
-Scr_Distance
-===============
-*/
 void Scr_Distance()
 {
 	vec3_t a;
@@ -3345,11 +2620,6 @@ void Scr_Distance()
 	Scr_AddFloat(Vec3Distance(a, b));
 }
 
-/*
-===============
-Scr_DistanceSquared
-===============
-*/
 void Scr_DistanceSquared()
 {
 	vec3_t a;
@@ -3361,11 +2631,6 @@ void Scr_DistanceSquared()
 	Scr_AddFloat(Vec3DistanceSq(a, b));
 }
 
-/*
-===============
-Scr_Length
-===============
-*/
 void Scr_Length()
 {
 	vec3_t v;
@@ -3374,11 +2639,6 @@ void Scr_Length()
 	Scr_AddFloat(VectorLength(v));
 }
 
-/*
-===============
-Scr_LengthSquared
-===============
-*/
 void Scr_LengthSquared()
 {
 	vec3_t v;
@@ -3387,11 +2647,6 @@ void Scr_LengthSquared()
 	Scr_AddFloat(VectorLengthSquared(v));
 }
 
-/*
-===============
-Scr_Closer
-===============
-*/
 void Scr_Closer()
 {
 	vec3_t vRef;
@@ -3410,11 +2665,6 @@ void Scr_Closer()
 	Scr_AddInt(fDistA < fDistB);
 }
 
-/*
-===============
-Scr_VectorDot
-===============
-*/
 void Scr_VectorDot()
 {
 	vec3_t a;
@@ -3426,11 +2676,6 @@ void Scr_VectorDot()
 	Scr_AddFloat(DotProduct(a, b));
 }
 
-/*
-===============
-Scr_VectorNormalize
-===============
-*/
 void Scr_VectorNormalize()
 {
 	vec3_t a;
@@ -3444,11 +2689,6 @@ void Scr_VectorNormalize()
 	Scr_AddVector(b);
 }
 
-/*
-===============
-Scr_VectorToAngles
-===============
-*/
 void Scr_VectorToAngles()
 {
 	vec3_t vec;
@@ -3459,11 +2699,6 @@ void Scr_VectorToAngles()
 	Scr_AddVector(angles);
 }
 
-/*
-===============
-Scr_AnglesToUp
-===============
-*/
 void Scr_AnglesToUp()
 {
 	vec3_t angles;
@@ -3475,11 +2710,6 @@ void Scr_AnglesToUp()
 	Scr_AddVector(up);
 }
 
-/*
-===============
-Scr_AnglesToRight
-===============
-*/
 void Scr_AnglesToRight()
 {
 	vec3_t angles;
@@ -3491,11 +2721,6 @@ void Scr_AnglesToRight()
 	Scr_AddVector(right);
 }
 
-/*
-===============
-Scr_AnglesToForward
-===============
-*/
 void Scr_AnglesToForward()
 {
 	vec3_t angles;
@@ -3507,21 +2732,11 @@ void Scr_AnglesToForward()
 	Scr_AddVector(forward);
 }
 
-/*
-===============
-Scr_IsSubStr
-===============
-*/
 void Scr_IsSubStr()
 {
 	Scr_AddBool( strstr( Scr_GetString(0), Scr_GetString(1) ) != NULL );
 }
 
-/*
-===============
-Scr_GetSubStr
-===============
-*/
 void Scr_GetSubStr()
 {
 	char tempString[MAX_STRING_CHARS];
@@ -3581,11 +2796,7 @@ void Scr_ToLower()
 
 	Scr_Error("string too long");
 }
-/*
-===============
-Scr_StrTok
-===============
-*/
+
 void Scr_StrTok()
 {
 	char tempString[MAX_STRING_CHARS];
@@ -3655,21 +2866,11 @@ nextChar:
 	}
 }
 
-/*
-===============
-Scr_MusicPlay
-===============
-*/
 void Scr_MusicPlay()
 {
 	SV_GameSendServerCommand(-1, SV_CMD_RELIABLE, va("%c %s", 111, Scr_GetString(0)));
 }
 
-/*
-===============
-Scr_MusicStop
-===============
-*/
 void Scr_MusicStop()
 {
 	int iFadeTime;
@@ -3697,11 +2898,6 @@ void Scr_MusicStop()
 	SV_GameSendServerCommand(-1, SV_CMD_RELIABLE, va("%c %i", 112, iFadeTime));
 }
 
-/*
-===============
-Scr_SoundFade
-===============
-*/
 void Scr_SoundFade()
 {
 	float fTargetVol;
@@ -3721,11 +2917,6 @@ void Scr_SoundFade()
 	SV_GameSendServerCommand(-1, SV_CMD_RELIABLE, va("%c %f %i\n", 113, fTargetVol, iFadeTime));
 }
 
-/*
-===============
-Scr_PrecacheModel
-===============
-*/
 void Scr_PrecacheModel()
 {
 	if ( !level.initializing )
@@ -3736,11 +2927,6 @@ void Scr_PrecacheModel()
 	G_ModelIndex(Scr_GetString(0));
 }
 
-/*
-===============
-Scr_PrecacheShellShock
-===============
-*/
 void Scr_PrecacheShellShock()
 {
 	if ( !level.initializing )
@@ -3751,11 +2937,6 @@ void Scr_PrecacheShellShock()
 	G_ShellShockIndex(Scr_GetString(0));
 }
 
-/*
-===============
-Scr_PrecacheItem
-===============
-*/
 void Scr_PrecacheItem()
 {
 	if ( !level.initializing )
@@ -3776,11 +2957,6 @@ void Scr_PrecacheItem()
 	RegisterItem(iItemIndex, qtrue);
 }
 
-/*
-===============
-Scr_PrecacheShader
-===============
-*/
 void Scr_PrecacheShader()
 {
 	if ( !level.initializing )
@@ -3798,11 +2974,6 @@ void Scr_PrecacheShader()
 	G_ShaderIndex(shaderName);
 }
 
-/*
-===============
-Scr_PrecacheString
-===============
-*/
 void Scr_PrecacheString()
 {
 	if ( !level.initializing )
@@ -3822,11 +2993,6 @@ void Scr_PrecacheRumble()
 	;
 }
 
-/*
-===============
-Scr_AmbientPlay
-===============
-*/
 void Scr_AmbientPlay()
 {
 	int iFadeTime;
@@ -3839,7 +3005,6 @@ void Scr_AmbientPlay()
 	{
 	case 2:
 		iFadeTime = I_fround(Scr_GetFloat(1) * 1000.0f);
-		// falls through
 	case 1:
 		name = Scr_GetString(0);
 		break;
@@ -3862,11 +3027,6 @@ void Scr_AmbientPlay()
 	SV_SetConfigstring(CS_AMBIENT, va("n\\%s\\t\\%i", name, level.time + iFadeTime));
 }
 
-/*
-===============
-Scr_AmbientStop
-===============
-*/
 void Scr_AmbientStop()
 {
 	int iFadeTime;
@@ -3894,11 +3054,6 @@ void Scr_AmbientStop()
 	SV_SetConfigstring(CS_AMBIENT, va("t\\%i", level.time + iFadeTime));
 }
 
-/*
-===============
-Scr_GrenadeExplosionEffect
-===============
-*/
 void Scr_GrenadeExplosionEffect()
 {
 	vec3_t vOrg;
@@ -3924,11 +3079,6 @@ void Scr_GrenadeExplosionEffect()
 	pEnt->s.surfType = (unsigned char)( ( trace.surfaceFlags & 0x1f00000 ) >> 20 );
 }
 
-/*
-===============
-GScr_RadiusDamage
-===============
-*/
 void GScr_RadiusDamage()
 {
 	vec3_t origin;
@@ -3944,21 +3094,11 @@ void GScr_RadiusDamage()
 	level.bPlayerIgnoreRadiusDamage = 0;
 }
 
-/*
-===============
-GScr_SetPlayerIgnoreRadiusDamage
-===============
-*/
 void GScr_SetPlayerIgnoreRadiusDamage()
 {
 	level.bPlayerIgnoreRadiusDamageLatched = Scr_GetInt(0);
 }
 
-/*
-===============
-GScr_GetMoveDelta
-===============
-*/
 void GScr_GetMoveDelta()
 {
 	scr_anim_s anim;
@@ -3968,7 +3108,6 @@ void GScr_GetMoveDelta()
 	float startTime = 0;
 	float endTime = 1;
 
-	// cases fall through: 3 params sets end and start time, 2 only start time
 	switch ( Scr_GetNumParam() )
 	{
 	default:
@@ -3997,11 +3136,6 @@ void GScr_GetMoveDelta()
 	Scr_AddVector(trans);
 }
 
-/*
-===============
-GScr_GetAngleDelta
-===============
-*/
 void GScr_GetAngleDelta()
 {
 	scr_anim_s anim;
@@ -4011,7 +3145,6 @@ void GScr_GetAngleDelta()
 	float startTime = 0;
 	float endTime = 1;
 
-	// cases fall through: 3 params sets end and start time, 2 only start time
 	switch ( Scr_GetNumParam() )
 	{
 	default:
@@ -4040,11 +3173,6 @@ void GScr_GetAngleDelta()
 	Scr_AddFloat(RotationToYaw(rot));
 }
 
-/*
-===============
-GScr_GetNorthYaw
-===============
-*/
 void GScr_GetNorthYaw()
 {
 	char northYawString[32];
@@ -4053,11 +3181,6 @@ void GScr_GetNorthYaw()
 	Scr_AddFloat(atof(northYawString));
 }
 
-/*
-===============
-Scr_LoadFX
-===============
-*/
 void Scr_LoadFX()
 {
 	int id;
@@ -4073,11 +3196,6 @@ void Scr_LoadFX()
 	Scr_AddInt(id);
 }
 
-/*
-===============
-Scr_PlayFX_Error
-===============
-*/
 void Scr_FxParamError( const char *errorString, int fxId )
 {
 	char fxName[MAX_STRING_CHARS];
@@ -4090,11 +3208,6 @@ void Scr_FxParamError( const char *errorString, int fxId )
 	Scr_Error(va("%s (effect = %s)\n", errorString, fxName));
 }
 
-/*
-===============
-Scr_PlayFX
-===============
-*/
 void Scr_PlayFX()
 {
 	gentity_t *ent;
@@ -4165,11 +3278,6 @@ void Scr_PlayFX()
 	AxisToAngles(axis, ent->s.apos.trBase);
 }
 
-/*
-===============
-Scr_PlayFXOnTag
-===============
-*/
 void Scr_PlayFXOnTag()
 {
 	int fxId;
@@ -4215,11 +3323,6 @@ void Scr_PlayFXOnTag()
 	G_AddEvent(ent, EV_PLAY_FX_ON_TAG, csIndex);
 }
 
-/*
-===============
-Scr_PlayLoopedFX
-===============
-*/
 void Scr_PlayLoopedFX()
 {
 	gentity_t *ent;
@@ -4243,7 +3346,6 @@ void Scr_PlayLoopedFX()
 	cullDist = 0;
 	fxId = Scr_GetInt(0);
 
-	// optional parms
 	switch (Scr_GetNumParam())
 	{
 	case 6:
@@ -4293,11 +3395,6 @@ void Scr_PlayLoopedFX()
 	Scr_AddEntity(ent);
 }
 
-/*
-===============
-Scr_SetFog
-===============
-*/
 void Scr_SetFog( const char *cmd, float start, float density, float heightDensity, float r, float g, float b, float fTime )
 {
 
@@ -4324,11 +3421,6 @@ if ( start < 0 )
 	G_setfog(va("%g %g %g %g %g %g %.0f", start, density, heightDensity, r, g, b, fTime * 1000));
 }
 
-/*
-===============
-Scr_SetLinearFog
-===============
-*/
 void Scr_SetLinearFog()
 {
 	if ( Scr_GetNumParam() != 6 )
@@ -4346,11 +3438,6 @@ void Scr_SetLinearFog()
 	Scr_SetFog("setCullFog", nearDist, farDist, 1.0, red, green, blue, fTime);
 }
 
-/*
-===============
-Scr_SetExponentialFog
-===============
-*/
 void Scr_SetExponentialFog()
 {
 	if ( Scr_GetNumParam() != 5 )
@@ -4375,11 +3462,6 @@ void Scr_SetExponentialFog()
 	Scr_SetFog("setExpFog", 0, 1.0, density, red, green, blue, fTime);
 }
 
-/*
-===============
-GScr_IsPlayer
-===============
-*/
 void GScr_IsPlayer()
 {
 	gentity_t *v1;
@@ -4394,11 +3476,6 @@ void GScr_IsPlayer()
 	}
 }
 
-/*
-===============
-GScr_IsPlayerNumber
-===============
-*/
 void GScr_IsPlayerNumber()
 {
 	int v1;
@@ -4415,11 +3492,6 @@ void GScr_IsPlayerNumber()
 	}
 }
 
-/*
-===============
-GScr_SetWinningPlayer
-===============
-*/
 void GScr_SetWinningPlayer()
 {
 	int iWinner;
@@ -4441,11 +3513,6 @@ void GScr_SetWinningPlayer()
 	SV_SetConfigstring(CS_MULTI_MAPWINNER, buffer);
 }
 
-/*
-===============
-GScr_SetWinningTeam
-===============
-*/
 void GScr_SetWinningTeam()
 {
 	unsigned short team;
@@ -4486,11 +3553,6 @@ void GScr_SetWinningTeam()
 	SV_SetConfigstring(CS_MULTI_MAPWINNER, buffer);
 }
 
-/*
-===============
-GScr_Announcement
-===============
-*/
 void GScr_Announcement()
 {
 	char string[MAX_STRING_CHARS];
@@ -4499,11 +3561,6 @@ void GScr_Announcement()
 	SV_GameSendServerCommand(-1, SV_CMD_CAN_IGNORE, va("%c \"%s\" 2", 99, string));
 }
 
-/*
-===============
-GScr_ClientAnnouncement
-===============
-*/
 void GScr_ClientAnnouncement()
 {
 	gentity_t *ent;
@@ -4515,11 +3572,6 @@ void GScr_ClientAnnouncement()
 	SV_GameSendServerCommand(ent->s.number, SV_CMD_CAN_IGNORE, va("%c \"%s\" 2", 99, string));
 }
 
-/*
-===============
-GScr_GetTeamScore
-===============
-*/
 void GScr_GetTeamScore()
 {
 	unsigned short team = Scr_GetConstString(0);
@@ -4543,11 +3595,6 @@ void GScr_GetTeamScore()
 	Scr_AddInt(score);
 }
 
-/*
-===============
-GScr_SetTeamScore
-===============
-*/
 void GScr_SetTeamScore()
 {
 	unsigned short team = Scr_GetConstString(0);
@@ -4573,11 +3620,6 @@ void GScr_SetTeamScore()
 	level.bUpdateScoresForIntermission = qtrue;
 }
 
-/*
-===============
-GScr_SetClientNameMode
-===============
-*/
 void GScr_SetClientNameMode()
 {
 	unsigned short mode = Scr_GetConstString(0);
@@ -4596,11 +3638,6 @@ void GScr_SetClientNameMode()
 	}
 }
 
-/*
-===============
-GScr_UpdateClientNames
-===============
-*/
 void GScr_UpdateClientNames()
 {
 	gclient_t *cl;
@@ -4631,11 +3668,6 @@ void GScr_UpdateClientNames()
 	}
 }
 
-/*
-===============
-GScr_GetTeamPlayersAlive
-===============
-*/
 void GScr_GetTeamPlayersAlive()
 {
 	unsigned short team;
@@ -4671,11 +3703,6 @@ void GScr_GetTeamPlayersAlive()
 	Scr_AddInt(iLivePlayers);
 }
 
-/*
-===============
-GScr_GetNumParts
-===============
-*/
 void GScr_GetNumParts()
 {
 	XModel *model = SV_XModelGet(Scr_GetString(0));
@@ -4683,11 +3710,6 @@ void GScr_GetNumParts()
 	Scr_AddInt(XModelNumBones(model));
 }
 
-/*
-===============
-GScr_GetPartName
-===============
-*/
 void GScr_GetPartName()
 {
 	XModel *model;
@@ -4715,11 +3737,6 @@ void GScr_GetPartName()
 	Scr_AddConstString(name);
 }
 
-/*
-===============
-GScr_Earthquake
-===============
-*/
 void GScr_Earthquake()
 {
 	gentity_t *tent;
@@ -4755,11 +3772,6 @@ void GScr_Earthquake()
 	tent->s.radius = radius;
 }
 
-/*
-===============
-GScr_ShellShock
-===============
-*/
 void GScr_ShellShock( scr_entref_t entref )
 {
 	gentity_t *ent;
@@ -4807,11 +3819,6 @@ void GScr_ShellShock( scr_entref_t entref )
 	Scr_Error(va("shellshock '%s' was not precached\n", shock));
 }
 
-/*
-===============
-GScr_StopShellShock
-===============
-*/
 void GScr_StopShellShock( scr_entref_t entref )
 {
 	gentity_t *ent = GetPlayerEntity(entref);
@@ -4826,11 +3833,6 @@ void GScr_StopShellShock( scr_entref_t entref )
 	ent->client->ps.shellshockDuration = 0;
 }
 
-/*
-===============
-GetPlayerEntity
-===============
-*/
 void GScr_ViewKick( scr_entref_t entref )
 {
 	gentity_t *ent;
@@ -4854,11 +3856,6 @@ void GScr_ViewKick( scr_entref_t entref )
 	VectorSubtract(ent->client->ps.origin, origin, ent->client->damage_from);
 }
 
-/*
-===============
-GScr_LocalToWorldCoords
-===============
-*/
 void GScr_LocalToWorldCoords( scr_entref_t entref )
 {
 	gentity_t *ent;
@@ -4876,11 +3873,6 @@ void GScr_LocalToWorldCoords( scr_entref_t entref )
 	Scr_AddVector(vWorld);
 }
 
-/*
-===============
-GScr_SetRightArc
-===============
-*/
 void GScr_SetRightArc( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -4899,11 +3891,6 @@ void GScr_SetRightArc( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-GScr_SetLeftArc
-===============
-*/
 void GScr_SetLeftArc( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -4922,11 +3909,6 @@ void GScr_SetLeftArc( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-GScr_SetTopArc
-===============
-*/
 void GScr_SetTopArc( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -4945,11 +3927,6 @@ void GScr_SetTopArc( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-GScr_SetBottomArc
-===============
-*/
 void GScr_SetBottomArc( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -4968,11 +3945,6 @@ void GScr_SetBottomArc( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-GScr_PlaceSpawnPoint
-===============
-*/
 void GScr_PlaceSpawnPoint( scr_entref_t entref )
 {
 	gentity_t *ent;
@@ -5008,11 +3980,6 @@ void GScr_PlaceSpawnPoint( scr_entref_t entref )
 	G_SetOrigin(ent, vStart);
 }
 
-/*
-===============
-GScr_UpdateScores
-===============
-*/
 void GScr_UpdateScores( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -5021,11 +3988,6 @@ void GScr_UpdateScores( scr_entref_t entref )
 	SV_GameSendServerCommand(ent - g_entities, SV_CMD_CAN_IGNORE, va("%c %i", 71, level.teamScores[TEAM_AXIS]));
 }
 
-/*
-===============
-GScr_MapRestart
-===============
-*/
 void GScr_MapRestart()
 {
 	if ( level.finished )
@@ -5044,11 +4006,6 @@ void GScr_MapRestart()
 	Cbuf_ExecuteText(EXEC_APPEND, "fast_restart\n");
 }
 
-/*
-===============
-GScr_LoadMap
-===============
-*/
 void GScr_LoadMap()
 {
 	if ( Scr_GetNumParam() < 1 )
@@ -5079,11 +4036,6 @@ void GScr_LoadMap()
 	Cbuf_ExecuteText(EXEC_APPEND, va("map %s\n", mapname));
 }
 
-/*
-===============
-GScr_ExitLevel
-===============
-*/
 void GScr_ExitLevel()
 {
 	if ( level.finished )
@@ -5103,11 +4055,6 @@ void GScr_ExitLevel()
 	ExitLevel();
 }
 
-/*
-===============
-GScr_AddTestClient
-===============
-*/
 void GScr_AddTestClient()
 {
 	gentity_t *ent;
@@ -5120,11 +4067,6 @@ void GScr_AddTestClient()
 	}
 }
 
-/*
-===============
-GScr_MakeDvarServerInfo
-===============
-*/
 void GScr_MakeDvarServerInfo()
 {
 	unsigned int i;
@@ -5158,7 +4100,6 @@ void GScr_MakeDvarServerInfo()
 		dvarValue = Scr_GetString(1);
 	}
 
-	// outString is sanitized but the raw dvarValue is registered
 	len = strlen(dvarValue);
 	p = outString;
 
@@ -5177,11 +4118,6 @@ void GScr_MakeDvarServerInfo()
 	Dvar_RegisterString(dvarName, dvarValue, DVAR_CODINFO | DVAR_EXTERNAL);
 }
 
-/*
-===============
-GScr_AllClientsPrint
-===============
-*/
 void GScr_AllClientsPrint()
 {
 	const char *string;
@@ -5195,11 +4131,6 @@ void GScr_AllClientsPrint()
 	SV_GameSendServerCommand(-1, SV_CMD_CAN_IGNORE, va("%c \"%s\"", 101, string));
 }
 
-/*
-===============
-GScr_MapExists
-===============
-*/
 void GScr_MapExists()
 {
 	const char *s;
@@ -5221,11 +4152,6 @@ void GScr_MapExists()
 	}
 }
 
-/*
-===============
-GScr_IsValidGameType
-===============
-*/
 void GScr_IsValidGameType()
 {
 	const char *v1;
@@ -5247,11 +4173,6 @@ void GScr_IsValidGameType()
 	}
 }
 
-/*
-===============
-GScr_SetVoteString
-===============
-*/
 void GScr_SetVoteString()
 {
 	if ( Scr_GetNumParam() <= 0 )
@@ -5267,11 +4188,6 @@ void GScr_SetVoteString()
 	SV_SetConfigstring(CS_VOTE_NO,     va("%i", level.voteNo));
 }
 
-/*
-===============
-GScr_SetVoteTime
-===============
-*/
 void GScr_SetVoteTime()
 {
 	if ( Scr_GetNumParam() <= 0 )
@@ -5286,11 +4202,6 @@ void GScr_SetVoteTime()
 	SV_SetConfigstring(CS_VOTE_NO,   va("%i", level.voteNo));
 }
 
-/*
-===============
-GScr_SetVoteYesCount
-===============
-*/
 void GScr_SetVoteYesCount()
 {
 	if ( Scr_GetNumParam() <= 0 )
@@ -5304,11 +4215,6 @@ void GScr_SetVoteYesCount()
 	SV_SetConfigstring(CS_VOTE_NO,  va("%i", level.voteNo));
 }
 
-/*
-===============
-GScr_SetVoteNoCount
-===============
-*/
 void GScr_SetVoteNoCount()
 {
 	if ( Scr_GetNumParam() <= 0 )
@@ -5321,11 +4227,6 @@ void GScr_SetVoteNoCount()
 	SV_SetConfigstring(CS_VOTE_NO, va("%i", count));
 }
 
-/*
-===============
-GScr_ClientPrint
-===============
-*/
 void GScr_KickPlayer()
 {
 	int v1;
@@ -5365,11 +4266,6 @@ void GScr_ClientPrint()
 	SV_GameSendServerCommand(v3 - g_entities, SV_CMD_CAN_IGNORE, va("%c \"%s\"", 101, v2));
 }
 
-/*
-===============
-GScr_OpenFile
-===============
-*/
 void GScr_OpenFile()
 {
 	const char *filename;
@@ -5468,11 +4364,6 @@ void GScr_OpenFile()
 	Scr_AddInt(-1);
 }
 
-/*
-===============
-GScr_CloseFile
-===============
-*/
 void GScr_CloseFile()
 {
 	if ( Scr_GetNumParam() <= 0 )
@@ -5513,11 +4404,6 @@ void GScr_CloseFile()
 	Scr_AddInt(1);
 }
 
-/*
-===============
-GScr_FPrintln
-===============
-*/
 void GScr_FPrintln()
 {
 	if ( Scr_GetNumParam() <= 1 )
@@ -5554,11 +4440,6 @@ void GScr_FPrintln()
 	Scr_AddInt(Scr_GetNumParam() - 1);
 }
 
-/*
-===============
-GScr_FReadLn
-===============
-*/
 void GScr_FReadLn()
 {
 	if ( Scr_GetNumParam() <= 0 )
@@ -5623,11 +4504,6 @@ void GScr_FReadLn()
 	Scr_AddInt(Com_GetArgCountOnLine(&buf));
 }
 
-/*
-===============
-GScr_FGetArg
-===============
-*/
 void GScr_FGetArg()
 {
 	if ( Scr_GetNumParam() <= 1 )
@@ -5687,11 +4563,6 @@ void GScr_FGetArg()
 	Scr_AddString(token);
 }
 
-/*
-===============
-GScr_SetArchive
-===============
-*/
 void GScr_SetArchive()
 {
 	SV_EnableArchivedSnapshot(Scr_GetInt(0));
@@ -5709,11 +4580,6 @@ void Scr_StopAllRumbles()
 	;
 }
 
-/*
-===============
-Scr_IsSplitscreen
-===============
-*/
 void Scr_IsSplitscreen()
 {
 	Scr_AddInt(0);
@@ -5731,11 +4597,6 @@ void GScr_SendXboxLiveRanks()
 	;
 }
 
-/*
-===============
-ScrCmd_Unlink
-===============
-*/
 void GScr_SetTeamForTrigger( scr_entref_t entref )
 {
 	gentity_t *ent = GetEntity(entref);
@@ -5765,11 +4626,6 @@ void GScr_SetTeamForTrigger( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-GScr_ClientClaimTrigger
-===============
-*/
 void GScr_ClientClaimTrigger( scr_entref_t entref )
 {
 	gentity_t *clientEnt = GetEntity(entref);
@@ -5792,11 +4648,6 @@ void GScr_ClientClaimTrigger( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-GScr_ClientReleaseTrigger
-===============
-*/
 void GScr_ClientReleaseTrigger( scr_entref_t entref )
 {
 	gentity_t *clientEnt = GetEntity(entref);
@@ -5821,11 +4672,6 @@ void GScr_ClientReleaseTrigger( scr_entref_t entref )
 	triggerEnt->trigger.singleUserEntIndex = ENTITYNUM_NONE;
 }
 
-/*
-===============
-GScr_ReleaseClaimedTrigger
-===============
-*/
 void GScr_ReleaseClaimedTrigger( scr_entref_t entref )
 {
 	gentity_t *triggerEnt = GetEntity(entref);
@@ -6048,11 +4894,6 @@ static scr_method_t methods[] =
 	{ "releaseclaimedtrigger", GScr_ReleaseClaimedTrigger, qfalse, },
 };
 
-/*
-===============
-Scr_GetFunction
-===============
-*/
 void (*Scr_GetFunction( const char **pName, int *type ))( )
 {
 	unsigned int i;
@@ -6074,11 +4915,6 @@ void (*Scr_GetFunction( const char **pName, int *type ))( )
 	return NULL;
 }
 
-/*
-===============
-BuiltIn_GetMethod
-===============
-*/
 void (*BuiltIn_GetMethod( const char **pName, int *type ))( scr_entref_t )
 {
 	int i;
@@ -6100,11 +4936,6 @@ void (*BuiltIn_GetMethod( const char **pName, int *type ))( scr_entref_t )
 	return NULL;
 }
 
-/*
-===============
-Scr_GetMethod
-===============
-*/
 void (*Scr_GetMethod( const char **pName, int *type ))( scr_entref_t )
 {
 	void (*meth)(scr_entref_t);
@@ -6126,11 +4957,6 @@ void (*Scr_GetMethod( const char **pName, int *type ))( scr_entref_t )
 	return BuiltIn_GetMethod(pName, type);
 }
 
-/*
-===============
-Scr_SetOrigin
-===============
-*/
 void Scr_SetOrigin( gentity_t *ent, int offset )
 {
 	vec3_t org;
@@ -6144,11 +4970,6 @@ void Scr_SetOrigin( gentity_t *ent, int offset )
 	}
 }
 
-/*
-===============
-Scr_SetAngles
-===============
-*/
 void Scr_SetAngles( gentity_t *ent, int offset )
 {
 	vec3_t angles;
@@ -6157,11 +4978,6 @@ void Scr_SetAngles( gentity_t *ent, int offset )
 	G_SetAngle(ent, angles);
 }
 
-/*
-===============
-Scr_SetHealth
-===============
-*/
 void Scr_SetHealth( gentity_t *ent, int offset )
 {
 	int health = Scr_GetInt(0);
@@ -6178,11 +4994,6 @@ void Scr_SetHealth( gentity_t *ent, int offset )
 	}
 }
 
-/*
-===============
-GScr_AddVector
-===============
-*/
 void GScr_AddVector( const vec3_t vVec )
 {
 	if ( vVec )
@@ -6195,11 +5006,6 @@ void GScr_AddVector( const vec3_t vVec )
 	}
 }
 
-/*
-===============
-GScr_AddEntity
-===============
-*/
 void GScr_AddEntity( gentity_t *pEnt )
 {
 	if ( pEnt )
@@ -6308,11 +5114,6 @@ void Scr_ParseGameTypeList()
 	g_scr_data.gametype.iNumGameTypes = n;
 }
 
-/*
-===============
-Scr_GetGameTypeNameForScript
-===============
-*/
 char* Scr_GetGameTypeNameForScript( const char *pszGameTypeScript )
 {
 	for ( int i = 0; i < g_scr_data.gametype.iNumGameTypes; i++ )
@@ -6341,11 +5142,6 @@ qboolean Scr_IsValidGameType( const char *pszGameType )
 	return valid;
 }
 
-/*
-===============
-Scr_LoadGameType
-===============
-*/
 void Scr_LoadGameType()
 {
 	unsigned short handle;
@@ -6354,11 +5150,6 @@ void Scr_LoadGameType()
 	Scr_FreeThread( handle );
 }
 
-/*
-===============
-Scr_PlayerConnect
-===============
-*/
 void Scr_StartupGameType()
 {
 	unsigned short handle;
@@ -6381,11 +5172,6 @@ void Scr_PlayerDisconnect( gentity_t *self )
 	Scr_FreeThread( threadId );
 }
 
-/*
-===============
-Scr_PlayerDamage
-===============
-*/
 void Scr_PlayerDamage( gentity_t *self, gentity_t *inflictor, gentity_t *attacker,
                        int damage, int dflags, int meansOfDeath, int iWeapon,
                        const vec3_t vPoint, const vec3_t vDir, int hitLoc, int timeOffset )
@@ -6407,11 +5193,7 @@ void Scr_PlayerDamage( gentity_t *self, gentity_t *inflictor, gentity_t *attacke
 	threadId = Scr_ExecEntThread( self, g_scr_data.gametype.playerdamage, 10 );
 	Scr_FreeThread( threadId );
 }
-/*
-===============
-Scr_PlayerKilled
-===============
-*/
+
 void Scr_PlayerKilled( gentity_t *self, gentity_t *inflictor, gentity_t *attacker,
                        int damage, int meansOfDeath, int iWeapon,
                        const vec3_t vDir, int hitLoc, int psTimeOffset, int deathAnimDuration )
@@ -6433,11 +5215,6 @@ void Scr_PlayerKilled( gentity_t *self, gentity_t *inflictor, gentity_t *attacke
 	Scr_FreeThread( threadId );
 }
 
-/*
-===============
-Scr_VoteCalled
-===============
-*/
 void Scr_VoteCalled( gentity_t *self, const char *command, const char *param1, const char *param2 )
 {
 	Scr_AddString(param2);
@@ -6447,23 +5224,12 @@ void Scr_VoteCalled( gentity_t *self, const char *command, const char *param1, c
 	Scr_Notify(self, scr_const.call_vote, 3);
 }
 
-/*
-===============
-Scr_PlayerVote
-===============
-*/
 void Scr_PlayerVote( gentity_t *self, const char *option )
 {
 	Scr_AddString(option);
 	Scr_Notify(self, scr_const.vote, 1);
 }
 
-/*
-===============
-GScr_Stub
-===============
-*/
-// Unreferenced; the original name did not survive.
 int GScr_Stub()
 {
 	return 0;

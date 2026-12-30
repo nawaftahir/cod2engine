@@ -16,11 +16,6 @@ static float PM_PermuteRestrictiveClipPlanes(const vec3_t velocity, int planeCou
 qboolean PM_SlideMove(pmove_t *pm, pml_t *pml, qboolean gravity);
 void PM_StepSlideMove( pmove_t *pm, pml_t *pml, qboolean gravity );
 
-/*
-==================
-PM_VerifyPronePosition
-==================
-*/
 qboolean PM_VerifyPronePosition( pmove_t *pm, const vec3_t vFallbackOrg, const vec3_t vFallbackVel )
 {
 	playerState_t *ps;
@@ -47,11 +42,6 @@ qboolean PM_VerifyPronePosition( pmove_t *pm, const vec3_t vFallbackOrg, const v
 	return qtrue;
 }
 
-/*
-==================
-PM_PermuteRestrictiveClipPlanes
-==================
-*/
 static float PM_PermuteRestrictiveClipPlanes(const vec3_t velocity, int planeCount, const vec3_t *planes, int *permutation)
 {
 	int planeIndex;
@@ -76,11 +66,6 @@ static float PM_PermuteRestrictiveClipPlanes(const vec3_t velocity, int planeCou
 	return parallel[*permutation];
 }
 
-/*
-==================
-PM_SlideMove
-==================
-*/
 qboolean PM_SlideMove(pmove_t *pm, pml_t *pml, qboolean gravity)
 {
 	int bumpcount, numbumps;

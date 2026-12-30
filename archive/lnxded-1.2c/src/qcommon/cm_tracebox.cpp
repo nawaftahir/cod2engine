@@ -1,11 +1,6 @@
 #include "qcommon.h"
 #include "cm_local.h"
 
-/*
-===================
-CM_CalcTraceEntents
-===================
-*/
 void CM_CalcTraceEntents( TraceExtents *extents )
 {
 	int i;
@@ -18,11 +13,6 @@ void CM_CalcTraceEntents( TraceExtents *extents )
 	}
 }
 
-/*
-===================
-CM_TraceBox
-===================
-*/
 qboolean CM_TraceBox( TraceExtents *extents, const vec3_t mins, const vec3_t maxs, float fraction )
 {
 	float enterFrac;

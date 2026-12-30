@@ -1,4 +1,3 @@
-// World queries.
 #include "gfx.h"
 
 extern const dvar_t *r_lightTweakAmbient;
@@ -9,7 +8,6 @@ extern const dvar_t *r_lightTweakSunColor;
 extern const dvar_t *r_lightTweakSunDiffuseColor;
 extern const dvar_t *r_lightTweakSunDirection;
 
-// Mac debug info name; Retail unreferenced at 101825c8.
 extern const vec3_t vec3_colorintensity = { 0.299f, 0.587f, 0.114f };
 
 void *R_AllocStaticVertexBuffer(void **vb, int sizeInBytes);
@@ -17,7 +15,6 @@ void R_FinishStaticVertexBuffer(void *vb);
 void R_FreeStaticVertexBuffer(IDirect3DVertexBuffer9 *vb);
 extern "C" void Com_Memcpy(void *dest, const void *src, int count);
 
-// Name unconfirmed; Retail out-of-line copy at 10001030 (DX7 32 B, DX9 68 B vertices).
 inline int R_WorldVertexSize()
 {
     return r_rendererInUse->current.integer == 2 ? 0x20 : 0x44;
@@ -34,7 +31,6 @@ IDirect3DVertexBuffer9 *R_CreateWorldVertexBuffer(GfxWorldVertex *vertices, int 
     dataPtr = (byte *)R_AllocStaticVertexBuffer((void **)&worldVb, sizeVerts);
     if (r_rendererInUse->current.integer == 2)
     {
-        // DX7 path: GfxWorldVertex (0x44) -> GfxWorldVertexDx7 (0x20)
         for (vertIndex = 0; vertIndex < vertexCount; vertIndex++)
         {
             GfxWorldVertexDx7 *dst = (GfxWorldVertexDx7 *)dataPtr;
@@ -61,7 +57,6 @@ void R_GetWorldBounds(vec_t *mins, vec_t *maxs)
 
 void R_UpdateLightsFromDvars();
 
-// Retail 10001280: API59 slot28 tail-calls the existing dvar update.
 void R_ResetSunLightParseParams()
 {
     R_UpdateLightsFromDvars();
@@ -69,8 +64,6 @@ void R_ResetSunLightParseParams()
 
 void R_InterpretSunLightParseParamsIntoLights(SunLightParseParams *sunParse, GfxLight *sunLight);
 
-// CoD4 name: reads the r_lightTweak dvars into a parse block
-// Likely name: KisakCOD r_bsp.cpp; Retail 10001290.
 static void R_GetNormalizedColorFromDvar(const dvar_t *dvar, float *outVec)
 {
     int channelIter = 0;
@@ -128,7 +121,6 @@ typedef char WorldDynamicLayoutCheck[(offsetof(GfxWorld, smodelCount) == 0xf4
     && offsetof(r_globals_t, smodelDyncs) == 0x3194
     && sizeof(GfxStaticModelDynamic) == 8 && sizeof(GfxStaticSurface) == 16) ? 1 : -1];
 
-// Retail 10001490: copy the BSP sun settings into the tweak dvars.
 static void R_CopyParseParamsToDvars(const SunLightParseParams *sunParse)
 {
     ri.Dvar_SetFloat(r_lightTweakAmbient, sunParse->ambientScale);
@@ -147,7 +139,6 @@ static void R_CopyParseParamsToDvars(const SunLightParseParams *sunParse)
     ri.Dvar_ChangeResetValue(r_lightTweakSunDirection, r_lightTweakSunDirection->current);
 }
 
-// PINNED100015b0/217; descriptive name for world dynamic-array initialization.
 void R_InitWorldDynamicData()
 {
     int size = rgp.world->smodelCount * sizeof(GfxStaticModelDynamic);
@@ -176,7 +167,6 @@ GfxImage *Image_Register(const char *name, byte semantic, int imageTrack);
 
 typedef char loadWorldChecksumCheck[offsetof(GfxWorld, checksum) == 0x154 ? 1 : -1];
 
-// Retail 10001690: load the BSP and set up per-world state.
 void R_LoadWorld(const char *name, int *checksum)
 {
     RB_InitLightVisHistory(name);

@@ -1,4 +1,3 @@
-// declared first so the optimizer compiles these functions in retail order
 void CG_BulletHitEvent(int sourceEntityNum, float *position, float *normal, float *reflected, int surfType, int event);
 #include "common_types.h"
 #include "imports.h"
@@ -26,7 +25,7 @@ extern void Com_DPrintf(const char *msg, ...);
 extern void Com_Error(errorParm_t code, const char *fmt, ...);
 extern WeaponDef * BG_GetWeaponDef(int iWeapon);
 extern int BG_WeaponIsClipOnly(int weapon);
-extern int CG_PlayEntitySoundAlias(int entitynum, snd_alias_list_t *aliasList);   /* param 2 is a sound-alias ptr, not int (callers pass cgs->media.* which are snd_alias_list_t*) */
+extern int CG_PlayEntitySoundAlias(int entitynum, snd_alias_list_t *aliasList);
 extern int CG_PlaySoundAlias(int entNum, const vec_t *origin, snd_alias_list_t *aliasList);
 extern int CG_PlaySoundAliasByName(int entNum, const vec_t *origin, const char *aliasName);
 extern int CG_PlaySoundAliasAsMasterByName(int entNum, const vec_t *origin, const char *aliasName);
@@ -135,7 +134,6 @@ static const float f_neg16 = -16.0f;
 static const float f_1_4 = 1.399999976158142f;
 static const float f_2_8 = 2.799999952316284f;
 
-// Impact effect table rows, SURF_TYPECOUNT entries each (cg_effects_load_obj g_TypeName).
 #define SURF_TYPECOUNT 23
 #define ENTITYNUM_WORLD 1022
 #define IMPACT_GRENADE_BOUNCE 8
@@ -153,7 +151,7 @@ void CG_CheckEvents(centity_t *cent);
 
 static void PlayProneSound(int entNum, int isFirstPerson, int soundOffset)
 {
-    snd_alias_list_t *alias = *(snd_alias_list_t **)((char *)cgs + soundOffset);   /* was *(int*) -- truncates the ptr on x64 */
+    snd_alias_list_t *alias = *(snd_alias_list_t **)((char *)cgs + soundOffset);
     CG_PlayEntitySoundAlias(entNum, alias);
 }
 
@@ -336,7 +334,7 @@ void CG_ItemPickup(int itemNum)
     }
 }
 
-// retail 0x4da2e0 (also inlined into CG_EntityEvent); name unknown
+// original name unknown
 void CG_EquipmentSound(int entNum, bool isFirstPerson, bool running)
 {
     if (isFirstPerson) {
@@ -573,7 +571,6 @@ void CG_EntityEvent(centity_t *cent, int event)
                                 cgs->media.landDmgSound);
 
         if (clientNum == cg->predictedPlayerState.clientNum) {
-            // fall height in units from the damage fraction
             height = (bg_fallDamageMaxHeight->current.value - bg_fallDamageMinHeight->current.value)
                 * ((float)eventParm * 0.01f) + bg_fallDamageMinHeight->current.value;
             if (!(height <= 12.0f)) {
@@ -658,7 +655,6 @@ void CG_EntityEvent(centity_t *cent, int event)
             if (cg_synchronousClients->current.enabled != 0)
                 break;
 
-            // smooth out stair climbing, q3 EV_STEP
             int deltaTime = cg->time - cg->stepTime;
             float oldStep;
             if (deltaTime < 100) {

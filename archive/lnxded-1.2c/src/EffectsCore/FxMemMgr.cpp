@@ -1,6 +1,3 @@
-// Every effects pool draws 32 KB blocks from one fixed arena. A block's free
-// items form a list threaded through their first word; freeCount < 0 marks
-// the block itself as unused.
 struct FxMemBlock
 {
 	char data[0x7FF0];
@@ -24,7 +21,7 @@ void FxMem_Init()
 		block->freeCount = -1;
 }
 
-// Block management names are unknown; these describe what each does.
+// original names unknown
 FxMemBlock *FxMem_AllocBlock( FxMemBlock *head, int itemCount, int itemSize )
 {
 	FxMemBlock *block;
@@ -68,7 +65,6 @@ void FxMem_FreeBlock( FxMemBlock *block )
 	block->freeCount = -1;
 }
 
-// Returns an item to the block that holds it.
 FxMemBlock *FxMem_FreeItem( void *item, unsigned int itemSize )
 {
 	int offset;

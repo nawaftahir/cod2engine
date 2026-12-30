@@ -29,7 +29,7 @@ static languageInfo_t g_languages[MAX_LANGUAGES] =
 
 static int g_currentAsian;
 
-// Original name and purpose unknown; unreferenced.
+// original name unknown
 const int stringedHooksUnused = 2;
 
 void SEH_UpdateLanguageInfo();
@@ -538,7 +538,7 @@ int Language_IsAsian()
 	return g_currentAsian;
 }
 
-// Original name unknown. False for the languages written without word spaces.
+// original name unknown
 int SEH_LanguageUsesSpaces()
 {
 	switch ( SEH_GetCurrentLanguage() )
@@ -552,7 +552,6 @@ int SEH_LanguageUsesSpaces()
 	}
 }
 
-// Printable length, skipping color codes and line breaks.
 int SEH_PrintStrlen( const char *string )
 {
 	int len;
@@ -597,6 +596,4 @@ qboolean SEH_GetLanguageIndexForName( const char *language, int *langindex )
 	return qfalse;
 }
 
-
-// unreferenced in retail, keeps the .bss layout
 int hooksPad14;

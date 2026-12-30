@@ -4,7 +4,7 @@ Rebuilds `CoD2MP_s.exe`, the Call of Duty 2 1.0 multiplayer client for Windows (
 [checksums.yml](checksums.yml)) from C/C++ source with the original compiler.
 
 **Status: identical.** `make check` rebuilds the exe byte for byte: SHA-256 equals retail and all
-1,699,840 section bytes and the PE header match. A few places (about a dozen, each commented) use a spelling chosen only to make the compiler
+1,699,840 section bytes and the PE header match. A few places use a spelling chosen only to make the compiler
 produce the retail code: a call that never runs, an always-true test, extra parentheses, or unused
 symbols. They add no code; the original spelling there is not known yet. The source list (link order) and per-file flags live in
 the `Makefile`; after editing flags, run `make clean` first (objects do not depend on them).
@@ -12,16 +12,16 @@ the `Makefile`; after editing flags, run `make clean` first (objects do not depe
 ## Renderer
 
 `src/gfx_d3d/` is the source of `gfx_d3d_mp_x86_s.dll`, the Direct3D 9 renderer the client loads (1,851,392 bytes,
-SHA-256 `4553b22d…34f6`). **Status: identical**, header included. Tested in the game together with our exe.
+SHA-256 `4553b22d…34f6`). **Status: identical**, header included. Tested in the game together with the exe built here.
 
 - 58 renderer files, 7 engine files and libjpeg 6b (`src/jpeg-6b/`). It is built by `gfx.mk`.
 - The engine files (`src/universal/com_math.cpp`, `q_shared.cpp`, ...) are shared with the client.
   `GFX_DLL` marks the few places where the two binaries need different code.
-- Names: [gfx_names.tsv](../mp-1.3/gfx_names.tsv) lists every function and where its name comes from. About half of the
+- Names: [mp-1.3-gfx.tsv](../../workspace/names/mp-1.3-gfx.tsv) lists every function and where its name comes from. About half of the
   game functions have a name found in a Mac build of the game, about a quarter one from CoD4 or another reference;
-  for the rest the original name is not known, so the name is ours.
-- Places marked `stand-in` are not the original spelling. They do nothing at run time and only make the compiler
-  produce the retail code. Some `volatile`, `noinline` and `#pragma optimize` uses may be the same.
+  for the rest the original name is not known, so the name is made up.
+- Some calls behind `if (0)` and some `volatile`, `noinline` and `#pragma optimize` are not the original spelling. They only make
+  the compiler produce the original code.
 
 ## Source
 
@@ -35,10 +35,10 @@ SHA-256 `4553b22d…34f6`). **Status: identical**, header included. Tested in th
 
 ## Build
 
-Needs Docker and a Wine image with Visual C++ .NET 2003 (`cl` 13.10.3077, `link` 7.10) named
-`cod2-msvc71-vs2003-ft` (adds `faketime`, see `ft.Dockerfile`), a `vc70/` folder with
-Visual C++ .NET 2002 `cl`/`lib` (the retail `mss32.lib` stub was built with it), `dsound.lib`,
-and the Summer 2004 DirectX SDK `d3d9.lib`. Microsoft tools and libraries are not included.
+Needs Docker, the compiler image `cod2-msvc71-vs2003-ft` (Visual C++ .NET 2003, `cl` 13.10.3077, `link` 7.10, under Wine), a `vc70/`
+folder with Visual C++ .NET 2002 `cl`/`lib` (the original `mss32.lib` stub was built with it), and the Summer 2004 DirectX SDK
+`d3d9.lib`. Microsoft tools and libraries are not included. [Building](../../README.md#building) in the main README says how to make
+the image and which files go into `vc70/`.
 
 Where to get them (Microsoft no longer sells these; you need your own licensed copies):
 
@@ -47,9 +47,6 @@ Where to get them (Microsoft no longer sells these; you need your own licensed c
 | `cl` 13.10.3077, `link` 7.10, `dsound.lib`, Platform SDK libs | Visual Studio .NET 2003 Professional (Visual C++ 7.1) | Archive.org [Disc 1](https://archive.org/details/X09-46364), [Disc 2](https://archive.org/details/X09-46368), [Prerequisites](https://archive.org/details/X09-46366); or Visual Studio subscription downloads |
 | `vc70/cl.exe`, `vc70/lib.exe` | Visual Studio .NET 2002 Professional (Visual C++ 7.0) | Archive.org [Disc 1](https://archive.org/details/X08-65717), [Disc 2](https://archive.org/details/X08-65718) |
 | `d3d9.lib` (import hint 9) | DirectX 9.0c SDK, Summer 2004 | Archive.org [dxsdk_sum2004](https://archive.org/details/dxsdk_sum2004). The [December 2004](https://archive.org/details/dxsdk_dec2004) SDK gives import hint 10 and does not match |
-
-The compiler runs under Wine inside Docker; any 32-bit Wine image with the VS .NET 2003
-`Vc7` folder copied in works, tagged `cod2-msvc71-vs2003` for `ft.Dockerfile`.
 
     make release ANCHOR=/path/to/CoD2MP_s.exe DXSDK=/path/to/dxsdk   # build/release/CoD2MP_s.exe
     make check   ANCHOR=/path/to/CoD2MP_s.exe DXSDK=/path/to/dxsdk   # meter + byte compare

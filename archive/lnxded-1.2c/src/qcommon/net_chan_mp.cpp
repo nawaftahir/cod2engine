@@ -19,8 +19,6 @@ dvar_t      *net_lanauthorize;
 int qport;
 int net_iProfilingOn;
 
-// Unreferenced: a 32-aligned .bss object of up to this size sits between
-// net_iProfilingOn and loopbacks. The binary is stripped, so only its extent is known.
 byte net_chan_unused[0x60];
 
 // there needs to be enough loopback messages to hold a complete
@@ -42,18 +40,12 @@ typedef struct
 
 loopback_t loopbacks[2];
 
-// Local client index for the "[client %i]" traces; always 0 on a dedicated
-// server. Original name unknown: the copy is emitted at the end of this TU.
+// original name unknown
 inline int Net_LocalClientNum()
 {
 	return 0;
 }
 
-/*
-==============
-NET_AdrToString
-==============
-*/
 const char* NET_AdrToString( netadr_t a )
 {
 	static char s[64];
@@ -77,11 +69,6 @@ const char* NET_AdrToString( netadr_t a )
 	return s;
 }
 
-/*
-==============
-NetProf_PrepProfiling
-==============
-*/
 void NetProf_PrepProfiling( netProfileInfo_t **pProf )
 {
 	if ( net_profile->current.integer )
@@ -118,11 +105,6 @@ void NetProf_PrepProfiling( netProfileInfo_t **pProf )
 	}
 }
 
-/*
-==============
-NetProf_AddPacket
-==============
-*/
 void NetProf_AddPacket( netProfileStream_t *pProfStream, int iSize, int bFragment )
 {
 	netProfilePacket_t *pPacket;
@@ -136,11 +118,6 @@ void NetProf_AddPacket( netProfileStream_t *pProfStream, int iSize, int bFragmen
 	pPacket->bFragment = bFragment;
 }
 
-/*
-=============
-NetProf_NewSendPacket
-=============
-*/
 void NetProf_NewSendPacket( netchan_t *pChan, int iSize, int bFragment )
 {
 	if ( !net_iProfilingOn )
@@ -156,11 +133,6 @@ void NetProf_NewSendPacket( netchan_t *pChan, int iSize, int bFragment )
 	}
 }
 
-/*
-=============
-NetProf_NewRecievePacket
-=============
-*/
 void NetProf_NewRecievePacket( netchan_t *pChan, int iSize, int bFragment )
 {
 	if ( !net_iProfilingOn )
@@ -176,11 +148,6 @@ void NetProf_NewRecievePacket( netchan_t *pChan, int iSize, int bFragment )
 	}
 }
 
-/*
-==============
-NetProf_UpdateStatistics
-==============
-*/
 void NetProf_UpdateStatistics( netProfileStream_t *pStream )
 {
 	int i;
@@ -286,11 +253,6 @@ void NetProf_UpdateStatistics( netProfileStream_t *pStream )
 	pStream->iCountedFragments = iNumFragments;
 }
 
-/*
-===============
-Net_DumpProfile_f
-================
-*/
 static void Net_DumpProfile_f( void )
 {
 	if ( !net_iProfilingOn )
@@ -683,11 +645,6 @@ qboolean Netchan_Process( netchan_t *chan, msg_t *msg )
 	return qtrue;
 }
 
-/*
-===============
-NET_CompareBaseAdrSigned
-================
-*/
 int NET_CompareBaseAdrSigned( netadr_t *a, netadr_t *b )
 {
 	if ( a->type != b->type )
@@ -719,21 +676,11 @@ int NET_CompareBaseAdrSigned( netadr_t *a, netadr_t *b )
 	return 0;
 }
 
-/*
-===============
-NET_CompareBaseAdr
-================
-*/
 qboolean NET_CompareBaseAdr( netadr_t a, netadr_t b )
 {
 	return NET_CompareBaseAdrSigned(&a, &b) == 0;
 }
 
-/*
-===============
-NET_CompareAdrSigned
-================
-*/
 int NET_CompareAdrSigned( netadr_t *a, netadr_t *b )
 {
 	if ( a->type != b->type )
@@ -770,41 +717,21 @@ int NET_CompareAdrSigned( netadr_t *a, netadr_t *b )
 	return 0;
 }
 
-/*
-===============
-NET_CompareAdr
-================
-*/
 qboolean NET_CompareAdr( netadr_t a, netadr_t b )
 {
 	return NET_CompareAdrSigned(&a, &b) == 0;
 }
 
-/*
-==============
-NET_IsLocalAddress
-==============
-*/
 qboolean NET_IsLocalAddress( netadr_t adr )
 {
 	return adr.type == NA_LOOPBACK || adr.type == NA_BOT;
 }
 
-/*
-=============
-NET_GetPacket
-=============
-*/
 qboolean NET_GetPacket( netadr_t *net_from, msg_t *net_message )
 {
 	return Sys_GetPacket(net_from, net_message);
 }
 
-/*
-==============
-NET_GetLoopPacket_Real
-==============
-*/
 qboolean NET_GetLoopPacket_Real( int sock, netadr_t *net_from, msg_t *net_message )
 {
 	int i;
@@ -833,21 +760,11 @@ qboolean NET_GetLoopPacket_Real( int sock, netadr_t *net_from, msg_t *net_messag
 	return qtrue;
 }
 
-/*
-==============
-NET_GetLoopPacket
-==============
-*/
 qboolean NET_GetLoopPacket( int sock, netadr_t *net_from, msg_t *net_message )
 {
 	return NET_GetLoopPacket_Real(sock, net_from, net_message);
 }
 
-/*
-==============
-NET_SendLoopPacket
-==============
-*/
 void NET_SendLoopPacket( int sock, int length, const void *data, netadr_t to )
 {
 	int i;
@@ -877,11 +794,6 @@ void NET_SendLoopPacket( int sock, int length, const void *data, netadr_t to )
 	loop->msgs[i].port = port;
 }
 
-/*
-=============
-NET_SendPacket
-=============
-*/
 bool NET_SendPacket( netsrc_t sock, int length, const void *data, netadr_t to )
 {
 	// sequenced packets are shown in netchan, so just show oob
@@ -985,11 +897,6 @@ qboolean NET_OutOfBandData( netsrc_t sock, netadr_t adr, byte *format, int len )
 	return res > 0;
 }
 
-/*
-===============
-NET_OutOfBandPbPacket
-================
-*/
 void NET_OutOfBandPbPacket( netsrc_t sock, netadr_t adr, byte *format, int len )
 {
 	byte string[32768];
@@ -1015,7 +922,6 @@ void NET_OutOfBandPbPacket( netsrc_t sock, netadr_t adr, byte *format, int len )
 		SV_Netchan_AddOOBProfilePacket(iLen);
 }
 
-// Name from the Mac 1.3 symbols.
 void NET_OutOfBandVoiceData( netsrc_t sock, netadr_t adr, byte *format, int len )
 {
 	byte string[32768];
@@ -1097,5 +1003,5 @@ qboolean NET_StringToAdr( const char *s, netadr_t *a )
 	return qtrue;
 }
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static char net_chan_unreferenced[32];

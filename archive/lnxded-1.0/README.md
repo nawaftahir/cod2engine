@@ -19,7 +19,7 @@ The rebuilt binary is the original, so it runs as the original: it loads maps, a
 
 It links against the libraries the original was linked against: Red Hat Linux 6.0's glibc 2.1.1
 and the libstdc++/libgcc of gcc 3.3.4, in the toolchain image
-[`archive/toolchains/linux-2005`](../toolchains/linux-2005).
+[`toolchains/linux-2005`](../../toolchains/linux-2005).
 
 ## Build
 
@@ -56,4 +56,4 @@ that address and compares `.text`, `.rodata`, `.data`, `.gcc_except_table` and i
   sizes and positions are fixed by the layout; their names are neutral placeholders.
 - **Unrecovered constructs.** A few functions keep decompiler-style local names. One
   function (`G_Damage`) needs a dead `register long long` to reproduce the original
-  control flow; the comment there explains why.
+  control flow; the original statement is unknown.

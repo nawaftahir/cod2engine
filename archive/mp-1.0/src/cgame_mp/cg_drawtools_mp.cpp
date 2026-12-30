@@ -7,7 +7,6 @@
 
 extern float fabsf(float x);
 
-// com_math.h
 inline float I_fabs(const float value)
 {
     return fabs(value);
@@ -79,7 +78,6 @@ inline void FastSinCos(const float value, float *pSin, float *pCos)
     }
 }
 
-// RtCW bar flags
 #define BAR_LEFT 0x0001
 #define BAR_CENTER 0x0002
 #define BAR_VERT 0x0004
@@ -103,7 +101,6 @@ static __forceinline int CG_FloatIsNegative(const float x)
     return *(const int *)&x < 0;
 }
 
-// retail 0x4bbcd0, unreferenced; Kisak name
 void Vec4Lerp(const float *from, const float *to, float frac, float *result)
 {
     result[0] = (to[0] - from[0]) * frac + from[0];
@@ -112,7 +109,6 @@ void Vec4Lerp(const float *from, const float *to, float frac, float *result)
     result[3] = (to[3] - from[3]) * frac + from[3];
 }
 
-// retail 0x4bbd10, unreferenced (RtCW shape, no hud alpha)
 void CG_FilledBar(float x, float y, float w, float h, const float *startColor, const float *endColor, const float *bgColor, float frac, int flags)
 {
     vec4_t scolor;
@@ -177,7 +173,6 @@ void CG_FilledBar(float x, float y, float w, float h, const float *startColor, c
     }
 }
 
-// retail 0x4bbf80, unreferenced
 void CG_HorizontalPercentBar(float x, float y, float width, float height, float percent)
 {
     vec4_t bgcolor = {0.5f, 0.5f, 0.5f, 0.3f},
@@ -302,7 +297,7 @@ int CG_DrawSmallDevStringColor(float x, float y, const char *s, const vec_t *col
 {
     return CG_DrawDevString(x, y, s, color, align, cgs->media.smallDevFont, 0);
 }
-// Name from the Mac demo symbols.
+
 byte CG_IsFullViewportRendering(void)
 {
     return cgs->viewX == cg->refdef.x
@@ -354,7 +349,6 @@ float *CG_FadeColor(int startMsec, int totalMsec, int fadeMsec)
     return color;
 }
 
-// retail 0x4bc5c0, unreferenced; Q3 shape without armor (SUPPORTED)
 __forceinline void CG_GetColorForHealth(int health, vec4_t hcolor)
 {
     if (health <= 0) {
@@ -380,7 +374,6 @@ __forceinline void CG_GetColorForHealth(int health, vec4_t hcolor)
         hcolor[1] = (float)(health - 30) / 30.0f;
 }
 
-// retail 0x4bc640, unreferenced
 void CG_ColorForHealth(vec4_t hcolor)
 {
     CG_GetColorForHealth(cg->nextSnap->ps.stats[0], hcolor);
@@ -613,7 +606,7 @@ void G_DebugCircleEx( const float *center, float radius, const float *dir, const
 	vec3_t up;
 	int i;
 	float angle;
-	float unused;	// never referenced
+	float unused;
 	float s;
 	float c;
 
@@ -643,7 +636,7 @@ void G_DebugArc( const float *center, float radius, float angle0, float angle1, 
 	int i;
 	float angleStep;
 	float angle;
-	float unused;	// never referenced
+	float unused;
 	float s;
 	float c;
 

@@ -1,11 +1,9 @@
-// Light definition loading and registry.
 #include "r_local.h"
 #include "r_light.h"
 #include "gfx.h"
 
 GfxLightDef *R_LoadLightDef(const char *name);
 
-// Retail 101d7eb0: one count followed by64 definition pointers.
 struct LightGlobals
 {
     int count;
@@ -15,7 +13,6 @@ static LightGlobals lightGlobals;
 typedef char lightGlobalsLayoutCheck[(sizeof(LightGlobals) == 260 &&
     offsetof(LightGlobals, defs) == 4) ? 1 : -1];
 
-// Retail 10014c60/243: fallback is the registered default, not a missing-name alias.
 GfxLightDef *R_RegisterLightDef(const char *name)
 {
     for (;;)
@@ -28,7 +25,6 @@ GfxLightDef *R_RegisterLightDef(const char *name)
             ri.Printf(0, "Loaded light defs:\n");
             for (int index = 0; index < lightGlobals.count; ++index)
                 ri.Printf(0, "  %s\n", lightGlobals.defs[index]->name);
-            // Retail original call omits the name argument required by its format.
             R_Error(ERR_DROP, "Can't load light def %s; %i unique light defs already loaded", lightGlobals.count);
         }
         GfxLightDef *definition = R_LoadLightDef(name);
@@ -44,25 +40,21 @@ GfxLightDef *R_RegisterLightDef(const char *name)
     }
 }
 
-// Retail 10014d60/18 (Mac name); retail inlines it into R_InitSystems and keeps an uncalled copy.
 void R_InitLightDefs()
 {
     rgp.dlightDef = R_RegisterLightDef("light_dynamic");
 }
 
-// Retail, in 10013080: the definition pointers are not cleared here.
 void R_ShutdownLightDefs()
 {
     lightGlobals.count = 0;
 }
 
-// Point-light scene gathering.
 #pragma optimize("p", on)
 extern const dvar_t *r_dlightLimit;
 const vec_t *R_BoundsForDrawSurf(const GfxDrawSurf *surf);
 float PointToBoxDistSq(const vec3_t point, const vec3_t mins, const vec3_t maxs);
 
-// Retail 10014d90/184: walk the original surfaces backwards and append hits.
 void R_AddPointLightSurfaces(const vec_t *origin, float radius,
     const GfxDrawSurf *drawSurfs, int drawSurfCount)
 {
@@ -80,13 +72,11 @@ void R_AddPointLightSurfaces(const vec_t *origin, float radius,
     }
 }
 
-// Retail 10014e50/212: ordered ties compare true, unordered values false.
 static Bool R_LightImportanceGreaterEqual(const GfxLight *b, const GfxLight *a)
 {
     float radiusSq[2];
     float distSq[2];
     float diff[3];
-    // stand-in: the memcpy orders the second radius load after the first square
     float r = b->position[3];
     radiusSq[0] = r * r;
     memcpy(&r, &a->position[3], 4);
@@ -99,7 +89,6 @@ static Bool R_LightImportanceGreaterEqual(const GfxLight *b, const GfxLight *a)
     return distSq[1] * radiusSq[0] >= distSq[0] * radiusSq[1] ? 1 : 0;
 }
 
-// Retail 10014f30/131: partition the chosen prefix without sorting all lights.
 static void R_MostImportantLights(const GfxLight **lights, int count, int wanted)
 {
     for (;;)
@@ -137,7 +126,6 @@ static void R_MostImportantLights(const GfxLight **lights, int count, int wanted
     }
 }
 
-// Retail 10014fc0/193: only nonempty light partitions occupy output slots.
 int R_GetPointLightPartitions(const GfxDrawSurf *drawSurfs, int drawSurfCount,
     PointLightPartition *partitions, int maxPartitions)
 {

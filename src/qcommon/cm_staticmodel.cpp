@@ -1,0 +1,67 @@
+#include "qcommon.h"
+#include "cm_local.h"
+
+int marker_cm_staticmodel;
+
+void* CM_Hunk_AllocXModel(int size)
+{
+	return Hunk_Alloc(size);
+}
+
+void* CM_Hunk_AllocXModelColl(int size)
+{
+	return Hunk_Alloc(size);
+}
+
+XModel* CM_XModelPrecache(const char *name)
+{
+	return XModelPrecache(name, CM_Hunk_AllocXModel, CM_Hunk_AllocXModelColl);
+}
+
+void CM_TraceStaticModel( cStaticModel_s *sm, trace_t *results, const vec3_t start, const vec3_t end, int contentmask )
+{
+	DObjAnimMat *pose;
+	vec3_t localEnd;
+	vec3_t localStart;
+	vec3_t delta;
+	vec3_t normal;
+
+	VectorSubtract(start, sm->origin, delta);
+	MatrixTransformVector(delta, sm->invAxis, localStart);
+
+	VectorSubtract(end, sm->origin, delta);
+	MatrixTransformVector(delta, sm->invAxis, localEnd);
+
+	pose = XModelGetBasePose(sm->xmodel);
+
+	if ( XModelTraceLine(sm->xmodel, results, pose, localStart, localEnd, contentmask) < 0 )
+	{
+		return;
+	}
+
+	results->entityNum = ENTITYNUM_WORLD;
+	MatrixTransposeTransformVector(results->normal, sm->invAxis, normal);
+	Vec3Normalize(normal);
+	VectorCopy(normal, results->normal);
+}
+
+qboolean CM_TraceStaticModelComplete( cStaticModel_s *sm, const vec3_t start, const vec3_t end, int contentmask )
+{
+	DObjAnimMat *pose;
+	vec3_t localEnd;
+	vec3_t localStart;
+	vec3_t delta;
+	trace_t trace;
+
+	VectorSubtract(start, sm->origin, delta);
+	MatrixTransformVector(delta, sm->invAxis, localStart);
+
+	VectorSubtract(end, sm->origin, delta);
+	MatrixTransformVector(delta, sm->invAxis, localEnd);
+
+	trace.fraction = 1.0;
+
+	pose = XModelGetBasePose(sm->xmodel);
+
+	return XModelTraceLine(sm->xmodel, &trace, pose, localStart, localEnd, contentmask) < 0;
+}

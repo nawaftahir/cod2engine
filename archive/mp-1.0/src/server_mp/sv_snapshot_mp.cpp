@@ -1,36 +1,6 @@
 #include "../qcommon/qcommon.h"
 
-
-/*
-===============
-SV_GetClientPositionsAtTime
-===============
-*/
-// The frame biases are initialized data, not constants.
-
-/*
-====================
-SV_RateMsec
-Return the number of msec a given size message is supposed
-to take to clear, based on the current rate
-TTimo - use sv_maxRate or sv_dl_maxRate depending on regular or downloading client
-====================
-*/
 #define HEADER_RATE_BYTES   48      // include our header, IP header, and some overhead
-
-/*
-=============
-SV_BuildClientSnapshot
-
-Decides which entities are going to be visible to the client, and
-copies off the playerstate and areabits.
-
-This properly handles multiple recursive portals, but the render
-currently doesn't.
-
-For viewing through other player's eyes, clent can be something other than client->gentity
-=============
-*/
 
 cachedSnapshot_t* SV_GetCachedSnapshot( int *pArchiveTime );
 qboolean SV_GetArchivedClientInfo( int clientNum, int *pArchiveTime, playerState_t *ps, clientState_t *cs );
@@ -129,11 +99,6 @@ void SV_EmitPacketEntities( int entNum, int from_num_entities, int from_first_en
 	MSG_WriteBits( msg, ( MAX_GENTITIES - 1 ), GENTITYNUM_BITS );   // end of packetentities
 }
 
-/*
-===============
-SV_EmitPacketClients
-===============
-*/
 void SV_EmitPacketClients( int clientNum, int from_num_clients, int from_first_client, int to_num_clients, int to_first_client, msg_t *msg )
 {
 	clientState_t *oldclient;
@@ -322,11 +287,6 @@ void SV_UpdateServerCommandsToClient( client_t *client, msg_t *msg )
 	client->reliableSent = client->reliableSequence;
 }
 
-/*
-===============
-SV_UpdateServerCommandsToClient_PreventOverflow
-===============
-*/
 void SV_UpdateServerCommandsToClient_PreventOverflow( client_t *client, msg_t *msg, int iMsgSize )
 {
 	int i;
@@ -350,11 +310,6 @@ void SV_UpdateServerCommandsToClient_PreventOverflow( client_t *client, msg_t *m
 		client->reliableSent = i;
 }
 
-/*
-===============
-SV_ShowClientUnAckCommands
-===============
-*/
 void SV_ShowClientUnAckCommands( client_t *client )
 {
 	int i;
@@ -387,11 +342,6 @@ void SV_AddEntToSnapshot( int e, snapshotEntityNumbers_t *eNums )
 	eNums->numSnapshotEntities++;
 }
 
-/*
-===============
-SV_AddArchivedEntToSnapshot
-===============
-*/
 void SV_AddArchivedEntToSnapshot( int e, snapshotEntityNumbers_t *eNums )
 {
 	// if we are full, silently discard entities
@@ -547,11 +497,6 @@ void SV_AddEntitiesVisibleFromPoint( vec3_t origin, int clientNum, snapshotEntit
 	}
 }
 
-/*
-===============
-SV_AddCachedEntitiesVisibleFromPoint
-===============
-*/
 void SV_AddCachedEntitiesVisibleFromPoint( int from_num_entities, int from_first_entity, vec3_t origin, int clientNum, snapshotEntityNumbers_t *eNums, playerState_t *ps )
 {
 	int i, j;
@@ -586,7 +531,6 @@ void SV_AddCachedEntitiesVisibleFromPoint( int from_num_entities, int from_first
 	for ( i = 0 ; i < from_num_entities ; i++ )
 	{
 		ent = &svs.cachedSnapshotEntities[(from_first_entity + i) % CACHED_SNAPSHOT_ENTITY_SIZE];
-		//assert(!entityIndex[ent->s.number]);
 
 		if ( (1 << (clientNum & 31)) & ent->r.clientMask[clientNum >> 5] )
 		{
@@ -638,11 +582,6 @@ void SV_AddCachedEntitiesVisibleFromPoint( int from_num_entities, int from_first
 	}
 }
 
-/*
-=============
-SV_GetCachedSnapshotInternal
-=============
-*/
 cachedSnapshot_t* SV_GetCachedSnapshotInternal( int archivedFrame )
 {
 	cachedSnapshot_t *cachedFrame;
@@ -975,11 +914,6 @@ cachedSnapshot_t* SV_GetCachedSnapshotInternal( int archivedFrame )
 	return cachedFrame;
 }
 
-/*
-==================
-SV_GetCachedSnapshot
-==================
-*/
 cachedSnapshot_t* SV_GetCachedSnapshot( int *pArchiveTime )
 {
 	int archiveTime;
@@ -1031,11 +965,6 @@ cachedSnapshot_t* SV_GetCachedSnapshot( int *pArchiveTime )
 	return NULL;
 }
 
-/*
-===============
-SV_GetCurrentClientInfo
-===============
-*/
 qboolean SV_GetCurrentClientInfo( int clientNum, playerState_t *ps, clientState_t *cs )
 {
 	client_t *client;
@@ -1149,11 +1078,6 @@ bool SV_GetClientPositionsAtTime( int clientNum, int gametime, vec3_t pos )
 	return true;
 }
 
-/*
-===============
-SV_GetArchivedClientInfo
-===============
-*/
 qboolean SV_GetArchivedClientInfo( int clientNum, int *pArchiveTime, playerState_t *ps, clientState_t *cs )
 {
 	cachedSnapshot_t *cachedSnapshot;
@@ -1206,7 +1130,6 @@ fail:
 found:
 	assert(cachedClient);
 
-	// VoroN: Just in case
 	assert(ps);
 	assert(cs);
 
@@ -1276,6 +1199,19 @@ found:
 	return qtrue;
 }
 
+/*
+=============
+SV_BuildClientSnapshot
+
+Decides which entities are going to be visible to the client, and
+copies off the playerstate and areabits.
+
+This properly handles multiple recursive portals, but the render
+currently doesn't.
+
+For viewing through other player's eyes, clent can be something other than client->gentity
+=============
+*/
 void SV_BuildClientSnapshot( client_t *client )
 {
 	vec3_t org;
@@ -1311,7 +1247,6 @@ void SV_BuildClientSnapshot( client_t *client )
 	frame->first_entity = svs.nextSnapshotEntities;
 	frame->first_client = svs.nextSnapshotClients;
 
-	// tests sv.state inline here rather than through SV_Loaded()
 	if ( sv.state != SS_GAME )
 	{
 		return;
@@ -1372,7 +1307,6 @@ void SV_BuildClientSnapshot( client_t *client )
 			frame->num_entities++;
 		}
 
-		// copy the client states out
 		for ( i = 0, client = svs.clients ; i < sv_maxclients->current.integer ; i++, client++ )
 		{
 			if ( client->state < CS_CONNECTED )
@@ -1451,6 +1385,14 @@ void SV_BuildClientSnapshot( client_t *client )
 	}
 }
 
+/*
+====================
+SV_RateMsec
+Return the number of msec a given size message is supposed
+to take to clear, based on the current rate
+TTimo - use sv_maxRate or sv_dl_maxRate depending on regular or downloading client
+====================
+*/
 static int SV_RateMsec( client_t *client, int messageSize )
 {
 	int rate;
@@ -1494,8 +1436,6 @@ SV_SendMessageToClient
 Called by SV_SendClientSnapshot and SV_SendClientGameState
 =======================
 */
-// the 16k compress scratch is scoped through the LargeLocal RAII helper
-// rather than a stack array
 void SV_SendMessageToClient( msg_t *msg, client_t *client )
 {
 	int rateMsec;
@@ -1645,11 +1585,6 @@ void SV_SendClientSnapshot( client_t *client )
 	SV_SendMessageToClient( &msg, client );
 }
 
-/*
-==================
-SV_ArchiveSnapshot
-==================
-*/
 void SV_ArchiveSnapshot()
 {
 	int j;

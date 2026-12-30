@@ -1,7 +1,5 @@
 #include "../qcommon/qcommon.h"
 
-// Water FFT over 4..256 complex samples.
-
 struct complex_s
 {
 	float real;
@@ -49,7 +47,6 @@ void FFT(complex_s *data, unsigned long log2_count, unsigned long stride, int *b
 		}
 	}
 
-	// first two passes fused into radix-4 butterflies (x87 asm on PC)
 	__asm
 	{
 		mov eax, stride

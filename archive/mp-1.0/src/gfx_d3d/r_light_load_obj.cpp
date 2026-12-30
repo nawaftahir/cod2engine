@@ -1,11 +1,9 @@
-// Light definition file loading.
 #include "r_local.h"
 #include "r_light.h"
 
 GfxImage *Image_Register(const char *name, byte semantic, int imageTrack);
 char *I_strlwr(char *text);
 
-// Retail 10015090/68: packed sampler byte and a NUL-terminated image name.
 const byte *R_LoadLightImage(const byte *data, GfxLightImage *image)
 {
     image->samplerState = *data++;
@@ -17,7 +15,6 @@ const byte *R_LoadLightImage(const byte *data, GfxLightImage *image)
     return data + length + 1;
 }
 
-// Retail 100150e0/172: an empty file is freed, a negative read is not.
 GfxLightDef *R_LoadLightDef(const char *name)
 {
     void *buffer;

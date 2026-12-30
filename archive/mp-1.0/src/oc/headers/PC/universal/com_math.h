@@ -207,7 +207,6 @@ struct refexport_t {
     void (*SetLodOrigin)(const refdef_t *refdef);
 };
 
-// Slot order pinned from the 1.0 client CL_InitRef stores (169 slots).
 #ifndef COD2_SDK_TYPES
 struct refimport_t {
     void (*Printf)(int print_level, const char *fmt, ...);
@@ -493,7 +492,6 @@ inline float I_fclamp(const float val, const float min, const float max)
 
 inline int I_fround(const float x)
 {
-    // fistp rounds to nearest; the bias sends exact halves up
     const double bias = 1.0 / (1 << 30);
     int result;
 
@@ -503,13 +501,10 @@ inline int I_fround(const float x)
 
     return result;
 }
-/* fistp rounds to nearest; 0.5 - 2^-30 sends non-integers up (CEIL) or down
-   (FLOOR) and keeps exact integers. Macros: a helper function keeps an
-   out-of-line body under /GL, and retail has none for these sites. */
 #define FAST_CEIL(dst, x) { const double bias = 0.5 - 1.0 / (1 << 30); int result; __asm fld x __asm fadd bias __asm { fistp result } dst = result; }
 #define FAST_FLOOR(dst, x) { const double bias = 0.5 - 1.0 / (1 << 30); __asm fld x __asm fsub bias __asm fistp dst }
 
-// Original name unknown.
+// original name unknown
 static inline int I_ffloor(const float x)
 {
     int result;
@@ -518,7 +513,6 @@ static inline int I_ffloor(const float x)
     return result;
 }
 
-// same helpers as universal/com_math.h (one shared body per program)
 inline void Vector2Set(vec2_t v, const float x, const float y)
 {
     v[0] = x;

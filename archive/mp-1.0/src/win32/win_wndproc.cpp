@@ -4,7 +4,6 @@
 #define K_MWHEELDOWN 205
 #define K_MWHEELUP 206
 
-// Windows 2000+ messages, hidden by the SDK at the default _WIN32_WINNT
 #ifndef WM_MOUSEWHEEL
 #define WM_MOUSEWHEEL 0x020A
 #endif
@@ -15,7 +14,6 @@
 #define MK_XBUTTON2 0x0040
 #endif
 
-// Leading members only; the full layouts live in oc/headers/common_types.h.
 enum { CA_LOADING = 6 };
 struct clientConnection_t
 {
@@ -37,64 +35,62 @@ static dvar_t *vid_xpos;
 static dvar_t *vid_ypos;
 dvar_t *r_fullscreen;
 WinVars_t g_wv;
-// unreferenced storage, size from the retail layout
 int winWndprocUnreferenced;
 int wwP124;
 static dvar_t *r_autopriority;
 
 static UINT MSH_MOUSEWHEEL;
 
-// Windows virtual key -> engine key, indexed by [vk][extended].
 static byte virtualKeyConvert[0x92][2] =
 {
-	{ 0, 0 },         // 00
-	{ 200, 200 },     // VK_LBUTTON
-	{ 201, 201 },     // VK_RBUTTON
-	{ 0, 0 },         // VK_CANCEL
-	{ 202, 202 },     // VK_MBUTTON
-	{ 203, 203 },     // VK_XBUTTON1
-	{ 204, 204 },     // VK_XBUTTON2
-	{ 0, 0 },         // 07
-	{ 127, 127 },     // VK_BACK
-	{ 9, 9 },         // VK_TAB
-	{ 0, 0 },         // 0A
-	{ 0, 0 },         // 0B
-	{ 186, 0 },       // VK_CLEAR
-	{ 13, 191 },      // VK_RETURN
-	{ 0, 0 },         // 0E
-	{ 0, 0 },         // 0F
-	{ 160, 160 },     // VK_SHIFT
-	{ 159, 159 },     // VK_CONTROL
-	{ 158, 158 },     // VK_MENU
-	{ 153, 153 },     // VK_PAUSE
-	{ 151, 151 },     // VK_CAPITAL
-	{ 0, 0 },         // 15
-	{ 0, 0 },         // 16
-	{ 0, 0 },         // 17
-	{ 0, 0 },         // 18
-	{ 0, 0 },         // 19
-	{ 0, 0 },         // 1A
-	{ 27, 27 },       // VK_ESCAPE
-	{ 0, 0 },         // 1C
-	{ 0, 0 },         // 1D
-	{ 0, 0 },         // 1E
-	{ 0, 0 },         // 1F
-	{ 32, 32 },       // VK_SPACE
-	{ 184, 164 },     // VK_PRIOR
-	{ 190, 163 },     // VK_NEXT
-	{ 188, 166 },     // VK_END
-	{ 182, 165 },     // VK_HOME
-	{ 185, 156 },     // VK_LEFT
-	{ 183, 154 },     // VK_UP
-	{ 187, 157 },     // VK_RIGHT
-	{ 189, 155 },     // VK_DOWN
-	{ 0, 0 },         // VK_SELECT
-	{ 0, 0 },         // VK_PRINT
-	{ 0, 0 },         // VK_EXECUTE
-	{ 0, 0 },         // VK_SNAPSHOT
-	{ 192, 161 },     // VK_INSERT
-	{ 193, 162 },     // VK_DELETE
-	{ 0, 0 },         // VK_HELP
+	{ 0, 0 },
+	{ 200, 200 },
+	{ 201, 201 },
+	{ 0, 0 },
+	{ 202, 202 },
+	{ 203, 203 },
+	{ 204, 204 },
+	{ 0, 0 },
+	{ 127, 127 },
+	{ 9, 9 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 186, 0 },
+	{ 13, 191 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 160, 160 },
+	{ 159, 159 },
+	{ 158, 158 },
+	{ 153, 153 },
+	{ 151, 151 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 27, 27 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 32, 32 },
+	{ 184, 164 },
+	{ 190, 163 },
+	{ 188, 166 },
+	{ 182, 165 },
+	{ 185, 156 },
+	{ 183, 154 },
+	{ 187, 157 },
+	{ 189, 155 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 192, 161 },
+	{ 193, 162 },
+	{ 0, 0 },
 	{ '0', '0' },
 	{ '1', '1' },
 	{ '2', '2' },
@@ -105,13 +101,13 @@ static byte virtualKeyConvert[0x92][2] =
 	{ '7', '7' },
 	{ '8', '8' },
 	{ '9', '9' },
-	{ 0, 0 },         // 3A
-	{ 0, 0 },         // 3B
-	{ 0, 0 },         // 3C
-	{ 0, 0 },         // 3D
-	{ 0, 0 },         // 3E
-	{ 0, 0 },         // 3F
-	{ 0, 0 },         // 40
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
 	{ 'a', 'A' },
 	{ 'b', 'B' },
 	{ 'c', 'C' },
@@ -138,64 +134,63 @@ static byte virtualKeyConvert[0x92][2] =
 	{ 'x', 'X' },
 	{ 'y', 'Y' },
 	{ 'z', 'Z' },
-	{ 0, 0 },         // VK_LWIN
-	{ 0, 0 },         // VK_RWIN
-	{ 0, 0 },         // VK_APPS
-	{ 0, 0 },         // 5E
-	{ 0, 0 },         // VK_SLEEP
-	{ 192, 192 },     // VK_NUMPAD0
-	{ 188, 188 },     // VK_NUMPAD1
-	{ 189, 189 },     // VK_NUMPAD2
-	{ 190, 190 },     // VK_NUMPAD3
-	{ 185, 185 },     // VK_NUMPAD4
-	{ 186, 186 },     // VK_NUMPAD5
-	{ 187, 187 },     // VK_NUMPAD6
-	{ 182, 182 },     // VK_NUMPAD7
-	{ 183, 183 },     // VK_NUMPAD8
-	{ 184, 184 },     // VK_NUMPAD9
-	{ 198, 198 },     // VK_MULTIPLY
-	{ 196, 196 },     // VK_ADD
-	{ 0, 0 },         // VK_SEPARATOR
-	{ 195, 195 },     // VK_SUBTRACT
-	{ 193, 193 },     // VK_DECIMAL
-	{ 194, 194 },     // VK_DIVIDE
-	{ 167, 167 },     // VK_F1
-	{ 168, 168 },     // VK_F2
-	{ 169, 169 },     // VK_F3
-	{ 170, 170 },     // VK_F4
-	{ 171, 171 },     // VK_F5
-	{ 172, 172 },     // VK_F6
-	{ 173, 173 },     // VK_F7
-	{ 174, 174 },     // VK_F8
-	{ 175, 175 },     // VK_F9
-	{ 176, 176 },     // VK_F10
-	{ 177, 177 },     // VK_F11
-	{ 178, 178 },     // VK_F12
-	{ 0, 0 },         // VK_F13
-	{ 0, 0 },         // VK_F14
-	{ 0, 0 },         // VK_F15
-	{ 0, 0 },         // VK_F16
-	{ 0, 0 },         // VK_F17
-	{ 0, 0 },         // VK_F18
-	{ 0, 0 },         // VK_F19
-	{ 0, 0 },         // VK_F20
-	{ 0, 0 },         // VK_F21
-	{ 0, 0 },         // VK_F22
-	{ 0, 0 },         // VK_F23
-	{ 0, 0 },         // VK_F24
-	{ 0, 0 },         // 88
-	{ 0, 0 },         // 89
-	{ 0, 0 },         // 8A
-	{ 0, 0 },         // 8B
-	{ 0, 0 },         // 8C
-	{ 0, 0 },         // 8D
-	{ 0, 0 },         // 8E
-	{ 0, 0 },         // 8F
-	{ 197, 197 },     // VK_NUMLOCK
-	{ 0, 0 },         // VK_SCROLL
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 192, 192 },
+	{ 188, 188 },
+	{ 189, 189 },
+	{ 190, 190 },
+	{ 185, 185 },
+	{ 186, 186 },
+	{ 187, 187 },
+	{ 182, 182 },
+	{ 183, 183 },
+	{ 184, 184 },
+	{ 198, 198 },
+	{ 196, 196 },
+	{ 0, 0 },
+	{ 195, 195 },
+	{ 193, 193 },
+	{ 194, 194 },
+	{ 167, 167 },
+	{ 168, 168 },
+	{ 169, 169 },
+	{ 170, 170 },
+	{ 171, 171 },
+	{ 172, 172 },
+	{ 173, 173 },
+	{ 174, 174 },
+	{ 175, 175 },
+	{ 176, 176 },
+	{ 177, 177 },
+	{ 178, 178 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 0, 0 },
+	{ 197, 197 },
+	{ 0, 0 },
 };
 
-// Latin-1 characters from MapVirtualKey -> engine K_ASCII_* keys.
 static byte extendedVirtualKeyConvert[21][2] =
 {
 	{ 0xB5, 128 },
@@ -243,19 +238,11 @@ static void VID_AppActivate( BOOL fActive, BOOL minimize )
 	IN_Activate( g_wv.activeApp );
 }
 
-/*
-=======
-MapKey
-
-Map from windows to engine keynums
-=======
-*/
 static byte MapKey( int key, unsigned int wParam )
 {
 	unsigned int result;
 	int i;
 
-	// the key left of '1' always opens the console
 	if ( ( ( key >> 16 ) & 0xff ) == 0x29 )
 		return '~';
 
@@ -388,7 +375,6 @@ LONG WINAPI MainWndProc( HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam )
 		GetMonitorInfoA( monitor, &monitorInfo );
 		GetWindowRect( hWnd, &r );
 
-		// keep a fullscreen-sized window on the monitor after a mode change
 		if ( r.right - r.left == monitorInfo.rcMonitor.right - monitorInfo.rcMonitor.left
 			&& r.bottom - r.top == monitorInfo.rcMonitor.bottom - monitorInfo.rcMonitor.top )
 		{
@@ -446,12 +432,10 @@ LONG WINAPI MainWndProc( HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam )
 		break;
 
 	case WM_POWERBROADCAST:
-		// refuse suspend requests
 		if ( wParam == PBT_APMQUERYSUSPEND || wParam == PBT_APMQUERYSTANDBY )
 			return BROADCAST_QUERY_DENY;
 		break;
 
-	// Win32 may pack several mouse events into one update, so check all states
 	case WM_MOUSEMOVE:
 	case WM_LBUTTONDOWN:
 	case WM_LBUTTONUP:

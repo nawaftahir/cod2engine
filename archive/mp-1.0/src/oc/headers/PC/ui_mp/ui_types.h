@@ -45,7 +45,7 @@ struct commandDef_t {
 struct keywordHash_s {
     char *keyword;
     qboolean (*func)();
-    intptr_t next;       /* pointer-as-int -> truncated on x64 (intptr_t==int on x86) */
+    intptr_t next;
 };
 
 struct loadAssets_t {

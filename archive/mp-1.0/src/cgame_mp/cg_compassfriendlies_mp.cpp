@@ -29,7 +29,6 @@ inline float I_sqrt(const float value)
     return sqrt(value);
 }
 
-// universal/com_math.h inlines
 inline vec_t Vec2Length(const vec2_t v)
 {
     return I_sqrt(v[0] * v[0] + v[1] * v[1]);
@@ -58,7 +57,6 @@ void CG_ApplyCompassPointerRadiusScale(float *radiusScale);
 void CG_CompassAddWeaponPingInfo(centity_t *cent, const vec_t *origin, int msec);
 void CG_DrawCompassFriendlies(rectDef_t *rect, MaterialHandle material, vec_t *color);
 
-// retail 0x4d4a60
 void CG_CompassAddWeaponPingInfo(centity_t *cent, const vec_t *origin, int msec)
 {
     int eType = cent->nextState.eType;
@@ -110,19 +108,17 @@ void CompassDistToRadius(float dist, float *radius)
 }
 
 
-// retail 0x4d4a80, name unknown
+// original name unknown
 
-// retail 0x4d4ad0, name unknown
+// original name unknown
 void CompassIconSize(float *w, float *h)
 {
     *w = cg_hudCompassSize->current.value * 10.0f;
     *h = cg_hudCompassSize->current.value * 10.0f;
 }
 
-// float consistency from here on (retail)
 #pragma optimize("p", on)
 
-// retail 0x4d4af0
 void CG_DrawCompassFriendlies(rectDef_t *rect, MaterialHandle material, vec_t *color)
 {
     float compassFadeOutAlpha;

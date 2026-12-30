@@ -1,0 +1,490 @@
+address	function	source file	name from
+00401000	Geo_CompareFloat	cod2map/aabbtree.cpp	not recorded
+00401000	Geo_CompareFloat	cod2rad/geometry.cpp	not recorded
+00401030	AabbFindBestSplitPlane	cod2map/aabbtree.cpp	not recorded
+00401900	AabbPartitionItems	cod2map/aabbtree.cpp	not recorded
+004020e0	AabbBuildSubtree	cod2map/aabbtree.cpp	not recorded
+00402290	AabbBuildTree_r	cod2map/aabbtree.cpp	not recorded
+00402480	AabbBuildTree	cod2map/aabbtree.cpp	not recorded
+004027b0	SwapBlock	common/bspfile.c	Quake III Arena
+00402800	SwapShortBlock	common/bspfile.c	not recorded
+004028f0	SwapDrawSurfLumpData	common/bspfile.c	not recorded
+00402a80	SwapMaterialLumpData	common/bspfile.c	not recorded
+00402b80	SwapTriangleLumpData	common/bspfile.c	not recorded
+00402cb0	SwapOccluderLumpData	common/bspfile.c	not recorded
+00402dd0	SwapCollisionPartitionLumpData	common/bspfile.c	not recorded
+00402ed0	SwapCollisionAabbLumpData	common/bspfile.c	not recorded
+00403020	SwapLightGridEntryLumpData	common/bspfile.c	not recorded
+00403120	SwapVisData	common/bspfile.c	not recorded
+00403280	SwapBSPFile	common/bspfile.c	Quake III Arena
+00405380	LoadBSPFile	common/bspfile.c	Quake III Arena
+00406650	WriteBSPFile	common/bspfile.c	Quake III Arena
+00407400	ParseEpair	common/bspfile.c	Quake III Arena
+00407620	ParseEntities	common/bspfile.c	Quake III Arena
+00407740	UnparseEntities	common/bspfile.c	Quake III Arena
+00407a80	SetKeyValue	common/bspfile.c	Quake III Arena
+00407b40	SetBSPFileExtensions	common/bspfile.c	not recorded
+00407cc0	GetBSPFileExtension	common/bspfile.c	not recorded
+00407d30	GetPolyFileExtension	common/bspfile.c	not recorded
+00407da0	Error	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00407dd0	SetErrorHandler	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00407de0	SafeRead	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00407ea0	SafeWrite	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00407f60	LoadFile	libs/cmdlib/cmdlib.cpp	Quake III Arena
+004080a0	StripExtension	libs/cmdlib/cmdlib.cpp	Quake III Arena
+004080f0	qprintf	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00408120	CreatePathFromMaps	libs/cmdlib/cmdlib.cpp	not recorded
+00408500	copystring	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00408550	SetDefaultOptions	cod2rad/cmdline.cpp	not recorded
+004086e0	GetIntOption	cod2rad/cmdline.cpp	not recorded
+00408830	GetFloatOption	cod2rad/cmdline.cpp	not recorded
+00408990	OptVerbose	cod2rad/cmdline.cpp	not recorded
+004089a0	OptQuiet	cod2rad/cmdline.cpp	not recorded
+004089b0	OptWarn	cod2rad/cmdline.cpp	not recorded
+004089d0	OptPlatform	cod2rad/cmdline.cpp	not recorded
+00408a40	OptFast	cod2rad/cmdline.cpp	not recorded
+00408a70	OptExtra	cod2rad/cmdline.cpp	not recorded
+00408aa0	OptModelShadow	cod2rad/cmdline.cpp	not recorded
+00408ab0	OptNoModelShadow	cod2rad/cmdline.cpp	not recorded
+00408ac0	OptTraces	cod2rad/cmdline.cpp	not recorded
+00408b00	OptJitter	cod2rad/cmdline.cpp	not recorded
+00408b30	OptSuperSample	cod2rad/cmdline.cpp	not recorded
+00408b60	OptBounceFraction	cod2rad/cmdline.cpp	not recorded
+00408b90	OptGamma	cod2rad/cmdline.cpp	not recorded
+00408bc0	OptContrastGain	cod2rad/cmdline.cpp	not recorded
+00408bf0	OptThreads	cod2rad/cmdline.cpp	not recorded
+00408c20	OptDumpOptions	cod2rad/cmdline.cpp	not recorded
+00408d50	ParseOptions	cod2rad/cmdline.cpp	not recorded
+00408f10	ParseCommandLine	cod2rad/cmdline.cpp	Quake III Arena
+00409220	Com_Error	cod2rad/cod2rad.cpp	Mac debug symbols
+00409290	Sys_IsMainThread	cod2rad/cod2rad.cpp	Mac debug symbols
+004092a0	main	cod2rad/cod2rad.cpp	Mac debug symbols
+004093d0	MakeCollisionVec	common/collvec.cpp	not recorded
+004095c0	MakeCollisionVecs	common/collvec.cpp	not recorded
+004096a0	AddToBasis	cod2rad/compile.cpp	not recorded
+00409850	AddTransport	cod2rad/compile.cpp	not recorded
+00409b70	ResetSample	cod2rad/compile.cpp	not recorded
+00409c30	TraceTransport	cod2rad/compile.cpp	not recorded
+00409e90	TraceSun	cod2rad/compile.cpp	not recorded
+0040a310	TraceSky	cod2rad/compile.cpp	not recorded
+0040a730	AllocRadiositySamples	cod2rad/compile.cpp	not recorded
+0040a8e0	AddBounce	cod2rad/compile.cpp	not recorded
+0040ab80	BounceSample	cod2rad/compile.cpp	not recorded
+0040ae50	BounceLoop	cod2rad/compile.cpp	not recorded
+0040b040	GatherSample	cod2rad/compile.cpp	not recorded
+0040b130	RunLightCompile	cod2rad/compile.cpp	not recorded
+0040b240	TraceBounceSample	cod2rad/compile.cpp	not recorded
+0040b7a0	TraceSubSample	cod2rad/compile.cpp	not recorded
+0040b890	Geo_ComputeTriangleNormal	cod2rad/geometry.cpp	not recorded
+0040ba00	Geo_AddModelTriangle	cod2rad/geometry.cpp	not recorded
+0040bbe0	Geo_AddModel	cod2rad/geometry.cpp	not recorded
+0040bd20	Geo_AddVertex	cod2rad/geometry.cpp	not recorded
+0040bf40	Geo_AddTriangle	cod2rad/geometry.cpp	not recorded
+0040c070	Geo_SampleAlphaMask	cod2rad/geometry.cpp	not recorded
+0040c1f0	Geo_TraceTriangle	cod2rad/geometry.cpp	not recorded
+0040c440	Geo_LineHitsTriangle	cod2rad/geometry.cpp	not recorded
+0040c5e0	Geo_AllTrianglesPass	cod2rad/geometry.cpp	not recorded
+0040c8b0	Geo_TraceNode	cod2rad/geometry.cpp	not recorded
+0040cb40	Geo_AnyHitNode	cod2rad/geometry.cpp	not recorded
+0040cdb0	Geo_TraceLine	cod2rad/geometry.cpp	not recorded
+0040ce50	Geo_LineHitsAny	cod2rad/geometry.cpp	not recorded
+0040cee0	Geo_Init	cod2rad/geometry.cpp	not recorded
+0040cf00	Geo_PlaneCost	cod2rad/geometry.cpp	not recorded
+0040d100	Geo_ChooseAxialSplitPlane	cod2rad/geometry.cpp	not recorded
+0040da40	Geo_ChooseSplitPlane	cod2rad/geometry.cpp	not recorded
+0040db30	Geo_AllocBspLeaf	cod2rad/geometry.cpp	not recorded
+0040dcc0	Geo_PartitionBySide	cod2rad/geometry.cpp	not recorded
+0040def0	Geo_BuildBspTree_r	cod2rad/geometry.cpp	not recorded
+0040e010	Geo_BuildBspTree	cod2rad/geometry.cpp	not recorded
+0040e1f0	Geo_CopyBspNodes	cod2rad/geometry.cpp	not recorded
+0040e3a0	Geo_ForEachTriangleSample	cod2rad/geometry.cpp	not recorded
+0040e8c0	Geo_AddSampleArea	cod2rad/geometry.cpp	not recorded
+0040e950	Geo_OrthonormalizeBasis	cod2rad/geometry.cpp	not recorded
+0040eab0	Geo_AddTransport	cod2rad/geometry.cpp	not recorded
+0040f220	Geo_CalcTriangleSampleAreas	cod2rad/geometry.cpp	not recorded
+0040f260	Geo_BuildTriangleTransport	cod2rad/geometry.cpp	not recorded
+0040f660	Geo_ForEachTransportSample	cod2rad/geometry.cpp	not recorded
+0040f780	Geo_TransportTriangle	cod2rad/geometry.cpp	not recorded
+0040f7a0	Geo_CalcSampleAreas	cod2rad/geometry.cpp	not recorded
+0040f7c0	Geo_BuildTransport	cod2rad/geometry.cpp	not recorded
+0040f7e0	Geo_SampleTriangle	cod2rad/geometry.cpp	not recorded
+0040f820	Geo_ForEachSample	cod2rad/geometry.cpp	not recorded
+0040f840	Geo_BuildCollisionData	cod2rad/geometry.cpp	not recorded
+0040fa40	Image_ValidateHeader	cod2rad/geometry.cpp	later Call of Duty
+0040faa0	R_Error	cod2rad/geometry.cpp	Mac debug symbols
+0040fb20	GroundLight_Compute	cod2rad/groundlight.cpp	not recorded
+0040feb0	GroundLight_LightModels	cod2rad/groundlight.cpp	not recorded
+0040ffe0	GroundLight_Add	cod2rad/groundlight.cpp	not recorded
+00410070	LightGrid_AddStaticModelOrigin	cod2rad/lightgrid.cpp	not recorded
+004100e0	LightGrid_ReadGridFile	cod2rad/lightgrid.cpp	not recorded
+004103a0	LightGrid_ReadVisCacheLog	cod2rad/lightgrid.cpp	not recorded
+004106c0	LightGrid_ComparePoints	cod2rad/lightgrid.cpp	not recorded
+004106f0	LightGrid_AddStaticModelPoints	cod2rad/lightgrid.cpp	not recorded
+00410860	LightGrid_SortPoints	cod2rad/lightgrid.cpp	not recorded
+00410bd0	LightGrid_ComputeCornerMask	cod2rad/lightgrid.cpp	not recorded
+00410f50	LightGrid_AddEntry	cod2rad/lightgrid.cpp	not recorded
+00411060	LightGrid_AddDirectionalColor	cod2rad/lightgrid.cpp	not recorded
+00411280	LightGrid_ComputeColors	cod2rad/lightgrid.cpp	not recorded
+00411630	LightGrid_FindOrAddColor	cod2rad/lightgrid.cpp	not recorded
+004117d0	LightGrid_PackColors	cod2rad/lightgrid.cpp	not recorded
+00411910	LightGrid_ProcessPoint	cod2rad/lightgrid.cpp	not recorded
+004119a0	LightGrid_CompareEntries	cod2rad/lightgrid.cpp	not recorded
+004119c0	LightGrid_ChooseTraceDirections	cod2rad/lightgrid.cpp	not recorded
+00411ab0	LightGrid_Compute	cod2rad/lightgrid.cpp	not recorded
+00411c40	Lighting_UseLightmap	cod2rad/lighting.cpp	not recorded
+00411d00	Lighting_AllocLightmaps	cod2rad/lighting.cpp	not recorded
+00411df0	Lighting_Sample	cod2rad/lighting.cpp	not recorded
+00412000	Lighting_SubSample	cod2rad/lighting.cpp	not recorded
+00412230	Lighting_DispatchSample	cod2rad/lighting.cpp	not recorded
+00412260	Lighting_DispatchMap	cod2rad/lighting.cpp	not recorded
+00412280	Lighting_ForEachSample	cod2rad/lighting.cpp	not recorded
+004122a0	Lighting_ForEachMap	cod2rad/lighting.cpp	not recorded
+004122c0	Lighting_CountUsefulSample	cod2rad/lighting.cpp	not recorded
+004122d0	Lighting_AssignSampleVars	cod2rad/lighting.cpp	not recorded
+00412350	Lighting_AllocSamples	cod2rad/lighting.cpp	not recorded
+00412550	Lighting_SampleColor	cod2rad/lighting.cpp	not recorded
+00412690	Lighting_GammaToLinear	cod2rad/lighting.cpp	not recorded
+00412720	Lighting_Vec3GammaToLinear	cod2rad/lighting.cpp	not recorded
+004128c0	Lighting_LinearToGamma	cod2rad/lighting.cpp	not recorded
+00412960	Lighting_ColorToByte	cod2rad/lighting.cpp	not recorded
+004129b0	Lighting_ApplyContrast	cod2rad/lighting.cpp	not recorded
+00412f20	Lighting_ColorToGammaByte	cod2rad/lighting.cpp	not recorded
+00413030	Lighting_WriteSample	cod2rad/lighting.cpp	not recorded
+00413480	Lighting_WriteLightmaps	cod2rad/lighting.cpp	not recorded
+00413500	Lighting_AllocAntiBleed	cod2rad/lighting.cpp	not recorded
+00413700	Lighting_FindBleeding	cod2rad/lighting.cpp	not recorded
+00413720	Bleed_SetMask	cod2rad/lightmap_bleed.cpp	not recorded
+004138e0	Bleed_MarkSample	cod2rad/lightmap_bleed.cpp	not recorded
+00413970	Bleed_TexelAreaX2	cod2rad/lightmap_bleed.cpp	not recorded
+00413990	Bleed_SubAreaX2	cod2rad/lightmap_bleed.cpp	not recorded
+004139d0	Bleed_TexelCopy	cod2rad/lightmap_bleed.cpp	not recorded
+00413b60	Bleed_SubCopy	cod2rad/lightmap_bleed.cpp	not recorded
+00413bd0	Bleed_TexelScale	cod2rad/lightmap_bleed.cpp	not recorded
+00413ca0	Bleed_SubScale	cod2rad/lightmap_bleed.cpp	not recorded
+00413d00	Bleed_TexelAdd	cod2rad/lightmap_bleed.cpp	not recorded
+00413f10	Bleed_SubAdd	cod2rad/lightmap_bleed.cpp	not recorded
+00413fe0	Bleed_PingPong	cod2rad/lightmap_bleed.cpp	not recorded
+00414450	Bleed_FinalizeSubValues	cod2rad/lightmap_bleed.cpp	not recorded
+004145c0	Bleed_FixLightmap	cod2rad/lightmap_bleed.cpp	not recorded
+004148f0	Bleed_FixLightmaps	cod2rad/lightmap_bleed.cpp	not recorded
+004149b0	LUDecompose	universal/linearmapping.cpp	original name unknown
+00414d10	LUSolve	universal/linearmapping.cpp	original name unknown
+00414fa0	LinearMapping_Apply	universal/linearmapping.cpp	later Call of Duty
+004151b0	LinearMapping_Setup	universal/linearmapping.cpp	later Call of Duty
+004152c0	LinearMapping_Solve	universal/linearmapping.cpp	original name unknown
+004153a0	ValueForKey	cod2rad/mapio.cpp	Quake III Arena
+00415490	GetVectorForKey	cod2rad/mapio.cpp	Quake III Arena
+004155a0	FindEntity	cod2rad/mapio.cpp	later Call of Duty
+004156e0	GetOrientation	cod2rad/mapio.cpp	not recorded
+00415990	AddWorldspawn	cod2rad/mapio.cpp	not recorded
+00416540	AddBrushModel	cod2rad/mapio.cpp	not recorded
+00416660	AllocModelMemory	cod2rad/mapio.cpp	not recorded
+004166a0	AddStaticModel	cod2rad/mapio.cpp	not recorded
+00416990	AddLight	cod2rad/mapio.cpp	not recorded
+00417080	AddEntity	cod2rad/mapio.cpp	not recorded
+00417210	LoadMapFile	cod2rad/mapio.cpp	Quake III Arena
+00417310	WriteMapFile	cod2rad/mapio.cpp	Quake III Arena
+00417340	Material_ByteSwap	cod2map/materials.cpp	not recorded
+00417420	Material_BuildAlphaMask	cod2map/materials.cpp	not recorded
+004175b0	LoadMaterial	cod2map/materials.cpp	not recorded
+004178a0	ModelCollision_BuildCellTree_r	cod2rad/modelcollision.cpp	not recorded
+00417980	ModelCollision_BuildCellTree	cod2rad/modelcollision.cpp	not recorded
+00417b00	ModelCollision_BuildAabbTree	cod2rad/modelcollision.cpp	not recorded
+00417dc0	ModelCollision_BuildModelDef	cod2rad/modelcollision.cpp	not recorded
+004183d0	ModelCollision_AddStaticModel	cod2rad/modelcollision.cpp	not recorded
+00418780	ModelCollision_TraceAabbNode	cod2rad/modelcollision.cpp	not recorded
+00418950	ModelCollision_TraceModels	cod2rad/modelcollision.cpp	not recorded
+00418a80	ModelCollision_TraceCellNode_r	cod2rad/modelcollision.cpp	not recorded
+00418d10	ModelCollision_TraceLine	cod2rad/modelcollision.cpp	not recorded
+00418d20	PointLight_FindDef	cod2rad/pointlights.cpp	not recorded
+00418e20	PointLight_AddOmni	cod2rad/pointlights.cpp	not recorded
+00418f10	PointLight_AddSpot	cod2rad/pointlights.cpp	not recorded
+00419080	PointLight_Count	cod2rad/pointlights.cpp	not recorded
+00419090	PointLight_Sample	cod2rad/pointlights.cpp	not recorded
+00419610	Poly2dAreaAndCentroid	cod2rad/poly2d.cpp	not recorded
+004197f0	Poly2dSplitByAxis	cod2rad/poly2d.cpp	not recorded
+00419dc0	Poly2dSubdivideGrid	cod2rad/poly2d.cpp	not recorded
+0041a270	LoadPolyFile	cod2rad/polyfile.cpp	not recorded
+0041a570	Com_Printf	cod2rad/print.cpp	Mac debug symbols
+0041a570	Print	cod2rad/print.cpp	Quake III Arena
+0041a5a0	Warning	cod2rad/print.cpp	Quake III Arena
+0041a5d0	ErrorV	cod2rad/print.cpp	not recorded
+0041a640	Error	cod2rad/print.cpp	Quake III Arena
+0041a670	PrintDuration	cod2rad/print.cpp	not recorded
+0041a710	UpdateProgress	cod2rad/print.cpp	not recorded
+0041a890	StartProgress	cod2rad/print.cpp	not recorded
+0041a8f0	SetProgress	cod2rad/print.cpp	not recorded
+0041a910	AddProgress	cod2rad/print.cpp	not recorded
+0041a930	EndProgress	cod2rad/print.cpp	not recorded
+0041aa10	SetTargetPlatformByName	common/targetplatform.cpp	not recorded
+0041ab10	ValidatePlatformSet	common/targetplatform.cpp	not recorded
+0041ab90	ThreadProc	common/threads.cpp	not recorded
+0041ac20	RunThreads	common/threads.cpp	not recorded
+0041ad50	RunThreadsOn	common/threads.cpp	Quake III Arena
+0041add0	Lock	common/threads.cpp	Quake III Arena
+0041ae10	Unlock	common/threads.cpp	Quake III Arena
+0041ae50	CM_CalcTraceEntents	qcommon/cm_tracebox.cpp	Mac debug symbols
+0041aec0	CM_TraceBox	qcommon/cm_tracebox.cpp	Mac debug symbols
+0041b080	ConvertQuatToMat	xanim/dobj.cpp	later Call of Duty
+0041b340	ConvertQuatToSkelMat	xanim/dobj.cpp	later Call of Duty
+0041b6d0	DObjGetBoneIndexInternal	xanim/dobj.cpp	not recorded
+0041b820	DObjCreateDuplicateParts	xanim/dobj.cpp	Mac debug symbols
+0041bef0	DObjSetBounds	xanim/dobj.cpp	text in the program
+0041c080	DObjCreate	xanim/dobj.cpp	Mac debug symbols
+0041c6a0	DObjCreateSkel	xanim/dobj.cpp	Mac debug symbols
+0041c750	DObjGetMatrixArray	xanim/dobj.cpp	text in the program
+0041c880	DObjGetSurface	xanim/dobj.cpp	Mac debug symbols
+0041c920	DObjGetSurfaceName	xanim/dobj.cpp	Mac debug symbols
+0041ca30	DObjGetSurfaces	xanim/dobj.cpp	Mac debug symbols
+0041cdb0	DObjGetBoneName	xanim/dobj.cpp	text in the program
+0041cf70	DObjCalcAnim	xanim/dobj.cpp	Mac debug symbols
+0041d1d0	DObjDumpInfo	xanim/dobj.cpp	Mac debug symbols
+0041d350	DObjCalcSkel	xanim/dobj.cpp	Mac debug symbols
+0041f930	XModelReadSurface	gfx_d3d/r_xsurface_load_obj.cpp	Mac debug symbols
+00420160	MT_GetScore	script/scr_memorytree.cpp	text in the program
+00420270	MT_AddMemoryNode	script/scr_memorytree.cpp	Mac debug symbols
+00420650	MT_RemoveMemoryNode	script/scr_memorytree.cpp	Mac debug symbols
+004208b0	MT_RemoveHeadMemoryNode	script/scr_memorytree.cpp	text in the program
+00420c90	MT_Init	script/scr_memorytree.cpp	Mac debug symbols
+00420db0	MT_AllocIndex	script/scr_memorytree.cpp	Mac debug symbols
+004211c0	MT_FreeIndex	script/scr_memorytree.cpp	Mac debug symbols
+00421540	MT_SafeFreeIndex	script/scr_memorytree.cpp	text in the program
+00421770	MT_InitForceAlloc	script/scr_memorytree.cpp	Mac debug symbols
+004217c0	MT_ForceAllocIndex	script/scr_memorytree.cpp	Mac debug symbols
+00421ad0	MT_FinishForceAlloc	script/scr_memorytree.cpp	Mac debug symbols
+00421b50	SL_ConvertToString	script/scr_stringlist.cpp	Mac debug symbols
+00421be0	SL_DebugConvertToString	script/scr_stringlist.cpp	later Call of Duty
+00421c80	SL_Init	script/scr_stringlist.cpp	Mac debug symbols
+00421d90	SL_FindStringOfLen	script/scr_stringlist.cpp	Mac debug symbols
+00422370	SL_FindString	script/scr_stringlist.cpp	Mac debug symbols
+004223a0	SL_GetStringOfLen	script/scr_stringlist.cpp	Mac debug symbols
+00422f40	SL_GetString_	script/scr_stringlist.cpp	Mac debug symbols
+00422f70	SL_FreeString	script/scr_stringlist.cpp	Mac debug symbols
+004233c0	SL_Clear	script/scr_stringlist.cpp	not recorded
+00423720	SL_Restart	script/scr_stringlist.cpp	not recorded
+00423740	SL_RemoveRefToString	script/scr_stringlist.cpp	Mac debug symbols
+00423900	XModelBad	xanim/xmodel.cpp	Mac debug symbols
+00423970	XModelFree	xanim/xmodel.cpp	Mac debug symbols
+00423a50	XModelPartsFindData	xanim/xmodel.cpp	Mac debug symbols
+00423a60	XModelPartsSetData	xanim/xmodel.cpp	Mac debug symbols
+00423a80	XModelSurfsFindData	xanim/xmodel.cpp	Mac debug symbols
+00423a90	XModelSurfsSetData	xanim/xmodel.cpp	Mac debug symbols
+00423ab0	XModelPrecache	xanim/xmodel.cpp	Mac debug symbols
+00423b40	XModelGetBoneIndex	xanim/xmodel.cpp	Mac debug symbols
+00423be0	XModelGetBounds	xanim/xmodel.cpp	Mac debug symbols
+00423c20	ConsumeQuat	xanim/xmodel_load_obj.cpp	Mac debug symbols
+00423d30	XModelCalcBasePose	xanim/xmodel_load_obj.cpp	later Call of Duty
+00424040	XModelPartsLoadFile	xanim/xmodel_load_obj.cpp	later Call of Duty
+00424560	XModelLoadConfigFile	xanim/xmodel_load_obj.cpp	later Call of Duty
+00424700	XModelLoadCollData	xanim/xmodel_load_obj.cpp	later Call of Duty
+00424d40	XModelLoadFile	xanim/xmodel_load_obj.cpp	later Call of Duty
+004253b0	XModelReadSurfaces	xanim/xmodel_load_obj.cpp	later Call of Duty
+004255c0	R_XModelSurfsLoadFile	xanim/xmodel_load_obj.cpp	later Call of Duty
+00425840	XModelLoadSurfaces	xanim/xmodel_load_obj.cpp	not recorded
+004259c0	XModelLoad	xanim/xmodel_load_obj.cpp	Mac debug symbols
+00425a20	XModelGetName	xanim/xmodel_utils.cpp	Mac debug symbols
+00425a30	XModelGetSurfaces	xanim/xmodel_utils.cpp	Mac debug symbols
+00425bb0	MyAssertHandler	universal/assertive.cpp	later Call of Duty
+00425fa0	FS_HashFileName	universal/com_files.cpp	Mac debug symbols
+00426030	FS_HandleForFile	universal/com_files.cpp	Mac debug symbols
+00426140	FS_FileForHandle	universal/com_files.cpp	Mac debug symbols
+00426280	FS_filelength	universal/com_files.cpp	Mac debug symbols
+00426370	FS_BuildOSPath_Internal	universal/com_files.cpp	Mac debug symbols
+004265b0	FS_CopyFile	universal/com_files.cpp	Mac debug symbols
+00426720	FS_FCloseFile	universal/com_files.cpp	Mac debug symbols
+004267c0	FS_SanitizeFilename	universal/com_files.cpp	Mac debug symbols
+00426ac0	FS_FilesAreLoadedGlobally	universal/com_files.cpp	later Call of Duty
+00426bb0	FS_FOpenFileRead_Internal	universal/com_files.cpp	Mac debug symbols
+004272f0	FS_Read	universal/com_files.cpp	Mac debug symbols
+00427430	FS_ReadFile	universal/com_files.cpp	Mac debug symbols
+00427580	FS_FreeFile	universal/com_files.cpp	Mac debug symbols
+00427600	FS_LoadZipFile	universal/com_files.cpp	Quake III Arena
+00427a30	FS_DisplayPath	universal/com_files.cpp	Mac debug symbols
+00427b20	IwdFileLanguage	universal/com_files.cpp	later Call of Duty
+00427c10	iwdsort	universal/com_files.cpp	Mac debug symbols
+00427d40	FS_AddIwdFilesForGameDirectory	universal/com_files.cpp	Mac debug symbols
+00428110	FS_AddGameDirectory	universal/com_files.cpp	Mac debug symbols
+004283a0	FS_AddLocalizedGameDirectory	universal/com_files.cpp	later Call of Duty
+00428520	FS_RegisterDvars	universal/com_files.cpp	Mac debug symbols
+00428660	FS_Startup	universal/com_files.cpp	Mac debug symbols
+00428a00	FS_InitFilesystem	universal/com_files.cpp	Mac debug symbols
+00428c50	PointOnSphereFromUniformDeviates	universal/com_math.cpp	not recorded
+00428cf0	UniformPointsOnHemisphere	universal/com_math.cpp	Mac debug symbols
+00428ef0	SpiralPointsOnSphere	universal/com_math.cpp	text in the program
+00429140	VecNCompareCustomEpsilon	universal/com_math.cpp	Mac debug symbols
+00429190	Vec3Distance	universal/com_math.cpp	Mac debug symbols
+004291d0	Vec2DistanceSq	universal/com_math.cpp	Mac debug symbols
+004291f0	Vec3Cross	universal/com_math.cpp	Mac debug symbols
+00429250	Vec3MajorAxis	universal/com_math.cpp	Mac debug symbols
+00429310	Vec3Normalize	universal/com_math.cpp	Mac debug symbols
+004293b0	Vec2Normalize	universal/com_math.cpp	Mac debug symbols
+00429420	AngleVectors	universal/com_math.cpp	Mac debug symbols
+00429600	MatrixInverse	universal/com_math.cpp	Mac debug symbols
+00429890	MatrixTransformVector	universal/com_math.cpp	Mac debug symbols
+00429990	QuatMultiply	universal/com_math.cpp	Mac debug symbols
+00429a70	ClearBounds	universal/com_math.cpp	Mac debug symbols
+00429aa0	ClearBounds2D	universal/com_math.cpp	later Call of Duty
+00429ac0	AddPointToBounds	universal/com_math.cpp	Mac debug symbols
+00429b30	AddPointToBounds2D	universal/com_math.cpp	later Call of Duty
+00429b80	ExpandBounds	universal/com_math.cpp	Mac debug symbols
+00429c00	GetRotatedBounds	universal/com_math.cpp	Mac debug symbols
+00429d10	AnglesToAxis	universal/com_math.cpp	Mac debug symbols
+00429d60	PlaneFromPoints	universal/com_math.cpp	Quake III Arena
+00429ec0	Z_FreeInternal	universal/com_memory.cpp	Mac debug symbols
+00429ed0	Z_VirtualFreeInternal	universal/com_memory.cpp	Mac debug symbols
+00429ee0	Z_MallocInternal	universal/com_memory.cpp	Mac debug symbols
+00429fb0	Z_VirtualAllocInternal	universal/com_memory.cpp	Mac debug symbols
+0042a070	CopyStringInternal	universal/com_memory.cpp	Mac debug symbols
+0042a160	Hunk_FindDataForFile	universal/com_memory.cpp	Mac debug symbols
+0042a1f0	Hunk_SetDataForFile	universal/com_memory.cpp	Mac debug symbols
+0042a3d0	Hunk_AllocateTempMemoryInternal	universal/com_memory.cpp	Mac debug symbols
+0042a610	Hunk_FreeTempMemory	universal/com_memory.cpp	Mac debug symbols
+0042a730	Com_Filter	universal/com_shared.cpp	Mac debug symbols
+0042aa00	Com_FilterPath	universal/com_shared.cpp	Mac debug symbols
+0042aad0	Com_Memcpy	universal/com_shared.cpp	Mac debug symbols
+0042aae0	Com_Memset	universal/com_shared.cpp	Mac debug symbols
+0042aaf0	Dvar_CopyString	universal/dvar.cpp	Mac debug symbols
+0042ac10	Dvar_FreeCurrentString	universal/dvar.cpp	not recorded
+0042ac70	Dvar_FreeLatchedString	universal/dvar.cpp	not recorded
+0042acd0	Dvar_AssignCurrentStringValue	universal/dvar.cpp	later Call of Duty
+0042ad70	Dvar_AssignResetString	universal/dvar.cpp	Mac debug symbols
+0042ae60	Dvar_ValueToString	universal/dvar.cpp	Mac debug symbols
+0042b170	Dvar_StringToBool	universal/dvar.cpp	later Call of Duty
+0042b1f0	Dvar_StringToInt	universal/dvar.cpp	later Call of Duty
+0042b260	Dvar_StringToFloat	universal/dvar.cpp	later Call of Duty
+0042b2e0	Dvar_StringToVec2	universal/dvar.cpp	text in the program
+0042b3a0	Dvar_StringToVec3	universal/dvar.cpp	text in the program
+0042b460	Dvar_StringToVec4	universal/dvar.cpp	text in the program
+0042b530	Dvar_StringToEnum	universal/dvar.cpp	Mac debug symbols
+0042b6d0	Dvar_StringToColor	universal/dvar.cpp	Mac debug symbols
+0042b870	Dvar_StringToValue	universal/dvar.cpp	Mac debug symbols
+0042ba50	Dvar_ClampValueToDomain	universal/dvar.cpp	Mac debug symbols
+0042bd20	Dvar_ValueInDomain	universal/dvar.cpp	Mac debug symbols
+0042bf80	Dvar_VectorDomainToString	universal/dvar.cpp	Mac debug symbols
+0042c050	Dvar_DomainToString_Internal	universal/dvar.cpp	Mac debug symbols
+0042c420	Dvar_ValuesEqual	universal/dvar.cpp	Mac debug symbols
+0042c6a0	Dvar_SetLatchedValue	universal/dvar.cpp	Mac debug symbols
+0042c820	Dvar_SetVariant	universal/dvar.cpp	Mac debug symbols
+0042ccb0	Dvar_ClearModified	universal/dvar.cpp	Mac debug symbols
+0042cd20	Dvar_PerformUnregistration	universal/dvar.cpp	Mac debug symbols
+0042ce10	Dvar_UpdateResetValue	universal/dvar.cpp	Mac debug symbols
+0042cf50	Dvar_UpdateValue	universal/dvar.cpp	text in the program
+0042d090	Dvar_MakeExplicitType	universal/dvar.cpp	Mac debug symbols
+0042d300	Dvar_ReinterpretDvar	universal/dvar.cpp	later Call of Duty
+0042d490	Dvar_Reregister	universal/dvar.cpp	later Call of Duty
+0042d8a0	Dvar_RegisterNew	universal/dvar.cpp	later Call of Duty
+0042dbb0	Dvar_RegisterVariant	universal/dvar.cpp	Mac debug symbols
+0042ddf0	Dvar_RegisterBool	universal/dvar.cpp	Mac debug symbols
+0042de40	Dvar_RegisterInt	universal/dvar.cpp	Mac debug symbols
+0042dea0	Dvar_RegisterString	universal/dvar.cpp	Mac debug symbols
+0042e020	Dvar_SetFromStringFromSource	universal/dvar.cpp	Mac debug symbols
+0042e280	Dvar_SetFromStringByName	universal/dvar.cpp	Mac debug symbols
+0042e370	Dvar_Init	universal/dvar.cpp	Mac debug symbols
+0042e3e0	Com_BeginParseSession	universal/q_parse.cpp	Mac debug symbols
+0042e500	Com_ParseCSV	universal/q_parse.cpp	later Call of Duty
+0042e610	Com_ParseExt	universal/q_parse.cpp	Mac debug symbols
+0042eab0	Com_Parse	universal/q_parse.cpp	Mac debug symbols
+0042eb00	Com_ParseOnLine	universal/q_parse.cpp	Mac debug symbols
+0042eff0	Com_AssembleFilepath	universal/q_shared.cpp	later Call of Duty
+0042f280	Com_StripExtension	universal/q_shared.cpp	Mac debug symbols
+0042f350	LittleShort	universal/q_shared.cpp	Mac debug symbols
+0042f360	LittleLong	universal/q_shared.cpp	Mac debug symbols
+0042f370	LittleFloatRead	universal/q_shared.cpp	Mac debug symbols
+0042f380	ShortSwap	universal/q_shared.cpp	Mac debug symbols
+0042f3a0	ShortNoSwap	universal/q_shared.cpp	Mac debug symbols
+0042f3b0	LongSwap	universal/q_shared.cpp	Mac debug symbols
+0042f3e0	LongNoSwap	universal/q_shared.cpp	Mac debug symbols
+0042f3f0	Long64Swap	universal/q_shared.cpp	Mac debug symbols
+0042f470	Long64NoSwap	universal/q_shared.cpp	Mac debug symbols
+0042f480	FloatReadSwap	universal/q_shared.cpp	Mac debug symbols
+0042f4b0	FloatReadNoSwap	universal/q_shared.cpp	Mac debug symbols
+0042f4c0	FloatWriteSwap	universal/q_shared.cpp	Mac debug symbols
+0042f4f0	FloatWriteNoSwap	universal/q_shared.cpp	Mac debug symbols
+0042f500	Swap_InitBigEndian	universal/q_shared.cpp	later Call of Duty
+0042f570	Swap_Init	universal/q_shared.cpp	Mac debug symbols
+0042f650	I_islower	universal/q_shared.cpp	Mac debug symbols
+0042f660	I_strncmp	universal/q_shared.cpp	Mac debug symbols
+0042f6a0	I_stricmp	universal/q_shared.cpp	Mac debug symbols
+0042f7d0	I_strcmp	universal/q_shared.cpp	Mac debug symbols
+0042f8e0	I_stricmpwild	universal/q_shared.cpp	later Call of Duty
+0042fa30	I_strlwr	universal/q_shared.cpp	Mac debug symbols
+0042fa70	Com_sprintf	universal/q_shared.cpp	Mac debug symbols
+0042fab0	CanKeepStringPointer	universal/q_shared.cpp	later Call of Duty
+0042faf0	va	universal/q_shared.cpp	Mac debug symbols
+0042fbb0	OrientationPosToWorldPos	universal/q_shared.cpp	Mac debug symbols
+0042fcc0	OrientationDirToWorldDir	universal/q_shared.cpp	Mac debug symbols
+0042fdc0	I_strncpyz	universal/q_shared.cpp	Mac debug symbols
+0042ff00	Sys_Mkdir	win32/win_common.cpp	Mac debug symbols
+0042ff10	Sys_DefaultCDPath	win32/win_common.cpp	Mac debug symbols
+0042ff20	Sys_DefaultHomePath	win32/win_common.cpp	Mac debug symbols
+0042ff30	Sys_DefaultInstallPath	win32/win_common.cpp	Mac debug symbols
+0042ffb0	Sys_ListFilteredFiles	win32/win_common.cpp	Mac debug symbols
+004301b0	Sys_ListFiles	win32/win_common.cpp	Mac debug symbols
+004304b0	Sys_FreeFileList	win32/win_common.cpp	Mac debug symbols
+00430500	Sys_DirectoryHasContents	win32/win_common.cpp	Mac debug symbols
+00430600	adler32	zlib/adler32.c	library source
+00430760	longest_match	zlib/deflate.c	library source
+00430930	fill_window	zlib/deflate.c	library source
+00430b00	deflate_stored	zlib/deflate.c	library source
+00430dd0	deflate_fast	zlib/deflate.c	library source
+00431230	deflate_slow	zlib/deflate.c	library source
+00431830	inflate_blocks_reset	zlib/infblock.c	library source
+004318c0	inflate_blocks_new	zlib/infblock.c	library source
+004319b0	inflate_blocks	zlib/infblock.c	library source
+00432440	inflate_blocks_free	zlib/infblock.c	library source
+004324f0	inflate_codes_new	zlib/infcodes.c	library source
+00432560	inflate_codes	zlib/infcodes.c	library source
+00432b90	inflate_codes_free	zlib/infcodes.c	library source
+00432bb0	inflate_fast	zlib/inffast.c	library source
+00433010	inflateReset	zlib/inflate.c	library source
+00433060	inflateEnd	zlib/inflate.c	library source
+004330c0	inflateInit2_	zlib/inflate.c	library source
+00433210	inflate	zlib/inflate.c	library source
+004336b0	huft_build	zlib/inftrees.c	library source
+00433be0	inflate_trees_bits	zlib/inftrees.c	library source
+00433ce0	inflate_trees_dynamic	zlib/inftrees.c	library source
+00433ed0	inflate_trees_fixed	zlib/inftrees.c	library source
+00433f00	inflate_flush	zlib/infutil.c	library source
+00434050	gen_bitlen	zlib/trees.c	library source
+00434290	scan_tree	zlib/trees.c	library source
+00434380	send_tree	zlib/trees.c	library source
+00434980	send_all_trees	zlib/trees.c	library source
+00434c20	compress_block	zlib/trees.c	library source
+004350d0	set_data_type	zlib/trees.c	library source
+004351b0	build_tree	zlib/trees.c	library source
+004356c0	tr_stored_block	zlib/trees.c	library source
+00435840	tr_flush_block	zlib/trees.c	library source
+00435bb0	unzlocal_SearchCentralDir	zlib/unzip.c	library source
+00435d10	unzReOpen	zlib/unzip.c	library source
+00435d90	unzGetGlobalInfo	zlib/unzip.c	library source
+00435db0	unzlocal_GetCurrentFileInfoInternal	zlib/unzip.c	library source
+004362a0	unzGetCurrentFileInfo	zlib/unzip.c	library source
+004362f0	unzGoToFirstFile	zlib/unzip.c	library source
+00436360	unzGoToNextFile	zlib/unzip.c	library source
+00436400	unzGetCurrentFileInfoPosition	zlib/unzip.c	library source
+00436420	unzSetCurrentFileInfoPosition	zlib/unzip.c	library source
+00436490	unzlocal_CheckCurrentFileCoherencyHeader	zlib/unzip.c	library source
+00436690	unzReadCurrentFile	zlib/unzip.c	library source
+00436870	unzCloseCurrentFile	zlib/unzip.c	library source
+00436900	unzOpen	zlib/unzip.c	library source
+00436b40	unzClose	zlib/unzip.c	library source
+00436bd0	unzOpenCurrentFile	zlib/unzip.c	library source
+00436d40	zcalloc	zlib/zutil.c	library source
+00436d50	zcfree	zlib/zutil.c	library source
+00436d60	Wavelet_ConsumeBits	gfx_d3d/r_image_wavelet.cpp	Mac debug symbols
+00436e90	Wavelet_AddDeltaToMipmap	gfx_d3d/r_image_wavelet.cpp	later Call of Duty
+00437350	Wavelet_DecompressLevel	gfx_d3d/r_image_wavelet.cpp	Mac debug symbols
+00438d80	Image_CopyBitmapData	gfx_d3d/r_imagedecode.cpp	later Call of Duty
+00438f80	Image_DecodeWavelet	gfx_d3d/r_imagedecode.cpp	later Call of Duty
+004392c0	Image_DecodeBitmap	gfx_d3d/r_imagedecode.cpp	later Call of Duty
+004394e0	Image_DecompressDxt1_Internal	gfx_d3d/r_imagedecode.cpp	later Call of Duty
+00439b70	Image_DecompressDxt1	gfx_d3d/r_imagedecode.cpp	later Call of Duty
+00439b90	Image_DecompressDxt3	gfx_d3d/r_imagedecode.cpp	later Call of Duty
+00439dd0	Image_DecompressDxt5	gfx_d3d/r_imagedecode.cpp	later Call of Duty
+0043a0a0	Image_DecodeDxtc	gfx_d3d/r_imagedecode.cpp	later Call of Duty
+0043a4d0	Image_GetRawPixels	gfx_d3d/r_imagedecode.cpp	later Call of Duty
+0043a7f0	R_LoadLightDef	gfx_d3d/r_light_load_obj.cpp	Mac debug symbols
+0043a950	XSurfaceGetNumTris	gfx_d3d/r_xsurface.cpp	Mac debug symbols
+0043a960	XSurfaceGetTris	gfx_d3d/r_xsurface.cpp	Mac debug symbols
+0043aaf0	XSurfaceGetVerts	gfx_d3d/r_xsurface.cpp	Mac debug symbols
+0043aff0	InitFilesystem	cod2rad/UNNAMED_initfilesystem.cpp	not recorded

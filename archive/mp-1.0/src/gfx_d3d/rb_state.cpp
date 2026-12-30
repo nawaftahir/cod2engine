@@ -1,4 +1,3 @@
-// Backend D3D state cache: only calls into the device when a value changes.
 #include <string.h>
 #include <stddef.h>
 #include "r_local.h"
@@ -12,8 +11,6 @@ __declspec(align(128)) DxState dxState = { 0 };
 typedef char sampler_device_lost_offset[(offsetof(DxGlobals, deviceLost) == 0x2d3c) ? 1 : -1];
 void RB_SetDepthRange(float nearValue, float farValue);
 void RB_SetAnisotropy();
-
-// Retail retail 0x101906b0, indexed by r_textureMode
 
 static const unsigned char defaultSamplerStateTable[] = { 1, 2, 6, 10, 11 };
 static void RB_GetSamplerFilterModes(unsigned char samplerState, DWORD *minFilter, DWORD *magFilter);
@@ -72,7 +69,6 @@ enum
 	DXS1_DEPTHTEST_DISABLE = 2
 };
 
-// PC 1.0 table at 0x10190714: D3DTEXF_NONE, POINT, LINEAR, ANISOTROPIC
 static const DWORD s_filterTable[4] = { 0, 1, 2, 3 };
 static const DWORD s_stencilOpTable[8] = { 1, 2, 3, 4, 5, 6, 7, 8 };
 static const DWORD s_stencilFuncTable[8] = { 1, 2, 3, 4, 5, 6, 7, 8 };
@@ -119,7 +115,6 @@ struct DxTextureStageEnums
 	D3DTEXTURESTAGESTATETYPE arg[3];
 };
 
-// PC 1.0 table at 0x101907a8: D3DTOP value and the arguments it reads
 static const DxTextureOpDecode s_textureOpTable[23] =
 {
 	{ 1, 0 }, { 2, 1 }, { 3, 2 }, { 4, 3 }, { 5, 3 }, { 6, 3 }, { 7, 3 }, { 8, 3 },
@@ -127,10 +122,8 @@ static const DxTextureOpDecode s_textureOpTable[23] =
 	{ 18, 3 }, { 19, 3 }, { 20, 3 }, { 21, 3 }, { 24, 3 }, { 25, 7 }, { 26, 7 }
 };
 
-// Retail 10190860, 7 entries (next table at 1019087c); index 7 reads past it as in retail.
 static const DWORD s_textureArgTable[7] = { 6, 1, 0, 4, 5, 2, 3 };
 
-// PINNED1019087c: one viewport policy for each of the13 render targets.
 static const GfxViewportBehavior s_viewportBehaviorForRenderTarget[13] = {
 	GFX_USE_VIEWPORT_FOR_VIEW, GFX_USE_VIEWPORT_FULL, GFX_USE_VIEWPORT_FULL,
 	GFX_USE_VIEWPORT_FOR_VIEW, GFX_USE_VIEWPORT_FOR_VIEW, GFX_USE_VIEWPORT_FULL,
@@ -181,16 +174,12 @@ void RB_SetInitialDx7State();
 void RB_SetInitialState();
 void RB_UpdateViewportConstants();
 
-// Retail keeps no out-of-line copy of these three (byte search), so they are not functions.
 #define RB_InvalidateCodeMatrix(matrix) \
 	((matrix)->valid[0] = 0, (matrix)->valid[1] = 0, (matrix)->valid[2] = 0, (matrix)->valid[3] = 0)
 #define RB_ValidatePrimaryCodeMatrix(matrix) \
 	((matrix)->valid[0] = 1, (matrix)->valid[1] = 0, (matrix)->valid[2] = 0, (matrix)->valid[3] = 0)
 #define RB_UsingDx7Renderer() (r_rendererInUse->current.integer == 2)
 
-/* Names unconfirmed. Retail copies at 1003c0d0/e0/f0 (Retail); the third is a wrapper of the first:
-   {0x18128812, 0xe00e0007}, {[1] = 0xe00e0007, [0] = 0x19128912}, {0x18128812, 0xe00e0007}.
-   A used static helper in this TU keeps a copy where it is defined. */
 static void R_SetDefaultStateBits(unsigned int *stateBits)
 {
 	stateBits[0] = 0x18128812;
@@ -208,7 +197,6 @@ static void RB_SetDefaultRefStateBits(unsigned int *stateBits)
 	R_SetDefaultStateBits(stateBits);
 }
 
-// name unconfirmed: tail of the Dx7 fixed-function state init
 void RB_SetInitialDx7State()
 {
 	D3DMATERIAL9 material;
@@ -248,7 +236,6 @@ void RB_SetInitialDx7State()
 		dxState.genTexCoords[stageIndex] = 0;
 }
 
-// PINNED1003c2a0/252; the cache starts with invalid float bit patterns.
 void RB_SetInitialState()
 {
 	int samplerIndex;
@@ -514,7 +501,6 @@ void RB_ChangeState_1(int stateBits1)
 	dxState.activeStateBits[1] = stateBits1;
 }
 
-// Name unconfirmed; Retail 1003d210/29. Uncalled retail copy, inlined in RB_ChangeTextureStageState.
 static __forceinline DWORD RB_DecodeTextureStageArg(int argBits)
 {
 	DWORD texArg = s_textureArgTable[argBits & 7];
@@ -629,7 +615,6 @@ void RB_SetAnisotropy()
 	if (dx.anisotropy > dx.maxAnisotropy)
 		dx.anisotropy = dx.maxAnisotropy;
 #if GFX_VERSION >= 13
-	// Retail 1.3 1003dcb0: anisotropic filters only where the caps allow them
 	if (dx.anisotropy <= 1)
 	{
 		dx.anisotropy = 0;
@@ -760,7 +745,6 @@ void RB_InitImages()
 	}
 }
 
-// Mac name; Retail 1003dde0/44. Uncalled in retail (rb_backend repeats the body inline).
 void RB_SetWorldMatrixForEntity(const GfxEntity *entity)
 {
 	MatrixSet44(backEnd.codeMatrixStack[backEnd.codeMatrixStackLevel].world.matrix[0].m,
@@ -768,7 +752,6 @@ void RB_SetWorldMatrixForEntity(const GfxEntity *entity)
 	RB_ChangedWorldMatrix(entity->scale);
 }
 
-// Mac name; Retail 1003de10/13. Uncalled in retail.
 GfxCodeMatrix *RB_GetActiveWorldMatrix()
 {
 	return &backEnd.codeMatrixStack[backEnd.codeMatrixStackLevel].world;
@@ -826,7 +809,6 @@ void RB_SetViewMatrixForWDx7(float w)
 	R_DX_CALL(dx.device->SetTransform( D3DTS_VIEW, &transform ));
 }
 
-// name unconfirmed: projection[0] already written by the caller
 void RB_ProjectionMatrixChanged()
 {
 	GfxCodeMatrices *activeMatrices;
@@ -845,7 +827,6 @@ void RB_ProjectionMatrixChanged()
 		R_DX_CALL(dx.device->SetTransform( D3DTS_PROJECTION, &activeMatrices->projection.matrix[0] ));
 }
 
-// Mac name; Retail 1003e220/64. Uncalled in retail.
 void RB_SetProjectionMatrix(const D3DMATRIX *matrix)
 {
 	memcpy(&RB_GetActiveCodeMatrices()->projection.matrix[0], matrix, sizeof(D3DMATRIX));
@@ -858,7 +839,6 @@ void RB_SetDepthHackNearClip(float nearClip)
 	RB_ProjectionMatrixChanged();
 }
 
-// Mac name; Retail 1003e270/41. Uncalled in retail; invalidates stack zero only.
 void RB_SetShadowLookupMatrix(const D3DMATRIX *matrix)
 {
 	GfxCodeMatrix *lookup = &backEnd.codeMatrixStack[0].shadowLookupMatrix;
@@ -869,7 +849,6 @@ void RB_SetShadowLookupMatrix(const D3DMATRIX *matrix)
 	lookup->valid[3] = false;
 }
 
-// name unconfirmed: copies the view parms matrices into the active code matrices
 static void RB_CopyViewParmsMatrices(const GfxViewParms *viewParms)
 {
 	GfxCodeMatrices *activeMatrices;
@@ -903,7 +882,6 @@ void RB_SetMatricesForView(const GfxViewParms *viewParms)
 	}
 }
 
-// Retail, in 1002f71c and 100414ae: copy all 0xcd0 bytes before advancing.
 void RB_PushMatrixStack()
 {
     backEnd.codeMatrixStack[backEnd.codeMatrixStackLevel + 1] =
@@ -927,7 +905,6 @@ void RB_InitSceneViewport()
 	backEnd.sceneViewport.height = vidConfig.height;
 }
 
-// Mac name; Retail 1003e630/80. Uncalled in retail.
 bool RB_GetViewport(GfxViewport *outViewport)
 {
 	if (dxState.viewportBehavior == GFX_USE_VIEWPORT_FULL)
@@ -944,13 +921,11 @@ bool RB_GetViewport(GfxViewport *outViewport)
 	return true;
 }
 
-// Viewport calculation.
 void RB_UpdateViewportConstants()
 {
 	float invRenderTargetSize[2];
 	float renderTargetHeight;
 	float renderTargetWidth;
-	// stand-in: keep viewportCenter/viewportOffset/halfViewportSize unshared at retail's 0x34 frame slots
 	union { float v[2]; struct { volatile float x; float y; } s; } viewportCenter;
 	struct { float x; float y; } viewportOffset;
 	float halfViewportSize[2];
@@ -983,7 +958,6 @@ void RB_UpdateViewportConstants()
 	*(volatile float *)&viewportOffset.y = viewport.y * invH;
 	viewportCenter.s.x = viewportCenter.s.x + viewportOffset.x;
 	viewportCenter.s.y = viewportCenter.s.y + viewportOffset.y;
-	// The retail copy at 1003c0b0 is VectorMA2; this is its only user here.
 	VectorMA2(viewportCenter.v, 0.5f, invRenderTargetSize, viewportCenter.v);
 	RB_SetCodeConstant(43, renderTargetWidth, renderTargetHeight, invW, invH);
 	RB_SetCodeConstant(46, halfViewportSize[0], -halfViewportSize[1], 0.0f, 1.0f);
@@ -1034,13 +1008,11 @@ void RB_UpdateViewport()
 	}
 }
 
-// Name unconfirmed; Retail 1003ea20/13. Uncalled in retail.
 GfxViewportBehavior RB_GetViewportBehavior()
 {
 	return s_viewportBehaviorForRenderTarget[dxState.renderTargetId];
 }
 
-// PINNED1003ea30--1003ec15; the inventory omits the final6 bytes.
 void RB_SetRenderTarget(GfxRenderTargetId newTargetId)
 {
 	if (newTargetId == dxState.renderTargetId)
@@ -1072,7 +1044,6 @@ void RB_SetRenderTarget(GfxRenderTargetId newTargetId)
 	RB_UpdateViewportConstants();
 }
 
-// Names unconfirmed; Retail 1003ec20, 1003ec30, 1003ec40 (10 B each). Uncalled in retail.
 void RB_ClearPixelShader()
 {
 	RB_ChangePixelShader(0);
@@ -1088,14 +1059,12 @@ void RB_ClearFVF()
 	RB_SetFVF(0);
 }
 
-// Retail 1003ec50/33: preserve each live sampler state while binding white.
 void RB_BindWhiteImages()
 {
 	for (int index = 0; index < 16; ++index)
 		RB_SetSampler(index, dxState.samplerState[index], rgp.whiteImage);
 }
 
-// Mac name; Retail 1003ec80/36. Same body as RB_BindWhiteImages, uncalled in retail.
 void RB_BindDefaultImages()
 {
 	for (int index = 0; index < 16; ++index)
@@ -1120,7 +1089,6 @@ void RB_ChangeStreamSource(int streamIndex, IDirect3DVertexBuffer9 *vb, int vert
 	dxState.vertexBufferDeselecting = NULL;
 }
 
-// Retail, in 10013080: only the one PC stream participates in shutdown.
 void RB_ClearAllStreamSources()
 {
     if (dxState.streams[0].vb || dxState.streams[0].offset || dxState.streams[0].stride)

@@ -40,13 +40,11 @@ void CG_InitMarkPolys(void);
 void CG_AddMarks(void);
 void CG_ImpactMark(MaterialHandle markMaterial, const vec_t *origin, const vec_t *dir, float orientation, const vec_t *color, float radius);
 
-// universal/com_math.h inlines
 inline int I_max(const int x, const int y)
 {
     return I_sel(x - y, x, y);
 }
 
-// Name from CoD4 com_pack; body at retail 0x4c7df0.
 static void Byte4PackVertexColor(const float *from, unsigned char *to)
 {
     to[2] = (unsigned char)I_max(0, I_min(255, I_fround(from[0] * 255.0f)));
@@ -82,7 +80,6 @@ void CG_InitMarkPolys(void)
     }
 }
 
-// retail 0x4c7f70; Q3 cg_marks.c, keeps Q3's error string
 void CG_FreeMarkPoly(MarkPoly *le)
 {
     if (!le->prevMark)
@@ -93,7 +90,7 @@ void CG_FreeMarkPoly(MarkPoly *le)
     cg_freeMarkPolys = le;
 }
 
-// retail 0x4c7fb0, unreferenced (CG_AllocMark has its own copy); name unknown
+// original name unknown
 MarkPoly *CG_LeastRecentlyDrawnMark_4c7fb0(void)
 {
     MarkPoly *mark;
@@ -107,14 +104,12 @@ MarkPoly *CG_LeastRecentlyDrawnMark_4c7fb0(void)
     return le;
 }
 
-// retail 0x4c7fe0; Q3 shape, CG_FreeMarkPoly inlined (SUPPORTED)
 static MarkPoly *CG_AllocMark(void)
 {
     MarkPoly *le;
     MarkPoly *mark;
 
     if (!cg_freeMarkPolys) {
-        // free the least recently drawn mark
         mark = cg->activeMarkPolys.prevMark;
         le = mark;
         while (mark != &cg->activeMarkPolys) {

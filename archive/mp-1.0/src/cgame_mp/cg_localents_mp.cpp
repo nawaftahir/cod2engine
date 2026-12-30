@@ -9,7 +9,6 @@ localEntity_t *cg_localEntities = cg_eachClientLocalEntities[0];
 localEntity_t *cg_activeLocalEntities = cg_eachClientActiveLocalEntities;
 localEntity_t *cg_eachClientFreeLocalEntities[1];
 localEntity_t *cg_freeLocalEntities = cg_eachClientFreeLocalEntities[0];
-/* dvar globals */
 extern const dvar_t *cg_tracerLength;
 
 extern void BG_EvaluateTrajectory( const trajectory_t *tr, int atTime, vec3_t result );

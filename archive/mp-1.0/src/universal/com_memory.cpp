@@ -6,7 +6,6 @@ static fileData_t *com_fileDataHashTable[FILEDATA_HASH_SIZE];
 static fileData_t *com_hunkData;
 dvar_t *com_dedicated;
 
-// storage in its original order; the unreferenced blocks keep that layout
 static int g_largeLocalPos = 0;
 static char mem_unreferenced0[0x58] __attribute__((aligned(4)));
 ALIGNED(128) static byte g_largeLocalBuf[0x80000];
@@ -32,7 +31,6 @@ void Z_VirtualFreeInternal( void *ptr )
 	VirtualFree( ptr, 0, MEM_RELEASE );
 }
 
-// retail 0x42a990, ri.Z_VirtualDecommitInternal
 void Z_VirtualDecommitInternal( void *ptr, int size )
 {
 	VirtualFree( ptr, size, MEM_DECOMMIT );
@@ -81,7 +79,6 @@ void *Z_MallocGarbageInternal( int size )
 	return buf;
 }
 
-// retail 0x42aa50 (inlined in Z_VirtualAllocInternal); CoD4 name (SUPPORTED)
 void *Z_TryVirtualAllocInternal( int size )
 {
 	return VirtualAlloc( NULL, size, MEM_COMMIT, PAGE_READWRITE );
@@ -98,13 +95,11 @@ void *Z_VirtualAllocInternal( unsigned int size )
 	return buf;
 }
 
-// retail 0x42aaa0, ri.Z_VirtualReserveInternal
 void *Z_VirtualReserveInternal( int size )
 {
 	return VirtualAlloc( NULL, size, MEM_RESERVE, PAGE_READWRITE );
 }
 
-// retail 0x42aac0, ri.Z_VirtualCommitInternal
 void Z_VirtualCommitInternal( void *ptr, int size )
 {
 	if ( !VirtualAlloc( ptr, size, MEM_COMMIT, PAGE_READWRITE ) )

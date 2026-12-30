@@ -1,4 +1,3 @@
-// Shared PC scene and LOD records; field names agree with the common/Mac view.
 #pragma once
 #include <stddef.h>
 #ifndef GFX_OC_TYPES

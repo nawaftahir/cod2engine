@@ -6,7 +6,7 @@
 typedef struct XModelConfig XModelConfig;
 typedef struct DSurface_s DSurface;
 #ifndef COD2_SDK_TYPES
-typedef void * (*Alloc_t)(int);   /* real allocator(size) sig; matches common_types.h */
+typedef void * (*Alloc_t)(int);
 #endif
 
 typedef struct TestLod TestLod;

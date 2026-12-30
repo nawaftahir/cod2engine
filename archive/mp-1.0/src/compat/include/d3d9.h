@@ -1,4 +1,3 @@
-// Minimal DirectX 9 declarations; the DX9 SDK headers are not part of the toolchain image.
 #pragma once
 
 #include <windows.h>

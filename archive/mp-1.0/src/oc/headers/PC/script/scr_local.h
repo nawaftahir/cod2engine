@@ -40,20 +40,20 @@ struct stype_t {
 struct BreakStatementInfo {
     const char *codePos;
     const char *nextCodePos;
-    struct BreakStatementInfo *next;   /* compile-time temp list; was int -> truncated the pointer on x64 */
+    struct BreakStatementInfo *next;
 };
 
 struct CaseStatementInfo {
     unsigned int name;
     const char *codePos;
     unsigned int sourcePos;
-    struct CaseStatementInfo *next;   /* compile-time temp list; was int -> truncated the pointer on x64 */
+    struct CaseStatementInfo *next;
 };
 
 struct ContinueStatementInfo {
     const char *codePos;
     const char *nextCodePos;
-    struct ContinueStatementInfo *next;   /* compile-time temp list; was int -> truncated the pointer on x64 */
+    struct ContinueStatementInfo *next;
 };
 
 struct OpcodeLookup {
@@ -68,7 +68,7 @@ struct PrecacheEntry {
     scr_string_t filename;
     Bool include;
     unsigned int sourcePos;
-    struct PrecacheEntry *next;   /* links per-file precache arrays; was int -> truncated the pointer on x64 */
+    struct PrecacheEntry *next;
 };
 
 struct SaveSourceBufferInfo {
@@ -89,8 +89,6 @@ struct SourceLookup {
     unsigned int sourcePos;
     int type;
 };
-
-// UI_ScrollPane / UI_VerticalDivider are declared in ui/ui_component.cpp.
 
 struct VariableStackBuffer {
     const char *pos;
@@ -124,7 +122,7 @@ struct scrCompilePub_t {
     byte *opcodePos;
     int programLen;
     int func_table_size;
-    intptr_t func_table[1024];   /* holds BuiltinFunction/BuiltinMethod pointers; was int -> truncated on x64 */
+    intptr_t func_table[1024];
 };
 
 struct scrMemTreeGlob_t {

@@ -1,4 +1,3 @@
-// PC shadow-cookie render targets. Helper names describe binary-pinned behavior.
 #include "r_local.h"
 #include <dxerr9.h>
 #include "universal/com_math.h"
@@ -47,7 +46,6 @@ static void R_LogFrameBufferFormat();
 void R_InitRenderTargets();
 void R_GetFrameBufferDepthStencilRes(int *width, int *height);
 
-// Retail 0x10022710: the PC switch includes R5G6B5 and D16_LOCKABLE, not D32.
 static const char *R_DescribeFormat(D3DFORMAT format)
 {
     switch (format)
@@ -73,7 +71,6 @@ static const char *R_DescribeFormat(D3DFORMAT format)
     }
 }
 
-// CoD4 name: fullscreen uses the mode size, windowed the desktop extent
 void R_GetFrameBufferDepthStencilRes(int *width, int *height)
 {
     if (vidConfig.isFullscreen)
@@ -84,7 +81,6 @@ void R_GetFrameBufferDepthStencilRes(int *width, int *height)
         *height = modeHeight;
         return;
     }
-    // virtual-desktop extent, never smaller than the primary screen
     int virtualWidth = GetSystemMetrics(78);
     int virtualHeight = GetSystemMetrics(79);
     int screenWidth = GetSystemMetrics(0);
@@ -93,7 +89,6 @@ void R_GetFrameBufferDepthStencilRes(int *width, int *height)
     *height = I_max(virtualHeight, screenHeight);
 }
 
-// Retail 0x10022830: cache/reuse a single-sample depth surface.
 IDirect3DSurface9 *R_AssignSingleSampleDepthStencilSurface()
 {
     if (!dx.singleSampleDepthStencilSurface && !dx.multiSampleType)
@@ -113,7 +108,6 @@ IDirect3DSurface9 *R_AssignSingleSampleDepthStencilSurface()
     return dx.singleSampleDepthStencilSurface;
 }
 
-// Retail 0x100228d0: reuse the cookie depth surface, otherwise create without caching it.
 static IDirect3DSurface9 *R_AssignShadowCookieDepthStencilSurface()
 {
     if (dx.renderTargets[R_RENDERTARGET_SHADOWCOOKIE].depthStencilSurface)
@@ -130,7 +124,6 @@ static IDirect3DSurface9 *R_AssignShadowCookieDepthStencilSurface()
     return surface;
 }
 
-// Retail 0x10022940/261: PC logs GetBackBuffer and has no texture-ID toggle.
 void R_InitFrameBuffer(GfxRenderTarget *renderTarget)
 {
     renderTarget->width = vidConfig.width;
@@ -149,13 +142,11 @@ void R_InitFrameBuffer(GfxRenderTarget *renderTarget)
             width, height, DXGetErrorDescription9(hr));
 }
 
-// name unconfirmed: retail keeps an unreferenced out-of-line copy at 10022a50/10
 static void R_InitMainFrameBuffer()
 {
     R_InitFrameBuffer(&dx.renderTargets[R_RENDERTARGET_FRAME_BUFFER]);
 }
 
-// Retail 10022a60/150: usage2 selects a dynamic system-memory texture.
 static inline void R_InitRenderTargetImage(int imageProgId, int width, int height,
     D3DFORMAT format, RenderTargetUsage usage, GfxRenderTarget *renderTarget)
 {
@@ -169,7 +160,6 @@ static inline void R_InitRenderTargetImage(int imageProgId, int width, int heigh
     renderTarget->height = (unsigned short)height;
 }
 
-// CoD4 name: retail keeps an out-of-line copy at 10022b00/46
 static inline void R_InitAndTrackRenderTargetImage(int imageProgId, int width,
     int height, D3DFORMAT format, RenderTargetUsage usage, GfxRenderTarget *renderTarget)
 {
@@ -177,8 +167,6 @@ static inline void R_InitAndTrackRenderTargetImage(int imageProgId, int width,
     Image_TrackTexture(renderTarget->image, 3, format, (unsigned short)width, (unsigned short)height, 1);
 }
 
-// Retail, in 0x10022d20: all PC fullscreen images use DEFAULT-pool render textures.
-// Retail expands all ten call sites; this keyword is not historical provenance.
 static __forceinline void R_InitFullscreenRenderTargetImage(int imageProgId, int picmip,
     D3DFORMAT format, RenderTargetUsage usage, GfxRenderTarget *renderTarget)
 {
@@ -190,7 +178,6 @@ static __forceinline void R_InitFullscreenRenderTargetImage(int imageProgId, int
     Image_TrackFullscreenTexture(renderTarget->image, picmip, format);
 }
 
-// Retail 0x10022b90 and 0x10022c30; names are descriptive, not historical proof.
 void R_InitShadowCookieRenderTarget(GfxRenderTarget *renderTarget)
 {
     R_InitAndTrackRenderTargetImage(1, 128, 128, D3DFMT_A8R8G8B8, RENDERTARGET_USAGE_RENDER,
@@ -205,7 +192,6 @@ void R_InitShadowCookieBlurRenderTarget(GfxRenderTarget *renderTarget)
     renderTarget->depthStencilSurface = R_AssignShadowCookieDepthStencilSurface();
 }
 
-// name unconfirmed: retail keeps an unreferenced out-of-line copy at 10022cd0/64
 static void R_LogFrameBufferFormat()
 {
     ri.Printf(0, "Requested frame buffer to be %s\n", R_DescribeFormat(D3DFMT_A8R8G8B8));
@@ -215,7 +201,6 @@ static void R_LogFrameBufferFormat()
     ri.Printf(0, "DirectX returned a frame buffer that is %s\n", R_DescribeFormat(desc.Format));
 }
 
-// Retail 0x10022d20/2102: no Mac sharing or CoD4 minimal-resource branches.
 void R_InitRenderTargets()
 {
     R_InitMainFrameBuffer();
@@ -245,7 +230,6 @@ void R_InitRenderTargets()
         &dx.renderTargets[R_RENDERTARGET_PINGPONG_1]);
 }
 
-// Retail 10023560: the cached depth surface is an alias, not another release.
 void R_ShutdownRenderTargets()
 {
     for (int index = 0; index < 13; ++index)

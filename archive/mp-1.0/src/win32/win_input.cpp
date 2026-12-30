@@ -13,7 +13,6 @@ static WinMouseVars_t s_wmv;
 static int window_center_x, window_center_y;
 
 static dvar_t *in_mouse;
-// unreferenced storage, size from the retail layout
 int winInputUnreferenced;
 int wiFill_21;
 
@@ -49,26 +48,6 @@ void IN_Frame( void );
   MOUSE CONTROL
 ============================================================
 */
-
-/*
-=========================================================================
-=========================================================================
-*/
-
-/*
-===========
-IN_DeactivateMouse
-
-Called when the window loses focus
-===========
-*/
-
-/*
-===========
-IN_Shutdown
-===========
-*/
-
 
 /*
 ================
@@ -159,7 +138,6 @@ void IN_ActivateMouse( qboolean force )
 	}
 	else
 	{
-		// don't grab the mouse over the console on the desktop
 		if ( ( Key_GetCatcher() & KEYCATCH_CONSOLE ) && !Dvar_GetBool( "r_fullscreen" ) )
 			return;
 	}
@@ -174,6 +152,13 @@ void IN_ActivateMouse( qboolean force )
 	IN_ActivateWin32Mouse();
 }
 
+/*
+===========
+IN_DeactivateMouse
+
+Called when the window loses focus
+===========
+*/
 void IN_DeactivateMouse( void )
 {
 	if ( !s_wmv.mouseInitialized )
@@ -265,6 +250,11 @@ void IN_Startup( void )
 	in_mouse->modified = false;
 }
 
+/*
+===========
+IN_Shutdown
+===========
+*/
 void IN_Shutdown( void )
 {
 	IN_DeactivateMouse();
@@ -331,7 +321,6 @@ void IN_Frame( void )
 	IN_MouseMove();
 }
 
-// retail 0x461ea0, unreferenced; name from Q3 (SUPPORTED)
 void IN_ClearStates( void )
 {
 	s_wmv.oldButtonState = 0;

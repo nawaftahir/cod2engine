@@ -1,4 +1,3 @@
-// Renderer-private declarations for TUs that use the real Direct3D 9 interfaces.
 #pragma once
 
 #include <d3d9.h>
@@ -8,7 +7,6 @@ typedef unsigned char Bool;
 
 struct GfxImage;
 
-// opencod2 cod2_defs.h; 20 bytes is consistent with dx.device 0x101d1bf8 / dx.inScene 0x101d492d.
 struct GfxRenderTarget
 {
     GfxImage *image;
@@ -18,7 +16,6 @@ struct GfxRenderTarget
     int height;
 };
 
-// opencod2 cod2_defs.h
 struct GfxWindowTarget
 {
     HWND hwnd;
@@ -27,7 +24,6 @@ struct GfxWindowTarget
     int height;
 };
 
-// Mac 1.3 layout; Retail on PC 1.0 through hasTransparencyMsaa (maxAnisotropy 0x2d70 .. 0x2d7e, R_StoreDirect3DCaps).
 struct r_ib_state_t
 {
     int used;
@@ -72,12 +68,11 @@ struct DxGlobals
     IDirect3DQuery9 *flushGpuQuery;
     int gpuSyncDelay;
 #if GFX_VERSION >= 13
-    // 1.3 layout, Retail offsets 2d60..2d74; names of the new fields unconfirmed
     Bool flushGpuQueryIssued;
-    volatile LONG frameData;  // InterlockedExchange'd with backEndData in RB_EndFrame
-    Bool capsMinFilterBit;  // TextureFilterCaps MINFANISOTROPIC, 2d6c
-    Bool capsMagFilterBit;  // TextureFilterCaps MAGFANISOTROPIC, 2d6d
-    int samplerMinFilter;  // set to 2 in rb_state when the bit is clear
+    volatile LONG frameData;
+    Bool capsMinFilterBit;
+    Bool capsMagFilterBit;
+    int samplerMinFilter;
     int samplerMagFilter;
 #else
     int gpuSyncAlreadyWaited;
@@ -108,7 +103,6 @@ struct DxGlobals
     byte *tempSkinBuf;
     int tempSkinPos;
 #else
-    // 1.3 SMP state, Retail 101d49cc/d0/d1 (dx+2ddc..); names from KisakCOD r_glob
     int smpFrame;
     Bool haveThreadOwnership;
     Bool startedRenderThread;
@@ -120,7 +114,6 @@ extern DxGlobals dx;
 #include <stdio.h>
 #include <string.h>
 
-// opencod2 layout; only current (+8) is relied on.
 union DvarValue
 {
     Bool enabled;
@@ -153,7 +146,6 @@ struct dvar_s
     dvar_s *hashNext;
 };
 
-// opencod2 layout; Retail maxTextureSize..deviceSupportsGamma (vidConfig 0x101d4c6c, R_StoreDirect3DCaps).
 struct vidConfig_t
 {
     int width;
@@ -203,8 +195,6 @@ void RB_LogPrint(const char *text);
 void RB_LogPrintState_0(int stateBits0, int changedBits0);
 void RB_LogPrintState_1(int stateBits1, int changedBits1);
 
-// Mac 1.3 layout; Retail on PC 1.0: sizeof 0x24, semantic +0xa, track +0xc, width +0x18,
-// height +0x1a, depth +0x1c, category +0x1e, name +0x20 (Image_Alloc 0x1000cc10, Image_Create2DTexture 0x1000ce80).
 union GfxTexture
 {
     IDirect3DBaseTexture9 *basemap;
@@ -239,7 +229,6 @@ struct GfxImage
     const char *name;
 };
 
-// Stringized after expansion, so the log shows D3D macros expanded.
 #define R_DX_STRING(call) #call
 #define R_DX_CALL(call)                                         \
 	do                                                          \
@@ -248,7 +237,6 @@ struct GfxImage
 		call;                                                   \
 	} while (alwaysfails)
 
-// opencod2 common_types.h
 enum GfxRenderTargetId
 {
 	R_RENDERTARGET_FRAME_BUFFER = 0,
@@ -274,9 +262,6 @@ enum GfxViewportBehavior
 	GFX_USE_VIEWPORT_FULL = 1
 };
 
-// Mac 1.3 layout; Retail on PC 1.0 at 0x10764680 (pixelShaderConsts +0x1000, refStateBits +0x2000,
-// genTexCoords +0x2095, renderTargetId +0x2098, viewport +0x20b0, pixelShader +0x2138).
-// Enumerators, not macros: retail D3D logs print these names unexpanded.
 enum
 {
 	DXS0_BLENDOP_RGB_SHIFT = 8,
@@ -339,11 +324,9 @@ struct DxState
 		float end;
 		float density;
 	} fog;
-	// PINNED1003c2a4 clears0x2170 bytes; the last4 bytes have no identified use.
 	unsigned char reservedTail[4];
 };
 
-// Stringized after expansion, so the log shows D3D macros expanded.
 #define R_DX_STRING(call) #call
 #define R_DX_CALL(call)                                         \
 	do                                                          \

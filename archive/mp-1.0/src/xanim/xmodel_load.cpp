@@ -26,8 +26,6 @@ void XModelConsumeQuat(const unsigned char **pos, short *out)
 	out[3] = w;
 }
 
-
-// Retail XModelCalcBasePose is /Op (store-reload on every int->float convert).
 #pragma optimize("p", on)
 void XModelCalcBasePose(XModelParts *modelParts)
 {
@@ -457,7 +455,6 @@ XModel *XModelLoadFile(const char *name, void *(*Alloc)(int), void *(*AllocColl)
 	return model;
 }
 
-// Renderer export slots used by the surface loader
 struct refexport_t
 {
 	void *unused0[96];
@@ -466,7 +463,7 @@ struct refexport_t
 };
 extern ALIGNED(128) refexport_t re;
 
-// retail 0x48ea60/0x48ea80, unreferenced; names unknown
+// original names unknown
 XSurface *XModelReadSurface_48ea60(XModel *model, int *partBits, const unsigned char **pos, void *(*Alloc)(int))
 {
 	return re.XModelReadSurface(model, partBits, pos, Alloc);
@@ -482,7 +479,6 @@ bool XModelSurfsSupported()
 	return re.XModelReadSurface != NULL;
 }
 
-// retail 0x48eaa0
 static void XModelReadSurfaces(XModel *model, XSurface **out, int *partBits, const unsigned char **pos, void *(*Alloc)(int), int numsurfs)
 {
 	int i;
@@ -569,5 +565,3 @@ XModelSurfs *XModelLoadSurface(XModel *model, const char *name, void *(*Alloc)(i
 	XModelSurfsSetData(name, surfs, Alloc);
 	return surfs;
 }
-
-// retail 0x48eae0

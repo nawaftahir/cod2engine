@@ -19,7 +19,7 @@ void FxCurveIterator_Create( FxCurveIterator *createe, const FxCurve *master )
 	createe->currentKeyIndex = 0;
 }
 
-// Nothing in the game calls this; original name unknown.
+// original name unknown
 void FxCurveIterator_Release( FxCurveIterator *iterator )
 {
 	iterator->master = 0;

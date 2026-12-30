@@ -349,11 +349,6 @@ static const short yy_chk[] =
 	  255,   255,   255,   255,   255,   255,   255,   255,   255,   255,
 	    0,     0,     0,     0,     0,     0,
 };
-/*
-==============
-yy_flush_buffer
-==============
-*/
 #define YY_END_OF_BUFFER_CHAR 0
 #define YY_BUFFER_NEW 0
 
@@ -949,41 +944,21 @@ void *yy_flex_realloc( void *ptr, unsigned int size );
 void yy_flex_free( void *ptr );
 int yyparse();
 
-/*
-==============
-LowerCase
-==============
-*/
 unsigned int LowerCase( unsigned int stringValue )
 {
 	return SL_ConvertToLowercase(stringValue, g_parse_user, 13);
 }
 
-/*
-==============
-TransferRefToParseUser
-==============
-*/
 void TransferRefToParseUser( unsigned int stringValue )
 {
 	SL_TransferRefToUser(stringValue, g_parse_user);
 }
 
-/*
-==============
-yysetlength
-==============
-*/
 void yysetlength( const char *text, int len )
 {
 	yylval.val.stringValue = SL_GetStringOfLen(text, 0, len + 1, 0xd);
 }
 
-/*
-==============
-StringValue
-==============
-*/
 int StringValue( char *str, int len )
 {
 	char *pC;
@@ -1039,21 +1014,11 @@ int StringValue( char *str, int len )
 	return 1;
 }
 
-/*
-==============
-yycopyint
-==============
-*/
 int yycopyint( char *s )
 {
 	return sscanf(s, "%d", &yylval);
 }
 
-/*
-==============
-yycopyfloat
-==============
-*/
 int yycopyfloat( char *s )
 {
 	return sscanf(s, "%f", &yylval);
@@ -1960,11 +1925,6 @@ int yy_try_NUL_trans( int yy_current_state )
 	return yy_is_jam ? 0 : yy_current_state;
 }
 
-/*
-==============
-yyinput
-==============
-*/
 int yyinput()
 {
 	int c;
@@ -2017,11 +1977,6 @@ int yyinput()
 	return c;
 }
 
-/*
-==============
-yyrestart
-==============
-*/
 void yyrestart( FILE *input_file )
 {
 	if ( ! yy_current_buffer )
@@ -2031,11 +1986,6 @@ void yyrestart( FILE *input_file )
 	yy_load_buffer_state();
 }
 
-/*
-==============
-yy_switch_to_buffer
-==============
-*/
 void yy_switch_to_buffer( yy_buffer_state *new_buffer )
 {
 	if ( yy_current_buffer == new_buffer )
@@ -2060,11 +2010,6 @@ void yy_switch_to_buffer( yy_buffer_state *new_buffer )
 	yy_did_buffer_switch_on_eof = 1;
 }
 
-/*
-==============
-yy_load_buffer_state
-==============
-*/
 void yy_load_buffer_state()
 {
 	yy_n_chars = yy_current_buffer->yy_n_chars;
@@ -2073,11 +2018,6 @@ void yy_load_buffer_state()
 	yy_hold_char = *yy_c_buf_p;
 }
 
-/*
-==============
-yy_create_buffer
-==============
-*/
 yy_buffer_state *yy_create_buffer( FILE *file, int size )
 {
 	yy_buffer_state *b;
@@ -2102,11 +2042,6 @@ yy_buffer_state *yy_create_buffer( FILE *file, int size )
 	return b;
 }
 
-/*
-==============
-yy_delete_buffer
-==============
-*/
 void yy_delete_buffer( yy_buffer_state *b )
 {
 	if ( ! b )
@@ -2121,11 +2056,6 @@ void yy_delete_buffer( yy_buffer_state *b )
 	yy_flex_free( (void *) b );
 }
 
-/*
-==============
-yy_init_buffer
-==============
-*/
 void yy_init_buffer( yy_buffer_state *b, FILE *file )
 {
 	yy_flush_buffer( b );
@@ -2159,11 +2089,6 @@ void yy_flush_buffer( yy_buffer_state *b )
 		yy_load_buffer_state();
 }
 
-/*
-==============
-yy_scan_buffer
-==============
-*/
 yy_buffer_state *yy_scan_buffer( char *base, unsigned int size )
 {
 	yy_buffer_state *b;
@@ -2193,11 +2118,6 @@ yy_buffer_state *yy_scan_buffer( char *base, unsigned int size )
 	return b;
 }
 
-/*
-==============
-yy_scan_string
-==============
-*/
 yy_buffer_state *yy_scan_string( const char *yy_str )
 {
 	int len;
@@ -2207,11 +2127,6 @@ yy_buffer_state *yy_scan_string( const char *yy_str )
 	return yy_scan_bytes( yy_str, len );
 }
 
-/*
-==============
-yy_scan_bytes
-==============
-*/
 yy_buffer_state *yy_scan_bytes( const char *bytes, int len )
 {
 	yy_buffer_state *b;
@@ -2242,32 +2157,17 @@ yy_buffer_state *yy_scan_bytes( const char *bytes, int len )
 	return b;
 }
 
-/*
-==============
-yy_fatal_error
-==============
-*/
 void yy_fatal_error( const char *msg )
 {
 	fprintf(stderr, "%s\n", msg);
 	exit(2);
 }
 
-/*
-==============
-yy_flex_alloc
-==============
-*/
 void *yy_flex_alloc( unsigned int size )
 {
 	return (void *) malloc( size );
 }
 
-/*
-==============
-yy_flex_realloc
-==============
-*/
 void *yy_flex_realloc( void *ptr, unsigned int size )
 {
 	/* The cast to (char *) in the following accommodates both
@@ -2280,21 +2180,11 @@ void *yy_flex_realloc( void *ptr, unsigned int size )
 	return (void *) realloc( (char *) ptr, size );
 }
 
-/*
-==============
-yy_flex_free
-==============
-*/
 void yy_flex_free( void *ptr )
 {
 	free( ptr );
 }
 
-/*
-==============
-yyerror
-==============
-*/
 int yyerror( const char *msg )
 {
 	if ( !yychar )
@@ -2305,11 +2195,6 @@ int yyerror( const char *msg )
 	return 0;
 }
 
-/*
-==============
-ScriptParse
-==============
-*/
 void ScriptParse( sval_u *parseData, unsigned char user )
 {
 	yy_buffer_state buffer_state;
@@ -2338,11 +2223,6 @@ void ScriptParse( sval_u *parseData, unsigned char user )
 	*parseData = yaccResult;
 }
 
-/*
-==============
-yywrap
-==============
-*/
 int yywrap()
 {
 	return 1;

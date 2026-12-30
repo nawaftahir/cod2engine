@@ -53,11 +53,6 @@ void SV_UnlinkEntity( gentity_t *gEnt )
 	CM_UnlinkEntity(ent);
 }
 
-/*
-================
-SnapAngles
-================
-*/
 void SnapAngles( vec3_t angles )
 {
 	int i;
@@ -270,11 +265,6 @@ void SV_LinkEntity( gentity_t *gEnt )
 	}
 }
 
-/*
-===============
-SV_ClipMoveToEntity
-===============
-*/
 void SV_ClipMoveToEntity( moveclip_t *clip, svEntity_t *entity, trace_t *trace )
 {
 	gentity_t *touch;
@@ -340,11 +330,6 @@ void SV_ClipMoveToEntity( moveclip_t *clip, svEntity_t *entity, trace_t *trace )
 	trace->entityNum = touch->s.number;
 }
 
-/*
-===============
-SV_PointTraceToEntity
-===============
-*/
 void SV_PointTraceToEntity( pointtrace_t *clip, svEntity_t *check, trace_t *trace )
 {
 	gentity_t *touch;
@@ -493,11 +478,6 @@ notLocational:
 	trace->material = NULL;
 }
 
-/*
-===============
-SV_ClipSightToEntity
-===============
-*/
 int SV_ClipSightToEntity( sightclip_t *clip, svEntity_t *check )
 {
 	gentity_t *touch;
@@ -562,11 +542,6 @@ int SV_ClipSightToEntity( sightclip_t *clip, svEntity_t *check )
 	return 0;
 }
 
-/*
-===============
-SV_PointSightTraceToEntity
-===============
-*/
 int SV_PointSightTraceToEntity( sightpointtrace_t *clip, svEntity_t *check )
 {
 	gentity_t *touch;
@@ -704,7 +679,7 @@ void SV_Trace( trace_t *results, const vec3_t start, const vec3_t mins, const ve
 
 		if ( results->fraction == 0 )
 		{
-			return; // blocked by static model
+			return;
 		}
 	}
 
@@ -782,11 +757,6 @@ void SV_Trace( trace_t *results, const vec3_t start, const vec3_t mins, const ve
 	}
 }
 
-/*
-===============
-SV_TracePassed
-===============
-*/
 int SV_TracePassed( const vec3_t start, const vec3_t mins, const vec3_t maxs, const vec3_t end, int passEntityNum0, int passEntityNum1, int contentmask, int locational, int staticmodels )
 {
 	if ( CM_BoxSightTrace(0, start, end, mins, maxs, 0, contentmask) )
@@ -854,11 +824,6 @@ int SV_TracePassed( const vec3_t start, const vec3_t mins, const vec3_t maxs, co
 	return 1;
 }
 
-/*
-===============
-SV_SightTrace
-===============
-*/
 void SV_SightTrace( int *hitNum, const vec3_t start, const vec3_t mins, const vec3_t maxs, const vec3_t end, int passEntityNum0, int passEntityNum1, int contentmask )
 {
 	*hitNum = CM_BoxSightTrace(*hitNum, start, end, mins, maxs, 0, contentmask);
@@ -912,11 +877,6 @@ void SV_SightTrace( int *hitNum, const vec3_t start, const vec3_t mins, const ve
 	}
 }
 
-/*
-===============
-SV_SightTraceToEntity
-===============
-*/
 int SV_SightTraceToEntity( const vec3_t start, const vec3_t mins, const vec3_t maxs, const vec3_t end, int entityNum, int contentmask )
 {
 	int i;
@@ -976,11 +936,6 @@ int SV_SightTraceToEntity( const vec3_t start, const vec3_t mins, const vec3_t m
 	return 0;
 }
 
-/*
-===============
-SV_LocationalTraceToEntity
-===============
-*/
 void SV_LocationalTraceToEntity( trace_t *results, const vec3_t start, const vec3_t end, int entIndex, int contentMask, unsigned char *priorityMap )
 {
 	gentity_t *ent;

@@ -2,7 +2,6 @@
 #include "../qcommon/cmd.h"
 #include "dvar.h"
 
-// 1.2c: file-scope result buffers (Mac 1.3 symbols: info1, info2)
 static char info1[MAX_INFO_STRING];
 static char info2[BIG_INFO_STRING];
 
@@ -579,7 +578,6 @@ static void Dvar_Dump_f(void)
 	Com_DvarDump(CON_CHANNEL_DONT_FILTER);
 }
 
-// 1.2c: dvar access for the PunkBuster glue (names from the Mac 1.3 client symbols)
 bool Dvar_ValueInDomain(unsigned char type, DvarValue value, DvarLimits domain);
 
 void PBdvar_set(const char *var_name, const char *value)
@@ -699,5 +697,5 @@ void Dvar_AddCommands()
 	Cmd_AddCommand("setu", Dvar_SetU_f);
 }
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static char dvar_cmds_unreferenced[96];

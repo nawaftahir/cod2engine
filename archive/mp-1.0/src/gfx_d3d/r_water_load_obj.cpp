@@ -1,15 +1,11 @@
-// Water setups loaded with materials (FFT ocean tiles).
 #include "gfx.h"
 #include <math.h>
 #include <string.h>
 #include <stddef.h>
 
-// R_CreateWaterSetup / R_LoadWaterSetup (0x1002cd00 / 0x1000dd70) wait for R_CreateWaterMap (r_image, 0x10010b30).
-
 void GaussianRandom(float *f0, float *f1);
 GfxImage *R_CreateWaterMap(char *name, unsigned short imageWidth, unsigned short imageHeight);
 
-// Retail 101d5d28/101d5d2c: these records belong to rg, not a second allocation.
 typedef char waterSetupOwnershipCheck[(sizeof(water_t) == 68 &&
     offsetof(r_globals_t, sceneWaterMapSetupsCount) == 0x1028 &&
     offsetof(r_globals_t, sceneWaterMapSetups) == 0x102c &&
@@ -26,7 +22,6 @@ qboolean R_WatersEquivalent(const water_t *w0, const water_t *w1)
 		return 0;
 	if (w0->Lx != w1->Lx || w0->Lz != w1->Lz)
 		return 0;
-	// paren layers below: retail x87 order in the direction check
 	delta = ((((w0->amplitude - w1->amplitude))));
 	if (I_fabs(delta) > 0.001f)
 		return 0;

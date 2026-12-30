@@ -19,7 +19,7 @@ struct BspHeader
 };
 
 clipMap_t cm;
-static int cm_unused;	// unreferenced; original name unknown
+static int cm_unused;	// original name unknown
 clipMapExtra_t cme;
 
 void CM_InitThreadData( int threadContext );
@@ -33,11 +33,6 @@ char *CM_EntityString();
 int CM_LeafCluster( int leafnum );
 void CM_ModelBounds( clipHandle_t model, vec3_t mins, vec3_t maxs );
 
-/*
-===================
-CM_InitThreadData
-===================
-*/
 void CM_InitThreadData( int threadContext )
 {
 	TraceThreadInfo *tti;
@@ -57,32 +52,17 @@ void CM_InitThreadData( int threadContext )
 	*tti->box_model = cm.box_model;
 }
 
-/*
-===================
-CM_InitAllThreadData
-===================
-*/
 void CM_InitAllThreadData()
 {
 	CM_InitThreadData(THREAD_CONTEXT_MAIN);
 }
 
-/*
-===================
-CM_LoadMapData
-===================
-*/
 void CM_LoadMapData( const char *name )
 {
 	CM_LoadMapFromBsp(name, true);
 	CM_LoadStaticModels();
 }
 
-/*
-===================
-CM_LoadMap
-===================
-*/
 void CM_LoadMap( const char *name, int *checksum )
 {
 	if ( !name || !*name )
@@ -99,22 +79,17 @@ void CM_LoadMap( const char *name, int *checksum )
 	*checksum = cm.checksum;
 }
 
-/*
-===================
-CM_Shutdown
-===================
-*/
 void CM_Shutdown()
 {
 	Com_Memset(&cm, 0, sizeof(cm));
 }
 
-// original name unknown; swaps only the first numLumps words of the header
+// original name unknown
 static void CM_SwapHeader( BspHeader *header, int numLumps )
 {
 	int i;
 	int *block;
-	int count;	// the header's word count, computed but never used
+	int count;
 
 	count = (sizeof(BspLump) * numLumps + 8) / sizeof(int);
 	block = (int *)header;
@@ -125,13 +100,6 @@ static void CM_SwapHeader( BspHeader *header, int numLumps )
 	}
 }
 
-/*
-===================
-CM_SaveLump
-
-Rewrites the current bsp with one lump replaced.
-===================
-*/
 void CM_SaveLump( int lumpType, const void *data, int len, int *checksum )
 {
 	void *buf;
@@ -239,31 +207,16 @@ void CM_SaveLump( int lumpType, const void *data, int len, int *checksum )
 	}
 }
 
-/*
-===================
-CM_NumInlineModels
-===================
-*/
 int CM_NumInlineModels( void )
 {
 	return cm.numSubModels;
 }
 
-/*
-===================
-CM_EntityString
-===================
-*/
 char *CM_EntityString()
 {
 	return cm.entityString;
 }
 
-/*
-==================
-CM_LeafCluster
-==================
-*/
 int CM_LeafCluster( int leafnum )
 {
 	return cm.leafs[leafnum].cluster;

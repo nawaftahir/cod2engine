@@ -32,15 +32,15 @@ void *Sys_GetValue(int valueIndex)
     return g_threadValues[valueIndex];
 }
 
-// Original name unknown.
+// original name unknown
 
-// retail 0x45f960, empty and unreferenced; name unknown
+// original name unknown
 Bool Sys_ReturnFalse_45f960(void)
 {
     return 0;
 }
 
-// retail 0x45f970, empty and unreferenced; name unknown
+// original name unknown
 Bool Sys_ReturnFalse_45f970(void)
 {
     return 0;

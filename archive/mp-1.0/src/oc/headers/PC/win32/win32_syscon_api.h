@@ -1,4 +1,3 @@
-
 #ifndef COD2_WIN32_SYSCON_API_H
 #define COD2_WIN32_SYSCON_API_H
 

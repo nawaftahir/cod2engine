@@ -507,7 +507,6 @@ struct _D3DMATERIAL9 {
 
 #ifdef GFX_DLL
 #ifndef COD2_SDK_TYPES
-// PC uses the opaque Windows COM interface, not a matrix-shaped Mac placeholder.
 struct IDirect3DVertexBuffer9;
 #endif
 #else

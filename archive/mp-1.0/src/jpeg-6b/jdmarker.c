@@ -94,14 +94,11 @@ typedef struct {
   jpeg_marker_parser_method process_COM;
   jpeg_marker_parser_method process_APPn[16];
 
-  /* Limit on marker data length to save for each marker type */
   unsigned int length_limit_COM;
   unsigned int length_limit_APPn[16];
 
-  /* Status of COM/APPn marker saving */
-  jpeg_saved_marker_ptr cur_marker;	/* NULL if not processing a marker */
-  unsigned int bytes_read;		/* data bytes read so far in marker */
-  /* Note: cur_marker is not linked into marker_list until it's all read. */
+  jpeg_saved_marker_ptr cur_marker;
+  unsigned int bytes_read;
 } my_marker_reader;
 
 typedef my_marker_reader * my_marker_ptr;
@@ -126,7 +123,6 @@ typedef my_marker_reader * my_marker_ptr;
 	( datasrc->next_input_byte = next_input_byte,  \
 	  datasrc->bytes_in_buffer = bytes_in_buffer )
 
-/* Reload the local copies --- used only in MAKE_BYTE_AVAIL */
 #define INPUT_RELOAD(cinfo)  \
 	( next_input_byte = datasrc->next_input_byte,  \
 	  bytes_in_buffer = datasrc->bytes_in_buffer )
@@ -408,11 +404,11 @@ get_dac (j_decompress_ptr cinfo)
   return TRUE;
 }
 
-#else /* ! D_ARITH_CODING_SUPPORTED */
+#else
 
 #define get_dac(cinfo)  skip_variable(cinfo)
 
-#endif /* D_ARITH_CODING_SUPPORTED */
+#endif
 
 
 LOCAL(boolean)
@@ -450,9 +446,6 @@ get_dht (j_decompress_ptr cinfo)
 	     bits[9], bits[10], bits[11], bits[12],
 	     bits[13], bits[14], bits[15], bits[16]);
 
-    /* Here we just do minimal validation of the counts to avoid walking
-     * off the end of our table space.  jdhuff.c will check more carefully.
-     */
     if (count > 256 || ((INT32) count) > length)
       ERREXIT(cinfo, JERR_BAD_HUFF_TABLE);
 
@@ -518,7 +511,6 @@ get_dqt (j_decompress_ptr cinfo)
 	INPUT_2BYTES(cinfo, tmp, return FALSE);
       else
 	INPUT_BYTE(cinfo, tmp, return FALSE);
-      /* We convert the zigzag-order table to natural array order. */
       quant_ptr->quantval[jpeg_natural_order[i]] = (UINT16) tmp;
     }
 
@@ -567,26 +559,14 @@ get_dri (j_decompress_ptr cinfo)
   return TRUE;
 }
 
-
-/*
- * Routines for processing APPn and COM markers.
- * These are either saved in memory or discarded, per application request.
- * APP0 and APP14 are specially checked to see if they are
- * JFIF and Adobe markers, respectively.
- */
-
-#define APP0_DATA_LEN	14	/* Length of interesting data in APP0 */
-#define APP14_DATA_LEN	12	/* Length of interesting data in APP14 */
-#define APPN_DATA_LEN	14	/* Must be the largest of the above!! */
+#define APP0_DATA_LEN	14
+#define APP14_DATA_LEN	12
+#define APPN_DATA_LEN	14
 
 
 LOCAL(void)
 examine_app0 (j_decompress_ptr cinfo, JOCTET FAR * data,
 	      unsigned int datalen, INT32 remaining)
-/* Examine first few bytes from an APP0.
- * Take appropriate action if it is a JFIF marker.
- * datalen is # of bytes at data[], remaining is length of rest of marker data.
- */
 {
   INT32 totallen = (INT32) datalen + remaining;
 
@@ -596,7 +576,6 @@ examine_app0 (j_decompress_ptr cinfo, JOCTET FAR * data,
       GETJOCTET(data[2]) == 0x49 &&
       GETJOCTET(data[3]) == 0x46 &&
       GETJOCTET(data[4]) == 0) {
-    /* Found JFIF APP0 marker: save info */
     cinfo->saw_JFIF_marker = TRUE;
     cinfo->JFIF_major_version = GETJOCTET(data[5]);
     cinfo->JFIF_minor_version = GETJOCTET(data[6]);
@@ -612,11 +591,9 @@ examine_app0 (j_decompress_ptr cinfo, JOCTET FAR * data,
     if (cinfo->JFIF_major_version != 1)
       WARNMS2(cinfo, JWRN_JFIF_MAJOR,
 	      cinfo->JFIF_major_version, cinfo->JFIF_minor_version);
-    /* Generate trace messages */
     TRACEMS5(cinfo, 1, JTRC_JFIF,
 	     cinfo->JFIF_major_version, cinfo->JFIF_minor_version,
 	     cinfo->X_density, cinfo->Y_density, cinfo->density_unit);
-    /* Validate thumbnail dimensions and issue appropriate messages */
     if (GETJOCTET(data[12]) | GETJOCTET(data[13]))
       TRACEMS2(cinfo, 1, JTRC_JFIF_THUMBNAIL,
 	       GETJOCTET(data[12]), GETJOCTET(data[13]));
@@ -630,10 +607,6 @@ examine_app0 (j_decompress_ptr cinfo, JOCTET FAR * data,
       GETJOCTET(data[2]) == 0x58 &&
       GETJOCTET(data[3]) == 0x58 &&
       GETJOCTET(data[4]) == 0) {
-    /* Found JFIF "JFXX" extension APP0 marker */
-    /* The library doesn't actually do anything with these,
-     * but we try to produce a helpful trace message.
-     */
     switch (GETJOCTET(data[5])) {
     case 0x10:
       TRACEMS1(cinfo, 1, JTRC_THUMB_JPEG, (int) totallen);
@@ -650,7 +623,6 @@ examine_app0 (j_decompress_ptr cinfo, JOCTET FAR * data,
       break;
     }
   } else {
-    /* Start of APP0 does not match "JFIF" or "JFXX", or too short */
     TRACEMS1(cinfo, 1, JTRC_APP0, (int) totallen);
   }
 }
@@ -659,10 +631,6 @@ examine_app0 (j_decompress_ptr cinfo, JOCTET FAR * data,
 LOCAL(void)
 examine_app14 (j_decompress_ptr cinfo, JOCTET FAR * data,
 	       unsigned int datalen, INT32 remaining)
-/* Examine first few bytes from an APP14.
- * Take appropriate action if it is an Adobe marker.
- * datalen is # of bytes at data[], remaining is length of rest of marker data.
- */
 {
   unsigned int version, flags0, flags1, transform;
 
@@ -681,7 +649,6 @@ examine_app14 (j_decompress_ptr cinfo, JOCTET FAR * data,
     cinfo->saw_Adobe_marker = TRUE;
     cinfo->Adobe_transform = (UINT8) transform;
   } else {
-    /* Start of APP14 does not match "Adobe", or too short */
     TRACEMS1(cinfo, 1, JTRC_APP14, (int) (datalen + remaining));
   }
 }
@@ -689,7 +656,6 @@ examine_app14 (j_decompress_ptr cinfo, JOCTET FAR * data,
 
 METHODDEF(boolean)
 get_interesting_appn (j_decompress_ptr cinfo)
-/* Process an APP0 or APP14 marker without saving it */
 {
   INT32 length;
   JOCTET b[APPN_DATA_LEN];
@@ -699,7 +665,6 @@ get_interesting_appn (j_decompress_ptr cinfo)
   INPUT_2BYTES(cinfo, length, return FALSE);
   length -= 2;
 
-  /* get the interesting part of the marker data */
   if (length >= APPN_DATA_LEN)
     numtoread = APPN_DATA_LEN;
   else if (length > 0)
@@ -710,7 +675,6 @@ get_interesting_appn (j_decompress_ptr cinfo)
     INPUT_BYTE(cinfo, b[i], return FALSE);
   length -= numtoread;
 
-  /* process it */
   switch (cinfo->unread_marker) {
   case M_APP0:
     examine_app0(cinfo, (JOCTET FAR *) b, numtoread, length);
@@ -719,7 +683,6 @@ get_interesting_appn (j_decompress_ptr cinfo)
     examine_app14(cinfo, (JOCTET FAR *) b, numtoread, length);
     break;
   default:
-    /* can't get here unless jpeg_save_markers chooses wrong processor */
     ERREXIT1(cinfo, JERR_UNKNOWN_MARKER, cinfo->unread_marker);
     break;
   }
@@ -737,7 +700,6 @@ get_interesting_appn (j_decompress_ptr cinfo)
 
 METHODDEF(boolean)
 save_marker (j_decompress_ptr cinfo)
-/* Save an APPn or COM marker into the marker list */
 {
   my_marker_ptr marker = (my_marker_ptr) cinfo->marker;
   jpeg_saved_marker_ptr cur_marker = marker->cur_marker;
@@ -747,11 +709,9 @@ save_marker (j_decompress_ptr cinfo)
   INPUT_VARS(cinfo);
 
   if (cur_marker == NULL) {
-    /* begin reading a marker */
     INPUT_2BYTES(cinfo, length, return FALSE);
     length -= 2;
-    if (length >= 0) {		/* watch out for bogus length word */
-      /* figure out how much we want to save */
+    if (length >= 0) {
       unsigned int limit;
       if (cinfo->unread_marker == (int) M_COM)
 	limit = marker->length_limit_COM;
@@ -759,7 +719,6 @@ save_marker (j_decompress_ptr cinfo)
 	limit = marker->length_limit_APPn[cinfo->unread_marker - (int) M_APP0];
       if ((unsigned int) length < limit)
 	limit = (unsigned int) length;
-      /* allocate and initialize the marker item */
       cur_marker = (jpeg_saved_marker_ptr)
 	(*cinfo->mem->alloc_large) ((j_common_ptr) cinfo, JPOOL_IMAGE,
 				    SIZEOF(struct jpeg_marker_struct) + limit);
@@ -767,30 +726,25 @@ save_marker (j_decompress_ptr cinfo)
       cur_marker->marker = (UINT8) cinfo->unread_marker;
       cur_marker->original_length = (unsigned int) length;
       cur_marker->data_length = limit;
-      /* data area is just beyond the jpeg_marker_struct */
       data = cur_marker->data = (JOCTET FAR *) (cur_marker + 1);
       marker->cur_marker = cur_marker;
       marker->bytes_read = 0;
       bytes_read = 0;
       data_length = limit;
     } else {
-      /* deal with bogus length word */
       bytes_read = data_length = 0;
       data = NULL;
     }
   } else {
-    /* resume reading a marker */
     bytes_read = marker->bytes_read;
     data_length = cur_marker->data_length;
     data = cur_marker->data + bytes_read;
   }
 
   while (bytes_read < data_length) {
-    INPUT_SYNC(cinfo);		/* move the restart point to here */
+    INPUT_SYNC(cinfo);
     marker->bytes_read = bytes_read;
-    /* If there's not at least one byte in buffer, suspend */
     MAKE_BYTE_AVAIL(cinfo, return FALSE);
-    /* Copy bytes with reasonable rapidity */
     while (bytes_read < data_length && bytes_in_buffer > 0) {
       *data++ = *next_input_byte++;
       bytes_in_buffer--;
@@ -798,9 +752,7 @@ save_marker (j_decompress_ptr cinfo)
     }
   }
 
-  /* Done reading what we want to read */
-  if (cur_marker != NULL) {	/* will be NULL if bogus length word */
-    /* Add new marker to end of list */
+  if (cur_marker != NULL) {
     if (cinfo->marker_list == NULL) {
       cinfo->marker_list = cur_marker;
     } else {
@@ -809,14 +761,11 @@ save_marker (j_decompress_ptr cinfo)
 	prev = prev->next;
       prev->next = cur_marker;
     }
-    /* Reset pointer & calc remaining data length */
     data = cur_marker->data;
     length = cur_marker->original_length - data_length;
   }
-  /* Reset to initial state for next marker */
   marker->cur_marker = NULL;
 
-  /* Process the marker if interesting; else just make a generic trace msg */
   switch (cinfo->unread_marker) {
   case M_APP0:
     examine_app0(cinfo, data, data_length, length);
@@ -838,7 +787,7 @@ save_marker (j_decompress_ptr cinfo)
   return TRUE;
 }
 
-#endif /* SAVE_MARKERS_SUPPORTED */
+#endif
 
 
 METHODDEF(boolean)
@@ -1269,14 +1218,9 @@ jinit_marker_reader (j_decompress_ptr cinfo)
     (*cinfo->mem->alloc_small) ((j_common_ptr) cinfo, JPOOL_PERMANENT,
 				SIZEOF(my_marker_reader));
   cinfo->marker = (struct jpeg_marker_reader *) marker;
-  /* Initialize public method pointers */
   marker->pub.reset_marker_reader = reset_marker_reader;
   marker->pub.read_markers = read_markers;
   marker->pub.read_restart_marker = read_restart_marker;
-  /* Initialize COM/APPn processing.
-   * By default, we examine and then discard APP0 and APP14,
-   * but simply discard COM and all other APPn.
-   */
   marker->process_COM = skip_variable;
   marker->length_limit_COM = 0;
   for (i = 0; i < 16; i++) {
@@ -1289,11 +1233,6 @@ jinit_marker_reader (j_decompress_ptr cinfo)
   reset_marker_reader(cinfo);
 }
 
-
-/*
- * Control saving of COM and APPn markers into marker_list.
- */
-
 #ifdef SAVE_MARKERS_SUPPORTED
 
 GLOBAL(void)
@@ -1304,26 +1243,18 @@ jpeg_save_markers (j_decompress_ptr cinfo, int marker_code,
   long maxlength;
   jpeg_marker_parser_method processor;
 
-  /* Length limit mustn't be larger than what we can allocate
-   * (should only be a concern in a 16-bit environment).
-   */
   maxlength = cinfo->mem->max_alloc_chunk - SIZEOF(struct jpeg_marker_struct);
   if (((long) length_limit) > maxlength)
     length_limit = (unsigned int) maxlength;
 
-  /* Choose processor routine to use.
-   * APP0/APP14 have special requirements.
-   */
   if (length_limit) {
     processor = save_marker;
-    /* If saving APP0/APP14, save at least enough for our internal use. */
     if (marker_code == (int) M_APP0 && length_limit < APP0_DATA_LEN)
       length_limit = APP0_DATA_LEN;
     else if (marker_code == (int) M_APP14 && length_limit < APP14_DATA_LEN)
       length_limit = APP14_DATA_LEN;
   } else {
     processor = skip_variable;
-    /* If discarding APP0/APP14, use our regular on-the-fly processor. */
     if (marker_code == (int) M_APP0 || marker_code == (int) M_APP14)
       processor = get_interesting_appn;
   }
@@ -1338,7 +1269,7 @@ jpeg_save_markers (j_decompress_ptr cinfo, int marker_code,
     ERREXIT1(cinfo, JERR_UNKNOWN_MARKER, marker_code);
 }
 
-#endif /* SAVE_MARKERS_SUPPORTED */
+#endif
 
 
 /*

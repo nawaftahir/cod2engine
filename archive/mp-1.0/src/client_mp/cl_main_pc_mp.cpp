@@ -9,7 +9,6 @@ extern ping_t cl_pinglist[];
 extern clientActive_t clients[1];
 extern clientConnection_t clientConnections[1];
 #define clc clientConnections[0]
-/* dvar globals */
 extern const dvar_t *cl_serverStatusResendTime;
 extern dvar_t *com_sv_running;
 extern clientStatic_t cls;
@@ -111,7 +110,6 @@ void CL_ServerStatusResponse(netadr_t from, msg_t *msg);
 short BigShort(short l);
 
 void CL_ServerStatusResponse(netadr_t from, msg_t *msg);
-// names from CoD1 (SUPPORTED)
 extern qboolean autoupdateChecked;
 
 short BigShort(short l);
@@ -162,7 +160,6 @@ void CL_SetServerInfoByAddress(netadr_t from, const char *info, int ping)
                 low = mid + 1;
                 continue;
             }
-            // back up to the first matching entry
             do {
                 mid--;
             } while (mid >= 0 && !NET_CompareAdrSigned(&from, &cls.globalServers[mid].adr));
@@ -272,7 +269,6 @@ void CL_ServerInfoPacket(netadr_t from, msg_t *msg, int time)
         return;
 
     for (i = 0; i < 128; i++) {
-        // empty slot
         if (cls.localServers[i].adr.port == 0)
             break;
 
@@ -422,7 +418,7 @@ static void CL_InitServerInfo(serverInfo_t *server, netadr_t adr)
     server->requestCount = 0;
 }
 
-// Original name unknown.
+// original name unknown
 static int CL_RefreshKnownGlobalServer(netadr_t adr)
 {
     int low;
@@ -544,7 +540,6 @@ void CL_GlobalServers_f(void)
         return;
     }
 
-    // age the existing entries
     for (i = 0; i < cls.numglobalservers; i++) {
         if (!++cls.globalServers[i].requestCount)
             cls.globalServers[i].requestCount = 255;
@@ -579,7 +574,6 @@ void CL_RconInit(void)
     rconGlob.address.type = NA_BAD;
 }
 
-// helper names are ours; retail keeps them as separate functions
 static void CL_RconLogin(void)
 {
     const char *password;
@@ -723,7 +717,6 @@ ping_t *CL_GetFreePing(void)
             }
         }
 
-        // clear it
         pingptr->adr.port = 0;
         return pingptr;
     }

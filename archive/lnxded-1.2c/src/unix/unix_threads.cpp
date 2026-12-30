@@ -4,10 +4,9 @@
 #include "linux_local.h"
 
 static void *g_threadValues[THREAD_VALUE_COUNT];
-// unreferenced in this build
 static threadid_t unusedThreadId;
 static threadid_t mainthread;
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static int threads_unreferenced;
 
 void Sys_InitMainThread()
@@ -16,7 +15,7 @@ void Sys_InitMainThread()
 	Com_InitThreadData(THREAD_CONTEXT_MAIN);
 }
 
-// unreferenced; original name unknown
+// original name unknown
 int Sys_NullQuery4( void )
 {
 	return 0;

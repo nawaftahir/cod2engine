@@ -12,12 +12,11 @@ binaries/**
 .vscode/
 .DS_Store
 core.*
-# Microsoft toolchain, never committed
+# Microsoft toolchain
 vc70/
 vc6/
 vs8/
 # compiler temp files
 _CL_*
-# Perforce client API and packed compiler, never committed
-p4api/
+# Perforce client API and packed compiler,
 msvc710.tar.gz

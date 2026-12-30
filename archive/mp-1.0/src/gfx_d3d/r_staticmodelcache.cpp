@@ -1,7 +1,5 @@
-// Static model vertex cache.
 #include "gfx.h"
 
-// Retail retail 0x10696d00 (32-byte aligned).
 static __declspec(align(32)) static_model_cache_t s_cache;
 
 typedef char cached_vertex_layout[
@@ -44,9 +42,7 @@ typedef char smodelCacheIndicesCheck[offsetof(DxGlobals, smodelCacheIndices) == 
 
 static void R_LightCachedVertex(const float *normal, const byte *color,
     const D3DLIGHT9 *lights, int lightCount, byte *out);
-// A macro: a forceinline helper leaves a stray out-of-line copy.
 #if GFX_VERSION >= 13
-// 1.3 guards the shared cache VB with critical section 0 (Retail 1002b3f5, 1002b4b3)
 void R_EnterCriticalSection(int index);
 void R_LeaveCriticalSection(int index);
 #define R_CACHE_LOCK() R_EnterCriticalSection(0)
@@ -185,7 +181,6 @@ Bool SMC_GetFreeBlockOfSize(static_model_cache_t *cache, int listIndex)
     return 1;
 }
 
-// Retail 1002acd0/215; allocation helper CoD4 name.
 static GfxStaticModelSurfaceCached *SMC_Allocate(static_model_cache_t *cache, int sizeBits)
 {
     int listIndex = 9 - sizeBits;
@@ -211,7 +206,6 @@ static GfxStaticModelSurfaceCached *SMC_Allocate(static_model_cache_t *cache, in
     return surface;
 }
 
-// Retail 1002adb0: DX9 cached vertices have a 64-byte stride.
 static void R_SkinCachedVertices(const vec3_t *axis, const vec3_t *normalAxis,
     int smodelIndex, int baseVert, int vertCount, const XVertexInfo *src,
     GfxSModelCachedVertex *out)
@@ -250,11 +244,9 @@ static void R_SkinCachedVertices(const vec3_t *axis, const vec3_t *normalAxis,
         AxisTransformVector(normalAxis, in->binormal[0], in->binormal[1], in->binormal[2], vertex->binormal);
         AxisTransformVector(normalAxis, in->tangent[0], in->tangent[1], in->tangent[2], vertex->tangent);
     }
-    // stand-in: the zero term folds late; it and the paren layers above set the retail x87 order
     R_UploadCachedVertices(baseVert + ((count - vertCount) << 1), vertCount * sizeof(*out), out, sizeof(*out));
 }
 
-// Retail 1002b0c0--1002b3bb: ambient plus positive directional light.
 static void R_LightCachedVertex(const float *normal, const byte *color,
     const D3DLIGHT9 *lights, int lightCount, byte *out)
 {
@@ -281,7 +273,6 @@ static void R_LightCachedVertex(const float *normal, const byte *color,
     R_QuantizeCachedColor(result, out);
 }
 
-// Retail 1002b3c0: DX7 cached vertices have a 24-byte stride.
 static void R_SkinCachedVerticesDx7(const vec3_t *axis, int smodelIndex, const vec3_t *normalAxis, int baseVert, int vertCount, const XVertexInfo *src, const Material *material, GfxSModelCachedVertexDx7 *out)
 {
     void *data;
@@ -304,8 +295,6 @@ static void R_SkinCachedVerticesDx7(const vec3_t *axis, int smodelIndex, const v
     R_UploadCachedVertices(baseVert, vertCount * sizeof(*out), out, sizeof(*out));
 }
 
-/* Name unconfirmed. Retail 1002b630/82: renderer dispatch, kept out of line
-   (no callers) and inlined into R_SkinStaticModelCachedCmd. */
 void R_SkinCachedVerticesForRenderer(const vec3_t *axis, const vec3_t *normalAxis,
     int baseVert, int vertCount, const XVertexInfo *src, int smodelIndex,
     const Material *material, SkinBuffers *skinBuffers)
@@ -336,7 +325,6 @@ void R_SkinStaticModelCachedCmd(SkinStaticModelCachedCmd *skinCmd, SkinBuffers *
         skinCmd->material, skinBuffers);
 }
 
-// Retail 1002b790/82: each iteration copies two packed triangles.
 static void R_CacheStaticModelIndices(const GfxStaticModelSurfaceCached *cached)
 {
     const unsigned int *src = (const unsigned int *)cached->xsurf->triIndices;
@@ -352,7 +340,6 @@ static void R_CacheStaticModelIndices(const GfxStaticModelSurfaceCached *cached)
     } while (--pairs);
 }
 
-// Retail 1002b7f0/193: allocate vertices, upload them, then publish the indices.
 GfxStaticModelSurfaceCached *R_CacheStaticModelSurface(GfxStaticSurface *surface,
     const XSurface *xsurf, int smodelIndex, const Material *material)
 {
@@ -380,7 +367,6 @@ GfxStaticModelSurfaceCached *R_CacheStaticModelSurface(GfxStaticSurface *surface
     return cached;
 }
 
-// Retail 1002b8c0/87: move the containing tree to the front of the used list.
 void R_UsedCachedStaticModelSurface(GfxStaticModelSurfaceCached *surface)
 {
     int treeIndex = ((byte *)surface - (byte *)&s_cache) / (int)sizeof(static_model_tree_t);
@@ -390,7 +376,6 @@ void R_UsedCachedStaticModelSurface(GfxStaticModelSurfaceCached *surface)
     SMC_InsertTree(&tree->usedlist, &s_cache.usedlist);
 }
 
-// Retail 1002b920/128: size is captured before the original logging/retry loop.
 void R_CreateSmodelCacheVertexBuffer()
 {
     int size;
@@ -425,8 +410,6 @@ void SMC_ClearCache()
     }
 }
 
-// Retail 100016fd: inlined into R_LoadWorld.
-// Retail 1002bac0/10 (Mac debug info name); r_init inlines it.
 void R_InitStaticModelCache()
 {
     R_CreateSmodelCacheVertexBuffer();
@@ -458,7 +441,6 @@ void R_FlushStaticModelCache()
     SMC_ClearCache();
 }
 
-// Retail 1002bb60/40 (Mac debug info name); r_init inlines it.
 void R_ShutdownStaticModelCache()
 {
     R_FlushStaticModelCache();
@@ -471,7 +453,6 @@ void R_ShutdownStaticModelCache()
         } while (alwaysfails);
 }
 
-// Retail 1002bb90/84: the denominator is the fixed65536-vertex cache capacity.
 void R_StaticModelCacheStats_f()
 {
     ri.Printf(0, "%.2f%% of cache is currently allocated.\n",
@@ -481,14 +462,11 @@ void R_StaticModelCacheStats_f()
             s_cache.stats.usedVerts * 100.0f / s_cache.stats.allocatedVerts);
 }
 
-// Retail 1002bbf0/5: the console callback jumps to the existing real flush.
 void R_StaticModelCacheFlush_f()
 {
     R_FlushStaticModelCache();
 }
 
-/* Names unconfirmed. Retail 1002bc00, 1002bc10 (unlink) and 1002bc20, 1002bc40
-   (insert after list head): kept out of line, inlined at every use. */
 void SMC_UnlinkNode(static_model_node_list_t *node)
 {
     ((static_model_node_list_t *)node->next)->prev = node->prev;

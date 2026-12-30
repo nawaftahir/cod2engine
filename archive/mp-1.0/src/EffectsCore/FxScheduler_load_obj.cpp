@@ -90,7 +90,6 @@ private:
 	bool mWriteable;
 };
 
-// Only the fields read while loading are named; see FxScheduler for the full layout.
 struct PrimitiveTemplate
 {
 	void Init();
@@ -122,7 +121,7 @@ FxEffectDef *FX_TryRegisterEffect( const char *name );
 extern FxEffectDef *g_fxDefaultEffect;
 extern bool g_rendererExists;
 
-// Original name unknown.
+// original name unknown
 static void *FX_Alloc( int size )
 {
 	return Hunk_AllocAlignInternal(size, 4);
@@ -136,7 +135,7 @@ void FX_CleanTemplate( FxEffectDef *fx )
 		fx->mPrimitives[i]->Shutdown();
 }
 
-// Original name unknown.
+// original name unknown
 static bool FX_LoadEffectFile( GenericParser2 *parser, const char *name )
 {
 	int len;
@@ -193,7 +192,7 @@ FxEffectDef *FX_RegisterEffect( const char *name )
 	return fx;
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_AddPrimitiveToEffect( FxEffectDef *fx, PrimitiveTemplate *primTemp )
 {
 	int count;
@@ -208,7 +207,7 @@ static void FX_AddPrimitiveToEffect( FxEffectDef *fx, PrimitiveTemplate *primTem
 	fx->mPrimitiveCount++;
 }
 
-// Original name unknown.
+// original name unknown
 static bool FX_HasMaterials( const PrimitiveTemplate *primTemp )
 {
 	if ( !g_rendererExists )
@@ -218,7 +217,7 @@ static bool FX_HasMaterials( const PrimitiveTemplate *primTemp )
 	return true;
 }
 
-// Original name unknown.
+// original name unknown
 static bool FX_ValidatePrimitive( const PrimitiveTemplate *primTemp )
 {
 	if ( ( primTemp->mType == PRIM_PARTICLE || primTemp->mType == PRIM_ORIENTED_PARTICLE || primTemp->mType == PRIM_TAIL ) && !FX_HasMaterials(primTemp) )
@@ -346,7 +345,7 @@ void MediaHandles::AddEffect( FxEffectDef *fx )
 	AddHandle(item);
 }
 
-// Original name unknown; unreferenced in retail.
+// original name unknown
 void FX_StripExtensionLower_497d90(const char *name, char *out)
 {
 	Com_StripExtension(name, out);

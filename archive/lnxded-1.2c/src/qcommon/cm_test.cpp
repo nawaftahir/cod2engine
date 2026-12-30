@@ -51,11 +51,6 @@ LEAF LISTING
 ======================================================================
 */
 
-/*
-==================
-CM_StoreLeafs
-==================
-*/
 void CM_StoreLeafs( leafList_t *ll, int nodenum )
 {
 	int leafNum;
@@ -77,12 +72,6 @@ void CM_StoreLeafs( leafList_t *ll, int nodenum )
 	ll->list[ ll->count++ ] = leafNum;
 }
 
-/*
-=============
-CM_BoxLeafnums
-Fills in a list of all the leafs touched
-=============
-*/
 void CM_BoxLeafnums_r( leafList_t *ll, int nodenum )
 {
 	cplane_t    *plane;
@@ -122,6 +111,13 @@ void CM_BoxLeafnums_r( leafList_t *ll, int nodenum )
 CM_BoxLeafnums
 ==================
 */
+
+/*
+=============
+CM_BoxLeafnums
+Fills in a list of all the leafs touched
+=============
+*/
 int CM_BoxLeafnums( const vec3_t mins, const vec3_t maxs, int *list, int listsize, int *lastLeaf )
 {
 	leafList_t ll;
@@ -141,11 +137,6 @@ int CM_BoxLeafnums( const vec3_t mins, const vec3_t maxs, int *list, int listsiz
 	return ll.count;
 }
 
-/*
-==================
-CM_PointContentsLeafBrushNode_r
-==================
-*/
 static int CM_PointContentsLeafBrushNode_r( const vec3_t p, cLeafBrushNode_s *node )
 {
 	int leafIndex;
@@ -277,11 +268,6 @@ PVS
 ===============================================================================
 */
 
-/*
-==================
-CM_ClusterPVS
-==================
-*/
 byte *CM_ClusterPVS( int cluster )
 {
 	if ( cluster < 0 || cluster >= cm.numClusters || !cm.vised )

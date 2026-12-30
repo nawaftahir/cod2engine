@@ -1,5 +1,3 @@
-// bg_public.h gives callers a bool prototype; the definition here returns int,
-// a mismatch the original carried (callers test al, the body returns eax).
 #define Mantle_IsWeaponInactive Mantle_IsWeaponInactive_callers
 #include "../qcommon/qcommon.h"
 #include "bg_public.h"
@@ -56,11 +54,6 @@ static const char *s_mantleAnimNames[] =
 
 static XAnim *s_mantleAnims;
 
-/*
-==================
-Mantle_RegisterDvars
-==================
-*/
 void Mantle_RegisterDvars()
 {
 	unsigned short flags = 0x100;
@@ -73,21 +66,11 @@ void Mantle_RegisterDvars()
 	mantle_view_yawcap = Dvar_RegisterFloat("mantle_view_yawcap", 60, 0, 180, (unsigned short)(flags | 0x1080));
 }
 
-/*
-==================
-MantleXAnimPrecacheAlloc
-==================
-*/
 void* MantleXAnimPrecacheAlloc( int size )
 {
 	return Hunk_AllocAlignInternal(size, 4);
 }
 
-/*
-==================
-Mantle_DebugPrint
-==================
-*/
 void Mantle_DebugPrint( const char *msg )
 {
 	assert(msg);
@@ -100,11 +83,6 @@ void Mantle_DebugPrint( const char *msg )
 	Com_Printf("%s\n", msg);
 }
 
-/*
-==================
-Mantle_GetUpLength
-==================
-*/
 int Mantle_GetUpLength( const MantleState *mstate )
 {
 	int animIndex;
@@ -116,11 +94,6 @@ int Mantle_GetUpLength( const MantleState *mstate )
 	return result;
 }
 
-/*
-==================
-Mantle_GetOverLength
-==================
-*/
 int Mantle_GetOverLength( const MantleState *mstate )
 {
 	int animIndex;
@@ -141,11 +114,6 @@ int Mantle_GetOverLength( const MantleState *mstate )
 	return result;
 }
 
-/*
-==================
-Mantle_GetAnim
-==================
-*/
 int Mantle_GetAnim( MantleState *mstate )
 {
 	int upTime;
@@ -162,11 +130,6 @@ int Mantle_GetAnim( MantleState *mstate )
 		return s_mantleTrans[mstate->transIndex].overAnimIndex;
 }
 
-/*
-==================
-Mantle_GetAnimDelta
-==================
-*/
 void Mantle_GetAnimDelta( MantleState *mstate, int time, vec3_t delta )
 {
 	vec3_t trans;
@@ -199,11 +162,6 @@ void Mantle_GetAnimDelta( MantleState *mstate, int time, vec3_t delta )
 	RotateVec2(delta, mstate->yaw);
 }
 
-/*
-==================
-Mantle_FindTransition
-==================
-*/
 int Mantle_FindTransition( float curHeight, float goalHeight )
 {
 	float height;
@@ -232,11 +190,6 @@ int Mantle_FindTransition( float curHeight, float goalHeight )
 	return bestIndex;
 }
 
-/*
-==================
-Mantle_CalcEndPos
-==================
-*/
 void Mantle_CalcEndPos( pmove_t *pm, MantleResults *mresults )
 {
 	trace_t trace;
@@ -279,11 +232,6 @@ void Mantle_CalcEndPos( pmove_t *pm, MantleResults *mresults )
 	}
 }
 
-/*
-==================
-Mantle_Start
-==================
-*/
 void Mantle_Start( pmove_t *pm, playerState_t *ps, MantleResults *mresults )
 {
 	MantleState *mstate;
@@ -312,11 +260,6 @@ void Mantle_Start( pmove_t *pm, playerState_t *ps, MantleResults *mresults )
 	pm->mantleStarted = true;
 }
 
-/*
-==================
-Mantle_CheckLedge
-==================
-*/
 bool Mantle_CheckLedge( pmove_t *pmove, pml_t *pml, MantleResults *mresults, float units )
 {
 	float m0;
@@ -411,11 +354,6 @@ bool Mantle_CheckLedge( pmove_t *pmove, pml_t *pml, MantleResults *mresults, flo
 	return true;
 }
 
-/*
-==================
-Mantle_CreateAnims
-==================
-*/
 void Mantle_CreateAnims( void *(*xanimAlloc)(int) )
 {
 	vec3_t delta;
@@ -479,21 +417,11 @@ void Mantle_CreateAnims( void *(*xanimAlloc)(int) )
 	}
 }
 
-/*
-==================
-Mantle_ShutdownAnims
-==================
-*/
 void Mantle_ShutdownAnims()
 {
 	s_mantleAnims = NULL;
 }
 
-/*
-==================
-Mantle_FindMantleSurface
-==================
-*/
 bool Mantle_FindMantleSurface( pmove_t *pm, pml_t *pml, trace_t *trace, vec3_t mantleDir )
 {
 	float v16;
@@ -570,11 +498,6 @@ bool Mantle_FindMantleSurface( pmove_t *pm, pml_t *pml, trace_t *trace, vec3_t m
 	return true;
 }
 
-/*
-==================
-Mantle_Check
-==================
-*/
 void Mantle_Check( pmove_t *pmove, pml_t *pml )
 {
 	MantleResults mresults;
@@ -647,11 +570,6 @@ void Mantle_Check( pmove_t *pmove, pml_t *pml )
 	Mantle_CheckLedge(pmove, pml, &mresults, 20.0);
 }
 
-/*
-==================
-Mantle_Move
-==================
-*/
 void Mantle_Move( pmove_t *pm, playerState_t *ps, pml_t *pml )
 {
 	MantleState *mstate;
@@ -717,11 +635,6 @@ void Mantle_Move( pmove_t *pm, playerState_t *ps, pml_t *pml )
 	}
 }
 
-/*
-==================
-Mantle_CapView
-==================
-*/
 void Mantle_CapView( playerState_t *ps )
 {
 	float delta;
@@ -758,22 +671,12 @@ void Mantle_CapView( playerState_t *ps )
 	ps->viewangles[YAW] = AngleNormalize360Accurate(ps->mantleState.yaw + value);
 }
 
-/*
-==================
-Mantle_ClearHint
-==================
-*/
 void Mantle_ClearHint( playerState_t *ps )
 {
 	assert(ps);
 	ps->mantleState.flags &= ~8;
 }
 
-/*
-==================
-Mantle_IsWeaponInactive
-==================
-*/
 int Mantle_IsWeaponInactive( const playerState_t *ps )
 {
 	const MantleState *mstate;

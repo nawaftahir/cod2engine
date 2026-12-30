@@ -19,10 +19,6 @@ extern clientConnection_t clientConnections[1];
 #define clc clientConnections[0]
 extern clientStatic_t cls;
 
-/* ((void *)&clc) holds the address of the `clc` POINTER, not of the connection itself, so
-   reaching the connection state needs two indirections -- the same form the rest of the
-   client code uses (`&::clc`). Treating ((void *)&clc) as if it pointed
-   straight at the connection would read and, worse, WRITE the clc pointer itself. */
 #define CLC_CONN (&::clc)
 
 extern dvar_t *nextmap;
@@ -140,7 +136,6 @@ extern "C" void Com_Memcpy( void *dest, const void *src, int count );
 
 void ROQ_RunCinematic(void);
 
-// Empty and unreferenced. Name from the Mac 1.3 symbols.
 void RoQ_ExecAnySubsequentMovies(void)
 {
 }
@@ -180,7 +175,6 @@ static void RllSetupTable(void)
     }
 }
 
-// retail 0x4acf70, unreferenced; Q3 RllDecodeMonoToMono (SUPPORTED)
 long RllDecodeMonoToMono(unsigned char *from, short *to, unsigned int size, char signedOutput, unsigned short flag)
 {
     unsigned int z;
@@ -889,8 +883,8 @@ static void setupQuad(long xOff, long yOff)
     temp = NULL;
 
     for (i = (numQuadCels - 64); i < numQuadCels; i++) {
-        cin.qStatus[0][i] = temp; // eoq
-        cin.qStatus[1][i] = temp; // eoq
+        cin.qStatus[0][i] = temp;
+        cin.qStatus[1][i] = temp;
     }
 }
 
@@ -944,7 +938,6 @@ static void RoQPrepMcomp(long int xoff, long int yoff)
     }
 }
 
-// retail 0x4aec00 (also inlined); Q3 initRoQ (SUPPORTED)
 void initRoQ(void)
 {
     if (currentHandle < 0)
@@ -1007,7 +1000,7 @@ redump:
             cinTable[currentHandle].VQ0(cin.qStatus[0], framedata);
             cinTable[currentHandle].buf = cin.linbuf;
         }
-        if (cinTable[currentHandle].numQuads == 0) { // first frame
+        if (cinTable[currentHandle].numQuads == 0) {
             Com_Memcpy(cin.linbuf + cinTable[currentHandle].screenDelta, cin.linbuf, cinTable[currentHandle].samplesPerLine * cinTable[currentHandle].ysize);
         }
         cinTable[currentHandle].numQuads++;
@@ -1040,7 +1033,7 @@ redump:
         break;
     case ROQ_PACKET:
         cinTable[currentHandle].inMemory = cinTable[currentHandle].roq_flags;
-        cinTable[currentHandle].RoQFrameSize = 0; // for header
+        cinTable[currentHandle].RoQFrameSize = 0;
         break;
     case ROQ_QUAD_HANG:
         cinTable[currentHandle].RoQFrameSize = 0;
@@ -1340,7 +1333,7 @@ void ROQ_SetLoopingFromHandle(int handle, qboolean loop)
     cinTable[handle].looping = loop;
 }
 
-// Original name unknown.
+// original name unknown
 static void ROQ_GetDrawRect(float aspect, int *x, int *y, int *w, int *h)
 {
     float barSize;
@@ -1371,8 +1364,8 @@ static void ROQ_GetDrawRect(float aspect, int *x, int *y, int *w, int *h)
     }
 }
 
-// Original name unknown.
-// retail 0x4afbc0, unreferenced; name unknown
+// original name unknown
+// original name unknown
 void ROQ_DrawRect_4afbc0(const float *pos, const float *size, const float *color)
 {
     refexport_t *re;

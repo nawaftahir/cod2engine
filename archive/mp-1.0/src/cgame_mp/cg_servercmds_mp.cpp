@@ -258,7 +258,6 @@ void CG_ParseFog(void)
     CL_SwitchFog(1, cg->time, transitionTime);
 }
 
-// retail 0x4ca770, unreferenced; Kisak CG_PrecacheScriptMenu (SUPPORTED)
 void CG_PrecacheScriptMenu(int iConfigNum)
 {
     const char *configString;
@@ -272,7 +271,6 @@ void CG_PrecacheScriptMenu(int iConfigNum)
                   configString);
 }
 
-// retail 0x4ca7c0, index in eax
 static void CG_RegisterConfigMaterial(int index)
 {
     const char *str;
@@ -705,7 +703,6 @@ void CG_MenuShowNotify(int menuToShow)
     }
 }
 
-// retail 0x4cb1a0, unreferenced
 void CG_HudMenuShowAllTimed(void)
 {
     menuDef_t *menu;
@@ -763,7 +760,7 @@ static void CG_RemoveChatEscapeChar(char *text)
     text[l] = 0;
 }
 
-// retail 0x4cb300, unreferenced; name unknown
+// original name unknown
 void CG_SetTeamScore(int team, int score)
 {
     cgs->teamScores[team] = score;
@@ -869,19 +866,19 @@ static void CG_LocalSoundCmd(void)
     Com_Printf("ERROR: CG_LocalSound called with index %i (should be in range[1,%i])\n", soundIndex, 0x100);
 }
 
-// retail 0x4cb820, unreferenced; name unknown
+// original name unknown
 void CG_SetObjectiveText(const char *text)
 {
     I_strncpyz(cg->objectiveText, text, sizeof(cg->objectiveText));
 }
 
-// retail 0x4cb840, unreferenced; name unknown
+// original name unknown
 void CG_SetDrawHud(int drawHud)
 {
     cg->drawHud = drawHud;
 }
 
-// retail 0x4cb850, unreferenced; name unknown
+// original name unknown
 void CG_SetScriptMainMenu(const char *text)
 {
     I_strncpyz(cg->scriptMainMenu, text, sizeof(cg->scriptMainMenu));

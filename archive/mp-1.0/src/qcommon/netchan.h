@@ -53,11 +53,6 @@ typedef struct
 	int protocol;
 #endif
 } netchan_t;
-/*
-#if defined(__i386__)
-static_assert((sizeof(netchan_t) == 0x8040), "ERROR: netchan_t size is invalid!");
-#endif
-*/
 
 extern dvar_t* net_profile;
 extern dvar_t* net_lanauthorize;

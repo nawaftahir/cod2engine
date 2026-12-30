@@ -86,7 +86,7 @@ typedef enum {			/* JPEG marker codes */
 typedef struct {
   struct jpeg_marker_writer pub; /* public fields */
 
-  unsigned int last_restart_interval; /* last DRI value emitted; 0 after SOI */
+  unsigned int last_restart_interval;
 } my_marker_writer;
 
 typedef my_marker_writer * my_marker_ptr;
@@ -166,7 +166,6 @@ emit_dqt (j_compress_ptr cinfo, int index)
     emit_byte(cinfo, index + (prec<<4));
 
     for (i = 0; i < DCTSIZE2; i++) {
-      /* The table entries must be emitted in zigzag order. */
       unsigned int qval = qtbl->quantval[jpeg_natural_order[i]];
       if (prec)
 	emit_byte(cinfo, (int) (qval >> 8));
@@ -370,7 +369,7 @@ emit_jfif_app0 (j_compress_ptr cinfo)
   emit_byte(cinfo, 0x49);
   emit_byte(cinfo, 0x46);
   emit_byte(cinfo, 0);
-  emit_byte(cinfo, cinfo->JFIF_major_version); /* Version fields */
+  emit_byte(cinfo, cinfo->JFIF_major_version);
   emit_byte(cinfo, cinfo->JFIF_minor_version);
   emit_byte(cinfo, cinfo->density_unit); /* Pixel size information */
   emit_2bytes(cinfo, (int) cinfo->X_density);
@@ -425,18 +424,8 @@ emit_adobe_app14 (j_compress_ptr cinfo)
   }
 }
 
-
-/*
- * These routines allow writing an arbitrary marker with parameters.
- * The only intended use is to emit COM or APPn markers after calling
- * write_file_header and before calling write_frame_header.
- * Other uses are not guaranteed to produce desirable results.
- * Counting the parameter bytes properly is the caller's responsibility.
- */
-
 METHODDEF(void)
 write_marker_header (j_compress_ptr cinfo, int marker, unsigned int datalen)
-/* Emit an arbitrary marker header */
 {
   if (datalen > (unsigned int) 65533)		/* safety check */
     ERREXIT(cinfo, JERR_BAD_LENGTH);
@@ -448,7 +437,6 @@ write_marker_header (j_compress_ptr cinfo, int marker, unsigned int datalen)
 
 METHODDEF(void)
 write_marker_byte (j_compress_ptr cinfo, int val)
-/* Emit one byte of marker parameters following write_marker_header */
 {
   emit_byte(cinfo, val);
 }
@@ -472,7 +460,6 @@ write_file_header (j_compress_ptr cinfo)
 
   emit_marker(cinfo, M_SOI);	/* first the SOI */
 
-  /* SOI is defined to reset restart interval to 0 */
   marker->last_restart_interval = 0;
 
   if (cinfo->write_JFIF_header)	/* next an optional JFIF APP0 */
@@ -582,9 +569,6 @@ write_scan_header (j_compress_ptr cinfo)
     }
   }
 
-  /* Emit DRI if required --- note that DRI value could change for each scan.
-   * We avoid wasting space with unnecessary DRIs, however.
-   */
   if (cinfo->restart_interval != marker->last_restart_interval) {
     emit_dri(cinfo);
     marker->last_restart_interval = cinfo->restart_interval;
@@ -659,6 +643,5 @@ jinit_marker_writer (j_compress_ptr cinfo)
   marker->pub.write_tables_only = write_tables_only;
   marker->pub.write_marker_header = write_marker_header;
   marker->pub.write_marker_byte = write_marker_byte;
-  /* Initialize private state */
   marker->last_restart_interval = 0;
 }

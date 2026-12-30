@@ -142,8 +142,6 @@ void SourceError(source_t *source, char *str, ...);
 //print a source warning
 void SourceWarning(source_t *source, char *str, ...);
 
-
-//
 int PC_LoadSourceHandle(const char *filename);
 int PC_FreeSourceHandle(int handle);
 int PC_ReadTokenHandle(int handle, pc_token_t *pc_token);

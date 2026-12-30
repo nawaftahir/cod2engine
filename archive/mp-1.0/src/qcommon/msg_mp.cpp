@@ -355,8 +355,6 @@ static netField_t hudElemFields[] =
 	{ HEF( foreground ), 1},
 };
 
-
-// Q3 TA frequency table
 static int msg_hData[256] =
 {
 	250315,			// 0
@@ -652,7 +650,6 @@ int MSG_GetUsedBitCount( const msg_t *msg )
 	return ( msg->cursize << 3 ) - ( ( 8 - msg->bit ) & 7 );
 }
 
-// the space check covers the worst case once; bits are then stored unchecked
 void MSG_WriteBits( msg_t *msg, int value, int bits )
 {
 	int bit;
@@ -807,7 +804,7 @@ int MSG_ReadBitsCompress( byte *from, byte *to, int toSizeBytes )
 	int get;
 	int bits;
 	int bit;
-	int unused;     // zeroed but never read; the frame carries it
+	int unused;
 	byte *data;
 
 	bits = toSizeBytes * 8;
@@ -1459,10 +1456,6 @@ void MSG_ReadDeltaUsercmdKey( msg_t *msg, int key, usercmd_t *from, usercmd_t *t
 	to->offHandIndex = MSG_ReadDeltaKey( msg, key, from->offHandIndex, 7 );
 }
 
-// bits 0: float, sent as a 13-bit biased integer when it is one
-// bits -99: hud coordinate, the same with a 10-bit bias
-// bits -100: angle, sent as 16 bits
-// bits < 0 otherwise: signed integer of -bits
 void MSG_WriteDeltaField( msg_t *msg, byte *from, byte *to, const netField_t *field )
 {
 	int *fromF;
@@ -2516,7 +2509,7 @@ void MSG_initHuffman()
 	MSG_initHuffmanInternal();
 }
 
-// retail 0x445890, empty and unreferenced; name unknown
+// original name unknown
 void MSG_Stub_445890(void)
 {
 }

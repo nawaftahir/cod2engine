@@ -1,4 +1,3 @@
-// Windows mixer helpers for voice chat: record source, record level, mic mute.
 #include <windows.h>
 #include <mmsystem.h>
 #include <stdlib.h>
@@ -113,7 +112,6 @@ int mixerSetRecordLevel( const char *source, unsigned short level )
 	return 0;
 }
 
-// Copies the name of the selected wave-in source; the mixer handle is never closed.
 int mixerGetRecordSource( char *source )
 {
 	HMIXER hMixer;
@@ -211,7 +209,6 @@ int mixerGetRecordSource( char *source )
 	return 0;
 }
 
-// Selects every wave-in source whose name contains 'source'; the mixer handle is never closed.
 int mixerSetRecordSource( const char *source )
 {
 	HMIXER hMixer;

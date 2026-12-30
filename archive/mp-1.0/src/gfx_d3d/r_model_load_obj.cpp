@@ -1,11 +1,9 @@
-// Model skin loading. TU name from the Mac 1.3 build path.
 #include "gfx.h"
 #include "imports.h"
 
 Material *Material_Register(const char *name, int imageTrack);
 char *strlwr(char *string);
 
-// Retail 10020400/278: API59 slot97; Mac 1.3 calls this R_LoadXSkins.
 Material ***R_LoadXSkins(const XModel *model)
 {
     XSurface **surfaces;

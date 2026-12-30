@@ -10,7 +10,6 @@
 
 const dvar_t *ui_netSource;
 const dvar_t *ui_bigFont;
-// unreferenced in retail (4 B before ui_extraBigFont, retail 0x17faf74); name chosen for its slot
 int uiUnref11;
 const dvar_t *ui_extraBigFont;
 const dvar_t *ui_smallFont;
@@ -50,7 +49,6 @@ extern struct engineState_t *engineState;
 #endif
 extern __declspec(align(16)) LegacyHacks legacyHacksArray[1];
 
-/* dvar globals */
 extern const dvar_t *cl_voice;
 extern const dvar_t *com_playerProfile;
 extern dvar_t *sv_voice;
@@ -65,8 +63,8 @@ extern char *Cmd_Args(int startIndex);
 static void Text_PaintCenter(float x, float y, FontHandle font, float scale, const vec_t *color, const char *text);
 const char *UI_ReplaceConversionInt(const char *sourceString, int replaceInt);
 extern Bool IsTalking(void);
-extern MaterialHandle CL_RegisterMaterialNoMip(const char *name, int imageTrack);   /* was int -> truncated MaterialHandle on x64 */
-extern FontHandle CL_RegisterFont(const char *name, int flags);   /* was int -> truncated FontHandle on x64 */
+extern MaterialHandle CL_RegisterMaterialNoMip(const char *name, int imageTrack);
+extern FontHandle CL_RegisterFont(const char *name, int flags);
 extern snd_alias_list_t *Com_FindSoundAlias( const char *name );
 extern void CL_DrawStretchPic(float x, float y, float w, float h, int horzAlign, int vertAlign, float s0, float t0, float s1, float t1, const vec_t *color, MaterialHandle material);
 extern float CL_NormalizedTextScale(FontHandle font, float scale);
@@ -347,7 +345,6 @@ extern const dvar_t *ui_playerProfileCount;
 extern const dvar_t *ui_playerProfileSelected;
 extern const dvar_t *ui_playerProfileNameNew;
 static char info_00ecf960[1024];
-/* 3 duplicate `static char info_00ecf960[1024];` removed (same name -> C++ C2086; only one is referenceable) */
 static char g_mapname[64];
 static char g_gametype[64];
 static Bool g_ingameMenusLoaded;
@@ -431,7 +428,7 @@ extern itemDef_t *Menu_FindItemByName(menuDef_t *menu, const char *p);
 extern void Window_AddDynamicFlags(Window *w, const int newFlags);
 extern void Window_RemoveDynamicFlags(Window *w, const int newFlags);
 
-// retail 0x52b230..0x52b270, unreferenced; names unknown
+// original names unknown
 int Window_Getter_52b230(Window *w) { return w->dynamicFlags[0]; }
 int Item_Getter_52b240(itemDef_t *item) { return item->cursorPos[0]; }
 int ListBox_Getter_52b250(listBoxDef_s *listPtr) { return listPtr->cursorPos[0]; }
@@ -726,7 +723,7 @@ char *GetMenuBuffer(const char *filename)
     return menuBuf2;
 }
 
-// Original name unknown.
+// original name unknown
 MenuList *UI_LoadScriptMenuList(const char *pszMenu, int imageTrack)
 {
     char szMenuFile[256];
@@ -790,7 +787,6 @@ static void UI_DrawJoinGameType(rectDef_t *rect, FontHandle font, float scale, v
     UI_DrawText(text, 0x7fffffff, font, rect->x, rect->y, rect->horzAlign, rect->vertAlign, scale, color, textStyle);
 }
 
-// retail 0x52c5a0; Q3 name (SUPPORTED)
 static void UI_DrawPreviewCinematic(const rectDef_t *rect)
 {
     if (sharedUiInfo.previewMovie > -2) {
@@ -1117,7 +1113,7 @@ static int UI_GetTalkerClientNum(int num)
     return -1;
 }
 
-// Original name unknown.
+// original name unknown
 static int UI_GetPlayerListIndex(int client)
 {
     int index;
@@ -1129,7 +1125,7 @@ static int UI_GetPlayerListIndex(int client)
     return -1;
 }
 
-// Original name unknown; unreferenced in retail.
+// original name unknown
 int UI_GetPlayerClientNum_52d200(int index)
 {
     return sharedUiInfo.playerClientNums[index];
@@ -1157,7 +1153,6 @@ static void UI_DrawTalkerNum(int num, rectDef_t *rect, FontHandle font, vec_t *c
     UI_DrawText(sharedUiInfo.playerNames[index], 32, font, rect->x + rect->w + 2.0f, (rect->h - (float)textHeight) * 0.5f + (float)textHeight + rect->y, rect->horzAlign, rect->vertAlign, scale, color, textStyle);
 }
 
-// retail 0x52c6d0; cinematic half gone, CoD1 shape (SUPPORTED)
 void UI_OwnerDraw(float x, float y, float w, float h, int horzAlign, int vertAlign, float text_x, float text_y, int ownerDraw, int ownerDrawFlags, int align, float special, FontHandle font, float scale, vec_t *color, MaterialHandle material, int textStyle)
 {
     rectDef_t rect;
@@ -1407,7 +1402,6 @@ static int UI_ServersQsortCompare(const void *arg1, const void *arg2)
         *(const int *)arg1, *(const int *)arg2);
 }
 
-// retail 0x52da60, unreferenced; Q3 UI_ServersSort (SUPPORTED)
 void UI_ServersSort(int column, qboolean force)
 {
     if (!force && sharedUiInfo.serverStatus.sortKey == column)
@@ -1608,7 +1602,7 @@ void diag_drawtext(const char *text, void *font, float x, float y, float scale)
     (void)scale;
 }
 
-// retail 0x52e120, unreferenced; name unknown
+// original name unknown
 void UI_SetItemBackground_52e120(const char *itemName, const char *materialName)
 {
     itemDef_t *item;
@@ -1618,7 +1612,7 @@ void UI_SetItemBackground_52e120(const char *itemName, const char *materialName)
         item->window.background = CL_RegisterMaterialNoMip(materialName, 3);
 }
 
-// retail 0x52e160, unreferenced; name unknown
+// original name unknown
 void UI_ShowItemByName_52e160(const char *itemName, qboolean show)
 {
     itemDef_t *item;
@@ -1743,7 +1737,7 @@ static void UI_UpdateServerCount(void)
     }
 }
 
-// retail 0x52e710, unreferenced; name unknown (String_Parse with String_Alloc)
+// original name unknown
 int String_ParseAlloc_52e710(const char **p, const char **out)
 {
     const char *token;
@@ -1840,7 +1834,7 @@ void UI_RunMenuScript(const char **args)
                              sharedUiInfo.gameTypes[(ui_netGameType)->current.integer].gameType);
         {
             int mapIdx = (ui_currentNetMap)->current.integer;
-            int offset = mapIdx * 41; /* 41 dwords = sizeof(mapInfo) 0xA4 */
+            int offset = mapIdx * 41;
             const char *mapName = *(const char **)((byte *)&sharedUiInfo.mapList[0].mapLoadName + offset * 4);
             Cbuf_ExecuteText(2, va("wait ; wait ; map %s\n", mapName));
         }
@@ -2136,8 +2130,8 @@ static void UI_SelectCurrentGameType(void)
     }
 }
 
-// retail 0x52fd50; name unknown
-// retail 0x52fd30, unreferenced; name unknown
+// original name unknown
+// original name unknown
 bool UI_IsMapActive(int map)
 {
     return sharedUiInfo.mapList[map].active != 0;
@@ -2156,7 +2150,7 @@ static void UI_SelectFirstActiveMap(void)
     }
 }
 
-// retail 0x52fda0; name unknown
+// original name unknown
 static void UI_SetMapFeederSelection(int map)
 {
     Menu_SetFeederSelection(&uiInfo->uiDC, NULL, 4, UI_GetIndexFromSelection(map), "createserver_maps");
@@ -2267,7 +2261,7 @@ static void UI_BinaryInsertServer(int serverIndex)
     UI_InsertServerAtPosition(serverIndex, offset);
 }
 
-// retail 0x530040; name unknown
+// original name unknown
 static void UI_ClearDisplayedServers(void)
 {
     sharedUiInfo.serverStatus.numDisplayServers = 0;
@@ -2723,7 +2717,6 @@ static const char *UI_SelectedMap(int index, int *actual)
     return "";
 }
 
-// retail 0x5310a0
 static int UI_GetIndexFromSelection(int actual)
 {
     int i;
@@ -2740,7 +2733,7 @@ static int UI_GetIndexFromSelection(int actual)
     return 0;
 }
 
-// retail 0x5310d0, unreferenced; name unknown
+// original name unknown
 void UI_UpdatePendingPings(void)
 {
     LAN_ResetPings((ui_netSource)->current.integer);
@@ -2871,7 +2864,6 @@ MaterialHandle UI_FeederItemImage(const float feederID, int index)
     return 0;
 }
 
-// retail 0x531560
 void UI_OverrideCursorPos(itemDef_t *item)
 {
     listBoxDef_s *listPtr;
@@ -3193,7 +3185,6 @@ uiMenuCommand_t UI_GetActiveMenu(void)
     return uiInfo->currentMenuType;
 }
 
-// retail 0x532250, unreferenced; Kisak UI_GetTopActiveMenuName (SUPPORTED)
 const char *UI_GetTopActiveMenuName(void)
 {
     int topMenuStackIndex;
@@ -3490,7 +3481,6 @@ void UI_DrawConnectScreen(void)
         displayed = 1;
     }
 
-    // server messages (full, bad version, ...) wrapped into lines
     if (cstate.connState < CA_CONNECTED) {
         neednewline = 0;
         index = 0;
@@ -3640,7 +3630,6 @@ const char *UI_SafeTranslateString(const char *reference)
     static char errorString[1024];
     const char *translated;
 
-    // 0x15-prefixed strings are already localized
     if (reference[0] == 0x15) {
         reference++;
     } else {

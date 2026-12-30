@@ -1,7 +1,6 @@
 #include "../qcommon/qcommon.h"
 #include "../script/script_public.h"
 
-// Per-LOD distance override set from the console; a negative distance clears it.
 struct XModelLodOverride
 {
 	bool enabled;
@@ -58,7 +57,6 @@ DObjAnimMat *XModelGetBasePose(const XModel *model)
 	return &model->parts->skel.Mat;
 }
 
-// unreferenced; byte address half an offset into the base pose
 char *XModelGetBasePoseOffset(const XModel *model, unsigned int offset)
 {
 	unsigned int half;

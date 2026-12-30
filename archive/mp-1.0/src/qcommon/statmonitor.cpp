@@ -2,8 +2,6 @@
 #include "imports.h"
 #include <string.h>
 
-// On-screen performance warning icons (gfx/2d/warning@*.jpg), one slot per source.
-
 #define MAX_STATMON_ENTRIES 7
 
 extern const dvar_t *com_statmon;

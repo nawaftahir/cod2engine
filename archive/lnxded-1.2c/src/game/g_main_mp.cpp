@@ -7,7 +7,6 @@
 level_locals_t level;
 bgs_t level_bgs;
 
-// 64 bytes of storage nothing in the game references
 char g_unusedStorage[64];
 
 gentity_t g_entities[MAX_GENTITIES];
@@ -66,11 +65,11 @@ dvar_t *g_voiceChatTalkingDuration;
 dvar_t *g_log;
 dvar_t *g_logSync;
 dvar_t *g_allowVote;
-dvar_t *g_unusedDvar0;	// registered nowhere, name unknown
+dvar_t *g_unusedDvar0;	// original name unknown
 dvar_t *g_deadChat;
 dvar_t *g_listEntity;
 dvar_t *g_banIPs;
-dvar_t *g_unusedDvar1;	// registered nowhere, name unknown
+dvar_t *g_unusedDvar1;	// original name unknown
 dvar_t *g_smoothClients;
 dvar_t *g_ScoresBanner_Allies;
 dvar_t *g_ScoresBanner_Axis;
@@ -91,37 +90,17 @@ dvar_t *g_antilag;
 dvar_t *g_oldVoting;
 dvar_t *g_voteAbstainWeight;
 dvar_t *g_dumpAnims;
-int g_main_unreferenced[7];	// unreferenced storage, sized from the layout; original name unknown
+int g_main_unreferenced[7];	// original name unknown
 
 gclient_t g_clients[MAX_CLIENTS];
 
-/*
-==================
-CheckVote
-==================
-*/
-/*
-==============
-CheckTeamStatus
-==============
-*/
 extern void TeamplayInfoMessage( gentity_t *ent );
 
-/*
-=================
-G_ShutdownGame
-=================
-*/
 void *Hunk_AllocXAnimServer( int size );
 
 void G_LogPrintf( const char *fmt, ... );
 void G_SightTrace( int *hitNum, const vec3_t start, const vec3_t end, int passEntityNum, int contentmask );
 
-/*
-=================
-G_RegisterDvars
-=================
-*/
 void G_RegisterDvars()
 {
 	// don't override the cheat state set by the system
@@ -216,85 +195,45 @@ void G_RegisterDvars()
 	BG_RegisterDvars();
 }
 
-/*
-=================
-G_GetSavePersist
-=================
-*/
 int G_GetSavePersist()
 {
 	return level.savePersist;
 }
 
-/*
-=================
-G_SetSavePersist
-=================
-*/
 void G_SetSavePersist( int savepersist )
 {
 	level.savePersist = savepersist;
 }
 
-/*
-=================
-G_GetFogOpaqueDistSqrd
-=================
-*/
 float G_GetFogOpaqueDistSqrd()
 {
 	return level.fFogOpaqueDistSqrd;
 }
 
-/*
-=================
-G_GetClientScore
-=================
-*/
 int G_GetClientScore( int clientNum )
 {
 	assert(clientNum >= 0 && clientNum < MAX_CLIENTS);
 	return level.clients[clientNum].sess.score;
 }
 
-/*
-=================
-G_GetClientArchiveTime
-=================
-*/
 int G_GetClientArchiveTime( int clientNum )
 {
 	assert(clientNum >= 0 && clientNum < MAX_CLIENTS);
 	return level.clients[clientNum].sess.archiveTime;
 }
 
-/*
-=================
-G_SetClientArchiveTime
-=================
-*/
 void G_SetClientArchiveTime( int clientNum, int iTime )
 {
 	assert(clientNum >= 0 && clientNum < MAX_CLIENTS);
 	level.clients[clientNum].sess.archiveTime = iTime;
 }
 
-/*
-=================
-G_GetClientState
-=================
-*/
 clientState_t* G_GetClientState( int clientNum )
 {
 	assert(clientNum >= 0 && clientNum < MAX_CLIENTS);
 	return &level.clients[clientNum].sess.cs;
 }
 
-/*
-==================
-G_FreeEntities
-==================
-*/
 void G_FreeEntities( void )
 {
 	int i;
@@ -320,21 +259,11 @@ void G_FreeEntities( void )
 	level.lastFreeEnt = 0;
 }
 
-/*
-============
-G_CreateDObj
-============
-*/
 void G_CreateDObj( DObjModel_s *dobjModels, unsigned short numModels, XAnimTree *tree, int handle )
 {
 	Com_ServerDObjCreate(dobjModels, numModels, tree, handle);
 }
 
-/*
-============
-G_LoadAnimTreeInstances
-============
-*/
 void G_LoadAnimTreeInstances( void )
 {
 	int i;
@@ -354,11 +283,6 @@ void G_LoadAnimTreeInstances( void )
 	}
 }
 
-/*
-============
-G_FreeAnimTreeInstances
-============
-*/
 void G_FreeAnimTreeInstances( void )
 {
 	int i;
@@ -382,11 +306,6 @@ void G_FreeAnimTreeInstances( void )
 	}
 }
 
-/*
-==================
-Hunk_AllocXAnimServer
-==================
-*/
 void *Hunk_AllocXAnimServer( int size )
 {
 	return Hunk_AllocLowInternal(size);
@@ -560,6 +479,11 @@ void G_InitGame( int levelTime, int randomSeed, int restart, int savepersist )
 	SaveRegisteredItems();
 }
 
+/*
+=================
+G_ShutdownGame
+=================
+*/
 void G_ShutdownGame( qboolean freeScripts )
 {
 	Com_Printf("==== ShutdownGame ====\n");
@@ -675,7 +599,6 @@ static signed int SortRanks( const void *a, const void *b )
 	ca = &level.clients[*(int *)a];
 	cb = &level.clients[*(int *)b];
 
-	// connecting clients
 	if ( ca->sess.connected == CON_CONNECTING )
 	{
 		return 1;
@@ -714,7 +637,6 @@ static signed int SortRanks( const void *a, const void *b )
 	{
 		return 1;
 	}
-	// then sort by deaths (cod2)
 	if ( ca->sess.deaths < cb->sess.deaths )
 	{
 		return -1;
@@ -846,6 +768,11 @@ void G_LogPrintf( const char *fmt, ... )
 	FS_Write( string, strlen( string ), level.logFile );
 }
 
+/*
+==================
+CheckVote
+==================
+*/
 void CheckVote()
 {
 	int voteTotal;
@@ -938,11 +865,6 @@ void G_UpdateObjectiveToClients()
 	}
 }
 
-/*
-=================
-G_UpdateHudElemsToClients
-=================
-*/
 void G_UpdateHudElemsToClients( void )
 {
 	int clientNum;
@@ -995,11 +917,6 @@ void G_RunThink( gentity_t *ent )
 	think(ent);
 }
 
-/*
-=================
-DebugDumpAnims
-=================
-*/
 void DebugDumpAnims()
 {
 	if ( g_dumpAnims->current.integer >= 0 )
@@ -1009,11 +926,6 @@ void DebugDumpAnims()
 	}
 }
 
-/*
-=================
-G_XAnimUpdateEnt
-=================
-*/
 void G_XAnimUpdateEnt( gentity_t *ent )
 {
 	while ( ent->r.inuse && !( ent->flags & FL_NO_AUTO_ANIM_UPDATE ) && G_DObjUpdateServerTime( ent, qtrue ) )
@@ -1022,11 +934,6 @@ void G_XAnimUpdateEnt( gentity_t *ent )
 	}
 }
 
-/*
-============
-G_RunFrameForEntity
-============
-*/
 void G_RunFrameForEntity( gentity_t *ent )
 {
 	assert(ent->r.inuse);
@@ -1299,61 +1206,31 @@ void G_RunFrame( int levelTime )
 	bgs = NULL;
 }
 
-/*
-=================
-G_TraceCapsule
-=================
-*/
 void G_TraceCapsule( trace_t *results, const vec3_t start, const vec3_t mins, const vec3_t maxs, const vec3_t end, int passEntityNum, int contentmask )
 {
 	SV_Trace( results, start, mins, maxs, end, passEntityNum, contentmask, qfalse, NULL, qfalse );
 }
 
-/*
-=================
-G_TraceCapsuleComplete
-=================
-*/
 int G_TraceCapsuleComplete( const vec3_t start, const vec3_t mins, const vec3_t maxs, const vec3_t end, int passEntityNum, int contentmask )
 {
 	return SV_TracePassed( start, mins, maxs, end, passEntityNum, ENTITYNUM_NONE, contentmask, qfalse, qfalse );
 }
 
-/*
-=================
-G_LocationalTrace
-=================
-*/
 void G_LocationalTrace( trace_t *results, const vec3_t start, const vec3_t end, int passentitynum, int contentmask, unsigned char *priorityMap )
 {
 	SV_Trace( results, start, vec3_origin, vec3_origin, end, passentitynum, contentmask, qtrue, priorityMap, qtrue );
 }
 
-/*
-=================
-G_SightTrace
-=================
-*/
 int G_LocationalTracePassed( const vec3_t start, const vec3_t end, int passEntityNum, int contentmask )
 {
 	return SV_TracePassed( start, vec3_origin, vec3_origin, end, passEntityNum, ENTITYNUM_NONE, contentmask, qtrue, qtrue );
 }
 
-/*
-=================
-G_SightTrace
-=================
-*/
 void G_SightTrace( int *hitNum, const vec3_t start, const vec3_t end, int passEntityNum, int contentmask )
 {
 	SV_SightTrace( hitNum, start, vec3_origin, vec3_origin, end, passEntityNum, ENTITYNUM_NONE, contentmask );
 }
 
-/*
-=============
-G_AddDebugString
-=============
-*/
 void G_AddDebugString( const vec3_t xyz, const vec4_t color, float scale, const char *pszText )
 {
 }

@@ -1,8 +1,7 @@
-// Original file name unknown. Effects dvars; the dedicated server never
-// registers them, so every pointer stays null.
+// original file name unknown
 #include "../qcommon/qcommon.h"
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 int fxDvarUnknown0[16];
 dvar_t *fx_enable;
 dvar_t *fx_draw;

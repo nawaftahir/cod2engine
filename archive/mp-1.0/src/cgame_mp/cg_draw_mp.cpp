@@ -176,9 +176,6 @@ extern const vec_t colorBlue[4];
 extern void Menus_CloseByName(displayContextDef_t *dc, const char *p);
 extern menuDef_t *Menus_FindByName(displayContextDef_t *dc, const char *name);
 extern void Window_AddDynamicFlags(Window *w, const int newFlags);
-/* Declared int here, but the real function returns void and takes a Window*. A caller
-   does `return Window_RemoveDynamicFlags(..)`, so correcting the signature would change
-   that caller's return value -- needs care. */
 extern void Window_RemoveDynamicFlags(Window *w, const int newFlags);
 extern void CG_MenuShowNotify(int menuToShow);
 extern float CG_CalcPlayerHealth(void);
@@ -225,17 +222,9 @@ extern const vec3_t vec3_origin;
 extern int I_stricmp(const char *s1, const char *s2);
 
 
-
-// x87 round with half-way ties broken upward; a macro so no out-of-line body is kept
 #define CG_ROUND_FPS(dst, x) { float value = (x); const double roundEpsilon = 1.0 / 1073741824.0; int result; __asm fld value __asm fadd roundEpsilon __asm { fistp result } dst = result; }
 
-/* qboolean (int), not Bool: callers (cg_weapons.c, cg_predict_mp.c) declare it
- * `extern qboolean` and read full eax; a 1-byte Bool return leaves eax's upper
- * bytes dirty under MSVC -> garbage non-zero -> !CG_GetWeapReticleZoom() == 0 ->
- * drawGun never set -> the viewmodel was hidden even when spawned. */
-
-
-// Original name unknown.
+// original name unknown
 int CG_DrawFieldWidth(int width, int value, int charWidth)
 {
     char num[16], *ptr;
@@ -598,7 +587,6 @@ static void CG_DrawLagometer(void)
         range = ah / 3.0f;
         mid = ay + range;
 
-        // draw the frame interpolate / extrapolate graph
         for (a = 0; a < aw; a++)
         {
             i = (lagometer.frameCount - a - 1) & 127;
@@ -711,7 +699,6 @@ void CG_PriorityCenterPrint(const char *str, float charWidth, int priority)
     }
 }
 
-// retail 0x4c20c0, unreferenced; Q3 CG_CenterPrint (SUPPORTED)
 void CG_CenterPrint(const char *str, float charWidth)
 {
     CG_PriorityCenterPrint(str, charWidth, 0);
@@ -781,7 +768,6 @@ static void __attribute_regparm__(2) CG_CalcCrosshairPosition(float *x, float *y
     vec3_t gunDir;
     float forward;
 
-    // dead reads; they set the dot term order
     forward = cg->refdef.viewaxis[0][2];
     forward = cg->refdef.viewaxis[1][2];
     forward = cg->refdef.viewaxis[2][2];
@@ -1029,11 +1015,10 @@ void CG_DrawTurretCrossHair(void)
     y = size * -0.5f;
     x = y;
     CalcScreenPlacement(&x, &y, &w, &h, horzAlign, vertAlign);
-    // retail inlines CL_DrawStretchPicPhysical here
     re.DrawStretchPic(x, y, w, h, 0.0f, 0.0f, 1.0f, 1.0f, color, weapInfo->hReticleCenter);
 }
 
-// retail 0x4c2c40, unreferenced; name unknown
+// original name unknown
 Bool CG_CrosshairDisabled_4c2c40(void)
 {
     return !cg_drawCrosshair->current.enabled;
@@ -1342,7 +1327,6 @@ void CG_DrawCrosshairNames(void)
     UI_DrawText(name, 0x7fffffff, UI_GetFontHandle(0, 1.0f / 3.0f), x, y, 0, 0, 1.0f / 3.0f, textColor, 3);
 }
 
-// com_math.h
 inline float I_fabs(const float value)
 {
     return fabs(value);
@@ -1371,7 +1355,6 @@ static void CG_DrawFlashDamage(void)
     }
 }
 
-// com_math.h
 inline float I_fmin(const float x, const float y)
 {
     return I_fsel(y - x, x, y);
@@ -1453,7 +1436,6 @@ static void CG_DrawGrenadePointer(float centerX, float centerY, const float *gre
     float pointerPos[2];
     vec2_t verts[4];
 
-    // the extra parens give the retail x87 instruction order
     width = (((GetRealWidthFromVirtualWidth(cg_hudGrenadePointerWidth->current.value))));
     height = GetRealHeightFromVirtualHeight(cg_hudGrenadePointerHeight->current.value);
     radius = GetRealHeightFromVirtualHeight(cg_hudGrenadeIconOffset->current.value);
@@ -1501,7 +1483,7 @@ static void CG_DrawGrenadeIcon(float centerX, float centerY, const float *grenad
     CL_DrawQuadPic(verts, color, cgs->media.grenadeIcon);
 }
 
-// Original name unknown.
+// original name unknown
 static bool CG_ShouldDrawGrenadeIndicator(const entityState_t *es)
 {
     vec3_t offset;
@@ -2379,7 +2361,7 @@ void CG_Draw2D(void)
     return;
 }
 
-// retail 0x4c5bd0, unreferenced; name unknown
+// original name unknown
 void CG_DrawShellShockBlend_4c5bd0(void)
 {
     CG_DrawShellShockSavedScreenBlend(cg->shellshock.parms, cg->shellshock.startTime, cg->shellshock.duration);
@@ -2412,13 +2394,6 @@ void CG_DrawActive(void)
     CL_RenderScene(&cg->refdef);
 
     if (!CL_IsRenderingSplitScreen()) {
-        /* Pass parms/startTime/duration with their real types. The decomp emitted
-         * `*(float*)&field` reinterpretations here; on x86 they harmlessly launder
-         * the same 4 bytes, but on x64 (Win64 ABI) a float arg is passed in an xmm
-         * register while the pointer/int params are read from rcx/rdx/r8 -- so all
-         * three args arrived as garbage (and the parms pointer was truncated to 32
-         * bits), making the code see a bogus active shellshock and set
-         * hasSavedScreen=1 every frame, which suppressed the viewmodel. */
         CG_DrawShellShockSavedScreenBlend(
             cg->shellshock.parms,
             cg->shellshock.startTime,

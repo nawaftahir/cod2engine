@@ -111,11 +111,6 @@ void HECmd_Destroy( scr_entref_t entref );
 void (*HudElem_GetMethod( const char **pName ))( scr_entref_t );
 void HudElem_UpdateClient( gclient_t *client, int clientNum, int which );
 
-/*
-============
-HudElem_ClearTypeSettings
-============
-*/
 void HudElem_ClearTypeSettings( game_hudelem_t *hud )
 {
 	hud->elem.width = 0;
@@ -135,11 +130,6 @@ void HudElem_ClearTypeSettings( game_hudelem_t *hud )
 	hud->elem.text = 0;
 }
 
-/*
-============
-HudElem_SetDefaults
-============
-*/
 void HudElem_SetDefaults( game_hudelem_t *hud )
 {
 	assert((unsigned)(hud - g_hudelems) < ARRAY_COUNT( g_hudelems ));
@@ -164,11 +154,6 @@ void HudElem_SetDefaults( game_hudelem_t *hud )
 	HudElem_ClearTypeSettings(hud);
 }
 
-/*
-============
-HudElem_Alloc
-============
-*/
 game_hudelem_t *HudElem_Alloc( int clientNum, int teamNum )
 {
 	for ( int i = 0; i < ARRAY_COUNT(g_hudelems); i++ )
@@ -187,11 +172,6 @@ game_hudelem_t *HudElem_Alloc( int clientNum, int teamNum )
 	return NULL;
 }
 
-/*
-============
-HudElem_Free
-============
-*/
 void HudElem_Free( game_hudelem_t *hud )
 {
 	assert((unsigned)(hud - g_hudelems) < ARRAY_COUNT( g_hudelems ));
@@ -200,11 +180,6 @@ void HudElem_Free( game_hudelem_t *hud )
 	hud->elem.type = HE_TYPE_FREE;
 }
 
-/*
-============
-HudElem_ClientDisconnect
-============
-*/
 void HudElem_ClientDisconnect( gentity_t *ent )
 {
 	for ( int i = 0; i < ARRAY_COUNT(g_hudelems); i++ )
@@ -221,11 +196,6 @@ void HudElem_ClientDisconnect( gentity_t *ent )
 	}
 }
 
-/*
-============
-HudElem_DestroyAll
-============
-*/
 void HudElem_DestroyAll()
 {
 	for ( int i = 0; i < ARRAY_COUNT(g_hudelems); i++ )
@@ -241,11 +211,6 @@ void HudElem_DestroyAll()
 	memset(g_hudelems, 0, sizeof(g_hudelems));
 }
 
-/*
-============
-HudElem_SetEnumString
-============
-*/
 static void HudElem_SetEnumString( game_hudelem_t *hud, const game_hudelem_field_t *f, const char **names, int nameCount )
 {
 	int nameIndex;
@@ -282,11 +247,6 @@ static void HudElem_SetEnumString( game_hudelem_t *hud, const game_hudelem_field
 	Scr_Error(errormsg);
 }
 
-/*
-============
-HudElem_AddString
-============
-*/
 void HudElem_AddString( game_hudelem_t *hud, const game_hudelem_field_t *f, const char **names, int nameCount )
 {
 	int *value;
@@ -297,11 +257,6 @@ void HudElem_AddString( game_hudelem_t *hud, const game_hudelem_field_t *f, cons
 	Scr_AddString(names[index]);
 }
 
-/*
-============
-HudElem_SetLocalizedString
-============
-*/
 void HudElem_SetLocalizedString( game_hudelem_t *hud, int offset )
 {
 	const game_hudelem_field_t *f;
@@ -313,11 +268,6 @@ void HudElem_SetLocalizedString( game_hudelem_t *hud, int offset )
 	*(int *)((byte *)hud + f->ofs) = G_LocalizedStringIndex(string);
 }
 
-/*
-============
-HudElem_SetBoolean
-============
-*/
 void HudElem_SetBoolean( game_hudelem_t *hud, int offset )
 {
 	const game_hudelem_field_t *f;
@@ -328,11 +278,6 @@ void HudElem_SetBoolean( game_hudelem_t *hud, int offset )
 	*(int *)((byte *)hud + f->ofs) = value;
 }
 
-/*
-============
-HudElem_SetColor
-============
-*/
 void HudElem_SetColor(game_hudelem_t *hud, int offset)
 {
 	vec3_t color;
@@ -345,11 +290,6 @@ void HudElem_SetColor(game_hudelem_t *hud, int offset)
 	hud->elem.color.split.b = I_fround(I_fmax(0.0f, I_fmin(1.0f, color[2])) * 255);
 }
 
-/*
-============
-HudElem_GetColor
-============
-*/
 void HudElem_GetColor( game_hudelem_t *hud, int offset )
 {
 	vec3_t color;
@@ -363,11 +303,6 @@ void HudElem_GetColor( game_hudelem_t *hud, int offset )
 	Scr_AddVector(color);
 }
 
-/*
-============
-HudElem_SetAlpha
-============
-*/
 void HudElem_SetAlpha( game_hudelem_t *hud, int offset )
 {
 	float alpha;
@@ -377,22 +312,12 @@ void HudElem_SetAlpha( game_hudelem_t *hud, int offset )
 	hud->elem.color.split.a = I_fround(I_fmax(0.0f, I_fmin(1.0f, alpha)) * 255);
 }
 
-/*
-============
-HudElem_GetAlpha
-============
-*/
 void HudElem_GetAlpha( game_hudelem_t *hud, int offset )
 {
 	assert(g_hudelem_fields[offset].ofs == HEOFS( elem.color ));
 	Scr_AddFloat(hud->elem.color.split.a * (1.0f/255));
 }
 
-/*
-============
-HudElem_SetFontScale
-============
-*/
 void HudElem_SetFontScale( game_hudelem_t *hud, int offset )
 {
 	float scale;
@@ -408,111 +333,56 @@ void HudElem_SetFontScale( game_hudelem_t *hud, int offset )
 	hud->elem.fontScale = scale;
 }
 
-/*
-============
-HudElem_SetFont
-============
-*/
 void HudElem_SetFont( game_hudelem_t *hud, int offset )
 {
 	HudElem_SetEnumString(hud, &g_hudelem_fields[offset], g_he_font, ARRAY_COUNT(g_he_font));
 }
 
-/*
-============
-HudElem_GetFont
-============
-*/
 void HudElem_GetFont( game_hudelem_t *hud, int offset )
 {
 	HudElem_AddString(hud, &g_hudelem_fields[offset], g_he_font, ARRAY_COUNT(g_he_font));
 }
 
-/*
-============
-HudElem_SetAlignX
-============
-*/
 void HudElem_SetAlignX( game_hudelem_t *hud, int offset )
 {
 	HudElem_SetEnumString(hud, &g_hudelem_fields[offset], g_he_alignx, ARRAY_COUNT(g_he_alignx));
 }
 
-/*
-============
-HudElem_GetAlignX
-============
-*/
 void HudElem_GetAlignX( game_hudelem_t *hud, int offset )
 {
 	HudElem_AddString(hud, &g_hudelem_fields[offset], g_he_alignx, ARRAY_COUNT(g_he_alignx));
 }
 
-/*
-============
-HudElem_SetAlignY
-============
-*/
 void HudElem_SetAlignY( game_hudelem_t *hud, int offset )
 {
 	HudElem_SetEnumString(hud, &g_hudelem_fields[offset], g_he_aligny, ARRAY_COUNT(g_he_aligny));
 }
 
-/*
-============
-HudElem_GetAlignY
-============
-*/
 void HudElem_GetAlignY( game_hudelem_t *hud, int offset )
 {
 	HudElem_AddString(hud, &g_hudelem_fields[offset], g_he_aligny, ARRAY_COUNT(g_he_aligny));
 }
 
-/*
-============
-HudElem_SetHorzAlign
-============
-*/
 void HudElem_SetHorzAlign( game_hudelem_t *hud, int offset )
 {
 	HudElem_SetEnumString(hud, &g_hudelem_fields[offset], g_he_horzalign, ARRAY_COUNT(g_he_horzalign));
 }
 
-/*
-============
-HudElem_GetHorzAlign
-============
-*/
 void HudElem_GetHorzAlign( game_hudelem_t *hud, int offset )
 {
 	HudElem_AddString(hud, &g_hudelem_fields[offset], g_he_horzalign, ARRAY_COUNT(g_he_horzalign));
 }
 
-/*
-============
-HudElem_SetVertAlign
-============
-*/
 void HudElem_SetVertAlign( game_hudelem_t *hud, int offset )
 {
 	HudElem_SetEnumString(hud, &g_hudelem_fields[offset], g_he_vertalign, ARRAY_COUNT(g_he_vertalign));
 }
 
-/*
-============
-HudElem_GetVertAlign
-============
-*/
 void HudElem_GetVertAlign( game_hudelem_t *hud, int offset )
 {
 	HudElem_AddString(hud, &g_hudelem_fields[offset], g_he_vertalign, ARRAY_COUNT(g_he_vertalign));
 }
 
-/*
-============
-Scr_GetHudElemField
-============
-*/
 void Scr_GetHudElemField( int entnum, int offset )
 {
 	const game_hudelem_field_t *f;
@@ -534,11 +404,6 @@ void Scr_GetHudElemField( int entnum, int offset )
 	}
 }
 
-/*
-============
-Scr_SetHudElemField
-============
-*/
 void Scr_SetHudElemField( int entnum, int offset )
 {
 	const game_hudelem_field_t *f;
@@ -560,11 +425,6 @@ void Scr_SetHudElemField( int entnum, int offset )
 	}
 }
 
-/*
-============
-Scr_FreeHudElemConstStrings
-============
-*/
 void Scr_FreeHudElemConstStrings( game_hudelem_t *hud )
 {
 	const game_hudelem_field_t *f;
@@ -578,11 +438,6 @@ void Scr_FreeHudElemConstStrings( game_hudelem_t *hud )
 	}
 }
 
-/*
-============
-GScr_NewHudElem
-============
-*/
 void GScr_NewHudElem()
 {
 	game_hudelem_t *hud;
@@ -595,11 +450,6 @@ void GScr_NewHudElem()
 	Scr_AddHudElem(hud);
 }
 
-/*
-============
-GScr_NewClientHudElem
-============
-*/
 void GScr_NewClientHudElem()
 {
 	game_hudelem_t *hud;
@@ -620,11 +470,6 @@ void GScr_NewClientHudElem()
 	Scr_AddHudElem(hud);
 }
 
-/*
-============
-GScr_NewTeamHudElem
-============
-*/
 void GScr_NewTeamHudElem()
 {
 	game_hudelem_t *hud;
@@ -659,11 +504,6 @@ void GScr_NewTeamHudElem()
 	Scr_AddHudElem(hud);
 }
 
-/*
-============
-GScr_AddFieldsForHudElems
-============
-*/
 void GScr_AddFieldsForHudElems()
 {
 	const game_hudelem_field_t *f;
@@ -674,11 +514,6 @@ void GScr_AddFieldsForHudElems()
 	}
 }
 
-/*
-============
-HECmd_GetHudElem
-============
-*/
 game_hudelem_t* HECmd_GetHudElem( scr_entref_t entref )
 {
 	if ( entref.classnum == CLASS_NUM_HUDELEM )
@@ -691,11 +526,6 @@ game_hudelem_t* HECmd_GetHudElem( scr_entref_t entref )
 	return NULL;
 }
 
-/*
-============
-HECmd_SetText
-============
-*/
 void HECmd_SetText( scr_entref_t entref )
 {
 	const char *string;
@@ -710,11 +540,6 @@ void HECmd_SetText( scr_entref_t entref )
 	hud->elem.text = G_LocalizedStringIndex(string);
 }
 
-/*
-============
-HECmd_SetPlayerNameString
-============
-*/
 void HECmd_SetPlayerNameString( scr_entref_t entref )
 {
 	gentity_t *entity;
@@ -739,11 +564,6 @@ void HECmd_SetPlayerNameString( scr_entref_t entref )
 	}
 }
 
-/*
-============
-HECmd_SetGameTypeString
-============
-*/
 void HECmd_SetGameTypeString( scr_entref_t entref )
 {
 	const char *string;
@@ -770,11 +590,6 @@ void HECmd_SetGameTypeString( scr_entref_t entref )
 	hud->elem.value = CS_VOTE_GAMETYPE;
 }
 
-/*
-============
-HECmd_SetMapNameString
-============
-*/
 void HECmd_SetMapNameString( scr_entref_t entref )
 {
 	const char *string;
@@ -800,11 +615,6 @@ void HECmd_SetMapNameString( scr_entref_t entref )
 	hud->elem.type = HE_TYPE_MAPNAME;
 }
 
-/*
-============
-HECmd_SetShader
-============
-*/
 void HECmd_SetShader( scr_entref_t entref )
 {
 	game_hudelem_t *hud;
@@ -853,11 +663,6 @@ void HECmd_SetShader( scr_entref_t entref )
 	hud->elem.height = height;
 }
 
-/*
-============
-HECmd_SetTimer_Internal
-============
-*/
 static void HECmd_SetTimer_Internal( scr_entref_t entref, int type, const char *cmdName )
 {
 	game_hudelem_t *hud;
@@ -885,11 +690,6 @@ static void HECmd_SetTimer_Internal( scr_entref_t entref, int type, const char *
 	hud->elem.time = level.time + iTime;
 }
 
-/*
-============
-HECmd_SetClock_Internal
-============
-*/
 static void HECmd_SetClock_Internal( scr_entref_t entref, int type, const char *cmdName )
 {
 	game_hudelem_t *hud;
@@ -962,71 +762,36 @@ static void HECmd_SetClock_Internal( scr_entref_t entref, int type, const char *
 	hud->elem.height = height;
 }
 
-/*
-============
-HECmd_SetTimer
-============
-*/
 void HECmd_SetTimer( scr_entref_t entref )
 {
 	HECmd_SetTimer_Internal(entref, HE_TYPE_TIMER_DOWN, "setTimer");
 }
 
-/*
-============
-HECmd_SetTimerUp
-============
-*/
 void HECmd_SetTimerUp( scr_entref_t entref )
 {
 	HECmd_SetTimer_Internal(entref, HE_TYPE_TIMER_UP, "setTimerUp");
 }
 
-/*
-============
-HECmd_SetTenthsTimer
-============
-*/
 void HECmd_SetTenthsTimer( scr_entref_t entref )
 {
 	HECmd_SetTimer_Internal(entref, HE_TYPE_TENTHS_TIMER_DOWN, "setTenthsTimer");
 }
 
-/*
-============
-HECmd_SetTenthsTimerUp
-============
-*/
 void HECmd_SetTenthsTimerUp( scr_entref_t entref )
 {
 	HECmd_SetTimer_Internal(entref, HE_TYPE_TENTHS_TIMER_UP, "setTenthsTimerUp");
 }
 
-/*
-============
-HECmd_SetClock
-============
-*/
 void HECmd_SetClock( scr_entref_t entref )
 {
 	HECmd_SetClock_Internal(entref, HE_TYPE_CLOCK_DOWN, "setClock");
 }
 
-/*
-============
-HECmd_SetClockUp
-============
-*/
 void HECmd_SetClockUp( scr_entref_t entref )
 {
 	HECmd_SetClock_Internal(entref, HE_TYPE_CLOCK_UP, "setClockUp");
 }
 
-/*
-============
-HECmd_SetValue
-============
-*/
 void HECmd_SetValue( scr_entref_t entref )
 {
 	float value;
@@ -1041,11 +806,6 @@ void HECmd_SetValue( scr_entref_t entref )
 	hud->elem.value = value;
 }
 
-/*
-============
-HECmd_SetWaypoint
-============
-*/
 void HECmd_SetWaypoint( scr_entref_t entref )
 {
 	game_hudelem_t *hud;
@@ -1058,11 +818,6 @@ void HECmd_SetWaypoint( scr_entref_t entref )
 	hud->elem.value = (float)constantSize;
 }
 
-/*
-============
-HECmd_FadeOverTime
-============
-*/
 void HECmd_FadeOverTime( scr_entref_t entref )
 {
 	game_hudelem_t *hud;
@@ -1085,11 +840,6 @@ void HECmd_FadeOverTime( scr_entref_t entref )
 	hud->elem.fromColor.rgba = hud->elem.color.rgba;
 }
 
-/*
-============
-HECmd_ScaleOverTime
-============
-*/
 void HECmd_ScaleOverTime( scr_entref_t entref )
 {
 	game_hudelem_t *hud;
@@ -1127,11 +877,6 @@ void HECmd_ScaleOverTime( scr_entref_t entref )
 	hud->elem.height = height;
 }
 
-/*
-============
-HECmd_MoveOverTime
-============
-*/
 void HECmd_MoveOverTime( scr_entref_t entref )
 {
 	game_hudelem_t *hud;
@@ -1158,11 +903,6 @@ void HECmd_MoveOverTime( scr_entref_t entref )
 	hud->elem.fromAlignScreen = hud->elem.alignScreen;
 }
 
-/*
-============
-HECmd_Reset
-============
-*/
 void HECmd_Reset( scr_entref_t entref )
 {
 	game_hudelem_t *hud;
@@ -1171,11 +911,6 @@ void HECmd_Reset( scr_entref_t entref )
 	HudElem_SetDefaults(hud);
 }
 
-/*
-============
-HECmd_Destroy
-============
-*/
 void HECmd_Destroy( scr_entref_t entref )
 {
 	game_hudelem_t *hud;
@@ -1184,11 +919,6 @@ void HECmd_Destroy( scr_entref_t entref )
 	HudElem_Free(hud);
 }
 
-/*
-============
-HudElem_GetMethod
-============
-*/
 static const scr_method_t g_he_methods[] =
 {
 	{"settext", HECmd_SetText, 0 },
@@ -1230,11 +960,6 @@ void (*HudElem_GetMethod( const char **pName ))( scr_entref_t )
 	return NULL;
 }
 
-/*
-============
-HudElem_UpdateClient
-============
-*/
 void HudElem_UpdateClient( gclient_t *client, int clientNum, int which )
 {
 	unsigned int i;

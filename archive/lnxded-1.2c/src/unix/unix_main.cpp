@@ -74,7 +74,6 @@ static int hist_current = -1, hist_count = 0;
 
 void Sys_DoStartProcess( char *cmdline );
 
-// re-exec command staged by Sys_StartProcess; empty means "just quit"
 char exit_cmdline[1024] = "";
 
 static const dvar_t *arch;
@@ -109,7 +108,6 @@ void Sys_In_Restart_f( void )
 {
 }
 
-// flush stdin, some terminals send a lot of junk
 void tty_FlushIn()
 {
 	char key;
@@ -118,7 +116,6 @@ void tty_FlushIn()
 		;
 }
 
-// do a backspace; some terminals need the full "\b \b"
 void tty_Back()
 {
 	char key;
@@ -230,7 +227,6 @@ void Sys_Exit( int ex )
 
 	if ( exit_cmdline[0] )
 	{
-		// give the console and the network stack a moment before handing over
 		sleep(1);
 		Sys_DoStartProcess(exit_cmdline);
 		sleep(1);
@@ -406,8 +402,6 @@ char *Sys_ConsoleInput( void )
 				{
 					tty_Hide();
 					Field_CompleteCommand(&tty_con);
-					// completion adds a '\' at the beginning of the string
-					// and the cursor doesn't reflect the actual length
 					tty_con.cursor = strlen(tty_con.buffer);
 					if ( tty_con.cursor > 0 )
 					{
@@ -553,12 +547,11 @@ void Sys_UnloadGame( void *dllHandle )
 	}
 }
 
-// no loading screen on the dedicated server
 void Sys_LoadingKeepAlive()
 {
 }
 
-// unreferenced dedicated-server stubs; original names unknown
+// original names unknown
 void Sys_NullStub()
 {
 }
@@ -662,7 +655,6 @@ void *Sys_LoadDll( const char *name, char *fqpath, int (**entryPoint)(int, ...),
 	return libHandle;
 }
 
-// no background streaming thread on the dedicated server
 void Sys_InitStreamThread()
 {
 }
@@ -965,7 +957,6 @@ int main( int argc, char *argv[] )
 		strcat(cmdline, argv[i]);
 	}
 
-	// clear queues
 	memset(&eventQue[0], 0, MAX_QUED_EVENTS * sizeof(sysEvent_t));
 	memset(&sys_packetReceived[0], 0, MAX_MSGLEN * sizeof(byte));
 
@@ -998,5 +989,5 @@ void Sys_UnloadRenderer()
 	Com_Error(ERR_FATAL, "Sys_UnloadRenderer is unimplemented\n");
 }
 
-// Original name unknown; unreferenced.
+// original name unknown
 static int unusedValue = 890;

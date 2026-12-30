@@ -28,7 +28,6 @@ static void SE_R_ListFiles( const char *psExtension, const char *psDir, se_strin
 	dirFiles = FS_ListFiles(psDir, "/", FS_LIST_PURE_ONLY, &numdirs, 10);
 	for ( i = 0; i < numdirs; i++ )
 	{
-		// skip blanks, plus ".", ".." etc
 		if ( dirFiles[i][0] && dirFiles[i][0] != '.' )
 		{
 			char sDirName[MAX_QPATH];
@@ -57,6 +56,4 @@ int SE_BuildFileList( const char *psStartDir, se_string &strResults )
 	return giFilesFound;
 }
 
-
-// unreferenced in retail, keeps the .bss layout
 int ifacePad23, ifacePad15;

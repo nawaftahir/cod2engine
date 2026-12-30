@@ -13,11 +13,6 @@ extern void *Hunk_AllocAlignInternal(int size, int alignment);
 extern void *Hunk_AllocLowAlignInternal(int size, int alignment);
 extern void Com_Printf(const char *fmt, ...);
 
-/* The menu string pool must persist for the whole UI lifetime. On x64 it was
- * being allocated from the HIGH hunk, which the menu-load path churns (temp
- * allocations / mark rollbacks), so freshly-added stringDef nodes had their
- * 8-byte str field clobbered and later lookups crashed. Put the pool in the
- * LOW permanent hunk on x64 (x86 keeps its original high-hunk behavior). */
 #if defined(COD2_X64)
 #define STRPOOL_ALLOC(sz, al) Hunk_AllocLowAlignInternal((sz), (al))
 #else
@@ -58,7 +53,6 @@ void Item_SetScreenCoords(itemDef_t *item, float x, float y, int horzAlign, int 
 void Menu_UpdatePosition(menuDef_t *menu);
 qboolean Rect_Parse(const char **p, rectDef_t *r);
 
-// Q_IsColorString plus the CoD2 digit check.
 #define I_IsColorString(p) ((p) && *(p) == '^' && *((p) + 1) && *((p) + 1) != '^' && *((p) + 1) >= '0' && *((p) + 1) <= '9')
 
 void Window_SetRectClient(Window *w, const UiRectangle *rectClient)
@@ -114,7 +108,7 @@ extern uiInfo_t *uiInfo;
 
 
 
-// retail 0x5407e0, unreferenced, name unknown: item to the left of the cursor item
+// original name unknown
 bool Menu_HasItemLeft_5407e0(menuDef_t *menu)
 {
     const itemDef_t *cur;
@@ -143,7 +137,7 @@ bool Menu_HasItemLeft_5407e0(menuDef_t *menu)
     return 0;
 }
 
-// retail 0x5408c0, unreferenced, name unknown: item to the right of the cursor item
+// original name unknown
 bool Menu_HasItemRight_5408c0(menuDef_t *menu)
 {
     const itemDef_t *cur;
@@ -172,7 +166,7 @@ bool Menu_HasItemRight_5408c0(menuDef_t *menu)
     return 0;
 }
 
-// retail 0x5409b0, unreferenced, name unknown (Item_SetFocus checks)
+// original name unknown
 int Item_CanFocus_5409b0(const itemDef_t *item)
 {
     if (!item || (item->window.staticFlags & 0x100000) || !Window_IsVisible((Window *)&item->window))
@@ -273,7 +267,6 @@ void ListBox_SetEndPos(listBoxDef_t *listBox, int endPos)
     listBox->endPos[0] = endPos;
 }
 
-// retail 0x540c30
 Bool ListBox_HasValidCursorPos(const listBoxDef_t *listBox)
 {
     if (listBox->cursorPos[0] >= listBox->endPos[0])
@@ -433,7 +426,7 @@ const char *String_Alloc(const char *p)
 
     s = g_strHandle[hash];
     while (s != NULL) {
-        if (strcmp(p, s->str) == 0) {   /* was *(char**)(s+4): x86 stringDef_t.str offset */
+        if (strcmp(p, s->str) == 0) {
             return s->str;
         }
         s = s->next;

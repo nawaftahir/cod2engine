@@ -19,12 +19,6 @@ void G_RunMissile( gentity_t *ent );
 gentity_t *fire_grenade( gentity_t *self, vec3_t start, vec3_t dir, int grenadeWPID, int iTime );
 gentity_t *fire_rocket( gentity_t *self, vec3_t start, vec3_t dir );
 
-/*
-================
-G_RunMissile_CreateWaterSplash
-================
-*/
-
 void G_MissileLandAngles( gentity_t *ent, trace_t *trace, vec3_t vAngles, qboolean bForceAlign )
 {
 	int hitTime;
@@ -237,7 +231,6 @@ void G_MissileImpact( gentity_t *ent, trace_t *trace, vec3_t dir, vec3_t endpos 
 		}
 	}
 
-	// damage triggers
 	if ( ent->dmg )
 	{
 		G_CheckHitTriggerDamage(ent->r.ownerNum != ENTITYNUM_NONE ? &g_entities[ent->r.ownerNum] : &g_entities[ENTITYNUM_WORLD],
@@ -357,11 +350,6 @@ void G_ExplodeMissile( gentity_t *ent )
 	SV_LinkEntity(ent);
 }
 
-/*
-================
-G_MissileTrace
-================
-*/
 void G_MissileTrace( trace_t *results, const vec3_t start, const vec3_t end, int passEntityNum, int contentmask )
 {
 	vec3_t dir;
@@ -377,11 +365,6 @@ void G_MissileTrace( trace_t *results, const vec3_t start, const vec3_t end, int
 	}
 }
 
-/*
-================
-G_MissileTrace_IgnoreEntity
-================
-*/
 void G_MissileTrace_IgnoreEntity( trace_t *results, int hitId, gentity_t *ent, const vec3_t origin )
 {
 	gentity_t *hitEnt;
@@ -403,11 +386,6 @@ float G_RunMissile_GetPerturbation( float destabilizationCurvatureMax )
 	return tan(angle);
 }
 
-/*
-================
-G_RunMissile_Destabilize
-================
-*/
 void G_RunMissile_Destabilize( gentity_t *ent )
 {
 	vec3_t newAPos;
@@ -456,11 +434,6 @@ void G_RunMissile_Destabilize( gentity_t *ent )
 	}
 }
 
-/*
-================
-G_RunMissile_CreateWaterSplash
-================
-*/
 void G_RunMissile_CreateWaterSplash( gentity_t *ent, trace_t *trace )
 {
 	vec3_t reflect;
@@ -638,7 +611,6 @@ gentity_t *fire_grenade( gentity_t *self, vec3_t start, vec3_t dir, int grenadeW
 	WeaponDef *weapDef;
 
 	bolt = G_Spawn();
-	// never runs: makes the optimizer compile this function at the retail position (720.0f pool order)
 	if (0) G_TempEntity(start, 0);
 
 	// no self->client for shooter_grenade's

@@ -58,7 +58,6 @@ qboolean G_ParseSpawnVars( SpawnVar *spawnVar )
 	// go through all the key / value pairs
 	for ( ;; )
 	{
-		// parse key
 		if ( !SV_GetEntityToken( keyname, sizeof( keyname ) ) )
 		{
 			Com_Error( ERR_DROP, "\x15" "G_ParseSpawnVars: EOF without closing brace" );
@@ -69,7 +68,6 @@ qboolean G_ParseSpawnVars( SpawnVar *spawnVar )
 			break;
 		}
 
-		// parse value
 		if ( !SV_GetEntityToken( com_token, sizeof( com_token ) ) )
 		{
 			Com_Error( ERR_DROP, "\x15" "G_ParseSpawnVars: EOF without closing brace" );
@@ -92,11 +90,6 @@ qboolean G_ParseSpawnVars( SpawnVar *spawnVar )
 	return qtrue;
 }
 
-/*
-=============
-G_SpawnStringInternal
-=============
-*/
 qboolean G_SpawnStringInternal( const SpawnVar *spawnVar, const char *key, const char *defaultString, const char **out )
 {
 	assert(spawnVar->spawnVarsValid);
@@ -161,13 +154,6 @@ unsigned int G_NewString( const char *string )
 	return SL_GetString(newb, 0);
 }
 
-/*
-=============
-VectorToString
-This is just a convenience function
-for printing vectors
-=============
-*/
 const char *vtos( const vec3_t v )
 {
 	static int index;

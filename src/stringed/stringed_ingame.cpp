@@ -1,0 +1,552 @@
+#include <string>
+#include <map>
+#include "stringed_alloc.h"
+#include <cstring>
+#include <cctype>
+#include <strings.h>
+#include <stdlib.h>
+#ifdef COD2SP
+#include "../universal/q_shared.h"
+#endif
+using namespace std;
+
+typedef const char *LPCSTR;
+typedef int SE_BOOL;
+#define SE_TRUE 1
+#define SE_FALSE 0
+
+#define iSE_MAX_FILENAME_LENGTH	64
+#define iSE_VERSION				1
+#define sSE_KEYWORD_LANG		"LANG_"
+
+extern "C" void *Z_MallocInternal( int size );
+extern "C" void Z_FreeInternal( void *ptr );
+#define Z_Free Z_FreeInternal
+extern "C" char *va( const char *format, ... );
+extern "C" void I_strncpyz( char *dest, const char *src, int destsize );
+#ifdef __linux__
+extern char *I_strupr( char *s1 );
+#define strupr I_strupr
+#endif
+extern unsigned char *SE_LoadFileData( const char *psFileName );
+extern void SE_FreeFileDataAfterLoad( unsigned char *psLoadedFile );
+extern int SE_BuildFileList( const char *psStartDir, LocalizeString &strResults );
+
+class CStringEdPackage
+{
+public:
+	SE_BOOL				m_bEndMarkerFound_ParseOnly;
+	LocalizeString				m_strCurrentEntryRef_ParseOnly;
+	LocalizeString				m_strCurrentEntryEnglish_ParseOnly;
+	LocalizeString				m_strCurrentFileRef_ParseOnly;
+	mapStringEntries_t	m_StringEntries;
+
+	void *operator new( size_t size )
+	{
+		return Z_MallocInternal( sizeof(CStringEdPackage) );
+	}
+	void operator delete( void *ptr )
+	{
+		Z_Free( ptr );
+	}
+
+	void	Clear( void );
+	void	SetupNewFileParse( LPCSTR psFileName );
+	SE_BOOL	ReadLine( LPCSTR &psParsePos, char *psDest );
+	LPCSTR	ParseLine( LPCSTR psLine, bool forceEnglish );
+	LPCSTR	ExtractLanguageFromPath( LPCSTR psFileName );
+	SE_BOOL	EndMarkerFoundDuringParse( void )
+	{
+		return m_bEndMarkerFound_ParseOnly;
+	}
+	bool	IsStringFormatCorrect( const char *psString );
+	LPCSTR	GetCurrentReference_ParseOnly( void );
+
+private:
+	void	AddEntry( LPCSTR psLocalReference );
+	void	SetString( LPCSTR psLocalReference, LPCSTR psNewString, SE_BOOL bEnglishDebug );
+	SE_BOOL	CheckLineForKeyword( LPCSTR psKeyword, LPCSTR &psLine );
+	LocalizeString	InsideQuotes( LPCSTR psLine );
+	LocalizeString	ConvertCRLiterals_Read( LocalizeString string );
+	void	REMKill( char *psBuffer );
+	char	*Filename_PathOnly( LPCSTR psFilename );
+	char	*Filename_WithoutPath( LPCSTR psFilename );
+	char	*Filename_WithoutExt( LPCSTR psFilename );
+};
+
+CStringEdPackage *TheStringPackage = NULL;
+
+void CStringEdPackage::Clear( void )
+{
+	m_StringEntries.clear();
+
+	m_bEndMarkerFound_ParseOnly = SE_FALSE;
+	m_strCurrentEntryRef_ParseOnly = "";
+	m_strCurrentEntryEnglish_ParseOnly = "";
+}
+
+char *CStringEdPackage::Filename_PathOnly( LPCSTR psFilename )
+{
+	static char sString[ iSE_MAX_FILENAME_LENGTH ];
+
+	I_strncpyz( sString, psFilename, sizeof(sString) );
+
+	char *p1 = strrchr(sString,'\\');
+	char *p2 = strrchr(sString,'/');
+	char *p = (p1>p2)?p1:p2;
+	if (p)
+		*p = 0;
+
+	return sString;
+}
+
+char *CStringEdPackage::Filename_WithoutExt( LPCSTR psFilename )
+{
+	static char sString[ iSE_MAX_FILENAME_LENGTH ];
+
+	strcpy(sString,psFilename);
+
+	char *p = strrchr(sString,'.');
+	char *p2 = strrchr(sString,'\\');
+	char *p3 = strrchr(sString,'/');
+
+	if (p &&
+		(p2==0 || (p2 && p>p2)) &&
+		(p3==0 || (p3 && p>p3))
+		)
+		*p=0;
+
+	return sString;
+}
+
+char *CStringEdPackage::Filename_WithoutPath( LPCSTR psFilename )
+{
+	static char sString[ iSE_MAX_FILENAME_LENGTH ];
+
+	LPCSTR psCopyPos = psFilename;
+
+	while (*psFilename)
+	{
+		if (*psFilename == '/' || *psFilename == '\\')
+			psCopyPos = psFilename+1;
+		psFilename++;
+	}
+
+	strcpy(sString,psCopyPos);
+
+	return sString;
+}
+
+LPCSTR CStringEdPackage::ExtractLanguageFromPath( LPCSTR psFileName )
+{
+	return Filename_WithoutPath( Filename_PathOnly( psFileName ) );
+}
+
+void CStringEdPackage::SetupNewFileParse( LPCSTR psFileName )
+{
+	char sString[ iSE_MAX_FILENAME_LENGTH ];
+
+	strcpy(sString, Filename_WithoutPath( Filename_WithoutExt( psFileName ) ));
+	strupr(sString);
+
+	m_strCurrentFileRef_ParseOnly = sString;
+}
+
+SE_BOOL CStringEdPackage::CheckLineForKeyword( LPCSTR psKeyword, LPCSTR &psLine )
+{
+	if (!strncasecmp(psKeyword, psLine, strlen(psKeyword)))
+	{
+		psLine += strlen(psKeyword);
+
+		while ( *psLine == '\t' || *psLine == ' ' )
+		{
+			psLine++;
+		}
+		return SE_TRUE;
+	}
+
+	return SE_FALSE;
+}
+
+bool CStringEdPackage::IsStringFormatCorrect( const char *psString )
+{
+	const char *p;
+	bool args[9];
+	int argIndex;
+
+	memset(args, 0, sizeof(args));
+	for (p = strstr(psString, "&&"); p; p = strstr(p, "&&"))
+	{
+		p += 2;
+		if (!isdigit(*p))
+			return false;
+		argIndex = *p - '0';
+		argIndex--;
+		if (args[argIndex])
+			return false;
+		args[argIndex] = true;
+		p++;
+	}
+	return true;
+}
+
+LocalizeString CStringEdPackage::ConvertCRLiterals_Read( LocalizeString string )
+{
+	LocalizeString str;
+	int loc;
+
+	str = string;
+	while ( (loc = str.find("\\n")) != -1 )
+	{
+		str[loc] = '\n';
+		str.erase( loc+1, 1 );
+	}
+
+	return str;
+}
+
+void CStringEdPackage::REMKill( char *psBuffer )
+{
+	char *psScanPos = psBuffer;
+	char *p;
+	int iDoubleQuotesSoFar = 0;
+
+	while ( (p=strstr(psScanPos,"//")) != NULL )
+	{
+		int iDoubleQuoteCount = iDoubleQuotesSoFar;
+
+		for (int i=0; i<p-psScanPos; i++)
+		{
+			if (psScanPos[i] == '"')
+			{
+				iDoubleQuoteCount++;
+			}
+		}
+		if (!(iDoubleQuoteCount&1))
+		{
+			*p='\0';
+
+			if (psScanPos[0])
+			{
+				int iWhiteSpaceScanPos = strlen(psScanPos)-1;
+				while (iWhiteSpaceScanPos>=0 && isspace(psScanPos[iWhiteSpaceScanPos]))
+				{
+					psScanPos[iWhiteSpaceScanPos--] = '\0';
+				}
+			}
+
+			return;
+		}
+		else
+		{
+			psScanPos = p+1;
+			iDoubleQuotesSoFar = iDoubleQuoteCount;
+		}
+	}
+}
+
+SE_BOOL CStringEdPackage::ReadLine( LPCSTR &psParsePos, char *psDest )
+{
+	if (psParsePos[0])
+	{
+		LPCSTR psLineEnd = strchr(psParsePos, '\n');
+		if (psLineEnd)
+		{
+			int iCharsToCopy = (psLineEnd - psParsePos);
+			strncpy(psDest, psParsePos, iCharsToCopy);
+			psDest[iCharsToCopy] = '\0';
+			psParsePos += iCharsToCopy;
+			while (*psParsePos && strchr("\r\n",*psParsePos))
+			{
+				psParsePos++;
+			}
+		}
+		else
+		{
+			strcpy(psDest, psParsePos);
+			psParsePos = psParsePos + strlen(psParsePos);
+		}
+
+		if (psDest[0])
+		{
+			int iWhiteSpaceScanPos = strlen(psDest)-1;
+			while (iWhiteSpaceScanPos>=0 && isspace(psDest[iWhiteSpaceScanPos]))
+			{
+				psDest[iWhiteSpaceScanPos--] = '\0';
+			}
+
+			REMKill( psDest );
+		}
+		return SE_TRUE;
+	}
+
+	return SE_FALSE;
+}
+
+LocalizeString CStringEdPackage::InsideQuotes( LPCSTR psLine )
+{
+	LocalizeString str;
+
+	str = "";
+
+	while (*psLine == ' ' || *psLine == '\t')
+	{
+		psLine++;
+	}
+
+	if (*psLine == '"')
+	{
+		psLine++;
+	}
+
+	str = psLine;
+
+	if (psLine[0])
+	{
+		while (	str.c_str()[ strlen(str.c_str()) -1 ] == ' ' ||
+				str.c_str()[ strlen(str.c_str()) -1 ] == '\t'
+				)
+		{
+			str.erase( strlen(str.c_str()) -1, 1);
+		}
+
+		if (str.c_str()[ strlen(str.c_str()) -1 ] == '"')
+		{
+			str.erase( strlen(str.c_str()) -1, 1);
+		}
+	}
+
+	return str;
+}
+
+LPCSTR CStringEdPackage::ParseLine( LPCSTR psLine, bool forceEnglish )
+{
+	LPCSTR psErrorMessage = NULL;
+
+	if (psLine)
+	{
+		if (CheckLineForKeyword( "VERSION", psLine ))
+		{
+			LocalizeString versionNumber = InsideQuotes( psLine );
+			int iVersionNumber = atoi( versionNumber.c_str() );
+
+			if (iVersionNumber != iSE_VERSION)
+			{
+				psErrorMessage = va("Unexpected version number %d, expecting %d!\n", iVersionNumber, iSE_VERSION);
+			}
+		}
+		else
+		if (	CheckLineForKeyword("CONFIG", psLine)
+			||	CheckLineForKeyword("FILENOTES", psLine)
+			||	CheckLineForKeyword("NOTES", psLine)
+			||	CheckLineForKeyword("FLAGS", psLine))
+		{
+		}
+		else
+		if (CheckLineForKeyword("REFERENCE", psLine))
+		{
+			LocalizeString localReference = InsideQuotes( psLine );
+			AddEntry( localReference.c_str() );
+		}
+		else
+		if (CheckLineForKeyword("ENDMARKER", psLine))
+		{
+			m_bEndMarkerFound_ParseOnly = SE_TRUE;
+		}
+		else
+		if (!strncasecmp(sSE_KEYWORD_LANG, psLine, strlen(sSE_KEYWORD_LANG)))
+		{
+			LPCSTR psReference = GetCurrentReference_ParseOnly();
+			if ( psReference[0] )
+			{
+				psLine += strlen(sSE_KEYWORD_LANG);
+
+				LPCSTR psWordEnd = psLine;
+				while (*psWordEnd && *psWordEnd != ' ' && *psWordEnd != '\t')
+				{
+					psWordEnd++;
+				}
+				char sThisLanguage[1024]={0};
+				int iCharsToCopy = psWordEnd - psLine;
+				if ((unsigned int)iCharsToCopy > sizeof(sThisLanguage)-1)
+				{
+					iCharsToCopy = sizeof(sThisLanguage)-1;
+				}
+				strncpy(sThisLanguage, psLine, iCharsToCopy);
+
+				psLine += strlen(sThisLanguage);
+				LocalizeString sentence = ConvertCRLiterals_Read( InsideQuotes( psLine ) );
+
+				if ( !IsStringFormatCorrect(sentence.c_str()) )
+				{
+					psErrorMessage = va("Illegal string format \"%s\"\n", sentence.c_str());
+				}
+
+				SE_BOOL bSentenceIsEnglish = !strcasecmp(sThisLanguage,"english");
+
+				if (!psErrorMessage && (bSentenceIsEnglish || !forceEnglish))
+				{
+					SetString( psReference, sentence.c_str(), bSentenceIsEnglish );
+				}
+			}
+			else
+			{
+				psErrorMessage = "Error parsing file: Unexpected \"" sSE_KEYWORD_LANG "\"\n";
+			}
+		}
+		else
+		{
+			psErrorMessage = va("Unknown keyword at linestart: \"%s\"\n", psLine);
+		}
+	}
+
+	return psErrorMessage;
+}
+
+LPCSTR CStringEdPackage::GetCurrentReference_ParseOnly( void )
+{
+	return m_strCurrentEntryRef_ParseOnly.c_str();
+}
+
+void CStringEdPackage::AddEntry( LPCSTR psLocalReference )
+{
+	mapStringEntries_t::iterator itEntry = m_StringEntries.find( va("%s_%s",m_strCurrentFileRef_ParseOnly.c_str(), psLocalReference) );
+	if (itEntry == m_StringEntries.end())
+	{
+		LocalizeString SE_Entry;
+		m_StringEntries[ va("%s_%s", m_strCurrentFileRef_ParseOnly.c_str(), psLocalReference) ] = SE_Entry;
+	}
+	m_strCurrentEntryRef_ParseOnly = psLocalReference;
+}
+
+void CStringEdPackage::SetString( LPCSTR psLocalReference, LPCSTR psNewString, SE_BOOL bSentenceIsEnglish )
+{
+	mapStringEntries_t::iterator itEntry = m_StringEntries.find( va("%s_%s",m_strCurrentFileRef_ParseOnly.c_str(), psLocalReference) );
+	LocalizeString &Entry = itEntry->second;
+
+	if ( bSentenceIsEnglish )
+	{
+		Entry = psNewString;
+		m_strCurrentEntryEnglish_ParseOnly = psNewString;
+	}
+	else
+	{
+		if (!strcasecmp(psNewString, "#same"))
+		{
+			Entry = m_strCurrentEntryEnglish_ParseOnly;
+		}
+		else
+		{
+			Entry = psNewString;
+		}
+	}
+}
+
+static LPCSTR SE_GetFoundFile( LocalizeString &strResult )
+{
+	static char sTemp[64];
+
+	if (strlen(strResult.c_str()) == 0)
+		return NULL;
+
+	strncpy(sTemp,strResult.c_str(),sizeof(sTemp)-1);
+	sTemp[sizeof(sTemp)-1]='\0';
+
+	char *psSemiColon = strchr(sTemp,';');
+	if (psSemiColon)
+	{
+		*psSemiColon = '\0';
+
+		strResult.erase(0,(psSemiColon-sTemp)+1);
+	}
+	else
+	{
+		strResult.erase();
+	}
+
+	return sTemp;
+}
+
+LPCSTR SE_Load( LPCSTR psFileName, bool forceEnglish )
+{
+	char sLineBuffer[16384];
+	LPCSTR psErrorMessage;
+	unsigned char *psLoadedData;
+	LPCSTR psParsePos;
+
+	psErrorMessage = NULL;
+	psLoadedData = SE_LoadFileData( psFileName );
+	if ( !psLoadedData )
+		return va("Unable to load \"%s\"!", psFileName);
+
+	psParsePos = (LPCSTR)psLoadedData;
+	TheStringPackage->SetupNewFileParse( psFileName );
+
+	while ( !psErrorMessage && TheStringPackage->ReadLine( psParsePos, sLineBuffer ) )
+	{
+		if (strlen(sLineBuffer))
+		{
+			psErrorMessage = TheStringPackage->ParseLine( sLineBuffer, forceEnglish );
+		}
+	}
+
+	SE_FreeFileDataAfterLoad( psLoadedData );
+
+	if (!psErrorMessage && !TheStringPackage->EndMarkerFoundDuringParse())
+	{
+		psErrorMessage = va("Truncated file, failed to find \"%s\" at file end!", "ENDMARKER");
+	}
+
+	return psErrorMessage;
+}
+
+LPCSTR SE_GetString( LPCSTR psPackageAndStringReference )
+{
+	mapStringEntries_t::iterator itEntry = TheStringPackage->m_StringEntries.find( psPackageAndStringReference );
+	if (itEntry != TheStringPackage->m_StringEntries.end())
+	{
+		LocalizeString &Entry = itEntry->second;
+		return Entry.c_str();
+	}
+	return NULL;
+}
+
+void SE_NewLanguage( void )
+{
+	TheStringPackage->Clear();
+}
+
+void SE_Init( void )
+{
+	TheStringPackage = new CStringEdPackage();
+	TheStringPackage->Clear();
+}
+
+void SE_ShutDown( void )
+{
+	if (!TheStringPackage)
+		return;
+
+	TheStringPackage->Clear();
+	delete TheStringPackage;
+	TheStringPackage = NULL;
+}
+
+LPCSTR SE_LoadLanguage( bool forceEnglish )
+{
+	LPCSTR psErrorMessage = NULL;
+	LocalizeString strResults;
+
+	SE_NewLanguage();
+
+	SE_BuildFileList( "localizedstrings", strResults );
+
+	LPCSTR psFileName;
+	while ( (psFileName = SE_GetFoundFile( strResults )) != NULL && !psErrorMessage )
+	{
+		psErrorMessage = SE_Load( psFileName, forceEnglish );
+	}
+
+	return psErrorMessage;
+}
+

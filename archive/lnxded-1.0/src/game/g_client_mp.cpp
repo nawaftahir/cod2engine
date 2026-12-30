@@ -17,10 +17,8 @@ void SetClientViewAngle( gentity_t *ent, const vec3_t angle )
 
 	VectorCopy(angle, newAngle);
 
-	// prone and turret angles are handled by their own code
 	if ( ent->client->ps.pm_flags & PMF_PRONE && !(ent->client->ps.eFlags & EF_TURRET_ACTIVE) )
 	{
-		// yaw
 		fDelta = AngleDelta(ent->client->ps.proneDirection, newAngle[YAW]);
 		fDelta = AngleNormalize180(fDelta);
 
@@ -39,7 +37,6 @@ void SetClientViewAngle( gentity_t *ent, const vec3_t angle )
 				newAngle[YAW] = AngleNormalize360(ent->client->ps.proneDirection + 45);
 		}
 
-		// pitch
 		fDelta = AngleDelta(ent->client->ps.proneTorsoPitch, newAngle[PITCH]);
 		fDelta = AngleNormalize180(fDelta);
 
@@ -72,11 +69,6 @@ void SetClientViewAngle( gentity_t *ent, const vec3_t angle )
 	VectorCopy(ent->r.currentAngles, ent->client->ps.viewangles);
 }
 
-/*
-===========
-G_GetPlayerViewOrigin
-============
-*/
 void G_GetPlayerViewOrigin( gentity_t *ent, vec3_t origin )
 {
 	gclient_t *client;
@@ -123,11 +115,6 @@ void G_GetPlayerViewOrigin( gentity_t *ent, vec3_t origin )
 	}
 }
 
-/*
-==================
-G_GetPlayerViewDirection
-==================
-*/
 void G_GetPlayerViewDirection( const gentity_t *ent, vec3_t forward, vec3_t right, vec3_t up )
 {
 	assert(ent);
@@ -385,7 +372,7 @@ const char *ClientConnect( int clientNum, unsigned short scriptPersId )
 		}
 	}
 
-#if LIBCOD_COMPILE_PLAYER == 1 // proxy support
+#if LIBCOD_COMPILE_PLAYER == 1
 	extern char proxy_realip[MAX_CLIENTS][16];
 	char realIP[16];
 	strncpy(realIP, Info_ValueForKey(userinfo, "ip"), sizeof(proxy_realip[clientNum]) - 1);
@@ -620,11 +607,6 @@ void ClientDisconnect( int clientNum )
 	CalculateRanks();
 }
 
-/*
-===========
-G_GetNonPVSFriendlyInfo
-============
-*/
 unsigned int G_GetNonPVSFriendlyInfo( 	gentity_t *pSelf, vec3_t vPosition, int iLastUpdateEnt )
 {
 	int iBaseEnt;
@@ -752,11 +734,6 @@ unsigned int G_GetNonPVSFriendlyInfo( 	gentity_t *pSelf, vec3_t vPosition, int i
 	return 0;
 }
 
-/*
-===============
-G_BroadcastVoice
-===============
-*/
 void G_BroadcastVoice( gentity_t *talker, VoicePacket_t *voicePacket )
 {
 	int otherPlayer;

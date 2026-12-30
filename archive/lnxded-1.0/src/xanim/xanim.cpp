@@ -331,7 +331,6 @@ void XAnimFreeList(XAnim_s *anims)
 
 bool g_disableLeakCheck;
 
-// unreferenced
 void XAnimDisableLeakCheck()
 {
 	g_disableLeakCheck = 1;
@@ -2018,7 +2017,6 @@ void XAnimCalc(const DObj_s *obj, unsigned int entry, float weightScale, DObjAni
 		if ( bClear )
 			XAnimClearData(obj, rotTransArray, animInfo);
 
-		// per-anim model counters follow the animToModel table
 		modelCounters = (byte *)&obj->animToModel[tree->anims->size];
 
 		if ( !obj->animToModel[entry] )
@@ -3119,7 +3117,6 @@ void XAnimClearTreeParts(XAnimTree_s *tree)
 	int i;
 
 	size = tree->anims->size;
-	// per-anim string handles follow the info array
 	offset = 2 * size + 8;
 	parts = (unsigned short *)((char *)tree + offset);
 

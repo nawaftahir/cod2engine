@@ -1,41 +1,21 @@
 #include "qcommon.h"
 #include "cm_local.h"
 
-/*
-==================
-CM_Hunk_AllocXModel
-==================
-*/
 void* CM_Hunk_AllocXModel(int size)
 {
 	return Hunk_Alloc(size);
 }
 
-/*
-==================
-CM_Hunk_AllocXModelColl
-==================
-*/
 void* CM_Hunk_AllocXModelColl(int size)
 {
 	return Hunk_Alloc(size);
 }
 
-/*
-==================
-CM_XModelPrecache
-==================
-*/
 XModel* CM_XModelPrecache(const char *name)
 {
 	return XModelPrecache(name, CM_Hunk_AllocXModel, CM_Hunk_AllocXModelColl);
 }
 
-/*
-==================
-CM_TraceStaticModel
-==================
-*/
 void CM_TraceStaticModel( cStaticModel_s *sm, trace_t *results, const vec3_t start, const vec3_t end, int contentmask )
 {
 	DObjAnimMat *pose;
@@ -63,11 +43,6 @@ void CM_TraceStaticModel( cStaticModel_s *sm, trace_t *results, const vec3_t sta
 	VectorCopy(normal, results->normal);
 }
 
-/*
-==================
-CM_TraceStaticModel
-==================
-*/
 qboolean CM_TraceStaticModelComplete( cStaticModel_s *sm, const vec3_t start, const vec3_t end, int contentmask )
 {
 	DObjAnimMat *pose;

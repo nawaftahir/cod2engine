@@ -1,14 +1,10 @@
-/* MSVC-only <unistd.h> shim. Maps the POSIX file/process surface the engine
- * uses onto the CRT (<io.h>/<process.h>/<direct.h>) -- deliberately WITHOUT
- * <windows.h>, to keep the Windows SDK types out of engine TUs. MinGW supplies
- * its own; this dir is on the include path for MSVC only. */
 #ifndef COD2_MSVC_UNISTD_H
 #define COD2_MSVC_UNISTD_H
 #ifdef _WIN32
 
-#include <io.h>        /* _close _read _write _access _dup2 _isatty */
-#include <process.h>   /* _getpid */
-#include <direct.h>    /* _getcwd _chdir _rmdir */
+#include <io.h>
+#include <process.h>
+#include <direct.h>
 #include <stdlib.h>
 
 #define close   _close
@@ -36,12 +32,10 @@
 #define STDERR_FILENO 2
 #endif
 
-/* Sleep lives in kernel32; declare it lean to avoid pulling <windows.h>. */
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 static __inline int usleep(unsigned long usec) { Sleep(usec / 1000u); return 0; }
 static __inline unsigned int sleep(unsigned int sec) { Sleep(sec * 1000u); return 0; }
 
-/* readlink: no symlink-resolve surface needed -- report "not a link". */
 static __inline long readlink(const char *p, char *b, unsigned long n)
 { (void)p; (void)b; (void)n; return -1; }
 

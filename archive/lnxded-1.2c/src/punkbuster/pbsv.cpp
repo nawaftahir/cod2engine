@@ -1,6 +1,3 @@
-// PunkBuster server glue (1.2c). Source file and type names from the Mac 1.3 STABS
-// (PC/punkbuster/pbsv.cpp, pbsv.h, pbcommon.h).
-
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -11,7 +8,6 @@
 
 struct Pb_Sv_Client_s;
 
-// engine side
 void set_sv_punkbuster(char *value);
 void Cmd_ExecuteString(const char *text);
 void PB_DropClient(int clientNum, char *reason);
@@ -74,13 +70,12 @@ inline char *itoa(int val, char *str, int radix)
 	return str;
 }
 
-// name unknown (no Mac symbol)
+// original name unknown
 inline void pbChmod_813cbd4(char *path)
 {
 	chmod(path, 0777);
 }
 
-// Name from the Mac Steam symbols.
 inline int PbCopyFile(char *fromFn, char *toFn, int maxSize)
 {
 	FILE *fs;
@@ -177,7 +172,6 @@ struct stPbSv
 		m_GameQuery(103, strcpy(m_cwd, "fs_homepath"));
 		if ( !*m_cwd )
 			getcwd(m_cwd, 251);
-		// *"/" (not '/'): retail compares the promoted int
 		if ( *m_cwd && m_cwd[strlen(m_cwd) - 1] != *"/" )
 			strcat(m_cwd, "/");
 		strcat(m_cwd, "pb/");
@@ -360,7 +354,7 @@ void PbSvAddEvent(int event, int clientIndex, int datalen, char *data)
 	pbsv.AddPbEvent(event, clientIndex, datalen, data, 0);
 }
 
-// name unknown: queues "<a> <b>" as PB event 15 for a client
+// original name unknown
 void PbSvEvent15_813be28(int clientIndex, char *a, char *b)
 {
 	char buf[2050];
@@ -410,7 +404,7 @@ char *PbAuthClient(char *fromAddr, int cl_pb, char *cl_guid)
 	return pbsv.m_AuthClient(&pbsv, fromAddr, cl_pb, cl_guid);
 }
 
-// name unknown: PB event 0x71
+// original name unknown
 void PbSvEvent71_813c004()
 {
 	pbsv.AddPbEvent(0x71, -1, 0, 0, 0);

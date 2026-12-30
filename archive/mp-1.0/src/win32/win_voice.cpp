@@ -6,7 +6,6 @@
 float voice_current_voicelevel;
 
 int mic_old_reclevel;
-// unreferenced in retail (4 B after mic_old_reclevel, retail 0x1359f14); name chosen for its slot
 int wvUnref15;
 const dvar_t *winvoice_mic_reclevel;
 char old_rec_source[256];
@@ -208,7 +207,7 @@ int Voice_GetLocalVoiceData(ClientVoicePacket_t *voiceData)
     return 0;
 }
 
-// retail 0x4b58a0, empty and unreferenced; name unknown
+// original name unknown
 void Voice_Stub_4b58a0(void)
 {
 }

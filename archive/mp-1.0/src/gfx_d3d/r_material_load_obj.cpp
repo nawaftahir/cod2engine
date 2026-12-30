@@ -1,4 +1,3 @@
-// Material and technique loading, shader compilation and device creation.
 #define IncludeClass MacIncludeClass
 #include "r_local.h"
 #include <d3dx9shader.h>
@@ -15,7 +14,6 @@
 #undef IncludeClass
 #include "universal/parse_inline.h"
 
-// PC code reads serialized SDK records at offsets8 and12, not COM objects.
 struct ShaderConstantRouting
 {
     const char *name;
@@ -25,7 +23,6 @@ struct ShaderConstantRouting
     const D3DXSHADER_TYPEINFO *typeInfo;
 };
 
-// Retail PC entries are20 bytes; each child points to the same table type.
 struct CodeSamplerSource
 {
     const char *name;
@@ -105,7 +102,6 @@ Bool Material_ParseTextureArgumentDx7(const char **text, int samplerIndex, int *
 Bool Material_ParseTextureArgumentsDx7(const char **text, int samplerIndex,
     int argumentCount, int *stageBits);
 
-// PINNED10190100: compact renderer operators, not D3DTEXTUREOP enum values.
 static const MtlTextureFunctionDx7 s_textureFuncsDx7[] =
 {
     { "select", 1, 1, MTL_TEXFUNC_VALID_BOTH },
@@ -130,7 +126,7 @@ static const MtlTextureFunctionDx7 s_textureFuncsDx7[] =
     { "multiplyAdd", 21, 3, MTL_TEXFUNC_VALID_BOTH },
     { "lerp", 22, 3, MTL_TEXFUNC_VALID_BOTH }
 };
-// PINNED10190250: five named bytes in the PC DX7 pass.
+
 static const PassOptionDx7 s_passOptionsDx7[] =
 {
     { "gridLighting", offsetof(MaterialPassDx7, gridLighting) },
@@ -194,7 +190,6 @@ MaterialStateMap *Material_LoadStateMap(const char *name);
 MaterialStateMap *Material_RegisterStateMap(const char *name);
 Bool Material_LoadPassStateMap(const char **text, MaterialStateMap **stateMap);
 bool Material_FindCachedShaderText(const char *name, const char **text, int *textSize);
-// Mac 1.3 keeps the vtable _ZTV12IncludeClass; Retail 101948ec = { 100182c0, 10018310 }.
 class IncludeClass : public ID3DXInclude
 {
 public:
@@ -477,24 +472,20 @@ HRESULT IncludeClass::Open(D3DXINCLUDE_TYPE includeType, LPCSTR filename, LPCVOI
         (const char **)data, (int *)byteCount);
 }
 
-// Retail 10018310: cached include text is borrowed, so Close does not free it.
 HRESULT IncludeClass::Close(LPCVOID data)
 {
     return 0;
 }
 
-// 10018320: uncalled empty stub, name unconfirmed.
 void Material_Stub10018320()
 {
 }
 
-// 10018330: uncalled, name unconfirmed.
 int Material_Stub10018330(int a, int b)
 {
     return a + b;
 }
 
-// Retail 10018340 (7 B); name from KisakCOD.
 Bool Material_UsingTechnique(unsigned int techType)
 {
     return g_useTechnique[techType];
@@ -507,7 +498,6 @@ static Bool Material_MatchToken(const char **text, const char *match)
     return 0;
 }
 
-// PINNED10018370: exact bracketed index, not a range or an optional suffix.
 Bool Material_ParseIndex(const char **text, int expected)
 {
     if (!Com_MatchToken(text, "[", 1))
@@ -521,7 +511,6 @@ Bool Material_ParseIndex(const char **text, int expected)
     return Com_MatchToken(text, "]", 1) != 0;
 }
 
-// PINNED100183c0: the name and bracketed index are both mandatory.
 Bool Material_ParseNamedIndex(const char **text, const char *name, int expected)
 {
     if (!Com_MatchToken(text, name, 1))
@@ -529,7 +518,6 @@ Bool Material_ParseNamedIndex(const char **text, const char *name, int expected)
     return Material_ParseIndex(text, expected);
 }
 
-// Names of the split helpers are unconfirmed; PC 1.0 addresses are pinned.
 static const MtlStateMapBitName *Material_ParseValueForState(const char **text,
     const MtlStateMapBitName *bitNames)
 {
@@ -544,7 +532,6 @@ static const MtlStateMapBitName *Material_ParseValueForState(const char **text,
     return 0;
 }
 
-// Bool conversion is pinned at 100185d4; the helper name is supported by KisakCOD.
 static MtlParseSuccess Material_ParseRuleSetConditionTest(const char **text, const char *token,
     MaterialStateMapRule *rule)
 {
@@ -824,7 +811,6 @@ MaterialStateMap *Material_LoadStateMap(const char *name)
     return stateMap;
 }
 
-// Descriptive name; PINNED10018e80 loads only cache misses and never caches failures.
 MaterialStateMap *Material_RegisterStateMap(const char *name)
 {
     MaterialStateMap *stateMap = Material_FindStateMap(name);
@@ -837,7 +823,6 @@ MaterialStateMap *Material_RegisterStateMap(const char *name)
     return stateMap;
 }
 
-// PINNED10018ee0: malformed names leave the output untouched; failed loads clear it.
 Bool Material_LoadPassStateMap(const char **text, MaterialStateMap **stateMap)
 {
     if (!Com_MatchToken(text, "stateMap", 1))
@@ -854,7 +839,6 @@ Bool Material_LoadPassStateMap(const char **text, MaterialStateMap **stateMap)
     return Com_MatchToken(text, ";", 1) != 0;
 }
 
-// Retail 10018f90: out-of-range indices warn but still parse the closing bracket.
 Bool Material_ParseStreamIndex(const char **text, int count, int *index)
 {
     if (!Com_MatchToken(text, "[", 1))
@@ -865,7 +849,6 @@ Bool Material_ParseStreamIndex(const char **text, int count, int *index)
     return Com_MatchToken(text, "]", 1) != 0;
 }
 
-// Retail 10018ff0: destination indices narrow to bytes after warning-only bounds.
 Bool Material_StreamDestForName(const char **text, const char *name, byte *destination)
 {
     if (!strcmp(name, "position"))
@@ -894,7 +877,6 @@ Bool Material_StreamDestForName(const char **text, const char *name, byte *desti
     return 1;
 }
 
-// Retail 100190c0: tangent/binormal source codes are6/5; texcoord starts at3.
 Bool Material_StreamSourceForName(const char **text, const char *name, byte *source)
 {
     if (!strcmp(name, "position"))
@@ -922,7 +904,6 @@ Bool Material_StreamSourceForName(const char **text, const char *name, byte *sou
     return 1;
 }
 
-// Retail 100191a0: sorted two-byte routes; the sixteenth mapping is rejected.
 Bool Material_LoadPassVertexDecl(const char **text, MaterialPassDx9 *pass)
 {
     MaterialStreamRouting routing[16];
@@ -968,13 +949,11 @@ Bool Material_LoadPassVertexDecl(const char **text, MaterialPassDx9 *pass)
     return 0;
 }
 
-// Retail 100193f0 (3 B); name from KisakCOD.
 const char *BufferOffset(const char *buffer, int offset)
 {
     return buffer + offset;
 }
 
-// Retail 10019400: constant names are offsets relative to the serialized table.
 unsigned int Material_FindShaderConstant(const char *shaderName,
     const D3DXSHADER_CONSTANTTABLE *table, const D3DXSHADER_CONSTANTINFO *info, const char *name)
 {
@@ -985,7 +964,6 @@ unsigned int Material_FindShaderConstant(const char *shaderName,
     return ~0u;
 }
 
-// Retail 10019480: leave the offset untouched on every parse/range failure.
 __declspec(noinline) Bool Material_ParseArrayOffset(const char **text, int arrayCount, int stride, int *offset)
 {
     if (!Com_MatchToken(text, "[", 1))
@@ -1031,7 +1009,6 @@ static __declspec(noinline) Bool Material_CodeSamplerSource_r(const char **text,
     return 0;
 }
 
-// Retail 10019620: material names are interned; code samplers traverse typed tables.
 Bool Material_ParseSamplerSource(const char **text, MaterialShaderArgument *argument)
 {
     const char *token = Com_Parse(text);
@@ -1053,7 +1030,6 @@ Bool Material_ParseSamplerSource(const char **text, MaterialShaderArgument *argu
     return 0;
 }
 
-// Retail 10019700: array and subtable entries are not scalar sampler sources.
 Bool Material_DefaultSamplerSourceFromTable(const char *name, const CodeSamplerSource *sources,
     MaterialShaderArgument *argument)
 {
@@ -1067,7 +1043,6 @@ Bool Material_DefaultSamplerSourceFromTable(const char *name, const CodeSamplerS
     return 0;
 }
 
-// Retail 10019780 (30 B); name from KisakCOD.
 Bool Material_DefaultSamplerSource(const char *name, MaterialShaderArgument *argument)
 {
     argument->type = 3;
@@ -1092,7 +1067,6 @@ Bool Material_ParseVector(const char **text, int elemCount, float *vector)
     }
 }
 
-// Retail 100198c0: recognized types return success even when value parsing fails.
 Bool Material_ParseLiteral(const char **text, const char *type, float *literal)
 {
     literal[0] = 0.0f;
@@ -1122,7 +1096,6 @@ Bool Material_ParseLiteral(const char **text, const char *type, float *literal)
     return 0;
 }
 
-// Retail 10019970; descriptive name, not recovered PC debug provenance.
 __declspec(noinline) Bool Material_ParseConstantArrayOffset(const char **text, const ShaderConstantRouting *routing,
     const CodeConstantSource *source, int *offset)
 {
@@ -1161,7 +1134,6 @@ __declspec(noinline) Bool Material_ParseConstantArrayOffset(const char **text, c
     return Com_MatchToken(text, "]", 1) != 0;
 }
 
-// Retail 10019a80: optional matrix rows and column-major source transposition.
 static __declspec(noinline) Bool Material_ParseCodeConstantSource_r(const char **text, const ShaderConstantRouting *routing,
     int offset, const CodeConstantSource *sources, MaterialShaderArgument *argument)
 {
@@ -1197,7 +1169,6 @@ static __declspec(noinline) Bool Material_ParseCodeConstantSource_r(const char *
                 argument->u.codeConst.rowCount = routing->elemCount;
                 return 1;
             }
-            // stand-in: register choice: text takes ebx and routing/argument take edi
             const ShaderConstantRouting *rt = *(const ShaderConstantRouting *const volatile *)&routing;
             if (((const D3DXSHADER_TYPEINFO *)rt->typeInfo)->Class == 3)
                 source ^= 2;
@@ -1233,7 +1204,7 @@ static __declspec(noinline) Bool Material_ParseCodeConstantSource_r(const char *
     return 0;
 }
 
-// Retail 10019ca0: retain the original misleading diagnostic on unknown tokens.
+// unknown
 Bool Material_ParseConstantSource(const char **text, const ShaderConstantRouting *routing,
     MaterialShaderArgument *argument)
 {
@@ -1273,7 +1244,6 @@ Bool Material_ParseConstantSource(const char **text, const ShaderConstantRouting
     return 0;
 }
 
-// Retail 10019e10: array entries are allowed; only subtables are excluded.
 Bool Material_DefaultConstantSourceFromTable(const char *name, const ShaderConstantRouting *routing,
     const CodeConstantSource *sources, MaterialShaderArgument *argument)
 {
@@ -1300,7 +1270,6 @@ Bool Material_DefaultConstantSourceFromTable(const char *name, const ShaderConst
     return 0;
 }
 
-// Retail 10019ed0: a failed lookup still sets the argument type.
 Bool Material_DefaultConstantSource(const char *name, const ShaderConstantRouting *routing,
     MaterialShaderArgument *argument)
 {
@@ -1310,7 +1279,6 @@ Bool Material_DefaultConstantSource(const char *name, const ShaderConstantRoutin
     return Material_DefaultConstantSourceFromTable(name, routing, s_defaultCodeConsts, argument) != 0;
 }
 
-// Retail 10019f10: the first index is narrowed before its range test.
 Bool Material_ParseShaderArgumentArray(const char **text, ShaderConstantRouting *routing)
 {
     const char *token = Com_Parse(text);
@@ -1354,7 +1322,6 @@ parseRows:
     }
 }
 
-// Retail 1001a030: sampler1D is not one of this build's supported types.
 Bool Material_ParseArgumentSource(const char **text, ShaderConstantRouting *routing,
     MaterialShaderArgument *argument)
 {
@@ -1385,7 +1352,6 @@ Bool Material_ParseArgumentSource(const char **text, ShaderConstantRouting *rout
     }
 }
 
-// Retail 1001a0e0: default sampler names use the separate alias table.
 Bool Material_DefaultArgumentSource(const char *name, ShaderConstantRouting *routing,
     MaterialShaderArgument *argument)
 {
@@ -1411,7 +1377,6 @@ Bool Material_DefaultArgumentSource(const char *name, ShaderConstantRouting *rou
 
 extern "C" void _ReadWriteBarrier();
 #pragma intrinsic(_ReadWriteBarrier)
-// Retail 1001a160: serialized offsets are relative to the constant-table header.
 Bool Material_ParseShaderArguments(const char **text, const char *shaderName,
     const D3DXSHADER_CONSTANTTABLE *table, byte *techFlags, MaterialShaderArgument *arguments)
 {
@@ -1423,7 +1388,6 @@ Bool Material_ParseShaderArguments(const char **text, const char *shaderName,
     memset(usedConstant, 0, table->Constants);
     if (!Com_MatchToken(text, "{", 1))
         return 0;
-    // stand-in: walking pointer to the union, keeps the retail pointer base
     byte *value = (byte *)&arguments->u;
     for (;;)
     {
@@ -1464,7 +1428,6 @@ Bool Material_ParseShaderArguments(const char **text, const char *shaderName,
         {
             if (*(unsigned int *)value == 14)
             {
-                // stand-in: volatile reads and barriers keep the retail instruction order
                 byte *flags = *(byte *const volatile *)&techFlags;
                 int count = *(const volatile int *)&usedCount;
                 _ReadWriteBarrier();
@@ -1499,7 +1462,6 @@ Bool Material_ParseShaderArguments(const char **text, const char *shaderName,
             }
         }
     }
-    // stand-in: force usedCount reload join at default-loop exit
     if (*(const volatile int *)&usedCount == table->Constants)
         return 1;
     Com_ScriptWarning("Undefined shader constant(s) in %s\n", shaderName);
@@ -1510,7 +1472,6 @@ Bool Material_ParseShaderArguments(const char **text, const char *shaderName,
     return 0;
 }
 
-// Retail 1001a4c0: compile cached PC text, retain the original failure cleanup.
 MaterialShader *Material_LoadShader(const char *name, int shaderType, int shaderVersion)
 {
     IncludeClass include;
@@ -1541,7 +1502,7 @@ MaterialShader *Material_LoadShader(const char *name, int shaderType, int shader
     ID3DXConstantTable *constants;
     HRESULT result = D3DXCompileShader(text, textSize, defines, &include,
         entry, profile, 0, &code, &messages, &constants);
-    __asm fnclex // retail clears FP exceptions inline here
+    __asm fnclex
     _controlfp(_PC_24, _MCW_PC);
     _controlfp(_MCW_EM, _MCW_EM);
     if (messages)
@@ -1592,7 +1553,6 @@ MaterialShader *Material_LoadShader(const char *name, int shaderType, int shader
     return shader;
 }
 
-// Name unconfirmed (KisakCOD splits it into Register{Vertex,Pixel}Shader). Retail 1001a7b0, 84 B.
 MaterialShader *Material_RegisterShader(const char *name, int shaderType, int shaderVersion)
 {
     MaterialShader *shader = Material_FindShader(name, shaderType, shaderVersion);
@@ -1605,7 +1565,6 @@ MaterialShader *Material_RegisterShader(const char *name, int shaderType, int sh
     return shader;
 }
 
-// Retail 1001a810: PC does not clamp the requested shader version.
 MaterialShader *Material_LoadPassShader(const char **text, int shaderType)
 {
     int version = I_fround(Com_ParseFloat(text) * 10.0f);
@@ -1613,7 +1572,6 @@ MaterialShader *Material_LoadPassShader(const char **text, int shaderType)
     return Material_RegisterShader(name, shaderType, version);
 }
 
-// Retail 1001a920: narrow Constants before allocation and release on both paths.
 Bool Material_SetPassShaderArguments(const char **text, const MaterialShader *shader,
     byte *techFlags, unsigned short *argumentCount, MaterialShaderArgument **arguments)
 {
@@ -1626,7 +1584,6 @@ Bool Material_SetPassShaderArguments(const char **text, const MaterialShader *sh
         return 0;
     }
     const D3DXSHADER_CONSTANTTABLE *table = (const D3DXSHADER_CONSTANTTABLE *)constants->GetBufferPointer();
-    // stand-in: volatile read keeps count a named value, for the retail registers
     unsigned short *count = *(unsigned short *volatile *)&argumentCount;
     *count = (byte)table->Constants;
     if (!*count)
@@ -1643,7 +1600,6 @@ Bool Material_SetPassShaderArguments(const char **text, const MaterialShader *sh
     return success;
 }
 
-// Retail 1001aa00: publish the shader before parsing its arguments.
 __declspec(noinline) Bool Material_LoadPassVertexShader(const char **text, MaterialPassDx9 *pass, byte *techFlags)
 {
     if (!Com_MatchToken(text, "vertexShader", 1))
@@ -1655,7 +1611,6 @@ __declspec(noinline) Bool Material_LoadPassVertexShader(const char **text, Mater
     return Material_SetPassShaderArguments(text, shader, techFlags, &pass->vertexArgCount, &pass->vertexArgs);
 }
 
-// Retail 1001aa50: pixel arguments have their own count and pointer fields.
 __declspec(noinline) Bool Material_LoadPassPixelShader(const char **text, MaterialPassDx9 *pass, byte *techFlags)
 {
     if (!Com_MatchToken(text, "pixelShader", 1))
@@ -1667,7 +1622,6 @@ __declspec(noinline) Bool Material_LoadPassPixelShader(const char **text, Materi
     return Material_SetPassShaderArguments(text, shader, techFlags, &pass->pixelArgCount, &pass->pixelArgs);
 }
 
-// Retail 1001aaa0: state, declaration, vertex shader, then pixel shader.
 Bool Material_LoadPassDx9(const char **text, MaterialPassDx9 *pass, byte *techFlags)
 {
     if (!Material_LoadPassStateMap(text, &pass->stateMap))
@@ -1681,7 +1635,6 @@ Bool Material_LoadPassDx9(const char **text, MaterialPassDx9 *pass, byte *techFl
     return 1;
 }
 
-// These helper names describe the pinned1001aaf0--1001ad10 bodies.
 bool Material_ParseEmptyFunctionCall(const char **text)
 {
     if (!Com_MatchToken(text, "(", 1))
@@ -1740,7 +1693,6 @@ int Material_LoadPassOptionsDx7(const char **text, MaterialPassDx7 *pass)
     return !error;
 }
 
-// PINNED1001ad20: bind one named sampler without changing its destination field.
 Bool Material_LoadPassSamplerDx7(const char **text, int samplerIndex,
     MaterialShaderArgument *argument)
 {
@@ -1749,13 +1701,11 @@ Bool Material_LoadPassSamplerDx7(const char **text, int samplerIndex,
         && Material_ParseSamplerSource(text, argument);
     if (!ok)
         return 0;
-    // stand-in: the repeated ok test keeps the ';' match out of line in the caller
     if (ok && !Com_MatchToken(text, ";", 1))
         return 0;
     return 1;
 }
 
-// PINNED1001ad80: modifiers survive subsequent syntax/source failures.
 Bool Material_ParseTextureArgumentDx7(const char **text, int samplerIndex, int *argument)
 {
     *argument = 0;
@@ -1805,7 +1755,6 @@ Bool Material_ParseTextureArgumentDx7(const char **text, int samplerIndex, int *
     }
 }
 
-// PINNED1001af10: packed five-bit arguments start at bit10; prior bits survive.
 Bool Material_ParseTextureArgumentsDx7(const char **text, int samplerIndex,
     int argumentCount, int *stageBits)
 {
@@ -1824,7 +1773,6 @@ Bool Material_ParseTextureArgumentsDx7(const char **text, int samplerIndex,
     return Com_MatchToken(text, ")", 1) != 0;
 }
 
-// PINNED1001afc0: recognized operators publish their bits before parsing arguments.
 Bool Material_ParseTextureFunctionDx7(const char **text, int samplerIndex,
     int validTest, int *stageBits)
 {
@@ -1854,7 +1802,6 @@ Bool Material_ParseTextureFunctionDx7(const char **text, int samplerIndex,
     return 0;
 }
 
-// PINNED1001b100: the optional declaration recognizes only these two generators.
 Bool Material_LoadPassTexCoordDx7(const char **text, int samplerIndex, byte *generator)
 {
     *generator = 0;
@@ -1889,7 +1836,6 @@ Bool Material_LoadPassTexCoordDx7(const char **text, int samplerIndex, byte *gen
     return Com_MatchToken(text, ";", 1) != 0;
 }
 
-// PINNED1001b270: stage[index].name = function(...); is required in full.
 Bool Material_LoadPassTextureStateDx7(const char **text, int samplerIndex,
     const char *stateName, int validTest, int *stageBits)
 {
@@ -1906,7 +1852,6 @@ Bool Material_LoadPassTextureStateDx7(const char **text, int samplerIndex,
     return Material_MatchToken(text, ";");
 }
 
-// Name unconfirmed. Retail 1001b300 (63 B), inlined into Material_LoadPassStagesDx7.
 Bool Material_LoadPassStageDx7(const char **text, int stageIndex, int *colorBits, int *alphaBits)
 {
     *colorBits = 0;
@@ -1918,13 +1863,11 @@ Bool Material_LoadPassStageDx7(const char **text, int stageIndex, int *colorBits
     return true;
 }
 
-// 1001b340: uncalled, name unconfirmed.
 bool Material_Stub1001b340(const char **text, int samplerIndex, MaterialShaderArgument *argument)
 {
     return Material_LoadPassSamplerDx7(text, samplerIndex, argument);
 }
 
-// PINNED1001b360: require one sampler, allow two, default unused slots to white.
 Bool Material_LoadPassSamplersDx7(const char **text, MaterialPassDx7 *pass)
 {
     unsigned short samplerIndex = 0;
@@ -1954,7 +1897,6 @@ Bool Material_LoadPassSamplersDx7(const char **text, MaterialPassDx7 *pass)
     return 1;
 }
 
-// PINNED1001b670: one through eight RGB/alpha stage pairs, then zero-fill.
 Bool Material_LoadPassStagesDx7(const char **text, MaterialPassDx7 *pass)
 {
     unsigned short stageIndex = 0;
@@ -1979,7 +1921,6 @@ Bool Material_LoadPassStagesDx7(const char **text, MaterialPassDx7 *pass)
     return 1;
 }
 
-// PINNED1001b7c0: the surrounding technique owns the pass braces.
 Bool Material_LoadPassDx7(const char **text, MaterialPassDx7 *pass)
 {
     if (!Material_LoadPassStateMap(text, &pass->stateMap))
@@ -1993,7 +1934,6 @@ Bool Material_LoadPassDx7(const char **text, MaterialPassDx7 *pass)
     return 1;
 }
 
-// Retail 1001b810..1001ba62: four passes maximum; do not consume a fifth.
 MaterialTechnique *Material_LoadTechniqueDx9(const char *name)
 {
     char path[64];
@@ -2054,7 +1994,6 @@ MaterialTechnique *Material_LoadTechniqueDx9(const char *name)
     return technique;
 }
 
-// Retail 1001ba70..1001bcb3: DX7 does not write technique->flags.
 MaterialTechnique *Material_LoadTechniqueDx7(const char *name)
 {
     char path[64];
@@ -2113,7 +2052,6 @@ MaterialTechnique *Material_LoadTechniqueDx7(const char *name)
     return technique;
 }
 
-// Retail 1001bcc0 (97 B); KisakCOD (CoD4) name, inlined into Material_FinishLoadingInstance.
 bool Material_RegisterWaterImage(MaterialWaterDef *definition)
 {
     water_t water;
@@ -2131,7 +2069,6 @@ bool Material_RegisterWaterImage(MaterialWaterDef *definition)
     return definition->map != 0;
 }
 
-// Name unconfirmed. Retail 1001bd30 (64 B), uncalled in retail.
 bool Material_RegisterTextureImage(GfxImage **image, byte *base, byte semantic, int imageTrack)
 {
     if (r_rendererInUse->current.integer == 2 && (semantic == 3 || semantic == 4))
@@ -2144,7 +2081,6 @@ bool Material_RegisterTextureImage(GfxImage **image, byte *base, byte semantic, 
     return *image != 0;
 }
 
-// CoD4 name. Retail 1001bd70 (107 B), uncalled in retail.
 bool Material_FinishLoadingTexdef(MaterialTextureDef *texture, byte *base, int imageTrack)
 {
     texture->name = Material_RegisterString((const char *)(base + (uintptr_t)texture->name));
@@ -2169,7 +2105,6 @@ bool Material_FinishLoadingTexdef(MaterialTextureDef *texture, byte *base, int i
     return loaded;
 }
 
-// Retail 1001bde0: cached techniques bypass renderer selection and file loading.
 MaterialTechnique *Material_RegisterTechnique(const char *name)
 {
     MaterialTechnique *technique = Material_FindTechnique(name);
@@ -2238,14 +2173,12 @@ int Material_TechniqueTypeForName(const char *name)
     return 34;
 }
 
-// Name unconfirmed. Retail 1001bff0 (22 B), inlined into Material_LoadTechniqueSet.
 const char *Material_TechniqueSetPathFormat()
 {
     return r_rendererInUse->current.integer == 2
         ? "materials_dx7/techniquesets/%s.techset" : "materials/techniquesets/%s.techset";
 }
 
-// Retail 1001c010..1001c23b: grouped labels share one technique; inactive groups skip loading.
 MaterialTechniqueSet *Material_LoadTechniqueSet(const char *name)
 {
     char path[64];
@@ -2327,7 +2260,6 @@ unknown_type:
     return set;
 }
 
-// Retail 1001c240..1001c28e: failed loads are never inserted into the cache.
 MaterialTechniqueSet *Material_RegisterTechniqueSet(const char *name)
 {
     MaterialTechniqueSet *set = Material_FindTechniqueSet(name);
@@ -2340,7 +2272,6 @@ MaterialTechniqueSet *Material_RegisterTechniqueSet(const char *name)
     return set;
 }
 
-// Retail 1001c290: name supported by KisakCOD (it compares hashes there).
 bool Material_HasConstant(const Material *material, const char *name)
 {
     for (int index = 0; index < material->constantCount; ++index)
@@ -2351,7 +2282,6 @@ bool Material_HasConstant(const Material *material, const char *name)
     return false;
 }
 
-// Retail 1001c2c0: CoD4 name.
 bool Material_HasTexture(const Material *material, const char *name)
 {
     for (int index = 0; index < material->textureCount; ++index)
@@ -2362,7 +2292,6 @@ bool Material_HasTexture(const Material *material, const char *name)
     return false;
 }
 
-// Retail passes the material in EDI (LTCG).
 static bool Material_ValidatePassArguments(const Material *material, const char *techniqueSetName, const char *techniqueName, int argCount, const MaterialShaderArgument *args)
 {
     int argIndex;
@@ -2403,7 +2332,6 @@ static bool Material_ValidateTechniqueDx7(const Material *material, const char *
     return true;
 }
 
-// CoD4 name.
 static bool Material_ValidateTechnique(const Material *material, const char *techniqueSetName, const MaterialTechnique *technique)
 {
     int passIndex;
@@ -2422,7 +2350,6 @@ static bool Material_ValidateTechnique(const Material *material, const char *tec
     return true;
 }
 
-// Retail 1001c4a0: name unconfirmed.
 bool Material_ValidateTechniqueSet(const Material *material, const MaterialTechniqueSet *set)
 {
     for (int index = 0; index < 34; ++index)
@@ -2433,7 +2360,6 @@ bool Material_ValidateTechniqueSet(const Material *material, const MaterialTechn
     return true;
 }
 
-// Retail 1001c4e0/603: serialized pointers are offsets from the material base, including zero.
 bool Material_FinishLoadingInstance(Material *material, int imageTrack)
 {
     byte *base = (byte *)material;
@@ -2462,7 +2388,6 @@ bool Material_FinishLoadingInstance(Material *material, int imageTrack)
     return Material_ValidateTechniqueSet(material, set);
 }
 
-// Retail 1001c740/171: close zero-length files, retain permanent allocations on fixup failure.
 Material *Material_Load(const char *name, int imageTrack)
 {
     char path[64];
@@ -2487,14 +2412,12 @@ Material *Material_Load(const char *name, int imageTrack)
     return Material_FinishLoadingInstance(material, imageTrack) ? material : 0;
 }
 
-// Retail 1001c7f0/173: name and text share one allocation; read results are not checked here.
 void Material_PreLoadSingleShaderText(const char *name, const char *prefix, GfxCachedShaderText *cached)
 {
     char path[64];
     Com_sprintf(path, sizeof(path), "materials/shaders/%s%s", prefix, name);
     fileHandle_t file;
     int length = ri.FS_FOpenFileRead(path, &file, 1);
-    // stand-in: numbered before buffer and used twice, for the retail lea operand order
     int nameLength = 0;
     char *buffer = (char *)ri.Hunk_AllocAlignInternal(strlen(prefix) + strlen(name) + length + 2, 1);
     cached->name = buffer;
@@ -2507,20 +2430,17 @@ void Material_PreLoadSingleShaderText(const char *name, const char *prefix, GfxC
     cached->textSize = length;
 }
 
-// CoD4 name. Retail 1001c8a0 (45 B), inlined twice into Material_PreLoadAllShaderText.
 void Material_PreLoadShaderTextList(char **names, int count, const char *prefix, GfxCachedShaderText *cached)
 {
     for (int index = 0; index < count; ++index)
         Material_PreLoadSingleShaderText(names[index], prefix, &cached[index]);
 }
 
-// Retail 1001c8d0/83: sort is case-sensitive although cache lookup uses _stricmp.
 bool Material_CachedShaderTextLess(const GfxCachedShaderText &left, const GfxCachedShaderText &right)
 {
     return strcmp(left.name, right.name) < 0;
 }
 
-// Retail 1001c930/288: publish the existing cache, sort with the original compiler library.
 void Material_PreLoadAllShaderText()
 {
     int shaderCount, libraryCount;

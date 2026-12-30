@@ -1,4 +1,3 @@
-// Retail PC candidate selection 10027d00/573; name supported by KisakCOD.
 #include <algorithm>
 #include "gfx.h"
 #include "r_scene_commands.h"
@@ -10,10 +9,8 @@ typedef char shadow_origin_offset[(offsetof(GfxEntity, origin) == 0x3c) ? 1 : -1
 
 ShadowCookieGlob shadowCookieGlob;
 
-// Retail 100016e9: inlined into R_LoadWorld.
 void Com_Memset(void *dest, const int val, int count);
 
-// Shadow-cookie command generation.
 extern DxGlobals dx;
 extern const dvar_t *sc_debugCasterCount;
 extern const dvar_t *sc_debugReceiverCount;
@@ -40,7 +37,6 @@ typedef char shadowDrawLayoutCheck[
     offsetof(ShadowCookieList, cookieCount) == 0xa20 &&
     sizeof(RcWords16) == 64 ? 1 : -1];
 
-// Shadow selection and cookie creation.
 extern const dvar_t *sc_length;
 extern const dvar_t *sc_fadeRange;
 extern const dvar_t *sc_wantCount;
@@ -57,7 +53,6 @@ void R_FrustumClipPlanes(const D3DMATRIX *viewProjection, const vec4_t *sides,
 void MatrixMultiply44(const float first[4][4], const float second[4][4], float out[4][4]);
 void MatrixInverse44(const float *matrix, float *out);
 
-// Retail 10027c80/116: the overlay is square and uses one quarter of video width.
 extern vidConfig_t vidConfig;
 void MatrixIdentity44(float matrix[4][4]);
 void R_AddCmdDrawStretchPic(float x, float y, float width, float height,
@@ -81,21 +76,17 @@ void R_BuildShadowCookieList(const GfxViewParms *viewParms, const ShadowCandidat
     ShadowCookieList *shadows);
 void R_DrawShadowCookieOverlay();
 
-// Retail 10027170/30; the original VC7.1 STL supplies the sort implementation.
 static bool R_ShadowCandidatePred(const ShadowCandidate &a, const ShadowCandidate &b)
 {
     return a.weight < b.weight;
 }
 
-// Retail 10027930/839: a new empty group still selects/clears its receiver target.
-// CoD4 name; Retail out-of-line copy 10027190/27.
 void R_EmitShadowCookieSurfs(GfxDrawSurf *drawSurfs, int drawSurfCount, MaterialTechniqueType technique)
 {
     qsortDrawSurfs(drawSurfs, drawSurfCount);
     R_AddCmdDrawSurfs(drawSurfs, drawSurfCount, technique, (GfxDrawSurfOrder)0);
 }
 
-// Retail 100271b0/220: choose a stable perpendicular to the incoming sun ray.
 #pragma optimize("p", on)
 
 static void R_GetSunAxes(vec3_t *axis)
@@ -110,10 +101,8 @@ static void R_GetSunAxes(vec3_t *axis)
     Vec3Cross(axis[0], axis[1], axis[2]);
 }
 
-// Retail 10027290/673: orthographic shadow projection includes the128px border.
 static void R_GenerateShadowCookieViewParms(GfxViewParms *view, const float *mins, const float *maxs)
 {
-    // stand-in: a named double only sets the the compiler alignment level that pads R_AddShadowCookie's frame
     double unused = 0.0;
     vec3_t axis[3];
     R_GetSunAxes(axis);
@@ -136,7 +125,6 @@ static void R_GenerateShadowCookieViewParms(GfxViewParms *view, const float *min
             point[2] = mins[2];
         for (int i = 0; i != 3; ++i)
         {
-            // triple parens: retail schedule
             float coordinate = (((point[0] * axis[i][0] + point[1] * axis[i][1] + point[2] * axis[i][2])));
             if (!corner || coordinate > projectedMaxs[i])
                 projectedMaxs[i] = coordinate;
@@ -191,7 +179,6 @@ static void R_GenerateShadowCookieViewParms(GfxViewParms *view, const float *min
     view->viewport.MaxZ = 1.0f;
 }
 
-// Retail 10027540/69: all five planes test the far corner of receiver bounds.
 #pragma optimize("p", off)
 static bool R_OutsideOfShadowFrustumPlanes(const DpvsPlane *planes, const float *bounds)
 {
@@ -209,8 +196,6 @@ static bool R_OutsideOfShadowFrustumPlanes(const DpvsPlane *planes, const float 
 }
 #pragma optimize("p", on)
 
-// Retail 10027590/303: ignore the caster itself and surfaces without receiver technique32.
-// KisakCOD name (likely); Retail 101904a8.
 static const vec4_t shadowFrustumSidePlanes[5] = {{-1.0f, 0.0f, 0.0f, 1.0f}, {1.0f, 0.0f, 0.0f, 1.0f},
     {0.0f, -1.0f, 0.0f, 1.0f}, {0.0f, 1.0f, 0.0f, 1.0f}, {0.0f, 0.0f, 1.0f, 0.0f}};
 
@@ -245,7 +230,6 @@ static void R_AddShadowReceivers(ShadowCookie *cookie, int sourceCount, int cast
     }
 }
 
-// Retail 100276d0/499: degenerate caster bounds do not allocate a cookie or view.
 #pragma optimize("p", off)
 GfxViewParms *R_AllocViewParms();
 static void R_AddShadowCookie(const GfxViewParms *viewParms, int sourceCount,
@@ -289,13 +273,12 @@ static void R_AddShadowCookie(const GfxViewParms *viewParms, int sourceCount,
     }
     R_AddShadowReceivers(cookie, sourceCount, entIndex);
 }
-// Name unconfirmed; Retail out-of-line copy 100278d0/19 (color in eax).
+
 void R_ClearShadowCookieTarget(const float *color)
 {
     R_AddCmdClearScreen(7, color, 1.0f, 0);
 }
 
-// Name unconfirmed; Retail out-of-line copy 100278f0/53.
 void R_ClearShadowReceiverTarget()
 {
     if (r_rendererInUse->current.integer != 2 && r_zFeather->current.enabled
@@ -395,7 +378,6 @@ void R_PopulateCandidates(const float *viewOrigin, ShadowCandidate *candidates)
         VectorSubtract(ent->origin, viewOrigin, diff);
         float entityDistance = VectorLength(diff);
         float entityWeight = entityDistance / majorAxisLength;
-        // The original cutoff and replacement branches accept unordered values.
         if (entityWeight >= 100000000.0f)
             continue;
         if (shadowHint == 0x800)
@@ -417,7 +399,6 @@ void R_PopulateCandidates(const float *viewOrigin, ShadowCandidate *candidates)
 }
 
 #pragma optimize("p", off)
-// Retail 10027f40/408: weight cap adapts to requested count and elapsed scene time.
 void R_BuildShadowCookieList(const GfxViewParms *viewParms, const ShadowCandidate *candidates,
     ShadowCookieList *shadows)
 {
@@ -426,7 +407,6 @@ void R_BuildShadowCookieList(const GfxViewParms *viewParms, const ShadowCandidat
     float fullFade = (1.0f - sc_fadeRange->current.value) * shadowCookieGlob.weightCap;
     float fadeScale = 1.0f / (shadowCookieGlob.weightCap * sc_fadeRange->current.value);
     int change = 0;
-    // retail sets change = -1 on the loop exit edge, skipped by the breaks
     for (int i = 0; i != 24 || (change = -1, false); ++i)
     {
         int entIndex = candidates[i].entIndex;
@@ -468,7 +448,6 @@ void R_BuildShadowCookieList(const GfxViewParms *viewParms, const ShadowCandidat
 
 #pragma optimize("p", on)
 
-// Mac name; Retail 100280e0/59: retail keeps this copy, inlined in R_GenerateSceneCommands.
 void R_GenerateShadowCookies(const GfxViewParms *viewParms, ShadowCookieList *shadows)
 {
     ShadowCandidate candidates[24];
@@ -478,10 +457,8 @@ void R_GenerateShadowCookies(const GfxViewParms *viewParms, ShadowCookieList *sh
 }
 
 #pragma optimize("p", off)
-// Retail 10028120/35
 void R_ResetShadowCookies()
 {
-    // Original bug: value and size swapped, so nothing is cleared.
     memset(&shadowCookieGlob, sizeof(shadowCookieGlob), 0);
     shadowCookieGlob.weightCap = 10.0f;
     shadowCookieGlob.lastTime = -1;

@@ -175,37 +175,19 @@ vec3_t bytedirs[] =
 
 static unsigned int holdrand = 0x89abcdef;
 
-// golden-angle rotation used to spread points along a spiral
 #define GOLDEN_SIN -0.67549032f
 #define GOLDEN_COS -0.73736888f
 
-/*
-==============
-randomf
-==============
-*/
 float randomf()
 {
 	return rand() / 2147483648.0f;
 }
 
-/*
-==============
-crandom
-==============
-*/
 float crandom()
 {
 	return randomf() * 2.0f - 1.0f;
 }
 
-/*
-==============
-GaussianRandom
-
-Two independent normally distributed values (polar Box-Muller).
-==============
-*/
 void GaussianRandom( float *f0, float *f1 )
 {
 	float x;
@@ -225,11 +207,6 @@ void GaussianRandom( float *f0, float *f1 )
 	*f1 = y * lenSq;
 }
 
-/*
-==============
-PointInCircleFromUniformDeviates
-==============
-*/
 void PointInCircleFromUniformDeviates( float radiusDeviate, float yawDeviate, float *point )
 {
 	float deviate;
@@ -246,11 +223,6 @@ void PointInCircleFromUniformDeviates( float radiusDeviate, float yawDeviate, fl
 	point[1] = radius * yawSin;
 }
 
-/*
-==============
-PointOnSphereFromUniformDeviates
-==============
-*/
 void PointOnSphereFromUniformDeviates( float heightDeviate, float yawDeviate, float *point )
 {
 	float height;
@@ -268,11 +240,6 @@ void PointOnSphereFromUniformDeviates( float heightDeviate, float yawDeviate, fl
 	point[2] = height;
 }
 
-/*
-==============
-PointOnHemisphereFromUniformDeviates
-==============
-*/
 void PointOnHemisphereFromUniformDeviates( float heightDeviate, float yawDeviate, float *point )
 {
 	float height;
@@ -290,13 +257,6 @@ void PointOnHemisphereFromUniformDeviates( float heightDeviate, float yawDeviate
 	point[2] = height;
 }
 
-/*
-==============
-SpiralPointsInCircle
-
-Evenly spread points in the unit circle; stride is in bytes.
-==============
-*/
 void SpiralPointsInCircle( int count, float *points, int stride )
 {
 	int i;
@@ -324,11 +284,6 @@ void SpiralPointsInCircle( int count, float *points, int stride )
 	}
 }
 
-/*
-==============
-SpiralPointsOnHemisphere
-==============
-*/
 void SpiralPointsOnHemisphere( int count, float *points, int stride )
 {
 	int i;
@@ -359,11 +314,6 @@ void SpiralPointsOnHemisphere( int count, float *points, int stride )
 	}
 }
 
-/*
-==============
-SpiralPointsOnSphere
-==============
-*/
 void SpiralPointsOnSphere( int count, float *points, int stride )
 {
 	int i;
@@ -394,13 +344,6 @@ void SpiralPointsOnSphere( int count, float *points, int stride )
 	}
 }
 
-/*
-==============
-LinearTrack
-
-Moves cur toward tgt at a constant rate.
-==============
-*/
 float LinearTrack( float tgt, float cur, float rate, float deltaTime )
 {
 	float err;
@@ -424,11 +367,6 @@ float LinearTrack( float tgt, float cur, float rate, float deltaTime )
 		return tgt;
 }
 
-/*
-==============
-LinearTrackAngle
-==============
-*/
 float LinearTrackAngle( float tgt, float cur, float rate, float deltaTime )
 {
 	float angle;
@@ -442,13 +380,6 @@ float LinearTrackAngle( float tgt, float cur, float rate, float deltaTime )
 	return AngleNormalize180(angle);
 }
 
-/*
-==============
-DiffTrack
-
-Moves cur toward tgt in proportion to the remaining error.
-==============
-*/
 float DiffTrack( float tgt, float cur, float rate, float deltaTime )
 {
 	float err;
@@ -468,11 +399,6 @@ float DiffTrack( float tgt, float cur, float rate, float deltaTime )
 		return tgt;
 }
 
-/*
-==============
-DiffTrackAngle
-==============
-*/
 float DiffTrackAngle( float tgt, float cur, float rate, float deltaTime )
 {
 	float angle;
@@ -486,13 +412,6 @@ float DiffTrackAngle( float tgt, float cur, float rate, float deltaTime )
 	return AngleNormalize180(angle);
 }
 
-/*
-==============
-GraphGetValueFromFraction
-
-knots are (fraction, value) pairs in increasing fraction order.
-==============
-*/
 float GraphGetValueFromFraction( int knotCount, const float (*knots)[2], float fraction )
 {
 	int i;
@@ -514,11 +433,6 @@ float GraphGetValueFromFraction( int knotCount, const float (*knots)[2], float f
 	return result;
 }
 
-/*
-==============
-Q_log2
-==============
-*/
 int Q_log2( int val )
 {
 	int answer;
@@ -531,11 +445,6 @@ int Q_log2( int val )
 	return answer;
 }
 
-/*
-==============
-Q_acos
-==============
-*/
 float Q_acos( float c )
 {
 	float angle;
@@ -555,11 +464,6 @@ float Q_acos( float c )
 	return angle;
 }
 
-/*
-==============
-ClampChar
-==============
-*/
 int ClampChar( int i )
 {
 	int result;
@@ -574,11 +478,6 @@ int ClampChar( int i )
 	return result;
 }
 
-/*
-==============
-ClampShort
-==============
-*/
 int ClampShort( int i )
 {
 	int result;
@@ -593,11 +492,6 @@ int ClampShort( int i )
 	return result;
 }
 
-/*
-==============
-DirToByte
-==============
-*/
 byte DirToByte( const vec3_t dir )
 {
 	byte i;
@@ -627,11 +521,6 @@ byte DirToByte( const vec3_t dir )
 	return best;
 }
 
-/*
-==============
-ByteToDir
-==============
-*/
 void ByteToDir( const int b, vec3_t dir )
 {
 	if ( b < 0 || b > 161 )
@@ -644,11 +533,6 @@ void ByteToDir( const int b, vec3_t dir )
 	}
 }
 
-/*
-==============
-VecNCompareCustomEpsilon
-==============
-*/
 int VecNCompareCustomEpsilon( const float *v0, const float *v1, float epsilon, int coordCount )
 {
 	int i;
@@ -662,11 +546,6 @@ int VecNCompareCustomEpsilon( const float *v0, const float *v1, float epsilon, i
 	return 1;
 }
 
-/*
-==============
-Vec3Distance
-==============
-*/
 float Vec3Distance( const vec3_t v1, const vec3_t v2 )
 {
 	vec3_t dir;
@@ -675,11 +554,6 @@ float Vec3Distance( const vec3_t v1, const vec3_t v2 )
 	return VectorLength(dir);
 }
 
-/*
-==============
-Vec3DistanceSq
-==============
-*/
 float Vec3DistanceSq( const vec3_t v1, const vec3_t v2 )
 {
 	vec3_t dir;
@@ -688,13 +562,6 @@ float Vec3DistanceSq( const vec3_t v1, const vec3_t v2 )
 	return dir[0] * dir[0] + dir[1] * dir[1] + dir[2] * dir[2];
 }
 
-/*
-==============
-DistSqToSegment
-
-Squared distance from p to the segment start + dir * [0, length]; dir is unit length.
-==============
-*/
 float DistSqToSegment( const vec3_t p, const vec3_t start, const vec3_t dir, float length )
 {
 	vec3_t diff;
@@ -710,11 +577,6 @@ float DistSqToSegment( const vec3_t p, const vec3_t start, const vec3_t dir, flo
 	return distSq;
 }
 
-/*
-==============
-Vec2Distance
-==============
-*/
 float Vec2Distance( const vec2_t v1, const vec2_t v2 )
 {
 	vec2_t dir;
@@ -723,11 +585,6 @@ float Vec2Distance( const vec2_t v1, const vec2_t v2 )
 	return Vec2Length(dir);
 }
 
-/*
-==============
-Vec2DistanceSq
-==============
-*/
 float Vec2DistanceSq( const vec2_t v1, const vec2_t v2 )
 {
 	vec2_t dir;
@@ -736,11 +593,6 @@ float Vec2DistanceSq( const vec2_t v1, const vec2_t v2 )
 	return dir[0] * dir[0] + dir[1] * dir[1];
 }
 
-/*
-==============
-Vec3Cross
-==============
-*/
 void Vec3Cross( const vec3_t v0, const vec3_t v1, vec3_t cross )
 {
 	cross[0] = v0[1] * v1[2] - v0[2] * v1[1];
@@ -748,11 +600,6 @@ void Vec3Cross( const vec3_t v0, const vec3_t v1, vec3_t cross )
 	cross[2] = v0[0] * v1[1] - v0[1] * v1[0];
 }
 
-/*
-==============
-VecLargestAxis
-==============
-*/
 int VecLargestAxis( const vec3_t v )
 {
 	vec3_t sq;
@@ -767,13 +614,6 @@ int VecLargestAxis( const vec3_t v )
 	return i;
 }
 
-/*
-==============
-PickProjectionAxes
-
-Picks the two axes of the plane most facing normal, wound to keep its facing.
-==============
-*/
 void PickProjectionAxes( const vec3_t normal, int *i, int *j )
 {
 	vec3_t sq;
@@ -821,11 +661,6 @@ void PickProjectionAxes( const vec3_t normal, int *i, int *j )
 	}
 }
 
-/*
-==============
-Vec3Normalize
-==============
-*/
 vec_t Vec3Normalize( vec3_t v )
 {
 	float length, ilength;
@@ -844,11 +679,6 @@ vec_t Vec3Normalize( vec3_t v )
 	return length;
 }
 
-/*
-==============
-Vec2Normalize
-==============
-*/
 vec_t Vec2Normalize( vec3_t v )
 {
 	float length, ilength;
@@ -866,11 +696,6 @@ vec_t Vec2Normalize( vec3_t v )
 	return length;
 }
 
-/*
-==============
-Vec4Normalize
-==============
-*/
 vec_t Vec4Normalize( vec4_t v )
 {
 	float length, ilength;
@@ -890,11 +715,6 @@ vec_t Vec4Normalize( vec4_t v )
 	return length;
 }
 
-/*
-==============
-Vec3NormalizeTo
-==============
-*/
 vec_t Vec3NormalizeTo( const vec3_t v, vec3_t out )
 {
 	float length;
@@ -918,11 +738,6 @@ vec_t Vec3NormalizeTo( const vec3_t v, vec3_t out )
 	return length;
 }
 
-/*
-==============
-Vec2NormalizeTo
-==============
-*/
 vec_t Vec2NormalizeTo( const vec2_t v, vec2_t out )
 {
 	float length;
@@ -945,13 +760,6 @@ vec_t Vec2NormalizeTo( const vec2_t v, vec2_t out )
 	return length;
 }
 
-/*
-==============
-Vec3PackUnitVec
-
-Packs a unit vector into three signed 10-bit fields.
-==============
-*/
 int Vec3PackUnitVec( const vec3_t v )
 {
 	int x;
@@ -965,11 +773,6 @@ int Vec3PackUnitVec( const vec3_t v )
 	return x | (y << 10) | (z << 20);
 }
 
-/*
-==============
-Vec3UnpackUnitVec
-==============
-*/
 void Vec3UnpackUnitVec( int packed, vec3_t v )
 {
 	int x;
@@ -985,11 +788,6 @@ void Vec3UnpackUnitVec( int packed, vec3_t v )
 	v[2] = z * (1.0f / 511.0f);
 }
 
-/*
-==============
-Vec3MaxComponent
-==============
-*/
 float Vec3MaxComponent( const vec3_t v )
 {
 	float m;
@@ -998,11 +796,6 @@ float Vec3MaxComponent( const vec3_t v )
 	return m >= v[2] ? m : v[2];
 }
 
-/*
-==============
-MatrixTransformVectorRows
-==============
-*/
 void MatrixTransformVectorRows( const vec3_t in, const vec3_t mat[3], vec3_t out )
 {
 	out[0] = in[0] * mat[0][0] + in[1] * mat[0][1] + in[2] * mat[0][2];
@@ -1010,11 +803,6 @@ void MatrixTransformVectorRows( const vec3_t in, const vec3_t mat[3], vec3_t out
 	out[2] = in[0] * mat[2][0] + in[1] * mat[2][1] + in[2] * mat[2][2];
 }
 
-/*
-==============
-MatrixTransformVectorCols
-==============
-*/
 void MatrixTransformVectorCols( const vec3_t in, const vec3_t mat[3], vec3_t out )
 {
 	out[0] = in[0] * mat[0][0] + in[1] * mat[1][0] + in[2] * mat[2][0];
@@ -1022,11 +810,6 @@ void MatrixTransformVectorCols( const vec3_t in, const vec3_t mat[3], vec3_t out
 	out[2] = in[0] * mat[0][2] + in[1] * mat[1][2] + in[2] * mat[2][2];
 }
 
-/*
-==============
-RotatePointAroundVector
-==============
-*/
 void RotatePointAroundVector( vec3_t dst, const vec3_t dir, const vec3_t point, float degrees )
 {
 	float m[3][3];
@@ -1083,13 +866,6 @@ void RotatePointAroundVector( vec3_t dst, const vec3_t dir, const vec3_t point, 
 	}
 }
 
-/*
-==============
-AxisFromForwardYaw
-
-Builds an axis around axis[0], rolled by yaw degrees.
-==============
-*/
 void AxisFromForwardYaw( vec3_t axis[3], float yaw )
 {
 	vec3_t dir;
@@ -1105,11 +881,6 @@ void AxisFromForwardYaw( vec3_t axis[3], float yaw )
 	Vec3Cross(axis[0], axis[1], axis[2]);
 }
 
-/*
-==============
-MakeNormalVectors
-==============
-*/
 void MakeNormalVectors( const vec3_t forward, vec3_t right, vec3_t up )
 {
 	float d;
@@ -1125,11 +896,6 @@ void MakeNormalVectors( const vec3_t forward, vec3_t right, vec3_t up )
 	Vec3Cross(right, forward, up);
 }
 
-/*
-==============
-vectoyaw
-==============
-*/
 float vectoyaw( const vec3_t vec )
 {
 	float yaw;
@@ -1151,11 +917,6 @@ float vectoyaw( const vec3_t vec )
 	return yaw;
 }
 
-/*
-==============
-vectosignedyaw
-==============
-*/
 vec_t vectosignedyaw( vec3_t vec )
 {
 	float yaw;
@@ -1172,11 +933,6 @@ vec_t vectosignedyaw( vec3_t vec )
 	return yaw;
 }
 
-/*
-==============
-vectopitch
-==============
-*/
 float vectopitch( const vec3_t vec )
 {
 	float forward;
@@ -1207,11 +963,6 @@ float vectopitch( const vec3_t vec )
 	return pitch;
 }
 
-/*
-==============
-vectosignedpitch
-==============
-*/
 float vectosignedpitch( const vec3_t vec )
 {
 	float forward;
@@ -1237,11 +988,6 @@ float vectosignedpitch( const vec3_t vec )
 	return pitch;
 }
 
-/*
-==============
-vectoangles
-==============
-*/
 void vectoangles( const vec3_t value1, vec3_t angles )
 {
 	float forward;
@@ -1279,11 +1025,6 @@ void vectoangles( const vec3_t value1, vec3_t angles )
 	angles[ROLL] = 0;
 }
 
-/*
-==============
-vectoanglessigned
-==============
-*/
 void vectoanglessigned( const vec3_t value1, vec3_t angles )
 {
 	float forward;
@@ -1313,11 +1054,6 @@ void vectoanglessigned( const vec3_t value1, vec3_t angles )
 	angles[ROLL] = 0;
 }
 
-/*
-==============
-AngleVectors
-==============
-*/
 void AngleVectors( const vec3_t angles, vec3_t forward, vec3_t right, vec3_t up )
 {
 	float angle;
@@ -1357,11 +1093,6 @@ void AngleVectors( const vec3_t angles, vec3_t forward, vec3_t right, vec3_t up 
 	}
 }
 
-/*
-==============
-YawVectors
-==============
-*/
 void YawVectors( const float yaw, vec3_t forward, vec3_t right )
 {
 	float angle;
@@ -1386,11 +1117,6 @@ void YawVectors( const float yaw, vec3_t forward, vec3_t right )
 	}
 }
 
-/*
-==============
-PerpendicularVector
-==============
-*/
 void PerpendicularVector( const vec3_t src, vec3_t dst )
 {
 	int best;
@@ -1414,11 +1140,6 @@ void PerpendicularVector( const vec3_t src, vec3_t dst )
 	Vec3Normalize(dst);
 }
 
-/*
-==============
-PlaneNormalFromPoints
-==============
-*/
 void PlaneNormalFromPoints( const vec3_t p0, const vec3_t p1, const vec3_t p2, vec3_t normal )
 {
 	vec3_t d1;
@@ -1432,11 +1153,6 @@ void PlaneNormalFromPoints( const vec3_t p0, const vec3_t p1, const vec3_t p2, v
 	Vec3Normalize(normal);
 }
 
-/*
-==============
-ProjectPointOntoLine
-==============
-*/
 void ProjectPointOntoLine( const vec3_t point, const vec3_t start, const vec3_t end, vec3_t out )
 {
 	vec3_t dir;
@@ -1459,11 +1175,6 @@ void ProjectPointOntoLine( const vec3_t point, const vec3_t start, const vec3_t 
 	}
 }
 
-/*
-==============
-PointToLineDistSq
-==============
-*/
 float PointToLineDistSq( const vec3_t point, const vec3_t start, const vec3_t end )
 {
 	vec3_t dir;
@@ -1481,11 +1192,6 @@ float PointToLineDistSq( const vec3_t point, const vec3_t start, const vec3_t en
 	return DotProduct(perp, perp);
 }
 
-/*
-==============
-PointToBoxDistSq
-==============
-*/
 float PointToBoxDistSq( const vec3_t point, const vec3_t mins, const vec3_t maxs )
 {
 	int i;
@@ -1516,11 +1222,6 @@ float PointToBoxDistSq( const vec3_t point, const vec3_t mins, const vec3_t maxs
 	return distSq;
 }
 
-/*
-==============
-AxisClear
-==============
-*/
 void AxisClear( vec3_t axis[3] )
 {
 	memset(axis, 0, 36);
@@ -1538,21 +1239,11 @@ const float identityMatrix44[4][4] =
 	{ 0, 0, 0, 1 }
 };
 
-/*
-==============
-MatrixIdentity44
-==============
-*/
 void MatrixIdentity44( float out[4][4] )
 {
 	memcpy(out, identityMatrix44, 64);
 }
 
-/*
-==============
-MatrixSet44
-==============
-*/
 void MatrixSet44( float out[4][4], const vec3_t origin, const vec3_t axis[3], float scale )
 {
 	out[0][0] = axis[0][0] * scale;
@@ -1591,13 +1282,6 @@ void MatrixMultiply( const float in1[3][3], const float in2[3][3], float out[3][
 	out[2][2] = in1[2][0] * in2[0][2] + in1[2][1] * in2[1][2] + in1[2][2] * in2[2][2];
 }
 
-/*
-==============
-MatrixMultiplyInPlace
-
-inout = in1 * inout
-==============
-*/
 void MatrixMultiplyInPlace( const float in1[3][3], float inout[3][3] )
 {
 	float temp[2][3];
@@ -1616,11 +1300,6 @@ void MatrixMultiplyInPlace( const float in1[3][3], float inout[3][3] )
 	VectorCopy(temp[1], inout[1]);
 }
 
-/*
-==============
-MatrixMultiply34
-==============
-*/
 void MatrixMultiply34( const float in1[3][4], const float in2[3][4], float out[3][4] )
 {
 	out[0][0] = in1[0][0] * in2[0][0] + in1[0][1] * in2[1][0] + in1[0][2] * in2[2][0];
@@ -1637,11 +1316,6 @@ void MatrixMultiply34( const float in1[3][4], const float in2[3][4], float out[3
 	out[2][3] = in1[2][0] * in2[0][3] + in1[2][1] * in2[1][3] + in1[2][2] * in2[2][3] + in1[2][3];
 }
 
-/*
-==============
-MatrixMultiply43
-==============
-*/
 void MatrixMultiply43( const float in1[4][3], const float in2[4][3], float out[4][3] )
 {
 	out[0][0] = ((in1[0][0] * in2[0][0]) + (in1[0][1] * in2[1][0])) + (in1[0][2] * in2[2][0]);
@@ -1658,11 +1332,6 @@ void MatrixMultiply43( const float in1[4][3], const float in2[4][3], float out[4
 	out[3][2] = (((in1[3][0] * in2[0][2]) + (in1[3][1] * in2[1][2])) + (in1[3][2] * in2[2][2])) + in2[3][2];
 }
 
-/*
-==============
-MatrixMultiply44
-==============
-*/
 void MatrixMultiply44( const float in1[4][4], const float in2[4][4], float out[4][4] )
 {
 	out[0][0] = in1[0][0] * in2[0][0] + in1[0][1] * in2[1][0] + in1[0][2] * in2[2][0] + in1[0][3] * in2[3][0];
@@ -1683,11 +1352,6 @@ void MatrixMultiply44( const float in1[4][4], const float in2[4][4], float out[4
 	out[3][3] = in1[3][0] * in2[0][3] + in1[3][1] * in2[1][3] + in1[3][2] * in2[2][3] + in1[3][3] * in2[3][3];
 }
 
-/*
-==============
-MatrixTranspose
-==============
-*/
 void MatrixTranspose( const float in[3][3], float out[3][3] )
 {
 	out[0][0] = in[0][0];
@@ -1701,11 +1365,6 @@ void MatrixTranspose( const float in[3][3], float out[3][3] )
 	out[2][2] = in[2][2];
 }
 
-/*
-==============
-MatrixTranspose44
-==============
-*/
 void MatrixTranspose44( const float in[4][4], float out[4][4] )
 {
 	out[0][0] = in[0][0];
@@ -1726,11 +1385,6 @@ void MatrixTranspose44( const float in[4][4], float out[4][4] )
 	out[3][3] = in[3][3];
 }
 
-/*
-==============
-MatrixInverse
-==============
-*/
 void MatrixInverse( const float in1[3][3], float out[3][3] )
 {
 	float determinant;
@@ -1750,11 +1404,6 @@ void MatrixInverse( const float in1[3][3], float out[3][3] )
 	out[2][2] = (in1[1][1] * in1[0][0] - in1[1][0] * in1[0][1]) * determinant;
 }
 
-/*
-==============
-MatrixInverseOrthogonal43
-==============
-*/
 void MatrixInverseOrthogonal43( const float in[4][3], float out[4][3] )
 {
 	vec3_t origin;
@@ -1764,11 +1413,6 @@ void MatrixInverseOrthogonal43( const float in[4][3], float out[4][3] )
 	MatrixTransformVector(origin, out, out[3]);
 }
 
-/*
-==============
-MatrixInverse44
-==============
-*/
 void MatrixInverse44( const float *mat, float *dst )
 {
 	float tmp[12];
@@ -1776,7 +1420,6 @@ void MatrixInverse44( const float *mat, float *dst )
 	float det;
 	int i;
 
-	// transpose matrix
 	for ( i = 0; i < 4; i++ )
 	{
 		src[i] = mat[i * 4];
@@ -1785,7 +1428,6 @@ void MatrixInverse44( const float *mat, float *dst )
 		src[i + 12] = mat[i * 4 + 3];
 	}
 
-	// pairs for first 8 elements (cofactors)
 	tmp[0] = src[10] * src[15];
 	tmp[1] = src[11] * src[14];
 	tmp[2] = src[9] * src[15];
@@ -1799,7 +1441,6 @@ void MatrixInverse44( const float *mat, float *dst )
 	tmp[10] = src[8] * src[13];
 	tmp[11] = src[9] * src[12];
 
-	// first 8 elements (cofactors)
 	dst[0] = tmp[0] * src[5] + tmp[3] * src[6] + tmp[4] * src[7];
 	dst[0] -= tmp[1] * src[5] + tmp[2] * src[6] + tmp[5] * src[7];
 	dst[1] = tmp[1] * src[4] + tmp[6] * src[6] + tmp[9] * src[7];
@@ -1817,7 +1458,6 @@ void MatrixInverse44( const float *mat, float *dst )
 	dst[7] = tmp[4] * src[0] + tmp[9] * src[1] + tmp[10] * src[2];
 	dst[7] -= tmp[5] * src[0] + tmp[8] * src[1] + tmp[11] * src[2];
 
-	// pairs for second 8 elements (cofactors)
 	tmp[0] = src[2] * src[7];
 	tmp[1] = src[3] * src[6];
 	tmp[2] = src[1] * src[7];
@@ -1831,7 +1471,6 @@ void MatrixInverse44( const float *mat, float *dst )
 	tmp[10] = src[0] * src[5];
 	tmp[11] = src[1] * src[4];
 
-	// second 8 elements (cofactors)
 	dst[8] = tmp[0] * src[13] + tmp[3] * src[14] + tmp[4] * src[15];
 	dst[8] -= tmp[1] * src[13] + tmp[2] * src[14] + tmp[5] * src[15];
 	dst[9] = tmp[1] * src[12] + tmp[6] * src[14] + tmp[9] * src[15];
@@ -1849,10 +1488,8 @@ void MatrixInverse44( const float *mat, float *dst )
 	dst[15] = tmp[10] * src[10] + tmp[4] * src[8] + tmp[9] * src[9];
 	dst[15] -= tmp[8] * src[9] + tmp[11] * src[10] + tmp[5] * src[8];
 
-	// determinant
 	det = src[0] * dst[0] + src[1] * dst[1] + src[2] * dst[2] + src[3] * dst[3];
 
-	// matrix inverse
 	det = 1 / det;
 
 	for ( i = 0; i < 16; i++ )
@@ -1861,11 +1498,6 @@ void MatrixInverse44( const float *mat, float *dst )
 	}
 }
 
-/*
-==============
-MatrixTransformVector
-==============
-*/
 void MatrixTransformVector( const vec3_t in1, const vec3_t in2[3], vec3_t out )
 {
 	out[0] = in1[0] * in2[0][0] + in1[1] * in2[1][0] + in1[2] * in2[2][0];
@@ -1873,11 +1505,6 @@ void MatrixTransformVector( const vec3_t in1, const vec3_t in2[3], vec3_t out )
 	out[2] = in1[0] * in2[0][2] + in1[1] * in2[1][2] + in1[2] * in2[2][2];
 }
 
-/*
-==============
-MatrixTransformVector44
-==============
-*/
 void MatrixTransformVector44( const vec4_t in, const float mat[4][4], vec4_t out )
 {
 	out[0] = in[0] * mat[0][0] + in[1] * mat[1][0] + in[2] * mat[2][0] + in[3] * mat[3][0];
@@ -1886,11 +1513,6 @@ void MatrixTransformVector44( const vec4_t in, const float mat[4][4], vec4_t out
 	out[3] = in[0] * mat[0][3] + in[1] * mat[1][3] + in[2] * mat[2][3] + in[3] * mat[3][3];
 }
 
-/*
-==============
-MatrixTransposeTransformVector
-==============
-*/
 void MatrixTransposeTransformVector( const vec3_t in1, const vec3_t in2[3], vec3_t out )
 {
 	out[0] = in1[0] * in2[0][0] + in1[1] * in2[0][1] + in1[2] * in2[0][2];
@@ -1898,11 +1520,6 @@ void MatrixTransposeTransformVector( const vec3_t in1, const vec3_t in2[3], vec3
 	out[2] = in1[0] * in2[2][0] + in1[1] * in2[2][1] + in1[2] * in2[2][2];
 }
 
-/*
-==============
-MatrixTransformVector43
-==============
-*/
 void MatrixTransformVector43( const vec3_t in1, const float in2[4][3], vec3_t out )
 {
 	out[0] = in1[0] * in2[0][0] + in1[1] * in2[1][0] + in1[2] * in2[2][0] + in2[3][0];
@@ -1910,11 +1527,6 @@ void MatrixTransformVector43( const vec3_t in1, const float in2[4][3], vec3_t ou
 	out[2] = in1[0] * in2[0][2] + in1[1] * in2[1][2] + in1[2] * in2[2][2] + in2[3][2];
 }
 
-/*
-==============
-MatrixTransposeTransformVector43
-==============
-*/
 void MatrixTransposeTransformVector43( const vec3_t in1, const float in2[4][3], vec3_t out )
 {
 	vec3_t temp;
@@ -1926,11 +1538,6 @@ void MatrixTransposeTransformVector43( const vec3_t in1, const float in2[4][3], 
 	out[2] = in2[2][0] * temp[0] + in2[2][1] * temp[1] + in2[2][2] * temp[2];
 }
 
-/*
-==============
-MatrixTransformVector43Equals
-==============
-*/
 void MatrixTransformVector43Equals( vec3_t inout, const float in2[4][3] )
 {
 	float temp[2];
@@ -1942,11 +1549,6 @@ void MatrixTransformVector43Equals( vec3_t inout, const float in2[4][3] )
 	inout[1] = temp[1];
 }
 
-/*
-==============
-RotateVec2
-==============
-*/
 void RotateVec2( vec2_t v, float degrees )
 {
 	float c;
@@ -1959,11 +1561,6 @@ void RotateVec2( vec2_t v, float degrees )
 	v[0] = x;
 }
 
-/*
-==============
-QuatMultiply
-==============
-*/
 void QuatMultiply( const float *in1, const float *in2, float *out )
 {
 	out[0] = in1[0] * in2[3] + in1[3] * in2[0] + in1[2] * in2[1] - in1[1] * in2[2];
@@ -1972,11 +1569,6 @@ void QuatMultiply( const float *in1, const float *in2, float *out )
 	out[3] = in1[3] * in2[3] - in1[0] * in2[0] - in1[1] * in2[1] - in1[2] * in2[2];
 }
 
-/*
-==============
-QuatInverse
-==============
-*/
 void QuatInverse( const vec4_t in, vec4_t out )
 {
 	out[0] = -in[0];
@@ -1985,11 +1577,6 @@ void QuatInverse( const vec4_t in, vec4_t out )
 	out[3] = in[3];
 }
 
-/*
-==============
-QuatToAxis
-==============
-*/
 void QuatToAxis( const vec4_t quat, vec3_t axis[3] )
 {
 	float xx;
@@ -2036,13 +1623,6 @@ void QuatToAxis( const vec4_t quat, vec3_t axis[3] )
 	axis[2][2] = 1.0f - (xx + yy);
 }
 
-/*
-==============
-QuatAxisLengthSq
-
-Fraction of a quaternion's squared length held by its axis part.
-==============
-*/
 float QuatAxisLengthSq( const vec4_t q )
 {
 	float x;
@@ -2067,11 +1647,6 @@ float QuatAxisLengthSq( const vec4_t q )
 	return 0;
 }
 
-/*
-==============
-SinSquaredDeg
-==============
-*/
 float SinSquaredDeg( float angle )
 {
 	double s;
@@ -2082,11 +1657,6 @@ float SinSquaredDeg( float angle )
 	return r;
 }
 
-/*
-==============
-QuatDiffAxisLengthSq
-==============
-*/
 float QuatDiffAxisLengthSq( const vec4_t a, const vec4_t b )
 {
 	vec4_t inv;
@@ -2097,11 +1667,6 @@ float QuatDiffAxisLengthSq( const vec4_t a, const vec4_t b )
 	return QuatAxisLengthSq(diff);
 }
 
-/*
-==============
-RotationToYaw
-==============
-*/
 float RotationToYaw( const vec2_t rot )
 {
 	float zz;
@@ -2114,11 +1679,6 @@ float RotationToYaw( const vec2_t rot )
 	return (float)(atan2(rot[0] * rot[1] * r, 1.0 - zz * r) * DEGINRAD);
 }
 
-/*
-==============
-QuatFromPitch
-==============
-*/
 void QuatFromPitch( float angle, vec4_t quat )
 {
 	angle *= 0.008726646259971648;
@@ -2127,11 +1687,6 @@ void QuatFromPitch( float angle, vec4_t quat )
 	FastSinCos(angle, &quat[1], &quat[3]);
 }
 
-/*
-==============
-QuatFromYaw
-==============
-*/
 void QuatFromYaw( float angle, vec4_t quat )
 {
 	angle *= 0.008726646259971648;
@@ -2140,11 +1695,6 @@ void QuatFromYaw( float angle, vec4_t quat )
 	FastSinCos(angle, &quat[2], &quat[3]);
 }
 
-/*
-==============
-QuatFromRoll
-==============
-*/
 void QuatFromRoll( float angle, vec4_t quat )
 {
 	angle *= 0.008726646259971648;
@@ -2153,11 +1703,6 @@ void QuatFromRoll( float angle, vec4_t quat )
 	FastSinCos(angle, &quat[0], &quat[3]);
 }
 
-/*
-==============
-QuatFromAxisAngle
-==============
-*/
 void QuatFromAxisAngle( float angle, const vec3_t axis, vec4_t quat )
 {
 	float s;
@@ -2167,11 +1712,6 @@ void QuatFromAxisAngle( float angle, const vec3_t axis, vec4_t quat )
 	VectorScale(axis, s, quat);
 }
 
-/*
-==============
-MatrixRotationX
-==============
-*/
 void MatrixRotationX( vec3_t m[3], float angle )
 {
 	float c;
@@ -2189,11 +1729,6 @@ void MatrixRotationX( vec3_t m[3], float angle )
 	m[2][2] = c;
 }
 
-/*
-==============
-MatrixRotationY
-==============
-*/
 void MatrixRotationY( vec3_t m[3], float angle )
 {
 	float c;
@@ -2211,11 +1746,6 @@ void MatrixRotationY( vec3_t m[3], float angle )
 	m[2][2] = c;
 }
 
-/*
-==============
-MatrixRotationZ
-==============
-*/
 void MatrixRotationZ( vec3_t m[3], float angle )
 {
 	float c;
@@ -2233,11 +1763,6 @@ void MatrixRotationZ( vec3_t m[3], float angle )
 	m[2][2] = 1.0f;
 }
 
-/*
-==============
-InfinitePerspectiveMatrix
-==============
-*/
 void InfinitePerspectiveMatrix( float mtx[4][4], float fovX, float fovY, float zNear )
 {
 	float k;
@@ -2251,11 +1776,6 @@ void InfinitePerspectiveMatrix( float mtx[4][4], float fovX, float fovY, float z
 	mtx[3][2] = -zNear * k;
 }
 
-/*
-==============
-OrthographicMatrix
-==============
-*/
 void OrthographicMatrix( float mtx[4][4], float width, float height, float depth )
 {
 	memset(mtx, 0, 64);
@@ -2266,11 +1786,6 @@ void OrthographicMatrix( float mtx[4][4], float width, float height, float depth
 	mtx[3][3] = 1.0f;
 }
 
-/*
-==============
-MatrixForViewer
-==============
-*/
 void MatrixForViewer( float mtx[4][4], const vec3_t origin, const vec3_t axis[3] )
 {
 	mtx[0][0] = -axis[1][0];
@@ -2291,11 +1806,6 @@ void MatrixForViewer( float mtx[4][4], const vec3_t origin, const vec3_t axis[3]
 	mtx[3][3] = 1.0f;
 }
 
-/*
-==============
-ColorBytesFromRGB
-==============
-*/
 unsigned int ColorBytesFromRGB( float r, float g, float b )
 {
 	unsigned char c[4];
@@ -2308,11 +1818,6 @@ unsigned int ColorBytesFromRGB( float r, float g, float b )
 	return *(unsigned int *)c;
 }
 
-/*
-==============
-ColorBytesFromRGBA
-==============
-*/
 unsigned int ColorBytesFromRGBA( float r, float g, float b, float a )
 {
 	unsigned char c[4];
@@ -2325,11 +1830,6 @@ unsigned int ColorBytesFromRGBA( float r, float g, float b, float a )
 	return *(unsigned int *)c;
 }
 
-/*
-==============
-Vec3NormalizeByMax
-==============
-*/
 float Vec3NormalizeByMax( const vec3_t v, vec3_t out )
 {
 	float max;
@@ -2360,23 +1860,11 @@ float Vec3NormalizeByMax( const vec3_t v, vec3_t out )
 	return max;
 }
 
-/*
-==============
-AngleMod
-==============
-*/
 float AngleMod( float a )
 {
 	return ( ( 360.0f / 65536 ) * ( (int)( a * ( 65536 / 360.0f ) ) & 65535 ) );
 }
 
-/*
-==============
-LerpAngle
-
-Lerps from -> to along the shorter arc.
-==============
-*/
 float LerpAngle( float from, float to, float frac )
 {
 	float result;
@@ -2394,11 +1882,6 @@ float LerpAngle( float from, float to, float frac )
 	return result;
 }
 
-/*
-==============
-AngleSubtract
-==============
-*/
 float AngleSubtract( float a1, float a2 )
 {
 	float a = a1 - a2;
@@ -2416,11 +1899,6 @@ float AngleSubtract( float a1, float a2 )
 	return a;
 }
 
-/*
-==============
-AnglesSubtract
-==============
-*/
 void AnglesSubtract( const vec3_t v1, const vec3_t v2, vec3_t v3 )
 {
 	v3[0] = AngleSubtract(v1[0], v2[0]);
@@ -2428,21 +1906,11 @@ void AnglesSubtract( const vec3_t v1, const vec3_t v2, vec3_t v3 )
 	v3[2] = AngleSubtract(v1[2], v2[2]);
 }
 
-/*
-==============
-AngleNormalize360
-==============
-*/
 float AngleNormalize360( float angle )
 {
 	return ( 360.0f / 65536 ) * ( (int)( angle * ( 65536 / 360.0f ) ) & 65535 );
 }
 
-/*
-==============
-AngleNormalize180
-==============
-*/
 float AngleNormalize180( float angle )
 {
 	float normalized;
@@ -2455,11 +1923,6 @@ float AngleNormalize180( float angle )
 	return normalized;
 }
 
-/*
-==============
-AngleNormalize360Accurate
-==============
-*/
 float AngleNormalize360Accurate( float angle )
 {
 	if ( angle < 0.0f )
@@ -2481,11 +1944,6 @@ float AngleNormalize360Accurate( float angle )
 	return angle;
 }
 
-/*
-==============
-AngleNormalize180Accurate
-==============
-*/
 float AngleNormalize180Accurate( float angle )
 {
 	if ( angle <= -180.0f )
@@ -2507,11 +1965,6 @@ float AngleNormalize180Accurate( float angle )
 	return angle;
 }
 
-/*
-==============
-AngleDelta
-==============
-*/
 float AngleDelta( float angle1, float angle2 )
 {
 	return AngleNormalize180( angle1 - angle2 );
@@ -2538,11 +1991,6 @@ float RadiusFromBounds( const vec3_t mins, const vec3_t maxs )
 	return VectorLength( corner );
 }
 
-/*
-==============
-RadiusFromBounds2D
-==============
-*/
 float RadiusFromBounds2D( const vec2_t mins, const vec2_t maxs )
 {
 	int i;
@@ -2559,13 +2007,6 @@ float RadiusFromBounds2D( const vec2_t mins, const vec2_t maxs )
 	return Vec2Length( corner );
 }
 
-/*
-==============
-ExpandBoundsByDelta
-
-Grows the bounds along a signed delta.
-==============
-*/
 void ExpandBoundsByDelta( vec3_t mins, vec3_t maxs, const vec3_t delta )
 {
 	if ( delta[0] > 0 )
@@ -2584,11 +2025,6 @@ void ExpandBoundsByDelta( vec3_t mins, vec3_t maxs, const vec3_t delta )
 		mins[2] += delta[2];
 }
 
-/*
-==============
-ExpandBoundsToWidth
-==============
-*/
 void ExpandBoundsToWidth( vec3_t mins, vec3_t maxs )
 {
 	vec3_t size;
@@ -2606,11 +2042,6 @@ void ExpandBoundsToWidth( vec3_t mins, vec3_t maxs )
 	}
 }
 
-/*
-==============
-ShrinkBoundsToHeight
-==============
-*/
 void ShrinkBoundsToHeight( vec3_t mins, vec3_t maxs )
 {
 	vec3_t d;
@@ -2633,33 +2064,18 @@ void ShrinkBoundsToHeight( vec3_t mins, vec3_t maxs )
 	}
 }
 
-/*
-==============
-ClearBounds
-==============
-*/
 void ClearBounds( vec3_t mins, vec3_t maxs )
 {
 	VectorSet(mins, 131072, 131072, 131072);
 	VectorSet(maxs, -131072, -131072, -131072);
 }
 
-/*
-==============
-ClearBounds2D
-==============
-*/
 void ClearBounds2D( vec2_t mins, vec2_t maxs )
 {
 	Vector2Set(mins, 131072.0f, 131072.0f);
 	Vector2Set(maxs, -131072.0f, -131072.0f);
 }
 
-/*
-==============
-AddPointToBounds
-==============
-*/
 void AddPointToBounds( const vec3_t v, vec3_t mins, vec3_t maxs )
 {
 	if ( v[0] < mins[0] )
@@ -2676,11 +2092,6 @@ void AddPointToBounds( const vec3_t v, vec3_t mins, vec3_t maxs )
 		maxs[2] = v[2];
 }
 
-/*
-==============
-AddPointToBounds2D
-==============
-*/
 void AddPointToBounds2D( const vec2_t v, vec2_t mins, vec2_t maxs )
 {
 	if ( v[0] < mins[0] )
@@ -2704,11 +2115,6 @@ void AddPointToBounds2D( const vec2_t v, vec2_t mins, vec2_t maxs )
 	}
 }
 
-/*
-==============
-PointInBounds
-==============
-*/
 int PointInBounds( const vec3_t v, const vec3_t mins, const vec3_t maxs )
 {
 	if ( v[0] < mins[0] || v[0] > maxs[0] )
@@ -2729,11 +2135,6 @@ int PointInBounds( const vec3_t v, const vec3_t mins, const vec3_t maxs )
 	return 1;
 }
 
-/*
-==============
-PointInBounds2D
-==============
-*/
 int PointInBounds2D( const vec2_t v, const vec2_t mins, const vec2_t maxs )
 {
 	if ( v[0] < mins[0] || v[0] > maxs[0] )
@@ -2749,11 +2150,6 @@ int PointInBounds2D( const vec2_t v, const vec2_t mins, const vec2_t maxs )
 	return 1;
 }
 
-/*
-==============
-BoundsOverlap
-==============
-*/
 int BoundsOverlap( const vec3_t mins1, const vec3_t maxs1, const vec3_t mins2, const vec3_t maxs2 )
 {
 	if ( mins1[0] > maxs2[0] || mins2[0] > maxs1[0] )
@@ -2774,11 +2170,6 @@ int BoundsOverlap( const vec3_t mins1, const vec3_t maxs1, const vec3_t mins2, c
 	return 1;
 }
 
-/*
-==============
-BoundsOverlap2D
-==============
-*/
 int BoundsOverlap2D( const vec2_t mins1, const vec2_t maxs1, const vec2_t mins2, const vec2_t maxs2 )
 {
 	if ( mins1[0] > maxs2[0] || mins2[0] > maxs1[0] )
@@ -2794,11 +2185,6 @@ int BoundsOverlap2D( const vec2_t mins1, const vec2_t maxs1, const vec2_t mins2,
 	return 1;
 }
 
-/*
-==============
-BoundsOverlapEpsilon
-==============
-*/
 int BoundsOverlapEpsilon( const vec3_t mins1, const vec3_t maxs1, const vec3_t mins2, const vec3_t maxs2, float epsilon )
 {
 	if ( mins1[0] > maxs2[0] + epsilon || mins2[0] > maxs1[0] + epsilon )
@@ -2819,11 +2205,6 @@ int BoundsOverlapEpsilon( const vec3_t mins1, const vec3_t maxs1, const vec3_t m
 	return 1;
 }
 
-/*
-==============
-BoundsOverlapEpsilon2D
-==============
-*/
 int BoundsOverlapEpsilon2D( const vec2_t mins1, const vec2_t maxs1, const vec2_t mins2, const vec2_t maxs2, float epsilon )
 {
 	if ( mins1[0] > maxs2[0] + epsilon || mins2[0] > maxs1[0] + epsilon )
@@ -2839,11 +2220,6 @@ int BoundsOverlapEpsilon2D( const vec2_t mins1, const vec2_t maxs1, const vec2_t
 	return 1;
 }
 
-/*
-==============
-ExpandBounds
-==============
-*/
 void ExpandBounds( const vec3_t addedmins, const vec3_t addedmaxs, vec3_t mins, vec3_t maxs )
 {
 	if ( mins[0] > addedmins[0] )
@@ -2877,11 +2253,6 @@ void ExpandBounds( const vec3_t addedmins, const vec3_t addedmaxs, vec3_t mins, 
 	}
 }
 
-/*
-==============
-ExpandBounds2D
-==============
-*/
 void ExpandBounds2D( const vec2_t addedmins, const vec2_t addedmaxs, vec2_t mins, vec2_t maxs )
 {
 	if ( mins[0] > addedmins[0] )
@@ -2905,14 +2276,6 @@ void ExpandBounds2D( const vec2_t addedmins, const vec2_t addedmaxs, vec2_t mins
 	}
 }
 
-/*
-==============
-TransformBounds
-
-Axis-aligned bounds of a box after rotating by axis and moving to origin;
-the sign bit of each axis entry picks the min or max corner.
-==============
-*/
 void TransformBounds( const vec3_t bounds[2], const vec3_t origin, const vec3_t axis[3], vec3_t out[2] )
 {
 	int i;
@@ -2937,11 +2300,6 @@ void TransformBounds( const vec3_t bounds[2], const vec3_t origin, const vec3_t 
 	}
 }
 
-/*
-==============
-TransformBoundsExpand
-==============
-*/
 void TransformBoundsExpand( const vec3_t bounds[2], const vec3_t origin, const vec3_t axis[3], vec3_t out[2] )
 {
 	vec3_t transformed[2];
@@ -2950,11 +2308,6 @@ void TransformBoundsExpand( const vec3_t bounds[2], const vec3_t origin, const v
 	ExpandBounds(transformed[0], transformed[1], out[0], out[1]);
 }
 
-/*
-==============
-AxisIdentity
-==============
-*/
 void AxisIdentity( vec3_t axis[3] )
 {
 	axis[0][0] = 1.0f;
@@ -2968,11 +2321,6 @@ void AxisIdentity( vec3_t axis[3] )
 	axis[2][2] = 1.0f;
 }
 
-/*
-==============
-AxisCopy
-==============
-*/
 void AxisCopy( const vec3_t in[3], vec3_t out[3] )
 {
 	VectorCopy(in[0], out[0]);
@@ -2980,11 +2328,6 @@ void AxisCopy( const vec3_t in[3], vec3_t out[3] )
 	VectorCopy(in[2], out[2]);
 }
 
-/*
-==============
-AxisTranspose
-==============
-*/
 void AxisTranspose( const vec3_t in[3], vec3_t out[3] )
 {
 	out[0][0] = in[0][0];
@@ -2998,13 +2341,6 @@ void AxisTranspose( const vec3_t in[3], vec3_t out[3] )
 	out[2][2] = in[2][2];
 }
 
-/*
-==============
-AxisTransformComponents
-
-x * axis[0] + y * axis[1] + z * axis[2]
-==============
-*/
 void AxisTransformComponents( const vec3_t axis[3], float x, float y, float z, vec3_t out )
 {
 	out[0] = x * axis[0][0] + y * axis[1][0] + z * axis[2][0];
@@ -3025,11 +2361,6 @@ void AnglesToAxis( const vec3_t angles, vec3_t axis[3] )
 	VectorSubtract( vec3_origin, right, axis[1] );
 }
 
-/*
-==============
-YawToAxis
-==============
-*/
 void YawToAxis( float yaw, vec3_t axis[3] )
 {
 	vec3_t right;
@@ -3041,11 +2372,6 @@ void YawToAxis( float yaw, vec3_t axis[3] )
 	VectorSubtract(vec3_origin, right, axis[1]);
 }
 
-/*
-==============
-AxisToAngles
-==============
-*/
 void AxisToAngles( vec3_t axis[3], vec3_t angles )
 {
 	vec3_t right;
@@ -3087,11 +2413,6 @@ void AxisToAngles( vec3_t axis[3], vec3_t angles )
 	}
 }
 
-/*
-==============
-AxisToSignedAngles
-==============
-*/
 void AxisToSignedAngles( const vec3_t axis[3], vec3_t angles )
 {
 	vec3_t right;
@@ -3128,13 +2449,6 @@ void AxisToSignedAngles( const vec3_t axis[3], vec3_t angles )
 	}
 }
 
-/*
-==============
-IntersectPlanes
-
-Point shared by three planes; false when they are nearly parallel.
-==============
-*/
 int IntersectPlanes( const float **plane, vec3_t xyz )
 {
 	double v[3];
@@ -3171,13 +2485,6 @@ int IntersectPlanes( const float **plane, vec3_t xyz )
 	return 1;
 }
 
-/*
-==============
-SnapPointToIntersectingPlanes
-
-Snaps to the grid only when that does not move the point further off its planes.
-==============
-*/
 void SnapPointToIntersectingPlanes( const float **planes, vec3_t xyz, float snapGrid, float snapEpsilon )
 {
 	float baseError;
@@ -3234,11 +2541,6 @@ void SnapPointToIntersectingPlanes( const float **planes, vec3_t xyz, float snap
 	}
 }
 
-/*
-==============
-SnapPointToPlanes
-==============
-*/
 void SnapPointToPlanes( const vec4_t *planes, int planeCount, vec3_t xyz, float snapGrid, float snapEpsilon )
 {
 	float d;
@@ -3306,13 +2608,6 @@ void SnapPointToPlanes( const vec4_t *planes, int planeCount, vec3_t xyz, float 
 	}
 }
 
-/*
-==============
-PointInPolygon
-
-True when point lies inside the convex polygon, tested in its dominant plane.
-==============
-*/
 int PointInPolygon( const vec3_t *verts, int vertCount, const vec3_t normal, const vec3_t point )
 {
 	int i;
@@ -3345,11 +2640,6 @@ int PointInPolygon( const vec3_t *verts, int vertCount, const vec3_t normal, con
 	return 1;
 }
 
-/*
-==============
-PlaneFromPoints
-==============
-*/
 int PlaneFromPoints( vec4_t plane, const vec3_t a, const vec3_t b, const vec3_t c )
 {
 	vec3_t d1;
@@ -3368,11 +2658,6 @@ int PlaneFromPoints( vec4_t plane, const vec3_t a, const vec3_t b, const vec3_t 
 	return 1;
 }
 
-/*
-==============
-ProjectPointOnPlane
-==============
-*/
 void ProjectPointOnPlane( const vec3_t p, const vec3_t normal, vec3_t dst )
 {
 	float scale;
@@ -3406,11 +2691,6 @@ void SetPlaneSignbits( cplane_t *out )
 	out->signbits = bits;
 }
 
-/*
-==============
-BoxOnPlaneSide
-==============
-*/
 int BoxOnPlaneSide( vec3_t emins, vec3_t emaxs, struct cplane_s *p )
 {
 	float dist1, dist2;
@@ -3485,14 +2765,6 @@ int BoxOnPlaneSide( vec3_t emins, vec3_t emaxs, struct cplane_s *p )
 	return sides;
 }
 
-/*
-==============
-PointInCylinderArc
-
-True when point lies in a vertical cylinder shell of the given radius and
-thickness, within halfHeight of center and between minYaw and maxYaw.
-==============
-*/
 int PointInCylinderArc( const vec3_t point, float radius, const vec3_t center, float thickness, float minYaw, float maxYaw, float halfHeight )
 {
 	vec3_t delta;
@@ -3535,11 +2807,6 @@ int PointInCylinderArc( const vec3_t point, float radius, const vec3_t center, f
 	return 0;
 }
 
-/*
-==============
-BoxDistSqrdExceeds
-==============
-*/
 int BoxDistSqrdExceeds( const vec3_t absmin, const vec3_t absmax, const vec3_t org, float fogOpaqueDistSqrd )
 {
 	int i;
@@ -3570,23 +2837,11 @@ int BoxDistSqrdExceeds( const vec3_t absmin, const vec3_t absmax, const vec3_t o
 	return total > fogOpaqueDistSqrd;
 }
 
-/*
-==============
-Q_round
-==============
-*/
 float Q_round( float x )
 {
 	return floor(x + 0.5f);
 }
 
-/*
-==============
-Vec3ScaleToUnitMax
-
-Scales v so its largest component is 1 and returns that component.
-==============
-*/
 float Vec3ScaleToUnitMax( const vec3_t v, vec3_t out )
 {
 	float max;
@@ -3611,13 +2866,6 @@ float Vec3ScaleToUnitMax( const vec3_t v, vec3_t out )
 	return max;
 }
 
-/*
-==============
-VectorRotate
-
-Rotates about x, then y, then z by the given angles in degrees.
-==============
-*/
 void VectorRotate( const vec3_t vIn, const vec3_t vRotation, vec3_t out )
 {
 	vec3_t vWork;
@@ -3654,11 +2902,6 @@ void VectorRotate( const vec3_t vIn, const vec3_t vRotation, vec3_t out )
 	VectorCopy(vWork, out);
 }
 
-/*
-==============
-VectorRotateAroundOrigin
-==============
-*/
 void VectorRotateAroundOrigin( const vec3_t point, const vec3_t angles, const vec3_t origin, vec3_t out )
 {
 	vec3_t delta;
@@ -3669,11 +2912,6 @@ void VectorRotateAroundOrigin( const vec3_t point, const vec3_t angles, const ve
 	VectorAdd(rotated, origin, out);
 }
 
-/*
-==============
-SphericalToCartesian
-==============
-*/
 void SphericalToCartesian( vec3_t out, float radius, float angle )
 {
 	float sy;
@@ -3688,11 +2926,6 @@ void SphericalToCartesian( vec3_t out, float radius, float angle )
 	out[2] = radius * sp;
 }
 
-/*
-==============
-PitchForYawOnNormal
-==============
-*/
 float PitchForYawOnNormal( const float fYaw, const vec3_t normal )
 {
 	vec3_t forward;
@@ -3704,21 +2937,11 @@ float PitchForYawOnNormal( const float fYaw, const vec3_t normal )
 	return vectopitch(dst);
 }
 
-/*
-==============
-Rand_Init
-==============
-*/
 void Rand_Init( int seed )
 {
 	holdrand = seed;
 }
 
-/*
-==============
-flrand
-==============
-*/
 float flrand( float min, float max )
 {
 	float result;
@@ -3729,11 +2952,6 @@ float flrand( float min, float max )
 	return result;
 }
 
-/*
-==============
-irand
-==============
-*/
 int irand( int min, int max )
 {
 	int result;
@@ -3744,22 +2962,11 @@ int irand( int min, int max )
 	return result;
 }
 
-/*
-==============
-TransformVectorByAnimMat
-==============
-*/
-// unreferenced; its name is not known
 void TransformVectorByAnimMat( const float *in, const DObjAnimMat *mat, float *out )
 {
 	MatrixTransformVectorQuatTrans(in, mat, out);
 }
 
-/*
-==============
-AxisToQuat
-==============
-*/
 void AxisToQuat( const vec3_t mat[3], vec4_t out )
 {
 	vec4_t test[4];
@@ -3804,13 +3011,6 @@ void AxisToQuat( const vec3_t mat[3], vec4_t out )
 	VectorScale4(test[best], invLen, out);
 }
 
-/*
-==============
-SinCosDegrees
-
-Exact results on the four axis angles.
-==============
-*/
 void SinCosDegrees( float angle, float *pSin, float *pCos )
 {
 	if ( angle < 0.0f )
@@ -3842,13 +3042,6 @@ void SinCosDegrees( float angle, float *pSin, float *pCos )
 	}
 }
 
-/*
-==============
-SnapFloatBits
-
-Rounds away the low mantissa bits when they are within tolerance of a multiple.
-==============
-*/
 float SnapFloatBits( float f, int tolerance, int bits )
 {
 	union
@@ -3877,11 +3070,6 @@ float SnapFloatBits( float f, int tolerance, int bits )
 	return u.f;
 }
 
-/*
-==============
-SnapFloatToGrid
-==============
-*/
 float SnapFloatToGrid( float value, float grid, float epsilon )
 {
 	float snapped;

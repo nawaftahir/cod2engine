@@ -30,7 +30,7 @@ float Com_GetVolumeFalloffCurveValue( SndCurve *volumeFalloffCurve, float fracti
 	return GraphGetValueFromFraction(volumeFalloffCurve->knotCount, volumeFalloffCurve->knots, fraction);
 }
 
-// retail 0x42c3b0, unreferenced; name unknown
+// original name unknown
 int Com_GetVolumeFalloffCurveKnots_42c3b0( SndCurve *volumeFalloffCurve, vec2_t **knots )
 {
 	*knots = volumeFalloffCurve->knots;
@@ -422,7 +422,6 @@ int Com_GetSoundAliasRandomSeed()
 	return g_sa.randSeed;
 }
 
-// retail 0x42cd10, unreferenced. Name from the Mac symbols.
 void Com_SetSoundAliasSeed(int seed)
 {
 	g_sa.randSeed = seed;
@@ -487,7 +486,7 @@ snd_alias_t *Com_PickSoundAliasFromList( snd_alias_list_t *aliasList )
 	return select;
 }
 
-// retail 0x42ce60, unreferenced twin of Com_PickSoundAlias; name unknown
+// original name unknown
 snd_alias_t *Com_PickSoundAlias_42ce60( const char *aliasName )
 {
 	snd_alias_list_t *aliasList;

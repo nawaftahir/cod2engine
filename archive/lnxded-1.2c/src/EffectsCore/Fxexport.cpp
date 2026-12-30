@@ -27,11 +27,11 @@ struct FxScheduler
 
 extern FxHelper *theFxHelper;
 extern FxScheduler *theFxScheduler;
-// Original name unknown.
+// original name unknown
 extern FxScheduler *theFxSchedulers[1];
 
 volatile qboolean fx_camera_valid;
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static int fxexport_unreferenced[2];
 extern int effectActiveCountBolt;
 extern int effectActiveCountNonBolt;
@@ -44,7 +44,7 @@ int Net_LocalClientNum();
 int FX_Init( bool rendererExists );
 void FX_Free( bool bRemoveTemplates );
 
-// Nothing to switch on the dedicated server. Original name unknown.
+// original name unknown
 static void FX_SwitchToScheduler( int index )
 {
 }

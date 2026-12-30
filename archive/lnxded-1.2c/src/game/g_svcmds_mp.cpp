@@ -136,14 +136,13 @@ G_ProcessIPBans
 void G_ProcessIPBans( void )
 {
 	char *s, *t;
-	// parse a local copy, not the live dvar string
 	char str[1024];
 
 	ipFilters.numIPFilters = 0;
 
 	Q_strncpyz( str, g_banIPs->current.string, sizeof( str ) );
 
-	for ( t = s = str; *t; /* */ )
+	for ( t = s = str; *t;  )
 	{
 		s = strchr( s, ' ' );
 		if ( !s )

@@ -1,4 +1,3 @@
-// Shared by xanim users and r_model (retail keeps the out-of-line copy in r_model).
 #pragma once
 
 inline void ConvertQuatToMat( const DObjAnimMat *mat, float axis[3][3] )

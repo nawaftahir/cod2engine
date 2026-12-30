@@ -1,7 +1,6 @@
 #include "../qcommon/qcommon.h"
 #include <string.h>
 
-// Likely: Mac 1.3 com_convexhull.c for growth; target 100581e0 has this split.
 static void Com_SwapHullPoints(vec2_t *points, int index0, int index1)
 {
     if (index0 == index1)
@@ -12,8 +11,6 @@ static void Com_SwapHullPoints(vec2_t *points, int index0, int index1)
     Vector2Copy(swapCache, points[index1]);
 }
 
-
-// Retail: extrema selection and swaps at 10057a40; name Likely by KisakCOD.
 static void Com_InitialHull(vec2_t *points, int pointCount, vec2_t *hull)
 {
     int minIndex = 0;
@@ -40,7 +37,6 @@ static void Com_InitialHull(vec2_t *points, int pointCount, vec2_t *hull)
     }
 }
 
-// Retail 10057cd0: insertion is shared with both hull-growth paths.
 static int Com_AddPointToHull(const vec2_t point, int newIndex, vec2_t *hull, int hullPointCount)
 {
     memmove(&hull[newIndex + 1], &hull[newIndex],
@@ -68,7 +64,6 @@ static int Com_RecursivelyGrowHull(vec2_t *points, int pointCount,
     if (botIndex <= topIndex) {
         do {
             d = Dot2Product(edgeEq, points[botIndex]) - edgeEq[2];
-            // Retail: unordered distances follow the front scan.
             while (!(d <= 0.0f)) {
                 if (maxDist < d) {
                     maxDist = d;

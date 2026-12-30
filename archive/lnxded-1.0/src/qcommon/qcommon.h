@@ -12,9 +12,6 @@
 #include <limits.h>
 #include <setjmp.h>
 
-// built against glibc 2.1, whose ctype predicates are macros over the
-// exported __ctype_b table. Modern headers route them through __ctype_b_loc(),
-// which emits a call instead of the table lookup the target contains.
 extern const unsigned short int *__ctype_b;
 #undef isalnum
 #undef isdigit
@@ -33,7 +30,6 @@ extern const unsigned short int *__ctype_b;
 
 #include "../universal/universal_public.h"
 
-// We only care about dedicated server
 #define DEDICATED
 
 #ifndef MAXPRINTMSG
@@ -268,7 +264,7 @@ typedef void (*xcommand_t)(void);
 
 #define MAX_DOWNLOAD_WINDOW         8       // max of eight download frames
 #ifdef LIBCOD
-#define MAX_DOWNLOAD_BLKSIZE        1024    // 1024 byte block chunks
+#define MAX_DOWNLOAD_BLKSIZE        1024
 #else
 #define MAX_DOWNLOAD_BLKSIZE        2048    // 2048 byte block chunks
 #endif
@@ -343,7 +339,7 @@ typedef pthread_t threadid_t;
 typedef pthread_mutex_t mutex_t;
 #endif
 
-#define NUMTHREADS 1   /* 1.0 server keeps one copy of each per-thread block */
+#define NUMTHREADS 1
 #define MAX_VASTRINGS 2
 
 #define THREAD_CONTEXT_MAIN 0
@@ -411,7 +407,6 @@ void Huff_offsetTransmit( huff_t *huff, int ch, byte *fout, int *offset );
 void Huff_putBit( int bit, byte *fout, int *offset );
 int  Huff_getBit( byte *fout, int *offset );
 
-// legacyhacks.cpp: state shared with the client and UI modules (names from the Mac build's STABS).
 struct LegacyHacks
 {
 	int cg_norender;
@@ -442,7 +437,6 @@ struct LegacyHacks
 };
 extern LegacyHacks *legacyHacks;
 
-// 1.0 msg_mp.cpp interface
 void MSG_Init( msg_t *buf, byte *data, int length );
 void MSG_BeginReading( msg_t *msg );
 int MSG_GetUsedBitCount( const msg_t *msg );

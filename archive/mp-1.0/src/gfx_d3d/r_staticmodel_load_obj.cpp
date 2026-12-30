@@ -1,7 +1,6 @@
-// Static model AABB tree construction.
 #include "gfx.h"
 
-// Unreferenced 4 bytes before this file's data in retail; name unknown.
+// original name unknown
 int r_smodelLoadUnknown;
 
 GfxImage *Image_Alloc(const char *name, int category, byte semantic, int imageTrack);
@@ -13,7 +12,6 @@ void R_ConvertAnimMatToSkelMat(const DObjAnimMat *in, DObjSkelMat *out);
 
 int R_GetMaxModelSurfaceCount(const XModel *model);
 
-// Retail 10029780: the second retail copy of the rounded BGRA helper.
 static __declspec(noinline) void R_QuantizeStaticModelColor(byte *out, const float *color)
 {
     out[2] = (byte)I_max(0, I_min(255, I_fround(color[0] * 255.0f)));
@@ -22,7 +20,6 @@ static __declspec(noinline) void R_QuantizeStaticModelColor(byte *out, const flo
     out[3] = (byte)I_max(0, I_min(255, I_fround(color[3] * 255.0f)));
 }
 
-// Lighting cache image being built while the entity lump loads.
 static struct
 {
     int width;
@@ -358,10 +355,8 @@ static void R_FilterStaticModelIntoCells_r(GfxWorld *world, mnode_t *node, GfxSt
     }
 }
 
-// Name unconfirmed: bounds of the model's lod 0 surfaces under the instance axis.
 void R_StaticModelBounds(XModel *model, const vec3_t *axis, float *mins, float *maxs);
 
-// Retail 1002a360/441; descriptive name for the static-model bounds helper.
 void R_StaticModelBounds(XModel *model, const vec3_t *axis, float *mins, float *maxs)
 {
     XSurface **surfaces;
@@ -402,7 +397,6 @@ void R_StaticModelBounds(XModel *model, const vec3_t *axis, float *mins, float *
     if (surfaceCount > 0)
     do
     {
-        // stand-in: volatile read of the list, plain read of the index: retail load order
         XSurface *surface = (*(XSurface **volatile *)&surfaces)[*(int *)&surfIndex];
         vertCount = surface->vertCount;
         XSurfaceGetVerts(surface, matArray, verts, 0, 0);
@@ -412,7 +406,6 @@ void R_StaticModelBounds(XModel *model, const vec3_t *axis, float *mins, float *
             do
             {
                 const vec3_t *a = axis;
-                // paren layers in the three rows: retail schedule and operand order
                 dot = (((((axis[1][0] * vert[1])))) + vert[0] * axis[0][0]) + (((vert[2] * axis[2][0])));
                 if (dot < mins[0])
                     mins[0] = dot;
@@ -442,7 +435,6 @@ void R_StaticModelBounds(XModel *model, const vec3_t *axis, float *mins, float *
     ri.Hunk_FreeTempMemory(matArray);
 }
 
-// Retail 1002a520: scale directional lighting and sun visibility.
 void R_ScaleStaticModelLighting(float directLightScale, float indirectLightScale, float *sunVisibility, vec4_t *colorForDir)
 {
     vec4_t *color = colorForDir;
@@ -462,7 +454,6 @@ void R_ScaleStaticModelLighting(float directLightScale, float indirectLightScale
 
 float RB_GetLightingAtPoint(const GfxLightGrid *grid, const float *origin, vec4_t *colors);
 
-// Retail 1002a570/341: each model owns a 2x2 block in both lighting-image layers.
 void R_CacheStaticModelLighting(const GfxWorld *world, GfxStaticModelInstance *instance,
     float sunVisibility, vec4_t *colorForDir)
 {
@@ -493,7 +484,6 @@ void R_CacheStaticModelLighting(const GfxWorld *world, GfxStaticModelInstance *i
     instance->baseLightingCoords[2] = 0.5f;
 }
 
-// Retail 1002a6d0: sample the midpoint of the instance's world bounds.
 void R_GetStaticModelLightingFromGrid(const GfxWorld *world,
     GfxStaticModelInstance *instance, float *sunVisibility, vec4_t *colorForDir)
 {
@@ -502,7 +492,6 @@ void R_GetStaticModelLightingFromGrid(const GfxWorld *world,
     *sunVisibility = RB_GetLightingAtPoint(&world->lightGrid, origin, colorForDir);
 }
 
-// Retail 1002a730: eight copies per ground-light channel.
 void R_GetStaticModelLightingFromGround(const vec_t *groundLight, float *sunVisibility, vec4_t *colorForDir)
 {
     vec4_t *color = colorForDir;
@@ -517,7 +506,6 @@ void R_GetStaticModelLightingFromGround(const vec_t *groundLight, float *sunVisi
     *sunVisibility = groundLight[3];
 }
 
-// Retail 1002a780: allocate the DX7 tables or a two-layer DX9 image.
 void R_PrepareStaticModelLightingCache(GfxWorld *world, int smodelCount)
 {
     int height;
@@ -545,7 +533,6 @@ void R_PrepareStaticModelLightingCache(GfxWorld *world, int smodelCount)
     memset(smodelLoadGlob.pixels, 0x80, size);
 }
 
-// Retail 1002a860: publish image coordinates before clearing the load state.
 void R_FinishStaticModelLightingCache(GfxWorld *world)
 {
     GfxImage *image;

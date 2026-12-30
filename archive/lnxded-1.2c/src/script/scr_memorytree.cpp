@@ -4,11 +4,6 @@
 scrMemTreePub_t scrMemTreePub;
 scrMemTreeGlob_t scrMemTreeGlob;
 
-/*
-==============
-MT_GetSubTreeSize
-==============
-*/
 int MT_GetSubTreeSize( int nodeNum )
 {
 	MemoryNode *node;
@@ -23,11 +18,6 @@ int MT_GetSubTreeSize( int nodeNum )
 	return MT_GetSubTreeSize(node->prev) + MT_GetSubTreeSize(node->next) + 1;
 }
 
-/*
-============
-MT_DumpTree
-============
-*/
 void MT_DumpTree()
 {
 	int nodeNum;
@@ -53,21 +43,11 @@ void MT_DumpTree()
 	Com_Printf("********************************\n");
 }
 
-/*
-============
-Scr_GetStringUsage
-============
-*/
 int Scr_GetStringUsage()
 {
 	return scrMemTreeGlob.totalAllocBuckets;
 }
 
-/*
-==============
-MT_InitBits
-==============
-*/
 void MT_InitBits()
 {
 	int i;
@@ -100,11 +80,6 @@ void MT_InitBits()
 	}
 }
 
-/*
-============
-MT_GetScore
-============
-*/
 int MT_GetScore( int num )
 {
 	int score;
@@ -128,11 +103,6 @@ int MT_GetScore( int num )
 	return (1 << bits) + score;
 }
 
-/*
-==============
-MT_AddMemoryNode
-==============
-*/
 void MT_AddMemoryNode( int newNode, int size )
 {
 	int node;
@@ -215,11 +185,6 @@ void MT_AddMemoryNode( int newNode, int size )
 	scrMemTreeGlob.nodes[newNode].next = 0;
 }
 
-/*
-==============
-MT_RemoveMemoryNode
-==============
-*/
 bool MT_RemoveMemoryNode( int oldNode, int size )
 {
 	int node;
@@ -312,11 +277,6 @@ bool MT_RemoveMemoryNode( int oldNode, int size )
 	return false;
 }
 
-/*
-==============
-MT_RemoveHeadMemoryNode
-==============
-*/
 void MT_RemoveHeadMemoryNode( int size )
 {
 	int oldNode;
@@ -381,11 +341,6 @@ void MT_RemoveHeadMemoryNode( int size )
 	}
 }
 
-/*
-============
-MT_Init
-============
-*/
 void MT_Init()
 {
 	int i;
@@ -411,11 +366,6 @@ void MT_Init()
 	scrMemTreeGlob.totalAllocBuckets = 0;
 }
 
-/*
-==============
-MT_Error
-==============
-*/
 void MT_Error( const char *funcName, int numBytes )
 {
 	MT_DumpTree();
@@ -423,11 +373,6 @@ void MT_Error( const char *funcName, int numBytes )
 	Scr_TerminalError("failed memory allocation for script usage");
 }
 
-/*
-==============
-MT_GetSize
-==============
-*/
 int MT_GetSize( int numBytes )
 {
 	int numBuckets;
@@ -449,11 +394,6 @@ int MT_GetSize( int numBytes )
 	return size;
 }
 
-/*
-============
-MT_AllocIndex
-============
-*/
 unsigned short MT_AllocIndex( int numBytes, int type )
 {
 	int nodeNum, size, newSize;
@@ -488,11 +428,6 @@ unsigned short MT_AllocIndex( int numBytes, int type )
 	return 0;
 }
 
-/*
-============
-MT_FreeIndex
-============
-*/
 void MT_FreeIndex( unsigned int nodeNum, int numBytes )
 {
 	int lowBit, size;
@@ -521,11 +456,6 @@ void MT_FreeIndex( unsigned int nodeNum, int numBytes )
 	}
 }
 
-/*
-==============
-MT_AddMemoryNode
-==============
-*/
 void MT_SafeFreeIndex( unsigned int nodeNum )
 {
 	int lowBit;
@@ -572,35 +502,17 @@ void MT_SafeFreeIndex( unsigned int nodeNum )
 	}
 }
 
-/*
-============
-MT_Alloc
-============
-*/
-// 1.0 MT_Alloc passes the allocation type through; the sanitized header still
-// declares the later 1-arg form, so alias the 2-arg call onto the same symbol.
-
 void* MT_Alloc( int numBytes, int type )
 {
 	return scrMemTreeGlob.nodes + MT_AllocIndex( numBytes, type );
 }
 
-/*
-============
-MT_Free
-============
-*/
 void MT_Free( void *p, int numBytes )
 {
 	assert( ( (MemoryNode *)p - scrMemTreeGlob.nodes >= 0 && (MemoryNode *)p - scrMemTreeGlob.nodes < MEMORY_NODE_COUNT ) );
 	MT_FreeIndex( (MemoryNode *)p - scrMemTreeGlob.nodes, numBytes );
 }
 
-/*
-============
-MT_InitForceAlloc
-============
-*/
 byte *MT_InitForceAlloc()
 {
 	scrMemTreeGlob.totalAlloc = 0;
@@ -609,11 +521,6 @@ byte *MT_InitForceAlloc()
 	return (byte *)Z_VirtualAlloc( 8192 );
 }
 
-/*
-============
-MT_ForceAllocIndex
-============
-*/
 void MT_ForceAllocIndex( byte *allocBits, unsigned int nodeNum, int numBytes )
 {
 	int size, newSize;
@@ -632,11 +539,6 @@ void MT_ForceAllocIndex( byte *allocBits, unsigned int nodeNum, int numBytes )
 	}
 }
 
-/*
-============
-MT_FinishForceAlloc
-============
-*/
 void MT_FinishForceAlloc( byte *allocBits )
 {
 	int nodeNum;
@@ -654,11 +556,6 @@ void MT_FinishForceAlloc( byte *allocBits )
 	Z_VirtualFree(allocBits);
 }
 
-/*
-============
-MT_Realloc
-============
-*/
 int MT_Realloc( int oldNumBytes, int newNumbytes )
 {
 	return MT_GetSize(oldNumBytes) >= MT_GetSize(newNumbytes);

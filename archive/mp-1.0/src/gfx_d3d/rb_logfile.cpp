@@ -1,10 +1,8 @@
-// Direct3D call logging.
 #include "r_local.h"
 #include <time.h>
 
 r_logfile_globals_t r_logFileGlob = { 0 };
 
-// Retail 100377f0/29, uncalled copy; name from KisakCOD rb_logfile.cpp.
 void RB_CloseLogFile()
 {
     if (r_logFileGlob.fp)
@@ -34,7 +32,6 @@ static void RB_OpenLogFile()
 
 bool RB_IsLogging()
 {
-    // Early-out form: retail keeps the fp test as a materialized bool (setne/test) at every D3D call site.
     if (!r_logFile->current.integer)
         return false;
     return r_logFileGlob.fp != 0;
@@ -67,7 +64,6 @@ void RB_LogPrint(const char *text)
     }
 }
 
-// Retail 10037930/304; descriptive name, historical spelling unconfirmed.
 const char *RB_TechniqueName(int techType)
 {
     const char *names[35];

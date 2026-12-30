@@ -1,7 +1,6 @@
 #include "../qcommon/qcommon.h"
 #ifdef GFX_DLL
 
-// Retail 1005e680..1005ea5b: retail com_shared starts with these, ahead of _copyDWord.
 int I_strlen(const char *s)
 {
 	return strlen(s);
@@ -38,7 +37,6 @@ const char *Com_StringContains( const char *str1, const char *str2, int ( *cmpFu
 	return NULL;
 }
 
-// same function, spelled differently so that each binary matches retail
 #ifdef GFX_DLL
 bool Com_Filter( const char *filter, const char *name, int casesensitive)
 {
@@ -412,7 +410,7 @@ loopMisAligned:
 		and		edi, ~31
 		add		ebx, edi						// increase src pointer
 		add		edx, edi						// increase dst pointer
-		and		ecx, 31							// new count
+		and		ecx, 31
 		jz		outta							// if count = 0, get outta here
 
 padding:
@@ -450,11 +448,11 @@ skip8:
 skip4:											// 0-3 remaining bytes
 		cmp		ecx, 2
 		jl		skip2
-		mov		ax, word ptr [ebx]				// two bytes
+		mov		ax, word ptr [ebx]
 		cmp		ecx, 3							// less than 3?
 		mov		word ptr [edx], ax
 		jl		outta
-		mov		al, byte ptr [ebx + 2]			// last byte
+		mov		al, byte ptr [ebx + 2]
 		mov		byte ptr [edx + 2], al
 		jmp		outta
 skip2:
@@ -536,7 +534,6 @@ skipA:
 	}
 }
 
-// retail 0x42c290, unreferenced; Q3 Com_Memcmp (SUPPORTED)
 qboolean Com_Memcmp( const void *src0, const void *src1, const unsigned int count )
 {
 	unsigned int i;
@@ -567,7 +564,6 @@ qboolean Com_Memcmp( const void *src0, const void *src1, const unsigned int coun
 	return qtrue;
 }
 
-// Retail 0x42c330 retains this helper as well as the inlined memory-copy loop.
 __forceinline void Com_Prefetch( const void *src, int count, e_prefetch type )
 {
 	switch (type)

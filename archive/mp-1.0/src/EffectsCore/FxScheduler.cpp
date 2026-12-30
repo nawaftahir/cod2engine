@@ -108,7 +108,6 @@ struct trace_t;
 
 extern FxHelper *theFxHelper;
 
-// Renderer exports; only the plume slot is used here.
 struct refexport_t
 {
 	void *unused0[70];
@@ -116,7 +115,6 @@ struct refexport_t
 };
 extern ALIGNED(128) refexport_t re;
 
-// Every pooled type is carved from 32 KB blocks of the shared effects arena.
 struct FxMemBlock
 {
 	char data[0x7FF0];
@@ -382,7 +380,6 @@ private:
 	FxBoltFrame *mFrame;
 };
 
-// A bone orientation shared by every effect bolted to it, refreshed once per frame.
 class FxBoltFrame
 {
 public:
@@ -447,7 +444,6 @@ inline bool FxBoltFramePtr::IsValid() const
 	return mFrame != 0;
 }
 
-// One primitive of an effect about to be spawned.
 struct EffectPrimitive
 {
 	const FxEffectDef *fx;
@@ -502,7 +498,6 @@ public:
 	int controlPos;
 };
 
-// An effect primitive whose spawn delay has not yet elapsed.
 struct ScheduledEffect
 {
 	static void *operator new( unsigned int size )
@@ -553,7 +548,6 @@ struct FxScheduler
 
 extern FxScheduler *theFxScheduler;
 
-// Only the leading fields are read here.
 struct dvar_s
 {
 	const char *name;
@@ -617,12 +611,11 @@ FxMemMgr<ScheduledEffect> ScheduledEffect::s_memMgr;
 FxScheduler *theFxSchedulers[2];
 FxScheduler *theFxScheduler = NULL;
 FxEffectDef *g_fxDefaultEffect = NULL;
-// Unreferenced in retail, names only pick the .bss slot.
 int fxSchedPad20, fxSchedPad2, fxSchedPad16, fxSchedPad1;
 
 static void FX_FreeTemplates( const FxEffectDef *fxToPreserve );
 
-// Empty in the dedicated server; original name unknown.
+// original name unknown
 void FX_SchedulerUnused()
 {
 }
@@ -669,7 +662,6 @@ static void FX_PrintInvalidEffect()
 	FX_Print( "FxScheduler::PlayEffect called with invalid effect\n" );
 }
 
-// Name from the Mac 1.3 symbols.
 void FxScheduler::PlayEffect( const FxEffectDef *fx, const vec3_t origin )
 {
 	vec3_t axis[3];
@@ -699,7 +691,7 @@ void FxScheduler::PlayEffect( const FxEffectDef *fx, const vec3_t origin, const 
 	PlayEffect( fx, origin, axis, 0 );
 }
 
-// Distance culling against the primitive's spawn range; original name unknown.
+// original name unknown
 static bool FX_IsInSpawnRange( const PrimitiveTemplate *primTemp, const vec3_t origin )
 {
 	float distSq;
@@ -914,7 +906,6 @@ float FxScheduler::GetDecalSize( const PrimitiveTemplate *primTemp )
 
 void CG_ImpactMark( Material *markMaterial, const float *origin, const float *dir, float orientation, const float *color, float radius );
 
-// retail 0x496e20
 void FxScheduler::CreateDecalEffect( const PrimitiveTemplate *primTemp, const vec3_t origin, const vec3_t axis[3] )
 {
 	float rotation;
@@ -942,7 +933,7 @@ bool FX_GetBoltingFrame( const PrimitiveTemplate *primTemp, const FxBoltInfo *bo
 	return true;
 }
 
-// Spins the spawn axis a random amount about the effect's forward axis; original name unknown.
+// original name unknown
 static void FX_RandomizeRoll( const PrimitiveTemplate *primTemp, vec3_t ax[3], const vec3_t axis[3] )
 {
 	if ( primTemp->mSpawnFlags & 0x100 )
@@ -953,7 +944,6 @@ static void FX_RandomizeRoll( const PrimitiveTemplate *primTemp, vec3_t ax[3], c
 	}
 }
 
-// Name from the Mac 1.3 symbols.
 static void FX_AddPrimitive( EffectPrimitive *prim, vec3_t ax[3], const vec3_t origin, int lateTime, int indexInBatch )
 {
 	const PrimitiveTemplate *primTemp;
@@ -1065,7 +1055,7 @@ void FX_InitTemplates()
 	effectTemplateArrayCount = 0;
 }
 
-// Original name unknown.
+// original name unknown
 static FxEffectDef *FX_FindRegisteredEffect( const char *name )
 {
 	int effectIndex;
@@ -1080,7 +1070,7 @@ static FxEffectDef *FX_FindRegisteredEffect( const char *name )
 	return 0;
 }
 
-// Original name unknown.
+// original name unknown
 static bool FX_AddRegisteredEffect( FxEffectDef *fx )
 {
 	if ( effectTemplateArrayCount == 256 )
@@ -1110,7 +1100,7 @@ FxEffectDef *FX_TryRegisterEffect( const char *name )
 	return fx;
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_FreeTemplates( const FxEffectDef *fxToPreserve )
 {
 	int effectIndex;

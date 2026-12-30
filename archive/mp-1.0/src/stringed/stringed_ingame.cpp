@@ -1,4 +1,3 @@
-// stringed_ingame.cpp -- StringEd package parser.
 #include <string>
 #include <map>
 #include "stringed_alloc.h"
@@ -82,7 +81,6 @@ void CStringEdPackage::Clear( void )
 	m_strCurrentEntryEnglish_ParseOnly = "";
 }
 
-// loses anything after the path (if any), (eg) "dir/name.bmp" becomes "dir"
 char *CStringEdPackage::Filename_PathOnly( LPCSTR psFilename )
 {
 	static char sString[ iSE_MAX_FILENAME_LENGTH ];
@@ -98,7 +96,6 @@ char *CStringEdPackage::Filename_PathOnly( LPCSTR psFilename )
 	return sString;
 }
 
-// returns (eg) "dir/name" for "dir/name.bmp"
 char *CStringEdPackage::Filename_WithoutExt( LPCSTR psFilename )
 {
 	static char sString[ iSE_MAX_FILENAME_LENGTH ];
@@ -109,7 +106,6 @@ char *CStringEdPackage::Filename_WithoutExt( LPCSTR psFilename )
 	char *p2 = strrchr(sString,'\\');
 	char *p3 = strrchr(sString,'/');
 
-	// make sure the suffix found wasn't just a directory suffix
 	if (p &&
 		(p2==0 || (p2 && p>p2)) &&
 		(p3==0 || (p3 && p>p3))
@@ -119,7 +115,6 @@ char *CStringEdPackage::Filename_WithoutExt( LPCSTR psFilename )
 	return sString;
 }
 
-// returns actual filename only, no path
 char *CStringEdPackage::Filename_WithoutPath( LPCSTR psFilename )
 {
 	static char sString[ iSE_MAX_FILENAME_LENGTH ];
@@ -150,7 +145,7 @@ void CStringEdPackage::SetupNewFileParse( LPCSTR psFileName )
 	strcpy(sString, Filename_WithoutPath( Filename_WithoutExt( psFileName ) ));
 	strupr(sString);
 
-	m_strCurrentFileRef_ParseOnly = sString;	// eg "OBJECTIVES"
+	m_strCurrentFileRef_ParseOnly = sString;
 }
 
 SE_BOOL CStringEdPackage::CheckLineForKeyword( LPCSTR psKeyword, LPCSTR &psLine )
@@ -159,7 +154,6 @@ SE_BOOL CStringEdPackage::CheckLineForKeyword( LPCSTR psKeyword, LPCSTR &psLine 
 	{
 		psLine += strlen(psKeyword);
 
-		// skip whitespace to arrive at next item
 		while ( *psLine == '\t' || *psLine == ' ' )
 		{
 			psLine++;
@@ -192,7 +186,6 @@ bool CStringEdPackage::IsStringFormatCorrect( const char *psString )
 	return true;
 }
 
-// change "\n" to '\n' (2-byte char-string to 1-byte ctrl-code)
 se_string CStringEdPackage::ConvertCRLiterals_Read( se_string psString )
 {
 	se_string str;
@@ -208,7 +201,6 @@ se_string CStringEdPackage::ConvertCRLiterals_Read( se_string psString )
 	return str;
 }
 
-// kill off any "//" onwards part in the line, but NOT if it's inside a quoted string
 void CStringEdPackage::REMKill( char *psBuffer )
 {
 	char *psScanPos = psBuffer;
@@ -249,7 +241,6 @@ void CStringEdPackage::REMKill( char *psBuffer )
 	}
 }
 
-// returns true while new lines available to be read
 SE_BOOL CStringEdPackage::ReadLine( LPCSTR &psParsePos, char *psDest )
 {
 	if (psParsePos[0])
@@ -288,7 +279,6 @@ SE_BOOL CStringEdPackage::ReadLine( LPCSTR &psParsePos, char *psDest )
 	return SE_FALSE;
 }
 
-// remove any outside quotes from this supplied line, plus any leading or trailing whitespace
 se_string CStringEdPackage::InsideQuotes( LPCSTR psLine )
 {
 	se_string str;
@@ -333,7 +323,6 @@ LPCSTR CStringEdPackage::ParseLine( LPCSTR psLine, bool forceEnglish )
 	{
 		if (CheckLineForKeyword( "VERSION", psLine ))
 		{
-			// VERSION 	"1"
 			se_string strVersionNumber = InsideQuotes( psLine );
 			int iVersionNumber = atoi( strVersionNumber.c_str() );
 
@@ -348,30 +337,26 @@ LPCSTR CStringEdPackage::ParseLine( LPCSTR psLine, bool forceEnglish )
 			||	CheckLineForKeyword("NOTES", psLine)
 			||	CheckLineForKeyword("FLAGS", psLine))
 		{
-			// not used ingame, but need to absorb the token
 		}
 		else
 		if (CheckLineForKeyword("REFERENCE", psLine))
 		{
-			// REFERENCE	GUARD_GOOD_TO_SEE_YOU
 			se_string strReference = InsideQuotes( psLine );
 			AddEntry( strReference.c_str() );
 		}
 		else
 		if (CheckLineForKeyword("ENDMARKER", psLine))
 		{
-			m_bEndMarkerFound_ParseOnly = SE_TRUE;	// the only major error checking done (for file truncation)
+			m_bEndMarkerFound_ParseOnly = SE_TRUE;
 		}
 		else
 		if (!strncasecmp(sSE_KEYWORD_LANG, psLine, strlen(sSE_KEYWORD_LANG)))
 		{
-			// LANG_ENGLISH 	"GUARD:  Good to see you, sir."
 			LPCSTR psReference = GetCurrentReference_ParseOnly();
 			if ( psReference[0] )
 			{
 				psLine += strlen(sSE_KEYWORD_LANG);
 
-				// what language is this?
 				LPCSTR psWordEnd = psLine;
 				while (*psWordEnd && *psWordEnd != ' ' && *psWordEnd != '\t')
 				{
@@ -393,7 +378,6 @@ LPCSTR CStringEdPackage::ParseLine( LPCSTR psLine, bool forceEnglish )
 					psErrorMessage = va("Illegal string format \"%s\"\n", strSentence.c_str());
 				}
 
-				// see whether this is the english master or not
 				SE_BOOL bSentenceIsEnglish = !strcasecmp(sThisLanguage,"english");
 
 				if (!psErrorMessage && (bSentenceIsEnglish || !forceEnglish))
@@ -415,13 +399,11 @@ LPCSTR CStringEdPackage::ParseLine( LPCSTR psLine, bool forceEnglish )
 	return psErrorMessage;
 }
 
-// returns reference of string being parsed, else "" for none.
 LPCSTR CStringEdPackage::GetCurrentReference_ParseOnly( void )
 {
 	return m_strCurrentEntryRef_ParseOnly.c_str();
 }
 
-// add new string entry (during parse)
 void CStringEdPackage::AddEntry( LPCSTR psLocalReference )
 {
 	mapStringEntries_t::iterator itEntry = m_StringEntries.find( va("%s_%s",m_strCurrentFileRef_ParseOnly.c_str(), psLocalReference) );
@@ -441,13 +423,13 @@ void CStringEdPackage::SetString( LPCSTR psLocalReference, LPCSTR psNewString, S
 	if ( bEnglishDebug )
 	{
 		Entry = psNewString;
-		m_strCurrentEntryEnglish_ParseOnly = psNewString;	// for possible "#same" resolving in foreign later
+		m_strCurrentEntryEnglish_ParseOnly = psNewString;
 	}
 	else
 	{
 		if (!strcasecmp(psNewString, "#same"))
 		{
-			Entry = m_strCurrentEntryEnglish_ParseOnly;	// foreign "#same" is now english
+			Entry = m_strCurrentEntryEnglish_ParseOnly;
 		}
 		else
 		{
@@ -475,14 +457,12 @@ static LPCSTR SE_GetFoundFile( se_string &strResult )
 	}
 	else
 	{
-		// no semicolon found, probably last entry
 		strResult.erase();
 	}
 
 	return sTemp;
 }
 
-// return is either NULL for good else error message to display
 LPCSTR SE_Load( LPCSTR psFileName, bool forceEnglish )
 {
 	char sLineBuffer[16384];
@@ -550,7 +530,6 @@ void SE_ShutDown( void )
 	TheStringPackage = NULL;
 }
 
-// returns error message else NULL for ok
 LPCSTR SE_LoadLanguage( bool forceEnglish )
 {
 	LPCSTR psErrorMessage = NULL;

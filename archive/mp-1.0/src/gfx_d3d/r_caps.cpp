@@ -1,4 +1,3 @@
-// Direct3D capability checks.
 #include "r_local.h"
 #include <stddef.h>
 

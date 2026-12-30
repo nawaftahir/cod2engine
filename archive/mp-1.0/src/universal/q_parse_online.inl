@@ -1,4 +1,3 @@
-// Com_ParseOnLine body; pp_data_p param, PP_RETVAL(v) = return v or store v and jump past the expansion
 	ParseThreadInfo *parse;
 	parseInfo_t *pi;
 

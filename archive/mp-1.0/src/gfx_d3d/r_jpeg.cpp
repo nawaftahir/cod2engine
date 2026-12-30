@@ -1,4 +1,3 @@
-// Renderer JPEG input and output using the original IJG dependency.
 #include "r_local.h"
 #include <stdio.h>
 #define INT32 JpegInt32
@@ -16,10 +15,9 @@ struct JpegMemoryDestination
 };
 
 #if GFX_VERSION >= 13
-// 1.3 renderer critical section(s), Retail 101d7ea0 just before r_jpegUnknown (hackSize moves +0x18)
 CRITICAL_SECTION s_criticalSections[1];
 #endif
-// Unreferenced 8 bytes before hackSize in retail; name unknown.
+// original name unknown
 int r_jpegUnknown[2];
 static int hackSize;
 
@@ -43,7 +41,6 @@ void R_SaveJpg(const char *filename, int quality, int width, int height, byte *p
 void R_LoadJpg(const char *filename, byte **file, byte **pixels,
     int *width, int *height, D3DFORMAT *format);
 
-// Retail 10014580: reuse the fixed output buffer without another allocation.
 static void init_destination(j_compress_ptr cinfo)
 {
     JpegMemoryDestination *dest = (JpegMemoryDestination *)cinfo->dest;
@@ -51,7 +48,6 @@ static void init_destination(j_compress_ptr cinfo)
     dest->pub.free_in_buffer = dest->size;
 }
 
-// Retail 100145a0: the original callback does not replenish an exhausted buffer.
 static boolean empty_output_buffer(j_compress_ptr cinfo)
 {
     return TRUE;
@@ -63,7 +59,6 @@ static void term_destination(j_compress_ptr cinfo)
     hackSize = (int)(dest->size - dest->pub.free_in_buffer);
 }
 
-// Retail 100145d0/62; helper name unconfirmed.
 void jpeg_memory_dest(j_compress_ptr cinfo, byte *buffer, size_t size)
 {
     if (!cinfo->dest)
@@ -97,7 +92,6 @@ static void PrintfJpeg(char *message)
     ri.Printf(0, "%s\n", message);
 }
 
-// Retail 10014670/713: release the temporary output before destroying the codec.
 void R_SaveJpg(const char *filename, int quality, int width, int height, byte *pixels)
 {
     jpeg_compress_struct cinfo;
@@ -128,7 +122,6 @@ void R_SaveJpg(const char *filename, int quality, int width, int height, byte *p
     jpeg_destroy_compress(&cinfo);
 }
 
-// Retail 10014940/785: the successful caller owns both returned allocations.
 void R_LoadJpg(const char *filename, byte **file, byte **pixels,
     int *width, int *height, D3DFORMAT *format)
 {

@@ -78,7 +78,6 @@ extern struct engineState_t *engineState;
 #endif
 extern int com_frameTime;
 extern float com_timescaleValue;
-/* dvar globals */
 extern const dvar_t *cg_drawCrosshair;
 extern const dvar_t *cl_anglespeedkey;
 extern const dvar_t *cl_bypassMouseInput;
@@ -346,8 +345,6 @@ static const dvar_t *input_viewSensitivity;
 
 
 
-
-// retail globals, names from CoD1 (SUPPORTED)
 static qboolean autoupdateStarted;
 static char autoupdateFilename[64];
 
@@ -603,7 +600,7 @@ extern struct engineState_t *engineState;
 #define legacyHacks ((LegacyHacks *)engineState)
 #endif
 
-// retail 0x40b460, unreferenced; name unknown
+// original name unknown
 void CL_SetFPUControl_40b460(void)
 {
     _controlfp(_PC_24, _MCW_PC);
@@ -614,7 +611,7 @@ void CL_SwitchToLocalClient(int clientNum)
 {
 }
 
-// retail 0x40b4a0, empty and unreferenced; name unknown
+// original name unknown
 void CL_Stub_40b4a0(void)
 {
 }
@@ -629,19 +626,19 @@ int CL_GetLocalClientActiveCount(void)
     return 1;
 }
 
-// retail 0x40b4d0, unreferenced; name unknown
+// original name unknown
 int CL_Zero_40b4d0(void)
 {
     return 0;
 }
 
-// retail 0x40b4e0, unreferenced; name unknown
+// original name unknown
 int CL_GetFrameActiveClientCount_40b4e0(void)
 {
     return clients->frameActiveClientCount;
 }
 
-// retail 0x40b4f0, unreferenced; name unknown
+// original name unknown
 void CL_ResetFrameClients_40b4f0(void)
 {
     clients->frameActiveClientCount = 1;
@@ -664,7 +661,7 @@ Bool CL_AllLocalClientsDisconnected(void)
     return 1;
 }
 
-// retail 0x40b560, unreferenced; name unknown
+// original name unknown
 Bool CL_NoLocalClientsActive_40b560(void)
 {
     int client;
@@ -676,7 +673,6 @@ Bool CL_NoLocalClientsActive_40b560(void)
     return 1;
 }
 
-// retail 0x40b580, unreferenced; Kisak name
 Bool CL_AnyLocalClientsRunning(void)
 {
     int i;
@@ -703,19 +699,19 @@ Bool CL_IsRenderingSplitScreen(void)
     return 0;
 }
 
-// retail 0x40b610, unreferenced; name unknown
+// original name unknown
 Bool CL_True_40b610(void)
 {
     return 1;
 }
 
-// retail 0x40b620, unreferenced; name unknown
+// original name unknown
 void CL_SetConnectionState_40b620(connstate_t state)
 {
     clc.state = state;
 }
 
-// retail 0x40b630, unreferenced; name unknown
+// original name unknown
 connstate_t CL_GetConnectionState_40b630(void)
 {
     return clc.state;
@@ -1679,7 +1675,7 @@ void CL_CheckForResend(void)
     }
 }
 
-// Original name unknown.
+// original name unknown
 static void CL_DisconnectPacket(netadr_t from)
 {
     if (!clc.state)
@@ -2023,7 +2019,7 @@ bool Voice_SendVoiceData(void)
     return 0;
 }
 
-// retail 0x40e6b0, unreferenced; name unknown
+// original name unknown
 void CL_VoiceFrame(void)
 {
     Voice_GetLocalVoiceData((ClientVoicePacket_t *)&clients[0]);
@@ -2157,7 +2153,7 @@ void CL_InitRenderer(void)
     StatMon_Reset();
 }
 
-// retail 0x40ea20, unreferenced; name unknown
+// original name unknown
 void CL_ClearRendererAssets_40ea20(void)
 {
     cls.whiteMaterial = 0;
@@ -2820,12 +2816,10 @@ void CL_LocalServers_f(void)
     }
     Com_Memset(&to, 0, sizeof(to));
 
-    // the 'xxx' is a challenge echoed back by the server
     message = "\xff\xff\xff\xffgetinfo xxx";
 
     // send each message twice in case one is dropped
     for (i = 0; i < 2; i++) {
-        // broadcast on each server port
         for (j = 0; j < 4; j++) {
             to.port = BigShort((short)(28960 + j));
             to.type = NA_BROADCAST;
@@ -3184,7 +3178,6 @@ void CL_ShutdownDebugData(void)
         shutdownDebug();
 }
 
-// retail 0x411360, unreferenced
 void CL_AbortRenderCommands_411360(void)
 {
     re.AbortRenderCommands();
@@ -3232,7 +3225,6 @@ void CL_DrawTextWithCursor(const char *text, int maxChars, FontHandle font, floa
     re.DrawTextWithCursor(text, maxChars, font, x, y, xScale, yScale, color, style, cursorPos, cursor);
 }
 
-// retail 0x411460
 int CL_GetKeyCatchers(void)
 {
     return clients[0].keyCatchers;
@@ -3248,7 +3240,7 @@ FontHandle CL_RegisterFont(const char *fontName, int imageTrack)
     return re.RegisterFont(fontName, imageTrack);
 }
 
-// retail 0x411490, unreferenced; name unknown
+// original name unknown
 MaterialHandle CL_RegisterMaterial_411490(const char *name, int baseImageFlags, int imageTrack)
 {
     return re.RegisterMaterial(name, baseImageFlags, imageTrack);
@@ -3284,7 +3276,6 @@ refexport_t *CL_LoadRendererDll(int apiVersion, refimport_t *ri_in)
 #    include "../win32/gfx_dll_v60.h"
 #endif
 
-// Engine functions handed to the renderer through refimport_t.
 enum XAssetType;
 
 
@@ -3341,11 +3332,4 @@ static void CL_BuildMd5StrFromCDKey(char *md5Str)
 }
 #endif
 
-
-// retail 0x40e820, unreferenced; Kisak cl_main_mp name
-
-// retail inlines Dvar_SetString (dvar.cpp) here
-
-
-/* Unreferenced in retail; the name keeps it first in this file's data. */
 int clFill_248;

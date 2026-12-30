@@ -1,7 +1,6 @@
 #include "../qcommon/qcommon.h"
 #include "../universal/com_sndalias.h"
 
-// both sit on 128-byte boundaries
 ALIGNED(128) serverStatic_t svs;
 ALIGNED(128) server_t sv;
 
@@ -46,27 +45,6 @@ static dvar_t *sv_allowedClan2;
 
 extern dvar_t *com_expectedHunkUsage;
 
-/*
-===============
-SV_InitDvar
-===============
-*/
-
-/*
-===============
-SV_SetConfigstring
-===============
-*/
-/*
-================
-SV_SpawnServer
-
-Change the server to a new map, taking all connected
-clients along with it.
-This is NOT called for map_restart
-================
-*/
-// client-side systems the dedicated server still initialises
 int FX_InitSystem( bool rendererExists );
 void FX_CreateDefaultEffect();
 void Dvar_ClearServerInfoNoUpdateFlags();
@@ -101,6 +79,11 @@ void CL_StartHunkUsers( void );
 void CL_StartLoading( const char *mapname, const char *gametype );
 void UI_LoadIngameMenus( void );
 
+/*
+===============
+SV_SetConfigstring
+===============
+*/
 void SV_SetConfigstring( int index, const char *val )
 {
 	int len, i;
@@ -190,11 +173,6 @@ void SV_SetConfigstring( int index, const char *val )
 	}
 }
 
-/*
-===============
-SV_GetConfigstring
-===============
-*/
 void SV_GetConfigstring( int index, char *buffer, int bufferSize )
 {
 	if ( bufferSize < 1 )
@@ -216,21 +194,11 @@ void SV_GetConfigstring( int index, char *buffer, int bufferSize )
 	Q_strncpyz( buffer, sv.configstrings[index], bufferSize );
 }
 
-/*
-===============
-SV_GetConfigstring
-===============
-*/
 const char* SV_GetConfigstringConst( int index )
 {
 	return sv.configstrings[index] ? sv.configstrings[index] : "";
 }
 
-/*
-===============
-SV_GetConfigValueForKey
-===============
-*/
 const char *SV_GetConfigValueForKey( int start, int max, const char *key )
 {
 	int i;
@@ -250,11 +218,6 @@ const char *SV_GetConfigValueForKey( int start, int max, const char *key )
 	return "";
 }
 
-/*
-===============
-SV_SetConfigValueForKey
-===============
-*/
 void SV_SetConfigValueForKey( int start, int max, const char *key, const char *value )
 {
 	int i;
@@ -574,11 +537,6 @@ void SV_ClearServer( void )
 	Com_Memset( &sv, 0, sizeof( sv ) );
 }
 
-/*
-================
-SV_EnableArchivedSnapshot
-================
-*/
 void SV_EnableArchivedSnapshot( qboolean bEnable )
 {
 	svs.archiveEnabled = bEnable;
@@ -600,11 +558,6 @@ void SV_EnableArchivedSnapshot( qboolean bEnable )
 	svs.cachedSnapshotFrames = (cachedSnapshot_s *)Z_MallocInternal(sizeof(cachedSnapshot_s) * NUM_CACHED_FRAMES);
 }
 
-/*
-===============
-SV_InitArchivedSnapshot
-===============
-*/
 void SV_InitArchivedSnapshot()
 {
 	svs.archiveEnabled = 0;
@@ -615,11 +568,6 @@ void SV_InitArchivedSnapshot()
 	svs.nextCachedSnapshotFrames = 0;
 }
 
-/*
-================
-SV_FreeArchivedSnapshot
-================
-*/
 void SV_FreeArchivedSnapshot()
 {
 	if ( svs.cachedSnapshotEntities )
@@ -653,21 +601,11 @@ void SV_FreeArchivedSnapshot()
 	}
 }
 
-/*
-===============
-Dvar_ResetScriptInfo
-===============
-*/
 void Dvar_ResetScriptInfo()
 {
 	Dvar_ClearServerInfoNoUpdateFlags();
 }
 
-/*
-================
-SV_SaveSystemInfo
-================
-*/
 void SV_SaveSystemInfo()
 {
 	char info[BIG_INFO_STRING];
@@ -684,6 +622,15 @@ void SV_SaveSystemInfo()
 	dvar_modifiedFlags &= ~DVAR_CODINFO;
 }
 
+/*
+================
+SV_SpawnServer
+
+Change the server to a new map, taking all connected
+clients along with it.
+This is NOT called for map_restart
+================
+*/
 void SV_SpawnServer( char *server )
 {
 	int i;
@@ -904,11 +851,6 @@ void SV_SpawnServer( char *server )
 	Com_Printf("-----------------------------------\n");
 }
 
-/*
-===============
-SV_Loaded
-===============
-*/
 bool SV_Loaded()
 {
 	return sv.state == SS_GAME;
@@ -1018,11 +960,6 @@ void SV_FinalMessage( const char *message )
 	}
 }
 
-/*
-==================
-SV_DropAllClients
-==================
-*/
 void SV_DropAllClients()
 {
 	int i;
@@ -1067,7 +1004,6 @@ void SV_Shutdown( const char *finalmsg )
 	SV_MasterShutdown();
 	SV_ShutdownGameProgs();
 
-	// drop all clients
 	SV_DropAllClients();
 
 	// free current level

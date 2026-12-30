@@ -9,7 +9,6 @@ int g_sound_channels = 1;
 int (*current_audioCallback)( audioSample_t * );
 dsound_sample_t *s_recordingSamplePtr;
 dsound_sample_t s_recordingSamples[65];
-// unreferenced slot at retail 0x182cbb4
 int record_dsound_unused = 0;
 bool g_recording_initialized = false;
 bool g_currently_recording = false;
@@ -258,7 +257,6 @@ void DSOUNDRecord_Shutdown( void )
 		Com_Printf("Error releasing direct sound instance!  %s\n", hr);
 }
 
-// Name not recovered; sets the capture sample rate.
 bool DSOUNDRecord_SetFrequency( int frequency )
 {
 	if ( frequency <= 0 )
@@ -267,7 +265,7 @@ bool DSOUNDRecord_SetFrequency( int frequency )
 	return true;
 }
 
-// retail 0x4b79f0 and 0x4b7a00, empty and unreferenced; names unknown
+// original names unknown
 void DSOUNDRecord_Stub_4b79f0( void )
 {
 }

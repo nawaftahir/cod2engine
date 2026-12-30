@@ -1,7 +1,5 @@
-// build identification; original file name unknown
+// original file name unknown
 #include <stdio.h>
-/* 20 unused symbols, no code or data. The retail link had more global symbols here, and the
-   optimizer's choices in later functions depend on that count. */
 static int bn_pad_0;
 static int bn_pad_1;
 static int bn_pad_2;
@@ -26,7 +24,6 @@ static int bn_pad_19;
 #define BUILD_NUMBER "crc6_v1"
 #define BUILD_TIME   "Thu Oct 06 2005 07:13:42PM"
 
-// Mac STABS buf[128]; retail .data ends 128 bytes after this buffer.
 char buildInfo[128];
 
 const char *getBuildNumber( void )

@@ -9,7 +9,6 @@ struct FxCurve
 
 void *Hunk_AllocAlignInternal( int size, int alignment );
 
-// Pads the key array with keys at t = 0 and t = 1 when the source lacks them.
 const FxCurve *FxCurve_AllocAndCreateWithKeys( const float *keyArray, int dimensionCount, int keyCount )
 {
 	bool needStartKey;
@@ -47,7 +46,6 @@ const FxCurve *FxCurve_AllocAndCreateWithKeys( const float *keyArray, int dimens
 	return newCurve;
 }
 
-// Curves live in the hunk and are shared, so a copy is the same pointer.
 const FxCurve *FxCurve_Reference( const FxCurve *curve )
 {
 	return curve;

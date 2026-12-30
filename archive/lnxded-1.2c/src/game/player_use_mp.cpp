@@ -1,11 +1,6 @@
 #include "../qcommon/qcommon.h"
 #include "g_shared.h"
 
-/*
-===============
-Player_UseEntity
-===============
-*/
 void Player_UseEntity( gentity_t *playerEnt, gentity_t *useEnt )
 {
 	void (*use)(gentity_t *, gentity_t *, gentity_t *);
@@ -40,11 +35,6 @@ void Player_UseEntity( gentity_t *playerEnt, gentity_t *useEnt )
 	playerEnt->client->useHoldEntity = ENTITYNUM_NONE;
 }
 
-/*
-===============
-Player_ActivateCmd
-===============
-*/
 bool Player_ActivateCmd( gentity_t *ent )
 {
 	if ( !Scr_IsSystemActive() )
@@ -80,11 +70,6 @@ bool Player_ActivateCmd( gentity_t *ent )
 	return true;
 }
 
-/*
-===============
-Player_ActivateHoldCmd
-===============
-*/
 void Player_ActivateHoldCmd( gentity_t *ent )
 {
 	gentity_t *useEnt;
@@ -113,11 +98,6 @@ void Player_ActivateHoldCmd( gentity_t *ent )
 	Player_UseEntity(ent, useEnt);
 }
 
-/*
-===============
-Player_UpdateActivate
-===============
-*/
 void Player_UpdateActivate( gentity_t *ent )
 {
 	bool useSucceeded;
@@ -156,11 +136,6 @@ void Player_UpdateActivate( gentity_t *ent )
 	}
 }
 
-/*
-===============
-compare_use
-===============
-*/
 static signed int compare_use( const void *num1, const void *num2 )
 {
 	useList_t *a;
@@ -175,11 +150,6 @@ static signed int compare_use( const void *num1, const void *num2 )
 extern const vec3_t useRadius;
 const vec3_t useRadius = { 192.0f, 192.0f, 96.0f };
 
-/*
-===============
-Player_GetUseList
-===============
-*/
 int Player_GetUseList( gentity_t *ent, useList_t *useList )
 {
 	playerState_t *ps;
@@ -203,7 +173,7 @@ int Player_GetUseList( gentity_t *ent, useList_t *useList )
 	int itemEntCount;
 	float dot;
 
-	maxDist = 256.0f; // never read
+	maxDist = 256.0f;
 	itemEntCount = 0;
 
 	ps = &ent->client->ps;
@@ -345,11 +315,6 @@ int Player_GetUseList( gentity_t *ent, useList_t *useList )
 	return useCount;
 }
 
-/*
-===============
-Player_GetItemCursorHint
-===============
-*/
 int Player_GetItemCursorHint( gclient_t *client, gentity_t *traceEnt )
 {
 	gitem_t *item;
@@ -375,11 +340,6 @@ int Player_GetItemCursorHint( gclient_t *client, gentity_t *traceEnt )
 	return hint;
 }
 
-/*
-===============
-Player_SetTurretDropHint
-===============
-*/
 void Player_SetTurretDropHint( gentity_t *ent )
 {
 	gentity_t *turret;
@@ -396,11 +356,6 @@ void Player_SetTurretDropHint( gentity_t *ent )
 	}
 }
 
-/*
-===============
-Player_UpdateCursorHints
-===============
-*/
 void Player_UpdateCursorHints( gentity_t *ent )
 {
 	useList_t useList[MAX_GENTITIES];
@@ -417,7 +372,6 @@ void Player_UpdateCursorHints( gentity_t *ent )
 	ps->cursorHintString = -1;
 	ps->cursorHintEntIndex = ENTITYNUM_NONE;
 
-	// dead
 	if ( ent->health <= 0 )
 		return;
 
@@ -425,7 +379,6 @@ void Player_UpdateCursorHints( gentity_t *ent )
 	if ( ent->client->ps.weaponstate >= WEAPON_BINOCULARS_INIT && ent->client->ps.weaponstate <= WEAPON_BINOCULARS_END )
 		return;
 
-	// using a turret
 	if ( ent->active )
 	{
 		if ( ps->eFlags & EF_TURRET_ACTIVE )
@@ -433,7 +386,6 @@ void Player_UpdateCursorHints( gentity_t *ent )
 		return;
 	}
 
-	// mantling
 	if ( ent->client->ps.pm_flags & PMF_MANTLE )
 		return;
 
@@ -500,11 +452,6 @@ void Player_UpdateCursorHints( gentity_t *ent )
 	}
 }
 
-/*
-===============
-Player_UpdateLookAtEntityTrace
-===============
-*/
 gentity_t* Player_UpdateLookAtEntityTrace( trace_t *trace, const vec3_t start, const vec3_t end,
         int passentitynum, int contentmask, unsigned char *priorityMap, vec3_t vForward )
 {
@@ -518,7 +465,6 @@ gentity_t* Player_UpdateLookAtEntityTrace( trace_t *trace, const vec3_t start, c
 		return NULL;
 	}
 
-	// reject targets hidden by smoke
 	VectorMA(start, trace->fraction * 15000.0f, vForward, hitPos);
 
 	visibility = SV_FX_GetVisibility(start, hitPos);
@@ -531,11 +477,6 @@ gentity_t* Player_UpdateLookAtEntityTrace( trace_t *trace, const vec3_t start, c
 	return &g_entities[trace->entityNum];
 }
 
-/*
-===============
-Player_UpdateLookAtEntity
-===============
-*/
 void Player_UpdateLookAtEntity( gentity_t *ent )
 {
 	WeaponDef *weapDef;
@@ -599,7 +540,6 @@ void Player_UpdateLookAtEntity( gentity_t *ent )
 			if ( VectorLengthSquared(vDelta) < I_square(g_friendlyNameDist->current.decimal) && !ent->client->pLookatEnt )
 				ent->client->pLookatEnt = lookAtEnt;
 
-			// looking at a friend
 			if ( VectorLengthSquared(vDelta) < I_square(g_friendlyfireDist->current.decimal) )
 				ps->pm_flags |= PMF_LOOKAT_FRIEND;
 		}
@@ -608,7 +548,6 @@ void Player_UpdateLookAtEntity( gentity_t *ent )
 			if ( !ent->client->pLookatEnt )
 				ent->client->pLookatEnt = lookAtEnt;
 
-			// looking at an enemy
 			ps->pm_flags |= PMF_LOOKAT_ENEMY;
 		}
 	}

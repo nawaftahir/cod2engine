@@ -1,4 +1,3 @@
-/* CoD2 memory source; callbacks pinned at 1004a950/1004a960/1004a980. */
 #include "jinclude.h"
 #include "jpeglib.h"
 
@@ -28,7 +27,6 @@ term_source (j_decompress_ptr cinfo)
 {
 }
 
-/* Retail expands this setup into the image loader. */
 #ifdef _MSC_VER
 __forceinline
 #endif

@@ -34,9 +34,7 @@ dvar_t *player_breath_gasp_lerp;
 dvar_t *player_breath_snd_lerp;
 dvar_t *player_breath_snd_delay;
 dvar_t *player_toggleBinoculars;
-// unreferenced in retail; filler, name chosen so the linker places it in retail's slot
 int bmUnref21;
-// unreferenced in retail; filler, name chosen so the linker places it in retail's slot
 int bmUnref9[2];
 dvar_t *player_scopeExitOnDamage;
 dvar_t *player_adsExitDelay;
@@ -255,7 +253,6 @@ const char *eventnames[] =
 	"EV_OBITUARY"
 };
 
-// events that are only sent to the client that caused them
 SCE_CONST int singleClientEvents[] =
 {
 	EV_STANCE_FORCE_STAND,
@@ -282,21 +279,6 @@ void BG_AddPredictableEventToPlayerstate( int newEvent, int eventParm, playerSta
 void BG_PlayerStateToEntityState( playerState_t *ps, entityState_t *s, qboolean snap, byte handler );
 void BG_LerpHudColors( const hudelem_t *elem, int time, hudelem_color_t *toColor );
 
-/*
-============
-BG_CheckProneValid
-============
-*/
-/*
-============
-BG_CheckProne
-============
-*/
-/*
-================
-BG_RegisterDvars
-================
-*/
 void BG_RegisterDvars()
 {
 	unsigned short flags = DVAR_CODINFO;
@@ -361,11 +343,6 @@ gitem_t* BG_FindItemForWeapon( int weapon )
 	return &bg_itemlist[weapon];
 }
 
-/*
-===============
-G_FindItem
-===============
-*/
 gitem_t* G_FindItem( const char *pickupName )
 {
 	int iIndex;
@@ -640,14 +617,6 @@ void BG_GetMarkDir( const vec3_t dir, const vec3_t normal, vec3_t out )
 	vec3_t ndir, lnormal;
 	float minDot = 0.3;
 
-	/*
-	if ( dir[0] < 0.001 && dir[1] < 0.001 )
-	{
-		VectorCopy( dir, out );
-		return;
-	}
-	*/
-
 	if ( VectorLength( normal ) < 1.0 )      // this is needed to get rid of (0,0,0) normals (happens with entities?)
 	{
 		VectorSet( lnormal, 0.f, 0.f, 1.f );
@@ -655,8 +624,6 @@ void BG_GetMarkDir( const vec3_t dir, const vec3_t normal, vec3_t out )
 	else
 	{
 		VectorCopy( normal, lnormal );
-		//VectorNormalizeFast( lnormal );
-		//VectorNormalize2( normal, lnormal );
 	}
 
 	VectorNegate( dir, ndir );
@@ -676,11 +643,6 @@ void BG_GetMarkDir( const vec3_t dir, const vec3_t normal, vec3_t out )
 	VectorCopy( ndir, out );
 }
 
-/*
-================
-BG_AddPredictableEventToPlayerstate
-================
-*/
 void BG_AddPredictableEventToPlayerstate( int newEvent, int eventParm, playerState_t *ps )
 {
 	assert(ps);
@@ -1102,11 +1064,7 @@ qboolean BG_CheckProne(int passEntityNum, const vec3_t vPos, float fSize, float 
 {
 	return BG_CheckProneValid(passEntityNum, vPos, fSize, fHeight, fYaw, pfTorsoHeight, pfTorsoPitch, pfWaistPitch, bAlreadyProne, bOnGround, vGroundNormal, handler, proneCheckType, prone_feet_dist);
 }
-/*
-==================
-BG_LerpHudColors
-==================
-*/
+
 void BG_LerpHudColors( const hudelem_t *elem, int time, hudelem_color_t *toColor )
 {
 	float lerp;

@@ -1,5 +1,3 @@
-// Tessellated surface setup, shader arguments, passes and lighting; Retail PC 1.0.
-// Descriptive helper names; historical names unconfirmed.
 #include "r_local.h"
 #include "rb_backend.h"
 #include "rb_drawargs.h"
@@ -10,7 +8,6 @@
 #include <stddef.h>
 #pragma intrinsic(sin)
 
-// These read-only views leave unreconstructed fields opaque, not invented.
 struct GfxWorld
 {
     byte beforeSky[0x20];
@@ -19,7 +16,6 @@ struct GfxWorld
     byte beforeLightmaps[0xe3];
     GfxImage *(*lightmaps)[4];
     GfxImage *smodelLightingImage;
-    // Retail 1003a340.
     float smodelLightingLookupScale[3];
     byte beforeOutdoorLookup[0xa4];
     float outdoorLookupMatrix[4][4];
@@ -37,7 +33,6 @@ struct r_global_permanent_t
         };
         GfxImage *codeImages[8];
     };
-    // Retail 101d1b9c minus rgp 101d0b00.
     byte beforeWorld[0x74];
     GfxWorld *world;
     GfxImage *sunHalfAngleImage, *waterColorImage;
@@ -121,7 +116,6 @@ typedef char shaderArgumentLayoutCheck[(sizeof(MaterialShaderArgument) == 8
     && offsetof(GfxWorld, lightmaps) == 0x108
     && offsetof(GfxWorld, outdoorLookupMatrix) == 0x1c0) ? 1 : -1];
 
-// Dynamic index and vertex uploads.
 extern "C" void Com_Memcpy(void *dest, const void *src, int count);
 void RB_ChangeIndices(IDirect3DIndexBuffer9 *buffer);
 void RB_ChangeStreamSource(int streamIndex, IDirect3DVertexBuffer9 *buffer, int offset, int stride);
@@ -144,7 +138,6 @@ void MatrixTranspose44(const float in[4][4], float out[4][4]);
 void MatrixInverse44(const float *in, float *out);
 void MatrixTransformVector44(const float in[4], const float matrix[4][4], float out[4]);
 
-// Retail 10190600: light-grid directional basis, not an identity matrix.
 static const float s_lightGridLookupMatrix[4][4] = {
     {0.816496551f, -0.408248276f, -0.408248276f, 0.0f},
     {0.0f, 0.707106769f, -0.707106769f, 0.0f},
@@ -164,7 +157,6 @@ void RB_ChangePixelShaderConstants(int destIndex, const float *data, unsigned in
 void RB_SetVertexShaderArguments(int argCount, const MaterialShaderArgument *args);
 void RB_SetPixelShaderArguments(int argCount, const MaterialShaderArgument *args);
 
-// Layout agrees with common_types.h; rule offsets pinned at 10039610.
 struct MaterialStateMapRule
 {
     int stateBitsMask[2], stateBitsValue[2], stateBitsSet[2], stateBitsClear[2];
@@ -263,7 +255,6 @@ typedef char passDx9LayoutCheck[(sizeof(MaterialPassDx9) == 28
     && offsetof(MaterialTechnique, passArray) == 8
     && sizeof(GfxDrawPrimArgs) == 20) ? 1 : -1];
 
-// Mac name; Retail PC body 1003a1a0/402 and D3D9 light slots.
 int RB_DeriveEntityLights(vec4_t *colorForDir, float sunVisibility,
     const Material *material, D3DLIGHT9 *lights, int maxLights);
 
@@ -271,9 +262,7 @@ void RB_SetupEntityLighting(const GfxEntity *entity, GfxEntityLighting *lighting
 void RB_UpdateViewport();
 void RB_SetIteratorFog();
 
-// Retail 10190690: the DX7 lightprobe override owns these four state words.
 static const GfxStateOverride overrideEnableRenormalize = {{-1, -1}, {0x40000000, 0}};
-// Retail 101906a0: all four vertex-declaration FVF values.
 static const DWORD s_fvfForVertDeclType[4] = {
     D3DFVF_XYZ | D3DFVF_NORMAL | D3DFVF_DIFFUSE | D3DFVF_TEX1,
     D3DFVF_XYZ | D3DFVF_DIFFUSE | D3DFVF_TEX2,
@@ -353,8 +342,6 @@ void RB_SetupLighting();
 void RB_DrawTechnique(int vertDeclType, const GfxDrawPrimArgs *args);
 void RB_BeginSurface(const Material *material, int techType, int lmapIndex);
 
-/* Header-style inline helpers. Retail keeps their out-of-line copies at the head of this
-   object in this order (Retail 100381f0..10038426); CoD4 names. */
 inline void Vec4Add(const float *a, const float *b, float *sum)
 {
     sum[0] = a[0] + b[0];
@@ -371,7 +358,6 @@ inline void Vec4Lerp(const float *from, const float *to, float frac, float *resu
     result[3] = from[3] + (to[3] - from[3]) * frac;
 }
 
-// Name unconfirmed; Retail 10038260/4 uncalled retail copy.
 inline GfxImage *RB_GetTextureImage(const MaterialTextureDef *texture)
 {
     return texture->u.image;
@@ -452,7 +438,6 @@ inline void RB_SetStreamSource(int streamIndex, IDirect3DVertexBuffer9 *vb, int 
 }
 
 extern const dvar_t *r_drawPrimFloor, *r_drawPrimCap;
-// Retail 10038430/104, 100384a0/104 and 10038510/114.
 void RB_ChangePixelShader(IDirect3DPixelShader9 *shader)
 {
 	if (dxState.pixelShader != shader)
@@ -490,7 +475,6 @@ void RB_SetFVF(DWORD fvf)
 	dxState.vertexDecl = NULL;
 }
 
-// Retail 10038610/150: the triangle limits do not apply to 2D draws.
 void RB_DrawIndexedPrimitive(const GfxDrawPrimArgs *args)
 {
 	if (!backEnd.projection2D)
@@ -504,7 +488,6 @@ void RB_DrawIndexedPrimitive(const GfxDrawPrimArgs *args)
 	R_DX_CALL(dx.device->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, args->u.buf.baseVertex, args->firstVertexFromBase, args->vertexCount, args->u.buf.baseIndex, args->primCount ));
 }
 
-// Retail 100386b0/282: rollover selects the pool only after clearing used.
 int RB_SetIndexData(const unsigned short *indices, int indexCount)
 {
     int bytes = indexCount * 2;
@@ -517,7 +500,6 @@ int RB_SetIndexData(const unsigned short *indices, int indexCount)
     int baseIndex = (unsigned int)offset >> 1;
     IDirect3DIndexBuffer9 *dxIb = dx.dynamicIndexBuffer->buffer;
 #if GFX_VERSION >= 13
-    // 1.3 retail 10038b10: the buffer use count selects the lock flags, as in RB_SetVertexData
     DWORD flags = dx.dynamicIndexBuffer->used ? D3DLOCK_NOOVERWRITE : D3DLOCK_DISCARD;
 #else
     DWORD flags = !overflow && (dx.gpuSync || offset) ? D3DLOCK_NOOVERWRITE : D3DLOCK_DISCARD;
@@ -534,7 +516,6 @@ int RB_SetIndexData(const unsigned short *indices, int indexCount)
     return baseIndex;
 }
 
-// Retail 100387d0/282: callers handle capacity; offset alone selects lock flags.
 void RB_SetVertexData(unsigned int streamIndex, const void *data, int vertexCount, int stride)
 {
     int bytes = stride * vertexCount;
@@ -551,7 +532,6 @@ void RB_SetVertexData(unsigned int streamIndex, const void *data, int vertexCoun
     dx.dynamicVertexBuffer->used += bytes;
 }
 
-// Retail 100388f0/39: mode 0 leaves the original image and sampler untouched.
 void RB_ApplyImageOverride(const dvar_t *overrideDvar, GfxImage **image, byte *samplerState)
 {
     int mode = overrideDvar->current.integer;
@@ -562,7 +542,6 @@ void RB_ApplyImageOverride(const dvar_t *overrideDvar, GfxImage **image, byte *s
     }
 }
 
-// Retail 10038920: non-2D images bypass material overrides.
 void RB_ApplyMaterialImageOverride(const MaterialTextureDef *texture,
     GfxImage **image, byte *samplerState)
 {
@@ -589,7 +568,6 @@ void RB_ApplyMaterialImageOverride(const MaterialTextureDef *texture,
     }
 }
 
-// Retail PC 1.0 code samplers; Mac switch labels and comments are not proof.
 static void RB_GetTextureFromCode(int code, GfxImage **image, byte *samplerState)
 {
     switch (code)
@@ -644,7 +622,6 @@ static void RB_GetTextureFromCode(int code, GfxImage **image, byte *samplerState
     }
 }
 
-// Retail 10038c00: names are interned pointers; a miss leaves outputs unchanged.
 void RB_GetTextureFromMaterial(const char *name, GfxImage **image,
     byte *samplerState)
 {
@@ -716,7 +693,6 @@ const float *RB_GetCodeMatrix(unsigned int code, int firstRow, int rowCount)
         if (matrix->valid[0]) goto variants;
         RB_ScaleCodeMatrix(1.0f / stack->worldScale, RB_GetCodeMatrix(188, 0, 4), (float *)&matrix->matrix[0]);
         break;
-    // Retail: both codes select normalizedWorldView, including code 220.
     case 216:
         matrix = &stack->normalizedWorldView;
         if (matrix->valid[0]) goto variants;
@@ -782,8 +758,6 @@ static void RB_DeriveOutdoorLookupMatrix(float out[4][4])
     Vec4Add(out[3], outdoorOffset, out[3]);
 }
 
-
-// Retail 100390a0/65 and 100390f0/52; descriptive names.
 void RB_GetShaderCodeConstant(const MaterialArgumentCodeConst *code,
     const float **data, unsigned int *rowCount)
 {
@@ -815,7 +789,6 @@ void RB_GetMaterialConstant(const char *name, const float **data,
     }
 }
 
-// Retail 10039130; name unconfirmed.
 void RB_ChangeVertexShaderConstants(int destIndex, const float *data, unsigned int rowCount)
 {
 	int rowIndex;
@@ -832,7 +805,6 @@ void RB_ChangeVertexShaderConstants(int destIndex, const float *data, unsigned i
 	}
 }
 
-// Retail 10039270; name unconfirmed.
 void RB_ChangePixelShaderConstants(int destIndex, const float *data, unsigned int rowCount)
 {
 	int rowIndex;
@@ -849,8 +821,6 @@ void RB_ChangePixelShaderConstants(int destIndex, const float *data, unsigned in
 	}
 }
 
-// Retail 100393b0: material names are interned pointers, not string hashes.
-// The caller must supply material constants that exist, as in the target.
 void RB_SetVertexShaderArguments(int argCount, const MaterialShaderArgument *args)
 {
     const float *data;
@@ -874,7 +844,6 @@ void RB_SetVertexShaderArguments(int argCount, const MaterialShaderArgument *arg
     }
 }
 
-// Retail 100394a0: material/code constants and both sampler sources.
 void RB_SetPixelShaderArguments(int argCount, const MaterialShaderArgument *args)
 {
     const float *data;
@@ -940,7 +909,6 @@ void RB_RemapStateBits(const int *refStateBits,
     }
 }
 
-// Retail 100396d0/680: programmable pass and both real argument callers.
 void RB_SetupPass(const GfxStateOverride *stateOverride,
     const MaterialPassDx9 *pass, int vertDeclType)
 {
@@ -981,7 +949,6 @@ void RB_SetupPass(const GfxStateOverride *stateOverride,
     RB_SetPixelShaderArguments(pass->pixelArgCount, pass->pixelArgs);
 }
 
-// Retail 10039980: genuine caller of both sampler-source lookups.
 void RB_SetSamplerFromArgument(const MaterialShaderArgument *argument, int samplerIndex)
 {
     GfxImage *image;
@@ -993,7 +960,6 @@ void RB_SetSamplerFromArgument(const MaterialShaderArgument *argument, int sampl
     RB_SetSampler(samplerIndex, samplerState, image);
 }
 
-// Retail 100399d0: D3DCOLOR byte order and truncation, not I_fround.
 void RB_GetObjectiveColorDx7(byte *color)
 {
     float time = backEnd.sceneDef.floatTime;
@@ -1007,7 +973,7 @@ void RB_GetObjectiveColorDx7(byte *color)
     maximum[1] = r_objectiveColorDx7Max->current.color[1] * (1.0f / 255.0f);
     maximum[2] = r_objectiveColorDx7Max->current.color[2] * (1.0f / 255.0f);
     maximum[3] = r_objectiveColorDx7Max->current.color[3] * (1.0f / 255.0f);
-    float blend = 0.5f - ((sinf(fraction * 6.2831855f) * 0.5f));  // doubled parens: retail schedule
+    float blend = 0.5f - ((sinf(fraction * 6.2831855f) * 0.5f));
     float value[4];
     Vec4Lerp(minimum, maximum, blend, value);
     color[0] = (byte)(int)(value[2] * 255.0f);
@@ -1016,7 +982,6 @@ void RB_GetObjectiveColorDx7(byte *color)
     color[3] = (byte)(int)(value[3] * 255.0f);
 }
 
-// Retail 10039b40: real fixed-function pass, including cached stage updates.
 void RB_SetupPassDx7(const GfxStateOverride *stateOverride,
     const MaterialPassDx7 *pass, int vertDeclType)
 {
@@ -1065,7 +1030,6 @@ void RB_SetupPassDx7(const GfxStateOverride *stateOverride,
     }
 }
 
-// Name unconfirmed; Retail 10039fc0/55, an uncalled retail copy inlined in RB_DrawSingleTechnique.
 static void RB_SetupTechniquePass(const GfxStateOverride *stateOverride,
     const MaterialTechnique *technique, int passIndex, int vertDeclType)
 {
@@ -1075,7 +1039,6 @@ static void RB_SetupTechniquePass(const GfxStateOverride *stateOverride,
         RB_SetupPass(stateOverride, &technique->passArray.dx9[passIndex], vertDeclType);
 }
 
-// Retail 1003a000/404: PC has distinct technique and vertex-type arguments.
 void RB_DrawSingleTechnique(int techType, int vertDeclType,
     const GfxDrawPrimArgs *args, const GfxStateOverride *stateOverride)
 {
@@ -1115,7 +1078,6 @@ void RB_SetEntityHwLightsDx7(vec4_t *colorForDir, float sunVisibility)
         R_DX_CALL(dx.device->LightEnable( lightIndex, 0 ));
 }
 
-// Retail 1003a340: PC shader constants are 5,18,24,25, not the Mac alias 0x85.
 void RB_SetupLighting()
 {
     GfxEntityLighting *lighting;
@@ -1166,7 +1128,6 @@ void RB_SetupLighting()
     }
 }
 
-// Retail 1003a580: reload the technique after helpers that can change shared state.
 void RB_DrawTechnique(int vertDeclType, const GfxDrawPrimArgs *args)
 {
     if (backEnd.viewportIsDirty)
@@ -1185,7 +1146,6 @@ void RB_DrawTechnique(int vertDeclType, const GfxDrawPrimArgs *args)
     RB_DrawSingleTechnique(tess.techType, vertDeclType, args, stateOverride);
 }
 
-// Retail 1003a5f0: optimized counts and materialTime are NOT reset here.
 void RB_BeginSurface(const Material *material, int techType, int lmapIndex)
 {
     if (r_logFile->current.integer)
@@ -1201,9 +1161,6 @@ void RB_BeginSurface(const Material *material, int techType, int lmapIndex)
     tess.lmapIndex = lmapIndex;
 }
 
-// Surface submission (Retail 1003a690..1003a99a, right after RB_BeginSurface; Mac rb_shade.c).
-/* Read-only views of existing allocations. These fields are pinned by
-   1003a690 and 1003a8d0; unrecovered prefixes do not allocate extra state. */
 struct SurfaceTechniqueView
 {
     const char *name;
@@ -1236,7 +1193,6 @@ typedef char surfaceViewLayoutCheck[(offsetof(SurfaceMaterialView, techniqueSet)
     && offsetof(SurfacePermanentView, world) == 0x109c
     && offsetof(SurfaceWorldView, vertexBuffer) == 0x30) ? 1 : -1];
 
-// Retail 1003a690: optimized and ordinary counts have distinct lifetimes.
 void RB_DrawOptimizedTessSurface()
 {
     GfxDrawPrimArgs args;
@@ -1259,7 +1215,6 @@ void RB_DrawOptimizedTessSurface()
     else
     {
 #if GFX_VERSION >= 13
-        // 1.3 retail 1003ab82: the cache VB draw holds critical section 0
         R_EnterCriticalSection(0);
 #endif
         RB_SetStreamSource(0, RB_GetSModelCacheVb(), 0, RB_GetSModelCacheVertexSize());
@@ -1272,7 +1227,6 @@ void RB_DrawOptimizedTessSurface()
     tess.optimizedVertexSource = 0;
 }
 
-// Retail 1003a7b0: capacity is checked after index upload, before vertex upload.
 void RB_DrawTessSurface()
 {
     GfxDrawPrimArgs args;
@@ -1293,7 +1247,6 @@ void RB_DrawTessSurface()
     tess.vertexCount = 0;
 }
 
-// Descriptive name; inlined into RB_EndSurface, no PC symbol. Retail copy returns 1 for a null technique.
 static bool RB_IsTechniqueBlocked(const SurfaceTechniqueView *technique)
 {
     if (!technique)
@@ -1309,7 +1262,6 @@ static bool RB_IsTechniqueBlocked(const SurfaceTechniqueView *technique)
     return false;
 }
 
-// Retail 1003a8d0: missing/blocked techniques clear only the three draw counts.
 void RB_EndSurface()
 {
     const SurfaceTechniqueView *technique = ((const SurfaceMaterialView *)tess.material)
@@ -1330,7 +1282,6 @@ void RB_EndSurface()
     }
 }
 
-// Mac rb_shade.c name; Retail 1003a9a0/36. Uncalled in retail (inlined in R_InitRenderCmds).
 void RB_CreateDynamicBuffers()
 {
     tess.indices = (unsigned short *)ri.Hunk_AllocInternal(0x200000);

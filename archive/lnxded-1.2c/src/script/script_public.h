@@ -340,7 +340,7 @@ typedef struct scrVmGlob_s
 	VariableValue eval_stack[2];
 	const char *dialog_error_message;
 	int loading;
-	unsigned int unknownTsc;	// rdtsc >> 16, written by Scr_ResetTimeout, never read; original name unknown
+	unsigned int unknownTsc;	// original name unknown
 	int starttime;
 	unsigned int localVarsStack[MAX_VM_OPERAND_STACK];
 } scrVmGlob_t;
@@ -777,7 +777,6 @@ enum scr_builtin_type_t
 struct scr_localVar_t
 {
 	unsigned int name;
-	// unsigned int sourcePos;
 };
 
 struct Scr_SourcePos_t
@@ -1281,7 +1280,6 @@ void Scr_CompileShutdown();
 extern "C" int yyparse();
 extern "C" void ScriptParse(sval_u *parseData, unsigned char user);
 
-// Parse tree builders called from the C grammar.
 extern "C"
 {
 sval_u node0( int type );

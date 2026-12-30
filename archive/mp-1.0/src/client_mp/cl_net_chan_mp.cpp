@@ -168,15 +168,14 @@ void CL_Netchan_SendOOBPacket(int iLength, const void *pData, netadr_t to)
 
     NET_SendPacket(NS_CLIENT1, iLength, pData, to);
 
-    if (net_profile->current.integer == 0)   /* was dvar+8 (x86 current offset; x64 is 16) */
+    if (net_profile->current.integer == 0)
         return;
 
     NetProf_PrepProfiling(&((clientConnection_t *)clc_base)->pOOBProf);
     NetProf_AddPacket(&((clientConnection_t *)clc_base)->pOOBProf->send, iLength, 0);
 }
 
-// Original name unknown.
-// retail 0x411650; Kisak name
+// original name unknown
 void CL_Netchan_UpdateProfileStats(void)
 {
     if (clc.netchan.pProf) {

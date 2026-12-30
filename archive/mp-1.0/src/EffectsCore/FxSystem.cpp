@@ -4,7 +4,6 @@ struct GfxEntity;
 struct Material;
 struct GfxWorldVertex;
 
-// Renderer exports; only the slots used here (client re 0x60f080).
 struct refexport_t
 {
 	void *unused0[10];
@@ -23,7 +22,6 @@ struct refexport_t
 };
 extern ALIGNED(128) refexport_t re;
 
-// Only the leading fields are read here.
 struct refdef_s
 {
 	int x;
@@ -285,7 +283,6 @@ void FxHelper::AddLightToScene( const vec3_t org, float radius, float red, float
 	re.AddLightToScene(org, radius, red, green, blue);
 }
 
-// Never called; name follows the re slot (lmap 0x1f = none).
 void FxHelper::AddPolyToScene( Material *material, int vertCount, const GfxWorldVertex *verts )
 {
 	re.AddPolyToScene(material, 0x1f, vertCount, verts);
@@ -304,7 +301,6 @@ int FxHelper::GetSeed()
 	return seed;
 }
 
-// retail 0x4984c0, unreferenced
 float FxHelper_Stub_4984c0(float value)
 {
 	return I_fabs(value);

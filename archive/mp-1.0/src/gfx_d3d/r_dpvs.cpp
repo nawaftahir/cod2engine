@@ -1,4 +1,3 @@
-// Portal visibility (DPVS) helpers.
 #include "gfx.h"
 #include <universal/com_math.h>
 
@@ -22,20 +21,17 @@ static DpvsConfig dpvsConfig;
 #define portalViewProjectionMatrix dpvsGlob.projection.viewProjectionMatrix
 #define portalInverseViewProjectionMatrix dpvsGlob.projection.inverseViewProjectionMatrix
 __declspec(align(128)) DpvsScene dpvsScene;
-// Retail retail passes this table from .rdata (10182948) instead of building it on the stack.
 extern const vec4_t standardFrustumSidePlanes[4];
 const vec4_t standardFrustumSidePlanes[4] = {{-1.0f, 0.0f, 0.0f, 1.0f}, {1.0f, 0.0f, 0.0f, 1.0f},
     {0.0f, -1.0f, 0.0f, 1.0f}, {0.0f, 1.0f, 0.0f, 1.0f}};
 void ExpandBounds(const vec3_t mins, const vec3_t maxs, vec3_t outMins, vec3_t outMaxs);
 
-// Name unconfirmed; Retail out-of-line copy 10005c30.
 inline void R_DpvsPlaneSetDist(const float *point, DpvsPlane *plane, float dist)
 {
     float *coeffs = plane->coeffs;
     coeffs[3] = dist - DotProduct(point, coeffs);
 }
 
-// Name unconfirmed; Retail out-of-line copy 10005c50.
 inline void R_DpvsPlaneSetDistAndSides(const float *point, DpvsPlane *plane, float dist)
 {
     R_DpvsPlaneSetDist(point, plane, dist);
@@ -44,13 +40,11 @@ inline void R_DpvsPlaneSetDistAndSides(const float *point, DpvsPlane *plane, flo
     plane->side[2] = FloatAsInt(&plane->coeffs[2]) > 0 ? 20 : 8;
 }
 
-// Name unconfirmed; Retail out-of-line copy 10005cb0.
 inline float R_DpvsPlaneDistToPoint(const DpvsPlane *plane, const float *point)
 {
     return DotProduct(plane->coeffs, point) + plane->coeffs[3];
 }
 
-// CoD4 name; Retail out-of-line copy 10005cd0.
 inline float R_DpvsPlaneMinSignedDistToBox(const DpvsPlane *plane, const float *bounds)
 {
     float dist = *(const float *)((const byte *)bounds + plane->side[1]) * plane->coeffs[1];
@@ -60,7 +54,6 @@ inline float R_DpvsPlaneMinSignedDistToBox(const DpvsPlane *plane, const float *
     return dist;
 }
 
-// CoD4 name; Retail out-of-line copy 10005d00.
 inline float R_DpvsPlaneMaxSignedDistToBox(const DpvsPlane *plane, const float *bounds)
 {
     float dist = *(const float *)((const byte *)bounds + 12 - plane->side[0]) * plane->coeffs[0];
@@ -70,7 +63,6 @@ inline float R_DpvsPlaneMaxSignedDistToBox(const DpvsPlane *plane, const float *
     return dist;
 }
 
-// Name unconfirmed; Retail out-of-line copy 10005d40.
 inline float R_DpvsPlaneViewDist(const DpvsPlane *plane)
 {
     float dist = dpvsViewOrg[1] * plane->coeffs[1];
@@ -80,12 +72,10 @@ inline float R_DpvsPlaneViewDist(const DpvsPlane *plane)
     return dist;
 }
 
-// Brush entity bounds and cell routing.
 extern __declspec(align(128)) GfxScene scene;
 void R_AddBModelSurfaces(GfxSceneEntity *sceneEnt, int entIndex);
 bool R_IsBoundsOutsideViewNoStack(DpvsPlane *planes, int planeCount, const float *bounds);
 
-// Retail: free-list pointer 101ce5e8; each entry holds 64 vec2 points.
 union GfxHullPointsPool
 {
     GfxHullPointsPool *nextFree;
@@ -93,13 +83,8 @@ union GfxHullPointsPool
 };
 int Com_ConvexHull(vec2_t *points, int pointCount, vec2_t *hull);
 
-// Retail caller 0x10009770 uses a plane at 0x101ce588; CoD4 name.
-// Retail 1.0 view origin/direction is at 0x101ce5d0, homogeneous component at +12.
-
 double R_FurthestPointOnWinding(const vec3_t *points, int pointCount, const float *plane);
 
-// Retail: optional far plane pointer 101ce5b4.
-// Retail: fog plane 101ce59c and near-plane pointer 101ce5b0.
 __declspec(noinline) float R_GetFarPlaneDist();
 void R_SetupDpvsForPoint(const GfxViewParms *viewParms);
 void R_SetupDpvsForDir(const GfxViewParms *viewParms);
@@ -122,7 +107,6 @@ GfxPortal *R_NextQueuedPortal();
 double R_FurthestPointOnWinding(const vec3_t *points, int pointCount, const float *plane);
 double R_NearestPointOnWinding(const vec3_t *points, int pointCount, const float *plane);
 
-// Portal clip planes; PC 1.0 addresses pinned from the renderer anchor.
 extern const dvar_t *r_portalBevels;
 extern const dvar_t *r_portalBevelsOnly;
 extern const dvar_t *r_portalMinClipArea;
@@ -131,21 +115,17 @@ void R_GetSidePlaneNormals(const vec3_t *winding, int vertexCount, vec3_t *norma
 
 double R_NearestPointOnWinding(const vec3_t *points, int pointCount, const float *plane);
 
-// Retail Win 1.0 occluder setup: 10005d70 and 100079d0--10007d4f.
 extern const dvar_t *r_showPortals;
 
-// Retail PC scene model drawing, 10008330/112.
 void R_UpdateXModelBounds(GfxSceneEntity *sceneEnt, const GfxEntity *ent);
 void R_SkinXModel(GfxSceneEntity *sceneEnt, GfxEntity *ent, int smodelIndex);
 void R_SkinSceneDObj(GfxSceneEntity *sceneEnt, GfxEntity *ent);
 void R_SkinSceneEnt(GfxSceneEntity *sceneEnt, GfxEntity *ent);
 void R_AddXModelSurfaces(int entIndex);
 
-// Retail 1000a840/129: tangency and unordered plane distances remain visible.
 int R_CullPointAndRadius(const vec_t *origin, float radius,
     const DpvsPlane *planes, int planeCount);
 
-// Visibility-tree gathering.
 extern const dvar_t *r_portalFineCull;
 extern const dvar_t *r_showSModelNames;
 void R_AddDrawSurf(const surfaceType_t *surface, int entIndex, const Material *material, int lmapIndex);
@@ -156,7 +136,6 @@ void R_AddDebugString(DebugGlobals *debug, const float *origin, const float *col
 void R_AddDebugBox(DebugGlobals *debug, const float *mins, const float *maxs, const float *color);
 void R_AddDebugLine(DebugGlobals *debug, const float *start, const float *end, const float *color);
 
-// Portal visitation.
 extern const dvar_t *r_portalWalkLimit;
 extern const dvar_t *r_singleCell;
 extern const dvar_t *r_skipPvs;
@@ -249,7 +228,6 @@ static void R_CreateOccluderEdgePlane(const float *v0, const float *v1, DpvsPlan
     vec3_t delta0, delta1;
     if (dpvsViewOrg[3] != 0.0f)
     {
-        // stand-in: the dead store numbers delta1[0] before delta0[2]
         delta0[0] = ((v0[0] - dpvsViewOrg[0])); delta0[1] = v0[1] - dpvsViewOrg[1]; delta1[0] = 0.0f; delta0[2] = v0[2] - dpvsViewOrg[2];
         delta1[0] = v1[0] - dpvsViewOrg[0]; delta1[1] = v1[1] - dpvsViewOrg[1]; delta1[2] = v1[2] - dpvsViewOrg[2];
         float *coeffs = plane->coeffs;
@@ -295,7 +273,6 @@ void R_GetSidePlaneNormals(const vec3_t *winding, int vertexCount, vec3_t *norma
     }
 }
 
-// Names unconfirmed; Retail out-of-line copies 100061d0, 10006210, 10006260 (NearCornerBehind not inline: no caller left, copy stays).
 bool R_DpvsPlaneNearCornerBehind(const DpvsPlane *plane, const float *bounds)
 {
     return R_DpvsPlaneMinSignedDistToBox(plane, bounds) <= 0.0f;
@@ -311,7 +288,6 @@ inline bool R_DpvsPlaneNearCornerInFront(const DpvsPlane *plane, const float *bo
     return R_DpvsPlaneMinSignedDistToBox(plane, bounds) > 0.0f;
 }
 
-// Retail 100062a0/95: near then far; input count is preserved when both absent.
 __declspec(noinline) int R_AddNearAndFarClipPlanes(DpvsPlane *planes, int planeCount)
 {
     if (portalNearPlane)
@@ -321,7 +297,6 @@ __declspec(noinline) int R_AddNearAndFarClipPlanes(DpvsPlane *planes, int planeC
     return planeCount;
 }
 
-// Retail 10006300/214: stack stamps skip planes proved inside by an ancestor.
 __declspec(noinline) bool R_CullBoxLeaf(const float *bounds, DpvsPlane *planes,
     int planeCount, int stackLevel)
 {
@@ -357,9 +332,7 @@ __declspec(noinline) bool R_CullBoxLeaf(const float *bounds, DpvsPlane *planes,
     }
     return false;
 }
-// Retail adjacent count/pointer at 101ce5c8/101ce5cc.
 
-// Retail 100063e0/205: this path does not inspect ignoreStackLevel.
 bool R_IsBoundsOutsideViewNoStack(DpvsPlane *planes, int planeCount, const float *bounds)
 {
     DpvsPlane *plane = planes;
@@ -394,7 +367,6 @@ bool R_IsBoundsOutsideViewNoStack(DpvsPlane *planes, int planeCount, const float
     return false;
 }
 
-// Retail 100064b0/264: rejected occluder planes keep their parent stack stamp.
 __declspec(noinline) bool R_IsAabbOutsideView(const float *bounds, DpvsPlane *planes,
     int planeCount, int stackLevel)
 {
@@ -434,7 +406,6 @@ __declspec(noinline) bool R_IsAabbOutsideView(const float *bounds, DpvsPlane *pl
     return false;
 }
 
-// Retail 100065c0/157: unordered near-corner distances require child clipping.
 __declspec(noinline) bool R_AabbNeedsChildClipping(const float *bounds, DpvsPlane *planes,
     int planeCount, int stackLevel)
 {
@@ -457,9 +428,6 @@ __declspec(noinline) bool R_AabbNeedsChildClipping(const float *bounds, DpvsPlan
     return false;
 }
 
-
-// Convex winding extrema.
-/* Retail 1.0 convex-winding search and plane coefficients at offsets 0..12. */
 double R_FurthestPointOnWinding(const vec3_t *points, int pointCount, const float *plane)
 {
     int index;
@@ -537,14 +505,11 @@ static void R_AddWorldSurfaceDirect(int surfIndex)
     R_AddDrawSurf(surf->data, surf->sortGroup + 2048, surf->material, surf->lightmapIndex);
 }
 
-// Retail 10006be0/446: transform homogeneous clipping planes and normalize XYZ.
 void R_FrustumClipPlanes(const D3DMATRIX *viewProjection, const vec4_t *sides,
     int sideCount, DpvsPlane *planes)
 {
     const float *matrix = (const float *)viewProjection;
-    // Reproduces retail's unread stores; Retail 10006be0.
     DpvsPlane axisPlanes[8];
-    // stand-in: the zero term in the loop bound folds late and sets the retail x87 order
     int count = sideCount;
     for (int i = 0; i < sideCount + (((count ^ sideCount) << 1) & 2); ++i)
     {
@@ -564,7 +529,6 @@ void R_FrustumClipPlanes(const D3DMATRIX *viewProjection, const vec4_t *sides,
     }
 }
 
-// Retail 10006da0/595: NaN W does not take the near-clipped return.
 static void R_ProjectPortal(int vertexCount, const vec3_t *winding, float *mins,
     float *maxs, DpvsClipChildren *clipChildren)
 {
@@ -625,7 +589,6 @@ static void R_ProjectPortal(int vertexCount, const vec3_t *winding, float *mins,
     *clipChildren = clip;
 }
 
-/* Retail has no standalone copy of these two, so they are macros. */
 #define R_UnprojectPoint(projected, unprojected) \
     do { \
         const D3DMATRIX *matrix = portalInverseViewProjectionMatrix; \
@@ -697,7 +660,6 @@ static int R_AddBevelPlanes(DpvsPlane *planes, int vertexCount, const vec3_t *wi
     return planeCount;
 }
 
-// Retail 10007430/1439. PC has no unused cell parameter found in the CoD4 reference.
 int R_PortalClipPlanes(DpvsPlane *planes, int vertexCount, const vec3_t *winding,
     DpvsClipChildren *clipChildren)
 {
@@ -733,7 +695,6 @@ int R_PortalClipPlanes(DpvsPlane *planes, int vertexCount, const vec3_t *winding
     {
         planes[planeCount] = *portalNearPlane;
         float nearest = R_NearestPointOnWinding(winding, vertexCount, planes[planeCount].coeffs);
-        // three paren layers: retail operand order in the loop above
         if (nearest > 0.0f)
             planes[planeCount].coeffs[3] = (((planes[planeCount].coeffs[3] - nearest)));
         ++planeCount;
@@ -810,7 +771,6 @@ void R_SetupOccludersForCell(const GfxCell *cell, const DpvsPlane *planes, int p
     }
 }
 
-// Retail 10007d60/93: equality and unordered plane distances take child1.
 int R_CellForPoint(const vec_t *origin)
 {
     if (!rgp.world)
@@ -830,7 +790,6 @@ int R_CellForPoint(const vec_t *origin)
     return node->cellIndex;
 }
 
-// Retail 10007dc0/66; name Likely by KisakCOD.
 static bool R_PortalBehindPlane(const GfxPortal *portal, const DpvsPlane *plane)
 {
     const float *v = portal->vertices[0];
@@ -845,7 +804,6 @@ static bool R_PortalBehindPlane(const GfxPortal *portal, const DpvsPlane *plane)
     return true;
 }
 
-// Retail 10007e10/98: each plane must have a strictly front vertex.
 static bool R_PortalBehindAnyPlane(const GfxPortal *portal, const DpvsPlane *planes, int planeCount)
 {
     while (planeCount)
@@ -858,7 +816,6 @@ static bool R_PortalBehindAnyPlane(const GfxPortal *portal, const DpvsPlane *pla
     return false;
 }
 
-// Retail 10007e80/98: an occluder contains the portal only behind all planes.
 static bool R_PortalBehindAllPlanes(const GfxPortal *portal, const DpvsPlane *planes, int planeCount)
 {
     while (planeCount)
@@ -871,9 +828,6 @@ static bool R_PortalBehindAllPlanes(const GfxPortal *portal, const DpvsPlane *pl
     return true;
 }
 
-// Retail adjacent active count/list at 101ce5c0/101ce5c4.
-
-// Retail 10007ef0; side and distance arrays include the closing vertex.
 static const vec3_t *R_ChopPortalWinding(const vec3_t *vertsIn, int *vertexCount,
     const DpvsPlane *plane, vec3_t *vertsOut)
 {
@@ -883,7 +837,6 @@ static const vec3_t *R_ChopPortalWinding(const vec3_t *vertsIn, int *vertexCount
     int frontCount = 0, backCount = 0;
     int vertexIndex, newVertCount;
     const float *v;
-    // stand-in: dead call only sets where this function falls in the compile order.
     if (0) R_FurthestPointOnWinding(0, 0, 0);
     for (vertexIndex = 0; vertexIndex < *vertexCount; ++vertexIndex)
     {
@@ -941,7 +894,6 @@ static const vec3_t *R_ChopPortalWinding(const vec3_t *vertsIn, int *vertexCount
     return vertsOut;
 }
 
-// Retail 100080d0/130: rejection leaves the surface unmarked for other portals.
 static void R_AddWorldSurfaceWithCull(int surfIndex, DpvsPlane *planes,
     int planeCount, int stackLevel)
 {
@@ -954,7 +906,6 @@ static void R_AddWorldSurfaceWithCull(int surfIndex, DpvsPlane *planes,
     R_AddWorldSurfaceDirect(surfIndex);
 }
 
-// Retail 10008160/451: only intersecting nodes recurse; contained nodes draw flat.
 static void R_AddAabbTreeSurfaces_r(GfxAabbTree *tree, DpvsPlane *planes,
     int planeCount, int stackLevel)
 {
@@ -1006,7 +957,6 @@ void R_DrawModel(int entIndex)
     R_AddXModelSurfaces(entIndex);
 }
 
-// Retail 100083a0/288: pose hints and visibility are client callbacks, not DObj calls.
 static void R_DrawCellEntities(const GfxCell *cell, DpvsPlane *planes, int planeCount)
 {
     for (const GfxSceneModelCellRef *ref = cell->modelRefs; ref;
@@ -1040,7 +990,6 @@ static void R_DrawCellEntities(const GfxCell *cell, DpvsPlane *planes, int plane
     }
 }
 
-// Retail 100084c0/161: broad model bounds are scaled and translated, not rotated.
 static void R_GetModelEntityBounds(int entIndex, float *mins, float *maxs)
 {
     const GfxSceneEntity *sceneEnt = &scene.sceneEnts[entIndex];
@@ -1061,8 +1010,6 @@ static void R_GetModelEntityBounds(int entIndex, float *mins, float *maxs)
     for (int i = 0; i < 3; ++i)
         maxs[i] = localMaxs[i] * scale + ent->origin[i];
 }
-
-// Retail 10008570/139; the limit test is equality, not >=.
 
 static void R_LinkEntityToCell(GfxCell *cell, int entIndex, const vec_t *mins, const vec_t *maxs)
 {
@@ -1089,7 +1036,6 @@ static void R_LinkEntityToCell(GfxCell *cell, int entIndex, const vec_t *mins, c
     cell->modelRefs = ref;
 }
 
-// Retail 10008600/335; Mac name agrees with the BSP/cell behavior.
 int R_FilterEntityIntoCells_r(mnode_t *node, int entIndex, const vec_t *mins, const vec_t *maxs)
 {
     int side;
@@ -1133,7 +1079,6 @@ int R_FilterEntityIntoCells_r(mnode_t *node, int entIndex, const vec_t *mins, co
     }
 }
 
-// Name unconfirmed; Retail out-of-line copy at 10008750, no direct callers in retail.
 Bool R_BoundsTooLargeForCellSplit(const vec_t *mins, const vec_t *maxs)
 {
     if (maxs[0] - mins[0] > 1536.0f)
@@ -1146,7 +1091,6 @@ Bool R_BoundsTooLargeForCellSplit(const vec_t *mins, const vec_t *maxs)
     return 0;
 }
 
-// Retail 100087a0/283: bypass cell splitting only for two oversized dimensions.
 static void R_CullModelEntity(int entIndex, DpvsPlane *planes, int planeCount)
 {
     GfxSceneEntity *sceneEnt = &scene.sceneEnts[entIndex];
@@ -1170,7 +1114,6 @@ static void R_CullModelEntity(int entIndex, DpvsPlane *planes, int planeCount)
 }
 
 #pragma optimize("p", on)
-/* Target 0x100088c0; descriptive name, historical symbol unconfirmed. */
 static void R_TransformBoundsCorners(const GfxEntity *entity, vec3_t mins, vec3_t maxs, const vec3_t *bounds)
 {
     mins[0] = 131072.0f;
@@ -1211,7 +1154,6 @@ static void R_TransformBoundsCorners(const GfxEntity *entity, vec3_t mins, vec3_
 #undef TEST_BOUNDS_CORNER
 }
 
-// Retail 100091d0/117; descriptive name, historical symbol unconfirmed.
 void R_CullBrushEntity(int entIndex, DpvsPlane *planes, int planeCount)
 {
     GfxEntity *entity = &scene.def.entities[entIndex];
@@ -1225,7 +1167,6 @@ void R_CullBrushEntity(int entIndex, DpvsPlane *planes, int planeCount)
 
 #pragma optimize("p", off)
 
-// Retail 10009250/88: only model and brush entities participate in cell routing.
 static void R_CullSceneEntities(DpvsPlane *planes, int planeCount)
 {
     int count = scene.def.entityCount;
@@ -1239,7 +1180,6 @@ static void R_CullSceneEntities(DpvsPlane *planes, int planeCount)
     }
 }
 
-// Retail 100092b0/234: the cell's root AABB chooses recursive or flat culling.
 static void R_AddVisibleSurfacesInCell(const GfxCell *cell, DpvsPlane *planes, int planeCount)
 {
     if (dpvsGlob.debug.drawWorld)
@@ -1264,7 +1204,6 @@ static void R_AddVisibleSurfacesInCell(const GfxCell *cell, DpvsPlane *planes, i
         R_DrawCellEntities(cell, planes, planeCount);
 }
 
-// Retail 100093a0/217: a visible cull group publishes all of its surfaces.
 static void R_AddCullGroup(int groupIndex, DpvsPlane *planes, int planeCount)
 {
     const GfxCullGroup *group = &rgp.world->cullGroups[groupIndex];
@@ -1278,7 +1217,6 @@ static void R_AddCullGroup(int groupIndex, DpvsPlane *planes, int planeCount)
         R_AddWorldSurfaceDirect(surfIndex);
 }
 
-/* Retail has no out-of-line copy of this; both static model adders carry it inline. */
 #define R_PUBLISH_STATIC_MODEL(smodelIndex, instance) \
     do { \
         if (r_showSModelNames->current.enabled) \
@@ -1297,7 +1235,6 @@ static void R_AddCullGroup(int groupIndex, DpvsPlane *planes, int planeCount)
         } \
     } while (0)
 
-// Retail 10009480/234.
 static void R_AddStaticModelDirect(int smodelIndex)
 {
     if (rg.smodelDyncs[smodelIndex].viewCount == scene.viewCount)
@@ -1330,7 +1267,6 @@ static void R_AddStaticModelWithCull(int smodelIndex, DpvsPlane *planes,
     R_PUBLISH_STATIC_MODEL(smodelIndex, instance);
 }
 
-// Retail 10009690/55.
 static void R_AddCellCullGroups(const GfxCell *cell, DpvsPlane *planes, int planeCount)
 {
     int count = cell->cullGroupCount;
@@ -1343,7 +1279,6 @@ static void R_AddCellCullGroups(const GfxCell *cell, DpvsPlane *planes, int plan
     }
 }
 
-// Name unconfirmed; Retail uncalled copy 100096d0/38.
 void R_AddCellSurfacesAndCullGroups(const GfxCell *cell, DpvsPlane *planes, int planeCount)
 {
     R_AddVisibleSurfacesInCell(cell, planes, planeCount);
@@ -1351,7 +1286,6 @@ void R_AddCellSurfacesAndCullGroups(const GfxCell *cell, DpvsPlane *planes, int 
         R_AddCellCullGroups(cell, planes, planeCount);
 }
 
-// Retail 10009700/58; descriptive name, not recovered debug information.
 static __declspec(noinline) bool R_IsPortalOccluded(const GfxPortal *portal)
 {
     for (int index = 0; index < activeOccluders.count; ++index)
@@ -1361,7 +1295,6 @@ static __declspec(noinline) bool R_IsPortalOccluded(const GfxPortal *portal)
     return false;
 }
 
-// Names unconfirmed; Retail out-of-line copies 10009740, 10009750, 10009760, no direct callers in retail.
 int R_PortalQueueParent(int index)
 {
     return (index - 1) >> 1;
@@ -1376,7 +1309,6 @@ void R_AssertValidQueue()
 {
 }
 
-// Retail 10009770/161.
 void R_EnqueuePortal(GfxPortal *portal)
 {
     int index;
@@ -1401,7 +1333,6 @@ void R_EnqueuePortal(GfxPortal *portal)
     ++portalQueueCount;
 }
 
-// Retail 10009820/156.
 GfxPortal *R_NextQueuedPortal()
 {
     GfxPortal *top;
@@ -1429,7 +1360,6 @@ GfxPortal *R_NextQueuedPortal()
     return top;
 }
 
-// CoD4 names; Retail out-of-line copies 100098c0 and 10009900, no direct callers in retail.
 GfxHullPointsPool *R_AllocHullPoints()
 {
     GfxHullPointsPool *pool = nextFreeHullPoints;
@@ -1445,7 +1375,6 @@ void R_FreeHullPoints(GfxHullPointsPool *pool)
     nextFreeHullPoints = pool;
 }
 
-// Retail: 10009910; descriptive name Likely by KisakCOD.
 void R_AddVertToPortalHullPoints(GfxPortal *portal, const float *v)
 {
     vec2_t hull[64];
@@ -1475,7 +1404,6 @@ void R_AddVertToPortalHullPoints(GfxPortal *portal, const float *v)
     ++portal->hullPointCount;
 }
 
-// CoD4 name; Retail out-of-line copy at 10009a10, no direct callers in retail.
 bool R_ShouldSkipPortal(const GfxPortal *portal, const DpvsPlane *planes, int planeCount)
 {
     if (portal->writable.isAncestor)
@@ -1519,7 +1447,6 @@ static int R_ChopPortal(const GfxPortal *portal, const DpvsPlane *parentPlane,
     return vertexCount;
 }
 
-// Retail 10009b30: this variant always clips to its parent plane.
 bool R_ChopPortalAndAddHullPoints(GfxPortal *portal, const DpvsPlane *parentPlane,
     const DpvsPlane *planes, int planeCount)
 {
@@ -1533,7 +1460,6 @@ bool R_ChopPortalAndAddHullPoints(GfxPortal *portal, const DpvsPlane *parentPlan
     return true;
 }
 
-// Retail 10009bc0/301. Shared clipping buffers are reused down the traversal.
 static bool R_IsCellInList(const GfxCell *cell, const GfxCell **list, int count)
 {
     for (int index = 0; index < count; ++index)
@@ -1542,7 +1468,6 @@ static bool R_IsCellInList(const GfxCell *cell, const GfxCell **list, int count)
     return false;
 }
 
-// Name and param order unconfirmed; Retail out-of-line copy at 10009bb0 (cell first gives retail regs), no direct callers.
 int R_AddCellToList(const GfxCell *cell, const GfxCell **list, int count)
 {
     list[count] = cell;
@@ -1570,7 +1495,6 @@ int R_GetFurtherCellList_r(const GfxCell *cell, const DpvsPlane *parentPlane,
     return count;
 }
 
-// Retail 10009cf0/167: cells beyond an unclipped opening reuse the current frustum.
 static void R_VisitAllFurtherCells(const GfxCell *cell, const DpvsPlane *parentPlane,
     DpvsPlane *planes, int planeCount)
 {
@@ -1583,7 +1507,6 @@ static void R_VisitAllFurtherCells(const GfxCell *cell, const DpvsPlane *parentP
     }
 }
 
-// Names unconfirmed; Retail out-of-line copies 10009da0, 10009db0, 10009dd0, no direct callers in retail.
 void R_SetAncestorListStatus(GfxPortal *portal, byte value)
 {
     for (; portal; portal = portal->writable.queuedParent)
@@ -1602,12 +1525,10 @@ void R_ClearPortalAncestors(GfxPortal *portal)
         portal->writable.isAncestor = false;
 }
 
-// Retail 10009df0/547: ancestors are marked only while visiting this cell.
 static void R_VisitPortalsForCell(const GfxCell *cell, GfxPortal *parentPortal,
     const DpvsPlane *parentPlane, DpvsPlane *planes, int planeCount,
     DpvsClipChildren clipChildren)
 {
-    // stand-in: dead call only sets where this function falls in the compile order.
     if (0) RB_TessOverflow();
     R_SetupOccludersForCell(cell, planes, planeCount);
     R_AddVisibleSurfacesInCell(cell, planes, planeCount);
@@ -1656,7 +1577,6 @@ static void R_VisitPortalsForCell(const GfxCell *cell, GfxPortal *parentPortal,
         ancestor->writable.isAncestor = false;
 }
 
-// Retail 1000a020/919: arena owns hulls; stack owns the queue and clipped planes.
 static void R_VisitPortals(const GfxCell *cell, const DpvsPlane *parentPlane,
     DpvsPlane *planes, int planeCount)
 {
@@ -1716,7 +1636,6 @@ static void R_VisitPortals(const GfxCell *cell, const DpvsPlane *parentPlane,
     ri.HiSetOffset(mark);
 }
 
-// Retail 1000a3c0/389; name Likely by KisakCOD.
 void R_SetupDpvsForPoint(const GfxViewParms *viewParms)
 {
     VectorCopy(viewParms->origin, dpvsViewOrg);
@@ -1726,7 +1645,6 @@ void R_SetupDpvsForPoint(const GfxViewParms *viewParms)
     portalViewPlane.u.frontal = 255;
     portalNearPlane = &portalViewPlane;
     float zfar = R_GetFarPlaneDist();
-    // Retail: unordered zfar takes the fog-plane branch too.
     if (zfar <= 0.0f)
         portalFarPlane = 0;
     else
@@ -1741,7 +1659,6 @@ void R_SetupDpvsForPoint(const GfxViewParms *viewParms)
     }
 }
 
-// Retail 1000a550/194: directional visibility has no near/far clipping planes.
 void R_SetupDpvsForDir(const GfxViewParms *viewParms)
 {
     VectorNegate(viewParms->axis[0], dpvsViewOrg);
@@ -1755,7 +1672,6 @@ void R_SetupDpvsForDir(const GfxViewParms *viewParms)
     portalFarPlane = 0;
 }
 
-// Name unconfirmed; Retail out-of-line copy at 1000a620, no direct callers in retail.
 void R_SetupViewPlanes(const GfxViewParms *viewParms, const vec4_t *sides, int sideCount, DpvsPlane *planes)
 {
     activeOccluders.count = 0;
@@ -1768,7 +1684,6 @@ void R_SetupViewPlanes(const GfxViewParms *viewParms, const vec4_t *sides, int s
         R_SetupDpvsForDir(viewParms);
 }
 
-// Retail 1000a680/248: route entities before walking all/single/connected cells.
 static void R_AddWorldSurfacesByCell(int cameraCell, DpvsPlane *planes, int planeCount)
 {
     R_CullSceneEntities(planes, planeCount);
@@ -1799,7 +1714,6 @@ static void R_AddWorldSurfacesByCell(int cameraCell, DpvsPlane *planes, int plan
     }
 }
 
-// Retail 1000a780: sky surfaces omit the final fog/far clip plane.
 static void R_AddSkySurfaces(DpvsPlane *planes, int planeCount)
 {
     if (!portalFarPlane)
@@ -1808,7 +1722,6 @@ static void R_AddSkySurfaces(DpvsPlane *planes, int planeCount)
         R_AddWorldSurfaceWithCull(rgp.world->skyStartSurfs[i], planes, planeCount - 1, 0);
 }
 
-// Name unconfirmed; Retail out-of-line copy at 1000a7d0, inlined into R_AddWorldSurfacesDpvs (its push ecx pad needs that edge).
 void R_AddWorldSurfacesAndSky(int cameraCell, DpvsPlane *planes, int planeCount)
 {
     R_AddWorldSurfacesByCell(cameraCell, planes, planeCount);
@@ -1837,7 +1750,6 @@ void R_CullSceneLights(const DpvsPlane *planes, int planeCount)
     }
 }
 
-// Retail 1000a8d0/399: arena buffers outlive portal walking and all light culling.
 void R_AddWorldSurfacesDpvs(const GfxViewParms *viewParms, int cameraCell)
 {
     int occluderMark = ri.HiAlloc(0x1000);

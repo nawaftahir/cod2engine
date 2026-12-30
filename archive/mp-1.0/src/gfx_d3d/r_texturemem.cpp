@@ -1,4 +1,3 @@
-// Video/texture memory detection.
 #undef WIN32_LEAN_AND_MEAN
 #include <initguid.h>
 #include <windows.h>
@@ -90,7 +89,6 @@ static unsigned int R_VideoMemory()
     unsigned int size;
 
     total = R_VideoMemoryForDevice(0);
-    // Stand-in: retail keeps an unreferenced "NULL device" literal at 10197600.
     if (0)
         R_DDEnumCallback(0, (LPSTR)"NULL device", 0, &total, 0);
     if (!total)

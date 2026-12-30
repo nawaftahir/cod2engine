@@ -69,7 +69,7 @@ void Win_ShutdownLocalization(void)
     alocalized_strings = 0;
 }
 
-// retail 0x461f90, unreferenced; name unknown
+// original name unknown
 const char *Win_CopyString_461f90(const char *s)
 {
     return va("%s", s);

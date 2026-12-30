@@ -65,7 +65,6 @@ int Sys_Milliseconds( void )
 	return curtime;
 }
 
-// wall-clock milliseconds since the Epoch
 int Sys_MillisecondsRaw( void )
 {
 	struct timeval tp;
@@ -372,7 +371,7 @@ int Sys_GetProcessorId( void )
 	return CPUID_GENERIC;
 }
 
-// unreferenced; original name unknown
+// original name unknown
 int Sys_NullQuery3( void )
 {
 	return 0;

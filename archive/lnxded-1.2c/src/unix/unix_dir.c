@@ -1,7 +1,6 @@
 #include <string.h>
 #include <dirent.h>
 
-// true when a directory holds anything besides "." and ".."
 int Sys_DirectoryHasEntries( const char *dir )
 {
 	DIR *hdir;

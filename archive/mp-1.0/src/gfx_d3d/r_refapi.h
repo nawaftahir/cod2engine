@@ -1,4 +1,3 @@
-// API59: each field uses its source implementation signature.
 #pragma once
 
 struct MaterialInfoView;

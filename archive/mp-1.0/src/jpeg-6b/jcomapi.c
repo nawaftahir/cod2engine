@@ -30,7 +30,6 @@ jpeg_abort (j_common_ptr cinfo)
 {
   int pool;
 
-  /* Do nothing if called on a not-initialized or destroyed JPEG object. */
   if (cinfo->mem == NULL)
     return;
 
@@ -44,9 +43,6 @@ jpeg_abort (j_common_ptr cinfo)
   /* Reset overall state for possible reuse of object */
   if (cinfo->is_decompressor) {
     cinfo->global_state = DSTATE_START;
-    /* Try to keep application from accessing now-deleted marker list.
-     * A bit kludgy to do it here, but this is the most central place.
-     */
     ((j_decompress_ptr) cinfo)->marker_list = NULL;
   } else {
     cinfo->global_state = CSTATE_START;

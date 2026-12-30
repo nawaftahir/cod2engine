@@ -45,7 +45,6 @@ viewLerpWaypoint_s viewLerp_CrouchProne[] =
 	{ -1, 0, 0},
 };
 
-// unreferenced
 viewLerpWaypoint_s viewLerp_CrouchProneLinear[] =
 {
 	{ 0, 40, 0},
@@ -71,7 +70,6 @@ pmoveHandler_t pmoveHandlers[] =
 	{ G_TraceCapsule, SV_PointContents, G_PlayerEvent },
 };
 
-// unreferenced
 const vec3_t pm_unusedVec0 = { 0.5f, 0.5f, 0.69999999f };
 const vec3_t pm_unusedVec1 = { 19.0f, 12.0f, 9.0f };
 const vec3_t pm_unusedVec2 = { 1.0f, 4.0f, 8.0f };
@@ -112,11 +110,6 @@ void PM_AddTouchEnt( pmove_t *pm, int entityNum );
 float PM_GetViewHeightLerp(const pmove_t *pm, int iFromHeight, int iToHeight);
 void PM_UpdateLean(playerState_t *ps, float msec, usercmd_t *cmd, void (*capsuleTrace)(trace_t *, const float *, const float *, const float *, const float *, int, int));
 
-/*
-===============
-PM_trace
-===============
-*/
 void PM_trace( pmove_t *pm, trace_t *results, const vec3_t start,
                const vec3_t mins, const vec3_t maxs, const vec3_t end,
                int passEntityNum, int contentMask )
@@ -124,11 +117,6 @@ void PM_trace( pmove_t *pm, trace_t *results, const vec3_t start,
 	pmoveHandlers[pm->handler].trace(results, start, mins, maxs, end, passEntityNum, contentMask);
 }
 
-/*
-===============
-PM_playerTrace
-===============
-*/
 void PM_playerTrace( pmove_t *pm, trace_t *results, const vec3_t start,
                      const vec3_t mins, const vec3_t maxs, const vec3_t end,
                      int passEntityNum, int contentMask )
@@ -209,11 +197,6 @@ void PM_ClipVelocity( const vec3_t in, const vec3_t normal, vec3_t out )
 	VectorMA(in, -backoff, normal, out);
 }
 
-/*
-===============
-PM_GetEffectiveStance
-===============
-*/
 int PM_GetEffectiveStance( const playerState_t *ps )
 {
 	if ( ps->viewHeightTarget == CROUCH_VIEWHEIGHT )
@@ -301,11 +284,6 @@ static void PM_Friction( playerState_t *ps, pml_t *pml )
 	vel[2] = vel[2] * newspeed;
 }
 
-/*
-=============
-PM_DoPlayerInertia
-=============
-*/
 bool PM_DoPlayerInertia( playerState_t *ps, float accelspeed, const vec3_t wishdir )
 {
 	float angle;
@@ -334,11 +312,6 @@ bool PM_DoPlayerInertia( playerState_t *ps, float accelspeed, const vec3_t wishd
 	return true;
 }
 
-/*
-=============
-PM_PlayerInertia
-=============
-*/
 float PM_PlayerInertia( playerState_t *ps, float accelspeed, const vec3_t wishdir )
 {
 	if ( ps->pm_type == PM_NOCLIP )
@@ -594,11 +567,6 @@ static float PM_CmdScale_Walk( pmove_t *pm, usercmd_t *cmd )
 	return scale;
 }
 
-/*
-===============
-PM_DamageScale_Walk
-===============
-*/
 float PM_DamageScale_Walk( int damage_timer )
 {
 	float result;
@@ -645,7 +613,6 @@ static void PM_SetMovementDir( pmove_t *pm, pml_t *pml )
 	ps = pm->ps;
 	assert(ps);
 
-	// prone move
 	if ( ps->pm_flags & PMF_PRONE && !(ps->eFlags & EF_TURRET_ACTIVE) )
 	{
 		moveyaw = (int)AngleDelta(ps->proneDirection, ps->viewangles[YAW]);
@@ -666,7 +633,6 @@ static void PM_SetMovementDir( pmove_t *pm, pml_t *pml )
 		return;
 	}
 
-	// ladder move
 	if ( ps->pm_flags & PMF_LADDER )
 	{
 		speed = vectoyaw(ps->vLadderVec) + 180;
@@ -727,11 +693,6 @@ static void PM_SetMovementDir( pmove_t *pm, pml_t *pml )
 	}
 }
 
-/*
-===============
-PM_GroundSurfaceType
-===============
-*/
 int PM_GroundSurfaceType( pml_t *pml )
 {
 	int surfType;
@@ -750,11 +711,6 @@ int PM_GroundSurfaceType( pml_t *pml )
 	return result;
 }
 
-/*
-===================
-PM_FlyMove
-===================
-*/
 void PM_FlyMove( pmove_t *pm, pml_t *pml )
 {
 	int i;
@@ -932,7 +888,6 @@ void PM_WalkMove( pmove_t *pm, pml_t *pml )
 	// project the forward and right directions onto the ground plane
 	PM_ClipVelocity(pml->forward, pml->groundTrace.normal, pml->forward);
 	PM_ClipVelocity(pml->right, pml->groundTrace.normal, pml->right);
-	//
 	Vec3Normalize(pml->forward);
 	Vec3Normalize(pml->right);
 
@@ -1116,11 +1071,6 @@ void PM_NoclipMove( pmove_t *pm, pml_t *pml )
 	VectorMA(ps->origin, pml->frametime, ps->velocity, ps->origin);
 }
 
-/*
-==============
-PM_UFOMove
-==============
-*/
 void PM_UFOMove( pmove_t *pm, pml_t *pml )
 {
 	float speed;
@@ -1250,11 +1200,6 @@ int PM_FootstepForSurface( playerState_t *ps, pml_t *pml )
 	return EV_FOOTSTEP_RUN_DEFAULT + iSurfType;
 }
 
-/*
-=============
-PM_MediumLandingForSurface
-=============
-*/
 int PM_MediumLandingForSurface( pml_t *pml )
 {
 	int iSurfType;
@@ -1278,11 +1223,6 @@ int PM_MediumLandingForSurface( pml_t *pml )
 	return EV_FOOTSTEP_WALK_DEFAULT + iSurfType;
 }
 
-/*
-=============
-PM_LightLandingForSurface
-=============
-*/
 int PM_LightLandingForSurface( pml_t *pml )
 {
 	int iSurfType;
@@ -1306,11 +1246,6 @@ int PM_LightLandingForSurface( pml_t *pml )
 	return EV_FOOTSTEP_RUN_DEFAULT + iSurfType;
 }
 
-/*
-=============
-PM_HardLandingForSurface
-=============
-*/
 int PM_HardLandingForSurface( pml_t *pml )
 {
 	int iSurfType;
@@ -1333,11 +1268,6 @@ int PM_HardLandingForSurface( pml_t *pml )
 	return EV_LANDING_DEFAULT + iSurfType;
 }
 
-/*
-=============
-PM_DamageLandingForSurface
-=============
-*/
 int PM_DamageLandingForSurface( pml_t *pml )
 {
 	int iSurfType;
@@ -1671,11 +1601,6 @@ void PM_GroundTrace( pmove_t *pm, pml_t *pml )
 	PM_AddTouchEnt(pm, trace.entityNum);
 }
 
-/*
-===============
-PM_GetViewHeightLerpTime
-===============
-*/
 int PM_GetViewHeightLerpTime( const playerState_t *ps, int iTarget, int bDown )
 {
 	int lerpTime;
@@ -1703,11 +1628,6 @@ int PM_GetViewHeightLerpTime( const playerState_t *ps, int iTarget, int bDown )
 	return lerpTime;
 }
 
-/*
-================
-PM_ViewHeightTableLerp
-================
-*/
 float PM_ViewHeightTableLerp( int iFrac, viewLerpWaypoint_s *pTable, float *pfPosOfs )
 {
 	int i;
@@ -1752,11 +1672,6 @@ float PM_ViewHeightTableLerp( int iFrac, viewLerpWaypoint_s *pTable, float *pfPo
 	return pTable->fViewHeight;
 }
 
-/*
-================
-PM_GetViewHeightLerp
-================
-*/
 float PM_GetViewHeightLerp(const pmove_t *pm, int iFromHeight, int iToHeight)
 {
 	playerState_t *ps;
@@ -1780,11 +1695,6 @@ float PM_GetViewHeightLerp(const pmove_t *pm, int iFromHeight, int iToHeight)
 	return 0;
 }
 
-/*
-============
-PM_ViewHeightAdjust
-============
-*/
 void PM_ViewHeightAdjust( pmove_t *pm, pml_t *pml )
 {
 	playerState_t *ps;
@@ -2318,11 +2228,6 @@ void PM_CheckDuck( pmove_t *pm, pml_t *pml )
 	}
 }
 
-/*
-===============
-PM_FootstepEvent
-===============
-*/
 void PM_FootstepEvent( pmove_t *pm, pml_t *pml, int iOldBobCycle, int iNewBobCycle, qboolean bFootStep )
 {
 	playerState_t *ps;
@@ -2389,11 +2294,6 @@ void PM_FootstepEvent( pmove_t *pm, pml_t *pml, int iOldBobCycle, int iNewBobCyc
 	}
 }
 
-/*
-===============
-PM_ShouldMakeFootsteps
-===============
-*/
 qboolean PM_ShouldMakeFootsteps( pmove_t *pm )
 {
 	int stance;
@@ -2426,11 +2326,6 @@ qboolean PM_ShouldMakeFootsteps( pmove_t *pm )
 	return qfalse;
 }
 
-/*
-================
-PM_GetFlinchAnim
-================
-*/
 int PM_GetFlinchAnim( float yaw )
 {
 	if ( yaw < 0 )
@@ -2930,11 +2825,6 @@ footstep:
 	PM_FootstepEvent(pm, pml, old, ps->bobCycle, footstep);
 }
 
-/*
-============
-PM_FoliageSounds
-============
-*/
 void PM_FoliageSounds( pmove_t *pm )
 {
 	float speedFrac;
@@ -3025,11 +2915,6 @@ static void PM_DropTimers( playerState_t *ps, pml_t *pml )
 	}
 }
 
-/*
-==================
-PM_UpdateLean
-==================
-*/
 void PM_UpdateLean(playerState_t *ps, float msec, usercmd_t *cmd,
 	void (*capsuleTrace)(trace_t *, const float *, const float *, const float *, const float *, int, int))
 {
@@ -3108,11 +2993,6 @@ void PM_UpdateLean(playerState_t *ps, float msec, usercmd_t *cmd,
 	}
 }
 
-/*
-============
-BG_CheckProneTurned
-============
-*/
 qboolean BG_CheckProneTurned( playerState_t *ps, float newProneYaw, byte handler )
 {
 	float delta;
@@ -3445,11 +3325,6 @@ void PM_UpdateViewAngles( playerState_t *ps, float msec, usercmd_t *cmd, byte ha
 	PM_UpdateLean(ps, msec, cmd, pmoveHandlers[handler].trace);
 }
 
-/*
-==================
-PM_UpdatePronePitch
-==================
-*/
 void PM_UpdatePronePitch( pmove_t *pm, pml_t *pml )
 {
 	float fTargPitch;
@@ -3537,11 +3412,6 @@ void PM_UpdatePronePitch( pmove_t *pm, pml_t *pml )
 	}
 }
 
-/*
-===============
-PM_SetProneMovementOverride
-===============
-*/
 void PM_SetProneMovementOverride( playerState_t *ps )
 {
 	if ( ps->pm_flags & PMF_PRONE )
@@ -3550,11 +3420,6 @@ void PM_SetProneMovementOverride( playerState_t *ps )
 	}
 }
 
-/*
-================
-PM_UpdatePlayerWalkingFlag
-================
-*/
 void PM_UpdatePlayerWalkingFlag( pmove_t *pm )
 {
 	playerState_t *ps;
@@ -3596,21 +3461,11 @@ void PM_UpdatePlayerWalkingFlag( pmove_t *pm )
 	ps->pm_flags |= PMF_ADS_WALK;
 }
 
-/*
-================
-PM_SetLadderFlag
-================
-*/
 void PM_SetLadderFlag( playerState_t *ps )
 {
 	ps->pm_flags |= PMF_LADDER;
 }
 
-/*
-================
-PM_ClearLadderFlag
-================
-*/
 void PM_ClearLadderFlag( playerState_t *ps )
 {
 	if ( ps->pm_flags & PMF_LADDER )
@@ -4283,11 +4138,6 @@ void Pmove( pmove_t *pmove )
 	}
 }
 
-/*
-===============
-BG_GetSpeed
-===============
-*/
 float BG_GetSpeed( const playerState_t *ps, int iTime )
 {
 	if ( ps->pm_flags & PMF_LADDER )

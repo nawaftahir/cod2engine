@@ -1,4 +1,3 @@
-// Quake III q_math.c MSVC implementation; retail 1005daa7 uses unsigned JAE.
 /*
 ===========================================================================
 Copyright (C) 1999-2005 Id Software, Inc.
@@ -20,7 +19,6 @@ along with Foobar; if not, write to the Free Software
 Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 ===========================================================================
 */
-//
 __declspec( naked ) int BoxOnPlaneSide (vec3_t emins, vec3_t emaxs, struct cplane_s *p)
 {
 	static int bops_initialized;

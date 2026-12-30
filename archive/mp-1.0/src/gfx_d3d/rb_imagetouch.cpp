@@ -1,4 +1,3 @@
-// Draw eligible registry images through the existing feedback material.
 #include "r_local.h"
 #include "rb_backend.h"
 #include "r_permanent.h"
@@ -9,7 +8,6 @@ void RB_DrawStretchPic(const Material *material, float x, float y, float w, floa
     float s0, float t0, float s1, float t1, unsigned int color);
 void RB_EndSurface();
 
-// CoD4 name. Retail 10035810/63.
 static void RB_TouchImage(GfxImage *image)
 {
     if (image->mapType == 3)
@@ -21,7 +19,6 @@ static void RB_TouchImage(GfxImage *image)
     }
 }
 
-// Retail 10035850: the original second-zero-semantic branch comes first.
 static int RB_CompareTouchImages(const void *first, const void *second)
 {
     const GfxImage *image0 = *(GfxImage *const *)first;
@@ -36,7 +33,6 @@ static int RB_CompareTouchImages(const void *first, const void *second)
     return image0->semantic - image1->semantic;
 }
 
-// Retail 10035890: use the actual registry and clear feedback after all images.
 void RB_TouchAllImages()
 {
     ImageList list;

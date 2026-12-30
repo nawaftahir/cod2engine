@@ -108,11 +108,6 @@ static client_t *SV_GetPlayerByNum( void )
 	return cl;
 }
 
-/*
-==================
-SV_GetMapBaseName
-==================
-*/
 const char *SV_GetMapBaseName( const char *mapname )
 {
 	return FS_GetMapBaseName(mapname);
@@ -265,31 +260,16 @@ static void SV_MapRestart( qboolean fast_restart )
 	sv.restarting = qfalse;
 }
 
-/*
-================
-SV_MapRestart_f
-================
-*/
 static void SV_MapRestart_f( void )
 {
 	SV_MapRestart(qfalse);
 }
 
-/*
-================
-SV_FastRestart_f
-================
-*/
 static void SV_FastRestart_f( void )
 {
 	SV_MapRestart(qtrue);
 }
 
-/*
-================
-UI_GetMapRotationToken
-================
-*/
 const char *UI_GetMapRotationToken()
 {
 	const char *value;
@@ -308,11 +288,6 @@ const char *UI_GetMapRotationToken()
 	return token;
 }
 
-/*
-================
-SV_MapRotate_f
-================
-*/
 static void SV_MapRotate_f( void )
 {
 	const char *token;
@@ -386,11 +361,6 @@ static void SV_MapRotate_f( void )
 	}
 }
 
-/*
-==================
-SV_KickClient
-==================
-*/
 static int SV_KickClient( client_t *cl, char *playerName, int maxPlayerNameLen )
 {
 	int guid;
@@ -462,11 +432,6 @@ static int SV_KickUser_f( char *playerName, int maxPlayerNameLen )
 	return SV_KickClient(cl, playerName, maxPlayerNameLen);
 }
 
-/*
-==================
-SV_KickClient_f
-==================
-*/
 static int SV_KickClient_f( char *playerName, int maxPlayerNameLen )
 {
 	client_t *cl;
@@ -490,11 +455,6 @@ static int SV_KickClient_f( char *playerName, int maxPlayerNameLen )
 	return SV_KickClient(cl, playerName, maxPlayerNameLen);
 }
 
-/*
-==================
-SV_TempBan_f
-==================
-*/
 static void SV_TempBan_f( void )
 {
 	int guid;
@@ -540,11 +500,6 @@ static void SV_Ban_f( void )
 	SV_BanClient(cl);
 }
 
-/*
-==================
-SV_BanNum_f
-==================
-*/
 static void SV_BanNum_f( void )
 {
 	client_t *cl;
@@ -568,11 +523,6 @@ static void SV_BanNum_f( void )
 	SV_BanClient(cl);
 }
 
-/*
-==================
-SV_Unban_f
-==================
-*/
 static void SV_Unban_f( void )
 {
 	if ( SV_Cmd_Argc() != 2 )
@@ -584,31 +534,16 @@ static void SV_Unban_f( void )
 	SV_UnbanClient(SV_Cmd_Argv(1));
 }
 
-/*
-==================
-SV_Drop_f
-==================
-*/
 static void SV_Drop_f( void )
 {
 	SV_KickUser_f(NULL, 0);
 }
 
-/*
-==================
-SV_DropNum_f
-==================
-*/
 static void SV_DropNum_f( void )
 {
 	SV_KickClient_f(NULL, 0);
 }
 
-/*
-==================
-SV_TempBanNum_f
-==================
-*/
 static void SV_TempBanNum_f( void )
 {
 	int guid;
@@ -729,11 +664,6 @@ static void SV_ConSay_f( void )
 	SV_SendServerCommand(NULL, SV_CMD_CAN_IGNORE, "%c \"\x15%s\"", 104, text);
 }
 
-/*
-==================
-SV_ConTell_f
-==================
-*/
 static void SV_ConTell_f( void )
 {
 	char    *p;
@@ -873,21 +803,11 @@ static void SV_GameCompleteStatus_f( void )
 	SV_MasterGameCompleteStatus();
 }
 
-/*
-=================
-SV_ScriptUsage_f
-=================
-*/
 static void SV_ScriptUsage_f( void )
 {
 	Scr_DumpScriptThreads();
 }
 
-/*
-=================
-SV_StringUsage_f
-=================
-*/
 static void SV_StringUsage_f( void )
 {
 	MT_DumpTree();
@@ -952,22 +872,12 @@ void SV_RemoveOperatorCommands( void )
 	// removing these won't let the server start again
 }
 
-/*
-==================
-SV_AddDedicatedCommands
-==================
-*/
 static void SV_AddDedicatedCommands( void )
 {
 	Cmd_AddCommand("say", SV_ConSay_f);
 	Cmd_AddCommand("tell", SV_ConTell_f);
 }
 
-/*
-==================
-SV_RemoveDedicatedCommands
-==================
-*/
 static void SV_RemoveDedicatedCommands( void )
 {
 	Cmd_RemoveCommand("say");

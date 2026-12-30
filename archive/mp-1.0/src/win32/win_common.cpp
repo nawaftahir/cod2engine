@@ -23,7 +23,6 @@ qboolean Sys_RemoveDirTree( const char *dir )
 
 	len = strlen( dir );
 	hasSlash = dir[len - 1] == '\\' || dir[len - 1] == '/';
-	// the retail call passes fdata.name as a spare argument
 	Com_sprintf( path, sizeof( path ), hasSlash ? "%s*" : "%s\\*", dir, fdata.name );
 
 	handle = _findfirst( path, &fdata );
@@ -247,8 +246,6 @@ void Sys_FreeFileList( char **list )
 	FreeString( list );
 }
 
-// Returns true if the directory holds anything besides ".", ".." and "CVS".
-// The find handle is never closed.
 qboolean Sys_DirectoryHasContents( const char *dir )
 {
 	char search[MAX_OSPATH];
@@ -272,7 +269,6 @@ qboolean Sys_DirectoryHasContents( const char *dir )
 	return qfalse;
 }
 
-// Streaming is not threaded on this platform: plain file reads.
 void Sys_InitStreamThread( void )
 {
 }

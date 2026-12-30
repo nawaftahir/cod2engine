@@ -17,26 +17,26 @@ struct define_s {
     int numparms;
     token_t *parms;
     token_t *tokens;
-    intptr_t next;       /* pointer-as-int -> truncated on x64 (intptr_t==int on x86) */
+    intptr_t next;
     intptr_t hashnext;
 };
 
 struct directive_t {
     char *name;
-    int (*func)(struct source_s *);   /* real handler sig (PC_Directive_*); byte-neutral fn-ptr */
+    int (*func)(struct source_s *);
 };
 
 struct indent_s {
     int type;
     int skip;
     script_t *script;
-    intptr_t next;       /* pointer-as-int -> truncated on x64 (intptr_t==int on x86) */
+    intptr_t next;
 };
 
 struct punctuation_s {
     char *p;
     int n;
-    intptr_t next;   /* linked-list ptr (was int -> truncated on x64; intptr_t==int on x86) */
+    intptr_t next;
 };
 
 struct script_s {

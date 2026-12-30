@@ -1,7 +1,5 @@
 #include "../qcommon/qcommon.h"
 #include "script_public.h"
-/* 8 unused symbols, no code or data. The retail link had more global symbols here, and the
-   optimizer's choices in later functions depend on that count. */
 extern "C" { static int at_pad_0; }
 extern "C" { static int at_pad_1; }
 extern "C" { static int at_pad_2; }
@@ -45,26 +43,11 @@ static const char *propertyNames[] =
 	"complete"
 };
 
-/*
-============
-Scr_CreateAnimationTree
-============
-*/
-/*
-============
-SetAnimCheck
-============
-*/
 void SetAnimCheck( int bAnimCheck )
 {
 	scrAnimGlob.bAnimCheck = bAnimCheck;
 }
 
-/*
-============
-AnimTreeCompileError
-============
-*/
 void AnimTreeCompileError( const char *msg )
 {
 	const char *pos = Com_GetLastTokenPos();
@@ -73,11 +56,6 @@ void AnimTreeCompileError( const char *msg )
 	CompileError(pos - scrAnimGlob.start, "%s", msg);
 }
 
-/*
-============
-GetAnimTreeParseProperties
-============
-*/
 int GetAnimTreeParseProperties()
 {
 	const char *token;
@@ -124,11 +102,6 @@ int GetAnimTreeParseProperties()
 	return flags;
 }
 
-/*
-============
-Scr_EmitAnimationInternal
-============
-*/
 void Scr_EmitAnimationInternal( char *pos, unsigned int animName, unsigned int names, unsigned int sourcePos )
 {
 	VariableValue tempValue;
@@ -153,11 +126,6 @@ void Scr_EmitAnimationInternal( char *pos, unsigned int animName, unsigned int n
 	}
 }
 
-/*
-============
-Scr_EmitAnimation
-============
-*/
 void Scr_EmitAnimation( char *pos, unsigned int animName, unsigned int sourcePos )
 {
 	if ( !scrAnimPub.animTreeNames )
@@ -175,17 +143,6 @@ void MT_FreeIndex( unsigned int nodeNum, int numBytes );
 unsigned int FindVariableIndexHash( unsigned int parentId, unsigned int name );
 unsigned int GetNewVariableIndexInternal3( unsigned int parentId, unsigned int name, unsigned int index );
 
-// retail inlines these at the first AnimTreeParseInternal sites only
-
-
-
-
-
-/*
-============
-AnimTreeParseInternal
-============
-*/
 bool AnimTreeParseInternal( unsigned int parentNode, unsigned int names, bool bIncludeParent, bool bLoop, bool bComplete )
 {
 	const char *token;
@@ -328,11 +285,6 @@ bool AnimTreeParseInternal( unsigned int parentNode, unsigned int names, bool bI
 	return result;
 }
 
-/*
-============
-Scr_AnimTreeParse
-============
-*/
 void Scr_AnimTreeParse( const char *pos, unsigned int parentNode, unsigned int names )
 {
 	Com_BeginParseSession("Scr_AnimTreeParse");
@@ -347,21 +299,11 @@ void Scr_AnimTreeParse( const char *pos, unsigned int parentNode, unsigned int n
 	Com_EndParseSession();
 }
 
-/*
-============
-Hunk_AllocXAnimTreePrecache
-============
-*/
 void *Hunk_AllocXAnimTreePrecache( int size )
 {
 	return Hunk_AllocAlignInternal(size, 4);
 }
 
-/*
-============
-Scr_GetAnimTreeSize
-============
-*/
 int Scr_GetAnimTreeSize( unsigned int parentNode )
 {
 	unsigned int node, name;
@@ -393,11 +335,6 @@ int Scr_GetAnimTreeSize( unsigned int parentNode )
 	return size;
 }
 
-/*
-============
-ConnectScriptToAnim
-============
-*/
 void ConnectScriptToAnim( unsigned int names, int index, unsigned int filename, unsigned int name, int treeIndex )
 {
 	unsigned int animId;
@@ -432,11 +369,6 @@ void ConnectScriptToAnim( unsigned int names, int index, unsigned int filename, 
 	value->codePosValue = NULL;
 }
 
-/*
-============
-Scr_GetAnimsIndex
-============
-*/
 int Scr_GetAnimsIndex( const XAnim *anims )
 {
 	int i;
@@ -455,11 +387,6 @@ int Scr_GetAnimsIndex( const XAnim *anims )
 	return i;
 }
 
-/*
-============
-Scr_GetAnims
-============
-*/
 XAnim *Scr_GetAnims( int index )
 {
 	return scrAnimPub.xanim_lookup[SCR_XANIM_SERVER][index].anims;
@@ -531,11 +458,6 @@ int Scr_CreateAnimationTree( unsigned int parentNode, unsigned int names, XAnim 
 	return childIndex;
 }
 
-/*
-============
-Scr_CheckAnimsDefined
-============
-*/
 void Scr_CheckAnimsDefined( unsigned int names, unsigned int filename )
 {
 	unsigned int name;
@@ -566,11 +488,6 @@ void Scr_CheckAnimsDefined( unsigned int names, unsigned int filename )
 	}
 }
 
-/*
-============
-Scr_PrecacheAnimationTree
-============
-*/
 void Scr_PrecacheAnimationTree( unsigned int parentNode )
 {
 	unsigned int node, name;
@@ -594,11 +511,6 @@ void Scr_PrecacheAnimationTree( unsigned int parentNode )
 	}
 }
 
-/*
-============
-Scr_UsingTreeInternal
-============
-*/
 unsigned int Scr_UsingTreeInternal( const char *filename, unsigned int *index, int user )
 {
 	unsigned int filenameId;
@@ -641,11 +553,6 @@ unsigned int Scr_UsingTreeInternal( const char *filename, unsigned int *index, i
 	return names;
 }
 
-/*
-============
-Scr_UsingTree
-============
-*/
 void Scr_UsingTree( const char *filename, unsigned int sourcePos )
 {
 	if ( !Scr_IsIdentifier(filename) )
@@ -657,11 +564,6 @@ void Scr_UsingTree( const char *filename, unsigned int sourcePos )
 	scrAnimPub.animTreeNames = Scr_UsingTreeInternal(filename, &scrAnimPub.animTreeIndex, SCR_XANIM_SERVER);
 }
 
-/*
-============
-Scr_LoadAnimTreeInternal
-============
-*/
 bool Scr_LoadAnimTreeInternal( const char *filename, unsigned int parentNode, unsigned int names )
 {
 	char extFilename[MAX_QPATH];
@@ -688,11 +590,6 @@ bool Scr_LoadAnimTreeInternal( const char *filename, unsigned int parentNode, un
 	return GetArraySize(parentNode) != 0;
 }
 
-/*
-============
-Scr_LoadAnimTreeAtIndex
-============
-*/
 void Scr_LoadAnimTreeAtIndex( int index, void *(*Alloc)(int), int user )
 {
 	VariableValue tempValue;
@@ -754,11 +651,6 @@ void Scr_LoadAnimTreeAtIndex( int index, void *(*Alloc)(int), int user )
 	scrAnimPub.xanim_lookup[user][index] = animtree;
 }
 
-/*
-============
-Scr_FindAnimTree
-============
-*/
 scr_animtree_t Scr_FindAnimTree( const char *filename )
 {
 	unsigned int fileId, filenameId, xanimId;
@@ -792,11 +684,6 @@ scr_animtree_t Scr_FindAnimTree( const char *filename )
 	return tree;
 }
 
-/*
-============
-Scr_FindAnim
-============
-*/
 void Scr_FindAnim( const char *filename, const char *animName, scr_anim_s *anim, int user )
 {
 	unsigned int name;
@@ -807,11 +694,6 @@ void Scr_FindAnim( const char *filename, const char *animName, scr_anim_s *anim,
 	SL_RemoveRefToString(name);
 }
 
-/*
-============
-AddRefToValue
-============
-*/
 void AddRefToValue( VariableValue *value )
 {
 	AddRefToValue(value->type, value->u);

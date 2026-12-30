@@ -226,35 +226,6 @@ void Scr_CompileStatement( sval_u parseData );
 void Scr_CompileShutdown();
 void AddRefToValue( VariableValue *value );
 
-/*
-============
-EmitSwitchStatementList
-============
-*/
-
-/*
-============
-EmitStatement
-============
-*/
-
-/*
-============
-Scr_CalcLocalVarsStatement
-============
-*/
-
-/*
-============
-EmitStatementList
-============
-*/
-
-/*
-============
-Scr_CompileRemoveRefToString
-============
-*/
 void Scr_CompileRemoveRefToString( unsigned int stringValue )
 {
 	assert(stringValue);
@@ -267,11 +238,6 @@ void Scr_CompileRemoveRefToString( unsigned int stringValue )
 	SL_RemoveRefToString(stringValue);
 }
 
-/*
-============
-EmitCanonicalString
-============
-*/
 void EmitCanonicalString( unsigned int stringValue )
 {
 	assert(stringValue);
@@ -292,11 +258,6 @@ void EmitCanonicalString( unsigned int stringValue )
 	*(unsigned short *)scrCompileGlob.codePos = SL_TransferToCanonicalString(stringValue);
 }
 
-/*
-============
-EmitCanonicalStringConst
-============
-*/
 void EmitCanonicalStringConst( unsigned int stringValue )
 {
 	bool bConstRefCount = scrCompileGlob.bConstRefCount;
@@ -306,11 +267,6 @@ void EmitCanonicalStringConst( unsigned int stringValue )
 	scrCompileGlob.bConstRefCount = bConstRefCount;
 }
 
-/*
-============
-CompileTransferRefToString
-============
-*/
 void CompileTransferRefToString( unsigned int stringValue, unsigned int user )
 {
 	assert(stringValue);
@@ -329,11 +285,6 @@ void CompileTransferRefToString( unsigned int stringValue, unsigned int user )
 	SL_TransferRefToUser(stringValue, user);
 }
 
-/*
-============
-EmitOpcode
-============
-*/
 void EmitOpcode( unsigned int op, int offset, int callType )
 {
 	int i;
@@ -605,86 +556,46 @@ void EmitOpcode( unsigned int op, int offset, int callType )
 	*scrCompilePub.opcodePos = op;
 }
 
-/*
-============
-EmitEnd
-============
-*/
 void EmitEnd()
 {
 	EmitOpcode(OP_End, 0, CALL_NONE);
 }
 
-/*
-============
-EmitReturn
-============
-*/
 void EmitReturn( void )
 {
 	EmitOpcode(OP_Return, -1, CALL_NONE);
 }
 
-/*
-============
-EmitCodepos
-============
-*/
 void EmitInteger( int value )
 {
 	scrCompileGlob.codePos = (byte *)TempMallocAlign( sizeof( int ) );
 	*(int *)scrCompileGlob.codePos = value;
 }
 
-/*
-============
-EmitShort
-============
-*/
 void EmitShort( short value )
 {
 	scrCompileGlob.codePos = (byte *)TempMallocAlign( sizeof( short ) );
 	*(short *)scrCompileGlob.codePos = value;
 }
 
-/*
-============
-EmitUnsignedShort
-============
-*/
 void EmitUnsignedShort( unsigned short value )
 {
 	scrCompileGlob.codePos = (byte *)TempMallocAlign( sizeof( unsigned short ) );
 	*(unsigned short *)scrCompileGlob.codePos = value;
 }
 
-/*
-============
-EmitByte
-============
-*/
 void EmitByte( byte value )
 {
 	scrCompileGlob.codePos = (byte *)TempMalloc( sizeof( byte ) );
 	*(byte *)scrCompileGlob.codePos = value;
 }
 
-/*
-============
-EmitFloat
-============
-*/
 void EmitFloat( float value )
 {
 	scrCompileGlob.codePos = (byte *)TempMallocAlignStrict( sizeof( float ) );
 	*(float *)scrCompileGlob.codePos = value;
 }
 
-/*
-============
-EmitString
-============
-*/
 void EmitString( unsigned int value )
 {
 	scrCompileGlob.codePos = (byte *)TempMallocAlign( sizeof( unsigned short ) );
@@ -697,11 +608,6 @@ void EmitCodepos( const char *pos )
 	*(const char **)scrCompileGlob.codePos = pos;
 }
 
-/*
-============
-EvalUndefined
-============
-*/
 void EvalUndefined( sval_u sourcePos, VariableCompileValue *constValue )
 {
 	assert(constValue);
@@ -709,22 +615,12 @@ void EvalUndefined( sval_u sourcePos, VariableCompileValue *constValue )
 	constValue->sourcePos = sourcePos;
 }
 
-/*
-============
-EmitGetUndefined
-============
-*/
 void EmitGetUndefined( sval_u sourcePos )
 {
 	EmitOpcode( OP_GetUndefined, 1, CALL_NONE );
 	AddOpcodePos( sourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT );
 }
 
-/*
-============
-EvalInteger
-============
-*/
 void EvalInteger( int value, sval_u sourcePos, VariableCompileValue *constValue )
 {
 	assert(constValue);
@@ -733,11 +629,6 @@ void EvalInteger( int value, sval_u sourcePos, VariableCompileValue *constValue 
 	constValue->sourcePos = sourcePos;
 }
 
-/*
-============
-EmitGetInteger
-============
-*/
 void EmitGetInteger( int value, sval_u sourcePos )
 {
 	if ( value >= 0 )
@@ -789,11 +680,6 @@ void EmitGetInteger( int value, sval_u sourcePos )
 	EmitInteger(value);
 }
 
-/*
-============
-EvalFloat
-============
-*/
 void EvalFloat( float value, sval_u sourcePos, VariableCompileValue *constValue )
 {
 	assert(constValue);
@@ -802,11 +688,6 @@ void EvalFloat( float value, sval_u sourcePos, VariableCompileValue *constValue 
 	constValue->sourcePos = sourcePos;
 }
 
-/*
-============
-EmitGetFloat
-============
-*/
 void EmitGetFloat( float value, sval_u sourcePos )
 {
 	EmitOpcode(OP_GetFloat, 1, CALL_NONE);
@@ -814,11 +695,6 @@ void EmitGetFloat( float value, sval_u sourcePos )
 	EmitFloat(value);
 }
 
-/*
-============
-EmitAnimTree
-============
-*/
 void EmitAnimTree( sval_u sourcePos )
 {
 	if ( !scrAnimPub.animTreeIndex )
@@ -830,22 +706,12 @@ void EmitAnimTree( sval_u sourcePos )
 	EmitGetInteger(scrAnimPub.animTreeIndex, sourcePos);
 }
 
-/*
-============
-EmitSetVariableField
-============
-*/
 void EmitSetVariableField( sval_u sourcePos )
 {
 	EmitOpcode(OP_SetVariableField, -1, CALL_NONE);
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-Scr_FindLocalVar
-============
-*/
 int Scr_FindLocalVar( scr_block_s *block, int startIndex, unsigned int name )
 {
 	for ( int i = startIndex; i < block->localVarsCount; i++ )
@@ -859,11 +725,6 @@ int Scr_FindLocalVar( scr_block_s *block, int startIndex, unsigned int name )
 	return -1;
 }
 
-/*
-============
-Scr_FindLocalVarIndex
-============
-*/
 int Scr_FindLocalVarIndex( unsigned int name, sval_u sourcePos, bool create, scr_block_s *block )
 {
 	int i;
@@ -916,11 +777,6 @@ unreachable:
 	return 0;
 }
 
-/*
-============
-EmitCreateLocalVars
-============
-*/
 void EmitCreateLocalVars( scr_block_s *block, sval_u sourcePos )
 {
 	assert(block->localVarsPublicCount >= block->localVarsCreateCount);
@@ -939,11 +795,6 @@ void EmitCreateLocalVars( scr_block_s *block, sval_u sourcePos )
 	block->localVarsCreateCount = block->localVarsPublicCount;
 }
 
-/*
-============
-EmitRemoveLocalVars
-============
-*/
 void EmitRemoveLocalVars( scr_block_s *block, scr_block_s *outerBlock )
 {
 	if ( block->abortLevel != SCR_ABORT_NONE )
@@ -967,11 +818,6 @@ void EmitRemoveLocalVars( scr_block_s *block, scr_block_s *outerBlock )
 	block->localVarsCreateCount = block->localVarsPublicCount;
 }
 
-/*
-============
-EmitNOP2
-============
-*/
 void EmitNOP2( bool lastStatement, unsigned int endSourcePos, scr_block_s *block )
 {
 	int checksum = scrVarPub.checksum;
@@ -989,11 +835,6 @@ void EmitNOP2( bool lastStatement, unsigned int endSourcePos, scr_block_s *block
 	scrVarPub.checksum = checksum + 1;
 }
 
-/*
-============
-Scr_CheckMaxSwitchCases
-============
-*/
 void Scr_CheckMaxSwitchCases( int count )
 {
 	if ( count < MAX_SWITCH_CASES )
@@ -1004,11 +845,6 @@ void Scr_CheckMaxSwitchCases( int count )
 	Com_Error(ERR_DROP, "MAX_SWITCH_CASES exceeded");
 }
 
-/*
-============
-Scr_CheckLocalVarsCount
-============
-*/
 void Scr_CheckLocalVarsCount( int localVarsCount )
 {
 	if ( localVarsCount < LOCAL_VAR_STACK_SIZE )
@@ -1019,11 +855,6 @@ void Scr_CheckLocalVarsCount( int localVarsCount )
 	Com_Error(ERR_DROP, "LOCAL_VAR_STACK_SIZE exceeded");
 }
 
-/*
-============
-Scr_RegisterLocalVar
-============
-*/
 void Scr_RegisterLocalVar( unsigned int name, sval_u sourcePos, scr_block_s *block )
 {
 	if ( block->abortLevel != SCR_ABORT_NONE )
@@ -1042,16 +873,10 @@ void Scr_RegisterLocalVar( unsigned int name, sval_u sourcePos, scr_block_s *blo
 	Scr_CheckLocalVarsCount(block->localVarsCount);
 
 	block->localVars[block->localVarsCount].name = name;
-	// block->localVars[block->localVarsCount].sourcePos = sourcePos.sourcePosValue;
 
 	block->localVarsCount++;
 }
 
-/*
-============
-Scr_CopyBlock
-============
-*/
 void Scr_CopyBlock( scr_block_s *from, scr_block_s **to )
 {
 	if ( *to == NULL )
@@ -1063,11 +888,6 @@ void Scr_CopyBlock( scr_block_s *from, scr_block_s **to )
 	to[0]->localVarsPublicCount = 0;
 }
 
-/*
-============
-Scr_InitFromChildBlocks
-============
-*/
 void Scr_InitFromChildBlocks( scr_block_s **childBlocks, int childCount, scr_block_s *block )
 {
 	int i, childIndex;
@@ -1129,11 +949,6 @@ out:
 	}
 }
 
-/*
-============
-Scr_AppendChildBlocks
-============
-*/
 void Scr_AppendChildBlocks( scr_block_s **childBlocks, int childCount, scr_block_s *block )
 {
 	int i;
@@ -1177,11 +992,6 @@ out:
 	}
 }
 
-/*
-============
-Scr_MergeChildBlocks
-============
-*/
 void Scr_MergeChildBlocks( scr_block_s **childBlocks, int childCount, scr_block_s *block )
 {
 	int i;
@@ -1226,11 +1036,6 @@ void Scr_MergeChildBlocks( scr_block_s **childBlocks, int childCount, scr_block_
 	}
 }
 
-/*
-============
-Scr_TransferBlock
-============
-*/
 void Scr_TransferBlock( scr_block_s *from, scr_block_s *to )
 {
 	int i;
@@ -1274,11 +1079,6 @@ void Scr_TransferBlock( scr_block_s *from, scr_block_s *to )
 	to->abortLevel = SCR_ABORT_NONE;
 }
 
-/*
-============
-EmitSafeSetVariableField
-============
-*/
 void EmitSafeSetVariableField( sval_u expr, sval_u sourcePos, scr_block_s *block )
 {
 	int index = Scr_FindLocalVarIndex(expr.idValue, sourcePos, true, block);
@@ -1298,11 +1098,6 @@ void Scr_CalcLocalVarsSafeSetVariableField( sval_u expr, sval_u sourcePos, scr_b
 	Scr_RegisterLocalVar(expr.idValue, sourcePos, block);
 }
 
-/*
-============
-EmitSafeSetWaittillVariableField
-============
-*/
 void EmitSafeSetWaittillVariableField( sval_u expr, sval_u sourcePos, scr_block_s *block )
 {
 	int index = Scr_FindLocalVarIndex(expr.idValue, sourcePos, true, block);
@@ -1312,11 +1107,6 @@ void EmitSafeSetWaittillVariableField( sval_u expr, sval_u sourcePos, scr_block_
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-EvalString
-============
-*/
 void EvalString( unsigned int value, sval_u sourcePos, VariableCompileValue *constValue )
 {
 	assert(constValue);
@@ -1325,11 +1115,6 @@ void EvalString( unsigned int value, sval_u sourcePos, VariableCompileValue *con
 	constValue->sourcePos = sourcePos;
 }
 
-/*
-============
-EmitGetString
-============
-*/
 void EmitGetString( unsigned int value, sval_u sourcePos )
 {
 	EmitOpcode(OP_GetString, 1, CALL_NONE);
@@ -1338,11 +1123,6 @@ void EmitGetString( unsigned int value, sval_u sourcePos )
 	CompileTransferRefToString(value, 1);
 }
 
-/*
-============
-EvalIString
-============
-*/
 void EvalIString( unsigned int value, sval_u sourcePos, VariableCompileValue *constValue )
 {
 	assert(constValue);
@@ -1351,11 +1131,6 @@ void EvalIString( unsigned int value, sval_u sourcePos, VariableCompileValue *co
 	constValue->sourcePos = sourcePos;
 }
 
-/*
-============
-EmitGetIString
-============
-*/
 void EmitGetIString( unsigned int value, sval_u sourcePos )
 {
 	EmitOpcode(OP_GetIString, 1, CALL_NONE);
@@ -1364,11 +1139,6 @@ void EmitGetIString( unsigned int value, sval_u sourcePos )
 	CompileTransferRefToString(value, 1);
 }
 
-/*
-============
-EmitGetVector
-============
-*/
 void EmitGetVector( const vec3_t value, sval_u sourcePos )
 {
 	EmitOpcode(OP_GetVector, 1, CALL_NONE);
@@ -1382,11 +1152,6 @@ void EmitGetVector( const vec3_t value, sval_u sourcePos )
 	RemoveRefToVector(value);
 }
 
-/*
-============
-EmitValue
-============
-*/
 void EmitValue( VariableCompileValue *constValue )
 {
 	switch ( constValue->value.type )
@@ -1420,11 +1185,6 @@ void EmitValue( VariableCompileValue *constValue )
 	}
 }
 
-/*
-============
-Scr_PushValue
-============
-*/
 void Scr_PushValue( VariableCompileValue *constValue )
 {
 	if ( scrCompilePub.value_count >= VALUE_STACK_SIZE )
@@ -1437,55 +1197,30 @@ void Scr_PushValue( VariableCompileValue *constValue )
 	scrCompilePub.value_count++;
 }
 
-/*
-============
-Scr_PopValue
-============
-*/
 void Scr_PopValue()
 {
 	assert(scrCompilePub.value_count);
 	scrCompilePub.value_count--;
 }
 
-/*
-============
-EmitCastBool
-============
-*/
 void EmitCastBool( sval_u sourcePos )
 {
 	EmitOpcode(OP_CastBool, 0, CALL_NONE);
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-EmitBoolNot
-============
-*/
 void EmitBoolNot( sval_u sourcePos )
 {
 	EmitOpcode(OP_BoolNot, 0, CALL_NONE);
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-EmitBoolComplement
-============
-*/
 void EmitBoolComplement( sval_u sourcePos )
 {
 	EmitOpcode(OP_BoolComplement, 0, CALL_NONE);
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-EmitSize
-============
-*/
 void EmitSize( sval_u expr, sval_u sourcePos, scr_block_s *block )
 {
 	EmitPrimitiveExpression(expr, block);
@@ -1493,88 +1228,48 @@ void EmitSize( sval_u expr, sval_u sourcePos, scr_block_s *block )
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-EmitSelf
-============
-*/
 void EmitSelf( sval_u sourcePos )
 {
 	EmitOpcode(OP_GetSelf, 1, CALL_NONE);
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT);
 }
 
-/*
-============
-EmitLevel
-============
-*/
 void EmitLevel( sval_u sourcePos )
 {
 	EmitOpcode(OP_GetLevel, 1, CALL_NONE);
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT);
 }
 
-/*
-============
-EmitGame
-============
-*/
 void EmitGame( sval_u sourcePos )
 {
 	EmitOpcode(OP_GetGame, 1, CALL_NONE);
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT);
 }
 
-/*
-============
-EmitAnim
-============
-*/
 void EmitAnim( sval_u sourcePos )
 {
 	EmitOpcode(OP_GetAnim, 1, CALL_NONE);
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT);
 }
 
-/*
-============
-EmitSelfObject
-============
-*/
 void EmitSelfObject( sval_u sourcePos )
 {
 	EmitOpcode(OP_GetSelfObject, 0, CALL_NONE);
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT);
 }
 
-/*
-============
-EmitLevelObject
-============
-*/
 void EmitLevelObject( sval_u sourcePos )
 {
 	EmitOpcode(OP_GetLevelObject, 0, CALL_NONE);
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT);
 }
 
-/*
-============
-EmitAnimObject
-============
-*/
 void EmitAnimObject( sval_u sourcePos )
 {
 	EmitOpcode(OP_GetAnimObject, 0, CALL_NONE);
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT);
 }
 
-/*
-============
-EmitLocalVariable
-============
-*/
 void EmitLocalVariable( sval_u expr, sval_u sourcePos, scr_block_s *block )
 {
 	int index = Scr_FindLocalVarIndex(expr.idValue, sourcePos, false, block);
@@ -1599,11 +1294,6 @@ void EmitLocalVariable( sval_u expr, sval_u sourcePos, scr_block_s *block )
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT);
 }
 
-/*
-============
-EmitLocalVariableRef
-============
-*/
 void EmitLocalVariableRef( sval_u expr, sval_u sourcePos, scr_block_s *block )
 {
 	int index = Scr_FindLocalVarIndex(expr.idValue, sourcePos, true, block);
@@ -1618,32 +1308,17 @@ void EmitLocalVariableRef( sval_u expr, sval_u sourcePos, scr_block_s *block )
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT);
 }
 
-/*
-============
-Scr_CalcLocalVarsSafeSetVariableField
-============
-*/
 void Scr_CalcLocalVarsLocalVariableRef( sval_u expr, sval_u sourcePos, scr_block_s *block )
 {
 	Scr_RegisterLocalVar(expr.idValue, sourcePos, block);
 }
 
-/*
-============
-EmitGameRef
-============
-*/
 void EmitGameRef( sval_u sourcePos )
 {
 	EmitOpcode(OP_GetGameRef, 0, CALL_NONE);
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT);
 }
 
-/*
-============
-EmitEvalArray
-============
-*/
 void EmitEvalArray( sval_u sourcePos, sval_u indexSourcePos )
 {
 	EmitOpcode(OP_EvalArray, -1, CALL_NONE);
@@ -1651,11 +1326,6 @@ void EmitEvalArray( sval_u sourcePos, sval_u indexSourcePos )
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT);
 }
 
-/*
-============
-EmitEvalArrayRef
-============
-*/
 void EmitEvalArrayRef( sval_u sourcePos, sval_u indexSourcePos )
 {
 	EmitOpcode(OP_EvalArrayRef, -1, CALL_NONE);
@@ -1663,11 +1333,6 @@ void EmitEvalArrayRef( sval_u sourcePos, sval_u indexSourcePos )
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT);
 }
 
-/*
-============
-EmitClearArray
-============
-*/
 void EmitClearArray( sval_u sourcePos, sval_u indexSourcePos )
 {
 	EmitOpcode(OP_ClearArray, -1, CALL_NONE);
@@ -1675,22 +1340,12 @@ void EmitClearArray( sval_u sourcePos, sval_u indexSourcePos )
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-EmitEmptyArray
-============
-*/
 void EmitEmptyArray( sval_u sourcePos )
 {
 	EmitOpcode(OP_EmptyArray, 1, CALL_NONE);
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT);
 }
 
-/*
-============
-EmitAnimation
-============
-*/
 void EmitAnimation( sval_u anim, sval_u sourcePos )
 {
 	EmitOpcode(OP_GetAnimation, 1, CALL_NONE);
@@ -1701,11 +1356,6 @@ void EmitAnimation( sval_u anim, sval_u sourcePos )
 	Scr_CompileRemoveRefToString(anim.stringValue);
 }
 
-/*
-============
-EmitFieldVariable
-============
-*/
 void EmitFieldVariable( sval_u expr, sval_u field, sval_u sourcePos, scr_block_s *block )
 {
 	EmitPrimitiveExpressionFieldObject(expr, sourcePos, block);
@@ -1714,11 +1364,6 @@ void EmitFieldVariable( sval_u expr, sval_u field, sval_u sourcePos, scr_block_s
 	EmitCanonicalString(field.stringValue);
 }
 
-/*
-============
-EmitFieldVariableRef
-============
-*/
 void EmitFieldVariableRef( sval_u expr, sval_u field, sval_u sourcePos, scr_block_s *block )
 {
 	EmitPrimitiveExpressionFieldObject(expr, sourcePos, block);
@@ -1726,11 +1371,6 @@ void EmitFieldVariableRef( sval_u expr, sval_u field, sval_u sourcePos, scr_bloc
 	EmitCanonicalString(field.stringValue);
 }
 
-/*
-============
-EmitClearFieldVariable
-============
-*/
 void EmitClearFieldVariable( sval_u expr, sval_u field, sval_u sourcePos, sval_u rhsSourcePos, scr_block_s *block )
 {
 	EmitPrimitiveExpressionFieldObject(expr, sourcePos, block);
@@ -1739,11 +1379,6 @@ void EmitClearFieldVariable( sval_u expr, sval_u field, sval_u sourcePos, sval_u
 	EmitCanonicalString(field.stringValue);
 }
 
-/*
-============
-EmitObject
-============
-*/
 void EmitObject( sval_u expr, sval_u sourcePos )
 {
 	int classnum, entnum;
@@ -1811,32 +1446,17 @@ void EmitObject( sval_u expr, sval_u sourcePos )
 	}
 }
 
-/*
-============
-EmitDecTop
-============
-*/
 void EmitDecTop()
 {
 	EmitOpcode(OP_DecTop, -1, CALL_NONE);
 }
 
-/*
-============
-EmitCastFieldObject
-============
-*/
 void EmitCastFieldObject( sval_u sourcePos )
 {
 	EmitOpcode(OP_CastFieldObject, -1, CALL_NONE);
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-EmitArrayVariable
-============
-*/
 void EmitArrayVariable( sval_u expr, sval_u index, sval_u sourcePos, sval_u indexSourcePos, scr_block_s *block )
 {
 	EmitExpression(index, block);
@@ -1844,11 +1464,6 @@ void EmitArrayVariable( sval_u expr, sval_u index, sval_u sourcePos, sval_u inde
 	EmitEvalArray(sourcePos, indexSourcePos);
 }
 
-/*
-============
-EmitArrayVariableRef
-============
-*/
 void EmitArrayVariableRef( sval_u expr, sval_u index, sval_u sourcePos, sval_u indexSourcePos, scr_block_s *block )
 {
 	EmitExpression(index, block);
@@ -1856,21 +1471,11 @@ void EmitArrayVariableRef( sval_u expr, sval_u index, sval_u sourcePos, sval_u i
 	EmitEvalArrayRef(sourcePos, indexSourcePos);
 }
 
-/*
-============
-Scr_CalcLocalVarsArrayVariableRef
-============
-*/
 void Scr_CalcLocalVarsArrayVariableRef( sval_u expr, scr_block_s *block )
 {
 	Scr_CalcLocalVarsArrayPrimitiveExpressionRef(expr, block);
 }
 
-/*
-============
-EmitClearArrayVariable
-============
-*/
 void EmitClearArrayVariable( sval_u expr, sval_u index, sval_u sourcePos, sval_u indexSourcePos, scr_block_s *block )
 {
 	EmitExpression(index, block);
@@ -1878,11 +1483,6 @@ void EmitClearArrayVariable( sval_u expr, sval_u index, sval_u sourcePos, sval_u
 	EmitClearArray(sourcePos, indexSourcePos);
 }
 
-/*
-============
-EmitVariableExpression
-============
-*/
 void EmitVariableExpression( sval_u expr, scr_block_s *block )
 {
 	switch ( expr.node[0].type )
@@ -1899,8 +1499,6 @@ void EmitVariableExpression( sval_u expr, scr_block_s *block )
 		EmitFieldVariable(expr.node[1], expr.node[2], expr.node[3], block);
 		break;
 
-	// 1.0's node-type enum has no ENUM_vector: ENUM_object is 0x4F here, one below
-	// the CoD2rev (1.3) value. Target: cmp DWORD PTR [ebp-0x8],0x4f
 	case ENUM_object - 1:
 		EmitObject(expr.node[1], expr.node[2]);
 		break;
@@ -1913,11 +1511,6 @@ void EmitVariableExpression( sval_u expr, scr_block_s *block )
 	}
 }
 
-/*
-============
-GetExpressionCount
-============
-*/
 int GetExpressionCount( sval_u exprlist )
 {
 	sval_u *node;
@@ -1931,11 +1524,6 @@ int GetExpressionCount( sval_u exprlist )
 	return expr_count;
 }
 
-/*
-============
-EmitExpressionList
-============
-*/
 int EmitExpressionList( sval_u exprlist, scr_block_s *block )
 {
 	sval_u *node;
@@ -1950,11 +1538,6 @@ int EmitExpressionList( sval_u exprlist, scr_block_s *block )
 	return expr_count;
 }
 
-/*
-============
-GetSingleParameter
-============
-*/
 sval_u* GetSingleParameter( sval_u exprlist )
 {
 	sval_u *node;
@@ -1974,11 +1557,6 @@ sval_u* GetSingleParameter( sval_u exprlist )
 	return 0;
 }
 
-/*
-============
-AddExpressionListOpcodePos
-============
-*/
 void AddExpressionListOpcodePos( sval_u exprlist )
 {
 	if ( !scrVarPub.developer )
@@ -1992,11 +1570,6 @@ void AddExpressionListOpcodePos( sval_u exprlist )
 	}
 }
 
-/*
-============
-AddFilePrecache
-============
-*/
 unsigned int AddFilePrecache( unsigned int filename, unsigned int sourcePos, bool include )
 {
 	assert(scrCompileGlob.precachescriptList);
@@ -2013,11 +1586,6 @@ unsigned int AddFilePrecache( unsigned int filename, unsigned int sourcePos, boo
 	return GetObjectA( GetVariable( scrCompilePub.scriptsPos, filename ) );
 }
 
-/*
-============
-EmitFunction
-============
-*/
 void EmitFunction(sval_u func, sval_u sourcePos)
 {
 	VariableValue count;
@@ -2155,11 +1723,6 @@ emit_function:
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-EmitGetFunction
-============
-*/
 void EmitGetFunction( sval_u func, sval_u sourcePos )
 {
 	EmitOpcode(OP_GetFunction, 1, CALL_NONE);
@@ -2167,11 +1730,6 @@ void EmitGetFunction( sval_u func, sval_u sourcePos )
 	EmitFunction(func, sourcePos);
 }
 
-/*
-============
-AddFunction
-============
-*/
 int AddFunction( intptr_t func, const char *pName )
 {
 	int i;
@@ -2197,11 +1755,6 @@ int AddFunction( intptr_t func, const char *pName )
 	return i;
 }
 
-/*
-============
-EmitPostScriptFunction
-============
-*/
 void EmitPostScriptFunction( sval_u func, int param_count, bool bMethod, sval_u nameSourcePos )
 {
 	if ( !bMethod )
@@ -2213,11 +1766,6 @@ void EmitPostScriptFunction( sval_u func, int param_count, bool bMethod, sval_u 
 	EmitFunction(func, nameSourcePos);
 }
 
-/*
-============
-EmitPostScriptFunctionPointer
-============
-*/
 void EmitPostScriptFunctionPointer( sval_u expr, int param_count, bool bMethod, sval_u nameSourcePos, sval_u sourcePos, scr_block_s *block )
 {
 	EmitExpression(expr, block);
@@ -2231,11 +1779,6 @@ void EmitPostScriptFunctionPointer( sval_u expr, int param_count, bool bMethod, 
 	AddOpcodePos(nameSourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT);
 }
 
-/*
-============
-EmitPostScriptThread
-============
-*/
 void EmitPostScriptThread( sval_u func, int param_count, bool bMethod, sval_u sourcePos )
 {
 	if ( !bMethod )
@@ -2248,11 +1791,6 @@ void EmitPostScriptThread( sval_u func, int param_count, bool bMethod, sval_u so
 	EmitInteger(param_count);
 }
 
-/*
-============
-EmitPostScriptThreadPointer
-============
-*/
 void EmitPostScriptThreadPointer( sval_u expr, int param_count, bool bMethod, sval_u sourcePos, scr_block_s *block )
 {
 	EmitExpression(expr, block);
@@ -2266,11 +1804,6 @@ void EmitPostScriptThreadPointer( sval_u expr, int param_count, bool bMethod, sv
 	EmitInteger(param_count);
 }
 
-/*
-============
-EmitPostScriptFunctionCall
-============
-*/
 void EmitPostScriptFunctionCall( sval_u func_name, int param_count, bool bMethod, sval_u nameSourcePos, scr_block_s *block )
 {
 	switch ( func_name.node[0].type )
@@ -2285,11 +1818,6 @@ void EmitPostScriptFunctionCall( sval_u func_name, int param_count, bool bMethod
 	}
 }
 
-/*
-============
-EmitPostScriptThreadCall
-============
-*/
 void EmitPostScriptThreadCall( sval_u func_name, int param_count, bool bMethod, sval_u sourcePos, sval_u nameSourcePos, scr_block_s *block )
 {
 	switch ( func_name.node[0].type )
@@ -2306,11 +1834,6 @@ void EmitPostScriptThreadCall( sval_u func_name, int param_count, bool bMethod, 
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-EmitPreFunctionCall
-============
-*/
 void EmitPreFunctionCall( sval_u func_name )
 {
 	if ( func_name.node[0].type == ENUM_script_call )
@@ -2319,11 +1842,6 @@ void EmitPreFunctionCall( sval_u func_name )
 	}
 }
 
-/*
-============
-EmitPostFunctionCall
-============
-*/
 void EmitPostFunctionCall( sval_u func_name, int param_count, bool bMethod, scr_block_s *block )
 {
 	switch ( func_name.node[0].type )
@@ -2338,11 +1856,6 @@ void EmitPostFunctionCall( sval_u func_name, int param_count, bool bMethod, scr_
 	}
 }
 
-/*
-============
-Scr_GetBuiltin
-============
-*/
 unsigned int Scr_GetBuiltin( sval_u func_name )
 {
 	if ( func_name.node[0].type != ENUM_script_call )
@@ -2372,11 +1885,6 @@ unsigned int Scr_GetBuiltin( sval_u func_name )
 	return func_name.node[1].idValue;
 }
 
-/*
-============
-Scr_BeginDevScript
-============
-*/
 void Scr_BeginDevScript( int *type, char **savedPos )
 {
 	if ( scrCompilePub.developer_statement != SCR_DEV_NO )
@@ -2399,11 +1907,6 @@ void Scr_BeginDevScript( int *type, char **savedPos )
 	}
 }
 
-/*
-============
-Scr_EndDevScript
-============
-*/
 void Scr_EndDevScript( int type, char **savedPos )
 {
 	if ( type != BUILTIN_DEVELOPER_ONLY )
@@ -2420,11 +1923,6 @@ void Scr_EndDevScript( int type, char **savedPos )
 	}
 }
 
-/*
-============
-Scr_GetCacheType
-============
-*/
 int Scr_GetCacheType( int type )
 {
 	switch ( type )
@@ -2437,11 +1935,6 @@ int Scr_GetCacheType( int type )
 	}
 }
 
-/*
-============
-Scr_GetUncacheType
-============
-*/
 int Scr_GetUncacheType( int type )
 {
 	switch ( type )
@@ -2454,11 +1947,6 @@ int Scr_GetUncacheType( int type )
 	}
 }
 
-/*
-============
-EmitCallBuiltinOpcode
-============
-*/
 void EmitCallBuiltinOpcode( int param_count, sval_u sourcePos )
 {
 	unsigned int opcode;
@@ -2480,11 +1968,6 @@ void EmitCallBuiltinOpcode( int param_count, sval_u sourcePos )
 	}
 }
 
-/*
-============
-EmitCallBuiltinMethodOpcode
-============
-*/
 void EmitCallBuiltinMethodOpcode( int param_count, sval_u sourcePos )
 {
 	unsigned int opcode;
@@ -2506,11 +1989,6 @@ void EmitCallBuiltinMethodOpcode( int param_count, sval_u sourcePos )
 	}
 }
 
-/*
-============
-EmitCall
-============
-*/
 void EmitCall( sval_u func_name, sval_u params, bool bStatement, scr_block_s *block )
 {
 	int param_count;
@@ -2607,11 +2085,6 @@ script_function:
 	}
 }
 
-/*
-============
-EmitMethod
-============
-*/
 void EmitMethod( sval_u expr, sval_u func_name, sval_u params, sval_u methodSourcePos, bool bStatement, scr_block_s *block )
 {
 	int param_count;
@@ -2713,11 +2186,6 @@ script_function:
 	}
 }
 
-/*
-============
-LinkThread
-============
-*/
 void LinkThread( unsigned int threadCountId, VariableValue *pos, bool allowFarCall )
 {
 	VariableValue count;
@@ -2764,11 +2232,6 @@ void LinkThread( unsigned int threadCountId, VariableValue *pos, bool allowFarCa
 	}
 }
 
-/*
-============
-LinkFile
-============
-*/
 void LinkFile( unsigned int fileId )
 {
 	unsigned int threadCountPtr, threadCountId, posId;
@@ -2806,11 +2269,6 @@ void LinkFile( unsigned int fileId )
 	}
 }
 
-/*
-============
-SpecifyThreadPosition
-============
-*/
 unsigned int SpecifyThreadPosition( unsigned int posId, unsigned int name, unsigned int sourcePos, int type )
 {
 	VariableValue pos;
@@ -2843,11 +2301,6 @@ unsigned int SpecifyThreadPosition( unsigned int posId, unsigned int name, unsig
 	return id;
 }
 
-/*
-============
-SetThreadPosition
-============
-*/
 void SetThreadPosition( unsigned int posId, sval_u sourcePos )
 {
 	char *codePos;
@@ -2856,11 +2309,6 @@ void SetThreadPosition( unsigned int posId, sval_u sourcePos )
 	GetVariableValueAddress( FindVariable( posId, 1 ) )->codePosValue = codePos;
 }
 
-/*
-============
-EmitCallExpression
-============
-*/
 void EmitCallExpression( sval_u expr, bool bStatement, scr_block_s *block )
 {
 	switch ( expr.node[0].type )
@@ -2875,11 +2323,6 @@ void EmitCallExpression( sval_u expr, bool bStatement, scr_block_s *block )
 	}
 }
 
-/*
-============
-EmitCallExpressionFieldObject
-============
-*/
 void EmitCallExpressionFieldObject( sval_u expr, scr_block_s *block )
 {
 	switch ( expr.node[0].type )
@@ -2896,11 +2339,6 @@ void EmitCallExpressionFieldObject( sval_u expr, scr_block_s *block )
 	}
 }
 
-/*
-============
-Scr_CreateVector
-============
-*/
 void Scr_CreateVector( VariableCompileValue *constValue, VariableValue *value )
 {
 	vec3_t vec;
@@ -2930,11 +2368,6 @@ void Scr_CreateVector( VariableCompileValue *constValue, VariableValue *value )
 	value->u.vectorValue = Scr_AllocVector(vec);
 }
 
-/*
-============
-EvalPrimitiveExpressionList
-============
-*/
 bool EvalPrimitiveExpressionList( sval_u exprlist, sval_u sourcePos, VariableCompileValue *constValue )
 {
 	int expr_count;
@@ -2970,11 +2403,6 @@ bool EvalPrimitiveExpressionList( sval_u exprlist, sval_u sourcePos, VariableCom
 	return false;
 }
 
-/*
-============
-EmitOrEvalPrimitiveExpressionList
-============
-*/
 bool EmitOrEvalPrimitiveExpressionList( sval_u exprlist, sval_u sourcePos, VariableCompileValue *constValue, scr_block_s *block )
 {
 	int expr_count;
@@ -3031,11 +2459,6 @@ bool EmitOrEvalPrimitiveExpressionList( sval_u exprlist, sval_u sourcePos, Varia
 	return 0;
 }
 
-/*
-============
-EmitExpressionListFieldObject
-============
-*/
 void EmitExpressionListFieldObject( sval_u exprlist, sval_u sourcePos, scr_block_s *block )
 {
 	sval_u *node = GetSingleParameter(exprlist);
@@ -3049,11 +2472,6 @@ void EmitExpressionListFieldObject( sval_u exprlist, sval_u sourcePos, scr_block
 	CompileError(sourcePos.sourcePosValue, "not an object");
 }
 
-/*
-============
-EvalPrimitiveExpression
-============
-*/
 bool EvalPrimitiveExpression( sval_u expr, VariableCompileValue *constValue )
 {
 	float value;
@@ -3110,11 +2528,6 @@ evalFloat:
 	}
 }
 
-/*
-============
-EmitOrEvalPrimitiveExpression
-============
-*/
 bool EmitOrEvalPrimitiveExpression( sval_u expr, VariableCompileValue *constValue, scr_block_s *block )
 {
 	switch ( expr.node[0].type )
@@ -3171,11 +2584,6 @@ bool EmitOrEvalPrimitiveExpression( sval_u expr, VariableCompileValue *constValu
 	}
 }
 
-/*
-============
-EmitPrimitiveExpression
-============
-*/
 void EmitPrimitiveExpression( sval_u expr, scr_block_s *block )
 {
 	VariableCompileValue constValue;
@@ -3189,11 +2597,6 @@ void EmitPrimitiveExpression( sval_u expr, scr_block_s *block )
 	}
 }
 
-/*
-============
-EmitBoolOrExpression
-============
-*/
 void EmitBoolOrExpression( sval_u expr1, sval_u expr2, sval_u expr1sourcePos, sval_u expr2sourcePos, scr_block_s *block )
 {
 	const char *pos, *nextPos;
@@ -3218,11 +2621,6 @@ void EmitBoolOrExpression( sval_u expr1, sval_u expr2, sval_u expr1sourcePos, sv
 	*(unsigned short *)pos = offset;
 }
 
-/*
-============
-EmitBoolAndExpression
-============
-*/
 void EmitBoolAndExpression( sval_u expr1, sval_u expr2, sval_u expr1sourcePos, sval_u expr2sourcePos, scr_block_s *block )
 {
 	const char *pos, *nextPos;
@@ -3247,11 +2645,6 @@ void EmitBoolAndExpression( sval_u expr1, sval_u expr2, sval_u expr1sourcePos, s
 	*(unsigned short *)pos = offset;
 }
 
-/*
-============
-EvalBinaryOperatorExpression
-============
-*/
 bool EvalBinaryOperatorExpression( sval_u expr1, sval_u expr2, sval_u opcode, sval_u sourcePos, VariableCompileValue *constValue )
 {
 	VariableCompileValue constValue1;
@@ -3284,11 +2677,6 @@ bool EvalBinaryOperatorExpression( sval_u expr1, sval_u expr2, sval_u opcode, sv
 	return true;
 }
 
-/*
-============
-EmitOrEvalBinaryOperatorExpression
-============
-*/
 bool EmitOrEvalBinaryOperatorExpression( sval_u expr1, sval_u expr2, sval_u opcode, sval_u sourcePos, VariableCompileValue *constValue, scr_block_s *block )
 {
 	VariableCompileValue constValue1, constValue2;
@@ -3328,11 +2716,6 @@ bool EmitOrEvalBinaryOperatorExpression( sval_u expr1, sval_u expr2, sval_u opco
 	return false;
 }
 
-/*
-============
-EmitBinaryEqualsOperatorExpression
-============
-*/
 void EmitBinaryEqualsOperatorExpression( sval_u lhs, sval_u rhs, sval_u opcode, sval_u sourcePos, scr_block_s *block )
 {
 	assert(!scrCompileGlob.bConstRefCount);
@@ -3343,7 +2726,6 @@ void EmitBinaryEqualsOperatorExpression( sval_u lhs, sval_u rhs, sval_u opcode, 
 	scrCompileGlob.bConstRefCount = false;
 	EmitExpression(rhs, block);
 
-	// the opcode is stored in the node's low byte
 	EmitOpcode(*(const char *)&opcode, -1, CALL_NONE);
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 
@@ -3351,21 +2733,11 @@ void EmitBinaryEqualsOperatorExpression( sval_u lhs, sval_u rhs, sval_u opcode, 
 	EmitSetVariableField(sourcePos);
 }
 
-/*
-============
-Scr_CalcLocalVarsBinaryEqualsOperatorExpression
-============
-*/
 void Scr_CalcLocalVarsBinaryEqualsOperatorExpression( sval_u expr, scr_block_s *block )
 {
 	Scr_CalcLocalVarsVariableExpressionRef(expr, block);
 }
 
-/*
-============
-EvalExpression
-============
-*/
 bool EvalExpression( sval_u expr, VariableCompileValue *constValue )
 {
 	switch ( expr.node[0].type )
@@ -3380,11 +2752,6 @@ bool EvalExpression( sval_u expr, VariableCompileValue *constValue )
 	return false;
 }
 
-/*
-============
-EmitOrEvalExpression
-============
-*/
 bool EmitOrEvalExpression( sval_u expr, VariableCompileValue *constValue, scr_block_s *block )
 {
 	switch ( expr.node[0].type )
@@ -3418,11 +2785,6 @@ bool EmitOrEvalExpression( sval_u expr, VariableCompileValue *constValue, scr_bl
 	}
 }
 
-/*
-============
-EmitExpression
-============
-*/
 void EmitExpression( sval_u expr, scr_block_s *block )
 {
 	VariableCompileValue constValue;
@@ -3433,11 +2795,6 @@ void EmitExpression( sval_u expr, scr_block_s *block )
 	}
 }
 
-/*
-============
-EmitVariableExpressionRef
-============
-*/
 void EmitVariableExpressionRef( sval_u expr, scr_block_s *block )
 {
 	switch ( expr.node[0].type )
@@ -3455,8 +2812,6 @@ void EmitVariableExpressionRef( sval_u expr, scr_block_s *block )
 		break;
 
 	case ENUM_self_field:
-	// 1.0's node-type enum has no ENUM_vector: ENUM_object is 0x4F here, one below
-	// the CoD2rev (1.3) value. Target: cmp DWORD PTR [ebp-0x8],0x4f
 	case ENUM_object - 1:
 		CompileError(expr.node[2].sourcePosValue, !scrCompilePub.script_loading
 			? "not an lvalue"
@@ -3465,11 +2820,6 @@ void EmitVariableExpressionRef( sval_u expr, scr_block_s *block )
 	}
 }
 
-/*
-============
-Scr_CalcLocalVarsVariableExpressionRef
-============
-*/
 void Scr_CalcLocalVarsVariableExpressionRef( sval_u expr, scr_block_s *block )
 {
 	switch ( expr.node[0].type )
@@ -3484,11 +2834,6 @@ void Scr_CalcLocalVarsVariableExpressionRef( sval_u expr, scr_block_s *block )
 	}
 }
 
-/*
-============
-EmitArrayPrimitiveExpressionRef
-============
-*/
 void EmitArrayPrimitiveExpressionRef( sval_u expr, sval_u sourcePos, scr_block_s *block )
 {
 	switch ( expr.node[0].type )
@@ -3507,11 +2852,6 @@ void EmitArrayPrimitiveExpressionRef( sval_u expr, sval_u sourcePos, scr_block_s
 	}
 }
 
-/*
-============
-Scr_CalcLocalVarsArrayPrimitiveExpressionRef
-============
-*/
 void Scr_CalcLocalVarsArrayPrimitiveExpressionRef( sval_u expr, scr_block_s *block )
 {
 	switch ( expr.node[0].type )
@@ -3522,11 +2862,6 @@ void Scr_CalcLocalVarsArrayPrimitiveExpressionRef( sval_u expr, scr_block_s *blo
 	}
 }
 
-/*
-============
-EmitPrimitiveExpressionFieldObject
-============
-*/
 void EmitPrimitiveExpressionFieldObject( sval_u expr, sval_u sourcePos, scr_block_s *block )
 {
 	switch ( expr.node[0].type )
@@ -3562,11 +2897,6 @@ void EmitPrimitiveExpressionFieldObject( sval_u expr, sval_u sourcePos, scr_bloc
 	}
 }
 
-/*
-============
-EmitExpressionFieldObject
-============
-*/
 void EmitExpressionFieldObject( sval_u expr, sval_u sourcePos, scr_block_s *block )
 {
 	switch ( expr.node[0].type )
@@ -3581,11 +2911,6 @@ void EmitExpressionFieldObject( sval_u expr, sval_u sourcePos, scr_block_s *bloc
 	}
 }
 
-/*
-============
-ConnectBreakStatements
-============
-*/
 void ConnectBreakStatements()
 {
 	assert(!scrCompilePub.value_count);
@@ -3597,11 +2922,6 @@ void ConnectBreakStatements()
 	}
 }
 
-/*
-============
-ConnectContinueStatements
-============
-*/
 void ConnectContinueStatements()
 {
 	const char *codePos = (char *)TempMalloc(0);
@@ -3612,21 +2932,11 @@ void ConnectContinueStatements()
 	}
 }
 
-/*
-============
-IsUndefinedPrimitiveExpression
-============
-*/
 bool IsUndefinedPrimitiveExpression( sval_u expr )
 {
 	return expr.node[0].type == ENUM_undefined;
 }
 
-/*
-============
-IsUndefinedExpression
-============
-*/
 int IsUndefinedExpression( sval_u expr )
 {
 	if ( expr.node[0].type == ENUM_primitive_expression )
@@ -3634,11 +2944,6 @@ int IsUndefinedExpression( sval_u expr )
 	return 0;
 }
 
-/*
-============
-EmitClearVariableExpression
-============
-*/
 bool EmitClearVariableExpression( sval_u expr, sval_u rhsSourcePos, scr_block_s *block )
 {
 	switch ( expr.node[0].type )
@@ -3655,8 +2960,6 @@ bool EmitClearVariableExpression( sval_u expr, sval_u rhsSourcePos, scr_block_s 
 		break;
 
 	case ENUM_self_field:
-	// 1.0's node-type enum has no ENUM_vector: ENUM_object is 0x4F here, one below
-	// the CoD2rev (1.3) value. Target: cmp DWORD PTR [ebp-0xc],0x4f
 	case ENUM_object - 1:
 		CompileError(expr.node[2].sourcePosValue, !scrCompilePub.script_loading
 			? "not an lvalue"
@@ -3667,11 +2970,6 @@ bool EmitClearVariableExpression( sval_u expr, sval_u rhsSourcePos, scr_block_s 
 	return true;
 }
 
-/*
-============
-EmitAssignmentStatement
-============
-*/
 void EmitAssignmentStatement( sval_u lhs, sval_u rhs, sval_u sourcePos, sval_u rhsSourcePos, scr_block_s *block )
 {
 	if ( (unsigned char)IsUndefinedExpression(rhs) )
@@ -3687,31 +2985,16 @@ void EmitAssignmentStatement( sval_u lhs, sval_u rhs, sval_u sourcePos, sval_u r
 	EmitSetVariableField(sourcePos);
 }
 
-/*
-============
-Scr_CalcLocalVarsAssignmentStatement
-============
-*/
 void Scr_CalcLocalVarsAssignmentStatement( sval_u lhs, sval_u rhs, scr_block_s *block )
 {
 	Scr_CalcLocalVarsVariableExpressionRef(lhs, block);
 }
 
-/*
-============
-EmitCallExpressionStatement
-============
-*/
 void EmitCallExpressionStatement( sval_u expr, scr_block_s *block )
 {
 	EmitCallExpression( expr, true, block );
 }
 
-/*
-============
-EmitReturnStatement
-============
-*/
 void EmitReturnStatement( sval_u expr, sval_u sourcePos, scr_block_s *block )
 {
 	if ( block->abortLevel == SCR_ABORT_NONE )
@@ -3725,11 +3008,6 @@ void EmitReturnStatement( sval_u expr, sval_u sourcePos, scr_block_s *block )
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-EmitEndStatement
-============
-*/
 void EmitEndStatement( sval_u sourcePos, scr_block_s *block )
 {
 	if ( block->abortLevel == SCR_ABORT_NONE )
@@ -3741,11 +3019,6 @@ void EmitEndStatement( sval_u sourcePos, scr_block_s *block )
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_BREAKPOINT);
 }
 
-/*
-============
-EmitWaitStatement
-============
-*/
 void EmitWaitStatement( sval_u expr, sval_u sourcePos, sval_u waitSourcePos, scr_block_s *block )
 {
 	EmitExpression(expr, block);
@@ -3756,11 +3029,6 @@ void EmitWaitStatement( sval_u expr, sval_u sourcePos, sval_u waitSourcePos, scr
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-EmitWaittillFrameEnd
-============
-*/
 void EmitWaittillFrameEnd( sval_u sourcePos )
 {
 	EmitOpcode(OP_waittillFrameEnd, 0, CALL_NONE);
@@ -3768,11 +3036,6 @@ void EmitWaittillFrameEnd( sval_u sourcePos )
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-EmitIfStatement
-============
-*/
 void EmitIfStatement( sval_u expr, sval_u stmt, sval_u sourcePos, bool lastStatement, unsigned int endSourcePos, scr_block_s *block, sval_u *ifStatBlock )
 {
 	const char *pos, *nextPos;
@@ -3797,11 +3060,6 @@ void EmitIfStatement( sval_u expr, sval_u stmt, sval_u sourcePos, bool lastState
 	*(unsigned short *)pos = offset;
 }
 
-/*
-============
-Scr_CalcLocalVarsIfStatement
-============
-*/
 void Scr_CalcLocalVarsIfStatement( sval_u stmt, scr_block_s *block, sval_u *ifStatBlock )
 {
 	Scr_CopyBlock( block, &ifStatBlock->block );
@@ -3809,11 +3067,6 @@ void Scr_CalcLocalVarsIfStatement( sval_u stmt, scr_block_s *block, sval_u *ifSt
 	Scr_MergeChildBlocks( &ifStatBlock->block, 1, block );
 }
 
-/*
-============
-EmitIfElseStatement
-============
-*/
 void EmitIfElseStatement( sval_u expr, sval_u stmt1, sval_u stmt2, sval_u sourcePos, sval_u elseSourcePos, bool lastStatement, unsigned int endSourcePos, scr_block_s *block, sval_u *ifStatBlock, sval_u *elseStatBlock )
 {
 	const char *pos1, *pos2, *nextPos1, *nextPos2;
@@ -3889,11 +3142,6 @@ void EmitIfElseStatement( sval_u expr, sval_u stmt1, sval_u stmt2, sval_u source
 	Scr_InitFromChildBlocks(childBlocks, childCount, block);
 }
 
-/*
-============
-Scr_CalcLocalVarsIfElseStatement
-============
-*/
 void Scr_CalcLocalVarsIfElseStatement( sval_u stmt1, sval_u stmt2, scr_block_s *block, sval_u *ifStatBlock, sval_u *elseStatBlock )
 {
 	scr_block_s *childBlocks[2];
@@ -3940,11 +3188,6 @@ void Scr_CalcLocalVarsIfElseStatement( sval_u stmt1, sval_u stmt2, scr_block_s *
 	Scr_MergeChildBlocks(childBlocks, childCount, block);
 }
 
-/*
-============
-Scr_AddBreakBlock
-============
-*/
 void Scr_AddBreakBlock( scr_block_s *block )
 {
 	if ( block->abortLevel )
@@ -3963,11 +3206,6 @@ void Scr_AddBreakBlock( scr_block_s *block )
 	(*scrCompileGlob.breakChildCount)++;
 }
 
-/*
-============
-Scr_AddContinueBlock
-============
-*/
 void Scr_AddContinueBlock( scr_block_s *block )
 {
 	if ( block->abortLevel )
@@ -3986,11 +3224,6 @@ void Scr_AddContinueBlock( scr_block_s *block )
 	(*scrCompileGlob.continueChildCount)++;
 }
 
-/*
-============
-EmitWhileStatement
-============
-*/
 void EmitWhileStatement( sval_u expr, sval_u stmt, sval_u sourcePos, sval_u whileSourcePos, scr_block_s *block, sval_u *whileStatBlock )
 {
 	const char *pos1;
@@ -4167,11 +3400,6 @@ void EmitWhileStatement( sval_u expr, sval_u stmt, sval_u sourcePos, sval_u whil
 	scrCompileGlob.continueChildCount = oldContinueChildCount;
 }
 
-/*
-============
-Scr_CalcLocalVarsWhileStatement
-============
-*/
 void Scr_CalcLocalVarsWhileStatement( sval_u expr, sval_u stmt, scr_block_s *block, sval_u *whileStatBlock )
 {
 	int abortLevel;
@@ -4256,11 +3484,6 @@ void Scr_CalcLocalVarsWhileStatement( sval_u expr, sval_u stmt, scr_block_s *blo
 	scrCompileGlob.continueChildCount = oldContinueChildCount;
 }
 
-/*
-============
-EmitForStatement
-============
-*/
 void EmitForStatement( sval_u stmt1, sval_u expr, sval_u stmt2, sval_u stmt, sval_u sourcePos, sval_u forSourcePos, scr_block_s *block, sval_u *forStatBlock, sval_u *forStatPostBlock )
 {
 	const char *pos1;
@@ -4451,11 +3674,6 @@ void EmitForStatement( sval_u stmt1, sval_u expr, sval_u stmt2, sval_u stmt, sva
 	scrCompileGlob.continueChildCount = oldContinueChildCount;
 }
 
-/*
-============
-Scr_CalcLocalVarsForStatement
-============
-*/
 void Scr_CalcLocalVarsForStatement( sval_u stmt1, sval_u expr, sval_u stmt2, sval_u stmt, scr_block_s *block, sval_u *forStatBlock, sval_u *forStatPostBlock )
 {
 	int abortLevel;
@@ -4555,11 +3773,6 @@ void Scr_CalcLocalVarsForStatement( sval_u stmt1, sval_u expr, sval_u stmt2, sva
 	scrCompileGlob.continueChildCount = oldContinueChildCount;
 }
 
-/*
-============
-EmitIncStatement
-============
-*/
 void EmitIncStatement( sval_u expr, sval_u sourcePos, scr_block_s *block )
 {
 	assert(!scrCompileGlob.forceNotCreate);
@@ -4574,21 +3787,11 @@ void EmitIncStatement( sval_u expr, sval_u sourcePos, scr_block_s *block )
 	EmitSetVariableField(sourcePos);
 }
 
-/*
-============
-Scr_CalcLocalVarsIncStatement
-============
-*/
 void Scr_CalcLocalVarsIncStatement( sval_u expr, scr_block_s *block )
 {
 	Scr_CalcLocalVarsVariableExpressionRef(expr, block);
 }
 
-/*
-============
-EmitDecStatement
-============
-*/
 void EmitDecStatement( sval_u expr, sval_u sourcePos, scr_block_s *block )
 {
 	assert(!scrCompileGlob.forceNotCreate);
@@ -4603,11 +3806,6 @@ void EmitDecStatement( sval_u expr, sval_u sourcePos, scr_block_s *block )
 	EmitSetVariableField(sourcePos);
 }
 
-/*
-============
-EmitFormalParameterListInternal
-============
-*/
 void EmitFormalParameterListInternal( sval_u *node, scr_block_s *block )
 {
 	while ( 1 )
@@ -4623,11 +3821,6 @@ void EmitFormalParameterListInternal( sval_u *node, scr_block_s *block )
 	}
 }
 
-/*
-============
-Scr_CalcLocalVarsFormalParameterListInternal
-============
-*/
 void Scr_CalcLocalVarsFormalParameterListInternal( sval_u *node, scr_block_s *block )
 {
 	while ( 1 )
@@ -4643,11 +3836,6 @@ void Scr_CalcLocalVarsFormalParameterListInternal( sval_u *node, scr_block_s *bl
 	}
 }
 
-/*
-============
-EmitFormalWaittillParameterListRefInternal
-============
-*/
 void EmitFormalWaittillParameterListRefInternal( sval_u *node, scr_block_s *block )
 {
 	while ( 1 )
@@ -4663,11 +3851,6 @@ void EmitFormalWaittillParameterListRefInternal( sval_u *node, scr_block_s *bloc
 	}
 }
 
-/*
-============
-EmitWaittillStatement
-============
-*/
 void EmitWaittillStatement( sval_u obj, sval_u exprlist, sval_u sourcePos, sval_u waitSourcePos, scr_block_s *block )
 {
 	sval_u *node = exprlist.node[0].node[1].node;
@@ -4687,11 +3870,6 @@ void EmitWaittillStatement( sval_u obj, sval_u exprlist, sval_u sourcePos, sval_
 	EmitOpcode(OP_clearparams, 0, CALL_NONE);
 }
 
-/*
-============
-Scr_CalcLocalVarsWaittillStatement
-============
-*/
 void Scr_CalcLocalVarsWaittillStatement( sval_u exprlist, scr_block_s *block )
 {
 	sval_u *node;
@@ -4700,11 +3878,6 @@ void Scr_CalcLocalVarsWaittillStatement( sval_u exprlist, scr_block_s *block )
 	Scr_CalcLocalVarsFormalParameterListInternal(node, block);
 }
 
-/*
-============
-EmitWaittillmatchStatement
-============
-*/
 void EmitWaittillmatchStatement( sval_u obj, sval_u exprlist, sval_u sourcePos, sval_u waitSourcePos, scr_block_s *block )
 {
 	sval_u *node;
@@ -4757,11 +3930,6 @@ void EmitWaittillmatchStatement( sval_u obj, sval_u exprlist, sval_u sourcePos, 
 	EmitOpcode(OP_clearparams, 0, CALL_NONE);
 }
 
-/*
-============
-EmitNotifyStatement
-============
-*/
 void EmitNotifyStatement( sval_u obj, sval_u exprlist, sval_u sourcePos, sval_u notifySourcePos, scr_block_s *block )
 {
 	sval_u *start_node, *node;
@@ -4790,11 +3958,6 @@ void EmitNotifyStatement( sval_u obj, sval_u exprlist, sval_u sourcePos, sval_u 
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-EmitEndOnStatement
-============
-*/
 void EmitEndOnStatement( sval_u obj, sval_u expr, sval_u sourcePos, sval_u exprSourcePos, scr_block_s *block )
 {
 	EmitExpression(expr, block);
@@ -4804,11 +3967,6 @@ void EmitEndOnStatement( sval_u obj, sval_u expr, sval_u sourcePos, sval_u exprS
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-CompareCaseInfo
-============
-*/
 int CompareCaseInfo( const void *elem1, const void *elem2 )
 {
 	if ( *(unsigned int *)elem1 > *(unsigned int *)elem2 )
@@ -4824,11 +3982,6 @@ int CompareCaseInfo( const void *elem1, const void *elem2 )
 	return 0;
 }
 
-/*
-============
-Scr_IsLastStatement
-============
-*/
 bool Scr_IsLastStatement( sval_u *node )
 {
 	if ( !node )
@@ -4854,11 +4007,6 @@ bool Scr_IsLastStatement( sval_u *node )
 	return true;
 }
 
-/*
-============
-EmitCaseStatement
-============
-*/
 void EmitCaseStatement( sval_u expr, sval_u sourcePos )
 {
 	unsigned int name;
@@ -4888,11 +4036,6 @@ void EmitCaseStatement( sval_u expr, sval_u sourcePos )
 	EmitCaseStatementInfo(name, sourcePos);
 }
 
-/*
-============
-EmitDefaultStatement
-============
-*/
 void EmitDefaultStatement( sval_u sourcePos )
 {
 	EmitCaseStatementInfo( 0, sourcePos );
@@ -4995,11 +4138,6 @@ void EmitSwitchStatementList( sval_u val, bool lastStatement, unsigned int endSo
 	scrCompileGlob.breakBlock = oldBreakBlock;
 }
 
-/*
-============
-Scr_CalcLocalVarsSwitchStatement
-============
-*/
 void Scr_CalcLocalVarsSwitchStatement( sval_u stmtlist, scr_block_s *block )
 {
 	sval_u *node;
@@ -5101,11 +4239,6 @@ void Scr_CalcLocalVarsSwitchStatement( sval_u stmtlist, scr_block_s *block )
 	scrCompileGlob.breakChildCount = oldBreakChildCount;
 }
 
-/*
-============
-EmitSwitchStatement
-============
-*/
 void EmitSwitchStatement( sval_u expr, sval_u stmtlist, sval_u sourcePos, bool lastStatement, unsigned int endSourcePos, scr_block_s *block )
 {
 	bool oldbCanIgnoreCase;
@@ -5171,7 +4304,6 @@ void EmitSwitchStatement( sval_u expr, sval_u stmtlist, sval_u sourcePos, bool l
 	*(unsigned short *)pos2 = num;
 	qsort(pos3, num, 8, CompareCaseInfo);
 
-	// FIXME: This is bad!!
 	while ( num > 1 )
 	{
 		if ( *(intptr_t *)pos3 == *((intptr_t *)pos3 + 2) )
@@ -5203,11 +4335,6 @@ void EmitSwitchStatement( sval_u expr, sval_u stmtlist, sval_u sourcePos, bool l
 	scrCompileGlob.currentBreakStatement = oldBreakStatement;
 }
 
-/*
-============
-EmitCaseStatementInfo
-============
-*/
 void EmitCaseStatementInfo( unsigned int name, sval_u sourcePos )
 {
 	CaseStatementInfo *newCaseStatement;
@@ -5228,11 +4355,6 @@ void EmitCaseStatementInfo( unsigned int name, sval_u sourcePos )
 	scrCompileGlob.currentCaseStatement = newCaseStatement;
 }
 
-/*
-============
-EmitBreakStatement
-============
-*/
 void EmitBreakStatement( sval_u sourcePos, scr_block_s *block )
 {
 	BreakStatementInfo *newBreakStatement;
@@ -5262,11 +4384,6 @@ void EmitBreakStatement( sval_u sourcePos, scr_block_s *block )
 	scrCompileGlob.currentBreakStatement = newBreakStatement;
 }
 
-/*
-============
-EmitContinueStatement
-============
-*/
 void EmitContinueStatement( sval_u sourcePos, scr_block_s *block )
 {
 	ContinueStatementInfo *newContinueStatement;
@@ -5295,20 +4412,10 @@ void EmitContinueStatement( sval_u sourcePos, scr_block_s *block )
 	scrCompileGlob.currentContinueStatement = newContinueStatement;
 }
 
-/*
-============
-EmitBreakpointStatement
-============
-*/
 void EmitBreakpointStatement( sval_u sourcePos )
 {
 }
 
-/*
-============
-EmitProfStatement
-============
-*/
 void EmitProfStatement( sval_u profileName, sval_u sourcePos, unsigned char op )
 {
 	if ( !scrVarPub.developer_script )
@@ -5322,21 +4429,11 @@ void EmitProfStatement( sval_u profileName, sval_u sourcePos, unsigned char op )
 	EmitByte(0);
 }
 
-/*
-============
-EmitProfBeginStatement
-============
-*/
 void EmitProfBeginStatement( sval_u profileName, sval_u sourcePos )
 {
 	EmitProfStatement(profileName, sourcePos, OP_prof_begin);
 }
 
-/*
-============
-EmitProfEndStatement
-============
-*/
 void EmitProfEndStatement( sval_u profileName, sval_u sourcePos )
 {
 	EmitProfStatement(profileName, sourcePos, OP_prof_end);
@@ -5540,11 +4637,6 @@ void EmitStatementList( sval_u val, bool lastStatement, unsigned int endSourcePo
 	}
 }
 
-/*
-============
-Scr_CalcLocalVarsStatementList
-============
-*/
 void Scr_CalcLocalVarsStatementList( sval_u val, scr_block_s *block )
 {
 	for ( sval_u *node = val.node[0].node[1].node; node; node = node[1].node )
@@ -5553,11 +4645,6 @@ void Scr_CalcLocalVarsStatementList( sval_u val, scr_block_s *block )
 	}
 }
 
-/*
-============
-Scr_CalcLocalVarsDeveloperStatementList
-============
-*/
 void Scr_CalcLocalVarsDeveloperStatementList( sval_u val, scr_block_s *block, sval_u *devStatBlock )
 {
 	Scr_CopyBlock( block, &devStatBlock->block );
@@ -5565,11 +4652,6 @@ void Scr_CalcLocalVarsDeveloperStatementList( sval_u val, scr_block_s *block, sv
 	Scr_MergeChildBlocks( &devStatBlock->block, 1, block );
 }
 
-/*
-============
-EmitDeveloperStatementList
-============
-*/
 void EmitDeveloperStatementList( sval_u val, sval_u sourcePos, scr_block_s *block, sval_u *devStatBlock )
 {
 	unsigned int savedChecksum;
@@ -5602,11 +4684,6 @@ void EmitDeveloperStatementList( sval_u val, sval_u sourcePos, scr_block_s *bloc
 	scrVarPub.checksum = savedChecksum;
 }
 
-/*
-============
-EmitFormalParameterList
-============
-*/
 void EmitFormalParameterList( sval_u exprlist, sval_u sourcePos, scr_block_s *block )
 {
 	EmitFormalParameterListInternal(exprlist.node[0].node, block);
@@ -5615,21 +4692,11 @@ void EmitFormalParameterList( sval_u exprlist, sval_u sourcePos, scr_block_s *bl
 	AddOpcodePos(sourcePos.sourcePosValue, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-Scr_CalcLocalVarsFormalParameterList
-============
-*/
 void Scr_CalcLocalVarsFormalParameterList( sval_u exprlist, scr_block_s *block )
 {
 	Scr_CalcLocalVarsFormalParameterListInternal(exprlist.node[0].node, block);
 }
 
-/*
-============
-SpecifyThread
-============
-*/
 void SpecifyThread( sval_u val )
 {
 	switch ( val.node[0].type )
@@ -5668,11 +4735,6 @@ void SpecifyThread( sval_u val )
 	}
 }
 
-/*
-============
-EmitThreadInternal
-============
-*/
 void EmitThreadInternal( unsigned int threadId, sval_u val, sval_u sourcePos, sval_u endSourcePos, scr_block_s *block )
 {
 	scrCompileGlob.threadId = threadId;
@@ -5700,11 +4762,6 @@ void EmitThreadInternal( unsigned int threadId, sval_u val, sval_u sourcePos, sv
 	}
 }
 
-/*
-============
-Scr_CalcLocalVarsThread
-============
-*/
 void Scr_CalcLocalVarsThread( sval_u exprlist, sval_u stmtlist, sval_u *stmttblock )
 {
 	scrCompileGlob.forceNotCreate = false;
@@ -5722,11 +4779,6 @@ void Scr_CalcLocalVarsThread( sval_u exprlist, sval_u stmtlist, sval_u *stmttblo
 	Scr_CalcLocalVarsStatementList(stmtlist, stmttblock->block);
 }
 
-/*
-============
-InitThread
-============
-*/
 void InitThread( int type )
 {
 	scrCompileGlob.bCanIgnoreCase = false;
@@ -5752,11 +4804,6 @@ void InitThread( int type )
 	AddOpcodePos(0xFFFFFFFE, SOURCE_TYPE_NONE);
 }
 
-/*
-============
-EmitNormalThread
-============
-*/
 void EmitNormalThread( sval_u val, sval_u *stmttblock )
 {
 	unsigned int threadId;
@@ -5769,11 +4816,6 @@ void EmitNormalThread( sval_u val, sval_u *stmttblock )
 	EmitThreadInternal(threadId, val, val.node[4], val.node[5], stmttblock->block);
 }
 
-/*
-============
-EmitDeveloperThread
-============
-*/
 void EmitDeveloperThread( sval_u val, sval_u *stmttblock )
 {
 	unsigned int savedChecksum;
@@ -5809,11 +4851,6 @@ void EmitDeveloperThread( sval_u val, sval_u *stmttblock )
 	scrCompilePub.developer_statement = SCR_DEV_NO;
 }
 
-/*
-============
-EmitThread
-============
-*/
 void EmitThread( sval_u val )
 {
 	switch ( val.node[0].type )
@@ -5847,11 +4884,6 @@ void EmitThread( sval_u val )
 	}
 }
 
-/*
-============
-EmitThreadList
-============
-*/
 void EmitThreadList( sval_u val )
 {
 	sval_u *node;
@@ -5881,11 +4913,6 @@ void EmitThreadList( sval_u val )
 	assert(!scrCompileGlob.in_developer_thread);
 }
 
-/*
-============
-EmitInclude
-============
-*/
 void EmitInclude( sval_u val )
 {
 	assert( val.node[0].type == ENUM_include );
@@ -5896,11 +4923,6 @@ void EmitInclude( sval_u val )
 	AddFilePrecache( filename, val.node[2].sourcePosValue, true );
 }
 
-/*
-============
-EmitIncludeList
-============
-*/
 void EmitIncludeList( sval_u val )
 {
 	for ( sval_u *node = val.node[0].node[1].node; node; node = node[1].node )
@@ -5909,11 +4931,6 @@ void EmitIncludeList( sval_u val )
 	}
 }
 
-/*
-============
-ScriptCompile
-============
-*/
 void ScriptCompile( sval_u val, unsigned int fileId, unsigned int scriptId )
 {
 	void *ptr;
@@ -6042,22 +5059,12 @@ void ScriptCompile( sval_u val, unsigned int fileId, unsigned int scriptId )
 	SetVariableValue(scriptId, &value);
 }
 
-/*
-============
-Scr_CompileStatement
-============
-*/
 void Scr_CompileStatement( sval_u parseData )
 {
 	EmitStatement( parseData, false, 0, NULL );
 	EmitOpcode( OP_abort, 0, CALL_NONE );
 }
 
-/*
-============
-Scr_CompileShutdown
-============
-*/
 void Scr_CompileShutdown()
 {
 	PrecacheEntry *entry;

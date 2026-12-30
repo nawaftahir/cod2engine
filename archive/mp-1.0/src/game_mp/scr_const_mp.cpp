@@ -5,11 +5,6 @@ scr_const_t scr_const;
 
 void GScr_LoadConsts();
 
-/*
-===============
-GScr_LoadConsts
-===============
-*/
 void GScr_LoadConsts()
 {
 	scr_const.emptystring = GScr_AllocString("");

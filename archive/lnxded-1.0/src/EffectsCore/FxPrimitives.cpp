@@ -87,7 +87,6 @@ enum
 	FX_CHANNEL_COUNT
 };
 
-// Only the channel table is read here.
 struct PrimitiveTemplate
 {
 	char header[0x100];
@@ -151,7 +150,6 @@ struct FxScheduler
 extern FxHelper *theFxHelper;
 extern FxScheduler *theFxScheduler;
 
-// Every primitive type is carved from 32 KB blocks of the shared effects arena.
 struct FxMemBlock
 {
 	char data[0x7FF0];
@@ -359,7 +357,6 @@ float crandom();
 class FxArchive;
 class FxBoltFramePtr;
 
-// A bone orientation shared by every effect bolted to it, refreshed once per frame.
 class FxBoltFrame
 {
 public:
@@ -515,13 +512,13 @@ public:
 	}
 
 	vec3_t mOrigin;
-	int mUnknown10;			// archived, never read here
+	int mUnknown10;
 	vec3_t mMins;
 	vec3_t mMaxs;
 	const FxEffectDef *mImpactFx;
 	const FxEffectDef *mDeathFx;
-	const FxEffectDef *mUnknownFx;	// archived, never read here
-	int mUnknown38;			// archived, never read here
+	const FxEffectDef *mUnknownFx;
+	int mUnknown38;
 	float mNormTime;
 	FxGfxEntity mRefEnt;
 	int mFlags;
@@ -894,8 +891,6 @@ struct EffectVisibility
 extern EffectVisibility g_effectVisArray[];
 extern int g_effectVisArrayCount;
 
-// Only the field read here: the skeleton frame stamp that invalidates
-// cached bolt orientations. The leading members are server_t's (server.h).
 struct server_t
 {
 	char leading[0x5f430];
@@ -1074,7 +1069,6 @@ bool Effect::GetBoltOrientation( const orientation_t **orient )
 	return true;
 }
 
-// Frustum planes to test against; some effects skip the far planes.
 int Effect::GetCullPlaneCount()
 {
 	if ( mFlags & 0x2000000 )
@@ -1329,7 +1323,6 @@ float Particle::GetNormTime( float age, float life )
 	return normTime;
 }
 
-// A slow particle landing on a floor, or one stuck at its start, comes to rest.
 static bool FX_ShouldStopMoving( const vec3_t velocity, const vec3_t normal, float fraction )
 {
 	if ( normal[2] > 0.0f && VectorLengthSquared( velocity ) < 16.0f )
@@ -2259,7 +2252,6 @@ bool Emitter::Update()
 	return true;
 }
 
-// Spawns the emitted effect at even spacing along the path travelled this frame.
 void Emitter::UpdateEmitFx( const vec3_t bindVelocity, const orientation_t *or_ )
 {
 	vec3_t axis[3];
@@ -2486,7 +2478,6 @@ bool Flash::Update()
 	return true;
 }
 
-// Fades the flash by distance from the camera and by how far off-axis it is.
 void Flash::Init()
 {
 	vec3_t dir;

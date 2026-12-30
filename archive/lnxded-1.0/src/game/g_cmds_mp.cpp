@@ -247,21 +247,11 @@ void G_setfog( const char *fogstring )
 	level.fFogOpaqueDistSqrd = Square(level.fFogOpaqueDist);
 }
 
-/*
-=================
-Cmd_Fog_f
-=================
-*/
 void Cmd_Fog_f()
 {
 	G_setfog(ConcatArgs(1));
 }
 
-/*
-=================
-Cmd_Give_f
-=================
-*/
 void Cmd_Give_f( gentity_t *ent )
 {
 	char *name;
@@ -287,7 +277,6 @@ void Cmd_Give_f( gentity_t *ent )
 		return;
 	}
 
-	// give all?
 	if ( !I_stricmp(name, "all") )
 	{
 		give_all = qtrue;
@@ -297,7 +286,6 @@ void Cmd_Give_f( gentity_t *ent )
 		give_all = qfalse;
 	}
 
-	// give health
 	if ( give_all || !I_strnicmp(name, "health", 6) )
 	{
 		if ( amount )
@@ -314,7 +302,6 @@ void Cmd_Give_f( gentity_t *ent )
 			return;
 		}
 	}
-	// give weapons
 	if ( give_all || !I_stricmp(name, "weapons") )
 	{
 		level.initializing = qtrue;
@@ -354,7 +341,6 @@ void Cmd_Give_f( gentity_t *ent )
 			return;
 		}
 	}
-	// give ammo
 	if ( give_all || !I_strnicmp(name, "ammo", 4) )
 	{
 		if ( amount )
@@ -377,7 +363,6 @@ void Cmd_Give_f( gentity_t *ent )
 			return;
 		}
 	}
-	// give allammo
 	if ( !I_strnicmp(name, "allammo", 7) && amount )
 	{
 		for ( weapIndex = 1; weapIndex <= BG_GetNumWeapons(); weapIndex++ )
@@ -390,7 +375,6 @@ void Cmd_Give_f( gentity_t *ent )
 			return;
 		}
 	}
-	// give item
 	if ( !give_all )
 	{
 		it = G_FindItem(name);
@@ -444,7 +428,6 @@ void Cmd_Take_f( gentity_t *ent )
 		return;
 	}
 
-	// take all?
 	if ( !I_stricmp(name, "all") )
 	{
 		take_all = qtrue;
@@ -454,7 +437,6 @@ void Cmd_Take_f( gentity_t *ent )
 		take_all = qfalse;
 	}
 
-	// take health
 	if ( take_all || !I_strnicmp(name, "health", 6) )
 	{
 		if ( amount )
@@ -476,7 +458,6 @@ void Cmd_Take_f( gentity_t *ent )
 			return;
 		}
 	}
-	// take weapons
 	if ( take_all || !I_stricmp(name, "weapons") )
 	{
 		for ( weapIndex = 1; weapIndex <= BG_GetNumWeapons(); weapIndex++ )
@@ -498,7 +479,6 @@ void Cmd_Take_f( gentity_t *ent )
 			return;
 		}
 	}
-	// take ammo
 	if ( take_all || !I_strnicmp(name, "ammo", 4) )
 	{
 		if ( amount )
@@ -534,7 +514,6 @@ void Cmd_Take_f( gentity_t *ent )
 			return;
 		}
 	}
-	// take allammo
 	if ( !I_strnicmp(name, "allammo", 7) && amount )
 	{
 		for ( weapIndex = 1; weapIndex <= BG_GetNumWeapons(); weapIndex++ )
@@ -584,11 +563,6 @@ void Cmd_God_f( gentity_t *ent )
 	SV_GameSendServerCommand( ent-g_entities, SV_CMD_CAN_IGNORE, va("%c \"%s\"", 101, msg) );
 }
 
-/*
-==================
-Cmd_DemiGod_f
-==================
-*/
 void Cmd_DemiGod_f( gentity_t *ent )
 {
 	const char *msg;
@@ -631,11 +605,6 @@ void Cmd_Notarget_f( gentity_t *ent )
 	SV_GameSendServerCommand( ent-g_entities, SV_CMD_CAN_IGNORE, va("%c \"%s\"", 101, msg) );
 }
 
-/*
-==================
-Cmd_Noclip_f
-==================
-*/
 void Cmd_Noclip_f( gentity_t *ent )
 {
 	const char *msg;
@@ -658,11 +627,6 @@ void Cmd_Noclip_f( gentity_t *ent )
 	SV_GameSendServerCommand( ent-g_entities, SV_CMD_CAN_IGNORE, va("%c \"%s\"", 101, msg) );
 }
 
-/*
-==================
-Cmd_UFO_f
-==================
-*/
 void Cmd_UFO_f( gentity_t *ent )
 {
 	const char *msg;
@@ -830,11 +794,6 @@ qboolean Cmd_FollowCycle_f( gentity_t *ent, int dir )
 	return qfalse;
 }
 
-/*
-===============
-G_IsPlaying
-===============
-*/
 qboolean G_IsPlaying( gentity_t *ent )
 {
 	assert(ent->client);
@@ -843,11 +802,6 @@ qboolean G_IsPlaying( gentity_t *ent )
 	return ent->client->sess.sessionState == SESS_STATE_PLAYING;
 }
 
-/*
-=================
-G_SayTo
-=================
-*/
 static void G_SayTo( gentity_t *ent, gentity_t *other, int mode, int color, const char *name, const char *message )
 {
 	if (!other)
@@ -1061,11 +1015,6 @@ static const char *gc_orders[] =
 	"GAME_GC_REPORT"
 };
 
-/*
-==================
-Cmd_GameCommand_f
-==================
-*/
 void Cmd_GameCommand_f( gentity_t *ent )
 {
 	int		player;
@@ -1463,7 +1412,6 @@ void Cmd_SetViewpos_f( gentity_t *ent )
 Cmd_EntityCount_f
 =================
 */
-// ClientCommand passes the calling entity; this body never reads it
 void Cmd_EntityCount_f( gentity_t *ent )
 {
 	if ( !g_cheats->current.boolean )
@@ -1515,11 +1463,6 @@ void Cmd_MenuResponse_f( gentity_t *pEnt )
 	Scr_Notify(pEnt, scr_const.menuresponse, 2);
 }
 
-/*
-=================
-Cmd_PrintEntities_f
-=================
-*/
 void Cmd_PrintEntities_f( void )
 {
 	G_PrintEntities();

@@ -1,4 +1,3 @@
-// World surface queries for decal marks.
 #include "gfx.h"
 
 struct ClipPoint
@@ -20,10 +19,8 @@ void R_BoxSurfaces_r(mnode_t *node, const float *mins, const float *maxs,
 int R_MarkFragments(vec3_t *points, const float *origin, vec3_t *axis, float radius,
     int maxPoints, GfxWorldVertex *verts, int maxFragments, GfxMarkFragment *fragments, MaterialHandle markMaterial);
 
-// CoD4 name; Retail 0x100151e0 interpolates all eight clip-point floats.
 static __declspec(noinline) void R_LerpMarkPoints(const ClipPoint *from, const ClipPoint *to, float fraction, ClipPoint *out)
 {
-    // retail keeps the Vec2Lerp/Vec3Lerp copies at the head of this object (10015190, 100151b0)
     Vec3Lerp(from->xyz, to->xyz, fraction, out->xyz);
     Vec2Lerp(from->lmapCoord, to->lmapCoord, fraction, out->lmapCoord);
     Vec3Lerp(from->normal, to->normal, fraction, out->normal);
@@ -161,7 +158,6 @@ static __declspec(noinline) void R_CellSurfaces(GfxCell *cell, const float *mins
     if (cell->writable.markCount == rg.markCount)
         return;
     cell->writable.markCount = rg.markCount;
-    // stand-in: force cullGroupIndex latch reload + keep rgp.world unhoisted inside outer loop
     for (cullGroupIndex = 0; cullGroupIndex < cell->cullGroupCount; cullGroupIndex = *(const volatile int *)&cullGroupIndex + 1)
     {
         GfxWorld *world = *(GfxWorld * const volatile *)&rgp.world;
@@ -212,7 +208,6 @@ void R_BoxSurfaces_r(mnode_t *node, const float *mins, const float *maxs,
         R_CellSurfaces(&rgp.world->cells[node->cellIndex], mins, maxs, surfList, surfListSize, surfCount);
 }
 
-// Name Likely (KisakCOD R_BoxSurfaces, CoD2 signature); Retail 100157e0/65, no callers in retail.
 int R_BoxSurfaces(const float *mins, const float *maxs, GfxSurface **surfList, int surfListSize)
 {
     int surfCount;
@@ -250,7 +245,6 @@ static int R_AddMarkFragment(ClipPoint (*clipPoints)[9], const vec3_t *normals, 
     return pingPong;
 }
 
-// CoD4 name; Retail 0x10015a20 expands the four corners in both projection directions.
 static void R_GetMarkFragmentBounds(const vec3_t *points, const float *axis, float radius, float *mins, float *maxs)
 {
     vec3_t scaledAxis;
@@ -311,7 +305,6 @@ int R_MarkFragments(vec3_t *points, const float *origin, vec3_t *axis, float rad
         dists[pointIndex] = DotProduct(normals[pointIndex], points[pointIndex]);
     }
     VectorCopy(axis[0], normals[4]);
-    // stand-in: keep normals[4][1] evaluated first so the compiler shares &points[0][1] across dists[4..5]
     dists[4] = (((*(const volatile float *)&normals[4][1]) * points[0][1] + normals[4][2] * points[0][2]) + normals[4][0] * points[0][0]) - radius;
     normals[5][0] = -axis[0][0];
     normals[5][1] = -axis[0][1];
@@ -320,7 +313,6 @@ int R_MarkFragments(vec3_t *points, const float *origin, vec3_t *axis, float rad
     texCoordScale = 0.5f / radius;
     returnedPoints = 0;
     returnedFragments = 0;
-    // stand-in: four dead locals give axis[1] its retail number in the cross below
     int unused0 = returnedFragments, unused1 = returnedFragments, unused2 = returnedFragments, unused3 = returnedFragments;
     for (surfIndex = 0; surfIndex < surfCount; ++surfIndex)
     {

@@ -5,7 +5,7 @@ loadAnim_t *BG_LoadAnimForAnimIndex( unsigned int index );
 
 bgs_t *bgs = NULL;
 
-// Original name unknown; unreferenced.
+// original name unknown
 static const float unusedConstant = 50.0f;
 
 static const char *globalFilename = "mp/playeranim.script";
@@ -102,7 +102,6 @@ static animStringItem_t animBodyPartsStr[] =
 	{NULL, -1},
 };
 
-// Unreferenced.
 static animStringItem_t animImpactDirStr[] =
 {
 	{"** UNUSED **", -1},
@@ -284,26 +283,6 @@ scr_animtree_t BG_FindAnimTree( const char *filename, qboolean bEnforceExists );
 void BG_FindAnimTrees();
 void BG_LoadAnim();
 
-/*
-=================
-BG_AnimationIndexForString
-=================
-*/
-
-/*
-=================
-BG_ParseCommands
-=================
-*/
-
-
-/*
-===============
-BG_StringHashValue
-
-Case-insensitive string hash; -1 is reserved and folds to 0.
-===============
-*/
 long BG_StringHashValue( const char *fname )
 {
 	int i;
@@ -350,6 +329,11 @@ void BG_AnimParseError( const char *msg, ... )
 	}
 }
 
+/*
+=================
+BG_AnimationIndexForString
+=================
+*/
 int BG_AnimationIndexForString( const char *string )
 {
 	if ( !g_pLoadAnims )
@@ -456,7 +440,6 @@ int BG_IndexForString( const char *token, animStringItem_t *strings, qboolean al
 	{
 		BG_AnimParseError( "BG_IndexForString: unknown token '%s'", token );
 	}
-	//
 	return -1;
 }
 
@@ -486,11 +469,6 @@ char *BG_CopyStringIntoBuffer( const char *string, char *buffer, int bufSize, in
 	return pch;
 }
 
-/*
-===============
-BG_InitWeaponString
-===============
-*/
 void BG_InitWeaponString( int index, const char *name )
 {
 	weaponStrings[index].string = name;
@@ -511,11 +489,6 @@ void BG_InitWeaponStrings()
 	BG_LoadWeaponStrings();
 }
 
-/*
-===============
-BG_LoadAnimForAnimIndex
-===============
-*/
 loadAnim_t* BG_LoadAnimForAnimIndex( unsigned int index )
 {
 	int i;
@@ -537,11 +510,6 @@ loadAnim_t* BG_LoadAnimForAnimIndex( unsigned int index )
 	return NULL;
 }
 
-/*
-===============
-BG_SetupAnimNoteTypes
-===============
-*/
 void BG_SetupAnimNoteTypes( animScriptData_t *scriptData )
 {
 	animScript_t *script;
@@ -583,11 +551,6 @@ void BG_SetupAnimNoteTypes( animScriptData_t *scriptData )
 	}
 }
 
-/*
-=================
-BG_FinalizePlayerAnims
-=================
-*/
 void BG_FinalizePlayerAnims()
 {
 	int i;
@@ -899,6 +862,12 @@ qboolean BG_ParseConditions( const char **text_pp, animScriptItem_t *scriptItem 
 
 	return qtrue;
 }
+
+/*
+=================
+BG_ParseCommands
+=================
+*/
 void BG_ParseCommands( const char **input, animScriptItem_t *scriptItem, animScriptData_t *scriptData )
 {
 	char    *token;
@@ -953,7 +922,6 @@ void BG_ParseCommands( const char **input, animScriptItem_t *scriptItem, animScr
 				{
 					scriptData->animations[command->animIndex[partIndex]].movetype |= ( 1LL << parseMovetype );
 
-					// if this is a mantle event, then this is a mantle animation
 					if ( (parseMovetype == ANIM_MT_CLIMBUP || parseMovetype == ANIM_MT_CLIMBDOWN)
 					        && scriptData->animations[command->animIndex[partIndex]].moveSpeed != 0 )
 					{
@@ -1025,7 +993,6 @@ pp_line_5:;
 					}
 					else if ( !Q_stricmp( token, "turretanim" ) )
 					{
-						// read the turretanim
 						bCommandFound = qtrue;
 						if ( !g_pLoadAnims )
 						{
@@ -1038,7 +1005,6 @@ pp_line_5:;
 					}
 					else if ( !Q_stricmp( token, "blendtime" ) )
 					{
-						// read the blendtime
 						bCommandFound = qtrue;
 						token = Com_ParseOnLine( input );
 						if ( !token || !token[0] )
@@ -1114,12 +1080,6 @@ pp_line_5:;
 	}
 }
 
-/*
-=================
-BG_AnimParseAnimScript
-  Parse the animation script for this model, converting it into run-time structures
-=================
-*/
 static animStringItem_t animParseModesStr[] =
 {
 	{"defines", -1},
@@ -1131,6 +1091,12 @@ static animStringItem_t animParseModesStr[] =
 	{NULL, -1},
 };
 
+/*
+=================
+BG_AnimParseAnimScript
+  Parse the animation script for this model, converting it into run-time structures
+=================
+*/
 void BG_AnimParseAnimScript( animScriptData_t *scriptData, loadAnim_t *pLoadAnims, int *piNumAnims )
 {
 #define MAX_INDENT_LEVELS   3
@@ -1195,7 +1161,7 @@ void BG_AnimParseAnimScript( animScriptData_t *scriptData, loadAnim_t *pLoadAnim
 		{
 			if ( indentLevel )
 			{
-				BG_AnimParseError( "BG_AnimParseAnimScript: unexpected end of file: %s" );	// the format has no matching argument
+				BG_AnimParseError( "BG_AnimParseAnimScript: unexpected end of file: %s" );
 			}
 
 			break;
@@ -1275,7 +1241,6 @@ void BG_AnimParseAnimScript( animScriptData_t *scriptData, loadAnim_t *pLoadAnim
 				{
 					BG_AnimParseError( "BG_AnimParseAnimScript: unexpected '%s'", token );   // RF mod
 				}
-				//
 				indentLevel++;
 			}
 			else if ( !Q_stricmp( token, "}" ) )
@@ -1345,7 +1310,6 @@ void BG_AnimParseAnimScript( animScriptData_t *scriptData, loadAnim_t *pLoadAnim
 					// this should never happen, just here to check that this operation is correct before code goes live
 					BG_AnimParseError( "BG_AnimParseAnimScript: internal error" );
 				}
-				//
 				memset( &tempScriptItem, 0, sizeof( tempScriptItem ) );
 				indexes[indentLevel] = BG_ParseConditions( &text_p, &tempScriptItem );
 				// do we have enough room in this script for another item?
@@ -1376,7 +1340,6 @@ void BG_AnimParseAnimScript( animScriptData_t *scriptData, loadAnim_t *pLoadAnim
 					// this should never happen, just here to check that this operation is correct before code goes live
 					BG_AnimParseError( "BG_AnimParseAnimScript: internal error" );
 				}
-				//
 				BG_ParseCommands( &text_p, currentScriptItem, scriptData );
 			}
 			else
@@ -1400,7 +1363,6 @@ void BG_AnimParseAnimScript( animScriptData_t *scriptData, loadAnim_t *pLoadAnim
 				{
 					BG_AnimParseError( "BG_AnimParseAnimScript: unexpected '%s'", token );   // RF mod
 				}
-				//
 				indentLevel++;
 			}
 			else if ( !Q_stricmp( token, "}" ) )
@@ -1477,7 +1439,6 @@ void BG_AnimParseAnimScript( animScriptData_t *scriptData, loadAnim_t *pLoadAnim
 					// this should never happen, just here to check that this operation is correct before code goes live
 					BG_AnimParseError( "BG_AnimParseAnimScript: internal error" );
 				}
-				//
 				memset( &tempScriptItem, 0, sizeof( tempScriptItem ) );
 				indexes[indentLevel] = BG_ParseConditions( &text_p, &tempScriptItem );
 				// do we have enough room in this script for another item?
@@ -1508,7 +1469,6 @@ void BG_AnimParseAnimScript( animScriptData_t *scriptData, loadAnim_t *pLoadAnim
 					// this should never happen, just here to check that this operation is correct before code goes live
 					BG_AnimParseError( "BG_AnimParseAnimScript: internal error" );
 				}
-				//
 				BG_ParseCommands( &text_p, currentScriptItem, scriptData );
 			}
 			else
@@ -1580,15 +1540,9 @@ animScriptItem_t *BG_FirstValidItem( int client, animScript_t *script )
 			return *ppScriptItem;
 		}
 	}
-	//
 	return NULL;
 }
 
-/*
-===============
-BG_PlayAnim
-===============
-*/
 int BG_PlayAnim( playerState_t *ps, int animNum, int bodyPart, int forceDuration, qboolean setTimer, qboolean isContinue, qboolean force )
 {
 	int duration;
@@ -1771,7 +1725,6 @@ int BG_AnimScriptAnimation( playerState_t *ps, int state, int movetype, qboolean
 		}
 	}
 
-	//
 	if ( !scriptItem )
 	{
 		return -1;
@@ -2043,12 +1996,7 @@ void BG_AnimUpdatePlayerStateConditions( pmove_t *pmove )
 		BG_UpdateConditionValue(ps->clientNum, ANIM_COND_FIRING, qfalse, qtrue);
 }
 
-/*
-=================
-BG_IsCrouchingAnim
-=================
-*/
-qboolean BG_IsCrouchingAnim( const clientInfo_t *ci, int animNum ) // not sure about this
+qboolean BG_IsCrouchingAnim( const clientInfo_t *ci, int animNum )
 {
 	animation_t *anim;
 	qboolean result;
@@ -2062,11 +2010,6 @@ qboolean BG_IsCrouchingAnim( const clientInfo_t *ci, int animNum ) // not sure a
 	return result;
 }
 
-/*
-=================
-BG_IsProneAnim
-=================
-*/
 qboolean BG_IsProneAnim( const clientInfo_t *ci, int animNum )
 {
 	animation_t *anim;
@@ -2083,11 +2026,6 @@ qboolean BG_IsProneAnim( const clientInfo_t *ci, int animNum )
 	return result;
 }
 
-/*
-=================
-BG_IsMantleAnim
-=================
-*/
 qboolean BG_IsMantleAnim( const clientInfo_t *ci, int animNum )
 {
 	animation_t *anim;
@@ -2107,11 +2045,6 @@ qboolean BG_IsMantleAnim( const clientInfo_t *ci, int animNum )
 	return result;
 }
 
-/*
-=================
-BG_SetNewAnimation
-=================
-*/
 void BG_SetNewAnimation( clientInfo_t *ci, lerpFrame_t *lf, int newAnimation, qboolean bNew )
 {
 	animation_t *anim;
@@ -2295,11 +2228,6 @@ void BG_SetNewAnimation( clientInfo_t *ci, lerpFrame_t *lf, int newAnimation, qb
 	}
 }
 
-/*
-=================
-BG_RunLerpFrameRate
-=================
-*/
 void BG_RunLerpFrameRate( clientInfo_t *ci, lerpFrame_t *lf, int newAnimation, const entityState_t *es )
 {
 	animation_t *anim;
@@ -2417,11 +2345,6 @@ void BG_RunLerpFrameRate( clientInfo_t *ci, lerpFrame_t *lf, int newAnimation, c
 	}
 }
 
-/*
-=================
-BG_PlayerAnimation_VerifyAnim
-=================
-*/
 void BG_PlayerAnimation_VerifyAnim( XAnimTree *pAnimTree, lerpFrame_t *lf )
 {
 	if ( !lf->animationNumber )
@@ -2439,11 +2362,6 @@ void BG_PlayerAnimation_VerifyAnim( XAnimTree *pAnimTree, lerpFrame_t *lf )
 	lf->animationTime = 150;
 }
 
-/*
-==================
-BG_SwingAngles
-==================
-*/
 void BG_SwingAngles( float destination,  float swingTolerance, float clampTolerance, float speed, float *angle, qboolean *swinging )
 {
 	float	swing;
@@ -2537,7 +2455,7 @@ Handles seperate torso motion
   if < 45 degrees, also show in torso
 ===============
 */
-void BG_PlayerAngles( const entityState_s *es, clientInfo_t *ci ) // not sure about this
+void BG_PlayerAngles( const entityState_s *es, clientInfo_t *ci )
 {
 	float destination;
 	float clampTolerance;
@@ -2626,7 +2544,6 @@ void BG_PlayerAngles( const entityState_s *es, clientInfo_t *ci ) // not sure ab
 		vTorsoAngles[YAW] = vHeadAngles[YAW];
 		clampTolerance = 45;
 	}
-	// torso
 	BG_SwingAngles(vTorsoAngles[YAW], 0, clampTolerance, bg_swingSpeed->current.decimal, &ci->torso.yawAngle, &ci->torso.yawing);
 	// if the legs are yawing (facing heading direction), allow them to rotate a bit, so we don't keep calling
 	// the legs_turn animation while an AI is firing, and therefore his angles will be randomizing according to their accuracy
@@ -2747,11 +2664,6 @@ void BG_AnimPlayerConditions( entityState_t *es, clientInfo_t *ci )
 	}
 }
 
-/*
-============
-BG_Player_DoControllersInternal
-============
-*/
 static void BG_Player_DoControllersInternal( DObj *obj, const entityState_t *es, int *partBits, clientInfo_t *ci, controller_info_t *info )
 {
 	vec3_t angles[CONTROL_ANGLES_COUNT];
@@ -2950,11 +2862,6 @@ static void BG_Player_DoControllersInternal( DObj *obj, const entityState_t *es,
 	VectorCopy(tag_origin_offset, info->tag_origin_offset);
 }
 
-/*
-=================
-BG_LoadAnim
-=================
-*/
 void BG_LerpAngles( vec3_t angles_goal, float maxAngleChange, vec3_t angles )
 {
 	float diff;
@@ -2980,11 +2887,6 @@ void BG_LerpAngles( vec3_t angles_goal, float maxAngleChange, vec3_t angles )
 	}
 }
 
-/*
-===============
-BG_PlayAnim
-===============
-*/
 void BG_LerpOffset( vec3_t offset_goal, float maxOffsetChange, vec3_t offset )
 {
 	vec3_t diff;
@@ -3007,11 +2909,6 @@ void BG_LerpOffset( vec3_t offset_goal, float maxOffsetChange, vec3_t offset )
 		VectorCopy(offset_goal, offset);
 }
 
-/*
-============
-BG_Player_DoControllers
-============
-*/
 void BG_Player_DoControllers( DObj *obj, const entityState_t *es, int *partBits, clientInfo_t *ci, int frametime )
 {
 	int i;
@@ -3034,11 +2931,6 @@ void BG_Player_DoControllers( DObj *obj, const entityState_t *es, int *partBits,
 	DObjSetLocalTag(obj, partBits, scr_const.tag_origin, ci->control.tag_origin_offset, ci->control.tag_origin_angles);
 }
 
-/*
-=================
-BG_PlayerAnimation
-=================
-*/
 void BG_PlayerAnimation( const DObj *pDObj, entityState_t *es, clientInfo_t *ci )
 {
 	XAnimTree_s *pAnimTree;
@@ -3061,11 +2953,6 @@ void BG_PlayerAnimation( const DObj *pDObj, entityState_t *es, clientInfo_t *ci 
 	BG_RunLerpFrameRate(ci, &ci->torso, es->torsoAnim, es);
 }
 
-/*
-============
-BG_UpdatePlayerDObj
-============
-*/
 void BG_UpdatePlayerDObj( DObj *pDObj, entityState_t *es, clientInfo_t *ci, qboolean attachIgnoreCollision )
 {
 	int iClientWeapon;
@@ -3128,11 +3015,6 @@ void BG_UpdatePlayerDObj( DObj *pDObj, entityState_t *es, clientInfo_t *ci, qboo
 	ci->dobjDirty = qfalse;
 }
 
-/*
-=================
-BG_FindAnims
-=================
-*/
 void BG_FindAnims()
 {
 	Scr_FindAnim(DEFAULT_ANIM_TREE_NAME, "root", &bgs->generic_human.root, bgs->anim_user);
@@ -3141,11 +3023,6 @@ void BG_FindAnims()
 	Scr_FindAnim(DEFAULT_ANIM_TREE_NAME, "turning", &bgs->generic_human.turning, bgs->anim_user);
 }
 
-/*
-===============
-BG_FindAnimTree
-===============
-*/
 scr_animtree_t BG_FindAnimTree( const char *filename, qboolean bEnforceExists )
 {
 	scr_animtree_t tree;
@@ -3163,11 +3040,6 @@ scr_animtree_t BG_FindAnimTree( const char *filename, qboolean bEnforceExists )
 	return tree;
 }
 
-/*
-=================
-BG_FindAnimTrees
-=================
-*/
 void BG_FindAnimTrees()
 {
 	bgs->generic_human.tree = BG_FindAnimTree( DEFAULT_ANIM_TREE_NAME, qtrue );
@@ -3178,11 +3050,6 @@ void BG_FindAnimTrees()
 	bgs->animScriptData.turningAnim = bgs->generic_human.turning.index;
 }
 
-/*
-=================
-BG_LoadAnim
-=================
-*/
 void BG_LoadAnim()
 {
 	int iNumPlayerAnims;
@@ -3197,6 +3064,3 @@ void BG_LoadAnim()
 	Scr_EndLoadAnimTrees();
 	BG_FinalizePlayerAnims();
 }
-
-// Retail inlines this compare only at the "sound" site
-

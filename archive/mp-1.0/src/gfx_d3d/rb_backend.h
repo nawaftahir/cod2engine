@@ -1,4 +1,3 @@
-// Backend globals shared by the rb_* translation units.
 #pragma once
 
 #include <stddef.h>
@@ -11,7 +10,6 @@ struct GfxEntityLighting
     float colorForDir[6][4];
 };
 
-// Mac type; Retail PC gamma builders consume exactly256 ushort entries.
 struct GfxGammaRamp
 {
 	unsigned short entries[256];
@@ -25,7 +23,6 @@ struct GfxViewport
 	int height;
 };
 
-// Retail PC 1.0: backEnd 0x1072da00, codeMatrixStack 0x1072dee0 (0xcd0 each), level 0x10730550.
 __declspec(align(16)) struct GfxCodeMatrix
 {
 	D3DMATRIX matrix[4];
@@ -84,7 +81,7 @@ struct r_backEndGlobals_t
 	int height;
 	GfxEntity *currentEntity;
 	GfxEntityLighting *currentEntityLighting;
-	int worldEntityReType;	// GfxEntity worldEntity; only its leading reType is modelled
+	int worldEntityReType;
 	char worldEntityRest[0x70];
 	Bool viewportIsDirty;
 	Bool projection2D;
@@ -108,7 +105,6 @@ struct r_backEndGlobals_t
 	void *debugFont;
 };
 
-// Retail PC 1.0 offsets (R_InitGlobalStructs 0x10012e70 clears 0x36b60 bytes).
 typedef char backEndLayoutCheck[
 	(offsetof(r_backEndGlobals_t, sceneViewport) == 0x3e0
 	&& offsetof(r_backEndGlobals_t, worldEntityReType) == 0x448
@@ -127,7 +123,6 @@ typedef char backEndLayoutCheck[
 
 extern __declspec(align(128)) r_backEndGlobals_t backEnd;
 
-// Retail has no out-of-line copy: inlined at every site.
 #define RB_SetCodeConstant(constant, x, y, z, w) do { \
 	float cw = (w), cz = (z), cy = (y), cx = (x); \
 	backEnd.codeConsts[constant][0] = cx; backEnd.codeConsts[constant][1] = cy; \

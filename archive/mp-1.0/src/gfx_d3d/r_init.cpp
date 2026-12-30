@@ -1,4 +1,3 @@
-// Renderer initialization: device, capabilities, monitor, window and display modes.
 #include "r_local.h"
 #include <dxerr9.h>
 #include <float.h>
@@ -11,7 +10,6 @@
 
 refimport_t ri;
 __declspec(align(128)) r_globals_t rg;
-// Retail retail 0x101d0a8c, before rgp; read by RB_ExecuteRenderCommands.
 int g_disableRendering;
 __declspec(align(128)) r_global_permanent_t rgp;
 DxGlobals dx;
@@ -36,21 +34,17 @@ extern "C" __declspec(dllimport) int __stdcall GetSystemMetrics(int nIndex);
 void R_Error(errorParm_t code, const char *fmt, ...);
 void R_InitLoadWater();
 
-// Name unconfirmed; Retail out-of-line copy at 10011340 (DX7 36 B, DX9 64 B vertices).
 inline int R_DynamicVertexSize()
 {
 	return r_rendererInUse->current.integer == 2 ? 36 : 64;
 }
 
-// Name unconfirmed; Retail out-of-line copy at 10011360: D3D resets the FPU control word.
 inline void R_RestoreFpuControl()
 {
 	_controlfp(_PC_24, _MCW_PC);
 	_controlfp(_MCW_EM, _MCW_EM);
 }
 
-// Fatal initialization errors.
-// Retail 10011390/66
 void R_FatalInitError(const char *msg)
 {
 	ri.Printf(0, "********** DirectX returned an unrecoverable error code during initialization  **********\n");
@@ -60,7 +54,6 @@ void R_FatalInitError(const char *msg)
 	ri.Sys_DirectXFatalError();
 }
 
-// Retail 100113e0/49; both retail upload paths also inline it.
 static const char *R_ErrorDescription(HRESULT hr);
 
 void R_FatalLockError(HRESULT result)
@@ -70,20 +63,17 @@ void R_FatalLockError(HRESULT result)
 	ri.Sys_DirectXFatalError();
 }
 
-// Retail 10011420/48: release verification helper.
 void R_ReleaseAndSetNULL(IUnknown *var, const char *fn, const char *filename, int line)
 {
 	if (var->Release())
 		R_Error(ERR_FATAL, "%s (%i) %s->Release() failed: Leak!\n", filename, line, fn);
 }
 
-// Retail 10011450/16: DirectX error string wrapper.
 static const char *R_ErrorDescription(HRESULT hr)
 {
 	return DXGetErrorDescription9(hr);
 }
 
-// Retail 10011460/100: this probe always uses adapter zero.
 void R_SetupAntiAliasing(const GfxWindowParms *parms)
 {
 	DWORD qualityLevels;
@@ -103,7 +93,6 @@ void R_SetupAntiAliasing(const GfxWindowParms *parms)
 	dx.multiSampleQuality = 0;
 }
 
-// Retail 100114d0/137: depth format is set although automatic depth is disabled.
 void R_SetD3DPresentParameters(D3DPRESENT_PARAMETERS *present, const GfxWindowParms *parms)
 {
 	R_SetupAntiAliasing(parms);
@@ -133,7 +122,6 @@ void R_SetD3DPresentParameters(D3DPRESENT_PARAMETERS *present, const GfxWindowPa
 	}
 }
 
-// Retail 10011560/132: monitor failures fall back to positive desktop dimensions, then the mode.
 void R_GetMonitorDimensions(int *width, int *height)
 {
 	if (vidConfig.isFullscreen)
@@ -156,7 +144,6 @@ void R_GetMonitorDimensions(int *width, int *height)
 	*height = vidConfig.height;
 }
 
-// Retail 100115f0: reuse the existing rounding helper.
 void R_StoreWindowSettings(const GfxWindowParms *parms)
 {
 	vidConfig.width = parms->width;
@@ -191,7 +178,6 @@ aspect16x10:
 	vidConfig.aspectRatioPixel = (float)vidConfig.height * vidConfig.aspectRatioWindow / vidConfig.width;
 }
 
-// Retail 100116c0/139: capability query.
 void R_GetDirect3DCaps(UINT adapter, D3DCAPS9 *caps)
 {
 	HRESULT hr;
@@ -208,13 +194,11 @@ void R_GetDirect3DCaps(UINT adapter, D3DCAPS9 *caps)
 	R_FatalInitError(va("GetDeviceCaps failed: %s", R_ErrorDescription(hr)));
 }
 
-// Retail 10011750/16
 static const char *R_DescribeRenderer(int renderer)
 {
 	return renderer == 1 ? "Direct3D 9" : "Direct3D 7";
 }
 
-// Retail 10011760/358
 void R_PickRenderer(const D3DCAPS9 *caps)
 {
 	int allowedPaths;
@@ -255,7 +239,6 @@ void R_PickRenderer(const D3DCAPS9 *caps)
 	ri.Dvar_SetInt(r_rendererInUse, selected);
 }
 
-// Retail 100118d0/46; also inlined in capability storage.
 static Bool R_CheckTransparencyMsaa(UINT adapter)
 {
 	if (r_aaSamples->current.integer == 1)
@@ -264,7 +247,6 @@ static Bool R_CheckTransparencyMsaa(UINT adapter)
 		0, D3DRTYPE_SURFACE, (D3DFORMAT)MAKEFOURCC('S', 'S', 'A', 'A')) == 0;
 }
 
-// Retail 10011900/307
 void R_StoreDirect3DCaps(UINT adapter)
 {
 	D3DCAPS9 caps;
@@ -296,8 +278,6 @@ void R_StoreDirect3DCaps(UINT adapter)
 	dx.hasTransparencyMsaa = R_CheckTransparencyMsaa(adapter);
 }
 
-// Direct3D buffer creation.
-// Retail 10011a40/129: total is the requested byte count, not a vertex count.
 void R_AllocDynamicVertexBuffer(r_vb_state_t *state, int bytes)
 {
 	state->used = 0;
@@ -309,7 +289,6 @@ void R_AllocDynamicVertexBuffer(r_vb_state_t *state, int bytes)
 			bytes, R_ErrorDescription(result)));
 }
 
-// Retail 10011ad0/129: dynamic index entries use the SDK's 16-bit format.
 void R_AllocDynamicIndexBuffer(r_ib_state_t *state, int bytes)
 {
 	state->used = 0;
@@ -321,7 +300,6 @@ void R_AllocDynamicIndexBuffer(r_ib_state_t *state, int bytes)
 			bytes, R_ErrorDescription(result)));
 }
 
-// Retail 10011b60/143: reserve the skin arena; committing it belongs elsewhere.
 #if GFX_VERSION >= 13
 void R_InitTempSkinBuf();
 void R_ShutdownTempSkinBuf();
@@ -354,7 +332,6 @@ struct ParticleCloudVertex
 	float uv[2];
 };
 
-// Retail 10011bf0/544: allocation/lock failure still reaches the original writes.
 void R_CreateParticleCloudBuffer()
 {
 	const float quadTexCoords[4][2] = {{0, 0}, {0, 1}, {1, 0}, {1, 1}};
@@ -388,7 +365,6 @@ void R_CreateParticleCloudBuffer()
 	R_FinishStaticVertexBuffer(dx.particleCloudVertexBuffer);
 }
 
-// Retail 10011e10/72: release particle cloud VB/IB.
 void R_DestroyParticleCloudBuffer()
 {
 	if (dx.particleCloudVertexBuffer)
@@ -413,7 +389,6 @@ void R_DestroyParticleCloudBuffer()
 	}
 }
 
-// Retail 10011e60: release pools before freeing the reserved skin arena.
 void R_DestroyDynamicBuffers()
 {
 	if (dx.dynamicIndexBufferPool[0].buffer)
@@ -447,14 +422,12 @@ void R_DestroyDynamicBuffers()
 #endif
 }
 
-// CoD4 name; Retail 10011f00/14, no callers in retail (R_CreateDevice inlines it).
 void R_InitGamma()
 {
 	ri.Dvar_SetModified(r_gamma);
 }
 
 #pragma intrinsic(pow)
-// Retail 10011f10: the existing I_fround expansion is accounted as assembly.
 static __declspec(noinline) void R_CalcGammaRamp(GfxGammaRamp *gammaTable)
 {
 	float inverseGamma = 1.0f / r_gamma->current.value;
@@ -479,7 +452,6 @@ static __declspec(noinline) void R_CalcGammaRamp(GfxGammaRamp *gammaTable)
 
 void RB_SetGammaRamp(const GfxGammaRamp *gammaTable);
 
-// Retail 10011fb0: the other real caller of the shared one-channel builder.
 void R_SetColorMappings()
 {
 	GfxGammaRamp gammaTable;
@@ -490,7 +462,6 @@ void R_SetColorMappings()
 	}
 }
 
-// Retail 10011fe0: signed integer division after widening the ushort entry.
 void R_GammaCorrect(int bufferSize, byte *buffer)
 {
 	GfxGammaRamp gammaTable;
@@ -523,7 +494,6 @@ typedef char rendererSystemsLayoutCheck[(sizeof(GfxFog) == 32 &&
 
 void R_InitLightDefs();
 
-// Retail 10012040/116: reset the normal debug globals, not the frame's debug block.
 void R_InitSystems()
 {
 	R_InitImages();
@@ -540,11 +510,10 @@ void R_InitSystems()
 	debugGlobals.plumeLimit = 4096;
 	rg.registered = 1;
 #if GFX_VERSION >= 13
-	dx.startedRenderThread = 1;  // Retail 1.3 100120a0 stores 1 to 101d49d1
+	dx.startedRenderThread = 1;
 #endif
 }
 
-// Retail 100120c0/60: record attached window dimensions.
 static void R_FinishAttachingToWindow(const GfxWindowParms *parms)
 {
 	dx.windows[dx.windowCount].hwnd = parms->hwnd;
@@ -557,7 +526,6 @@ void R_InitRenderTargets();
 void R_InitStaticModelCache();
 void RB_SetInitialState();
 
-// Retail 10012100/261: occlusion-query failures log and continue, event failure stops.
 Bool R_CreateForInitOrReset()
 {
 	ri.Printf(0, "Initializing render targets...\n");
@@ -593,7 +561,6 @@ void R_ShutdownRenderTargets();
 void R_FlushStaticModelCache();
 void R_ShutdownStaticModelCache();
 
-// Retail 10012210/269: release each window, then targets, buffers and queries.
 void R_ReleaseForShutdownOrReset()
 {
 	for (int index = 0; index < dx.windowCount; ++index)
@@ -624,7 +591,6 @@ void R_ReleaseForShutdownOrReset()
 
 struct GfxResolution { int width; int height; };
 
-// Retail 10012320/51
 static bool R_DisplayModeLess(const D3DDISPLAYMODE &a, const D3DDISPLAYMODE &b)
 {
 	if (a.Width > b.Width)
@@ -638,7 +604,6 @@ static bool R_DisplayModeLess(const D3DDISPLAYMODE &a, const D3DDISPLAYMODE &b)
 	return a.RefreshRate < b.RefreshRate;
 }
 
-// Retail 10012360/55
 static int R_AddValidRefreshRate(int count, int *rates, int rate)
 {
 	int index;
@@ -651,7 +616,6 @@ static int R_AddValidRefreshRate(int count, int *rates, int rate)
 	return count + 1;
 }
 
-// Retail 100123a0/41
 static int R_AddValidResolution(int count, GfxResolution *resolutions, int width, int height)
 {
 	if (count > 0 && resolutions[count - 1].width == width && resolutions[count - 1].height == height)
@@ -663,7 +627,6 @@ static int R_AddValidResolution(int count, GfxResolution *resolutions, int width
 	return count + 1;
 }
 
-// Retail 100123d0/738
 void R_EnumDisplayModes(UINT adapter)
 {
 	int refreshRates[256];
@@ -725,13 +688,11 @@ void R_EnumDisplayModes(UINT adapter)
 	r_displayRefresh = ri.Dvar_RegisterEnum("r_displayRefresh", dx.refreshRateNameTable, defaultRefresh, 0x2021);
 }
 
-// Retail 100126c0/6
 static D3DDEVTYPE R_GetDeviceType()
 {
 	return D3DDEVTYPE_HAL;
 }
 
-// Retail 100126d0/113: twenty tries per adapter, then at most one adapter-zero batch.
 HRESULT R_CreateDeviceInternal(HWND hwnd, DWORD behavior, D3DPRESENT_PARAMETERS *present)
 {
 	HRESULT result;
@@ -754,14 +715,12 @@ HRESULT R_CreateDeviceInternal(HWND hwnd, DWORD behavior, D3DPRESENT_PARAMETERS 
 	}
 }
 
-// Monitor selection.
 struct GfxEnumMonitors
 {
 	int monitorIndex;
 	HMONITOR foundMonitor;
 };
 
-// Retail 10012750/28
 static BOOL CALLBACK R_MonitorEnumCallback(HMONITOR monitorHandle, HDC hdc, LPRECT rect, LPARAM userData)
 {
 	GfxEnumMonitors *enumData = (GfxEnumMonitors *)userData;
@@ -774,7 +733,6 @@ static BOOL CALLBACK R_MonitorEnumCallback(HMONITOR monitorHandle, HDC hdc, LPRE
 	return 1;
 }
 
-// Retail 10012770/95
 HMONITOR R_ChooseMonitor()
 {
 	POINT pt;
@@ -793,7 +751,6 @@ HMONITOR R_ChooseMonitor()
 	return MonitorFromPoint(pt, 1);
 }
 
-// Retail 100127d0/66
 unsigned int R_ChooseAdapter()
 {
 	HMONITOR monitor;
@@ -812,7 +769,6 @@ unsigned int R_ChooseAdapter()
 	return found;
 }
 
-// Retail 10012820/91
 bool R_PreCreateWindow()
 {
 	UINT adapter;
@@ -833,7 +789,6 @@ bool R_PreCreateWindow()
 	return true;
 }
 
-// Retail 10012880/39: update GPU sync mode from dvars.
 void R_UpdateGpuSyncType()
 {
 	if (r_multiGpu->current.enabled)
@@ -850,7 +805,6 @@ typedef char deviceStartupLayoutCheck[(offsetof(DxGlobals, gpuSync) == 0x2c20 &&
 	offsetof(r_backEndGlobals_t, sceneViewport) + offsetof(GfxViewport, height) == 0x3ec &&
 	offsetof(vidConfig_t, width) == 0 && offsetof(vidConfig_t, height) == 4) ? 1 : -1];
 
-// Retail 100128b0/271: restore FP control even when device creation fails.
 Bool R_CreateDevice(const GfxWindowParms *parms)
 {
 	HWND hwnd = parms->hwnd;
@@ -892,8 +846,6 @@ Bool R_CreateDevice(const GfxWindowParms *parms)
 	return 1;
 }
 
-// Game window creation.
-// Retail 100129c0/248: rectangle-adjust failure does not skip window creation.
 Bool R_CreateGameWindow(GfxWindowParms *parms)
 {
 	DWORD extendedStyle;
@@ -931,7 +883,6 @@ Bool R_CreateGameWindow(GfxWindowParms *parms)
 	return 1;
 }
 
-// Retail 10012ac0/55: create window and device, then hide splash and show window.
 static Bool R_SetUpWindow(GfxWindowParms *parms)
 {
 	if (!R_CreateGameWindow(parms))
@@ -944,7 +895,6 @@ static Bool R_SetUpWindow(GfxWindowParms *parms)
 	return 1;
 }
 
-// Retail 10012b00/131: prefer the preceding rate only for the same resolution.
 int R_ClosestRefreshRateForMode(int width, int height, int hz)
 {
 	int low = 0;
@@ -970,7 +920,6 @@ int R_ClosestRefreshRateForMode(int width, int height, int hz)
 	return dx.displayModes[low].RefreshRate;
 }
 
-// Retail 10012b90/133: the PC startup path forces fullscreen and preserves tileCount.
 void R_SetWndParms(GfxWindowParms *parms)
 {
 	const char *resolutionString;
@@ -989,7 +938,6 @@ void R_SetWndParms(GfxWindowParms *parms)
 	parms->aaSamples = r_aaSamples->current.integer;
 }
 
-// Retail 10012c20/91: lower AA first, then refresh, then resolution.
 Bool R_ReduceWindowSettings()
 {
 	if (r_aaSamples->current.integer > 1)
@@ -1010,7 +958,6 @@ Bool R_ReduceWindowSettings()
 	return 0;
 }
 
-// Retail 10012c80/289: an existing device only reinitializes systems.
 void R_InitHardware()
 {
 	if (dx.device)
@@ -1030,7 +977,6 @@ void R_InitHardware()
 	}
 }
 
-// Retail 10012db0/168: reload the current window index after Win32 calls.
 void R_ShutdownDirect3D()
 {
 	R_ReleaseForShutdownOrReset();
@@ -1058,20 +1004,17 @@ void R_ShutdownDirect3D()
 void R_RegisterDvars();
 void R_RegisterCmds();
 
-// Retail 10012e60/10
 static void R_Register()
 {
 	R_RegisterDvars();
 	R_RegisterCmds();
 }
 
-// Retail PC 1.0 sizes: rg 0x31a0, rgp 0x10f0
 typedef char rgSizeCheck[(sizeof(r_globals_t) == 0x31a0 && sizeof(r_global_permanent_t) == 0x10f0) ? 1 : -1];
 
 void RB_InitBackendGlobalStructs();
 void RB_DecideDefaultSamplerState();
 
-// Retail 10012e70/109: KisakCOD name; Mac 1.3 inlines these steps into R_Init
 void R_InitGlobalStructs()
 {
 	memset(&rg, 0, sizeof(rg));
@@ -1080,7 +1023,6 @@ void R_InitGlobalStructs()
 	RB_DecideDefaultSamplerState();
 }
 
-// Retail 10012ee0/43: Mac 1.3 inlines this into R_Init
 void R_InitSinTable()
 {
 	int i;
@@ -1095,19 +1037,16 @@ void R_InitSinTable()
 
 void FFT_Init(int *bitswap, complex_s *trigTable);
 
-// Retail 10012f10/18
 void R_InitWater()
 {
 	FFT_Init(rg.fftBitswap, rg.fftTrigTable);
 }
 
-// Retail 10012f30/11
 void R_InitLoadWater()
 {
 	rg.sceneWaterMapSetupsCount = 0;
 }
 
-// Retail 10012f40/51: builds the one-model DObj used for model scene entities
 void R_InitModelDObj()
 {
 	DObjModel_s model;
@@ -1122,7 +1061,6 @@ void R_InitModelDObj()
 #if GFX_VERSION >= 13
 void R_InitRenderThread();
 
-// 1.3 only, Retail 10013040; name from KisakBlack R_InitThreads.
 void R_InitThreads()
 {
 	ri.Printf(0, "Trying SMP acceleration...\n");
@@ -1144,7 +1082,6 @@ typedef char rendererInitLayoutCheck[(offsetof(r_globals_t, fftTrigTable) == 0x2
 
 void RB_RegisterBackendAssets();
 
-// Retail 10012f80/169: preserve the retail startup and publication order.
 void R_Init()
 {
 	ri.Printf(0, "----- R_Init -----\n");
@@ -1180,14 +1117,12 @@ typedef char rendererShutdownLayoutCheck[(sizeof(MaterialGlobals) == 0x299c
 	&& offsetof(refimport_t, Dvar_UnregisterSystem) == (GFX_VERSION >= 13 ? 0x8c : 0x88)
 	&& offsetof(refimport_t, Cmd_RemoveCommand) == (GFX_VERSION >= 13 ? 0x10c : 0x108)) ? 1 : -1];
 
-// Retail 10013030/68: clear streams if device is active.
 static void R_ShutdownStreams()
 {
 	if (dx.device && !dx.deviceLost)
 		RB_ClearAllStreamSources();
 }
 
-// Retail 10013080/265: logical shutdown always runs; hardware teardown is optional.
 void R_Shutdown(int destroyWindow)
 {
 	rg.registered = 0;
@@ -1217,7 +1152,6 @@ void R_Shutdown(int destroyWindow)
 
 typedef char rendererRegistrationLayoutCheck[(sizeof(vidConfig_t) == 44) ? 1 : -1];
 
-// Retail 10013190/26: initialize on every call before publishing all eleven words.
 void R_BeginRegistration(vidConfig_t *config)
 {
 	R_Init();
@@ -1227,7 +1161,6 @@ void R_BeginRegistration(vidConfig_t *config)
 #include "rb_commands.h"
 GfxCmdHeader *R_GetCommandBuffer(int renderCmd, int bytes);
 
-// Retail 100131b0/79: queues the header-only touch-all-images command (id 0x21).
 void R_EndRegistration()
 {
 	R_GetCommandBuffer(0x21, sizeof(GfxCmdHeader));
@@ -1236,7 +1169,6 @@ void R_EndRegistration()
 int R_EndDrawGroupLoop(int group, int view);
 void R_EndDrawGroupSection(int group);
 
-// Retail 10013200/79
 void R_EndView(int viewIndex)
 {
 	R_EndDrawGroupLoop(4, viewIndex);
@@ -1245,13 +1177,11 @@ void R_EndView(int viewIndex)
 
 void R_IssueDrawGroups();
 
-// Retail 10013250/5
 void R_DoneRenderingViews()
 {
 	R_IssueDrawGroups();
 }
 
-// Retail 10013260/10
 void R_TrackStatistics(trStatistics_t *stats)
 {
 	rg.stats = stats;
@@ -1260,7 +1190,6 @@ void R_TrackStatistics(trStatistics_t *stats)
 #if GFX_VERSION >= 13
 extern GfxBackEndData *frontEndDataOut;
 
-// 1.3 moves it here, Retail 10013380 (before GetRefAPI), with the query test inline.
 Bool RB_IsGpuFinished();
 int RB_IsGpuFenceFinished()
 {
@@ -1275,14 +1204,11 @@ int RB_IsGpuFenceFinished()
 }
 #endif
 
-// Retail 10013270/1051: copy imports and clear all 108 exports before version validation.
-
 #if GFX_VERSION >= 13
 void R_InitCriticalSections();
 #endif
 extern "C" RendererExports59 *GetRefAPI(int apiVersion, const refimport_t *imports)
 {
-	// function-local, so LTCG emits it after the file-scope globals (retail 1076a880)
 	static RendererExports59 re;
 #if GFX_VERSION >= 13
 	R_InitCriticalSections();
@@ -1290,7 +1216,7 @@ extern "C" RendererExports59 *GetRefAPI(int apiVersion, const refimport_t *impor
 	memcpy(&ri, imports, sizeof(ri));
 	memset(&re, 0, sizeof(re));
 #if GFX_VERSION >= 13
-#define REF_API_VERSION 60  // Retail 1.3 GetRefAPI cmp 0x3c
+#define REF_API_VERSION 60
 #else
 #define REF_API_VERSION 59
 #endif
@@ -1407,7 +1333,6 @@ extern "C" RendererExports59 *GetRefAPI(int apiVersion, const refimport_t *impor
 	return &re;
 }
 
-// Retail 10013690/319: construct reset parameters before releasing resources.
 void R_ResetDevice()
 {
 	GfxWindowParms parms;
@@ -1432,7 +1357,6 @@ void R_ResetDevice()
 		R_FatalInitError("Couldn't reinitialize after a lost Direct3D device");
 }
 
-// Retail 100137d0/20: only DEVICELOST postpones recovery.
 Bool R_CanRecoverLostDevice()
 {
 	HRESULT hr = dx.device->TestCooperativeLevel();
@@ -1446,7 +1370,6 @@ void R_ReloadWorld();
 void Material_ReloadDeviceObjects();
 void R_ReloadLostImages();
 
-// Retail 100137f0/203: only DEVICELOST postpones recovery; other results continue.
 Bool R_RecoverLostDevice()
 {
 	if (!R_CanRecoverLostDevice())
@@ -1463,7 +1386,6 @@ Bool R_RecoverLostDevice()
 	Material_ReloadDeviceObjects();
 	R_ReloadLostImages();
 	R_FinishLoadingModels();
-	// stand-in: single-trip while(!done) makes the compiler align the label like retail
 	{
 		int done = 0;
 		while (!done)
@@ -1476,7 +1398,6 @@ Bool R_RecoverLostDevice()
 	return 1;
 }
 
-// Retail 100138c0/112
 void R_Error(errorParm_t code, const char *fmt, ...)
 {
 	char text[1024];
@@ -1497,7 +1418,6 @@ void R_Error(errorParm_t code, const char *fmt, ...)
 }
 
 #if GFX_VERSION >= 13
-// 1.3 only, Retail 10013ad0..10013b11. Names unconfirmed.
 extern CRITICAL_SECTION s_criticalSections[1];
 
 void R_InitCriticalSections()

@@ -1,0 +1,11 @@
+#ifndef CONVERTER_H
+#define CONVERTER_H
+
+#include <string>
+
+extern bool g_bPause;
+
+extern bool         g_singleAsset;
+extern std::string  g_singleType;
+
+#endif

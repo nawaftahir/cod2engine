@@ -32,7 +32,7 @@ const dvar_t *hud_health_pulserate_injured;
 const dvar_t *hud_health_pulserate_critical;
 const dvar_t *hud_deathQuoteFadeTime;
 static vec4_t color;
-static vec4_t color_00302d80;   /* duplicate decl removed (C++ redefinition -> C2086) */
+static vec4_t color_00302d80;
 static const dvar_t *hud_fadeout_speed;
 static const dvar_t *hud_enable;
 static const dvar_t *hud_healthOverlay_regenPauseTime;
@@ -172,7 +172,6 @@ COD2_ASSERT_FIELD(WeaponDef,     overlayReticle, 0x278);
 COD2_ASSERT_FIELD(WeaponDef,     bWideListIcon,  0x344);
 COD2_ASSERT_FIELD(playerState_t, fWeaponPosFrac, 0xdc);
 
-// retail 0x4bd0c0, unreferenced; Q3 CG_TeamColor (constants PINNED)
 float *CG_TeamColor(int team)
 {
     static vec4_t red = { 1.0f, 0.2f, 0.2f, 1.0f };
@@ -194,13 +193,12 @@ float *CG_TeamColor(int team)
 
 inline float I_fclamp(const float val, const float min, const float max);
 
-// q_shared.h copy; this site keeps the one out-of-line body (retail 0x4bd0f0)
 inline bool Com_BitCheck( const int array[], int bitNum )
 {
 	return ( array[bitNum >> 5] & ( 1 << ( bitNum & 31 ) ) ) != 0;
 }
 
-// retail 0x4bd110/0x4bd120, unreferenced; MemFile_ArchiveData from CoD4 (SUPPORTED), int form name unknown
+// original name unknown
 void MemFile_ArchiveData(MemoryFile *memFile, int bytes, void *data)
 {
     ((MemoryFileArchiveProc)memFile->archiveProc)(memFile, bytes, data);
@@ -572,12 +570,12 @@ static void CG_DrawPlayerWeaponModeIcon(const rectDef_t *rect, vec_t *color)
     }
 }
 
-// retail 0x4bdfa0, empty and unreferenced; name unknown
+// original name unknown
 void CG_Stub_4bdfa0(void)
 {
 }
 
-// retail 0x4bdfb0, empty and unreferenced; name unknown
+// original name unknown
 void CG_Stub_4bdfb0(void)
 {
 }
@@ -1060,7 +1058,7 @@ qboolean CG_ServerMaterialName(int index, char *materialName, int maxLen)
 
 extern MaterialHandle CL_RegisterMaterialNoMip(const char *name, int imageTrack);
 
-// Unreferenced; original name unknown.
+// original name unknown
 MaterialHandle CG_ObjectiveIconMaterial(int icon, int index)
 {
     char materialName[64];
@@ -1071,13 +1069,12 @@ MaterialHandle CG_ObjectiveIconMaterial(int icon, int index)
     return cgs->media.objectiveMaterials[index];
 }
 
-// retail 0x4bf0b0, empty and unreferenced. Name from the Mac symbols.
 void CG_ApplySplitScreenCompassScale(float *x, float *y, float *w, float *h)
 {
 
 }
 
-// retail 0x4bf0c0, unreferenced; name unknown
+// original name unknown
 void CG_CompassCalcDimensions_4bf0c0(const rectDef_t *rect, float *x, float *y, float *w, float *h)
 {
     *x = rect->x;
@@ -1141,7 +1138,7 @@ void CG_DrawPlayerCompassBack(const rectDef_t *rect, MaterialHandle material, ve
         material);
 }
 
-// retail 0x4bf300 (16.0f PINNED), inlined in CG_DrawPlayerCompassPointers; name unknown
+// original name unknown
 void CompassIconSize_4bf300(float *w, float *h)
 {
     *w = cg_hudCompassSize->current.value * 16.0f;
@@ -1173,7 +1170,6 @@ inline float I_sqrt(const float value)
     return sqrt(value);
 }
 
-// universal/com_math.h inlines
 inline vec_t Vec2Length(const vec2_t v)
 {
     return I_sqrt(v[0] * v[0] + v[1] * v[1]);
@@ -1657,15 +1653,15 @@ static void CG_DrawTeamColor(const rectDef_t *rect, vec_t *color)
     if (cg->bgs.clientinfo[cg->nextSnap->ps.clientNum].infoValid)
         CG_DrawTeamBackground(rect->x, rect->y, rect->w, rect->h, color[3], cg->bgs.clientinfo[cg->nextSnap->ps.clientNum].team);
 }
-// retail 0x4c0140, empty and unreferenced; name unknown
+// original name unknown
 void CG_Stub_4c0140(void)
 {
 }
-// retail 0x4c0150, empty and unreferenced; name unknown
+// original name unknown
 void CG_Stub_4c0150(void)
 {
 }
-// retail 0x4c0160, returns 0 and unreferenced; name unknown
+// original name unknown
 int CG_Stub_4c0160(void)
 {
     return 0;
@@ -1774,7 +1770,6 @@ void CG_OwnerDraw(float x, float y, float w, float h, int horzAlign, int vertAli
     case CG_PLAYER_WEAPON_NAME_BACK:
         CG_DrawPlayerWeaponNameBack(&rect, font, scale, color, material);
         break;
-    // retail jump table has 76 and 77 as their own empty case
     case 76:
     case 77:
         return;
@@ -1857,7 +1852,6 @@ int CG_KeyInterceptEvent(int key, qboolean down)
     return 0;
 }
 
-// retail 0x4c08a0, unreferenced; Q3 CG_ClientNumFromName (SUPPORTED)
 int CG_ClientNumFromName(const char *p)
 {
     int i;
@@ -1872,14 +1866,12 @@ int CG_ClientNumFromName(const char *p)
 extern displayContextDef_t cgDC;
 extern qboolean Menus_OpenByName(displayContextDef_t *dc, const char *p);
 
-// retail 0x4c0900, unreferenced; Q3 CG_ShowResponseHead (SUPPORTED)
 void CG_ShowResponseHead(void)
 {
     Menus_OpenByName(&cgDC, "voiceMenu");
     cg->voiceTime = cg->time;
 }
 
-// retail 0x4c0940, unreferenced; Q3 CG_GetTeamColor (SUPPORTED)
 void CG_GetTeamColor(vec4_t *color)
 {
     if (cg->bgs.clientinfo[cg->nextSnap->ps.clientNum].infoValid)

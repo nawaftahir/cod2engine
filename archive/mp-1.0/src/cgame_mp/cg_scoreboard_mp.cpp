@@ -46,7 +46,6 @@ static const listColumnInfo_t columnInfo[6] = {
     { LCT_PING, 0.17f, "CGAME_SB_PING", 2 },
 };
 
-// unreferenced scoreboard layout getters, kept by /OPT:NOREF
 float CG_ScoreboardGetter_4d2bb0() { return 0.24f; }
 float CG_ScoreboardGetter_4d2bc0() { return 12.0f; }
 float CG_ScoreboardGetter_4d2bd0() { return 400.0f; }
@@ -90,7 +89,7 @@ int CalcBorderLines(sbpicinfo_t *backdropBorderLines)
     return 6;
 }
 
-// retail 0x4d2ca0, name unknown
+// original name unknown
 void CG_DrawScoreboard_Backdrop(float alpha)
 {
     float color[4];
@@ -102,7 +101,7 @@ void CG_DrawScoreboard_Backdrop(float alpha)
     UI_DrawHandlePic(CG_ScoreboardGetter_4d2bf0(), CG_ScoreboardGetter_4d2c00(), CG_ScoreboardGetter_4d2bd0(), CG_ScoreboardGetter_4d2be0(), 0, 0, color, CL_RegisterMaterialNoMip("white", 7));
 }
 
-// retail 0x4d2d10, name unknown
+// original name unknown
 void CG_DrawScoreboard_BackdropBorder(float alpha)
 {
     float color[4];
@@ -121,7 +120,7 @@ void CG_DrawScoreboard_BackdropBorder(float alpha)
         UI_DrawHandlePic(lines[i].x, lines[i].y, lines[i].w, lines[i].h, 0, 0, color, material);
 }
 
-// retail 0x4d2da0, name unknown
+// original name unknown
 void CG_DrawScoreboard_GameType(float alpha, const char *gameType)
 {
     float color[4];
@@ -137,7 +136,7 @@ void CG_DrawScoreboard_GameType(float alpha, const char *gameType)
     UI_DrawText(gameType, 0x7fffffff, font, 129.0f, y, 0, 0, 0.41f, color, 3);
 }
 
-// retail 0x4d2eb0, name unknown
+// original name unknown
 void CG_DrawScoreboard_MapName(float alpha, const char *gameType)
 {
     float color[4];
@@ -182,7 +181,7 @@ void CG_DrawScoreboard_MapName(float alpha, const char *gameType)
     UI_DrawText(map, 0x7fffffff, font, x, y, 0, 0, scale, color, 3);
 }
 
-// retail 0x4d3160, name unknown
+// original name unknown
 void CG_DrawScoreboard_ServerInfo(float alpha)
 {
     float color[4];
@@ -227,7 +226,7 @@ void CG_DrawBackdropServerInfo(float alpha)
     CG_DrawScoreboard_ServerInfo(alpha);
 }
 
-// retail 0x4d33f0, name unknown
+// original name unknown
 float CG_DrawScoreboard_Objective(const float *color, float y)
 {
     FontHandle font;
@@ -352,7 +351,7 @@ float CG_DrawScoreboard_ListColumnHeaders(const float *color, float y, float lis
     return y + 14.0f;
 }
 
-// retail 0x4d3870, name unknown
+// original name unknown
 float CG_ScoreboardTotalHeight(int *totalLines)
 {
     float height;

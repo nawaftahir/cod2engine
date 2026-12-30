@@ -1,0 +1,2040 @@
+address	function	source file	name from
+10001000	Vector2Copy	gfx_d3d/r_bsp.cpp	RTCW, Enemy Territory
+10001010	VectorCopy	gfx_d3d/r_bsp.cpp	Quake III Arena
+10001030	R_WorldVertexSize	gfx_d3d/r_bsp.cpp	original name unknown
+10001050	R_CreateWorldVertexBuffer	gfx_d3d/r_bsp.cpp	Mac debug symbols
+10001230	R_GetWorldBounds	gfx_d3d/r_bsp.cpp	Mac debug symbols
+10001280	R_ResetSunLightParseParams	gfx_d3d/r_bsp.cpp	Mac debug symbols
+10001290	R_GetNormalizedColorFromDvar	gfx_d3d/r_bsp.cpp	later Call of Duty
+100012c0	R_CopyParseParamsFromDvars	gfx_d3d/r_bsp.cpp	later Call of Duty
+10001390	R_InterpretSunLightParseParams	gfx_d3d/r_bsp.cpp	Mac debug symbols
+100013d0	R_UpdateLightsFromDvars	gfx_d3d/r_bsp.cpp	Mac debug symbols
+10001430	R_SetSunLightOverride	gfx_d3d/r_bsp.cpp	Mac debug symbols
+10001460	R_ResetSunLightOverride	gfx_d3d/r_bsp.cpp	Mac debug symbols
+10001490	R_CopyParseParamsToDvars	gfx_d3d/r_bsp.cpp	later Call of Duty
+100015b0	R_InitWorldDynamicData	gfx_d3d/r_bsp.cpp	original name unknown
+10001690	R_LoadWorld	gfx_d3d/r_bsp.cpp	Mac debug symbols
+10001740	R_ShutdownWorld	gfx_d3d/r_bsp.cpp	Mac debug symbols
+10001780	R_ReleaseWorld	gfx_d3d/r_bsp.cpp	Mac debug symbols
+100017b0	R_ReloadWorld	gfx_d3d/r_bsp.cpp	Mac debug symbols
+100017d0	I_sel	gfx_d3d/r_bsp_load_obj.cpp	not recorded
+100017e0	I_min	gfx_d3d/r_bsp_load_obj.cpp	not recorded
+100017f0	FloatAsInt	gfx_d3d/r_bsp_load_obj.cpp	Quake III Arena
+10001800	FloatIdentity	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+10001810	I_fround	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+10001840	Vector2Set	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+10001850	VectorClear	gfx_d3d/r_bsp_load_obj.cpp	Quake III Arena
+10001860	VectorSet	gfx_d3d/r_bsp_load_obj.cpp	Quake III Arena
+10001880	VectorScale	gfx_d3d/r_bsp_load_obj.cpp	Quake III Arena
+100018a0	Vector4Set	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+100018c0	Byte4Copy	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+100018d0	LittleShort	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+100018e0	LittleLong	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+100018f0	FloatFromBits	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+10001900	R_SetDpvsPlaneSides	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+10001940	R_GetLumpElemCount	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+100019c0	R_CopyLightmap	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+10001a20	R_DetermineLightmapCoupling	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+10001bc0	R_BuildLightmapMergability	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+10001e30	R_CombineLightmapsForDx7	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+10001fb0	R_LoadLightmaps	gfx_d3d/r_bsp_load_obj.cpp	Quake III Arena
+100025d0	R_LoadLightGridColors	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+10002620	R_LoadLightGridPoints	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+10002690	R_LoadMaterials	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+100026c0	R_FinalizeSurfVerts	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+100027c0	R_GetSurfaceSortGroup	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+10002840	R_CalculateWorldBounds	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+10002940	R_SetSkyImage	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+100029c0	R_LoadSurfaces	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+10002db0	R_LoadSubmodels	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+10002e40	R_ValueForKey	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+10002e80	R_FloatForKey	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+10002ed0	R_VectorForKey	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+10002f50	R_Vec4ForKeyHex	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+10003010	R_IsMissingOrBadModel	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+10003030	R_IsValidStaticModel	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+10003180	R_GetDebugGroundLightColor	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+100031b0	R_LoadMiscModel	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+10003430	R_ParseSunLight	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+100037e0	R_LoadSunSettings	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+10003810	R_BuildCellAabbTrees	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+10003880	R_LoadEntities	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+10003d40	R_FinishLoadingAabbTrees_r	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+10003ee0	R_LoadAabbTrees	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+10003f90	R_LoadCells	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+10004080	R_LoadPortalVerts	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+10004170	R_LoadPortals	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+10004300	R_LoadCullGroups	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+100043d0	R_LoadCullGroupIndices	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+10004430	R_LoadOccluders	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+10004670	R_LoadOccluderIndices	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+100046e0	R_SetParentAndCell_r	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+10004730	R_LoadNodesAndLeafs	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+10004870	R_LoadStep	gfx_d3d/r_bsp_load_obj.cpp	later Call of Duty
+10004890	R_LoadWorldInternal	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+10004d80	R_SetSunLightVectors	gfx_d3d/r_bsp_load_obj.cpp	original name unknown
+10004dc0	R_InterpretSunLightParseParamsIntoLights	gfx_d3d/r_bsp_load_obj.cpp	Mac debug symbols
+10004f40	R_AllocStaticVertexBuffer	gfx_d3d/r_buffers.cpp	Mac debug symbols
+10005020	R_FinishStaticVertexBuffer	gfx_d3d/r_buffers.cpp	Mac debug symbols
+10005070	R_FreeStaticVertexBuffer	gfx_d3d/r_buffers.cpp	Mac debug symbols
+10005090	R_AllocStaticIndexBuffer	gfx_d3d/r_buffers.cpp	Mac debug symbols
+100050e0	R_FinishStaticIndexBuffer	gfx_d3d/r_buffers.cpp	Mac debug symbols
+10005130	R_FreeStaticIndexBuffer	gfx_d3d/r_buffers.cpp	Mac debug symbols
+10005150	R_RespondToMissingCaps	gfx_d3d/r_caps.cpp	later Call of Duty
+100051e0	R_CheckDxCaps	gfx_d3d/r_caps.cpp	Mac debug symbols
+10005290	R_Cmd_ApplyPicmip	gfx_d3d/r_cmds.cpp	Mac debug symbols
+100052a0	R_Cmd_Screenshot	gfx_d3d/r_cmds.cpp	Mac debug symbols
+100052b0	R_Cmd_ScreenshotJpeg	gfx_d3d/r_cmds.cpp	Mac debug symbols
+100052c0	R_RegisterCmds	gfx_d3d/r_cmds.cpp	Mac debug symbols
+10005360	R_UnregisterCmds	gfx_d3d/r_cmds.cpp	Mac debug symbols
+100053e0	VectorSubtract	gfx_d3d/r_debug.cpp	Quake III Arena
+10005400	Vec3Dot	gfx_d3d/r_debug.cpp	text in the program
+10005420	VectorCopy4	gfx_d3d/r_debug.cpp	Quake III Arena
+10005440	R_AddDebugPolygon	gfx_d3d/r_debug.cpp	Mac debug symbols
+10005510	R_AddDebugLine	gfx_d3d/r_debug.cpp	Mac debug symbols
+10005590	R_AddDebugBox	gfx_d3d/r_debug.cpp	Mac debug symbols
+10005680	R_AddDebugString	gfx_d3d/r_debug.cpp	Mac debug symbols
+10005710	R_AddScaledDebugString	gfx_d3d/r_debug.cpp	Mac debug symbols
+100057b0	R_InitDebugEntry	gfx_d3d/r_debug.cpp	Mac debug symbols
+100057e0	R_InitDebug	gfx_d3d/r_debug.cpp	Mac debug symbols
+10005820	R_ShutdownDebugEntry	gfx_d3d/r_debug.cpp	Mac debug symbols
+100058b0	R_TransferDebugGlobals	gfx_d3d/r_debug.cpp	Mac debug symbols
+10005970	R_ShutdownDebug	gfx_d3d/r_debug.cpp	Mac debug symbols
+10005980	R_LocateDebugStrings	gfx_d3d/r_debug.cpp	Mac debug symbols
+100059e0	R_LocateDebugLines	gfx_d3d/r_debug.cpp	Mac debug symbols
+10005a40	R_AddPlume	gfx_d3d/r_debug.cpp	Mac debug symbols
+10005b10	sqrtf	gfx_d3d/r_dpvs.cpp	library source
+10005b20	sqrt	gfx_d3d/r_dpvs.cpp	Quake III Arena
+10005b30	I_sqrt	gfx_d3d/r_dpvs.cpp	not recorded
+10005b40	VectorNegate	gfx_d3d/r_dpvs.cpp	Quake III Arena
+10005b60	VectorMA	gfx_d3d/r_dpvs.cpp	Quake III Arena
+10005b90	Vec3LengthSq	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+10005bb0	Vec3Length	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10005be0	VectorScale4	gfx_d3d/r_dpvs.cpp	Quake III Arena
+10005c10	DotProduct4	gfx_d3d/r_dpvs.cpp	Quake III Arena
+10005c30	R_DpvsPlaneSetDist	gfx_d3d/r_dpvs.cpp	original name unknown
+10005c50	R_DpvsPlaneSetDistAndSides	gfx_d3d/r_dpvs.cpp	original name unknown
+10005cb0	R_DpvsPlaneDistToPoint	gfx_d3d/r_dpvs.cpp	original name unknown
+10005cd0	R_DpvsPlaneMinSignedDistToBox	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10005d00	R_DpvsPlaneMaxSignedDistToBox	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10005d40	R_DpvsPlaneDistToEye	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10005d70	R_CreateOccluderEdgePlane	gfx_d3d/r_dpvs.cpp	original name unknown
+10005ee0	R_GetSidePlaneNormals	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+100061d0	R_DpvsPlaneNearCornerBehind	gfx_d3d/r_dpvs.cpp	original name unknown
+10006210	R_DpvsPlaneFarCornerNotBehind	gfx_d3d/r_dpvs.cpp	original name unknown
+10006260	R_BoxPartiallyInFrontOfPlane	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+100062a0	R_AddNearAndFarClipPlanes	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10006300	R_CullBoxLeaf	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+100063e0	R_IsBoundsOutsideViewNoStack	gfx_d3d/r_dpvs.cpp	original name unknown
+100064b0	R_IsAabbOutsideView	gfx_d3d/r_dpvs.cpp	original name unknown
+100065c0	R_AabbNeedsChildClipping	gfx_d3d/r_dpvs.cpp	original name unknown
+10006660	R_FurthestPointOnWinding	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10006900	R_NearestPointOnWinding	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10006ba0	R_AddWorldSurfaceDirect	gfx_d3d/r_dpvs.cpp	original name unknown
+10006be0	R_FrustumClipPlanes	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+10006da0	R_ProjectPortal	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10007000	R_AddBevelPlanes	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10007430	R_PortalClipPlanes	gfx_d3d/r_dpvs.cpp	later Call of Duty
+100079d0	R_OccluderBehindPlane	gfx_d3d/r_dpvs.cpp	original name unknown
+10007a20	R_IsOccluderOutsideView	gfx_d3d/r_dpvs.cpp	original name unknown
+10007aa0	R_SetupOccludersForCell	gfx_d3d/r_dpvs.cpp	original name unknown
+10007d60	R_CellForPoint	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+10007dc0	R_PortalBehindPlane	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10007e10	R_PortalBehindAnyPlane	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10007e80	R_PortalBehindAllPlanes	gfx_d3d/r_dpvs.cpp	original name unknown
+10007ef0	R_ChopPortalWinding	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+100080d0	R_AddWorldSurfaceWithCull	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+10008160	R_AddAabbTreeSurfaces_r	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+10008330	R_DrawModel	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+100083a0	R_DrawCellEntities	gfx_d3d/r_dpvs.cpp	original name unknown
+100084c0	R_GetModelEntityBounds	gfx_d3d/r_dpvs.cpp	original name unknown
+10008570	R_LinkEntityToCell	gfx_d3d/r_dpvs.cpp	original name unknown
+10008600	R_FilterEntityIntoCells_r	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+10008750	R_BoundsTooLargeForCellSplit	gfx_d3d/r_dpvs.cpp	original name unknown
+100087a0	R_CullModelEntity	gfx_d3d/r_dpvs.cpp	original name unknown
+100088c0	R_TransformBoundsCorners	gfx_d3d/r_dpvs.cpp	original name unknown
+100091d0	R_CullBrushEntity	gfx_d3d/r_dpvs.cpp	original name unknown
+10009250	R_CullSceneEntities	gfx_d3d/r_dpvs.cpp	original name unknown
+100092b0	R_AddVisibleSurfacesInCell	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+100093a0	R_AddCullGroupSurfacesInFrustum	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10009480	R_AddStaticModelDirect	gfx_d3d/r_dpvs.cpp	original name unknown
+10009570	R_AddStaticModelWithCull	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+10009690	R_AddCellCullGroupsInFrustum	gfx_d3d/r_dpvs.cpp	later Call of Duty
+100096d0	R_AddCellSurfacesAndCullGroups	gfx_d3d/r_dpvs.cpp	original name unknown
+10009700	R_IsPortalOccluded	gfx_d3d/r_dpvs.cpp	original name unknown
+10009740	R_PortalQueueParent	gfx_d3d/r_dpvs.cpp	original name unknown
+10009750	R_PortalQueueFirstChild	gfx_d3d/r_dpvs.cpp	original name unknown
+10009760	R_AssertValidQueue	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10009770	R_EnqueuePortal	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10009820	R_NextQueuedPortal	gfx_d3d/r_dpvs.cpp	later Call of Duty
+100098c0	R_AllocHullPoints	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10009900	R_FreeHullPoints	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10009910	R_AddVertToPortalHullPoints	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10009a10	R_ShouldSkipPortal	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+10009a70	R_ChopPortal	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10009b30	R_ChopPortalAndAddHullPoints	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10009b90	R_IsCellInList	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10009bb0	R_AddCellToList	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10009bc0	R_GetFurtherCellList_r	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+10009cf0	R_VisitAllFurtherCells	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10009da0	R_SetAncestorListStatus	gfx_d3d/r_dpvs.cpp	later Call of Duty
+10009db0	R_MarkPortalAncestors	gfx_d3d/r_dpvs.cpp	original name unknown
+10009dd0	R_ClearPortalAncestors	gfx_d3d/r_dpvs.cpp	original name unknown
+10009df0	R_VisitPortalsForCell	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+1000a020	R_VisitPortals	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+1000a3c0	R_SetupDpvsForPoint	gfx_d3d/r_dpvs.cpp	later Call of Duty
+1000a550	R_SetupDpvsForDir	gfx_d3d/r_dpvs.cpp	original name unknown
+1000a620	R_SetupViewPlanes	gfx_d3d/r_dpvs.cpp	original name unknown
+1000a680	R_AddWorldSurfacesByCell	gfx_d3d/r_dpvs.cpp	original name unknown
+1000a780	R_AddSkySurfaces	gfx_d3d/r_dpvs.cpp	original name unknown
+1000a7d0	R_AddWorldSurfacesAndSky	gfx_d3d/r_dpvs.cpp	original name unknown
+1000a7f0	R_ClearDpvsScene	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+1000a840	R_CullSceneLights	gfx_d3d/r_dpvs.cpp	original name unknown
+1000a8d0	R_AddWorldSurfacesDpvs	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+1000aa60	R_GetFarPlaneDist	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+1000aac0	R_SetCullDist	gfx_d3d/r_dpvs.cpp	Mac debug symbols
+1000aaf0	R_RegisterDvars	gfx_d3d/r_dvars.cpp	Mac debug symbols
+1000bae0	R_UnregisterDvars	gfx_d3d/r_dvars.cpp	Mac debug symbols
+1000baf0	R_ClearFlares	gfx_d3d/r_flares.cpp	Mac debug symbols
+1000bb00	Byte4SetRgba	gfx_d3d/r_fog.cpp	not recorded
+1000bb20	MemFile_ArchiveData	gfx_d3d/r_fog.cpp	later Call of Duty
+1000bb30	R_ClearFogs	gfx_d3d/r_fog.cpp	Mac debug symbols
+1000bb50	R_SetFog	gfx_d3d/r_fog.cpp	Mac debug symbols
+1000bbe0	R_SwitchFog	gfx_d3d/r_fog.cpp	Mac debug symbols
+1000bc60	R_ArchiveFogState	gfx_d3d/r_fog.cpp	Mac debug symbols
+1000bc90	R_GetCharacterGlyph	gfx_d3d/r_font.cpp	Mac debug symbols
+1000bd00	R_RegisterFont	gfx_d3d/r_font.cpp	Mac debug symbols
+1000bde0	R_DuplicateFont	gfx_d3d/r_font.cpp	Mac debug symbols
+1000bf40	R_InitFonts	gfx_d3d/r_font.cpp	Mac debug symbols
+1000bf50	R_ShutdownFonts	gfx_d3d/r_font.cpp	Mac debug symbols
+1000bf60	R_NormalizedTextScale	gfx_d3d/r_font.cpp	Mac debug symbols
+1000bf80	R_TextWidth	gfx_d3d/r_font.cpp	Mac debug symbols
+1000c020	R_TextHeight	gfx_d3d/r_font.cpp	Mac debug symbols
+1000c030	R_DrawText	gfx_d3d/r_font.cpp	Mac debug symbols
+1000c110	R_GetConsoleString	gfx_d3d/r_font.cpp	Mac debug symbols
+1000c270	R_GetConsoleIcon	gfx_d3d/r_font.cpp	Mac debug symbols
+1000c3b0	R_ConsoleTextWidth	gfx_d3d/r_font.cpp	Mac debug symbols
+1000c470	R_DrawConsoleIcon	gfx_d3d/r_font.cpp	original name unknown
+1000c4d0	R_DrawConsoleText	gfx_d3d/r_font.cpp	Mac debug symbols
+1000c6c0	R_LoadFont	gfx_d3d/r_font_load_obj.cpp	Mac debug symbols
+1000c7b0	I_max	gfx_d3d/r_image.cpp	not recorded
+1000c7c0	Image_MipDimension	gfx_d3d/r_image.cpp	original name unknown
+1000c7e0	Image_IsCodeTrack	gfx_d3d/r_image.cpp	original name unknown
+1000c800	R_AddImageToList	gfx_d3d/r_image.cpp	Mac debug symbols
+1000c820	R_GetImageList	gfx_d3d/r_image.cpp	Mac debug symbols
+1000c840	R_SumOfUsedImages	gfx_d3d/r_image.cpp	Quake III Arena
+1000c8f0	R_GetMinSpecImageMemory	gfx_d3d/r_image.cpp	Mac debug symbols
+1000c900	Image_HashBucket	gfx_d3d/r_image.cpp	original name unknown
+1000c930	Image_Release	gfx_d3d/r_image.cpp	Mac debug symbols
+1000c990	Image_GetMipmapResolution	gfx_d3d/r_image.cpp	later Call of Duty
+1000c9d0	Image_GetPlatformScreenWidth	gfx_d3d/r_image.cpp	later Call of Duty
+1000c9e0	Image_GetPlatformScreenHeight	gfx_d3d/r_image.cpp	later Call of Duty
+1000c9f0	Image_TrackFullscreenTexture	gfx_d3d/r_image.cpp	Mac debug symbols
+1000ca90	Image_TrackTexture	gfx_d3d/r_image.cpp	Mac debug symbols
+1000cb60	Image_GetAvailableHashLocation	gfx_d3d/r_image.cpp	later Call of Duty
+1000cbc0	Image_Construct	gfx_d3d/r_image.cpp	later Call of Duty
+1000cbf0	Image_AllocProg	gfx_d3d/r_image.cpp	Mac debug symbols
+1000cc30	Image_Alloc	gfx_d3d/r_image.cpp	Mac debug symbols
+1000cca0	Image_IsCodeImage	gfx_d3d/r_image.cpp	later Call of Duty
+1000ccc0	Image_Free	gfx_d3d/r_image.cpp	later Call of Duty
+1000ccd0	Image_AllocTemp	gfx_d3d/r_image.cpp	original name unknown
+1000cd10	Image_FreeZ	gfx_d3d/r_image.cpp	original name unknown
+1000cd30	R_ShutdownImages	gfx_d3d/r_image.cpp	Mac debug symbols
+1000ce80	R_ResetImageAllocations	gfx_d3d/r_image.cpp	Mac debug symbols
+1000ce90	R_FreeImageAllocations	gfx_d3d/r_image.cpp	Mac debug symbols
+1000cea0	Image_Create2DTexture	gfx_d3d/r_image.cpp	Mac debug symbols
+1000cf20	Image_Create3DTexture	gfx_d3d/r_image.cpp	Mac debug symbols
+1000cfb0	Image_CreateCubeTexture	gfx_d3d/r_image.cpp	Mac debug symbols
+1000d030	Image_SetupRenderTarget	gfx_d3d/r_image.cpp	Mac debug symbols
+1000d070	Image_SetupSystem	gfx_d3d/r_image.cpp	Mac debug symbols
+1000d0b0	Image_PicmipForSemantic	gfx_d3d/r_image.cpp	Mac debug symbols
+1000d110	R_RebuildLostImage	gfx_d3d/r_image.cpp	later Call of Duty
+1000d160	Image_FindExisting	gfx_d3d/r_image.cpp	later Call of Duty
+1000d220	Image_Register	gfx_d3d/r_image.cpp	Mac debug symbols
+1000d280	R_ReleaseLostImages	gfx_d3d/r_image.cpp	Mac debug symbols
+1000d300	R_ReloadLostImages	gfx_d3d/r_image.cpp	Mac debug symbols
+1000d340	Image_RebuildCosinePowerMap	gfx_d3d/r_image.cpp	Mac debug symbols
+1000d410	Image_UpdatePicmip	gfx_d3d/r_image.cpp	Mac debug symbols
+1000d470	Image_Reload	gfx_d3d/r_image.cpp	Mac debug symbols
+1000d4a0	Image_Iterate	gfx_d3d/r_image.cpp	original name unknown
+1000d4d0	Image_GetSurface	gfx_d3d/r_image.cpp	Mac debug symbols
+1000d530	R_InitRawImage	gfx_d3d/r_image.cpp	later Call of Duty
+1000d580	R_InitCodeImages	gfx_d3d/r_image.cpp	later Call of Duty
+1000d6a0	R_SetPicmip	gfx_d3d/r_image.cpp	Mac debug symbols
+1000d8a0	R_InitImages	gfx_d3d/r_image.cpp	Mac debug symbols
+1000d920	imagecompare	gfx_d3d/r_image.cpp	Mac debug symbols
+1000d960	R_ImageList_f	gfx_d3d/r_image.cpp	Mac debug symbols
+1000dd90	R_LoadWaterSetup	gfx_d3d/r_image.cpp	Mac debug symbols
+1000de10	Hunk_AllocateTempMemoryInternal	gfx_d3d/r_image.cpp	Mac debug symbols
+1000de20	Hunk_FreeTempMemory	gfx_d3d/r_image.cpp	Mac debug symbols
+1000de30	R_DownsampleMipMapBilinear	gfx_d3d/r_image.cpp	Mac debug symbols
+1000e860	Image_SourceBytesPerSlice	gfx_d3d/r_image_load_common.cpp	original name unknown
+1000e920	Image_Upload2D_CopyDataBlock	gfx_d3d/r_image_load_common.cpp	original name unknown
+1000ea40	Image_Upload2D	gfx_d3d/r_image_load_common.cpp	original name unknown
+1000ec20	Image_Upload3D	gfx_d3d/r_image_load_common.cpp	original name unknown
+1000ed80	Image_UploadData	gfx_d3d/r_image_load_common.cpp	Mac debug symbols
+1000edc0	Image_FormatMinSize	gfx_d3d/r_image_load_common.cpp	original name unknown
+1000ede0	Image_ClampPicmip	gfx_d3d/r_image_load_common.cpp	original name unknown
+1000ee30	Image_GetPicmip	gfx_d3d/r_image_load_common.cpp	Mac debug symbols
+1000ee50	Image_Setup	gfx_d3d/r_image_load_common.cpp	Mac debug symbols
+1000ef50	Image_CubemapFace	gfx_d3d/r_image_load_common.cpp	Mac debug symbols
+1000ef60	Image_GetCardMemoryAmountForMipLevel	gfx_d3d/r_image_load_common.cpp	later Call of Duty
+1000f040	Image_GetCardMemoryAmount	gfx_d3d/r_image_load_common.cpp	Mac debug symbols
+1000f0d0	acosf	gfx_d3d/r_image_load_obj.cpp	library source
+1000f0e0	atan2f	gfx_d3d/r_image_load_obj.cpp	library source
+1000f0f0	fabsf	gfx_d3d/r_image_load_obj.cpp	library source
+1000f100	acos	gfx_d3d/r_image_load_obj.cpp	Quake III Arena
+1000f110	atan2	gfx_d3d/r_image_load_obj.cpp	Quake III Arena
+1000f120	fabs	gfx_d3d/r_image_load_obj.cpp	library source
+1000f130	I_fabs	gfx_d3d/r_image_load_obj.cpp	later Call of Duty
+1000f140	Vec2Multiply	gfx_d3d/r_image_load_obj.cpp	original name unknown
+1000f160	VectorAdd	gfx_d3d/r_image_load_obj.cpp	Quake III Arena
+1000f180	Byte4Set	gfx_d3d/r_image_load_obj.cpp	original name unknown
+1000f1a0	R_QuantizeCachedColor	gfx_d3d/r_image_load_obj.cpp	original name unknown
+1000f2c0	Image_ValidateHeader	gfx_d3d/r_image_load_obj.cpp	later Call of Duty
+1000f310	Image_SetupFromFile	gfx_d3d/r_image_load_obj.cpp	later Call of Duty
+1000f340	Image_CountMipmapsForFile	gfx_d3d/r_image_load_obj.cpp	later Call of Duty
+1000f370	Image_ExpandBgr	gfx_d3d/r_image_load_obj.cpp	later Call of Duty
+1000f3a0	Image_LoadWavelet	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+1000f5c0	Image_LoadBitmap	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+1000f7d0	Image_LoadDxtc	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+1000f920	Image_LoadFromData	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+1000fa60	Image_LoadFromFile	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+1000fb50	Image_Generate2D	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+1000fba0	Image_Generate3D	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+1000fbf0	Image_GenerateCube	gfx_d3d/r_image_load_obj.cpp	later Call of Duty
+1000fc50	Image_LoadRaw	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+1000fd00	Image_GenerateSpecularity	gfx_d3d/r_image_load_obj.cpp	original name unknown
+1000fd80	Image_IdentityFloat	gfx_d3d/r_image_load_obj.cpp	original name unknown
+1000fd90	R_GetLightmapWeightsForDir	gfx_d3d/r_image_load_obj.cpp	original name unknown
+1000feb0	Image_LoadLightmapWeights	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+10010110	Image_GenerateSolidColor	gfx_d3d/r_image_load_obj.cpp	original name unknown
+10010180	Image_GenerateCubemapFunction	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+100104a0	SmoothStep	gfx_d3d/r_image_load_obj.cpp	original name unknown
+100104c0	Image_GetLightGridWeightsForVector	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+100106a0	Image_LoadLightGridWeights	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+100106d0	Image_GetSunHalfAngleForVector	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+100107d0	Image_GenerateSunHalfAngle	gfx_d3d/r_image_load_obj.cpp	original name unknown
+10010800	Image_GetWaterColorForVector	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+10010870	Image_GenerateWaterColor	gfx_d3d/r_image_load_obj.cpp	original name unknown
+100108c0	Image_LoadBuiltin	gfx_d3d/r_image_load_obj.cpp	later Call of Duty
+10010ad0	Image_Load	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+10010b00	Image_BuildWaterMap	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+10010b50	R_CreateWaterMap	gfx_d3d/r_image_load_obj.cpp	Mac debug symbols
+10010bc0	Wavelet_ConsumeBits	gfx_d3d/r_image_wavelet.cpp	Mac debug symbols
+10010c20	Wavelet_DecodeValue	gfx_d3d/r_image_wavelet.cpp	later Call of Duty
+10010cd0	Wavelet_AddDeltaToMipmap	gfx_d3d/r_image_wavelet.cpp	later Call of Duty
+10010d60	Wavelet_DecompressLevel	gfx_d3d/r_image_wavelet.cpp	Mac debug symbols
+10011320	powf	gfx_d3d/r_init.cpp	library source
+10011330	sinf	gfx_d3d/r_init.cpp	library source
+10011340	pow	gfx_d3d/r_init.cpp	later Call of Duty
+10011350	sin	gfx_d3d/r_init.cpp	Quake III Arena
+10011360	R_DynamicVertexSize	gfx_d3d/r_init.cpp	original name unknown
+10011380	R_RestoreFpuControl	gfx_d3d/r_init.cpp	original name unknown
+100113b0	R_FatalInitError	gfx_d3d/r_init.cpp	Mac debug symbols
+10011400	R_FatalLockError	gfx_d3d/r_init.cpp	Mac debug symbols
+10011440	R_ReleaseAndSetNULL	gfx_d3d/r_init.cpp	later Call of Duty
+10011470	R_ErrorDescription	gfx_d3d/r_init.cpp	Mac debug symbols
+10011480	R_SetupAntiAliasing	gfx_d3d/r_init.cpp	later Call of Duty
+100114f0	R_SetD3DPresentParameters	gfx_d3d/r_init.cpp	later Call of Duty
+10011580	R_GetMonitorDimensions	gfx_d3d/r_init.cpp	later Call of Duty
+10011610	R_StoreWindowSettings	gfx_d3d/r_init.cpp	later Call of Duty
+100116e0	R_GetDirect3DCaps	gfx_d3d/r_init.cpp	later Call of Duty
+10011770	R_DescribeRenderer	gfx_d3d/r_init.cpp	later Call of Duty
+10011780	R_PickRenderer	gfx_d3d/r_init.cpp	later Call of Duty
+100118f0	R_CheckTransparencyMsaa	gfx_d3d/r_init.cpp	later Call of Duty
+10011920	R_StoreDirect3DCaps	gfx_d3d/r_init.cpp	later Call of Duty
+10011a70	R_AllocDynamicVertexBuffer	gfx_d3d/r_init.cpp	later Call of Duty
+10011b00	R_AllocDynamicIndexBuffer	gfx_d3d/r_init.cpp	later Call of Duty
+10011b90	R_CreateDynamicBuffers	gfx_d3d/r_init.cpp	later Call of Duty
+10011c40	R_CreateParticleCloudBuffer	gfx_d3d/r_init.cpp	Mac debug symbols
+10011e60	R_DestroyParticleCloudBuffer	gfx_d3d/r_init.cpp	later Call of Duty
+10011eb0	R_DestroyDynamicBuffers	gfx_d3d/r_init.cpp	later Call of Duty
+10011f60	R_InitGamma	gfx_d3d/r_init.cpp	later Call of Duty
+10011f70	R_CalcGammaRamp	gfx_d3d/r_init.cpp	later Call of Duty
+10012010	R_SetColorMappings	gfx_d3d/r_init.cpp	Mac debug symbols
+10012040	R_GammaCorrect	gfx_d3d/r_init.cpp	Mac debug symbols
+100120a0	R_InitSystems	gfx_d3d/r_init.cpp	Mac debug symbols
+10012120	R_FinishAttachingToWindow	gfx_d3d/r_init.cpp	later Call of Duty
+10012160	R_CreateForInitOrReset	gfx_d3d/r_init.cpp	Mac debug symbols
+10012270	R_ReleaseForShutdownOrReset	gfx_d3d/r_init.cpp	Mac debug symbols
+10012380	R_DisplayModeLess	gfx_d3d/r_init.cpp	Mac debug symbols
+100123c0	R_AddValidRefreshRate	gfx_d3d/r_init.cpp	later Call of Duty
+10012400	R_AddValidResolution	gfx_d3d/r_init.cpp	later Call of Duty
+10012430	R_EnumDisplayModes	gfx_d3d/r_init.cpp	later Call of Duty
+10012720	R_GetDeviceType	gfx_d3d/r_init.cpp	later Call of Duty
+10012730	R_CreateDeviceInternal	gfx_d3d/r_init.cpp	later Call of Duty
+100127b0	R_MonitorEnumCallback	gfx_d3d/r_init.cpp	later Call of Duty
+100127d0	R_ChooseMonitor	gfx_d3d/r_init.cpp	later Call of Duty
+10012830	R_ChooseAdapter	gfx_d3d/r_init.cpp	later Call of Duty
+10012880	R_PreCreateWindow	gfx_d3d/r_init.cpp	later Call of Duty
+100128e0	R_UpdateGpuSyncType	gfx_d3d/r_init.cpp	Mac debug symbols
+10012910	R_CreateDevice	gfx_d3d/r_init.cpp	Mac debug symbols
+10012a80	R_CreateGameWindow	gfx_d3d/r_init.cpp	later Call of Duty
+10012b80	R_SetUpWindow	gfx_d3d/r_init.cpp	original name unknown
+10012bc0	R_ClosestRefreshRateForMode	gfx_d3d/r_init.cpp	later Call of Duty
+10012c50	R_SetWndParms	gfx_d3d/r_init.cpp	later Call of Duty
+10012ce0	R_ReduceWindowSettings	gfx_d3d/r_init.cpp	later Call of Duty
+10012d40	R_InitHardware	gfx_d3d/r_init.cpp	later Call of Duty
+10012e70	R_ShutdownDirect3D	gfx_d3d/r_init.cpp	later Call of Duty
+10012f20	R_Register	gfx_d3d/r_init.cpp	Quake III Arena
+10012f30	R_InitGlobalStructs	gfx_d3d/r_init.cpp	later Call of Duty
+10012fa0	R_InitSinTable	gfx_d3d/r_init.cpp	original name unknown
+10012fd0	R_InitWater	gfx_d3d/r_init.cpp	later Call of Duty
+10012ff0	R_InitLoadWater	gfx_d3d/r_init.cpp	later Call of Duty
+10013000	R_InitModelDObj	gfx_d3d/r_init.cpp	original name unknown
+10013040	R_InitThreads	gfx_d3d/r_init.cpp	later Call of Duty
+10013080	R_Init	gfx_d3d/r_init.cpp	Quake III Arena
+10013130	R_ShutdownStreams	gfx_d3d/r_init.cpp	later Call of Duty
+10013180	R_Shutdown	gfx_d3d/r_init.cpp	Mac debug symbols
+100132a0	R_BeginRegistration	gfx_d3d/r_init.cpp	Mac debug symbols
+100132c0	R_EndRegistration	gfx_d3d/r_init.cpp	Mac debug symbols
+10013310	R_EndView	gfx_d3d/r_init.cpp	Mac debug symbols
+10013360	R_DoneRenderingViews	gfx_d3d/r_init.cpp	Mac debug symbols
+10013370	R_TrackStatistics	gfx_d3d/r_init.cpp	Mac debug symbols
+10013380	R_IsGpuFenceFinished	gfx_d3d/r_init.cpp	Mac debug symbols
+100133d0	GetRefAPI	gfx_d3d/r_init.cpp	Mac debug symbols
+10013800	R_ResetDevice	gfx_d3d/r_init.cpp	later Call of Duty
+10013940	R_CanRecoverLostDevice	gfx_d3d/r_init.cpp	later Call of Duty
+10013960	R_RecoverLostDevice	gfx_d3d/r_init.cpp	Mac debug symbols
+10013a30	R_Error	gfx_d3d/r_init.cpp	Mac debug symbols
+10013ad0	R_InitCriticalSections	gfx_d3d/r_init.cpp	original name unknown
+10013ae0	R_EnterCriticalSection	gfx_d3d/r_init.cpp	original name unknown
+10013b00	R_LeaveCriticalSection	gfx_d3d/r_init.cpp	original name unknown
+10014770	init_destination	gfx_d3d/r_jpeg.cpp	Mac debug symbols
+10014790	empty_output_buffer	gfx_d3d/r_jpeg.cpp	Mac debug symbols
+100147a0	term_destination	gfx_d3d/r_jpeg.cpp	Mac debug symbols
+100147c0	jpegDest	gfx_d3d/r_jpeg.cpp	Quake III Arena
+10014800	Z_MallocJpeg	gfx_d3d/r_jpeg.cpp	Mac debug symbols
+10014810	Z_FreeJpeg	gfx_d3d/r_jpeg.cpp	Mac debug symbols
+10014820	ExitJpeg	gfx_d3d/r_jpeg.cpp	Mac debug symbols
+10014840	PrintfJpeg	gfx_d3d/r_jpeg.cpp	Mac debug symbols
+10014860	R_SaveJpg	gfx_d3d/r_jpeg.cpp	Mac debug symbols
+10014b30	R_LoadJpg	gfx_d3d/r_jpeg.cpp	Mac debug symbols
+10014e50	R_RegisterLightDef	gfx_d3d/r_light.cpp	Mac debug symbols
+10014f50	R_InitLightDefs	gfx_d3d/r_light.cpp	Mac debug symbols
+10014f70	R_ShutdownLightDefs	gfx_d3d/r_light.cpp	Mac debug symbols
+10014f80	R_AddPointLightSurfaces	gfx_d3d/r_light.cpp	original name unknown
+10015040	R_LightImportanceGreaterEqual	gfx_d3d/r_light.cpp	later Call of Duty
+10015120	R_MostImportantLights	gfx_d3d/r_light.cpp	later Call of Duty
+100151b0	R_GetPointLightPartitions	gfx_d3d/r_light.cpp	Mac debug symbols
+10015280	R_LoadLightImage	gfx_d3d/r_light_load_obj.cpp	later Call of Duty
+100152d0	R_LoadLightDef	gfx_d3d/r_light_load_obj.cpp	Mac debug symbols
+10015380	Vec2Lerp	gfx_d3d/r_marks.cpp	not recorded
+100153a0	Vec3Lerp	gfx_d3d/r_marks.cpp	later Call of Duty
+100153d0	R_LerpMarkPoints	gfx_d3d/r_marks.cpp	original name unknown
+10015450	R_ChopPolyBehindPlane	gfx_d3d/r_marks.cpp	Quake III Arena
+100155e0	R_AABBTreeSurfaces_r	gfx_d3d/r_marks.cpp	Mac debug symbols
+10015760	R_AddSurfaceToList	gfx_d3d/r_marks.cpp	later Call of Duty
+10015790	R_CellSurfaces	gfx_d3d/r_marks.cpp	Mac debug symbols
+10015930	R_BoxSurfaces_r	gfx_d3d/r_marks.cpp	Mac debug symbols
+100159d0	R_BoxSurfaces	gfx_d3d/r_marks.cpp	later Call of Duty
+10015a20	R_AddMarkFragment	gfx_d3d/r_marks.cpp	original name unknown
+10015c10	R_GetMarkFragmentBounds	gfx_d3d/r_marks.cpp	later Call of Duty
+10015d90	R_MarkFragments	gfx_d3d/r_marks.cpp	Mac debug symbols
+10016430	Vec4Compare	gfx_d3d/r_material.cpp	later Call of Duty
+10016480	Material_NoOp16290	gfx_d3d/r_material.cpp	original name unknown
+10016490	Material_Free	gfx_d3d/r_material.cpp	original name unknown
+100164a0	Material_Alloc	gfx_d3d/r_material.cpp	Mac debug symbols
+100164b0	Material_CreateShaderPtr	gfx_d3d/r_material.cpp	original name unknown
+10016580	Material_RegisterLiteral	gfx_d3d/r_material.cpp	Mac debug symbols
+10016620	Material_FreeAllLiterals	gfx_d3d/r_material.cpp	later Call of Duty
+10016630	Material_RegisterString	gfx_d3d/r_material.cpp	Mac debug symbols
+10016730	Material_FreeAllStrings	gfx_d3d/r_material.cpp	later Call of Duty
+10016750	Material_HashName	gfx_d3d/r_material.cpp	not recorded
+10016780	Material_HashVertexDecl	gfx_d3d/r_material.cpp	later Call of Duty
+100167b0	Material_BuildVertexDecl	gfx_d3d/r_material.cpp	later Call of Duty
+10016930	Load_BuildVertexDecl	gfx_d3d/r_material.cpp	Mac debug symbols
+10016970	Material_AllocVertexDecl	gfx_d3d/r_material.cpp	Mac debug symbols
+10016a80	Material_Compare	gfx_d3d/r_material.cpp	Mac debug symbols
+10016ad0	MaterialTechnique_FindHashLocation	gfx_d3d/r_material.cpp	later Call of Duty
+10016b30	Material_FindTechnique	gfx_d3d/r_material.cpp	Mac debug symbols
+10016b50	Material_SetTechnique	gfx_d3d/r_material.cpp	Mac debug symbols
+10016ba0	Material_FreeTechnique	gfx_d3d/r_material.cpp	not recorded
+10016bb0	Material_FreeAllTechniques	gfx_d3d/r_material.cpp	not recorded
+10016bd0	MaterialTechniqueSet_FindHashLocation	gfx_d3d/r_material.cpp	later Call of Duty
+10016c30	Material_FindTechniqueSet	gfx_d3d/r_material.cpp	Mac debug symbols
+10016c50	Material_SetTechniqueSet	gfx_d3d/r_material.cpp	Mac debug symbols
+10016c70	Material_FreeTechniqueSet	gfx_d3d/r_material.cpp	later Call of Duty
+10016c80	Material_FreeAllTechniqueSets	gfx_d3d/r_material.cpp	later Call of Duty
+10016ca0	Material_HashStateMap	gfx_d3d/r_material.cpp	later Call of Duty
+10016d30	Material_FindStateMap	gfx_d3d/r_material.cpp	Mac debug symbols
+10016d60	Material_SetStateMap	gfx_d3d/r_material.cpp	Mac debug symbols
+10016d90	Material_FreeStateMap	gfx_d3d/r_material.cpp	not recorded
+10016da0	Material_FreeAllStateMaps	gfx_d3d/r_material.cpp	later Call of Duty
+10016dc0	Material_HashShaderName	gfx_d3d/r_material.cpp	original name unknown
+10016e00	Material_FindShaderSlot	gfx_d3d/r_material.cpp	original name unknown
+10016eb0	Material_FindShader	gfx_d3d/r_material.cpp	Mac debug symbols
+10016ee0	Material_SetShader	gfx_d3d/r_material.cpp	Mac debug symbols
+10016f30	Material_ReleaseShader	gfx_d3d/r_material.cpp	original name unknown
+10016f50	Material_ReloadShader	gfx_d3d/r_material.cpp	original name unknown
+10016fa0	Material_ReleaseShaders	gfx_d3d/r_material.cpp	original name unknown
+10016fe0	Material_ReloadShaders	gfx_d3d/r_material.cpp	original name unknown
+10017040	Material_FreeAllShaders	gfx_d3d/r_material.cpp	not recorded
+10017060	Material_Sort	gfx_d3d/r_material.cpp	Mac debug symbols
+100170e0	Material_Add	gfx_d3d/r_material.cpp	later Call of Duty
+10017140	Material_Duplicate	gfx_d3d/r_material.cpp	Mac debug symbols
+100171f0	Material_MakeDefault	gfx_d3d/r_material.cpp	later Call of Duty
+10017230	Material_IsDefault	gfx_d3d/r_material.cpp	Mac debug symbols
+10017260	Material_GetHashIndex	gfx_d3d/r_material.cpp	later Call of Duty
+10017310	Material_Register	gfx_d3d/r_material.cpp	Mac debug symbols
+100173a0	Material_RegisterRawMaterial	gfx_d3d/r_material.cpp	original name unknown
+10017400	Material_RegisterRawImage	gfx_d3d/r_material.cpp	later Call of Duty
+10017460	Material_Find	gfx_d3d/r_material.cpp	later Call of Duty
+100174a0	Material_RegisterHandle	gfx_d3d/r_material.cpp	Mac debug symbols
+100174c0	R_RegisterRawImage	gfx_d3d/r_material.cpp	Mac debug symbols
+100174e0	Material_ForEachRegistered	gfx_d3d/r_material.cpp	original name unknown
+10017510	R_GetMaterialName	gfx_d3d/r_material.cpp	Mac debug symbols
+10017520	R_GetMaterialSubimageCount	gfx_d3d/r_material.cpp	Mac debug symbols
+10017530	R_IsMaterialRefractive	gfx_d3d/r_material.cpp	Mac debug symbols
+10017560	Material_LoadBuiltIn	gfx_d3d/r_material.cpp	later Call of Duty
+100175b0	Material_InitRawMaterial	gfx_d3d/r_material.cpp	original name unknown
+100175f0	Material_Init	gfx_d3d/r_material.cpp	Mac debug symbols
+10017670	Material_FinishLoading	gfx_d3d/r_material.cpp	Mac debug symbols
+10017680	Material_ReleaseVertexDecls	gfx_d3d/r_material.cpp	original name unknown
+100176d0	Material_ReloadVertexDecls	gfx_d3d/r_material.cpp	not recorded
+10017730	Material_FreeAllVertexDecls	gfx_d3d/r_material.cpp	not recorded
+10017750	Material_FreeAll	gfx_d3d/r_material.cpp	later Call of Duty
+10017800	Material_Shutdown	gfx_d3d/r_material.cpp	Mac debug symbols
+10017830	Material_ReleaseAll	gfx_d3d/r_material.cpp	Mac debug symbols
+10017840	Material_ReloadAll	gfx_d3d/r_material.cpp	Mac debug symbols
+10017850	Material_ReloadTextures	gfx_d3d/r_material.cpp	later Call of Duty
+10017920	Material_UpdatePicmipForTexdef	gfx_d3d/r_material.cpp	later Call of Duty
+10017940	Material_UpdatePicmipAll	gfx_d3d/r_material.cpp	Mac debug symbols
+10017ac0	R_Cmd_ReloadMaterialTextures	gfx_d3d/r_material.cpp	Mac debug symbols
+10017b50	Material_LoadFile	gfx_d3d/r_material.cpp	Mac debug symbols
+10018460	Material_FindCachedShaderText	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+100184d0	IncludeClass::Open	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+10018520	IncludeClass::Close	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+10018530	Material_Stub10018320	gfx_d3d/r_material_load_obj.cpp	original name unknown
+10018540	Material_Stub10018330	gfx_d3d/r_material_load_obj.cpp	original name unknown
+10018550	Material_UsingTechnique	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+10018560	Material_MatchToken	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+10018580	Material_ParseIndex	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+100185d0	Material_ParseNamedIndex	gfx_d3d/r_material_load_obj.cpp	original name unknown
+10018630	Material_ParseValueForState	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+100186e0	Material_ParseRuleSetConditionTest	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+100187c0	Material_ParseRuleSetCondition	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+10018920	Material_ParseRuleSetValue	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+10018aa0	Material_AssembleRuleSet	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+10018af0	Material_ParseRuleSet	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+10018d00	Material_FixupRgbBlend	gfx_d3d/r_material_load_obj.cpp	original name unknown
+10018d60	Material_FixupAlphaBlend	gfx_d3d/r_material_load_obj.cpp	original name unknown
+10018e00	Material_ParseStateMap	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+10018f70	Material_LoadStateMap	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+10019090	Material_RegisterStateMap	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+100190f0	Material_LoadPassStateMap	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+100191a0	Material_ParseStreamIndex	gfx_d3d/r_material_load_obj.cpp	original name unknown
+10019200	Material_StreamDestForName	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+100192d0	Material_StreamSourceForName	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+100193b0	Material_LoadPassVertexDecl	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+10019600	BufferOffset	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+10019610	Material_FindShaderConstant	gfx_d3d/r_material_load_obj.cpp	original name unknown
+10019690	Material_ParseArrayOffset	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+10019700	Material_CodeSamplerSource_r	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+10019830	Material_ParseSamplerSource	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+10019910	Material_DefaultSamplerSourceFromTable	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+10019990	Material_DefaultSamplerSource	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+100199b0	Material_ParseVector	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+10019ad0	Material_ParseLiteral	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+10019b80	Material_ParseConstantArrayOffset	gfx_d3d/r_material_load_obj.cpp	original name unknown
+10019c90	Material_ParseCodeConstantSource_r	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+10019eb0	Material_ParseConstantSource	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001a020	Material_DefaultConstantSourceFromTable	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001a0e0	Material_DefaultConstantSource	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001a120	Material_ParseShaderArgumentArray	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001a240	Material_ParseArgumentSource	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001a2f0	Material_DefaultArgumentSource	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001a370	Material_ParseShaderArguments	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001a6d0	Material_LoadShader	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+1001a9a0	IncludeClass::IncludeClass	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+1001a9b0	ID3DXInclude::ID3DXInclude	gfx_d3d/r_material_load_obj.cpp	not recorded
+1001a9c0	Material_RegisterShader	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001aa20	Material_LoadPassShader	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+1001ab30	Material_SetPassShaderArguments	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+1001ac10	Material_LoadPassVertexShader	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001ac60	Material_LoadPassPixelShader	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001acb0	Material_LoadPassDx9	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001ad00	Material_ParseEmptyFunctionCall	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001ad50	Material_SetPassOptionDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001ad60	Material_InitPassOptionsDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001ad80	Material_ParsePassOptionDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001aec0	Material_LoadPassOptionsDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001af30	Material_LoadPassSamplerDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001af90	Material_ParseTextureArgumentDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001b120	Material_ParseTextureArgumentsDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001b1d0	Material_ParseTextureFunctionDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001b310	Material_LoadPassTexCoordDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001b480	Material_LoadPassTextureStateDx7	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+1001b510	Material_LoadPassStageDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001b550	Material_LoadPassStageSamplerDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001b570	Material_LoadPassSamplersDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001b880	Material_LoadPassStagesDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001b9d0	Material_LoadPassDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001ba20	Material_LoadTechniqueDx9	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001bc80	Material_LoadTechniqueDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001bed0	Material_RegisterWaterImage	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001bf40	Material_RegisterTextureImage	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001bf80	Material_FinishLoadingTexdef	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001bff0	Material_RegisterTechnique	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001c060	Material_TechniqueTypeForName	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001c200	Material_TechniqueSetPathFormat	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001c220	Material_LoadTechniqueSet	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001c450	Material_RegisterTechniqueSet	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001c4a0	Material_HasConstant	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001c4d0	Material_HasTexture	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001c500	Material_ValidatePassArguments	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+1001c5d0	Material_ValidateTechniqueDx7	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001c610	Material_ValidateTechnique	gfx_d3d/r_material_load_obj.cpp	later Call of Duty
+1001c6b0	Material_ValidateTechniqueSet	gfx_d3d/r_material_load_obj.cpp	original name unknown
+1001c6f0	Material_FinishLoadingInstance	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+1001c950	Material_Load	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+1001ca00	Material_PreLoadSingleShaderText	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+1001cab0	Material_PreLoadShaderTextList	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+1001cae0	Material_CachedShaderTextLess	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+1001cb40	Material_PreLoadAllShaderText	gfx_d3d/r_material_load_obj.cpp	Mac debug symbols
+1001d870	ConvertQuatToMat	gfx_d3d/r_model.cpp	later Call of Duty
+1001d930	ConvertQuatToSkelMat	gfx_d3d/r_model.cpp	later Call of Duty
+1001da10	R_GetThirdWord	gfx_d3d/r_model.cpp	original name unknown
+1001da20	Hunk_AllocXModelPrecache	gfx_d3d/r_model.cpp	Mac debug symbols
+1001da30	Hunk_AllocXModelPrecacheColl	gfx_d3d/r_model.cpp	Mac debug symbols
+1001da40	R_RegisterModel	gfx_d3d/r_model.cpp	Mac debug symbols
+1001dab0	R_RegisterInlineModel	gfx_d3d/r_model.cpp	Mac debug symbols
+1001dad0	R_FinishLoadingModels	gfx_d3d/r_model.cpp	Mac debug symbols
+1001db00	R_SetIgnorePrecacheErrors	gfx_d3d/r_model.cpp	Mac debug symbols
+1001db10	R_GetIgnorePrecacheErrors	gfx_d3d/r_model.cpp	Mac debug symbols
+1001db20	R_ModelBounds	gfx_d3d/r_model.cpp	Mac debug symbols
+1001db70	R_GetModelLodDistance	gfx_d3d/r_model.cpp	original name unknown
+1001dc00	R_GetSurfaceData	gfx_d3d/r_model.cpp	Mac debug symbols
+1001dc70	R_DObjCalcPose	gfx_d3d/r_model.cpp	later Call of Duty
+1001dc90	R_XModelDebugBoxes	gfx_d3d/r_model.cpp	Mac debug symbols
+1001e070	R_XModelDebugAxes	gfx_d3d/r_model.cpp	Mac debug symbols
+1001e430	R_XModelDebug	gfx_d3d/r_model.cpp	later Call of Duty
+1001e470	MatrixTransformVertexAndBasis	gfx_d3d/r_model.cpp	Mac debug symbols
+1001e5b0	R_TransformRigidVertexDx7	gfx_d3d/r_model.cpp	original name unknown
+1001e650	R_BlendSkinPosition	gfx_d3d/r_model.cpp	original name unknown
+1001e6c0	R_LockSkinnedCache	gfx_d3d/r_model.cpp	Mac debug symbols
+1001e740	R_UnlockSkinnedCache	gfx_d3d/r_model.cpp	Mac debug symbols
+1001e7b0	R_AllocSkinnedCachedVerts	gfx_d3d/r_model.cpp	later Call of Duty
+1001e840	R_CopySkelMat	gfx_d3d/r_model.cpp	original name unknown
+1001e860	R_SkinPositionSse	gfx_d3d/r_model.cpp	original name unknown
+1001e8a0	R_SkinVectorSse	gfx_d3d/r_model.cpp	original name unknown
+1001e8e0	R_SkinXSurfaceBlendedSse	gfx_d3d/r_model.cpp	original name unknown
+1001eb20	R_SkinXSurfaceBlended	gfx_d3d/r_model.cpp	original name unknown
+1001ec80	R_SkinXSurfaceBlendedDx7Sse	gfx_d3d/r_model.cpp	original name unknown
+1001ee20	R_SkinXSurfaceBlendedDx7	gfx_d3d/r_model.cpp	original name unknown
+1001ef70	R_SkinXSurfaceRigid	gfx_d3d/r_model.cpp	later Call of Duty
+1001f000	R_SkinXSurfaceRigidDx7	gfx_d3d/r_model.cpp	original name unknown
+1001f070	R_GetRigidTransform	gfx_d3d/r_model.cpp	Mac debug symbols
+1001f200	R_SkinRigidSurface	gfx_d3d/r_model.cpp	original name unknown
+1001f230	R_SkinXSurfaceSkinned	gfx_d3d/r_model.cpp	Mac debug symbols
+1001f300	R_GetDObjModelSkins	gfx_d3d/r_model.cpp	original name unknown
+1001f320	R_PreSkinXSurface	gfx_d3d/r_model.cpp	Mac debug symbols
+1001f480	Material_UsesDx7GridLighting	gfx_d3d/r_model.cpp	original name unknown
+1001f4a0	R_PreSkinStaticSurface	gfx_d3d/r_model.cpp	Mac debug symbols
+1001f680	R_SkinXModelSurface	gfx_d3d/r_model.cpp	original name unknown
+1001f6d0	R_SkinXModelCmdSurface	gfx_d3d/r_model.cpp	original name unknown
+1001f720	R_SkinRigidXModelCmd	gfx_d3d/r_model.cpp	Mac debug symbols
+1001f7b0	R_ConvertSurfaceBones	gfx_d3d/r_model.cpp	original name unknown
+1001f810	R_SkinXModelCmd	gfx_d3d/r_model.cpp	Mac debug symbols
+1001f8b0	R_GetGfxEntityDObj	gfx_d3d/r_model.cpp	Mac debug symbols
+1001f8e0	R_FlagXModelAsSkinned	gfx_d3d/r_model.cpp	later Call of Duty
+1001f8f0	R_SkinXModel	gfx_d3d/r_model.cpp	Mac debug symbols
+1001fc70	R_SkinSceneDObj	gfx_d3d/r_model.cpp	Mac debug symbols
+1001ff70	R_SkinSceneEnt	gfx_d3d/r_model.cpp	Mac debug symbols
+1001ff90	R_SkinStaticModel	gfx_d3d/r_model.cpp	Mac debug symbols
+1001ffa0	R_SetEntityOriginBounds	gfx_d3d/r_model.cpp	original name unknown
+1001ffd0	R_ExpandBoneBounds	gfx_d3d/r_model.cpp	original name unknown
+100201b0	R_SetSceneEntBounded	gfx_d3d/r_model.cpp	original name unknown
+100201c0	R_UpdateXModelBounds	gfx_d3d/r_model.cpp	Mac debug symbols
+100203b0	R_DObjGetSurfMaterials	gfx_d3d/r_model.cpp	Mac debug symbols
+10020470	R_DObjReplaceMaterial	gfx_d3d/r_model.cpp	Mac debug symbols
+10020510	R_ShutdownModels	gfx_d3d/r_model.cpp	Mac debug symbols
+10020530	R_ReleaseModel	gfx_d3d/r_model.cpp	Mac debug symbols
+10020550	R_ReleaseAllModels	gfx_d3d/r_model.cpp	Mac debug symbols
+10020570	Model_Alloc	gfx_d3d/r_model.cpp	Mac debug symbols
+10020580	R_OptimizeModel	gfx_d3d/r_model.cpp	Mac debug symbols
+100205a0	R_OptimizeAllModels	gfx_d3d/r_model.cpp	Mac debug symbols
+100205d0	Vec4SplatX	gfx_d3d/r_model.cpp	original name unknown
+100205e0	Vec4SplatY	gfx_d3d/r_model.cpp	original name unknown
+100205f0	Vec4SplatZ	gfx_d3d/r_model.cpp	original name unknown
+10020600	R_LoadXSkins	gfx_d3d/r_model_load_obj.cpp	Mac debug symbols
+10020720	I_clamp	gfx_d3d/r_outdoor.cpp	not recorded
+10020730	I_ffloor	gfx_d3d/r_outdoor.cpp	original name unknown
+10020760	Outdoor_TempHunkAllocatePic	gfx_d3d/r_outdoor.cpp	original name unknown
+10020780	Outdoor_TempHunkFreePic	gfx_d3d/r_outdoor.cpp	later Call of Duty
+10020790	Outdoor_TraceHeightInWorld	gfx_d3d/r_outdoor.cpp	later Call of Duty
+10020840	R_ComputeOutdoorBounds	gfx_d3d/r_outdoor.cpp	original name unknown
+10020990	Outdoor_UpdateTransforms	gfx_d3d/r_outdoor.cpp	later Call of Duty
+100209f0	Outdoor_SetRendererOutdoorLookupMatrix	gfx_d3d/r_outdoor.cpp	later Call of Duty
+10020a90	R_OutdoorTexelToWorld	gfx_d3d/r_outdoor.cpp	original name unknown
+10020ab0	Outdoor_TransformToTextureClamped	gfx_d3d/r_outdoor.cpp	later Call of Duty
+10020b00	R_OutdoorEncodeHeight	gfx_d3d/r_outdoor.cpp	original name unknown
+10020b50	Outdoor_ComputeTexels	gfx_d3d/r_outdoor.cpp	later Call of Duty
+10020c20	R_RegisterOutdoorImage	gfx_d3d/r_outdoor.cpp	Mac debug symbols
+10020c70	R_GenerateOutdoorImage	gfx_d3d/r_outdoor.cpp	Mac debug symbols
+10020d00	R_OutdoorClear16	gfx_d3d/r_outdoor.cpp	original name unknown
+10020d10	R_HasFloatZTarget	gfx_d3d/r_outdoor.cpp	original name unknown
+10020d20	R_IsZFeatherActive	gfx_d3d/r_outdoor.cpp	original name unknown
+10020d40	R_OutdoorNop	gfx_d3d/r_outdoor.cpp	original name unknown
+10020d50	R_InitBackendData	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10020de0	R_ShutdownBackendData	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10020e10	R_InitTempSkinBuf	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10020e40	R_ShutdownTempSkinBuf	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10020e80	R_InitRenderThread	gfx_d3d/r_rendercmds.cpp	later Call of Duty
+10020eb0	R_ProcessFrontendCmdInternal	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10020f70	R_AddFrontendCmd	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10020f80	R_UpdateEffectsBolt	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10020f90	R_UpdateEffectsNonBolt	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10020fa0	R_UpdateXModelBoundsDelayed	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10020fb0	R_SkinGfxEntityDelayed	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10020fc0	R_SyncRenderThread	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10020fe0	R_ClearCmdList	gfx_d3d/r_rendercmds.cpp	later Call of Duty
+10021000	R_ReleaseThreadOwnership	gfx_d3d/r_rendercmds.cpp	later Call of Duty
+10021020	R_ToggleSmpFrameCmd	gfx_d3d/r_rendercmds.cpp	later Call of Duty
+10021080	R_FreeTempSkinBuffer	gfx_d3d/r_rendercmds.cpp	later Call of Duty
+100210c0	R_IssueRenderCommands	gfx_d3d/r_rendercmds.cpp	Quake III Arena
+10021190	R_AbortRenderCommands	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+100211d0	R_GetCommandBuffer	gfx_d3d/r_rendercmds.cpp	Quake III Arena
+10021240	R_AddMultipleRendercommands	gfx_d3d/r_rendercmds.cpp	later Call of Duty
+10021280	R_AddCmdEndOfList	gfx_d3d/r_rendercmds.cpp	later Call of Duty
+100212d0	R_BeginDelayedDrawing	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10021330	R_EndDelayedDrawing	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+100213a0	R_IssueDelayedDrawing	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10021400	R_ToggleSmpFrame	gfx_d3d/r_rendercmds.cpp	Quake III Arena
+100214d0	R_AllocViewParms	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10021500	R_AddCmdDrawStretchPic	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+100215a0	R_AddCmdDrawStretchPicRotate	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10021670	R_AddCmdDrawStretchRaw	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10021700	R_AddCmdDrawTextWithCursor	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+100217f0	R_AddCmdDrawTextInSpace	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+100218e0	R_AddCmdDrawQuadPic	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+100219d0	R_AddCmdDrawSprite	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10021a60	R_AddCmdDrawFullScreenColoredQuad	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10021af0	R_AddCmdSetMaterialColor	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10021b70	R_AddCmdLightProperties	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10021c40	R_AddCmdSetRenderTarget	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10021c90	R_AddCmdDrawSurfs	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10021d00	R_AddCmdDrawSurfsOrder0	gfx_d3d/r_rendercmds.cpp	original name unknown
+10021d10	R_AddCmdDrawSurfsOrder1	gfx_d3d/r_rendercmds.cpp	original name unknown
+10021d20	R_AddCmdDrawSun	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10021d80	R_AddCmdSetStencilRefValue	gfx_d3d/r_rendercmds.cpp	original name unknown
+10021dd0	R_AddCmdStencilPlanes	gfx_d3d/r_rendercmds.cpp	original name unknown
+10021e60	R_AddCmdSetClipPlanes	gfx_d3d/r_rendercmds.cpp	original name unknown
+10021ee0	R_AddCmdShadowCookie	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10021f50	R_AddCmdBeginView	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10021ff0	R_AddCmdSetViewport	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10022060	R_ClearModifiedDvar	gfx_d3d/r_rendercmds.cpp	original name unknown
+10022080	R_LightTweaksModified	gfx_d3d/r_rendercmds.cpp	later Call of Duty
+10022170	R_GpuSyncModified	gfx_d3d/r_rendercmds.cpp	later Call of Duty
+100221b0	R_SetTestLods	gfx_d3d/r_rendercmds.cpp	later Call of Duty
+10022250	R_UpdateFrontEndDvarOptions	gfx_d3d/r_rendercmds.cpp	later Call of Duty
+10022340	R_BeginFrame	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10022390	R_EndFrame	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+100223c0	R_BeginDebugFrame	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10022410	R_EndDebugFrame	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+100224b0	R_AddCmdApplyEarlyPostEffects	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10022500	R_AddCmdApplyLatePostEffects	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10022560	R_AddCmdDrawSunPostEffects	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+100225c0	R_AddCmdHeaderOnly1C	gfx_d3d/r_rendercmds.cpp	original name unknown
+10022610	R_AddCmdClearScreen	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10022690	R_AddCmdSaveScreen	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+100226e0	R_AddCmdBlendSavedScreen	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10022740	R_AddCmdDrawPoints	gfx_d3d/r_rendercmds.cpp	original name unknown
+10022840	R_AddCmdDrawLines	gfx_d3d/r_rendercmds.cpp	original name unknown
+10022940	R_AddCmdDrawTriangles	gfx_d3d/r_rendercmds.cpp	original name unknown
+10022ab0	R_AddCmdTouchAllImages	gfx_d3d/r_rendercmds.cpp	Mac debug symbols
+10022b00	R_DescribeFormat	gfx_d3d/r_rendertarget.cpp	Mac debug symbols
+10022bb0	R_GetFrameBufferDepthStencilRes	gfx_d3d/r_rendertarget.cpp	later Call of Duty
+10022c20	R_AssignSingleSampleDepthStencilSurface	gfx_d3d/r_rendertarget.cpp	later Call of Duty
+10022cc0	R_AssignShadowCookieDepthStencilSurface	gfx_d3d/r_rendertarget.cpp	Mac debug symbols
+10022d30	R_InitFrameBuffer	gfx_d3d/r_rendertarget.cpp	original name unknown
+10022e40	R_InitMainFrameBuffer	gfx_d3d/r_rendertarget.cpp	original name unknown
+10022e50	R_InitRenderTargetImage	gfx_d3d/r_rendertarget.cpp	later Call of Duty
+10022ef0	R_InitAndTrackRenderTargetImage	gfx_d3d/r_rendertarget.cpp	later Call of Duty
+10022f20	R_InitFullscreenRenderTargetImage	gfx_d3d/r_rendertarget.cpp	Mac debug symbols
+10022f80	R_InitShadowCookieRenderTarget	gfx_d3d/r_rendertarget.cpp	later Call of Duty
+10023020	R_InitShadowCookieBlurRenderTarget	gfx_d3d/r_rendertarget.cpp	later Call of Duty
+100230c0	R_LogFrameBufferFormat	gfx_d3d/r_rendertarget.cpp	original name unknown
+10023110	R_InitRenderTargets	gfx_d3d/r_rendertarget.cpp	Mac debug symbols
+10023950	R_ShutdownRenderTargets	gfx_d3d/r_rendertarget.cpp	Mac debug symbols
+10023a00	tanf	gfx_d3d/r_scene.cpp	library source
+10023a10	tan	gfx_d3d/r_scene.cpp	Quake III Arena
+10023a20	I_fsel	gfx_d3d/r_scene.cpp	later Call of Duty
+10023a40	I_fmax	gfx_d3d/r_scene.cpp	later Call of Duty
+10023a60	Byte4UnpackRgba	gfx_d3d/r_scene.cpp	later Call of Duty
+10023ab0	Byte4UnpackBgra	gfx_d3d/r_scene.cpp	later Call of Duty
+10023b00	R_SortKeyEntIndex	gfx_d3d/r_scene.cpp	original name unknown
+10023b20	R_SortKeyMaterial	gfx_d3d/r_scene.cpp	original name unknown
+10023b50	R_ClearSceneEntityRecord	gfx_d3d/r_scene.cpp	original name unknown
+10023b60	R_ClearEntityRecord	gfx_d3d/r_scene.cpp	original name unknown
+10023b70	R_CopyRefEntityToScene	gfx_d3d/r_scene.cpp	original name unknown
+10023bf0	R_CompareDumpSceneEntities	gfx_d3d/r_scene.cpp	Mac debug symbols
+10023cc0	R_CountMatchingSceneEntities	gfx_d3d/r_scene.cpp	original name unknown
+10023d10	R_DumpSceneEntities	gfx_d3d/r_scene.cpp	Mac debug symbols
+10023ee0	R_AllocSceneEntity	gfx_d3d/r_scene.cpp	original name unknown
+10023f80	R_AddStaticModelToScene	gfx_d3d/r_scene.cpp	Mac debug symbols
+100240b0	R_AddModelRefEntity	gfx_d3d/r_scene.cpp	original name unknown
+10024130	R_UpdateGfxEntityBounds	gfx_d3d/r_scene.cpp	Mac debug symbols
+10024160	R_SkinGfxEntity	gfx_d3d/r_scene.cpp	Mac debug symbols
+100241a0	R_AddRefEntityToScene	gfx_d3d/r_scene.cpp	Mac debug symbols
+10024280	R_DefaultVertexFrames	gfx_d3d/r_scene.cpp	Mac debug symbols
+100242c0	R_AddPolyToScene	gfx_d3d/r_scene.cpp	Mac debug symbols
+100243c0	R_AddLightToScene	gfx_d3d/r_scene.cpp	Mac debug symbols
+10024440	LerpByte	gfx_d3d/r_scene.cpp	later Call of Duty
+10024470	R_UpdateFrameFog	gfx_d3d/r_scene.cpp	later Call of Duty
+10024670	R_GetDefaultNearClip	gfx_d3d/r_scene.cpp	later Call of Duty
+100246a0	R_SetupProjection	gfx_d3d/r_scene.cpp	Quake III Arena
+100246d0	R_SetupViewProjectionMatrices	gfx_d3d/r_scene.cpp	Mac debug symbols
+10024700	R_DecomposeSort	gfx_d3d/r_scene.cpp	Mac debug symbols
+10024770	R_AddDrawSurf	gfx_d3d/r_scene.cpp	Quake III Arena
+100247f0	R_AddDrawSurfLmap31	gfx_d3d/r_scene.cpp	original name unknown
+10024810	R_AddDrawSurfForSurface	gfx_d3d/r_scene.cpp	Mac debug symbols
+10024830	R_SwapDrawSurfs	gfx_d3d/r_scene.cpp	original name unknown
+10024850	R_ShortSortDrawSurfs	gfx_d3d/r_scene.cpp	original name unknown
+100248a0	qsortDrawSurfs	gfx_d3d/r_scene.cpp	Mac debug symbols
+100249d0	R_DynamicShadowType	gfx_d3d/r_scene.cpp	later Call of Duty
+100249f0	R_SortDrawSurfs	gfx_d3d/r_scene.cpp	Mac debug symbols
+10024a00	R_AddBModelSurfaces	gfx_d3d/r_scene.cpp	Mac debug symbols
+10024a70	R_AddXModelSurfaces	gfx_d3d/r_scene.cpp	Mac debug symbols
+10024ba0	R_SceneAddWorldSurfaces	gfx_d3d/r_scene.cpp	original name unknown
+10024bc0	R_SceneLitTechnique	gfx_d3d/r_scene.cpp	original name unknown
+10024be0	R_DrawPointLightSurfs	gfx_d3d/r_scene.cpp	original name unknown
+10024d10	R_GetClearColor	gfx_d3d/r_scene.cpp	Mac debug symbols
+10024db0	R_AddClearCommandsForFrameBuffer	gfx_d3d/r_scene.cpp	Mac debug symbols
+10024e20	R_AddClearCommandsForFrameBufferCopy	gfx_d3d/r_scene.cpp	original name unknown
+10024e30	R_ClearFloatZ	gfx_d3d/r_scene.cpp	original name unknown
+10024e70	R_SceneNoMultiSample	gfx_d3d/r_scene.cpp	original name unknown
+10024e80	R_RenderSceneDepth	gfx_d3d/r_scene.cpp	original name unknown
+10025050	R_ScenePointLightsEnabled	gfx_d3d/r_scene.cpp	original name unknown
+10025070	R_RenderSceneDx7	gfx_d3d/r_scene.cpp	original name unknown
+10025180	R_RenderSceneFullbright	gfx_d3d/r_scene.cpp	original name unknown
+10025350	R_RenderSceneDebugShader	gfx_d3d/r_scene.cpp	original name unknown
+10025430	R_RenderSceneNormal	gfx_d3d/r_scene.cpp	original name unknown
+100256f0	R_RenderSceneMode	gfx_d3d/r_scene.cpp	original name unknown
+10025770	R_GenerateSceneCommands	gfx_d3d/r_scene.cpp	original name unknown
+10025900	R_ClearScene	gfx_d3d/r_scene.cpp	Mac debug symbols
+10025960	R_SetViewParmsForScene	gfx_d3d/r_scene.cpp	Mac debug symbols
+10025a80	R_SetSceneRenderOptions	gfx_d3d/r_scene.cpp	original name unknown
+10025ab0	R_SetLodOrigin	gfx_d3d/r_scene.cpp	Mac debug symbols
+10025b90	R_RenderScene	gfx_d3d/r_scene.cpp	Mac debug symbols
+10025d10	I_fmin	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10025d30	Vec3Mul	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10025d50	R_ScreenshotFilename	gfx_d3d/r_screenshot.cpp	Quake III Arena
+10025d90	R_DownsamplePixelData	gfx_d3d/r_screenshot.cpp	Mac debug symbols
+10025f00	R_UpsamplePixelData	gfx_d3d/r_screenshot.cpp	Mac debug symbols
+10026100	R_ResampleImage	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10026270	R_GetFrontBufferData	gfx_d3d/r_screenshot.cpp	Mac debug symbols
+10026500	R_TakeResampledScreenshot	gfx_d3d/r_screenshot.cpp	Mac debug symbols
+100265a0	R_TakeScreenshotTga	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10026630	R_TakeScreenshotJpg	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10026680	R_LevelShot	gfx_d3d/r_screenshot.cpp	Mac debug symbols
+10026720	R_SaveGameShot	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10026790	R_ScreenshotCommand	gfx_d3d/r_screenshot.cpp	Mac debug symbols
+100269d0	R_CubemapShotCalcReflectionFactor	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10026ae0	R_CubemapShotFlipVerticalBuffer	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10026b50	R_CubemapShotCopySurfaceToBuffer	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10026ba0	R_CubemapShotWriteTargaHeader	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10026bd0	R_CubemapShotCopyBufferToTarga	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10026c30	R_CubemapShotApplyFresnelToTarga	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10026ca0	R_CopyCubemapShot	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10026d10	R_CubemapShotWriteTargaFile	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10026db0	R_CubemapShotSetInitialState	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10026e30	R_CubemapShotRestoreState	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10026e40	R_BeginCubemapShot	gfx_d3d/r_screenshot.cpp	Mac debug symbols
+10026e60	R_EndCubemapShot	gfx_d3d/r_screenshot.cpp	Mac debug symbols
+10026e80	R_SaveCubemapShot	gfx_d3d/r_screenshot.cpp	Mac debug symbols
+10026ea0	R_GetDirForCubemapPixel	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10026f20	R_CubemapLightingForDir	gfx_d3d/r_screenshot.cpp	later Call of Duty
+10027250	R_CubemapLighting	gfx_d3d/r_screenshot.cpp	later Call of Duty
+100273d0	R_CubemapShotExtractLinearLight	gfx_d3d/r_screenshot.cpp	later Call of Duty
+100274d0	R_LightingFromCubemapShots	gfx_d3d/r_screenshot.cpp	Mac debug symbols
+10027560	R_ShadowCandidatePred	gfx_d3d/r_shadowcookie.cpp	Mac debug symbols
+10027580	R_EmitShadowCookieSurfs	gfx_d3d/r_shadowcookie.cpp	later Call of Duty
+100275a0	R_GetSunAxes	gfx_d3d/r_shadowcookie.cpp	later Call of Duty
+10027680	R_GenerateShadowCookieViewParms	gfx_d3d/r_shadowcookie.cpp	later Call of Duty
+10027930	R_OutsideOfShadowFrustumPlanes	gfx_d3d/r_shadowcookie.cpp	later Call of Duty
+10027980	R_AddShadowReceivers	gfx_d3d/r_shadowcookie.cpp	original name unknown
+10027ac0	R_AddShadowCookie	gfx_d3d/r_shadowcookie.cpp	Mac debug symbols
+10027cc0	R_ClearShadowCookieTarget	gfx_d3d/r_shadowcookie.cpp	original name unknown
+10027ce0	R_ClearShadowReceiverTarget	gfx_d3d/r_shadowcookie.cpp	original name unknown
+10027d20	R_DrawShadowCookies	gfx_d3d/r_shadowcookie.cpp	Mac debug symbols
+10028070	R_DrawShadowCookieOverlay	gfx_d3d/r_shadowcookie.cpp	Mac debug symbols
+100280f0	R_PopulateCandidates	gfx_d3d/r_shadowcookie.cpp	later Call of Duty
+10028330	R_AddCasters	gfx_d3d/r_shadowcookie.cpp	later Call of Duty
+100284d0	R_GenerateShadowCookies	gfx_d3d/r_shadowcookie.cpp	Mac debug symbols
+10028510	R_ResetShadowCookies	gfx_d3d/r_shadowcookie.cpp	Mac debug symbols
+10028dd0	cosf	gfx_d3d/r_sky.cpp	library source
+10028de0	cos	gfx_d3d/r_sky.cpp	Quake III Arena
+10028df0	R_GetSundvarsSize	gfx_d3d/r_sky.cpp	Mac debug symbols
+10028e00	R_RegisterSunDvars	gfx_d3d/r_sky.cpp	Mac debug symbols
+100290c0	R_SetSunFromDvars	gfx_d3d/r_sky.cpp	Mac debug symbols
+10029400	R_Cmd_LoadSun	gfx_d3d/r_sky.cpp	Mac debug symbols
+10029470	R_SaveSunFromDvars	gfx_d3d/r_sky.cpp	later Call of Duty
+100294e0	R_Cmd_SaveSun	gfx_d3d/r_sky.cpp	Mac debug symbols
+10029510	R_FlushSun	gfx_d3d/r_sky.cpp	Mac debug symbols
+100295b0	R_LoadSunThroughDvars	gfx_d3d/r_sky_load_obj.cpp	Mac debug symbols
+10029620	R_LoadSun	gfx_d3d/r_sky_load_obj.cpp	Mac debug symbols
+100296f0	logf	gfx_d3d/r_specularityimage.cpp	library source
+10029700	log	gfx_d3d/r_specularityimage.cpp	later Call of Duty
+10029710	Image_BuildSpecularityMap	gfx_d3d/r_specularityimage.cpp	Mac debug symbols
+10029820	R_InitDrawGroups	gfx_d3d/r_splitscreen.cpp	Mac debug symbols
+10029860	R_BeginDrawGroupSection	gfx_d3d/r_splitscreen.cpp	Mac debug symbols
+10029890	R_BeginDrawGroupLoop	gfx_d3d/r_splitscreen.cpp	Mac debug symbols
+100298d0	R_EndDrawGroupLoop	gfx_d3d/r_splitscreen.cpp	Mac debug symbols
+10029920	R_EndDrawGroupSection	gfx_d3d/r_splitscreen.cpp	Mac debug symbols
+10029950	R_IssueDrawGroups	gfx_d3d/r_splitscreen.cpp	Mac debug symbols
+10029a90	R_GetMaxModelSurfaceCount	gfx_d3d/r_staticmodel.cpp	original name unknown
+10029ae0	R_InitStaticModelDynamicData	gfx_d3d/r_staticmodel.cpp	Mac debug symbols
+10029b40	Vec3Avg	gfx_d3d/r_staticmodel_load_obj.cpp	later Call of Duty
+10029b70	R_QuantizeStaticModelColor	gfx_d3d/r_staticmodel_load_obj.cpp	original name unknown
+10029c90	R_AllocStaticModels	gfx_d3d/r_staticmodel_load_obj.cpp	Mac debug symbols
+10029d00	R_SortGfxAabbTreeChildren	gfx_d3d/r_staticmodel_load_obj.cpp	later Call of Duty
+10029fd0	CompareStaticModels	gfx_d3d/r_staticmodel_load_obj.cpp	Mac debug symbols
+10029fe0	R_SortGfxAabbTree	gfx_d3d/r_staticmodel_load_obj.cpp	Mac debug symbols
+1002a400	R_AddStaticModelToAabbTree_r	gfx_d3d/r_staticmodel_load_obj.cpp	Mac debug symbols
+1002a5f0	R_AddStaticModelToCell	gfx_d3d/r_staticmodel_load_obj.cpp	later Call of Duty
+1002a640	R_FilterStaticModelIntoCells_r	gfx_d3d/r_staticmodel_load_obj.cpp	Mac debug symbols
+1002a750	R_StaticModelBounds	gfx_d3d/r_staticmodel_load_obj.cpp	original name unknown
+1002a910	R_ScaleStaticModelLighting	gfx_d3d/r_staticmodel_load_obj.cpp	Mac debug symbols
+1002a960	R_CacheStaticModelLighting	gfx_d3d/r_staticmodel_load_obj.cpp	Mac debug symbols
+1002aac0	R_GetStaticModelLightingFromGrid	gfx_d3d/r_staticmodel_load_obj.cpp	Mac debug symbols
+1002ab20	R_GetStaticModelLightingFromGround	gfx_d3d/r_staticmodel_load_obj.cpp	Mac debug symbols
+1002ab70	R_PrepareStaticModelLightingCache	gfx_d3d/r_staticmodel_load_obj.cpp	Mac debug symbols
+1002ac50	R_FinishStaticModelLightingCache	gfx_d3d/r_staticmodel_load_obj.cpp	Mac debug symbols
+1002ad30	R_ValidateStaticModel	gfx_d3d/r_staticmodel_load_obj.cpp	Mac debug symbols
+1002adb0	R_CreateStaticModel	gfx_d3d/r_staticmodel_load_obj.cpp	Mac debug symbols
+1002aeb0	SMC_FreeCachedSurface_r	gfx_d3d/r_staticmodelcache.cpp	Mac debug symbols
+1002af80	SMC_ForceFreeBlock	gfx_d3d/r_staticmodelcache.cpp	later Call of Duty
+1002afe0	SMC_GetFreeBlockOfSize	gfx_d3d/r_staticmodelcache.cpp	Mac debug symbols
+1002b0c0	SMC_Allocate	gfx_d3d/r_staticmodelcache.cpp	later Call of Duty
+1002b1a0	R_SkinCachedVertices	gfx_d3d/r_staticmodelcache.cpp	original name unknown
+1002b4d0	R_LightCachedVertex	gfx_d3d/r_staticmodelcache.cpp	original name unknown
+1002b7d0	R_SkinCachedVerticesDx7	gfx_d3d/r_staticmodelcache.cpp	original name unknown
+1002ba60	R_SkinCachedVerticesForRenderer	gfx_d3d/r_staticmodelcache.cpp	original name unknown
+1002bac0	R_SkinStaticModelCachedCmd	gfx_d3d/r_staticmodelcache.cpp	Mac debug symbols
+1002bbc0	R_CacheStaticModelIndices	gfx_d3d/r_staticmodelcache.cpp	later Call of Duty
+1002bc20	R_CacheStaticModelSurface	gfx_d3d/r_staticmodelcache.cpp	Mac debug symbols
+1002bcf0	R_UsedCachedStaticModelSurface	gfx_d3d/r_staticmodelcache.cpp	Mac debug symbols
+1002bd50	R_CreateSmodelCacheVertexBuffer	gfx_d3d/r_staticmodelcache.cpp	original name unknown
+1002bdd0	SMC_ClearCache	gfx_d3d/r_staticmodelcache.cpp	later Call of Duty
+1002bef0	R_InitStaticModelCache	gfx_d3d/r_staticmodelcache.cpp	Mac debug symbols
+1002bf00	R_InitStaticModelIndexCache	gfx_d3d/r_staticmodelcache.cpp	Mac debug symbols
+1002bf20	R_FlushStaticModelCache	gfx_d3d/r_staticmodelcache.cpp	Mac debug symbols
+1002bf90	R_ShutdownStaticModelCache	gfx_d3d/r_staticmodelcache.cpp	Mac debug symbols
+1002bfc0	R_StaticModelCacheStats_f	gfx_d3d/r_staticmodelcache.cpp	Mac debug symbols
+1002c020	R_StaticModelCacheFlush_f	gfx_d3d/r_staticmodelcache.cpp	Mac debug symbols
+1002c030	SMC_UnlinkNode	gfx_d3d/r_staticmodelcache.cpp	original name unknown
+1002c040	SMC_UnlinkTree	gfx_d3d/r_staticmodelcache.cpp	original name unknown
+1002c050	SMC_InsertNode	gfx_d3d/r_staticmodelcache.cpp	original name unknown
+1002c070	SMC_InsertTree	gfx_d3d/r_staticmodelcache.cpp	original name unknown
+1002c090	R_BoundsForSurf_Triangles	gfx_d3d/r_surfbounds.cpp	Mac debug symbols
+1002c0d0	R_BoundsForSurf_ModelInst	gfx_d3d/r_surfbounds.cpp	Mac debug symbols
+1002c0e0	R_BoundsForSurf_StaticModelCached	gfx_d3d/r_surfbounds.cpp	Mac debug symbols
+1002c110	R_BoundsForDrawSurf	gfx_d3d/r_surfbounds.cpp	Mac debug symbols
+1002c150	R_VideoMemoryForDevice	gfx_d3d/r_texturemem.cpp	later Call of Duty
+1002c1d0	R_DDEnumCallback	gfx_d3d/r_texturemem.cpp	later Call of Duty
+1002c200	R_DrasticVideoMemoryForDevice	gfx_d3d/r_texturemem.cpp	later Call of Duty
+1002c2e0	R_DDEnumDrasticCallback	gfx_d3d/r_texturemem.cpp	later Call of Duty
+1002c300	R_VideoMemory	gfx_d3d/r_texturemem.cpp	later Call of Duty
+1002c380	R_AvailableTextureMemory	gfx_d3d/r_texturemem.cpp	Mac debug symbols
+1002c3e0	R_HashAssetName	gfx_d3d/r_utils.cpp	Mac debug symbols
+1002c410	R_HashString	gfx_d3d/r_utils.cpp	Mac debug symbols
+1002c440	R_PointInLeaf	gfx_d3d/r_utils.cpp	Quake III Arena
+1002c490	R_CullPointAndRadius	gfx_d3d/r_utils.cpp	Mac debug symbols
+1002c4e0	R_ConvertColorToBytes	gfx_d3d/r_utils.cpp	Mac debug symbols
+1002c530	R_PickMaterial	gfx_d3d/r_utils.cpp	Mac debug symbols
+1002c760	R_ValidXModelName	gfx_d3d/r_utils.cpp	Mac debug symbols
+1002c7a0	FresnelTerm	gfx_d3d/r_utils.cpp	Mac debug symbols
+1002c870	LargeLocal::LargeLocal	gfx_d3d/r_utils.cpp	Mac debug symbols
+1002c880	LargeLocal::~LargeLocal	gfx_d3d/r_utils.cpp	Mac debug symbols
+1002c890	LargeLocal::GetBuf	gfx_d3d/r_utils.cpp	Mac debug symbols
+1002c8a0	WaterFrequenciesAtTime	gfx_d3d/r_water.cpp	later Call of Duty
+1002c9b0	WaterAmplitudesFromFrequencies	gfx_d3d/r_water.cpp	later Call of Duty
+1002ca60	R_WaterNormalMap	gfx_d3d/r_water.cpp	original name unknown
+1002cbf0	R_WaterHeightMap	gfx_d3d/r_water.cpp	original name unknown
+1002cc90	GenerateMipMaps	gfx_d3d/r_water.cpp	later Call of Duty
+1002cd50	RB_UploadWaterTexture	gfx_d3d/r_water.cpp	Mac debug symbols
+1002ce40	expf	gfx_d3d/r_water_load_obj.cpp	library source
+1002ce60	exp	gfx_d3d/r_water_load_obj.cpp	later Call of Duty
+1002ce80	Dot2Product	gfx_d3d/r_water_load_obj.cpp	not recorded
+1002ce90	R_WatersEquivalent	gfx_d3d/r_water_load_obj.cpp	Mac debug symbols
+1002cf80	R_PickWaterFrequencies	gfx_d3d/r_water_load_obj.cpp	later Call of Duty
+1002d140	R_CreateWaterSetup	gfx_d3d/r_water_load_obj.cpp	Mac debug symbols
+1002d1c0	XSurfaceTransformPos	gfx_d3d/r_xsurface.cpp	original name unknown
+1002d210	XSurfaceRotateNormal	gfx_d3d/r_xsurface.cpp	original name unknown
+1002d260	XSurfaceGetNumVerts	gfx_d3d/r_xsurface.cpp	Mac debug symbols
+1002d270	XSurfaceGetNumTris	gfx_d3d/r_xsurface.cpp	Mac debug symbols
+1002d280	XSurfaceGetTris	gfx_d3d/r_xsurface.cpp	Mac debug symbols
+1002d300	XSurfaceGetVertexInfoArray	gfx_d3d/r_xsurface.cpp	Mac debug symbols
+1002d310	XSurfaceGetBoneOffset	gfx_d3d/r_xsurface.cpp	Mac debug symbols
+1002d320	XSurfaceGetVerts	gfx_d3d/r_xsurface.cpp	Mac debug symbols
+1002d600	XSurfaceTransfer	gfx_d3d/r_xsurface.cpp	Mac debug symbols
+1002d680	XSurfaceTransferDx7	gfx_d3d/r_xsurface.cpp	Mac debug symbols
+1002d820	Buf_Read	gfx_d3d/r_xsurface_load_obj.cpp	later Call of Duty
+1002d830	Buf_Read	gfx_d3d/r_xsurface_load_obj.cpp	later Call of Duty
+1002d840	Buf_Read	gfx_d3d/r_xsurface_load_obj.cpp	later Call of Duty
+1002d860	XModelReadBlendInfo	gfx_d3d/r_xsurface_load_obj.cpp	original name unknown
+1002d8e0	XModelReadSurface	gfx_d3d/r_xsurface_load_obj.cpp	Mac debug symbols
+1002ded0	XSurfaceOptimizeRigid	gfx_d3d/r_xsurface_optimize.cpp	Mac debug symbols
+1002df90	XSurfaceFreeVertexBuffer	gfx_d3d/r_xsurface_optimize.cpp	original name unknown
+1002dfc0	XSurfaceOptimize	gfx_d3d/r_xsurface_optimize.cpp	later Call of Duty
+1002e080	XSurfaceFreeBuffers	gfx_d3d/r_xsurface_optimize.cpp	original name unknown
+1002e0c0	XModelOptimize	gfx_d3d/r_xsurface_optimize.cpp	Mac debug symbols
+1002e130	XModelUnoptimize	gfx_d3d/r_xsurface_optimize.cpp	Mac debug symbols
+1002e1e0	floorf	gfx_d3d/rb_backend.cpp	library source
+1002e200	I_ClampNonNegative	gfx_d3d/rb_backend.cpp	not recorded
+1002e210	FastSinCos	gfx_d3d/rb_backend.cpp	later Call of Duty
+1002e230	RB_Vec2Scale	gfx_d3d/rb_backend.cpp	original name unknown
+1002e250	RB_SwapColorBytes	gfx_d3d/rb_backend.cpp	original name unknown
+1002e280	RB_PackColorBytes	gfx_d3d/rb_backend.cpp	original name unknown
+1002e2a0	RB_Rdtsc	gfx_d3d/rb_backend.cpp	original name unknown
+1002e2b0	RB_EndTessSurface	gfx_d3d/rb_backend.cpp	later Call of Duty
+1002e2d0	RB_SetCodeConstantVec4	gfx_d3d/rb_backend.cpp	original name unknown
+1002e300	RB_GetCodeConstant	gfx_d3d/rb_backend.cpp	original name unknown
+1002e310	RB_SetTessTechnique	gfx_d3d/rb_backend.cpp	later Call of Duty
+1002e350	RB_SetTessDeclType	gfx_d3d/rb_backend.cpp	original name unknown
+1002e380	RB_TessOverflow	gfx_d3d/rb_backend.cpp	later Call of Duty
+1002e3e0	RB_CheckOverflow	gfx_d3d/rb_backend.cpp	Quake III Arena
+1002e410	RB_SetFeedbackImage	gfx_d3d/rb_backend.cpp	original name unknown
+1002e420	RB_SetIndices	gfx_d3d/rb_backend.cpp	original name unknown
+1002e440	RB_NextCmdHeader	gfx_d3d/rb_backend.cpp	original name unknown
+1002e450	RB_AdvanceCmd	gfx_d3d/rb_backend.cpp	original name unknown
+1002e460	RB_Set2D	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002e7b0	RB_Set3D	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002e8a0	RB_SetVertex2D	gfx_d3d/rb_backend.cpp	original name unknown
+1002e980	RB_SetVertex3D	gfx_d3d/rb_backend.cpp	original name unknown
+1002ea70	RB_SetVertex4D	gfx_d3d/rb_backend.cpp	original name unknown
+1002eb70	RB_SetLitVertex4D	gfx_d3d/rb_backend.cpp	original name unknown
+1002ec80	RB_DrawStretchPic	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002ee10	RB_DrawFullScreenColoredQuad	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002ee50	RB_FullScreenColoredFilter	gfx_d3d/rb_backend.cpp	later Call of Duty
+1002ee90	RB_FullScreenFilter	gfx_d3d/rb_backend.cpp	later Call of Duty
+1002eed0	RB_CopyBackBufferToSurface	gfx_d3d/rb_backend.cpp	original name unknown
+1002ef90	RB_GotoCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002efa0	RB_CallCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002efc0	RB_ReturnCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002efe0	RB_StretchPicCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002f030	RB_StretchPicRotateCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002f2a0	RB_DrawQuadPicCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002f410	RB_DrawSpriteCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002f4e0	RB_DrawFullScreenColoredQuadCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002f530	RB_StretchRaw	gfx_d3d/rb_backend.cpp	later Call of Duty
+1002f680	RB_StretchRawCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002f6c0	RB_SetMaterialTime	gfx_d3d/rb_backend.cpp	original name unknown
+1002f750	RB_DrawSurfTechnique	gfx_d3d/rb_backend.cpp	original name unknown
+1002f810	RB_IsDecalHidden	gfx_d3d/rb_backend.cpp	original name unknown
+1002f830	RB_HasTechnique	gfx_d3d/rb_backend.cpp	original name unknown
+1002f850	RB_RenderDrawSurfList	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002fd30	RB_DrawSurfsCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002fda0	RB_DrawSunCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002fe00	RB_SetShadowCookieCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002fec0	RB_SetStencilRefValueCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+1002ff60	RB_StencilPlanesCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+100301c0	RB_SetClipPlanesCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+100302d0	RB_ClearScreen	gfx_d3d/rb_backend.cpp	Mac debug symbols
+100303b0	RB_ClearScreenCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+100303e0	RB_DrawResolvedChannelDebug	gfx_d3d/rb_backend.cpp	original name unknown
+100305f0	RB_ShowFbColorDebug_Screen	gfx_d3d/rb_backend.cpp	later Call of Duty
+10030710	RB_ShowFloatZDebug	gfx_d3d/rb_backend.cpp	later Call of Duty
+10030820	RB_ShowShadowsDebug	gfx_d3d/rb_backend.cpp	later Call of Duty
+10030930	RB_ApplyGlowEffectPass	gfx_d3d/rb_backend.cpp	later Call of Duty
+100309e0	RB_ApplyGlowEffect	gfx_d3d/rb_backend.cpp	later Call of Duty
+10030a30	RB_GetGlowRadii	gfx_d3d/rb_backend.cpp	original name unknown
+10030b10	RB_CalcGlowEffect	gfx_d3d/rb_backend.cpp	later Call of Duty
+10030b70	RB_BlurScreen	gfx_d3d/rb_backend.cpp	later Call of Duty
+10030c40	RB_SetGammaRamp	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10030ca0	RB_UsingBlur	gfx_d3d/rb_backend.cpp	later Call of Duty
+10030ce0	RB_NeedsGlow	gfx_d3d/rb_backend.cpp	original name unknown
+10030d20	RB_DrawDebugPostEffects	gfx_d3d/rb_backend.cpp	later Call of Duty
+10030d70	RB_BlurShadowPass	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10030df0	RB_BlurShadowCookieCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10030e60	RB_GetBlurRadius	gfx_d3d/rb_backend.cpp	later Call of Duty
+10030e80	RB_NeedsSceneCopy	gfx_d3d/rb_backend.cpp	original name unknown
+10030ef0	RB_ApplyLatePostEffects	gfx_d3d/rb_backend.cpp	later Call of Duty
+10030fa0	RB_DrawSunPostEffectsCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10030fe0	RB_ApplyLatePostEffectsCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+100310c0	RB_ApplyEarlyPostEffectsCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10031140	RB_SaveScreenCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10031180	RB_BlendSavedScreenCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10031280	RB_DrawPoints2D	gfx_d3d/rb_backend.cpp	later Call of Duty
+10031510	RB_DrawPoints3D	gfx_d3d/rb_backend.cpp	later Call of Duty
+100318c0	RB_DrawPointsCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10031900	RB_DrawLines2D	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10031c00	RB_SetLineMaterialDepthBits	gfx_d3d/rb_backend.cpp	original name unknown
+10031c10	RB_DrawLines3D	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10032150	RB_DrawLinesCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+100321a0	RB_DrawTriangles_Internal	gfx_d3d/rb_backend.cpp	later Call of Duty
+10032300	RB_DrawTrianglesCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10032360	RB_TouchAllImagesCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10032380	RB_SetMaterialColorCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+100323d0	RB_SetLightPropertiesCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10032550	RB_SetRenderTargetCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10032590	RB_SetFrustumConstants	gfx_d3d/rb_backend.cpp	original name unknown
+10032660	RB_BeginViewCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10032770	RB_SetViewportCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+100327d0	RB_LookupColor	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10032820	RB_DrawChar	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10032860	RB_DrawCursor	gfx_d3d/rb_backend.cpp	later Call of Duty
+100328f0	RB_UpdateColorInternal	gfx_d3d/rb_backend.cpp	Mac debug symbols
+100329a0	RB_UpdateColor	gfx_d3d/rb_backend.cpp	Mac debug symbols
+100329c0	RB_DrawTextWithCursor	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10032cf0	RB_DrawText	gfx_d3d/rb_backend.cpp	later Call of Duty
+10032d30	RB_DrawCharInSpace	gfx_d3d/rb_backend.cpp	later Call of Duty
+10032ef0	RB_DrawTextInSpace	gfx_d3d/rb_backend.cpp	Mac debug symbols
+100330b0	RB_DrawTextCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10033100	RB_DrawTextInSpaceCmd	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10033140	RB_IsGpuFinished	gfx_d3d/rb_backend.cpp	later Call of Duty
+10033170	RB_FinishGpuFence	gfx_d3d/rb_backend.cpp	Mac debug symbols
+100331b0	R_InsertGpuFence	gfx_d3d/rb_backend.cpp	later Call of Duty
+10033210	RB_GpuSyncDelay	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10033220	RB_AbandonGpuFence	gfx_d3d/rb_backend.cpp	later Call of Duty
+10033230	RB_AdaptiveGpuSyncFinal	gfx_d3d/rb_backend.cpp	later Call of Duty
+10033310	RB_IsGpuFenceFinished	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10033350	RB_FinishGpu	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10033360	RB_BeginBenchmarkGpu	gfx_d3d/rb_backend.cpp	Mac debug symbols
+100333e0	RB_EndBenchmarkGpu	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10033460	RB_BenchmarkSeconds	gfx_d3d/rb_backend.cpp	original name unknown
+10033490	RB_BenchmarkRepeatedCalls	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10033560	RB_TestFillPass2D	gfx_d3d/rb_backend.cpp	original name unknown
+100335a0	RB_TestFillPass3D	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10033980	RB_TestFill	gfx_d3d/rb_backend.cpp	original name unknown
+10033d20	RB_TestTransformStatic	gfx_d3d/rb_backend.cpp	original name unknown
+10033d30	RB_TestTransformSkinned	gfx_d3d/rb_backend.cpp	original name unknown
+10033d40	RB_TestTransformDynamic	gfx_d3d/rb_backend.cpp	original name unknown
+10033d60	RB_TestTransform	gfx_d3d/rb_backend.cpp	original name unknown
+10033e50	RB_BeginScene	gfx_d3d/rb_backend.cpp	original name unknown
+10033ed0	RB_EndFrame	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10033ff0	RB_UpdateOutdoorFeather	gfx_d3d/rb_backend.cpp	original name unknown
+10034020	RB_UpdateBackEndDvarOptions	gfx_d3d/rb_backend.cpp	later Call of Duty
+100340f0	RB_ExecuteRenderCommands	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10034350	RB_RenderCommandFrame	gfx_d3d/rb_backend.cpp	later Call of Duty
+10034370	RB_RenderThread	gfx_d3d/rb_backend.cpp	Quake III Arena
+10034440	RB_InitBackendGlobalStructs	gfx_d3d/rb_backend.cpp	Mac debug symbols
+10034480	RB_RegisterBackendAssets	gfx_d3d/rb_backend.cpp	Mac debug symbols
+100344a0	RB_SetCodeConstantFromArgs	gfx_d3d/rb_backend.cpp	original name unknown
+100344d0	RB_AddDebugLine	gfx_d3d/rb_debug.cpp	Mac debug symbols
+10034590	RB_EndDebugLines	gfx_d3d/rb_debug.cpp	later Call of Duty
+100345b0	RB_SetDebugVertex	gfx_d3d/rb_debug.cpp	original name unknown
+10034690	RB_DrawPolyInteriors	gfx_d3d/rb_debug.cpp	Mac debug symbols
+10034890	RB_DrawPolyOutlines	gfx_d3d/rb_debug.cpp	Mac debug symbols
+10034980	RB_DrawDebugPolys	gfx_d3d/rb_debug.cpp	Mac debug symbols
+100349c0	RB_DrawDebugLines	gfx_d3d/rb_debug.cpp	Mac debug symbols
+10034aa0	RB_DrawDebugStrings	gfx_d3d/rb_debug.cpp	Mac debug symbols
+10034bc0	RB_DrawDebugPlumes	gfx_d3d/rb_debug.cpp	original name unknown
+10034d00	RB_DrawDebug	gfx_d3d/rb_debug.cpp	Mac debug symbols
+10034db0	RB_FogOffset	gfx_d3d/rb_fog.cpp	Mac debug symbols
+10034dd0	RB_SetIteratorFog	gfx_d3d/rb_fog.cpp	Mac debug symbols
+10035070	RB_UpdateFogColor	gfx_d3d/rb_fog.cpp	Mac debug symbols
+10035120	RB_VirtualToSceneRadius	gfx_d3d/rb_imagefilter.cpp	later Call of Duty
+10035150	RB_PickSymmetricFilterMaterial	gfx_d3d/rb_imagefilter.cpp	later Call of Duty
+10035160	RB_GaussianFilterPoints1D	gfx_d3d/rb_imagefilter.cpp	Mac debug symbols
+10035380	RB_GenerateGaussianFilter1D	gfx_d3d/rb_imagefilter.cpp	later Call of Duty
+100354a0	RB_GenerateGaussianFilter2D	gfx_d3d/rb_imagefilter.cpp	Mac debug symbols
+10035660	RB_GenerateGaussianFilterChain	gfx_d3d/rb_imagefilter.cpp	Mac debug symbols
+10035880	RB_SetupFilterPass	gfx_d3d/rb_imagefilter.cpp	later Call of Duty
+100358f0	RB_FilterPingPong	gfx_d3d/rb_imagefilter.cpp	later Call of Duty
+10035940	RB_ImageFilterStub	gfx_d3d/rb_imagefilter.cpp	original name unknown
+10035950	RB_FilterImage	gfx_d3d/rb_imagefilter.cpp	later Call of Duty
+10035a20	RB_GaussianFilterImage	gfx_d3d/rb_imagefilter.cpp	Mac debug symbols
+10035ad0	RB_ApplyGlowFilter	gfx_d3d/rb_imagefilter.cpp	Mac debug symbols
+10035bf0	RB_GlowFilterImage	gfx_d3d/rb_imagefilter.cpp	Mac debug symbols
+10035cc0	RB_TouchImage	gfx_d3d/rb_imagetouch.cpp	later Call of Duty
+10035d00	RB_CompareTouchImages	gfx_d3d/rb_imagetouch.cpp	Mac debug symbols
+10035d40	RB_TouchAllImages	gfx_d3d/rb_imagetouch.cpp	Mac debug symbols
+10035df0	RB_DrawGridSampleBox	gfx_d3d/rb_light.cpp	original name unknown
+10035e70	RB_DrawGridCellBox	gfx_d3d/rb_light.cpp	original name unknown
+10035f00	RB_DrawGridPointBox	gfx_d3d/rb_light.cpp	original name unknown
+10035f70	RB_IsGridPointVisible	gfx_d3d/rb_light.cpp	original name unknown
+10036080	RB_InsertGridVisLog	gfx_d3d/rb_light.cpp	original name unknown
+100360f0	RB_SortedHistoryEntry	gfx_d3d/rb_light.cpp	Mac debug symbols
+10036180	RB_ShowLightVisCachePoints	gfx_d3d/rb_light.cpp	Mac debug symbols
+10036420	RB_PackGridKey	gfx_d3d/rb_light.cpp	original name unknown
+10036460	RB_FindGridPoint	gfx_d3d/rb_light.cpp	original name unknown
+100364f0	RB_GetValidGridPoint	gfx_d3d/rb_light.cpp	original name unknown
+100365b0	RB_AccumulateGridColors	gfx_d3d/rb_light.cpp	original name unknown
+10036690	RB_ScaleGridColors	gfx_d3d/rb_light.cpp	original name unknown
+10036780	RB_DefaultGridColors	gfx_d3d/rb_light.cpp	original name unknown
+100367d0	RB_GetNearestGridColors	gfx_d3d/rb_light.cpp	original name unknown
+10036850	RB_GetLightingAtPoint	gfx_d3d/rb_light.cpp	Mac debug symbols
+10036b10	RB_SetupEntityLighting	gfx_d3d/rb_light.cpp	Mac debug symbols
+10036b80	RB_InterleaveLightColors	gfx_d3d/rb_light.cpp	original name unknown
+10036c10	RB_AverageLightColors	gfx_d3d/rb_light.cpp	original name unknown
+10036d00	RB_FitDirectionalLight	gfx_d3d/rb_light.cpp	original name unknown
+10037820	RB_MaterialUsesAmbientLighting	gfx_d3d/rb_light.cpp	original name unknown
+10037840	RB_SetAmbientLight	gfx_d3d/rb_light.cpp	original name unknown
+10037880	RB_DeriveAmbientEntityLights	gfx_d3d/rb_light.cpp	original name unknown
+10037960	RB_DeriveDirectionalEntityLights	gfx_d3d/rb_light.cpp	original name unknown
+10037a90	RB_DeriveEntityLights	gfx_d3d/rb_light.cpp	Mac debug symbols
+10037ad0	R_LightVisHistoryFilename	gfx_d3d/rb_light.cpp	later Call of Duty
+10037b20	RB_InitLightVisHistory	gfx_d3d/rb_light.cpp	Mac debug symbols
+10037bf0	RB_SaveLightVisHistory	gfx_d3d/rb_light.cpp	Mac debug symbols
+10037c50	RB_CloseLogFile	gfx_d3d/rb_logfile.cpp	later Call of Duty
+10037c70	RB_OpenLogFile	gfx_d3d/rb_logfile.cpp	later Call of Duty
+10037cd0	RB_IsLogging	gfx_d3d/rb_logfile.cpp	later Call of Duty
+10037cf0	RB_UpdateLogging	gfx_d3d/rb_logfile.cpp	later Call of Duty
+10037d50	RB_LogPrint	gfx_d3d/rb_logfile.cpp	later Call of Duty
+10037d90	RB_LogTechniqueType	gfx_d3d/rb_logfile.cpp	later Call of Duty
+10037ec0	RB_LogBlend	gfx_d3d/rb_logfile.cpp	later Call of Duty
+10037f80	RB_LogBlendOp	gfx_d3d/rb_logfile.cpp	later Call of Duty
+10038000	RB_LogBool	gfx_d3d/rb_logfile.cpp	later Call of Duty
+10038070	RB_LogFromTable	gfx_d3d/rb_logfile.cpp	later Call of Duty
+10038140	RB_LogPrintState_0	gfx_d3d/rb_logfile.cpp	later Call of Duty
+10038570	RB_LogPrintState_1	gfx_d3d/rb_logfile.cpp	later Call of Duty
+10038650	Vec4Add	gfx_d3d/rb_shade.cpp	later Call of Duty
+10038680	Vec4Lerp	gfx_d3d/rb_shade.cpp	later Call of Duty
+100386c0	RB_GetTextureImage	gfx_d3d/rb_shade.cpp	original name unknown
+100386d0	RB_GetSModelCacheVb	gfx_d3d/rb_shade.cpp	original name unknown
+100386e0	RB_GetSModelCacheVertexSize	gfx_d3d/rb_shade.cpp	original name unknown
+10038700	RB_SetCodeConstantVec3	gfx_d3d/rb_shade.cpp	not recorded
+10038730	R_CheckVertexDataOverflow	gfx_d3d/rb_shade.cpp	later Call of Duty
+10038750	RB_SetStateBits	gfx_d3d/rb_shade.cpp	original name unknown
+10038790	RB_SetGenTexCoords	gfx_d3d/rb_shade.cpp	original name unknown
+100387b0	RB_SetColorStageState	gfx_d3d/rb_shade.cpp	original name unknown
+10038800	RB_SetAlphaStageState	gfx_d3d/rb_shade.cpp	original name unknown
+10038850	RB_SetStreamSource	gfx_d3d/rb_shade.cpp	original name unknown
+10038890	RB_ChangePixelShader	gfx_d3d/rb_shade.cpp	original name unknown
+10038900	RB_ChangeVertexShader	gfx_d3d/rb_shade.cpp	original name unknown
+10038970	RB_ChangeVertexDeclaration	gfx_d3d/rb_shade.cpp	original name unknown
+100389f0	RB_SetFVF	gfx_d3d/rb_shade.cpp	original name unknown
+10038a70	RB_DrawIndexedPrimitive	gfx_d3d/rb_shade.cpp	original name unknown
+10038b10	RB_SetIndexData	gfx_d3d/rb_shade.cpp	Mac debug symbols
+10038c20	RB_SetVertexData	gfx_d3d/rb_shade.cpp	Mac debug symbols
+10038d40	RB_ApplyImageOverride	gfx_d3d/rb_shade.cpp	original name unknown
+10038d70	RB_ApplyMaterialImageOverride	gfx_d3d/rb_shade.cpp	original name unknown
+10038df0	RB_GetTextureFromCode	gfx_d3d/rb_shade.cpp	Mac debug symbols
+10039050	RB_GetTextureFromMaterial	gfx_d3d/rb_shade.cpp	Mac debug symbols
+100390b0	RB_ScaleCodeMatrix	gfx_d3d/rb_shade.cpp	original name unknown
+10039140	RB_GetCodeMatrix	gfx_d3d/rb_shade.cpp	Mac debug symbols
+10039420	RB_DeriveOutdoorLookupMatrix	gfx_d3d/rb_shade.cpp	original name unknown
+100394f0	RB_GetShaderCodeConstant	gfx_d3d/rb_shade.cpp	original name unknown
+10039540	RB_GetMaterialConstant	gfx_d3d/rb_shade.cpp	original name unknown
+10039580	RB_ChangeVertexShaderConstants	gfx_d3d/rb_shade.cpp	original name unknown
+100396c0	RB_ChangePixelShaderConstants	gfx_d3d/rb_shade.cpp	original name unknown
+10039800	RB_SetVertexShaderArguments	gfx_d3d/rb_shade.cpp	original name unknown
+100398f0	RB_SetPixelShaderArguments	gfx_d3d/rb_shade.cpp	original name unknown
+10039a60	RB_ApplyStateMapRules	gfx_d3d/rb_shade.cpp	original name unknown
+10039ac0	RB_RemapStateBits	gfx_d3d/rb_shade.cpp	Mac debug symbols
+10039b20	RB_SetupPass	gfx_d3d/rb_shade.cpp	original name unknown
+10039dc0	RB_SetSamplerFromArgument	gfx_d3d/rb_shade.cpp	original name unknown
+10039e10	RB_GetObjectiveColorDx7	gfx_d3d/rb_shade.cpp	original name unknown
+10039f80	RB_SetupPassDx7	gfx_d3d/rb_shade.cpp	original name unknown
+1003a400	RB_SetupTechniquePass	gfx_d3d/rb_shade.cpp	original name unknown
+1003a440	RB_DrawSingleTechnique	gfx_d3d/rb_shade.cpp	Mac debug symbols
+1003a5d0	RB_SetEntityHwLightsDx7	gfx_d3d/rb_shade.cpp	Mac debug symbols
+1003a770	RB_SetupLighting	gfx_d3d/rb_shade.cpp	Mac debug symbols
+1003a9b0	RB_DrawTechnique	gfx_d3d/rb_shade.cpp	Mac debug symbols
+1003aa20	RB_BeginSurface	gfx_d3d/rb_shade.cpp	Mac debug symbols
+1003aac0	RB_DrawOptimizedTessSurface	gfx_d3d/rb_shade.cpp	original name unknown
+1003ac10	RB_DrawTessSurface	gfx_d3d/rb_shade.cpp	later Call of Duty
+1003ace0	RB_IsTechniqueBlocked	gfx_d3d/rb_shade.cpp	original name unknown
+1003ad30	RB_EndSurface	gfx_d3d/rb_shade.cpp	Mac debug symbols
+1003ae00	RB_CreateDynamicBuffers	gfx_d3d/rb_shade.cpp	Mac debug symbols
+1003ae30	RB_CalcSunSpriteSamples	gfx_d3d/rb_sky.cpp	Mac debug symbols
+1003b030	R_UpdateOverTime	gfx_d3d/rb_sky.cpp	later Call of Duty
+1003b0a0	RB_SetTessQuadDx7	gfx_d3d/rb_sky.cpp	Mac debug symbols
+1003b1a0	RB_SetTessQuad	gfx_d3d/rb_sky.cpp	Mac debug symbols
+1003b330	RB_TessSunBillboardDx7	gfx_d3d/rb_sky.cpp	original name unknown
+1003b520	RB_TessSunBillboard	gfx_d3d/rb_sky.cpp	Mac debug symbols
+1003b770	RB_GetSunSampleRectRelativeArea	gfx_d3d/rb_sky.cpp	later Call of Duty
+1003b910	RB_UpdateSunVisibilityWithoutQuery	gfx_d3d/rb_sky.cpp	later Call of Duty
+1003b9b0	RB_DrawSunQuerySprite	gfx_d3d/rb_sky.cpp	later Call of Duty
+1003bbb0	RB_DrawSunSpriteDx7	gfx_d3d/rb_sky.cpp	original name unknown
+1003bdf0	RB_DrawSunSprite	gfx_d3d/rb_sky.cpp	later Call of Duty
+1003c040	RB_DrawSunFlare	gfx_d3d/rb_sky.cpp	later Call of Duty
+1003c140	RB_UpdateSunFlare	gfx_d3d/rb_sky.cpp	original name unknown
+1003c200	RB_CalcSunBlind	gfx_d3d/rb_sky.cpp	later Call of Duty
+1003c360	RB_AddSunEffects	gfx_d3d/rb_sky.cpp	later Call of Duty
+1003c3c0	RB_DrawBlindAndGlare	gfx_d3d/rb_sky.cpp	later Call of Duty
+1003c450	RB_DrawSun	gfx_d3d/rb_sky.cpp	Mac debug symbols
+1003c4a0	RB_DrawSunPostEffects	gfx_d3d/rb_sky.cpp	Mac debug symbols
+1003c500	VectorMA2	gfx_d3d/rb_state.cpp	not recorded
+1003c520	R_SetDefaultStateBits	gfx_d3d/rb_state.cpp	later Call of Duty
+1003c530	RB_SetDefaultActiveStateBits	gfx_d3d/rb_state.cpp	original name unknown
+1003c540	RB_SetDefaultRefStateBits	gfx_d3d/rb_state.cpp	original name unknown
+1003c550	RB_SetInitialDx7State	gfx_d3d/rb_state.cpp	original name unknown
+1003c6f0	RB_SetInitialState	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003c7f0	RB_SetAlphaAntiAliasingState	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003c880	RB_ChangeState_0	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003d0b0	RB_ChangeState_1	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003d660	RB_DecodeTextureStageArg	gfx_d3d/rb_state.cpp	original name unknown
+1003d680	RB_ChangeTextureStageState	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003d820	RB_ChangeColorStageState	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003d860	RB_ChangeAlphaStageState	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003d8a0	RB_SetSamplerConstantDx7	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003d910	RB_ChangeGenTexCoords	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003dc90	RB_DecideDefaultSamplerState	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003dcb0	RB_SetAnisotropy	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003ddb0	RB_GetSamplerFilterModes	gfx_d3d/rb_state.cpp	original name unknown
+1003dde0	RB_SetSampler	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003e1e0	RB_UnbindImage	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003e220	RB_UnbindAllImages	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003e250	RB_SetWorldMatrixForEntity	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003e280	RB_GetActiveWorldMatrix	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003e2a0	RB_ChangedWorldMatrix	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003e400	RB_SetViewMatrix	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003e520	RB_SetViewMatrixForWDx7	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003e5a0	RB_ProjectionMatrixChanged	gfx_d3d/rb_state.cpp	original name unknown
+1003e690	RB_SetProjectionMatrix	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003e6c0	RB_SetDepthHackNearClip	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003e6e0	RB_SetShadowLookupMatrix	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003e710	RB_CopyViewParmsMatrices	gfx_d3d/rb_state.cpp	original name unknown
+1003e770	RB_SetMatricesForView	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003e8f0	RB_PushMatrixStack	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003e920	RB_PopMatrixStack	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003ea80	RB_InitSceneViewport	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003eaa0	RB_GetViewport	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003eb00	RB_UpdateViewportConstants	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003ec70	RB_SetDepthRange	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003ed10	RB_SetViewport	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003ee20	RB_UpdateViewport	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003ee90	RB_GetViewportBehavior	gfx_d3d/rb_state.cpp	original name unknown
+1003eea0	RB_SetRenderTarget	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003f090	RB_ClearPixelShader	gfx_d3d/rb_state.cpp	later Call of Duty
+1003f0a0	RB_ClearVertexShader	gfx_d3d/rb_state.cpp	later Call of Duty
+1003f0b0	RB_ReleaseVertexDecl	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003f0c0	RB_BindDefaultImages	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003f0f0	RB_InitImages	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003f120	RB_ChangeIndices	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003f190	RB_ChangeStreamSource	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003f220	RB_ClearAllStreamSources	gfx_d3d/rb_state.cpp	Mac debug symbols
+1003f260	Vec2Length	gfx_d3d/rb_tess.cpp	later Call of Duty
+1003f280	RB_ParticleCloudOriginsMatch	gfx_d3d/rb_tess.cpp	original name unknown
+1003f2d0	XSurfaceGetIndexBuffer	gfx_d3d/rb_tess.cpp	original name unknown
+1003f2e0	RB_GetModelSurfaceXSurface	gfx_d3d/rb_tess.cpp	original name unknown
+1003f2f0	RB_CheckOptimizedOverflow	gfx_d3d/rb_tess.cpp	not recorded
+1003f310	RB_SetWorldMatrixFromBoneAxis	gfx_d3d/rb_tess.cpp	original name unknown
+1003f390	RB_TessBad	gfx_d3d/rb_tess.cpp	Mac debug symbols
+1003f3a0	RB_TessPoly	gfx_d3d/rb_tess.cpp	Mac debug symbols
+1003f580	RB_AddQuadStamp	gfx_d3d/rb_tess.cpp	Mac debug symbols
+1003f870	RB_AddQuadStampDx7	gfx_d3d/rb_tess.cpp	Mac debug symbols
+1003fa80	RB_GetEntityAtlasCoords	gfx_d3d/rb_tess.cpp	original name unknown
+1003fb20	RB_BuildSprite	gfx_d3d/rb_tess.cpp	Mac debug symbols
+1003fd10	RB_TransformPointClipW	gfx_d3d/rb_tess.cpp	original name unknown
+1003fd40	RB_TransformPointClipXY	gfx_d3d/rb_tess.cpp	original name unknown
+1003fd90	RB_ScreenRadiusToWorld	gfx_d3d/rb_tess.cpp	original name unknown
+1003fe10	RB_WorldRadiusToScreen	gfx_d3d/rb_tess.cpp	original name unknown
+1003ff10	RB_TessScreenSprite	gfx_d3d/rb_tess.cpp	original name unknown
+1003ff40	RB_TessWorldSprite	gfx_d3d/rb_tess.cpp	original name unknown
+1003ffb0	RB_TessSprite	gfx_d3d/rb_tess.cpp	original name unknown
+10040000	RB_TessOrientedQuad	gfx_d3d/rb_tess.cpp	original name unknown
+10040210	RB_TessCylinder	gfx_d3d/rb_tess.cpp	original name unknown
+10040600	RB_TessCylinderDx7	gfx_d3d/rb_tess.cpp	original name unknown
+100409e0	RB_AddLine	gfx_d3d/rb_tess.cpp	Mac debug symbols
+10040d80	RB_AddLineDx7	gfx_d3d/rb_tess.cpp	Mac debug symbols
+10041060	RB_TessRailCore	gfx_d3d/rb_tess.cpp	original name unknown
+10041100	RB_Vec3DirWorldToView	gfx_d3d/rb_tess.cpp	later Call of Duty
+100411a0	RB_CreateParticleCloud2dAxis	gfx_d3d/rb_tess.cpp	later Call of Duty
+10041250	RB_SetParticleCloudConstants	gfx_d3d/rb_tess.cpp	original name unknown
+10041390	RB_TessParticleCloud	gfx_d3d/rb_tess.cpp	Mac debug symbols
+10041490	RB_TessLine	gfx_d3d/rb_tess.cpp	original name unknown
+10041510	RB_TessEntity	gfx_d3d/rb_tess.cpp	Mac debug symbols
+10041580	RB_TessBackEndEntity	gfx_d3d/rb_tess.cpp	Mac debug symbols
+10041590	RB_TessXModelSkinnedCached	gfx_d3d/rb_tess.cpp	original name unknown
+100416b0	RB_TessXModelSkinnedUncached	gfx_d3d/rb_tess.cpp	original name unknown
+100417e0	RB_TessXModelSkinned	gfx_d3d/rb_tess.cpp	Mac debug symbols
+10041800	RB_TessXModelRigid	gfx_d3d/rb_tess.cpp	Mac debug symbols
+10041940	RB_TessStaticModelCached	gfx_d3d/rb_tess.cpp	Mac debug symbols
+10041a20	RB_TessTriangles	gfx_d3d/rb_tess.cpp	Mac debug symbols
+10041ab0	Com_SurfaceTypeFromName	universal/surfaceflags.cpp	Mac debug symbols
+10041b10	Com_SurfaceTypeToName	universal/surfaceflags.cpp	Mac debug symbols
+10041b30	jpeg_CreateCompress	jpeg-6/jcapimin.c	library source
+10041c10	jpeg_destroy_compress	jpeg-6/jcapimin.c	library source
+10041c30	jpeg_abort_compress	jpeg-6/jcapimin.c	library source
+10041c70	jpeg_suppress_tables	jpeg-6/jcapimin.c	library source
+10041ce0	jpeg_finish_compress	jpeg-6/jcapimin.c	library source
+10041e20	jpeg_write_marker	jpeg-6/jcapimin.c	library source
+10041ea0	jpeg_write_m_header	jpeg-6/jcapimin.c	library source
+10041ef0	jpeg_write_m_byte	jpeg-6/jcapimin.c	library source
+10041f00	jpeg_write_tables	jpeg-6/jcapimin.c	library source
+10041f90	jpeg_start_compress	jpeg-6/jcapistd.c	library source
+10042000	jpeg_write_scanlines	jpeg-6/jcapistd.c	library source
+100420c0	jpeg_write_raw_data	jpeg-6/jcapistd.c	library source
+10042180	start_iMCU_row	jpeg-6/jdcoefct.c	library source
+100421d0	start_pass_coef	jpeg-6/jctrans.c	library source
+100422b0	compress_data	jpeg-6/jccoefct.c	library source
+10042570	compress_first_pass	jpeg-6/jccoefct.c	library source
+100427c0	compress_output	jpeg-6/jctrans.c	library source
+100429d0	jinit_c_coef_controller	jpeg-6/jccoefct.c	library source
+10042af0	rgb_ycc_start	jpeg-6/jccolor.c	library source
+10042bd0	rgb_ycc_convert	jpeg-6/jccolor.c	library source
+10042cf0	rgb_gray_convert	jpeg-6/jccolor.c	library source
+10042da0	cmyk_ycck_convert	jpeg-6/jccolor.c	library source
+10042f00	grayscale_convert	jpeg-6/jdcolor.c	library source
+10042f70	null_convert	jpeg-6/jdcolor.c	library source
+10043000	null_method	jpeg-6/jccolor.c	library source
+10043010	jinit_color_converter	jpeg-6/jccolor.c	library source
+10043230	start_pass_fdctmgr	jpeg-6/jcdctmgr.c	library source
+10043530	forward_DCT	jpeg-6/jcdctmgr.c	library source
+10043900	forward_DCT_float	jpeg-6/jcdctmgr.c	library source
+10043ff0	jinit_forward_dct	jpeg-6/jcdctmgr.c	library source
+10044080	start_pass_huff	jpeg-6/jchuff.c	library source
+10044200	jpeg_make_c_derived_tbl	jpeg-6/jchuff.c	library source
+10044410	dump_buffer	jpeg-6/jcphuff.c	library source
+10044440	emit_bits	jpeg-6/jcphuff.c	library source
+10044530	flush_bits	jpeg-6/jcphuff.c	library source
+10044560	encode_one_block	jpeg-6/jchuff.c	library source
+100446f0	emit_restart	jpeg-6/jcphuff.c	library source
+100447c0	encode_mcu_huff	jpeg-6/jchuff.c	library source
+10044940	finish_pass_huff	jpeg-6/jchuff.c	library source
+10044a10	htest_one_block	jpeg-6/jchuff.c	library source
+10044b00	encode_mcu_gather	jpeg-6/jchuff.c	library source
+10044bd0	jpeg_gen_optimal_table	jpeg-6/jchuff.c	library source
+10044e30	finish_pass_gather	jpeg-6/jchuff.c	library source
+10044f40	jinit_huff_encoder	jpeg-6/jchuff.c	library source
+10044f90	jinit_compress_master	jpeg-6/jcinit.c	library source
+100450a0	start_pass_main	jpeg-6/jdmainct.c	library source
+100450f0	process_data_simple_main	jpeg-6/jdmainct.c	library source
+100451a0	jinit_c_main_controller	jpeg-6/jcmainct.c	library source
+10045220	emit_byte	jpeg-6/jcmarker.c	library source
+10045260	emit_marker	jpeg-6/jcmarker.c	library source
+100452d0	emit_2bytes	jpeg-6/jcmarker.c	library source
+10045340	emit_dqt	jpeg-6/jcmarker.c	library source
+10045570	emit_dht	jpeg-6/jcmarker.c	library source
+10045730	emit_dac	jpeg-6/jcmarker.c	library source
+10045740	emit_dri	jpeg-6/jcmarker.c	library source
+10045770	emit_sof	jpeg-6/jcmarker.c	library source
+100458f0	emit_sos	jpeg-6/jcmarker.c	library source
+10045ad0	emit_jfif_app0	jpeg-6/jcmarker.c	library source
+10045cf0	emit_adobe_app14	jpeg-6/jcmarker.c	library source
+10045e60	write_marker_header	jpeg-6/jcmarker.c	library source
+10045ea0	write_marker_byte	jpeg-6/jcmarker.c	library source
+10045ee0	write_file_header	jpeg-6/jcmarker.c	library source
+10045f30	write_frame_header	jpeg-6/jcmarker.c	library source
+10046010	write_scan_header	jpeg-6/jcmarker.c	library source
+10046100	write_file_trailer	jpeg-6/jcmarker.c	library source
+10046120	write_tables_only	jpeg-6/jcmarker.c	library source
+10046200	jinit_marker_writer	jpeg-6/jcmarker.c	library source
+10046250	initial_setup	jpeg-6/jdinput.c	library source
+10046420	validate_script	jpeg-6/jcmaster.c	library source
+100467f0	select_scan_parameters	jpeg-6/jcmaster.c	library source
+100468e0	per_scan_setup	jpeg-6/jdinput.c	library source
+10046ab0	prepare_for_pass	jpeg-6/jcmaster.c	library source
+10046c40	pass_startup	jpeg-6/jcmaster.c	library source
+10046c70	finish_pass_master	jpeg-6/jcmaster.c	library source
+10046cf0	jinit_c_master_control	jpeg-6/jcmaster.c	library source
+10046da0	jpeg_abort	jpeg-6/jcomapi.c	library source
+10046de0	jpeg_destroy	jpeg-6/jcomapi.c	library source
+10046e00	jpeg_alloc_quant_table	jpeg-6/jcomapi.c	library source
+10046e20	jpeg_alloc_huff_table	jpeg-6/jcomapi.c	library source
+10046e40	jpeg_add_quant_table	jpeg-6/jcparam.c	library source
+10047010	jpeg_set_linear_quality	jpeg-6/jcparam.c	library source
+10047050	jpeg_quality_scaling	jpeg-6/jcparam.c	library source
+10047090	jpeg_set_quality	jpeg-6/jcparam.c	library source
+10047100	add_huff_table	jpeg-6/jcparam.c	library source
+100471c0	std_huff_tables	jpeg-6/jcparam.c	library source
+10047220	jpeg_set_defaults	jpeg-6/jcparam.c	library source
+10047330	jpeg_default_colorspace	jpeg-6/jcparam.c	library source
+100475e0	jpeg_set_colorspace	jpeg-6/jcparam.c	library source
+100478d0	fill_a_scan	jpeg-6/jcparam.c	library source
+10047900	fill_scans	jpeg-6/jcparam.c	library source
+10047930	fill_dc_scans	jpeg-6/jcparam.c	library source
+100479a0	jpeg_simple_progression	jpeg-6/jcparam.c	library source
+10047c00	start_pass_phuff	jpeg-6/jcphuff.c	library source
+10047d80	dump_buffer	jpeg-6/jcphuff.c	library source
+10047dc0	emit_bits	jpeg-6/jcphuff.c	library source
+10047f00	flush_bits	jpeg-6/jcphuff.c	library source
+10047f20	emit_symbol	jpeg-6/jcphuff.c	library source
+10047f60	emit_buffered_bits	jpeg-6/jcphuff.c	library source
+10047f90	emit_eobrun	jpeg-6/jcphuff.c	library source
+10048050	emit_restart	jpeg-6/jcphuff.c	library source
+10048160	encode_mcu_DC_first	jpeg-6/jcphuff.c	library source
+100482e0	encode_mcu_AC_first	jpeg-6/jcphuff.c	library source
+100484e0	encode_mcu_DC_refine	jpeg-6/jcphuff.c	library source
+100485b0	encode_mcu_AC_refine	jpeg-6/jcphuff.c	library source
+10048840	finish_pass_phuff	jpeg-6/jcphuff.c	library source
+10048890	finish_pass_gather_phuff	jpeg-6/jcphuff.c	library source
+10048980	jinit_phuff_encoder	jpeg-6/jcphuff.c	library source
+100489c0	start_pass_prep	jpeg-6/jcprepct.c	library source
+10048a10	expand_bottom_edge	jpeg-6/jcprepct.c	library source
+10048a50	pre_process_data	jpeg-6/jcprepct.c	library source
+10048c80	pre_process_context	jpeg-6/jcprepct.c	library source
+10048ef0	create_context_buffer	jpeg-6/jcprepct.c	library source
+10049030	jinit_c_prep_controller	jpeg-6/jcprepct.c	library source
+100490e0	start_pass_downsample	jpeg-6/jcsample.c	library source
+100490f0	expand_right_edge	jpeg-6/jcsample.c	library source
+10049150	sep_downsample	jpeg-6/jcsample.c	library source
+100491e0	int_downsample	jpeg-6/jcsample.c	library source
+10049310	fullsize_downsample	jpeg-6/jcsample.c	library source
+10049390	h2v1_downsample	jpeg-6/jcsample.c	library source
+10049430	h2v2_downsample	jpeg-6/jcsample.c	library source
+10049510	h2v2_smooth_downsample	jpeg-6/jcsample.c	library source
+100497a0	fullsize_smooth_downsample	jpeg-6/jcsample.c	library source
+10049920	jinit_downsampler	jpeg-6/jcsample.c	library source
+10049aa0	jpeg_write_coefficients	jpeg-6/jctrans.c	library source
+10049b00	jpeg_copy_critical_parameters	jpeg-6/jctrans.c	library source
+10049d50	transencode_master_selection	jpeg-6/jctrans.c	library source
+10049e30	start_iMCU_row	jpeg-6/jdcoefct.c	library source
+10049e80	start_pass_coef	jpeg-6/jctrans.c	library source
+10049ef0	compress_output	jpeg-6/jctrans.c	library source
+1004a180	transencode_coef_controller	jpeg-6/jctrans.c	library source
+1004a220	jpeg_CreateDecompress	jpeg-6/jdapimin.c	library source
+1004a360	jpeg_destroy_decompress	jpeg-6/jdapimin.c	library source
+1004a380	jpeg_abort_decompress	jpeg-6/jdapimin.c	library source
+1004a3c0	default_decompress_parms	jpeg-6/jdapimin.c	library source
+1004a550	jpeg_read_header	jpeg-6/jdapimin.c	library source
+1004a5f0	jpeg_consume_input	jpeg-6/jdapimin.c	library source
+1004a6b0	jpeg_input_complete	jpeg-6/jdapimin.c	library source
+1004a6f0	jpeg_has_multiple_scans	jpeg-6/jdapimin.c	library source
+1004a730	jpeg_finish_decompress	jpeg-6/jdapimin.c	library source
+1004a820	jpeg_start_decompress	jpeg-6/jdapistd.c	library source
+1004a920	output_pass_setup	jpeg-6/jdapistd.c	library source
+1004a9f0	jpeg_read_scanlines	jpeg-6/jdapistd.c	library source
+1004aa90	jpeg_read_raw_data	jpeg-6/jdapistd.c	library source
+1004ab40	jpeg_start_output	jpeg-6/jdapistd.c	library source
+1004aba0	jpeg_finish_output	jpeg-6/jdapistd.c	library source
+1004ac40	init_destination	jpeg-6/jdatadst.c	Mac debug symbols
+1004ac70	empty_output_buffer	jpeg-6/jdatadst.c	Mac debug symbols
+1004acc0	term_destination	jpeg-6/jdatadst.c	Mac debug symbols
+1004ad30	jpeg_stdio_dest	jpeg-6/jdatadst.c	library source
+1004ad70	init_source	jpeg-6/jdatasrc.c	library source
+1004ad80	skip_input_data	jpeg-6/jdatasrc.c	library source
+1004ada0	term_source	jpeg-6/jdatasrc.c	library source
+1004adb0	jpeg_memory_src	jpeg-6/jdatasrc.c	library source
+1004ae00	start_iMCU_row	jpeg-6/jdcoefct.c	library source
+1004ae50	start_input_pass	jpeg-6/jdinput.c	library source
+1004aeb0	start_output_pass	jpeg-6/jdcoefct.c	library source
+1004af00	decompress_onepass	jpeg-6/jdcoefct.c	library source
+1004b1b0	dummy_consume_data	jpeg-6/jdcoefct.c	library source
+1004b1c0	consume_data	jpeg-6/jdcoefct.c	library source
+1004b3f0	decompress_data	jpeg-6/jdcoefct.c	library source
+1004b5a0	smoothing_ok	jpeg-6/jdcoefct.c	library source
+1004b710	decompress_smooth_data	jpeg-6/jdcoefct.c	library source
+1004bd60	jinit_d_coef_controller	jpeg-6/jdcoefct.c	library source
+1004bed0	build_ycc_rgb_table	jpeg-6/jdmerge.c	library source
+1004bfa0	ycc_rgb_convert	jpeg-6/jdcolor.c	library source
+1004c0c0	null_convert	jpeg-6/jdcolor.c	library source
+1004c140	grayscale_convert	jpeg-6/jdcolor.c	library source
+1004c170	gray_rgb_convert	jpeg-6/jdcolor.c	library source
+1004c1d0	ycck_cmyk_convert	jpeg-6/jdcolor.c	library source
+1004c320	start_pass_dcolor	jpeg-6/jdcolor.c	library source
+1004c330	jinit_color_deconverter	jpeg-6/jdcolor.c	library source
+1004c500	start_pass	jpeg-6/jddctmgr.c	library source
+1004c830	jinit_inverse_dct	jpeg-6/jddctmgr.c	library source
+1004c8b0	start_pass_huff_decoder	jpeg-6/jdhuff.c	library source
+1004ca00	jpeg_make_d_derived_tbl	jpeg-6/jdhuff.c	library source
+1004ccd0	jpeg_fill_bit_buffer	jpeg-6/jdhuff.c	library source
+1004cdf0	jpeg_huff_decode	jpeg-6/jdhuff.c	library source
+1004ced0	process_restart	jpeg-6/jdphuff.c	library source
+1004cf50	decode_mcu	jpeg-6/jdhuff.c	library source
+1004d380	jinit_huff_decoder	jpeg-6/jdhuff.c	library source
+1004d3c0	initial_setup	jpeg-6/jdinput.c	library source
+1004d5d0	per_scan_setup	jpeg-6/jdinput.c	library source
+1004d770	latch_quant_tables	jpeg-6/jdinput.c	library source
+1004d820	start_input_pass	jpeg-6/jdinput.c	library source
+1004d860	finish_input_pass	jpeg-6/jdinput.c	library source
+1004d880	consume_markers	jpeg-6/jdinput.c	library source
+1004d940	reset_input_controller	jpeg-6/jdinput.c	library source
+1004d980	jinit_input_controller	jpeg-6/jdinput.c	library source
+1004d9c0	alloc_funny_pointers	jpeg-6/jdmainct.c	library source
+1004da70	make_funny_pointers	jpeg-6/jdmainct.c	library source
+1004dbc0	set_wraparound_pointers	jpeg-6/jdmainct.c	library source
+1004dca0	set_bottom_pointers	jpeg-6/jdmainct.c	library source
+1004dd40	start_pass_main	jpeg-6/jdmainct.c	library source
+1004ddc0	process_data_simple_main	jpeg-6/jdmainct.c	library source
+1004de30	process_data_context_main	jpeg-6/jdmainct.c	library source
+1004df70	process_data_crank_post	jpeg-6/jdmainct.c	library source
+1004dfa0	jinit_d_main_controller	jpeg-6/jdmainct.c	library source
+1004e070	get_soi	jpeg-6/jdmarker.c	library source
+1004e120	get_sof	jpeg-6/jdmarker.c	library source
+1004e430	get_sos	jpeg-6/jdmarker.c	library source
+1004e730	get_dht	jpeg-6/jdmarker.c	library source
+1004ea50	get_dqt	jpeg-6/jdmarker.c	library source
+1004ecc0	get_dri	jpeg-6/jdmarker.c	library source
+1004eda0	examine_app0	jpeg-6/jdmarker.c	library source
+1004eff0	examine_app14	jpeg-6/jdmarker.c	library source
+1004f0a0	get_interesting_appn	jpeg-6/jdmarker.c	library source
+1004f1f0	save_marker	jpeg-6/jdmarker.c	library source
+1004f460	skip_variable	jpeg-6/jdmarker.c	library source
+1004f500	next_marker	jpeg-6/jdmarker.c	library source
+1004f600	first_marker	jpeg-6/jdmarker.c	library source
+1004f6a0	read_markers	jpeg-6/jdmarker.c	library source
+1004fa20	read_restart_marker	jpeg-6/jdmarker.c	library source
+1004fab0	jpeg_resync_to_restart	jpeg-6/jdmarker.c	library source
+1004fbb0	reset_marker_reader	jpeg-6/jdmarker.c	library source
+1004fbe0	jinit_marker_reader	jpeg-6/jdmarker.c	library source
+1004fc70	jpeg_save_markers	jpeg-6/jdmarker.c	library source
+1004fd40	jpeg_set_marker_processor	jpeg-6/jdmarker.c	library source
+1004fd80	use_merged_upsample	jpeg-6/jdmaster.c	library source
+1004fe00	jpeg_calc_output_dimensions	jpeg-6/jdmaster.c	library source
+10050030	prepare_range_limit_table	jpeg-6/jdmaster.c	library source
+100500b0	master_selection	jpeg-6/jdmaster.c	library source
+10050270	prepare_for_output_pass	jpeg-6/jdmaster.c	library source
+100503d0	finish_output_pass	jpeg-6/jdmaster.c	library source
+10050400	jpeg_new_colormap	jpeg-6/jdmaster.c	library source
+10050470	jinit_master_decompress	jpeg-6/jdmaster.c	library source
+100504a0	build_ycc_rgb_table	jpeg-6/jdmerge.c	library source
+10050570	start_pass_merged_upsample	jpeg-6/jdmerge.c	library source
+10050590	merged_2v_upsample	jpeg-6/jdmerge.c	library source
+10050660	merged_1v_upsample	jpeg-6/jdmerge.c	library source
+100506a0	h2v1_merged_upsample	jpeg-6/jdmerge.c	library source
+100507f0	h2v2_merged_upsample	jpeg-6/jdmerge.c	library source
+10050a20	jinit_merged_upsampler	jpeg-6/jdmerge.c	library source
+10050aa0	start_pass_phuff_decoder	jpeg-6/jdphuff.c	library source
+10050d10	process_restart	jpeg-6/jdphuff.c	library source
+10050da0	decode_mcu_DC_first	jpeg-6/jdphuff.c	library source
+10050ff0	decode_mcu_AC_first	jpeg-6/jdphuff.c	library source
+10051230	decode_mcu_DC_refine	jpeg-6/jdphuff.c	library source
+10051320	decode_mcu_AC_refine	jpeg-6/jdphuff.c	library source
+10051740	jinit_phuff_decoder	jpeg-6/jdphuff.c	library source
+100517b0	start_pass_dpost	jpeg-6/jdpostct.c	library source
+100518b0	post_process_1pass	jpeg-6/jdpostct.c	library source
+10051930	post_process_prepass	jpeg-6/jdpostct.c	library source
+100519d0	post_process_2pass	jpeg-6/jdpostct.c	library source
+10051a70	jinit_d_post_controller	jpeg-6/jdpostct.c	library source
+10051b00	start_pass_upsample	jpeg-6/jdsample.c	library source
+10051b20	sep_upsample	jpeg-6/jdsample.c	library source
+10051c00	fullsize_upsample	jpeg-6/jdsample.c	library source
+10051c10	noop_upsample	jpeg-6/jdsample.c	library source
+10051c20	int_upsample	jpeg-6/jdsample.c	library source
+10051d60	h2v1_upsample	jpeg-6/jdsample.c	library source
+10051dc0	h2v2_upsample	jpeg-6/jdsample.c	library source
+10051e40	h2v1_fancy_upsample	jpeg-6/jdsample.c	library source
+10051f00	h2v2_fancy_upsample	jpeg-6/jdsample.c	library source
+10052030	jinit_upsampler	jpeg-6/jdsample.c	library source
+10052230	jpeg_read_coefficients	jpeg-6/jdtrans.c	library source
+100522f0	transdecode_master_selection	jpeg-6/jdtrans.c	library source
+100523b0	error_exit	jpeg-6/jerror.c	library source
+100523f0	output_message	jpeg-6/jerror.c	library source
+10052430	emit_message	jpeg-6/jerror.c	library source
+10052470	format_message	jpeg-6/jerror.c	library source
+10052520	reset_error_mgr	jpeg-6/jerror.c	library source
+10052540	jpeg_std_error	jpeg-6/jerror.c	library source
+100525a0	jpeg_fdct_float	jpeg-6/jfdctflt.c	library source
+100536e0	jpeg_fdct_ifast	jpeg-6/jfdctfst.c	library source
+100538f0	jpeg_fdct_islow	jpeg-6/jfdctint.c	library source
+10053c20	jpeg_idct_float	jpeg-6/jidctflt.c	library source
+10054050	jpeg_idct_ifast	jpeg-6/jidctfst.c	library source
+10054440	jpeg_idct_islow	jpeg-6/jidctint.c	library source
+10054970	jpeg_idct_4x4	jpeg-6/jidctred.c	library source
+10054c90	jpeg_idct_2x2	jpeg-6/jidctred.c	library source
+10055100	jpeg_idct_1x1	jpeg-6/jidctred.c	library source
+10055140	out_of_memory	jpeg-6/jmemmgr.c	library source
+10055160	alloc_small	jpeg-6/jmemmgr.c	library source
+100552b0	alloc_large	jpeg-6/jmemmgr.c	library source
+10055370	alloc_sarray	jpeg-6/jmemmgr.c	library source
+10055420	alloc_barray	jpeg-6/jmemmgr.c	library source
+100554d0	request_virt_sarray	jpeg-6/jmemmgr.c	library source
+10055540	request_virt_barray	jpeg-6/jmemmgr.c	library source
+100555b0	realize_virt_arrays	jpeg-6/jmemmgr.c	library source
+10055720	do_sarray_io	jpeg-6/jmemmgr.c	library source
+100557c0	do_barray_io	jpeg-6/jmemmgr.c	library source
+10055860	access_virt_sarray	jpeg-6/jmemmgr.c	library source
+100559b0	access_virt_barray	jpeg-6/jmemmgr.c	library source
+10055b10	free_pool	jpeg-6/jmemmgr.c	library source
+10055c20	self_destruct	jpeg-6/jmemmgr.c	library source
+10055c60	jinit_memory_mgr	jpeg-6/jmemmgr.c	library source
+10055d00	jpeg_get_small	jpeg-6/jmemnobs.c	library source
+10055d10	jpeg_free_small	jpeg-6/jmemnobs.c	library source
+10055d20	jpeg_get_large	jpeg-6/jmemnobs.c	library source
+10055d30	jpeg_free_large	jpeg-6/jmemnobs.c	library source
+10055d40	jpeg_mem_available	jpeg-6/jmemnobs.c	library source
+10055d50	jpeg_open_backing_store	jpeg-6/jmemnobs.c	library source
+10055d60	jpeg_mem_init	jpeg-6/jmemnobs.c	library source
+10055d70	jpeg_mem_term	jpeg-6/jmemnobs.c	library source
+10055d80	select_ncolors	jpeg-6/jquant1.c	library source
+10055e70	output_value	jpeg-6/jquant1.c	library source
+10055e90	largest_input_value	jpeg-6/jquant1.c	library source
+10055eb0	create_colormap	jpeg-6/jquant1.c	library source
+10056030	create_colorindex	jpeg-6/jquant1.c	library source
+100561a0	make_odither_array	jpeg-6/jquant1.c	library source
+10056220	create_odither_tables	jpeg-6/jquant1.c	library source
+10056270	color_quantize	jpeg-6/jquant1.c	library source
+10056320	color_quantize3	jpeg-6/jquant1.c	library source
+100563e0	quantize_ord_dither	jpeg-6/jquant1.c	library source
+10056500	quantize3_ord_dither	jpeg-6/jquant1.c	library source
+10056620	quantize_fs_dither	jpeg-6/jquant1.c	library source
+100567e0	alloc_fs_workspace	jpeg-6/jquant1.c	library source
+10056820	start_pass_1_quant	jpeg-6/jquant1.c	library source
+10056910	finish_pass_1_quant	jpeg-6/jquant1.c	library source
+10056920	new_color_map_1_quant	jpeg-6/jquant1.c	library source
+10056940	jinit_1pass_quantizer	jpeg-6/jquant1.c	library source
+100569e0	prescan_quantize	jpeg-6/jquant2.c	library source
+10056a60	find_biggest_color_pop	jpeg-6/jquant2.c	library source
+10056a90	find_biggest_volume	jpeg-6/jquant2.c	library source
+10056ac0	update_box	jpeg-6/jquant2.c	library source
+10056eb0	median_cut	jpeg-6/jquant2.c	library source
+10057020	compute_color	jpeg-6/jquant2.c	library source
+100571a0	select_colors	jpeg-6/jquant2.c	library source
+10057230	find_nearby_colors	jpeg-6/jquant2.c	library source
+10057400	find_best_colors	jpeg-6/jquant2.c	library source
+10057580	fill_inverse_cmap	jpeg-6/jquant2.c	library source
+100576a0	pass2_no_dither	jpeg-6/jquant2.c	library source
+10057770	pass2_fs_dither	jpeg-6/jquant2.c	library source
+10057a50	init_error_limit	jpeg-6/jquant2.c	library source
+10057af0	finish_pass1	jpeg-6/jquant2.c	library source
+10057b20	finish_pass2	jpeg-6/jquant2.c	library source
+10057b30	start_pass_2_quant	jpeg-6/jquant2.c	library source
+10057c50	new_color_map_2_quant	jpeg-6/jquant2.c	library source
+10057c60	jinit_2pass_quantizer	jpeg-6/jquant2.c	library source
+10057d90	jdiv_round_up	jpeg-6/jutils.c	library source
+10057da0	jround_up	jpeg-6/jutils.c	library source
+10057db0	jcopy_sample_rows	jpeg-6/jutils.c	library source
+10057df0	jcopy_block_row	jpeg-6/jutils.c	library source
+10057e10	jzero_far	jpeg-6/jutils.c	library source
+10057e30	Com_SwapHullPoints	universal/com_convexhull.cpp	later Call of Duty
+10057e60	Com_InitialHull	universal/com_convexhull.cpp	later Call of Duty
+100580f0	Com_AddPointToHull	universal/com_convexhull.cpp	later Call of Duty
+10058120	Com_RecursivelyGrowHull	universal/com_convexhull.cpp	Mac debug symbols
+10058330	Com_GrowInitialHull	universal/com_convexhull.cpp	later Call of Duty
+10058600	Com_ConvexHull	universal/com_convexhull.cpp	Mac debug symbols
+10058620	floor	universal/com_math.cpp	Quake III Arena
+10058640	I_fclamp	universal/com_math.cpp	later Call of Duty
+10058680	SinCos	universal/com_math.cpp	original name unknown
+100586a0	Vector2Clear	universal/com_math.cpp	not recorded
+100586b0	Vector2Subtract	universal/com_math.cpp	RTCW, Enemy Territory
+100586c0	Vec3Compare	universal/com_math.cpp	text in the program
+10058700	Vec4LengthSq	universal/com_math.cpp	later Call of Duty
+10058730	MatrixTransformVectorQuatTrans	universal/com_math.cpp	Mac debug symbols
+100587a0	randomf	universal/com_math.cpp	Mac debug symbols
+100587c0	crandom	universal/com_math.cpp	Mac debug symbols
+100587f0	GaussianRandom	universal/com_math.cpp	Mac debug symbols
+100588c0	PointInCircleFromUniformDeviates	universal/com_math.cpp	later Call of Duty
+10058930	PointOnSphereFromUniformDeviates	universal/com_math.cpp	not recorded
+100589c0	PointOnHemisphereFromUniformDeviates	universal/com_math.cpp	not recorded
+10058a40	SpiralPointsInCircle	universal/com_math.cpp	text in the program
+10058b00	UniformPointsOnHemisphere	universal/com_math.cpp	Mac debug symbols
+10058bf0	SpiralPointsOnSphere	universal/com_math.cpp	text in the program
+10058cf0	LinearTrack	universal/com_math.cpp	later Call of Duty
+10058d70	LinearTrackAngle	universal/com_math.cpp	Mac debug symbols
+10058e20	DiffTrack	universal/com_math.cpp	Mac debug symbols
+10058e90	DiffTrackAngle	universal/com_math.cpp	Mac debug symbols
+10058f40	GraphGetValueFromFraction	universal/com_math.cpp	Mac debug symbols
+10058fa0	Q_log2	universal/com_math.cpp	Quake III Arena
+10058fb0	Q_acos	universal/com_math.cpp	Mac debug symbols
+10059000	ClampChar	universal/com_math.cpp	Mac debug symbols
+10059010	ClampShort	universal/com_math.cpp	Quake III Arena
+10059030	DirToByte	universal/com_math.cpp	Mac debug symbols
+100590a0	ByteToDir	universal/com_math.cpp	Mac debug symbols
+100590e0	VecNCompareCustomEpsilon	universal/com_math.cpp	Mac debug symbols
+10059140	Vec3Distance	universal/com_math.cpp	Mac debug symbols
+10059190	Vec3DistanceSq	universal/com_math.cpp	Mac debug symbols
+100591d0	Vec3DistanceSqToSegment	universal/com_math.cpp	Mac debug symbols
+100592c0	Vec2Distance	universal/com_math.cpp	Mac debug symbols
+10059300	Vec2DistanceSq	universal/com_math.cpp	Mac debug symbols
+10059330	Vec3Cross	universal/com_math.cpp	Mac debug symbols
+10059360	Vec3MajorAxis	universal/com_math.cpp	Mac debug symbols
+100593d0	Vec3ProjectionCoords	universal/com_math.cpp	later Call of Duty
+100594d0	Vec3Normalize	universal/com_math.cpp	Mac debug symbols
+10059560	Vec2Normalize	universal/com_math.cpp	Mac debug symbols
+100595d0	Vec4Normalize	universal/com_math.cpp	later Call of Duty
+10059670	Vec3NormalizeTo	universal/com_math.cpp	Mac debug symbols
+10059700	Vec2NormalizeTo	universal/com_math.cpp	Mac debug symbols
+10059780	Vec3PackUnitVec	universal/com_math.cpp	later Call of Duty
+10059810	Vec3UnpackUnitVec	universal/com_math.cpp	later Call of Duty
+10059870	Vec3MaxComponent	universal/com_math.cpp	original name unknown
+100598b0	Vec3Rotate	universal/com_math.cpp	text in the program
+10059900	Vec3RotateTranspose	universal/com_math.cpp	Mac debug symbols
+10059950	RotatePointAroundVector	universal/com_math.cpp	Mac debug symbols
+10059b60	RotateAroundDirection	universal/com_math.cpp	Quake III Arena
+10059bf0	MakeNormalVectors	universal/com_math.cpp	Mac debug symbols
+10059c90	vectoyaw	universal/com_math.cpp	Mac debug symbols
+10059d20	vectosignedyaw	universal/com_math.cpp	Mac debug symbols
+10059d90	vectopitch	universal/com_math.cpp	Mac debug symbols
+10059e70	vectosignedpitch	universal/com_math.cpp	Mac debug symbols
+10059f30	vectoangles	universal/com_math.cpp	Mac debug symbols
+1005a090	vectosignedangles	universal/com_math.cpp	Mac debug symbols
+1005a1a0	AngleVectors	universal/com_math.cpp	Mac debug symbols
+1005a300	YawVectors	universal/com_math.cpp	Mac debug symbols
+1005a370	PerpendicularVector	universal/com_math.cpp	Mac debug symbols
+1005a420	PlaneNormalFromPoints	universal/com_math.cpp	original name unknown
+1005a4d0	ProjectPointOntoVector	universal/com_math.cpp	Quake III Arena
+1005a5b0	PointToLineDistSq	universal/com_math.cpp	later Call of Duty
+1005a690	PointToBoxDistSq	universal/com_math.cpp	Mac debug symbols
+1005a770	AxisClear	universal/com_math.cpp	Quake III Arena
+1005a7a0	MatrixIdentity44	universal/com_math.cpp	Mac debug symbols
+1005a7c0	MatrixSet44	universal/com_math.cpp	Mac debug symbols
+1005a850	MatrixMultiply	universal/com_math.cpp	Mac debug symbols
+1005a930	MatrixMultiplyEquals	universal/com_math.cpp	Mac debug symbols
+1005aa40	MatrixMultiply34	universal/com_math.cpp	text in the program
+1005ab70	MatrixMultiply43	universal/com_math.cpp	Mac debug symbols
+1005aca0	MatrixMultiply44	universal/com_math.cpp	Mac debug symbols
+1005aeb0	MatrixTranspose	universal/com_math.cpp	Mac debug symbols
+1005aef0	MatrixTranspose44	universal/com_math.cpp	Mac debug symbols
+1005af50	MatrixInverse	universal/com_math.cpp	Mac debug symbols
+1005b060	MatrixInverseOrthogonal43	universal/com_math.cpp	Mac debug symbols
+1005b120	MatrixInverse44	universal/com_math.cpp	Mac debug symbols
+1005b710	MatrixTransformVector	universal/com_math.cpp	Mac debug symbols
+1005b760	MatrixTransformVector44	universal/com_math.cpp	Mac debug symbols
+1005b7e0	MatrixTransposeTransformVector	universal/com_math.cpp	Mac debug symbols
+1005b830	MatrixTransformVector43	universal/com_math.cpp	Mac debug symbols
+1005b880	MatrixTransposeTransformVector43	universal/com_math.cpp	Mac debug symbols
+1005b900	MatrixTransformVector43Equals	universal/com_math.cpp	later Call of Duty
+1005b970	VectorAngleMultiply	universal/com_math.cpp	Mac debug symbols
+1005b9e0	QuatMultiply	universal/com_math.cpp	Mac debug symbols
+1005ba60	QuatInverse	universal/com_math.cpp	Mac debug symbols
+1005ba80	QuatToAxis	universal/com_math.cpp	Mac debug symbols
+1005bbe0	QuatEigenTrace	universal/com_math.cpp	Mac debug symbols
+1005bc90	AngleEigenTrace	universal/com_math.cpp	Mac debug symbols
+1005bcc0	QuatDiffAxisLengthSq	universal/com_math.cpp	original name unknown
+1005bd00	RotationToYaw	universal/com_math.cpp	Mac debug symbols
+1005bd70	PitchToQuat	universal/com_math.cpp	Mac debug symbols
+1005bdc0	QuatFromYaw	universal/com_math.cpp	original name unknown
+1005be10	RollToQuat	universal/com_math.cpp	Mac debug symbols
+1005be50	AngleAxisToQuat	universal/com_math.cpp	Mac debug symbols
+1005beb0	MatrixRotationX	universal/com_math.cpp	later Call of Duty
+1005bf20	MatrixRotationY	universal/com_math.cpp	later Call of Duty
+1005bf90	MatrixRotationZ	universal/com_math.cpp	later Call of Duty
+1005c000	InfinitePerspectiveMatrix	universal/com_math.cpp	Mac debug symbols
+1005c080	OrthographicMatrix	universal/com_math.cpp	Mac debug symbols
+1005c0d0	MatrixForViewer	universal/com_math.cpp	Mac debug symbols
+1005c190	ColorBytes3	universal/com_math.cpp	Quake III Arena
+1005c1e0	ColorBytes4	universal/com_math.cpp	Quake III Arena
+1005c240	ColorNormalize	universal/com_math.cpp	Mac debug symbols
+1005c2b0	AngleMod	universal/com_math.cpp	Mac debug symbols
+1005c2e0	LerpAngle	universal/com_math.cpp	Mac debug symbols
+1005c350	AngleSubtract	universal/com_math.cpp	Mac debug symbols
+1005c3d0	AnglesSubtract	universal/com_math.cpp	Mac debug symbols
+1005c410	AngleNormalize360	universal/com_math.cpp	Mac debug symbols
+1005c440	AngleNormalize180	universal/com_math.cpp	Mac debug symbols
+1005c4a0	AngleNormalize360Accurate	universal/com_math.cpp	Mac debug symbols
+1005c520	AngleNormalize180Accurate	universal/com_math.cpp	Mac debug symbols
+1005c5a0	AngleDelta	universal/com_math.cpp	Mac debug symbols
+1005c5c0	RadiusFromBounds	universal/com_math.cpp	Mac debug symbols
+1005c6e0	RadiusFromBounds2D	universal/com_math.cpp	Mac debug symbols
+1005c7a0	ExtendBounds	universal/com_math.cpp	Mac debug symbols
+1005c810	ExpandBoundsToWidth	universal/com_math.cpp	Mac debug symbols
+1005c890	ShrinkBoundsToHeight	universal/com_math.cpp	Mac debug symbols
+1005c920	ClearBounds	universal/com_math.cpp	Mac debug symbols
+1005c940	ClearBounds2D	universal/com_math.cpp	later Call of Duty
+1005c960	AddPointToBounds	universal/com_math.cpp	Mac debug symbols
+1005c9d0	AddPointToBounds2D	universal/com_math.cpp	later Call of Duty
+1005ca20	PointInBounds	universal/com_math.cpp	later Call of Duty
+1005ca80	PointInBounds2D	universal/com_math.cpp	later Call of Duty
+1005cac0	BoundsOverlap	universal/com_math.cpp	later Call of Duty
+1005cb20	BoundsOverlap2D	universal/com_math.cpp	original name unknown
+1005cb60	BoundsOverlapEpsilon	universal/com_math.cpp	original name unknown
+1005cbd0	BoundsOverlapEpsilon2D	universal/com_math.cpp	original name unknown
+1005cc20	ExpandBounds	universal/com_math.cpp	Mac debug symbols
+1005cc90	ExpandBounds2D	universal/com_math.cpp	later Call of Duty
+1005cce0	GetRotatedBounds	universal/com_math.cpp	Mac debug symbols
+1005cd90	ExpandRotatedBounds	universal/com_math.cpp	Mac debug symbols
+1005cdc0	AxisIdentity	universal/com_math.cpp	original name unknown
+1005cdf0	AxisCopy	universal/com_math.cpp	Mac debug symbols
+1005ce30	AxisTranspose	universal/com_math.cpp	later Call of Duty
+1005ce70	AxisTransformVector	universal/com_math.cpp	Mac debug symbols
+1005ced0	AnglesToAxis	universal/com_math.cpp	Mac debug symbols
+1005cf20	YawToAxis	universal/com_math.cpp	Mac debug symbols
+1005cf70	AxisToAngles	universal/com_math.cpp	Mac debug symbols
+1005d0b0	AxisToSignedAngles	universal/com_math.cpp	Mac debug symbols
+1005d1f0	IntersectPlanes	universal/com_math.cpp	later Call of Duty
+1005d380	SnapPointToIntersectingPlanes	universal/com_math.cpp	later Call of Duty
+1005d600	SnapPointToPlanes	universal/com_math.cpp	original name unknown
+1005dc20	WindingContainsCoplanarPoint	universal/com_math.cpp	Mac debug symbols
+1005dd10	PlaneFromPoints	universal/com_math.cpp	Quake III Arena
+1005ddd0	ProjectPointOnPlane	universal/com_math.cpp	Mac debug symbols
+1005de10	SetPlaneSignbits	universal/com_math.cpp	Quake III Arena
+1005de50	BoxOnPlaneSide	universal/com_math.cpp	Mac debug symbols
+1005e090	IsPosInsideArc	universal/com_math.cpp	Mac debug symbols
+1005e180	BoxDistSqrdExceeds	universal/com_math.cpp	Mac debug symbols
+1005e2f0	Q_round	universal/com_math.cpp	original name unknown
+1005e320	Vec3ScaleToUnitMax	universal/com_math.cpp	original name unknown
+1005e3b0	VectorRotate	universal/com_math.cpp	Quake III Arena
+1005e4d0	VectorRotateAnglesAroundPoint	universal/com_math.cpp	Mac debug symbols
+1005e520	SphericalToCartesian	universal/com_math.cpp	original name unknown
+1005e5a0	PitchForYawOnNormal	universal/com_math.cpp	Mac debug symbols
+1005e640	Rand_Init	universal/com_math.cpp	Mac debug symbols
+1005e650	flrand	universal/com_math.cpp	Mac debug symbols
+1005e6a0	irand	universal/com_math.cpp	Mac debug symbols
+1005e6d0	TransformVectorByAnimMat	universal/com_math.cpp	original name unknown
+1005e6e0	ConvertMatToQuat	universal/com_math.cpp	Mac debug symbols
+1005e910	SinCosDegrees	universal/com_math.cpp	text in the program
+1005e9c0	SnapFloatBits	universal/com_math.cpp	original name unknown
+1005ea00	SnapFloatToGrid	universal/com_math.cpp	original name unknown
+1005eaa0	I_strlen	universal/com_shared.cpp	original name unknown
+1005eab0	Com_StringContains	universal/com_shared.cpp	Quake III Arena
+1005eb10	Com_Filter	universal/com_shared.cpp	Mac debug symbols
+1005ed50	Com_FilterPath	universal/com_shared.cpp	Mac debug symbols
+1005ede0	Com_HashKey	universal/com_shared.cpp	Mac debug symbols
+1005ee20	Com_RealTime	universal/com_shared.cpp	Mac debug symbols
+1005ee80	_copyDWord	universal/com_shared.cpp	Quake III Arena
+1005ef10	Com_Memcpy	universal/com_shared.cpp	Mac debug symbols
+1005f040	Com_Memset	universal/com_shared.cpp	Mac debug symbols
+1005f0f0	Com_Memcmp	universal/com_shared.cpp	Quake III Arena
+1005f190	Com_Prefetch	universal/com_shared.cpp	Quake III Arena
+1005f1d0	FFT_Init	universal/fft.cpp	Mac debug symbols
+1005f280	FFT	universal/fft.cpp	Mac debug symbols
+1005f4a0	Com_GetParseThreadInfo	universal/q_parse.cpp	later Call of Duty
+1005f4b0	Com_InitParseInfo	universal/q_parse.cpp	later Call of Duty
+1005f500	Com_BeginParseSession	universal/q_parse.cpp	Mac debug symbols
+1005f5e0	Com_EndParseSession	universal/q_parse.cpp	Mac debug symbols
+1005f600	Com_ResetParseSessions	universal/q_parse.cpp	Mac debug symbols
+1005f610	Com_SetSpaceDelimited	universal/q_parse.cpp	Mac debug symbols
+1005f630	Com_SetKeepStringQuotes	universal/q_parse.cpp	Mac debug symbols
+1005f650	Com_SetCSV	universal/q_parse.cpp	Mac debug symbols
+1005f670	Com_SetParseNegativeNumbers	universal/q_parse.cpp	later Call of Duty
+1005f690	Com_GetCurrentParseLine	universal/q_parse.cpp	Mac debug symbols
+1005f6b0	Com_SetScriptErrorPrefix	universal/q_parse.cpp	later Call of Duty
+1005f6d0	Com_SetScriptWarningPrefix	universal/q_parse.cpp	Mac debug symbols
+1005f6f0	Com_ScriptError	universal/q_parse.cpp	Mac debug symbols
+1005f790	Com_ScriptWarning	universal/q_parse.cpp	Mac debug symbols
+1005f830	Com_UngetToken	universal/q_parse.cpp	Mac debug symbols
+1005f890	Com_ParseSetMark	universal/q_parse.cpp	Mac debug symbols
+1005f8d0	Com_ParseReturnToMark	universal/q_parse.cpp	Mac debug symbols
+1005f910	SkipWhitespace	universal/q_parse.cpp	Quake III Arena
+1005f960	Com_Compress	universal/q_parse.cpp	Mac debug symbols
+1005f9f0	Com_GetLastTokenPos	universal/q_parse.cpp	Mac debug symbols
+1005fa00	Com_ParseCSV	universal/q_parse.cpp	later Call of Duty
+1005fad0	Com_ParseExt	universal/q_parse.cpp	Mac debug symbols
+1005fe90	Com_Parse	universal/q_parse.cpp	Mac debug symbols
+1005fee0	Com_ParseOnLine	universal/q_parse.cpp	Mac debug symbols
+1005ff30	Com_MatchToken	universal/q_parse.cpp	Mac debug symbols
+1005fff0	Com_SkipBracedSection	universal/q_parse.cpp	Quake III Arena
+10060080	Com_SkipRestOfLine	universal/q_parse.cpp	Mac debug symbols
+100600c0	Com_GetArgCountOnLine	universal/q_parse.cpp	Mac debug symbols
+100601a0	Com_ParseRestOfLine	universal/q_parse.cpp	Quake III Arena
+100602c0	Com_ParseFloat	universal/q_parse.cpp	Mac debug symbols
+10060310	Com_ParseFloatOnLine	universal/q_parse.cpp	later Call of Duty
+10060370	Com_ParseInt	universal/q_parse.cpp	Mac debug symbols
+100603c0	Com_ParseIntOnLine	universal/q_parse.cpp	original name unknown
+10060420	Com_Parse1DMatrix	universal/q_parse.cpp	Quake III Arena
+10060500	Com_Parse2DMatrix	universal/q_parse.cpp	Quake III Arena
+100605b0	Com_Parse3DMatrix	universal/q_parse.cpp	Quake III Arena
+10060670	ColorIndex	universal/q_shared.cpp	Mac debug symbols
+10060680	Com_SkipPath	universal/q_shared.cpp	Mac debug symbols
+100606a0	Com_AssembleFilepath	universal/q_shared.cpp	later Call of Duty
+10060760	Com_GetExtensionSubString	universal/q_shared.cpp	Mac debug symbols
+10060790	Com_StripExtension	universal/q_shared.cpp	Mac debug symbols
+100607e0	Com_StripFilename	universal/q_shared.cpp	not recorded
+10060820	Com_DefaultExtension	universal/q_shared.cpp	Mac debug symbols
+10060890	BigShort	universal/q_shared.cpp	Quake III Arena
+100608a0	BigLong	universal/q_shared.cpp	Quake III Arena
+100608b0	LittleLong64	universal/q_shared.cpp	Quake III Arena
+100608d0	LittleShort_Util	universal/q_shared.cpp	Mac debug symbols
+100608e0	LittleLong_Util	universal/q_shared.cpp	Mac debug symbols
+100608f0	LittleFloatRead_Util	universal/q_shared.cpp	Mac debug symbols
+10060900	LittleFloatWrite_Util	universal/q_shared.cpp	Mac debug symbols
+10060910	ShortSwap	universal/q_shared.cpp	Mac debug symbols
+10060930	ShortNoSwap	universal/q_shared.cpp	Mac debug symbols
+10060940	LongSwap	universal/q_shared.cpp	Mac debug symbols
+10060970	LongNoSwap	universal/q_shared.cpp	Mac debug symbols
+10060980	Long64Swap	universal/q_shared.cpp	Mac debug symbols
+10060a80	Long64NoSwap	universal/q_shared.cpp	Mac debug symbols
+10060a90	FloatReadSwap	universal/q_shared.cpp	Mac debug symbols
+10060ac0	FloatReadNoSwap	universal/q_shared.cpp	Mac debug symbols
+10060ad0	FloatWriteSwap	universal/q_shared.cpp	Mac debug symbols
+10060b00	FloatWriteNoSwap	universal/q_shared.cpp	Mac debug symbols
+10060b10	Swap_InitLittleEndian	universal/q_shared.cpp	later Call of Duty
+10060b60	Swap_InitBigEndian	universal/q_shared.cpp	later Call of Duty
+10060bb0	Swap_Init	universal/q_shared.cpp	Mac debug symbols
+10060c60	I_isprint	universal/q_shared.cpp	not recorded
+10060c80	I_islower	universal/q_shared.cpp	Mac debug symbols
+10060ca0	I_isupper	universal/q_shared.cpp	Mac debug symbols
+10060cc0	I_isalpha	universal/q_shared.cpp	later Call of Duty
+10060ce0	I_isdigit	universal/q_shared.cpp	Mac debug symbols
+10060d00	I_isalnum	universal/q_shared.cpp	later Call of Duty
+10060d30	I_isforfilename	universal/q_shared.cpp	Mac debug symbols
+10060d70	I_strncpyz	universal/q_shared.cpp	Mac debug symbols
+10060d90	I_strnicmp	universal/q_shared.cpp	Mac debug symbols
+10060df0	I_strncmp	universal/q_shared.cpp	Mac debug symbols
+10060e30	I_stricmp	universal/q_shared.cpp	Mac debug symbols
+10060e50	I_strcmp	universal/q_shared.cpp	Mac debug symbols
+10060e90	I_stricmpwild	universal/q_shared.cpp	later Call of Duty
+10060f10	I_strlwr	universal/q_shared.cpp	Mac debug symbols
+10060f40	I_strupr	universal/q_shared.cpp	Mac debug symbols
+10060f70	I_strncat	universal/q_shared.cpp	Mac debug symbols
+10060fc0	I_DrawStrlen	universal/q_shared.cpp	Mac debug symbols
+10060ff0	I_CleanStr	universal/q_shared.cpp	Mac debug symbols
+10061040	I_CleanChar	universal/q_shared.cpp	Mac debug symbols
+10061050	Com_sprintf	universal/q_shared.cpp	Mac debug symbols
+10061070	CanKeepStringPointer	universal/q_shared.cpp	later Call of Duty
+100610b0	va	universal/q_shared.cpp	Mac debug symbols
+10061120	Com_WideToNarrow	universal/q_shared.cpp	original name unknown
+10061150	Info_ValueForKey	universal/q_shared.cpp	Mac debug symbols
+10061250	Info_NextPair	universal/q_shared.cpp	Mac debug symbols
+100612a0	Info_RemoveKey	universal/q_shared.cpp	Mac debug symbols
+100613a0	Info_RemoveKey_Big	universal/q_shared.cpp	Mac debug symbols
+100614a0	Info_Validate	universal/q_shared.cpp	Mac debug symbols
+100614d0	Info_SetValueForKey	universal/q_shared.cpp	Mac debug symbols
+100616a0	Info_SetValueForKey_Big	universal/q_shared.cpp	Mac debug symbols
+10061880	ParseConfigStringToStruct	universal/q_shared.cpp	Mac debug symbols
+10061a00	GetLeanFraction	universal/q_shared.cpp	Mac debug symbols
+10061a20	UnGetLeanFraction	universal/q_shared.cpp	Mac debug symbols
+10061a40	AddLeanToPosition	universal/q_shared.cpp	Mac debug symbols
+10061bb0	OrientationPosToWorldPos	universal/q_shared.cpp	Mac debug symbols
+10061c00	OrientationDirToWorldDir	universal/q_shared.cpp	Mac debug symbols
+10061c50	OrientationPlaneToWorldPlane	universal/q_shared.cpp	Mac debug symbols
+10061cc0	OrientationPosFromWorldPos	universal/q_shared.cpp	Mac debug symbols
+10061d10	OrientationDirFromWorldDir	universal/q_shared.cpp	Mac debug symbols
+10061d60	OrientationConcatenate	universal/q_shared.cpp	later Call of Duty
+10061ea0	OrientationPlaneFromWorldPlane	universal/q_shared.cpp	Mac debug symbols
+10061f10	ScaledOrientationPosToWorldPos	universal/q_shared.cpp	Mac debug symbols
+10061f70	ScaledOrientationPlaneToWorldPlane	universal/q_shared.cpp	Mac debug symbols
+10061fe0	ScaledOrientationPosFromWorldPos	universal/q_shared.cpp	Mac debug symbols
+10062050	ScaledOrientationPlaneFromWorldPlane	universal/q_shared.cpp	Mac debug symbols
+100620c0	Com_Printf	gfx_d3d/common.cpp	Mac debug symbols
+10062110	Com_Error	gfx_d3d/common.cpp	Mac debug symbols
+10062160	FS_FOpenFileRead	gfx_d3d/common.cpp	Mac debug symbols
+10062170	FS_Read	gfx_d3d/common.cpp	Mac debug symbols
+10062180	FS_ReadFile	gfx_d3d/common.cpp	Mac debug symbols
+10062190	FS_WriteFile	gfx_d3d/common.cpp	Mac debug symbols
+100621a0	FS_FCloseFile	gfx_d3d/common.cpp	Mac debug symbols
+100621b0	FS_FreeFile	gfx_d3d/common.cpp	Mac debug symbols
+100621c0	FS_ListFiles	gfx_d3d/common.cpp	Mac debug symbols
+100621e0	FS_FreeFileList	gfx_d3d/common.cpp	Mac debug symbols
+100621f0	XModelGetSurfaceName	gfx_d3d/common.cpp	Mac debug symbols
+10062200	Z_MallocInternal	gfx_d3d/common.cpp	Mac debug symbols
+10062210	Z_FreeInternal	gfx_d3d/common.cpp	Mac debug symbols
+10062220	Com_GetBsp	gfx_d3d/common.cpp	Mac debug symbols
+10062230	RI_Hunk_AllocateTempMemory	gfx_d3d/common.cpp	original name unknown
+10062240	RI_Hunk_FreeTempMemory	gfx_d3d/common.cpp	original name unknown
+10062250	Hunk_ClearTempMemory	gfx_d3d/common.cpp	Mac debug symbols
+10062260	Hunk_AllocInternal	gfx_d3d/common.cpp	Mac debug symbols
+10062270	Hunk_AllocAlignInternal	gfx_d3d/common.cpp	Mac debug symbols
+10062280	RI_Slot143	gfx_d3d/common.cpp	original name unknown
+10062290	RI_Slot144	gfx_d3d/common.cpp	original name unknown
+100622a0	GetVirtualWidthFromRealWidth	gfx_d3d/common.cpp	Mac debug symbols
+100622b0	RI_Slot146	gfx_d3d/common.cpp	original name unknown
+100622c0	CM_GetPlaneNum	gfx_d3d/common.cpp	Mac debug symbols
+100622d0	CM_BoxTrace	gfx_d3d/common.cpp	Mac debug symbols
+10062300	CM_BoxSightTrace	gfx_d3d/common.cpp	Mac debug symbols
+10062330	XModelBad	gfx_d3d/common.cpp	Mac debug symbols
+10062340	XModelGetLodOutDist	gfx_d3d/common.cpp	Mac debug symbols
+10062350	XModelGetBasePose	gfx_d3d/common.cpp	Mac debug symbols
+10062360	XModelNumBones	gfx_d3d/common.cpp	Mac debug symbols
+10062370	DB_EnumXAssets	gfx_d3d/common.cpp	Mac debug symbols
+100623c0	Sys_GetValue	gfx_d3d/common.cpp	Mac debug symbols
+100623d0	Sys_IsMainThread	gfx_d3d/common.cpp	Mac debug symbols
+100623e0	Sys_IsRenderThread	gfx_d3d/common.cpp	later Call of Duty
+100623f0	Sys_ResumeThread	gfx_d3d/common.cpp	later Call of Duty
+10062400	Sys_SpawnRenderThread	gfx_d3d/common.cpp	later Call of Duty
+10062410	Sys_FrontEndSleep	gfx_d3d/common.cpp	later Call of Duty
+10062420	Sys_ReleaseThreadOwnership	gfx_d3d/common.cpp	later Call of Duty
+10062430	Sys_WakeRenderer	gfx_d3d/common.cpp	later Call of Duty
+10062440	Sys_WaitRenderer	gfx_d3d/common.cpp	original name unknown
+10062450	Sys_StopRenderer	gfx_d3d/common.cpp	later Call of Duty
+10062460	Sys_RendererSleep	gfx_d3d/common.cpp	later Call of Duty
+10062470	Sys_FinishRenderer	gfx_d3d/common.cpp	later Call of Duty
+10062480	Sys_WaitBackendEvent	gfx_d3d/common.cpp	later Call of Duty
+10062490	Sys_RenderCompleted	gfx_d3d/common.cpp	later Call of Duty
+100624a0	XModelGetName	gfx_d3d/common.cpp	Mac debug symbols
+100624b0	XModelGetFlags	gfx_d3d/common.cpp	Mac debug symbols
+100624c0	XModelGetSurfaces	gfx_d3d/common.cpp	Mac debug symbols
+100624e0	XModelGetNumLods	gfx_d3d/common.cpp	Mac debug symbols
+100624f0	DObjSetModel	gfx_d3d/common.cpp	Mac debug symbols
+10062500	XModelPrecache	gfx_d3d/common.cpp	Mac debug symbols
+10062510	DObjGetMatOffset	gfx_d3d/common.cpp	Mac debug symbols
+10062520	DObjGetRotTransArray	gfx_d3d/common.cpp	Mac debug symbols
+10062530	DObjSkelAreBonesUpToDate	gfx_d3d/common.cpp	Mac debug symbols
+10062540	DObjNumBones	gfx_d3d/common.cpp	Mac debug symbols
+10062550	DObjBad	gfx_d3d/common.cpp	Mac debug symbols
+10062560	DObjGetSurfaces	gfx_d3d/common.cpp	Mac debug symbols
+10062580	DObjGetLodForDist	gfx_d3d/common.cpp	Mac debug symbols
+100625a0	DObjGetNumModels	gfx_d3d/common.cpp	Mac debug symbols
+100625b0	DObjGetBoneInfo	gfx_d3d/common.cpp	Mac debug symbols
+100625c0	RI_Slot139	gfx_d3d/common.cpp	original name unknown
+100625d0	DObjGetSurface	gfx_d3d/common.cpp	Mac debug symbols
+100625f0	DObjGetModel	gfx_d3d/common.cpp	Mac debug symbols
+10062600	XModelGetLodForDist	gfx_d3d/common.cpp	Mac debug symbols
+10062610	XModelGetSkins	gfx_d3d/common.cpp	Mac debug symbols
+10062620	XModelGetMemUsage	gfx_d3d/common.cpp	Mac debug symbols
+10062630	Dvar_RegisterFloat	gfx_d3d/common.cpp	Mac debug symbols
+10062650	Dvar_RegisterString	gfx_d3d/common.cpp	Mac debug symbols
+10062660	Dvar_RegisterVec3	gfx_d3d/common.cpp	Mac debug symbols
+10062690	Com_LoadDvarsFromBuffer	gfx_d3d/common.cpp	Mac debug symbols
+100626b0	FX_UpdateNonBolt	gfx_d3d/common.cpp	original name unknown
+100626c0	FX_UpdateBolt	gfx_d3d/common.cpp	original name unknown
+100626d0	FX_UpdateAndDraw	gfx_d3d/common.cpp	original name unknown
+100626e0	CG_AddMarks	gfx_d3d/common.cpp	Mac debug symbols
+100626f0	CG_CullIn	gfx_d3d/common.cpp	Mac debug symbols
+10062700	CG_UsedDObjCalcPose	gfx_d3d/common.cpp	Mac debug symbols

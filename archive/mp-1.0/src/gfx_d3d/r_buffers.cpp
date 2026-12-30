@@ -1,4 +1,3 @@
-// Static vertex and index buffers.
 #include "r_local.h"
 #include "gfx.h"
 
@@ -27,7 +26,6 @@ void *R_AllocStaticVertexBuffer(void **vb, int sizeInBytes)
     return vertexBufferData;
 }
 
-// Opaque COM handle shared by the Mac-union and Windows SDK pointer views.
 void R_FinishStaticVertexBuffer(void *vb)
 {
     do
@@ -48,7 +46,6 @@ void R_FreeStaticVertexBuffer(IDirect3DVertexBuffer9 *vb)
     } while (alwaysfails != 0);
 }
 
-// Retail 10005090/72: either COM failure returns null; a failed lock releases.
 void *R_AllocStaticIndexBuffer(IDirect3DIndexBuffer9 **ib, int sizeInBytes)
 {
     void *data;
@@ -63,7 +60,6 @@ void *R_AllocStaticIndexBuffer(IDirect3DIndexBuffer9 **ib, int sizeInBytes)
     return data;
 }
 
-// Retail 100050e0: the original index-buffer unlock log and retry loop.
 void R_FinishStaticIndexBuffer(IDirect3DIndexBuffer9 *ib)
 {
     do

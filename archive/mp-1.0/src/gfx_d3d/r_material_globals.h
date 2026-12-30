@@ -1,4 +1,3 @@
-// Shared material table ownership.
 #pragma once
 
 struct MaterialGlobals

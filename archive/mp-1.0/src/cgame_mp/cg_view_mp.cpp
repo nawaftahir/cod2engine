@@ -1,4 +1,3 @@
-// declared first so the optimizer compiles these functions in retail order
 void CG_ProcessSnapshots();
 #include "cod2_feature_config.h"
 #include "common_types.h"
@@ -96,7 +95,6 @@ void CG_FxTest(void);
 float CG_GetViewFov(void);
 static void CG_CalcFov(void);
 void CG_FxSetTestPosition(void);
-// inlined com_math VectorMA through pointer temps; a macro so no out-of-line body is kept
 #define Vec3MadInl(start_, scale_, dir_, out_) { const vec_t *start = (start_); float scale = (scale_); const vec_t *dir = (dir_); vec_t *out = (out_); out[0] = start[0] + scale * dir[0]; out[1] = start[1] + scale * dir[1]; out[2] = start[2] + scale * dir[2]; }
 
 static void CG_OffsetThirdPersonView(void);
@@ -151,7 +149,6 @@ void CG_FxTest(void)
     }
 }
 
-// Name from Q3.
 static void CG_CalcVrect(int size)
 {
     cg->refdef.width = cgs->viewWidth * size / 100;
@@ -198,7 +195,6 @@ static void CG_OffsetThirdPersonView(void)
     cg->refdefViewAngles[1] -= cg_thirdPersonAngle->current.value;
     AngleVectors(cg->refdefViewAngles, forward, right, up);
     VectorMA(view, -cg_thirdPersonRange->current.value, forward, view);
-    // keep the camera out of solids
     CG_TraceCapsule(&trace, cg->refdef.vieworg, mins, maxs, view, cg->predictedPlayerState.clientNum, 0x811);
     if (trace.fraction != 1.0)
     {
@@ -206,7 +202,6 @@ static void CG_OffsetThirdPersonView(void)
         view[1] = (view[1] - cg->refdef.vieworg[1]) * trace.fraction + cg->refdef.vieworg[1];
         view[2] = (view[2] - cg->refdef.vieworg[2]) * trace.fraction + cg->refdef.vieworg[2];
         view[2] += (1.0f - trace.fraction) * 32.0f;
-        // a tunnel ceiling may be close enough to poke through
         CG_TraceCapsule(&trace, cg->refdef.vieworg, mins, maxs, view, cg->predictedPlayerState.clientNum, 0x811);
         view[0] = (view[0] - cg->refdef.vieworg[0]) * trace.fraction + cg->refdef.vieworg[0];
         view[1] = (view[1] - cg->refdef.vieworg[1]) * trace.fraction + cg->refdef.vieworg[1];
@@ -215,7 +210,6 @@ static void CG_OffsetThirdPersonView(void)
     cg->refdef.vieworg[0] = view[0];
     cg->refdef.vieworg[1] = view[1];
     cg->refdef.vieworg[2] = view[2];
-    // pitch to look at the focus point
     focusPoint[0] = focusPoint[0] - cg->refdef.vieworg[0];
     focusPoint[1] = focusPoint[1] - cg->refdef.vieworg[1];
     focusPoint[2] = focusPoint[2] - cg->refdef.vieworg[2];
@@ -223,7 +217,7 @@ static void CG_OffsetThirdPersonView(void)
     if (focusDist < 1.0f)
         focusDist = 1.0f;
     cg->refdefViewAngles[0] = (float)atan2(focusPoint[2], focusDist) * -57.295776f;
-    forward[0] = 0.0f; // dead store, compiled away; retail x87 operand order needs it
+    forward[0] = 0.0f;
 }
 
 static void CG_StepOffset(void)
@@ -237,13 +231,12 @@ static void CG_StepOffset(void)
         cg->refdef.vieworg[2] -= (float)(100 - timeDelta) * cg->stepChange * 0.01f;
 }
 
-// com_math.h
 inline float I_fabs(const float value)
 {
     return fabs(value);
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void CG_KickAngles(void)
 {
     WeaponDef *weapDef;
@@ -364,7 +357,6 @@ static void CG_OffsetFirstPersonView(void)
         cg->refdef.vieworg[2] = floorZ;
 }
 
-// com_math.h
 inline float I_fmax(const float x, const float y)
 {
     return I_fsel(x - y, x, y);
@@ -442,7 +434,6 @@ static void CG_CalcFov(void)
     fov_y = (atan(tanVal) * 57.295776f) * 2.0f;
 
     if (CG_PointContents((const vec_t *)cg->refdef.vieworg, -1, 0x20)) {
-        // 0.4 Hz underwater warp: 2 * pi * 0.4 / 1000
         wave = sin(cg->time * 0.0025132743f);
         fov_x += wave;
         fov_y -= wave;
@@ -453,7 +444,6 @@ static void CG_CalcFov(void)
     cg->zoomSensitivity = fov_x / cg_fov->current.value;
 }
 
-// Name from CoD4.
 static void CG_CalcCubemapViewValues(void)
 {
     cg->refdef.x = 0;
@@ -537,7 +527,7 @@ static void CG_CalcCubemapViewValues(void)
     }
 }
 
-// Original name unknown.
+// original name unknown
 static void CG_CalcTurretViewValues(void)
 {
     centity_t *cent;
@@ -561,7 +551,7 @@ static void CG_CalcTurretViewValues(void)
     }
 }
 
-// Original name unknown.
+// original name unknown
 static void CG_SetViewModelFromRefdef(void)
 {
     cg->viewModelOrigin[0] = cg->refdef.vieworg[0];
@@ -581,7 +571,6 @@ static void CG_SetViewModelFromRefdef(void)
     cg->viewModelAngles[2] = cg->refdefViewAngles[2];
 }
 
-// Name from CoD4.
 static void CG_ApplyViewAnimation(void)
 {
     int weaponIndex;
@@ -719,7 +708,7 @@ static void CG_CalcViewValues(void)
     CG_CalcFov();
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void CG_UpdateTestFX(void)
 {
     if (cg->testFxRespawnTime >= 1) {
@@ -730,7 +719,7 @@ static void CG_UpdateTestFX(void)
     }
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void CG_UpdateEntInfo(void)
 {
     struct DObj_s *obj;
@@ -751,7 +740,7 @@ static void CG_UpdateEntInfo(void)
     }
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void CG_UpdateThirdPerson(void)
 {
     if (cg_thirdPerson->current.enabled != 0 ||
@@ -790,7 +779,7 @@ inline void Vec3LerpFrom(const vec3_t from, const vec3_t to, float frac, vec3_t 
     out[2] = from[2] + (to[2] - from[2]) * frac;
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void DumpAnims(void)
 {
     int dumpClient = cg_dumpAnims->current.integer;
@@ -835,7 +824,6 @@ qboolean CG_DrawActiveFrame(int serverTime, DemoType demoType,
 
         if (cg->renderScreen && cg->nextSnap && !(cg->nextSnap->snapFlags & 2)
             && !(legacyHacks->cl_serverloadmap[0] && legacyHacks->cl_serverloadgametype[0])) {
-            // Retail tests the load state twice.
             if (legacyHacks->cl_serverloadmap[0] && legacyHacks->cl_serverloadgametype[0]) {
                 bgs = 0;
                 return 0;

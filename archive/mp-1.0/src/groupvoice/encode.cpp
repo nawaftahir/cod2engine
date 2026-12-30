@@ -1,4 +1,3 @@
-
 #include "common_types.h"
 #include "imports.h"
 
@@ -107,7 +106,6 @@ Bool Encode_Shutdown(void)
     return 1;
 }
 
-// retail 0x4b6750 reads the bandwidth setting; unreferenced
 int Encode_GetBandwidthSetting(void)
 {
     return g_current_bandwidth_setting;
@@ -134,7 +132,7 @@ int Encode_GetFrameSize(void)
     return g_frame_size;
 }
 
-// name unknown
+// original name unknown
 bool Encode_SetBandwidth_4b67f0(int bandwidthEnum)
 {
     if (bandwidthEnum == g_current_bandwidth_setting)

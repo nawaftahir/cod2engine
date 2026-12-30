@@ -297,7 +297,7 @@ int Znam();
 int Znwm();
 int CFConstantStringClassReference();
 #ifndef __cplusplus
-int dynamic_cast();   /* C++ keyword; this Mac-import decl is only meaningful in C */
+int dynamic_cast();
 #endif
 
 int keymgr_dwarf2_register_sections();

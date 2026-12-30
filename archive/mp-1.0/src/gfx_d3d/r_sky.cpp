@@ -1,4 +1,3 @@
-// Sun and flare dvars.
 #include "gfx.h"
 #include "r_sun_state.h"
 
@@ -6,7 +5,7 @@ typedef char SunFlareLayoutCheck[(sizeof(SunFlareDynamic) == 48
     && offsetof(SunFlareDynamic, lastDot) == 28
     && offsetof(SunFlareDynamic, hitNum) == 32) ? 1 : -1];
 
-// Unused dvar pointers in retail (names unknown, no strings); placeholders keep the bss slots.
+// original names unknown
 const dvar_t *r_sunUnknown4;
 const dvar_t *r_sunUnknown23;
 const dvar_t *r_sunUnknown9;
@@ -33,7 +32,6 @@ const dvar_t *r_sunglare_fadein;
 const dvar_t *r_sunglare_fadeout;
 const dvar_t *r_sun_fx_position;
 
-// Retail 101a5a38: the original21-name save/load list, in registration order.
 const char *sunDvarNames[] =
 {
     "r_sunsprite_shader", "r_sunsprite_size", "r_sunflare_shader",
@@ -60,7 +58,6 @@ void R_Cmd_LoadSun();
 void R_SaveSunFromDvars(const char *name);
 void R_Cmd_SaveSun();
 
-// Retail 10028a00/6, uncalled; name from Mac r_sky (count of s_sundvars).
 int R_GetSundvarsSize()
 {
     return 21;
@@ -91,7 +88,6 @@ void R_RegisterSunDvars()
 	r_sun_fx_position = ri.Dvar_RegisterVec3("r_sun_fx_position", 0.0f, 0.0f, 0.0f, -360.0f, 360.0f, 0x2000);
 }
 
-// Retail 10028cd0/826: half-size flares, float radians and existing biased rounding.
 void R_SetSunFromDvars(sunflare_t *sun)
 {
     const char *name = r_sunsprite_shader->current.string;
@@ -121,7 +117,6 @@ void R_SetSunFromDvars(sunflare_t *sun)
     sun->hasValidData = 1;
 }
 
-// Retail 10029010/122: argument count, cheats and loaded world are checked in order.
 void R_Cmd_LoadSun()
 {
     if (ri.Cmd_Argc() != 2)
@@ -134,7 +129,6 @@ void R_Cmd_LoadSun()
         R_LoadSunThroughDvars(ri.Cmd_Argv(1), &rgp.world->sun);
 }
 
-// Retail 10029080/101: only a successful dvar serialization writes the file.
 void R_SaveSunFromDvars(const char *name)
 {
     char buffer[8192];
@@ -145,7 +139,6 @@ void R_SaveSunFromDvars(const char *name)
     }
 }
 
-// Retail 100290f0/46: saving does not require cheats or a loaded world.
 void R_Cmd_SaveSun()
 {
     if (ri.Cmd_Argc() != 2)

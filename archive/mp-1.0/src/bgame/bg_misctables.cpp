@@ -1,8 +1,6 @@
 #include "../qcommon/qcommon.h"
 #include "bg_public.h"
 
-// Weapon items are filled in at runtime (BG_InitWeaponString); index 0 and the
-// final entry stay empty.
 #define EMPTY_ITEM { NULL, "", { "", "" }, "", "", 0, IT_BAD, 0, 0, 0 }
 
 gitem_t bg_itemlist[] =

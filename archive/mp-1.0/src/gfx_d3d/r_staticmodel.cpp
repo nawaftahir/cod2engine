@@ -1,7 +1,5 @@
-// Static model runtime helpers. TU name from the Mac 1.3 build path.
 #include "gfx.h"
 
-// Retail 100296a0/73.
 int R_GetMaxModelSurfaceCount(const XModel *model)
 {
     XSurface **surfaces;
@@ -17,7 +15,6 @@ int R_GetMaxModelSurfaceCount(const XModel *model)
     return maxSurfaces;
 }
 
-// Mac name (r_staticmodel.c); Retail 100296f0/87, uncalled here (R_InitWorldDynamicData inlines it).
 void R_InitStaticModelDynamicData(int smodelIndex)
 {
     GfxStaticModelInstance *instance = &rgp.world->smodelInsts[smodelIndex];

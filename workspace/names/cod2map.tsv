@@ -1,0 +1,1706 @@
+address	function	source file	name from
+00401000	Geo_CompareFloat	cod2map/aabbtree.cpp	not recorded
+00401040	AabbAllocNode	cod2map/aabbtree.cpp	not recorded
+00401070	I_fsel	cod2map/aabbtree.cpp	later Call of Duty
+00401090	I_fmin	cod2map/aabbtree.cpp	later Call of Duty
+004010b0	I_fround	cod2map/aabbtree.cpp	original name unknown
+004010d0	I_fceil	cod2map/aabbtree.cpp	not recorded
+004010f0	VectorCopy	cod2map/aabbtree.cpp	Quake III Arena
+00401110	AabbFindBestSplitPlane	cod2map/aabbtree.cpp	not recorded
+00401890	AddedVolume	cod2map/aabbtree.cpp	later Call of Duty
+00401900	AabbPartitionItems	cod2map/aabbtree.cpp	not recorded
+00401e60	AabbBuildSubtree	cod2map/aabbtree.cpp	not recorded
+00401f90	AabbBuildTree_r	cod2map/aabbtree.cpp	not recorded
+00402100	AabbBuildTree	cod2map/aabbtree.cpp	not recorded
+00402370	FixWindowsDesktop	universal/assertive.cpp	later Call of Duty
+004023f0	LineNode::LineNode	universal/assertive.cpp	original name unknown
+00402400	LineNode::freeChainA	universal/assertive.cpp	not recorded
+00402420	LineNode::destroyA	universal/assertive.cpp	not recorded
+00402450	SymNode::SymNode	universal/assertive.cpp	original name unknown
+00402460	SymNode::freeChainB	universal/assertive.cpp	not recorded
+00402480	SymNode::destroyB	universal/assertive.cpp	not recorded
+004024b0	HashNode::freeChain	universal/assertive.cpp	not recorded
+004024e0	HashNode::destroy	universal/assertive.cpp	Mac debug symbols
+00402520	StrTable::StrTable	universal/assertive.cpp	Mac debug symbols
+00402550	StrTable::freeAll	universal/assertive.cpp	not recorded
+00402610	StrTable::destroy	universal/assertive.cpp	Mac debug symbols
+00402640	HashString	universal/assertive.cpp	Quake III Arena
+00402670	ParseError	universal/assertive.cpp	later Call of Duty
+00402690	ReadLine	universal/assertive.cpp	later Call of Duty
+004026d0	SkipLines	universal/assertive.cpp	later Call of Duty
+00402720	GetModuleBase	universal/assertive.cpp	later Call of Duty
+004027e0	DescribeCodeAddress	universal/assertive.cpp	original name unknown
+004029f0	Assert_Stub	universal/assertive.cpp	original name unknown
+00402a00	SetAssertHandler	universal/assertive.cpp	original name unknown
+00402a10	CopyMessageToClipboard	universal/assertive.cpp	later Call of Duty
+00402a90	AssertNotify	universal/assertive.cpp	later Call of Duty
+00402af0	RefreshQuitOnErrorCondition	universal/assertive.cpp	Mac debug symbols
+00402b00	QuitOnError	universal/assertive.cpp	Mac debug symbols
+00402b10	OutOfMemory	universal/assertive.cpp	original name unknown
+00402b30	HashNode::HashNode	universal/assertive.cpp	Mac debug symbols
+00402b90	InternString	universal/assertive.cpp	not recorded
+00402cc0	ParseMapFile	universal/assertive.cpp	Quake III Arena
+00403400	LoadMapFilesForDir	universal/assertive.cpp	later Call of Duty
+00403630	LoadMapFiles	universal/assertive.cpp	later Call of Duty
+00403640	DoStackTrace	universal/assertive.cpp	later Call of Duty
+004036c0	BuildAssertMessage	universal/assertive.cpp	later Call of Duty
+00403790	MyAssertHandler	universal/assertive.cpp	later Call of Duty
+004038e0	CountBrushList	cod2map/brush.c	Quake III Arena
+00403900	AllocBrush	cod2map/brush.c	Quake III Arena
+00403950	FreeBrush	cod2map/brush.c	Quake III Arena
+004039c0	FreeBrushList	cod2map/brush.c	Quake III Arena
+004039f0	CopyBrush	cod2map/brush.c	Quake III Arena
+00403b20	CopyCollisionBrush	cod2map/brush.c	original name unknown
+00403c80	BoundBrush	cod2map/brush.c	Quake III Arena
+00403d60	VectorCopy	cod2map/brush.c	Quake III Arena
+00403d80	VectorSubtract	cod2map/brush.c	Quake III Arena
+00403db0	PlaneProjectionAxes	cod2map/brush.c	original name unknown
+00403e00	SignedArea2D	cod2map/brush.c	original name unknown
+00403e30	ReplacePointInWinding	cod2map/brush.c	original name unknown
+00404040	Vec3Dot	cod2map/brush.c	text in the program
+00404060	Vec3Length	cod2map/brush.c	later Call of Duty
+00404090	Vec3CompareEpsilon	cod2map/brush.c	later Call of Duty
+004040b0	Vec3CompareCustomEpsilon	cod2map/brush.c	not recorded
+004040d0	AddPointToWinding	cod2map/brush.c	original name unknown
+00404240	BrushVolume	cod2map/brush.c	Quake III Arena
+00404310	WriteBspBrushMap	cod2map/brush.c	Quake III Arena
+00404490	AllocTree	cod2map/brush.c	Quake III Arena
+004044d0	AllocNode	cod2map/brush.c	Quake III Arena
+004044f0	WindingIsTiny	cod2map/brush.c	Quake III Arena
+00404580	WindingIsHuge	cod2map/brush.c	Quake III Arena
+004045e0	BrushMostlyOnSide	cod2map/brush.c	Quake III Arena
+00404800	SplitBrush	cod2map/brush.c	Quake III Arena
+00404e70	TestBrushAgainstPlane	cod2map/brush.c	original name unknown
+00405020	CountPointsOnSides	cod2map/brush.c	original name unknown
+004050b0	CullSideFromPoints	cod2map/brush.c	original name unknown
+004051e0	FindNextSoloSide	cod2map/brush.c	original name unknown
+00405250	AddBevelSideForNeighbor	cod2map/brush.c	original name unknown
+00405400	AddNeighborBevelsForBrushPair	cod2map/brush.c	original name unknown
+00405470	BrushBoundsOverlap	cod2map/brush.c	original name unknown
+004054c0	FindBrushNeighbors	cod2map/brush.c	original name unknown
+00405660	ExpandPlaneForCapsule	cod2map/brush.c	original name unknown
+00405690	AddBrushPoint	cod2map/brush.c	original name unknown
+00405760	FindPointInBuffer	cod2map/brush.c	original name unknown
+004057a0	AddBrushPointCapsule	cod2map/brush.c	original name unknown
+00405a40	BrushToPoints	cod2map/brush.c	original name unknown
+00405cb0	PointListContains	cod2map/brush.c	original name unknown
+00405cf0	FilterPointsOnPlane	cod2map/brush.c	original name unknown
+00405dc0	GetWindingFromPoints	cod2map/brush.c	original name unknown
+00405fb0	CreateBrushWindings	cod2map/brush.c	Quake III Arena
+00406090	FilterBrushIntoTree_r	cod2map/brush.c	Quake III Arena
+00406110	FilterDetailBrushesIntoTree	cod2map/brush.c	Quake III Arena
+004061a0	FilterStructuralBrushesIntoTree	cod2map/brush.c	Quake III Arena
+00406230	BrushPointsAllInsidePlanes	cod2map/brush.c	original name unknown
+004062e0	FilterBrushPointsAndTestBrushes	cod2map/brush.c	original name unknown
+00406400	RemoveRedundantBrushPlanes	cod2map/brush.c	original name unknown
+00406550	RemoveRedundantCollisionPlanes	cod2map/brush.c	original name unknown
+00406860	AddBrushNeighborBevels	cod2map/brush.c	original name unknown
+00406a70	ProcessWorldModel	cod2map/bsp.c	Quake III Arena
+00406c10	ProcessSubModel	cod2map/bsp.c	Quake III Arena
+00406cc0	ProcessModels	cod2map/bsp.c	Quake III Arena
+00406d60	Com_Error	cod2map/bsp.c	Mac debug symbols
+00406db0	BSP_Unused	cod2map/bsp.c	not recorded
+00406dc0	FS_Startup_Simple	cod2map/bsp.c	original name unknown
+00406de0	Bspinfo	cod2map/bsp.c	Quake III Arena
+00406ee0	OnlyEnts	cod2map/bsp.c	Quake III Arena
+00406fb0	Com_FatalError	cod2map/bsp.c	original name unknown
+00406fe0	BSP_InitErrorHandler	cod2map/bsp.c	original name unknown
+00406ff0	ParseSmoothAngle	cod2map/bsp.c	original name unknown
+004070a0	BSP_SetFileExtensions	cod2map/bsp.c	original name unknown
+004070b0	BSP_SetTargetPlatform	cod2map/bsp.c	original name unknown
+00407160	BSP_ByteSwap	cod2map/bsp.c	original name unknown
+00407260	Opt_OnlyEnts	cod2map/bsp.c	original name unknown
+00407280	Opt_Verbose	cod2map/bsp.c	original name unknown
+00407290	Opt_VerboseEntities	cod2map/bsp.c	original name unknown
+004072b0	Opt_NoWater	cod2map/bsp.c	original name unknown
+004072d0	Opt_NoCurves	cod2map/bsp.c	original name unknown
+004072f0	Opt_NoDetail	cod2map/bsp.c	original name unknown
+00407310	Opt_FullDetail	cod2map/bsp.c	original name unknown
+00407330	Opt_NoSubdivide	cod2map/bsp.c	original name unknown
+00407350	Opt_LeakTest	cod2map/bsp.c	original name unknown
+00407370	Opt_ExpandPlayer	cod2map/bsp.c	original name unknown
+00407390	Opt_ExpandBullet	cod2map/bsp.c	original name unknown
+004073b0	Opt_DebugPortals	cod2map/bsp.c	original name unknown
+004073c0	Opt_NoReorderTris	cod2map/bsp.c	original name unknown
+004073d0	Opt_PcToXenon	cod2map/bsp.c	original name unknown
+00407400	Opt_XenonToPc	cod2map/bsp.c	original name unknown
+00407430	PrintUsage	cod2map/bsp.c	not recorded
+00407480	ParseBSPOption	cod2map/bsp.c	original name unknown
+004074e0	ProcessBSPArguments	cod2map/bsp.c	original name unknown
+00407570	main	cod2map/bsp.c	Mac debug symbols
+00407820	Opt_loadFrom	cod2map/bsp.c	original name unknown
+00407860	Opt_blockSize	cod2map/bsp.c	original name unknown
+00407910	Opt_sampleScale	cod2map/bsp.c	original name unknown
+00407980	Opt_brushSmoothAngle	cod2map/bsp.c	original name unknown
+004079b0	Opt_curveSmoothAngle	cod2map/bsp.c	original name unknown
+004079e0	Opt_terrainSmoothAngle	cod2map/bsp.c	original name unknown
+00407a10	Opt_subdivisions	cod2map/bsp.c	original name unknown
+00407aa0	Opt_brushMethod	cod2map/bsp.c	original name unknown
+00407b60	HandlePlatformOption	cod2map/bsp.c	original name unknown
+00407b90	LongSwap	common/bspfile.c	Mac debug symbols
+00407bc0	SwapLongInPlace	common/bspfile.c	original name unknown
+00407bd0	SwapVec3InPlace	common/bspfile.c	original name unknown
+00407c00	SwapBlock	common/bspfile.c	Quake III Arena
+00407c30	SwapShortBlock	common/bspfile.c	not recorded
+00407ce0	SwapDrawSurfLumpData	common/bspfile.c	not recorded
+00407e30	SwapMaterialLumpData	common/bspfile.c	not recorded
+00407f00	SwapTriangleLumpData	common/bspfile.c	not recorded
+00408000	SwapOccluderLumpData	common/bspfile.c	not recorded
+00408100	SwapCollisionPartitionLumpData	common/bspfile.c	not recorded
+004081e0	SwapCollisionAabbLumpData	common/bspfile.c	not recorded
+00408300	SwapLightGridEntryLumpData	common/bspfile.c	not recorded
+004083c0	SwapShortCount	common/bspfile.c	original name unknown
+004083f0	SwapVisData	common/bspfile.c	not recorded
+00408520	SwapLumpData	common/bspfile.c	not recorded
+004087b0	SwapBSPFile	common/bspfile.c	Quake III Arena
+0040a2d0	GetLumpCount	common/bspfile.c	original name unknown
+0040a310	SwapAndLoadLump	common/bspfile.c	not recorded
+0040a370	SwapBSPFileHeader	common/bspfile.c	original name unknown
+0040a5d0	CopyLump	common/bspfile.c	Quake III Arena
+0040a640	LoadBSPFile	common/bspfile.c	Quake III Arena
+0040ab60	AddLump	common/bspfile.c	Quake III Arena
+0040abc0	WriteBSPFile	common/bspfile.c	Quake III Arena
+0040b240	PrintBSPLumpSize	common/bspfile.c	not recorded
+0040b2b0	StripTrailing	common/bspfile.c	Quake III Arena
+0040b2f0	ParseEpair	common/bspfile.c	Quake III Arena
+0040b4b0	ParseEntity	common/bspfile.c	Quake III Arena
+0040b580	ParseEntities	common/bspfile.c	Quake III Arena
+0040b5c0	UnparseEntities	common/bspfile.c	Quake III Arena
+0040b880	UnparseEntitiesWithOrigins	common/bspfile.c	not recorded
+0040bcc0	PrintEntity	common/bspfile.c	Quake III Arena
+0040bd00	SetKeyValue	common/bspfile.c	Quake III Arena
+0040bda0	ValueForKey	common/bspfile.c	Quake III Arena
+0040be00	FloatForKey	common/bspfile.c	Quake III Arena
+0040be20	GetVectorForKey	common/bspfile.c	Quake III Arena
+0040bed0	LoadAndWriteBSPFile	common/bspfile.c	not recorded
+0040bef0	IsBSPBigEndian	common/bspfile.c	original name unknown
+0040bf50	SetBSPFileExtensions	common/bspfile.c	not recorded
+0040c090	GetBSPFileExtension	common/bspfile.c	not recorded
+0040c0e0	GetPRTFileExtension	common/bspfile.c	not recorded
+0040c130	GetPolyFileExtension	common/bspfile.c	not recorded
+0040c180	PrintBSPFileSizes	common/bspfile.c	Quake III Arena
+0040c5d0	Error	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c5f0	Printf	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c610	ErrorNum	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c630	PrintfNum	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c650	SetErrorHandler	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c660	SetPrintfHandler	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c670	SetErrorHandlerNum	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c680	SetPrintfHandler	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c690	qblockmalloc	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c6e0	qmalloc	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c710	Q_filelength	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c750	SafeOpenWrite	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c790	SafeOpenRead	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c7d0	SafeRead	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c850	SafeWrite	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c8d0	LoadFile	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040c960	LoadFileNoCrash	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040ca00	SaveFile	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040ca60	DefaultExtension	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040cad0	DefaultPath	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040cb50	ExtractFilePath	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040cba0	ExtractFileName	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040cc00	ExtractFileBase	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040cc60	ExtractFileExtension	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040ccc0	ConvertDOSToUnixName	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040ccf0	StrDup	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040cd30	StrDup	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040cd70	qprintf	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040cd90	_printf	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040ce40	FindPrevDirComponent	libs/cmdlib/cmdlib.cpp	text in the program
+0040cf50	ExpandPath	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040cfb0	ExpandGamePath	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040d010	copystring	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040d050	I_FloatTime	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040d070	Q_getwd	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040d0c0	Com_Printf	libs/cmdlib/cmdlib.cpp	Mac debug symbols
+0040d0e0	Cmdlib_Unused	libs/cmdlib/cmdlib.cpp	not recorded
+0040d0f0	I_strlen	libs/cmdlib/cmdlib.cpp	original name unknown
+0040d110	StripFilename	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040d150	StripExtension	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040d190	CreatePathFromMaps	libs/cmdlib/cmdlib.cpp	not recorded
+0040d380	ReplacePathComponent	libs/cmdlib/cmdlib.cpp	not recorded
+0040d530	ExpandArg	libs/cmdlib/cmdlib.cpp	Quake III Arena
+0040d5b0	CM_AllocCollisionTri	cod2map/collision.cpp	original name unknown
+0040d5f0	CM_HashEdge	cod2map/collision.cpp	original name unknown
+0040d610	CM_PartitionTris	cod2map/collision.cpp	original name unknown
+0040d970	CM_CompareTrisByMaterial	cod2map/collision.cpp	original name unknown
+0040dab0	I_fmax	cod2map/collision.cpp	later Call of Duty
+0040dad0	CM_SortTrisByPartition	cod2map/collision.cpp	original name unknown
+0040dbc0	SwapTris	cod2map/collision.cpp	original name unknown
+0040dc00	CM_AssignTriToPartitionSide	cod2map/collision.cpp	original name unknown
+0040de30	CM_SubdivideTriArray	cod2map/collision.cpp	original name unknown
+0040e1f0	Dot2Product	cod2map/collision.cpp	not recorded
+0040e210	CM_GetAxisSortOrder	cod2map/collision.cpp	original name unknown
+0040e280	VectorSet	cod2map/collision.cpp	Quake III Arena
+0040e2a0	VectorNegate	cod2map/collision.cpp	Quake III Arena
+0040e2d0	CM_ForEachPartitionGroup	cod2map/collision.cpp	original name unknown
+0040e340	VectorSubtract	cod2map/collision.cpp	Quake III Arena
+0040e370	CM_ComparePartitionId	cod2map/collision.cpp	original name unknown
+0040e380	CM_SortTrisByPartitionId	cod2map/collision.cpp	original name unknown
+0040e3b0	CM_FilterWindingIntoTree	cod2map/collision.cpp	original name unknown
+0040e550	Vec3Dot	cod2map/collision.cpp	text in the program
+0040e570	Vec3Compare	cod2map/collision.cpp	text in the program
+0040e5b0	CM_BuildTriWindings	cod2map/collision.cpp	original name unknown
+0040e6c0	CM_MakeParentBox	cod2map/collision.cpp	original name unknown
+0040e710	CM_PartitionMaterialDiff	cod2map/collision.cpp	original name unknown
+0040e730	CM_ComparePartitions	cod2map/collision.cpp	original name unknown
+0040e760	CM_NewCollideBox	cod2map/collision.cpp	original name unknown
+0040e7b0	VectorCopy4	cod2map/collision.cpp	Quake III Arena
+0040e7e0	CM_BuildLeafCollision	cod2map/collision.cpp	original name unknown
+0040ea20	CM_BuildNodeCollision_r	cod2map/collision.cpp	original name unknown
+0040ea90	CM_EmitCollisionVerts	cod2map/collision.cpp	original name unknown
+0040eb30	CM_EmitCollisionEdges	cod2map/collision.cpp	original name unknown
+0040ec00	CM_EmitCollisionTris	cod2map/collision.cpp	original name unknown
+0040ed30	CM_EmitCollisionBorders	cod2map/collision.cpp	original name unknown
+0040eee0	CM_EmitCollisionPartitions	cod2map/collision.cpp	original name unknown
+0040efe0	CM_EmitCollision	cod2map/collision.cpp	original name unknown
+0040eff0	CollisionBegin	cod2map/collision.cpp	original name unknown
+0040f110	CollisionAddVertex	cod2map/collision.cpp	original name unknown
+0040f1c0	CollisionEdgeIsConvex	cod2map/collision.cpp	original name unknown
+0040f2a0	CollisionAddEdge	cod2map/collision.cpp	original name unknown
+0040f510	CollisionAddTriangle	cod2map/collision.cpp	original name unknown
+0040f760	CollisionAddPatchTris	cod2map/collision.cpp	original name unknown
+0040f8a0	CollisionAddMeshTris	cod2map/collision.cpp	original name unknown
+0040f8f0	CollisionAddSurfaces	cod2map/collision.cpp	original name unknown
+0040fa60	CollisionComputePartitionBounds	cod2map/collision.cpp	original name unknown
+0040fac0	CollisionPartitionTris	cod2map/collision.cpp	original name unknown
+0040fbc0	CM_BuildCollisionTreeSplitRecursive	cod2map/collision.cpp	original name unknown
+0040fc10	CM_BuildCollisionTreeLeaf	cod2map/collision.cpp	original name unknown
+0040fc60	CM_BuildCollisionTree	cod2map/collision.cpp	original name unknown
+0040fcb0	EmitLeafBrushes	cod2map/collision.cpp	original name unknown
+0040fd20	MakeCollisionVec	common/collvec.cpp	not recorded
+0040fe30	MakeCollisionVecs	common/collvec.cpp	not recorded
+0040feb0	Z_FreeInternal	universal/com_memory.cpp	Mac debug symbols
+0040fec0	Z_VirtualFreeInternal	universal/com_memory.cpp	Mac debug symbols
+0040fee0	Z_VirtualDecommitInternal	universal/com_memory.cpp	Mac debug symbols
+0040ff00	Z_MallocFailed	universal/com_memory.cpp	later Call of Duty
+0040ff70	Z_MallocRaw	universal/com_memory.cpp	not recorded
+0040ff80	Z_TryMallocInternal	universal/com_memory.cpp	Mac debug symbols
+0040ffb0	Z_MallocInternal	universal/com_memory.cpp	Mac debug symbols
+0040fff0	Z_MallocGarbageInternal	universal/com_memory.cpp	Mac debug symbols
+00410020	Z_TryVirtualAllocInternal	universal/com_memory.cpp	Mac debug symbols
+00410040	Z_VirtualAllocInternal	universal/com_memory.cpp	Mac debug symbols
+004100d0	Z_VirtualReserveInternal	universal/com_memory.cpp	Mac debug symbols
+004100f0	Z_VirtualCommitInternal	universal/com_memory.cpp	Mac debug symbols
+00410180	Hunk_Shutdown	universal/com_memory.cpp	not recorded
+004102a0	Hunk_FindDataForFileInternal	universal/com_memory.cpp	later Call of Duty
+004102e0	Hunk_FindDataForFile	universal/com_memory.cpp	Mac debug symbols
+00410310	Hunk_DataOnHunk	universal/com_memory.cpp	Mac debug symbols
+004103d0	Hunk_AddData	universal/com_memory.cpp	Mac debug symbols
+004104a0	Hunk_OverrideDataForFile	universal/com_memory.cpp	Mac debug symbols
+00410590	Hunk_ClearDataFor	universal/com_memory.cpp	Mac debug symbols
+00410600	Hunk_ClearData	universal/com_memory.cpp	Mac debug symbols
+004106a0	DB_EnumXAssetsFor	universal/com_memory.cpp	later Call of Duty
+004106e0	DB_EnumXAssets	universal/com_memory.cpp	Mac debug symbols
+00410730	Hunk_Clear	universal/com_memory.cpp	Mac debug symbols
+004107a0	Hunk_Used	universal/com_memory.cpp	Mac debug symbols
+00410810	Hunk_AllocateTempMemoryHighInternal	universal/com_memory.cpp	Mac debug symbols
+00410970	Hunk_ClearTempMemoryHigh	universal/com_memory.cpp	Mac debug symbols
+004109e0	Hunk_ConvertTempToPermLowInternal	universal/com_memory.cpp	Mac debug symbols
+00410ae0	Hunk_AllocateTempMemoryInternal	universal/com_memory.cpp	Mac debug symbols
+00410c40	Hunk_ReallocateTempMemoryInternal	universal/com_memory.cpp	Mac debug symbols
+00410d50	Hunk_FreeTempMemory	universal/com_memory.cpp	Mac debug symbols
+00410e50	Hunk_ClearTempMemory	universal/com_memory.cpp	Mac debug symbols
+00410eb0	Hunk_CheckTempMemoryClear	universal/com_memory.cpp	later Call of Duty
+00410f90	Hunk_CheckTempMemoryHighClear	universal/com_memory.cpp	later Call of Duty
+00411070	Hunk_HideTempMemory	universal/com_memory.cpp	Mac debug symbols
+004110e0	Hunk_ShowTempMemory	universal/com_memory.cpp	Mac debug symbols
+00411150	Hunk_HideTempMemoryHigh	universal/com_memory.cpp	not recorded
+004111c0	Hunk_ShowTempMemoryHigh	universal/com_memory.cpp	not recorded
+00411230	CopyStringInternal	universal/com_memory.cpp	Mac debug symbols
+00411290	ReplaceStringInternal	universal/com_memory.cpp	Mac debug symbols
+00411320	Com_InitHunkMemory	universal/com_memory.cpp	Mac debug symbols
+00411470	Hunk_SetDataForFile	universal/com_memory.cpp	Mac debug symbols
+004115c0	Hunk_SetMark	universal/com_memory.cpp	Mac debug symbols
+00411620	Hunk_ClearToMark	universal/com_memory.cpp	Mac debug symbols
+00411690	Hunk_SetMarkLow	universal/com_memory.cpp	Mac debug symbols
+004116f0	Hunk_ClearToMarkLow	universal/com_memory.cpp	Mac debug symbols
+00411760	Hunk_AllocAlignInternal	universal/com_memory.cpp	Mac debug symbols
+00411960	Hunk_AllocLowAlignInternal	universal/com_memory.cpp	Mac debug symbols
+00411b60	Hunk_AllocInternal	universal/com_memory.cpp	Mac debug symbols
+00411bd0	Hunk_AllocLowInternal	universal/com_memory.cpp	Mac debug symbols
+00411c40	AllocBspFace	cod2map/facebsp.c	Quake III Arena
+00411c60	FreeBspFace	cod2map/facebsp.c	Quake III Arena
+00411c90	FaceScore	cod2map/facebsp.c	original name unknown
+00411ca0	I_fround	cod2map/facebsp.c	original name unknown
+00411cc0	FloatCompare	cod2map/facebsp.c	original name unknown
+00411d00	VectorClear	cod2map/facebsp.c	Quake III Arena
+00411d20	CountFaceList	cod2map/facebsp.c	Quake III Arena
+00411d40	VectorCopy4	cod2map/facebsp.c	Quake III Arena
+00411d70	BspFaceForPortal	cod2map/facebsp.c	Quake III Arena
+00411dc0	MakeStructuralBspFaceList	cod2map/facebsp.c	Quake III Arena
+00411e70	MakeVisibleBspFaceList	cod2map/facebsp.c	Quake III Arena
+00411f40	ClassifyWindingAgainstPlane	cod2map/facebsp.c	original name unknown
+00412040	CheckPlaneAgainstAllWindings	cod2map/facebsp.c	original name unknown
+00412080	SelectSplitPlane_DirectEval	cod2map/facebsp.c	original name unknown
+00412190	SelectSplitPlane_EvaluateAxes	cod2map/facebsp.c	original name unknown
+00412880	SelectSplitPlane_Optimized	cod2map/facebsp.c	original name unknown
+00412950	SelectSplitPlaneNum	cod2map/facebsp.c	Quake III Arena
+00412be0	BuildFaceTree_r	cod2map/facebsp.c	Quake III Arena
+00412e30	FaceBSP	cod2map/facebsp.c	Quake III Arena
+00412f90	LeakFile	cod2map/leakfile.c	Quake III Arena
+00413200	FloodLeakPath_r	cod2map/leakfile.c	original name unknown
+004132c0	VectorMA	cod2map/leakfile.c	Quake III Arena
+004132f0	PortalLeakFile	cod2map/leakfile.c	original name unknown
+00413620	Vector2Copy	cod2map/lightmaps.c	RTCW, Enemy Territory
+00413640	Vector2Subtract	cod2map/lightmaps.c	RTCW, Enemy Territory
+00413660	AllocFreeBlock	cod2map/lightmaps.c	original name unknown
+00413670	Vec2CompareCustomEpsilon	cod2map/lightmaps.c	not recorded
+00413690	FreeBlockRemove	cod2map/lightmaps.c	original name unknown
+004136d0	MergeFreeBlocks	cod2map/lightmaps.c	original name unknown
+00413830	SplitFreeBlock	cod2map/lightmaps.c	original name unknown
+00413970	FindFreeBlock	cod2map/lightmaps.c	original name unknown
+00413be0	AllocNewLightmap	cod2map/lightmaps.c	original name unknown
+00413c60	AllocLMBlock	cod2map/lightmaps.c	Quake III Arena
+00413cf0	AddAllowedLightmap	cod2map/lightmaps.c	original name unknown
+00413d30	FreeAllowedList	cod2map/lightmaps.c	original name unknown
+00413d60	LightmapFloor	cod2map/lightmaps.c	original name unknown
+00413d90	LightmapCeil	cod2map/lightmaps.c	original name unknown
+00413dc0	LightmapTexelSize	cod2map/lightmaps.c	original name unknown
+00413e10	PrepareGroupLightmapUVs	cod2map/lightmaps.c	original name unknown
+00414100	AllocateAndBakeGroupLightmap	cod2map/lightmaps.c	original name unknown
+00414390	CollectTerrainVertsInBounds	cod2map/lightmaps.c	original name unknown
+00414420	CollectNormalVertsInBounds	cod2map/lightmaps.c	original name unknown
+00414460	CollectVertsInBounds	cod2map/lightmaps.c	original name unknown
+00414490	CheckVertexPairCompatibility	cod2map/lightmaps.c	original name unknown
+004147a0	TestSurfacesTouch	cod2map/lightmaps.c	original name unknown
+004148f0	SurfaceSmoothAngle	cod2map/lightmaps.c	original name unknown
+00414930	TestTouchingAgainstGroupList	cod2map/lightmaps.c	original name unknown
+004149f0	TestTouchingAcrossGroup	cod2map/lightmaps.c	original name unknown
+00414a40	ComputeSurfaceLightmapBounds	cod2map/lightmaps.c	original name unknown
+00414b20	AddNewLightmapGroup	cod2map/lightmaps.c	text in the program
+00414b80	AbsorbLightmapGroup	cod2map/lightmaps.c	original name unknown
+00414c20	TryMergeSurfaceGroups	cod2map/lightmaps.c	original name unknown
+00414d30	BuildLightmapGroups	cod2map/lightmaps.c	original name unknown
+00414e20	ValidateLightmapGroups	cod2map/lightmaps.c	original name unknown
+00414ef0	CompareLightmapSurfaces	cod2map/lightmaps.c	original name unknown
+00414f10	MergeSortLightmapSurfaces	cod2map/lightmaps.c	original name unknown
+00415000	CompareMaterialGroupsByArea	cod2map/lightmaps.c	original name unknown
+00415020	AllocateLightmaps	cod2map/lightmaps.c	Quake III Arena
+00415390	PlaneEqual	cod2map/map.c	Quake III Arena
+00415400	AddPlaneToHash	cod2map/map.c	Quake III Arena
+00415440	SetBrushContents	cod2map/map.c	Quake III Arena
+004155e0	RemoveSidesWithoutWindings	cod2map/map.c	original name unknown
+00415650	VectorSet	cod2map/map.c	Quake III Arena
+00415670	VectorNegate	cod2map/map.c	Quake III Arena
+004156a0	VectorAdd	cod2map/map.c	Quake III Arena
+004156d0	VectorScale	cod2map/map.c	Quake III Arena
+00415700	Vec3Compare	cod2map/map.c	text in the program
+00415740	Perp2D	cod2map/map.c	original name unknown
+00415760	RemoveDuplicateBrushPlanes	cod2map/map.c	Quake III Arena
+004158e0	VectorScale4	cod2map/map.c	Quake III Arena
+00415910	MoveBrushesToWorld	cod2map/map.c	Quake III Arena
+00415980	LoadPrefab	cod2map/map.c	original name unknown
+00415ac0	CreateNewFloatPlane	cod2map/map.c	Quake III Arena
+00415d40	SnapVector	cod2map/map.c	Quake III Arena
+00415db0	SnapPlane	cod2map/map.c	Quake III Arena
+00415df0	FindFloatPlane	cod2map/map.c	Quake III Arena
+00415ef0	MapPlaneFromPoints	cod2map/map.c	Quake III Arena
+00415f80	BestSideMaterialForNormal	cod2map/map.c	original name unknown
+00416130	AddEdgeBevels	cod2map/map.c	original name unknown
+00416390	AddBrushBevels	cod2map/map.c	Quake III Arena
+00416600	FinishBrush	cod2map/map.c	Quake III Arena
+004167e0	ParseBrushSideTexture	cod2map/map.c	original name unknown
+00416940	ParseRawBrush	cod2map/map.c	Quake III Arena
+00416b70	ParseBrush	cod2map/map.c	Quake III Arena
+00416c20	AdjustBrushesForOrigin	cod2map/map.c	Quake III Arena
+00416e20	ParseMapEntity	cod2map/map.c	Quake III Arena
+00417480	ParseCollMapEntity	cod2map/map.c	text in the program
+00417690	LoadCollisionMap	cod2map/map.c	original name unknown
+00417760	ProcessMiscModels	cod2map/map.c	original name unknown
+004178a0	ParseVehicleCollMap	cod2map/map.c	text in the program
+00417b50	ProcessScriptVehicles	cod2map/map.c	original name unknown
+00417d00	TestExpandBrushes	cod2map/map.c	Quake III Arena
+00417e20	ParseMapFile	cod2map/map.c	Quake III Arena
+00417ed0	LoadMapFile	cod2map/map.c	Quake III Arena
+00418100	ParseFlagTokens	common/mapfile.c	original name unknown
+00418200	ParseContentsFlags	common/mapfile.c	original name unknown
+00418220	ParseToolFlags	common/mapfile.c	original name unknown
+00418240	Map_BeginParseSession	common/mapfile.c	original name unknown
+00418260	Map_EndParseSession	common/mapfile.c	original name unknown
+00418270	FindMaterialInCache	cod2map/materials.cpp	not recorded
+004182e0	Materials_Unused0	cod2map/materials.cpp	original name unknown
+004182f0	Materials_Unused1	cod2map/materials.cpp	original name unknown
+00418300	Material_ByteSwap	cod2map/materials.cpp	not recorded
+004183e0	LoadMaterial	cod2map/materials.cpp	not recorded
+00418660	LerpDrawVert	cod2map/mesh.c	Quake III Arena
+00418720	FreeMesh	cod2map/mesh.c	Quake III Arena
+00418730	CopyMesh	cod2map/mesh.c	Quake III Arena
+00418780	TransposeMesh	cod2map/mesh.c	Quake III Arena
+00418810	InvertMesh	cod2map/mesh.c	Quake III Arena
+004188f0	PutMeshOnCurve	cod2map/mesh.c	Quake III Arena
+00418a40	RemoveLinearMeshColumnsRows	cod2map/mesh.c	Quake III Arena
+00418e50	LerpDrawVertAmount	cod2map/mesh.c	Quake III Arena
+00418f90	SubdivideMeshQuads	cod2map/mesh.c	Quake III Arena
+00419530	MakeMeshNormals	cod2map/mesh.c	Quake III Arena
+00419880	GuessPatchPlane	cod2map/mesh.c	original name unknown
+00419ba0	SubdivideMesh	cod2map/mesh.c	Quake III Arena
+0041a440	MutexLock	cod2map/mutex.c	Quake III Arena
+0041a450	MutexUnlock	cod2map/mutex.c	Quake III Arena
+0041a460	MutexAlloc	cod2map/mutex.c	Quake III Arena
+0041a490	PrintCtrl	cod2map/patch.c	Quake III Arena
+0041a4f0	AllocOrUseStack	cod2map/patch.c	original name unknown
+0041a510	FreeIfNotStack	cod2map/patch.c	original name unknown
+0041a520	I_ffloor	cod2map/patch.c	original name unknown
+0041a540	GrowGroup_r	cod2map/patch.c	Quake III Arena
+0041a5a0	ExpandPatchBounds	cod2map/patch.c	original name unknown
+0041a5e0	ComparePatchSurfaces	cod2map/patch.c	original name unknown
+0041a640	PackColor	cod2map/patch.c	original name unknown
+0041a660	CenterPatchLightmapCoords	cod2map/patch.c	original name unknown
+0041a900	DrawSurfaceForMesh	cod2map/patch.c	Quake III Arena
+0041aa90	ParsePatchVertex	cod2map/patch.c	original name unknown
+0041ac00	ParsePatch	cod2map/patch.c	Quake III Arena
+0041af00	FindSharedVertex	cod2map/patch.c	original name unknown
+0041afe0	EmitTriangle	cod2map/patch.c	original name unknown
+0041b0c0	MeshToTriangles	cod2map/patch.c	original name unknown
+0041b2c0	DrawSurfaceForTerrain	cod2map/patch.c	original name unknown
+0041b3a0	SubdivideTerrain	cod2map/patch.c	original name unknown
+0041bbd0	EmitTerrainGroup	cod2map/patch.c	original name unknown
+0041bd50	ProcessEntityPatches	cod2map/patch.c	original name unknown
+0041bf10	PatchMapDrawSurfs	cod2map/patch.c	Quake III Arena
+0041c3c0	pw	common/polylib.c	Quake III Arena
+0041c410	AllocWinding	common/polylib.c	Quake III Arena
+0041c490	AllocWindingDouble	common/polylib.c	original name unknown
+0041c510	FreeWinding	common/polylib.c	Quake III Arena
+0041c550	FreeWindingDouble	common/polylib.c	original name unknown
+0041c590	Vec2Scale	common/polylib.c	not recorded
+0041c5b0	Dot2Product	common/polylib.c	not recorded
+0041c5d0	CopyWinding	common/polylib.c	Quake III Arena
+0041c610	ReverseWinding	common/polylib.c	Quake III Arena
+0041c660	Vec3LengthSq	common/polylib.c	Mac debug symbols
+0041c690	VectorLength2D	common/polylib.c	original name unknown
+0041c6b0	ChopWindingInPlace	common/polylib.c	Quake III Arena
+0041c980	ChopWindingInPlaceDouble	common/polylib.c	original name unknown
+0041ccc0	WindingPlaneDistExtent	common/polylib.c	original name unknown
+0041cd40	WindingOnPlaneSide	common/polylib.c	Quake III Arena
+0041cde0	WindingIsOnPlane	common/polylib.c	original name unknown
+0041ce40	SnapWindingToPlane	common/polylib.c	original name unknown
+0041cf50	AddWindingToConvexHull	common/polylib.c	Quake III Arena
+0041d3d0	SnapWindingToPlaneDouble	common/polylib.c	original name unknown
+0041d4f0	CheckWindingInPlane	common/polylib.c	original name unknown
+0041d5e0	ColinearEdge	common/polylib.c	Quake III Arena
+0041d6b0	PointOnLine2D	common/polylib.c	original name unknown
+0041d750	CheckPointsAgainstPlane	common/polylib.c	original name unknown
+0041d7b0	CheckPointsAgainstPlaneReversed	common/polylib.c	original name unknown
+0041d800	CheckWindingSeparation	common/polylib.c	original name unknown
+0041d8c0	CoplanarWindingsDisjoint	common/polylib.c	text in the program
+0041d910	CheckWindingContainment	common/polylib.c	original name unknown
+0041d9d0	WindingsEqual	common/polylib.c	original name unknown
+0041da20	WindingLargestTriangleArea	common/polylib.c	original name unknown
+0041db60	AnyPointsInsideWinding	common/polylib.c	original name unknown
+0041dd60	RemoveDuplicatePoints	common/polylib.c	original name unknown
+0041df20	RemoveColinearPoints	common/polylib.c	Quake III Arena
+0041e060	WindingPlane	common/polylib.c	Quake III Arena
+0041e0e0	WindingPlaneAverage	common/polylib.c	original name unknown
+0041e1d0	WindingArea	common/polylib.c	Quake III Arena
+0041e280	WindingAreaWithKnownNormal	common/polylib.c	text in the program
+0041e330	WindingBounds	common/polylib.c	Quake III Arena
+0041e470	WindingCenter	common/polylib.c	Quake III Arena
+0041e4f0	BaseWindingForPlane	common/polylib.c	Quake III Arena
+0041e740	BaseWindingForPlaneDouble	common/polylib.c	original name unknown
+0041e940	WindingFromDouble	common/polylib.c	original name unknown
+0041ea40	ClipWindingEpsilon	common/polylib.c	Quake III Arena
+0041f110	ChopWinding	common/polylib.c	Quake III Arena
+0041f1b0	CheckWinding	common/polylib.c	Quake III Arena
+0041f3b0	AllocPortal	cod2map/portals.c	Quake III Arena
+0041f3f0	FreePortal	cod2map/portals.c	Quake III Arena
+0041f430	Portal_Passable	cod2map/portals.c	Quake III Arena
+0041f480	AddPortalToNodes	cod2map/portals.c	Quake III Arena
+0041f4d0	RemovePortalFromNode	cod2map/portals.c	Quake III Arena
+0041f550	PrintPortal	cod2map/portals.c	Quake III Arena
+0041f5b0	MakeHeadnodePortals	cod2map/portals.c	Quake III Arena
+0041f780	CalcNodeBounds	cod2map/portals.c	Quake III Arena
+0041f800	FloodPortals_r	cod2map/portals.c	Quake III Arena
+0041f870	IsExcludedEntity	cod2map/portals.c	original name unknown
+0041f8d0	FloodAreas_r	cod2map/portals.c	Quake III Arena
+0041f960	FindAreas_r	cod2map/portals.c	Quake III Arena
+0041f9b0	CheckAreas_r	cod2map/portals.c	Quake III Arena
+0041fa00	FloodAreas	cod2map/portals.c	Quake III Arena
+0041fa40	FillOutside_r	cod2map/portals.c	Quake III Arena
+0041faa0	FillOutside	cod2map/portals.c	Quake III Arena
+0041fb00	PortalWarning	cod2map/portals.c	original name unknown
+0041fc10	SnapNormal	cod2map/portals.c	original name unknown
+0041fd30	AssignPortalFace	cod2map/portals.c	original name unknown
+00420050	AssignPortalBrushSide_r	cod2map/portals.c	original name unknown
+00420200	AssignPortalBrushSides	cod2map/portals.c	original name unknown
+00420420	InitNodeCells_r	cod2map/portals.c	original name unknown
+00420510	FloodOutsideCells_r	cod2map/portals.c	original name unknown
+00420580	FloodCell_r	cod2map/portals.c	original name unknown
+00420730	AssignBspCells	cod2map/portals.c	original name unknown
+004207a0	IgnoreSameCellPortals_r	cod2map/portals.c	original name unknown
+00420880	AddLeafCellPortals_r	cod2map/portals.c	original name unknown
+004209a0	AddOccluderEdge	cod2map/portals.c	original name unknown
+00420b10	EmitOccluders	cod2map/portals.c	original name unknown
+00421150	LeafBoundaryPlaneOrientation	cod2map/portals.c	original name unknown
+00421200	CellPortalPlaneForLeaf	cod2map/portals.c	original name unknown
+00421280	EmitCellPortals	cod2map/portals.c	original name unknown
+004215a0	EmitCellPortalsAndOccluders	cod2map/portals.c	original name unknown
+004215d0	RemapPortalPlanes	cod2map/portals.c	original name unknown
+004216f0	RemapOccluderPlanes	cod2map/portals.c	original name unknown
+00421810	PropagateCellNum_r	cod2map/portals.c	original name unknown
+00421850	PortalizeNode	cod2map/portals.c	original name unknown
+00421900	WriteBrushFace	cod2map/portals.c	original name unknown
+00421970	WritePortalBrush	cod2map/portals.c	original name unknown
+00421ad0	WritePortalBrushes_r	cod2map/portals.c	original name unknown
+00421b60	WritePortalMap	cod2map/portals.c	original name unknown
+00421c20	PortalizeWorld	cod2map/portals.c	original name unknown
+00421c60	BaseWindingForNode	cod2map/portals.c	Quake III Arena
+00421d10	MakeNodePortal	cod2map/portals.c	Quake III Arena
+00421ea0	SplitNodePortals	cod2map/portals.c	Quake III Arena
+004222d0	MakeTreePortals_r	cod2map/portals.c	Quake III Arena
+004223a0	MakeTreePortals	cod2map/portals.c	Quake III Arena
+004223e0	PlaceOccupant	cod2map/portals.c	Quake III Arena
+00422450	FloodEntities	cod2map/portals.c	Quake III Arena
+00422590	WriteFloat	cod2map/prtfile.c	Quake III Arena
+004225f0	WriteFaceFile_r	cod2map/prtfile.c	Quake III Arena
+004227e0	NumberLeafs_r	cod2map/prtfile.c	Quake III Arena
+00422890	NumberClusters	cod2map/prtfile.c	Quake III Arena
+004228f0	WritePortalFile_r	cod2map/prtfile.c	Quake III Arena
+00422a70	WritePortalFile	cod2map/prtfile.c	Quake III Arena
+00422b80	AddShadowCluster	cod2map/shadows.cpp	original name unknown
+00422bd0	AddShadowSource	cod2map/shadows.cpp	original name unknown
+00422c20	AllocShadowAABB	cod2map/shadows.cpp	original name unknown
+00422c70	ShadowAABB_Unlink	cod2map/shadows.cpp	original name unknown
+00422d00	ShadowAABB_Insert	cod2map/shadows.cpp	original name unknown
+00422e80	GetMaterialShadowCategory	cod2map/shadows.cpp	original name unknown
+00422fb0	PlaneFromPointsReversed	cod2map/shadows.cpp	original name unknown
+00422fd0	ComputeShadowAABBBounds	cod2map/shadows.cpp	original name unknown
+00423040	ShadowPartitionCompareMaxs	cod2map/shadows.cpp	original name unknown
+004230b0	ShadowPartitionCompareMins	cod2map/shadows.cpp	original name unknown
+00423120	SplitShadowPartition	cod2map/shadows.cpp	original name unknown
+00423390	ShadowClusterCompareSize	cod2map/shadows.cpp	original name unknown
+004233b0	BuildShadowClusters	cod2map/shadows.cpp	original name unknown
+00423640	I_sel	cod2map/shadows.cpp	not recorded
+00423660	I_max	cod2map/shadows.cpp	not recorded
+00423680	ShadowTriPartitionCompare	cod2map/shadows.cpp	original name unknown
+004236c0	PartitionShadowTris_r	cod2map/shadows.cpp	original name unknown
+00423810	ShadowTriSortCompare	cod2map/shadows.cpp	original name unknown
+00423820	ComputeShadowTriBounds	cod2map/shadows.cpp	original name unknown
+004238a0	CreateShadowAabbLeaves	cod2map/shadows.cpp	original name unknown
+00423cc0	BuildShadowAabbTrees	cod2map/shadows.cpp	original name unknown
+00423e30	FindSmallestEnclosingAabb	cod2map/shadows.cpp	original name unknown
+00423ff0	FindEnclosingAabb	cod2map/shadows.cpp	original name unknown
+00424020	NestShadowAabbs	cod2map/shadows.cpp	original name unknown
+004240c0	BuildNestedShadowAabbs	cod2map/shadows.cpp	original name unknown
+004240d0	DotProduct4	cod2map/shadows.cpp	Quake III Arena
+00424100	AabbListContainsTri	cod2map/shadows.cpp	original name unknown
+00424130	EmitSharedShadowIndices	cod2map/shadows.cpp	original name unknown
+00424310	EmitSharedShadowIndices_Siblings	cod2map/shadows.cpp	original name unknown
+00424340	EmitShadowAabb	cod2map/shadows.cpp	original name unknown
+00424430	EmitShadowAabbTree_r	cod2map/shadows.cpp	original name unknown
+004244b0	EmitShadowAabbTree	cod2map/shadows.cpp	original name unknown
+004244f0	ShadowInit	cod2map/shadows.cpp	original name unknown
+00424570	FreeShadowGlob	cod2map/shadows.cpp	original name unknown
+004245b0	ShouldCastShadow	cod2map/shadows.cpp	original name unknown
+00424630	AddShadowTri	cod2map/shadows.cpp	original name unknown
+004246f0	ShadowVertHash	cod2map/shadows.cpp	original name unknown
+00424770	FindOrAddShadowVert	cod2map/shadows.cpp	original name unknown
+00424830	EmitShadowTriIndices	cod2map/shadows.cpp	original name unknown
+004248c0	ChooseSplitAxes	cod2map/shadows.cpp	original name unknown
+004249f0	PartitionShadowVerts	cod2map/shadows.cpp	original name unknown
+00424a60	SortAndRemapShadowVerts	cod2map/shadows.cpp	original name unknown
+00424fe0	BuildShadowPartitions	cod2map/shadows.cpp	original name unknown
+00425260	TestTriFacingLight	cod2map/shadows.cpp	original name unknown
+004252c0	ClassifyShadowTriSoup	cod2map/shadows.cpp	original name unknown
+00425470	CollectShadowTris	cod2map/shadows.cpp	original name unknown
+00425510	BuildShadowCluster	cod2map/shadows.cpp	original name unknown
+00425600	FindShadowCasters	cod2map/shadows.cpp	original name unknown
+00425730	ChopConcaveCasterWindings	cod2map/shadows_midpoint.cpp	original name unknown
+004257b0	ShadowMid_InitCasters	cod2map/shadows_midpoint.cpp	original name unknown
+00425850	ShadowMid_Shutdown	cod2map/shadows_midpoint.cpp	original name unknown
+004258e0	ceilf	cod2map/shadows_midpoint.cpp	library source
+00425900	fabsf	cod2map/shadows_midpoint.cpp	library source
+00425910	ceil	cod2map/shadows_midpoint.cpp	Quake III Arena
+00425930	fabs	cod2map/shadows_midpoint.cpp	library source
+00425940	SM_ClassifyWinding	cod2map/shadows_midpoint.cpp	original name unknown
+00425990	SM_WindingFromCasterTri	cod2map/shadows_midpoint.cpp	original name unknown
+004259c0	ShadowMid_ClipWindingByOccluders_r	cod2map/shadows_midpoint.cpp	original name unknown
+00425b50	SM_BoundsOverlapZ	cod2map/shadows_midpoint.cpp	original name unknown
+00425ba0	ShadowMid_CompareOccluderEntries	cod2map/shadows_midpoint.cpp	original name unknown
+00425c00	Vector2Subtract	cod2map/shadows_midpoint.cpp	RTCW, Enemy Territory
+00425c20	SM_FreeOccluderWindings	cod2map/shadows_midpoint.cpp	original name unknown
+00425c50	VectorAdd	cod2map/shadows_midpoint.cpp	Quake III Arena
+00425c80	Vec3LerpFrom	cod2map/shadows_midpoint.cpp	not recorded
+00425cc0	VectorScale	cod2map/shadows_midpoint.cpp	Quake III Arena
+00425cf0	SM_GetProjectedBounds	cod2map/shadows_midpoint.cpp	original name unknown
+00425d20	VectorMA	cod2map/shadows_midpoint.cpp	Quake III Arena
+00425d50	SM_SurfBoundsOverlap	cod2map/shadows_midpoint.cpp	original name unknown
+00425d80	ShadowMid_ComputeEdgePlane	cod2map/shadows_midpoint.cpp	original name unknown
+00425e00	ShadowMid_ComputeCornerVertex	cod2map/shadows_midpoint.cpp	original name unknown
+00425ec0	Vec3CompareEpsilon	cod2map/shadows_midpoint.cpp	later Call of Duty
+00425ee0	Vector4Clear	cod2map/shadows_midpoint.cpp	not recorded
+00425f00	Vector4Set	cod2map/shadows_midpoint.cpp	original name unknown
+00425f20	Vec4Negate	cod2map/shadows_midpoint.cpp	original name unknown
+00425f50	ShadowMid_FixTJunctions	cod2map/shadows_midpoint.cpp	original name unknown
+00426110	ShadowMid_SimplifyConcaveHoles	cod2map/shadows_midpoint.cpp	original name unknown
+00426150	ShadowMid_IsPointInsideTriangle2D	cod2map/shadows_midpoint.cpp	original name unknown
+00426250	ShadowMid_ComputeNotchArea	cod2map/shadows_midpoint.cpp	original name unknown
+004264f0	ShadowMid_FindBestNotch	cod2map/shadows_midpoint.cpp	original name unknown
+004265f0	ShadowMid_WindingFromAuxData	cod2map/shadows_midpoint.cpp	original name unknown
+00426640	SM_FragmentBoundsOverlap	cod2map/shadows_midpoint.cpp	original name unknown
+00426670	ShadowMid_PlugNotchesInWinding	cod2map/shadows_midpoint.cpp	original name unknown
+00426880	ShadowMid_WindingBehindPlane	cod2map/shadows_midpoint.cpp	original name unknown
+00426960	ShadowMid_IsConvex	cod2map/shadows_midpoint.cpp	original name unknown
+00426b60	ShadowMid_EmitTriCallback	cod2map/shadows_midpoint.cpp	original name unknown
+00426cc0	ShadowMid_TriangulateConcaveCasters	cod2map/shadows_midpoint.cpp	original name unknown
+00426d30	ShadowMid_ComputeNodeBounds	cod2map/shadows_midpoint.cpp	original name unknown
+00426dd0	ShadowMid_SortShadowTris	cod2map/shadows_midpoint.cpp	original name unknown
+00426fb0	ShadowMid_SnapAndMergeVerts	cod2map/shadows_midpoint.cpp	original name unknown
+00427250	ShadowMid_AlwaysAccept	cod2map/shadows_midpoint.cpp	original name unknown
+00427260	ShadowMid_ReturnThird	cod2map/shadows_midpoint.cpp	original name unknown
+00427270	ShadowMid_NullCallback	cod2map/shadows_midpoint.cpp	original name unknown
+00427280	ShadowMid_TryMergeConcavePair	cod2map/shadows_midpoint.cpp	original name unknown
+00427480	ShadowMid_TryMergeNotchPair	cod2map/shadows_midpoint.cpp	original name unknown
+00427680	SM_BuildLightAxis	cod2map/shadows_midpoint.cpp	original name unknown
+004276c0	SM_BuildProjectionMatrix	cod2map/shadows_midpoint.cpp	original name unknown
+00427840	ShadowMid_SetLight	cod2map/shadows_midpoint.cpp	original name unknown
+00427a10	SM_ProjectPoint	cod2map/shadows_midpoint.cpp	original name unknown
+00427b70	SM_ProjectTriRecord	cod2map/shadows_midpoint.cpp	original name unknown
+00427bf0	SM_AddCasterTriangle	cod2map/shadows_midpoint.cpp	original name unknown
+00427d70	SM_CreateFragment	cod2map/shadows_midpoint.cpp	original name unknown
+00427f20	SM_LightDirForPoint	cod2map/shadows_midpoint.cpp	original name unknown
+00427f70	SM_ComputeSidePlane	cod2map/shadows_midpoint.cpp	original name unknown
+00428040	SM_RayPlaneIntersect	cod2map/shadows_midpoint.cpp	original name unknown
+004280d0	SM_AllocProjectedPoints	cod2map/shadows_midpoint.cpp	original name unknown
+00428150	SM_ProjectWindingThroughOccluders	cod2map/shadows_midpoint.cpp	original name unknown
+00428550	SM_ProjectWindingThroughOccluders_r	cod2map/shadows_midpoint.cpp	original name unknown
+00428570	SM_ProjectCasterTri	cod2map/shadows_midpoint.cpp	original name unknown
+004285b0	SM_InitOccluder	cod2map/shadows_midpoint.cpp	original name unknown
+004288d0	SM_FindOccluders_r	cod2map/shadows_midpoint.cpp	original name unknown
+00428ad0	SM_FindOccluders	cod2map/shadows_midpoint.cpp	original name unknown
+00428b00	SM_FindOccludersFlipped	cod2map/shadows_midpoint.cpp	original name unknown
+00428b90	ShadowMid_FindMinimalCastingTris	cod2map/shadows_midpoint.cpp	original name unknown
+00428d00	SM_CanMergeSurfaces	cod2map/shadows_midpoint.cpp	original name unknown
+00428df0	SM_InterpolateVert	cod2map/shadows_midpoint.cpp	original name unknown
+00428f30	SM_FlattenSurfToWinding	cod2map/shadows_midpoint.cpp	original name unknown
+00429020	SM_RestoreSurfFromWinding	cod2map/shadows_midpoint.cpp	original name unknown
+004290f0	SM_FlattenFragments	cod2map/shadows_midpoint.cpp	original name unknown
+00429110	SM_RestoreFragments	cod2map/shadows_midpoint.cpp	original name unknown
+00429130	MergeShadowCasterGroup	cod2map/shadows_midpoint.cpp	original name unknown
+00429170	SM_BuildFlangeWinding	cod2map/shadows_midpoint.cpp	original name unknown
+00429520	SM_MergeSurfacesCallback	cod2map/shadows_midpoint.cpp	original name unknown
+00429560	SM_PlugNotchesCallback	cod2map/shadows_midpoint.cpp	original name unknown
+004295c0	MergeShadowCasters	cod2map/shadows_midpoint.cpp	original name unknown
+00429620	PlugShadowCasterNotches	cod2map/shadows_midpoint.cpp	original name unknown
+004296f0	BuildMidpointShadowCasters	cod2map/shadows_midpoint.cpp	original name unknown
+00429770	AllocDrawSurf	cod2map/surface.c	Quake III Arena
+004297b0	OpenDebugFile	cod2map/surface.c	original name unknown
+00429810	CloseDebugFile	cod2map/surface.c	original name unknown
+00429830	WriteDebugSurfaceToFile	cod2map/surface.c	original name unknown
+004298f0	ClipSideIntoTree_r	cod2map/surface.c	Quake III Arena
+004299d0	DrawSurfaceForSide	cod2map/surface.c	Quake III Arena
+00429c40	WriteDebugWindingToFile	cod2map/surface.c	original name unknown
+00429d10	SubdivideDrawSurf	cod2map/surface.c	Quake III Arena
+00429ec0	WindingFromDrawSurf	cod2map/surface.c	Quake III Arena
+00429f20	SubdivideDrawSurfs	cod2map/surface.c	Quake III Arena
+00429fc0	ClipSidesIntoTree	cod2map/surface.c	Quake III Arena
+0042a0e0	Com_SurfaceTypeFromName	universal/surfaceflags.cpp	Mac debug symbols
+0042a140	Com_SurfaceTypeToName	universal/surfaceflags.cpp	Mac debug symbols
+0042a1c0	MulAdd	universal/tangentspace.cpp	not recorded
+0042a1d0	TangentSpaceCalcTBForTriangle	universal/tangentspace.cpp	not recorded
+0042a310	TangentSpaceCalcTBForTriangleFromSources	universal/tangentspace.cpp	not recorded
+0042a370	acosf	universal/tangentspace.cpp	library source
+0042a380	acos	universal/tangentspace.cpp	Quake III Arena
+0042a390	VectorClear	universal/tangentspace.cpp	Quake III Arena
+0042a3b0	TangentSpaceAccumulate	universal/tangentspace.cpp	not recorded
+0042a3e0	TangentSpaceAngleBetweenVectors	universal/tangentspace.cpp	not recorded
+0042a440	TangentSpaceCalcTriangleAngles	universal/tangentspace.cpp	not recorded
+0042a510	TangentSpaceGenerate	universal/tangentspace.cpp	not recorded
+0042aaa0	GetPlatformById	common/targetplatform.cpp	not recorded
+0042ab60	SetTargetPlatformByName	common/targetplatform.cpp	not recorded
+0042ac30	FindPlatformById	common/targetplatform.cpp	original name unknown
+0042ac60	PrintTargetPlatforms	common/targetplatform.cpp	original name unknown
+0042ac90	ValidatePlatformSet	common/targetplatform.cpp	not recorded
+0042ace0	atan2f	common/texturevecs.cpp	library source
+0042acf0	sqrtf	common/texturevecs.cpp	library source
+0042ad00	atan2	common/texturevecs.cpp	Quake III Arena
+0042ad10	sqrt	common/texturevecs.cpp	Quake III Arena
+0042ad20	I_sqrt	common/texturevecs.cpp	not recorded
+0042ad30	Vector2Copy	common/texturevecs.cpp	RTCW, Enemy Territory
+0042ad50	Vec3LengthSq	common/texturevecs.cpp	Mac debug symbols
+0042ad80	Vec3Length	common/texturevecs.cpp	later Call of Duty
+0042adb0	TexturePlanesFromBasis	common/texturevecs.cpp	original name unknown
+0042aef0	TextureVecsForNormal	common/texturevecs.cpp	not recorded
+0042b0d0	ExtractTextureVecs	common/texturevecs.cpp	original name unknown
+0042b640	BuildTextureVecs	common/texturevecs.cpp	not recorded
+0042ba20	ThreadSetDefault	cod2map/threads.c	Quake III Arena
+0042ba70	ThreadLock	cod2map/threads.c	Quake III Arena
+0042bab0	ThreadUnlock	cod2map/threads.c	Quake III Arena
+0042baf0	RunThreadsOn	cod2map/threads.c	Quake III Arena
+0042bc00	GetThreadWork	cod2map/threads.c	Quake III Arena
+0042bd00	ThreadWorkerFunction	cod2map/threads.c	Quake III Arena
+0042bd40	RunThreadsOnIndividual	cod2map/threads.c	Quake III Arena
+0042bd70	FreeTreePortals_r	cod2map/tree.c	Quake III Arena
+0042bde0	FreeTree_r	cod2map/tree.c	Quake III Arena
+0042be40	FreeTree	cod2map/tree.c	Quake III Arena
+0042be70	PrintTree_r	cod2map/tree.c	Quake III Arena
+0042bf30	NodeForPoint	cod2map/tree.c	Quake III Arena
+0042bf80	GetTrisCellCount	cod2map/tris.cpp	original name unknown
+0042bfa0	GetTrisTransientMode	cod2map/tris.cpp	text in the program
+0042bfb0	SetTrisTransientMode	cod2map/tris.cpp	original name unknown
+0042c060	FreeVerts	cod2map/tris.cpp	original name unknown
+0042c0d0	CopyVerts	cod2map/tris.cpp	original name unknown
+0042c200	NullLerpAuxDataCallback	cod2map/tris.cpp	text in the program
+0042c250	I_fabs	cod2map/tris.cpp	later Call of Duty
+0042c260	GetTrisCount	cod2map/tris.cpp	original name unknown
+0042c270	ForEachSurf	cod2map/tris.cpp	original name unknown
+0042c2f0	UnlinkAndFreeSurf	cod2map/tris.cpp	original name unknown
+0042c380	FreeTriSurf	cod2map/tris.cpp	original name unknown
+0042c420	ClampFloat	cod2map/tris.cpp	later Call of Duty
+0042c4a0	I_ffloor	cod2map/tris.cpp	original name unknown
+0042c4c0	Vec2Multiply	cod2map/tris.cpp	original name unknown
+0042c4e0	Vec3IsNormalized	cod2map/tris.cpp	later Call of Duty
+0042c530	FreeAllTriSurfs	cod2map/tris.cpp	original name unknown
+0042c570	TriSurfPlanesMatch	cod2map/tris.cpp	original name unknown
+0042c5c0	TriSurfPlanesMatchScaled	cod2map/tris.cpp	original name unknown
+0042c640	PlanesMatch	cod2map/tris.cpp	original name unknown
+0042c690	CoalesceChainLength	cod2map/tris.cpp	original name unknown
+0042c6a0	CoalesceChainGroupable	cod2map/tris.cpp	original name unknown
+0042c780	TriSurfPropsGroupable	cod2map/tris.cpp	original name unknown
+0042c9e0	TriSurfGroupableCallback	cod2map/tris.cpp	original name unknown
+0042ca00	Byte4Copy	cod2map/tris.cpp	original name unknown
+0042ca10	EmitTriSurface	cod2map/tris.cpp	original name unknown
+0042cd00	CopyTriSurfProps	cod2map/tris.cpp	original name unknown
+0042cde0	EmitTriSurfaceForDrawSurf	cod2map/tris.cpp	original name unknown
+0042ce50	EmitShadowcasterTriSurface	cod2map/tris.cpp	original name unknown
+0042ceb0	EmitTriSurface_r	cod2map/tris.cpp	original name unknown
+0042d0b0	LUDecompose	cod2map/tris.cpp	original name unknown
+0042d440	AuxDataElem	cod2map/tris.cpp	original name unknown
+0042d450	AuxDataElem	cod2map/tris.cpp	original name unknown
+0042d460	LUSolve	cod2map/tris.cpp	original name unknown
+0042d620	LinearMapping_Refine	cod2map/tris.cpp	later Call of Duty
+0042d690	SolveTextureVector	cod2map/tris.cpp	original name unknown
+0042d710	DeriveTextureVectors	cod2map/tris.cpp	text in the program
+0042da50	PickBestTriangle	cod2map/tris.cpp	original name unknown
+0042dcc0	SurfacesCoplanar	cod2map/tris.cpp	original name unknown
+0042dd90	TexVecsMatch	cod2map/tris.cpp	original name unknown
+0042de10	TexVecsMatchOnWindings	cod2map/tris.cpp	original name unknown
+0042de40	TrisResetMergeLists	cod2map/tris.cpp	original name unknown
+0042de90	TrisCheckLightmapCellMatch	cod2map/tris.cpp	original name unknown
+0042df50	TrisCanCoalesceWindings	cod2map/tris.cpp	original name unknown
+0042dff0	TrisComputeWindingBounds	cod2map/tris.cpp	original name unknown
+0042e0f0	TrisSetupTJunctionKDTree	cod2map/tris.cpp	original name unknown
+0042e1c0	TrisGenerateVerticesFromWinding	cod2map/tris.cpp	original name unknown
+0042e350	TrisGenerateAllVertices	cod2map/tris.cpp	original name unknown
+0042e400	MergeMapEntries	cod2map/tris.cpp	original name unknown
+0042e430	CountCoalesceProps	cod2map/tris.cpp	original name unknown
+0042e450	Tris_BuildVertexMergeMap	cod2map/tris.cpp	original name unknown
+0042e470	TrisSnapNearbyVertices	cod2map/tris.cpp	original name unknown
+0042e730	TrisSnapWindingToVertices	cod2map/tris.cpp	original name unknown
+0042eba0	TrisTimerCheck	cod2map/tris.cpp	original name unknown
+0042ec00	TrisTimerStart	cod2map/tris.cpp	original name unknown
+0042ec30	Tris_GridTreeInit	cod2map/tris.cpp	original name unknown
+0042ec40	Tris_GridTreeShutdown	cod2map/tris.cpp	original name unknown
+0042ec50	SmoothVertexNormalsForGroup	cod2map/tris.cpp	original name unknown
+0042ef80	CompareVertsByIndexMap	cod2map/tris.cpp	original name unknown
+0042efa0	SmoothVertexNormals	cod2map/tris.cpp	original name unknown
+0042f150	CompareTrisByMaterialAndVertexIndices	cod2map/tris.cpp	original name unknown
+0042f180	CompareTrisByGroupId	cod2map/tris.cpp	original name unknown
+0042f1a0	SortTriVertIndices	cod2map/tris.cpp	original name unknown
+0042f2d0	SortedTrisShareEdge	cod2map/tris.cpp	original name unknown
+0042f340	CompareSortedTriIndices	cod2map/tris.cpp	original name unknown
+0042f360	GroupAdjacentTris	cod2map/tris.cpp	original name unknown
+0042f5d0	MergeTriGroups	cod2map/tris.cpp	original name unknown
+0042fa00	GroupTriSurfsIntoSubgroups	cod2map/tris.cpp	original name unknown
+0042fd10	GroupAndMergeTriSubgroups	cod2map/tris.cpp	original name unknown
+0042fd30	MarkCullGroupCells_r	cod2map/tris.cpp	original name unknown
+0042fe80	CopyVertexToDrawVert	cod2map/tris.cpp	original name unknown
+0042fed0	CanMergeVerts	cod2map/tris.cpp	original name unknown
+00430010	EmitDrawVert	cod2map/tris.cpp	original name unknown
+004300c0	MatchVertWithUVOffset	cod2map/tris.cpp	original name unknown
+004301f0	CheckTriangleUVCompatibility	cod2map/tris.cpp	original name unknown
+00430300	FindTriangleNeighbors	cod2map/tris.cpp	original name unknown
+004304b0	AdjustTriangleUVs_r	cod2map/tris.cpp	original name unknown
+00430630	StitchTriangleUVs	cod2map/tris.cpp	original name unknown
+004306d0	CenterTextureCoordinates	cod2map/tris.cpp	original name unknown
+004309f0	MergeDuplicateVerts	cod2map/tris.cpp	text in the program
+00430b70	Tris_FinishGroupVerts	cod2map/tris.cpp	original name unknown
+00430bc0	TriEdgesShareVerts	cod2map/tris.cpp	original name unknown
+00430cf0	Tris_RenumberTriGroup	cod2map/tris.cpp	original name unknown
+00430d10	CountTriGroups	cod2map/tris.cpp	original name unknown
+00430e30	GroupTriangles	cod2map/tris.cpp	original name unknown
+00431130	ClassifyTriVertsByAxis	cod2map/tris.cpp	original name unknown
+00431310	Tris_MapSplitVert	cod2map/tris.cpp	original name unknown
+00431370	SplitTrisByClassification	cod2map/tris.cpp	original name unknown
+00431620	SplitSoupOnAxis	cod2map/tris.cpp	original name unknown
+00431990	EmitTriSoupRecord	cod2map/tris.cpp	original name unknown
+00431c60	PartitionTriSoupRecursive	cod2map/tris.cpp	original name unknown
+00431df0	EmitTriangleSoup	cod2map/tris.cpp	original name unknown
+004321a0	BuildTriSoupAABBTree	cod2map/tris.cpp	original name unknown
+004323e0	Tris_AddNoDrawShadowTris	cod2map/tris.cpp	original name unknown
+00432440	Tris_EmitTriangles	cod2map/tris.cpp	original name unknown
+004327e0	Tris_BuildMaterialRemapTable	cod2map/tris.cpp	original name unknown
+00432840	Tris_CopyVertexToDrawVerts	cod2map/tris.cpp	original name unknown
+00432b40	Tris_ReorderAddSurfaceVerts	cod2map/tris.cpp	original name unknown
+00432c90	Tris_ReorderAndOptimizeVerts	cod2map/tris.cpp	original name unknown
+00433220	Tris_ReorderSortCompare	cod2map/tris.cpp	original name unknown
+00433240	Tris_ReorderTriSurfaces	cod2map/tris.cpp	original name unknown
+004333c0	Tris_FindNextEntity	cod2map/tris.cpp	original name unknown
+00433450	Tris_ReorderDrawVerts	cod2map/tris.cpp	original name unknown
+00433720	TryMergeWindingPair	cod2map/tris.cpp	original name unknown
+00433910	ValidateTriSurfLmapCoords	cod2map/tris.cpp	original name unknown
+00433a90	AuxDataOverlaps	cod2map/tris.cpp	text in the program
+00433ad0	AllocTriSurf	cod2map/tris.cpp	original name unknown
+00433b20	CopyTriSurf	cod2map/tris.cpp	original name unknown
+00433c40	PrependTriSurf	cod2map/tris.cpp	original name unknown
+00433cf0	InsertTriSurfAfter	cod2map/tris.cpp	original name unknown
+00433da0	EmitPatchSurface	cod2map/tris.cpp	original name unknown
+00433f90	EmitTriangleRecord	cod2map/tris.cpp	original name unknown
+004347a0	TriangulateSurf	cod2map/tris.cpp	original name unknown
+00434960	EmitTriSurfForProps	cod2map/tris.cpp	original name unknown
+00434c00	Tris_EmitWindingAsDrawSurf	cod2map/tris.cpp	original name unknown
+00434cb0	AuxDataCopy	cod2map/tris.cpp	original name unknown
+00434d40	Tris_FindPatchWindings	cod2map/tris.cpp	original name unknown
+00435290	Tris_FindIndexedMeshWindings	cod2map/tris.cpp	original name unknown
+00435430	Tris_FindBrushWindings	cod2map/tris.cpp	original name unknown
+00435690	Tris_FindWindings	cod2map/tris.cpp	original name unknown
+00435790	Tris_TriangulateWindings	cod2map/tris.cpp	original name unknown
+00435840	Tris_SortWindingsComparatorPass	cod2map/tris.cpp	original name unknown
+00435880	ClipTriWinding	cod2map/tris.cpp	original name unknown
+00436090	Tris_FixTJunctions	cod2map/tris.cpp	original name unknown
+00436120	TriangulateEntity	cod2map/tris.cpp	original name unknown
+00436370	EmitDrawSurfaces	cod2map/tris.cpp	original name unknown
+00436460	CoalesceSurfSide	cod2map/tris_coalesce.cpp	original name unknown
+00436490	CoalesceTreeSearch	cod2map/tris_coalesce.cpp	original name unknown
+00436520	CoalesceLeafRemove	cod2map/tris_coalesce.cpp	original name unknown
+00436560	CoalesceLeafInsert	cod2map/tris_coalesce.cpp	original name unknown
+00436590	CollectCoalesceLeaves	cod2map/tris_coalesce.cpp	original name unknown
+004366b0	CoalesceChainMatchesArray	cod2map/tris_coalesce.cpp	original name unknown
+004367b0	BuildCoalesceChain	cod2map/tris_coalesce.cpp	original name unknown
+004367f0	CoalescePropsHash	cod2map/tris_coalesce.cpp	original name unknown
+00436820	InitBspLeafNode	cod2map/tris_coalesce.cpp	original name unknown
+00436880	FreeCoalesceTree	cod2map/tris_coalesce.cpp	original name unknown
+00436920	CoalesceFreeTree	cod2map/tris_coalesce.cpp	original name unknown
+00436940	InsertCoalescedSurf	cod2map/tris_coalesce.cpp	original name unknown
+00436990	ValidateVisGroupList	cod2map/tris_coalesce.cpp	original name unknown
+00436a80	FindOrCreateCoalescedSurfProps	cod2map/tris_coalesce.cpp	original name unknown
+00436d10	BuildBspSplitNode	cod2map/tris_coalesce.cpp	original name unknown
+00436e70	BuildCoalesceBspNode	cod2map/tris_coalesce.cpp	original name unknown
+00436f30	BuildCoalesceBspTree	cod2map/tris_coalesce.cpp	original name unknown
+00436fe0	SurfsAreMergeable	cod2map/tris_coalesce.cpp	original name unknown
+00437140	ClipSurfToWinding	cod2map/tris_coalesce.cpp	original name unknown
+00437380	MergeCoplanarSurfs	cod2map/tris_coalesce.cpp	original name unknown
+00437730	FindAndMergeSurfInLeaf	cod2map/tris_coalesce.cpp	original name unknown
+004377a0	CoalesceVisGroup	cod2map/tris_coalesce.cpp	original name unknown
+00437820	GridTree_ChildIndex	cod2map/tris_gridtree.cpp	original name unknown
+00437880	GridTree_ClassifyNode	cod2map/tris_gridtree.cpp	original name unknown
+00437910	GridTree_FindNode	cod2map/tris_gridtree.cpp	original name unknown
+00437a70	GridTree_Insert	cod2map/tris_gridtree.cpp	original name unknown
+00437af0	GridTree_Remove	cod2map/tris_gridtree.cpp	original name unknown
+00437ba0	GridTree_ForEach_r	cod2map/tris_gridtree.cpp	original name unknown
+00437c60	GridTree_ForEach	cod2map/tris_gridtree.cpp	original name unknown
+00437c80	GridTree_CountIntersecting_r	cod2map/tris_gridtree.cpp	original name unknown
+00437d60	GridTree_CountIntersecting	cod2map/tris_gridtree.cpp	original name unknown
+00437d80	GridTree_Init	cod2map/tris_gridtree.cpp	original name unknown
+00437df0	GridTree_Shutdown	cod2map/tris_gridtree.cpp	original name unknown
+00437e50	SetGridDivisionPoints_r	cod2map/tris_gridtree.cpp	original name unknown
+00437ef0	SetGridDivisionPoints	cod2map/tris_gridtree.cpp	original name unknown
+00437f50	I_min	cod2map/tris_mergeconcave.cpp	not recorded
+00437f70	AllocIntWinding	cod2map/tris_mergeconcave.cpp	original name unknown
+00438090	FreeIntWinding	cod2map/tris_mergeconcave.cpp	original name unknown
+004380f0	CopyIntWinding	cod2map/tris_mergeconcave.cpp	original name unknown
+004381e0	IntWindingToWinding	cod2map/tris_mergeconcave.cpp	original name unknown
+004382a0	Vec3CompareCustomEpsilon	cod2map/tris_mergeconcave.cpp	not recorded
+004382c0	GetOrAddMergeVertex	cod2map/tris_mergeconcave.cpp	original name unknown
+00438320	FreeMergeVertMap	cod2map/tris_mergeconcave.cpp	original name unknown
+00438390	AddWindingWithoutOverlap_r	cod2map/tris_mergeconcave.cpp	text in the program
+004386c0	CompareSurfaces	cod2map/tris_mergeconcave.cpp	original name unknown
+00438750	RemoveOverlappingWindings	cod2map/tris_mergeconcave.cpp	original name unknown
+004387e0	FindSharedEdge	cod2map/tris_mergeconcave.cpp	original name unknown
+00438930	AuxDataMove	cod2map/tris_mergeconcave.cpp	original name unknown
+00438970	Merge_ClearSurfs	cod2map/tris_mergeconcave.cpp	original name unknown
+00438980	Merge_HasSurfs	cod2map/tris_mergeconcave.cpp	original name unknown
+00438990	MergeConcave_PushSurf	cod2map/tris_mergeconcave.cpp	original name unknown
+00438a20	MergeConcave_AddSurf	cod2map/tris_mergeconcave.cpp	original name unknown
+00438ab0	Merge_SurfCount	cod2map/tris_mergeconcave.cpp	original name unknown
+00438ac0	MergeConcave_TruncateTo	cod2map/tris_mergeconcave.cpp	original name unknown
+00438b70	MergeCheckGroupCallback	cod2map/tris_mergeconcave.cpp	original name unknown
+00438c00	MergeConcave_FindMergeGroup	cod2map/tris_mergeconcave.cpp	original name unknown
+00438d40	MergeMarkGroupCallback	cod2map/tris_mergeconcave.cpp	original name unknown
+00438df0	MergeConcave_PropagateGroup	cod2map/tris_mergeconcave.cpp	original name unknown
+00438f10	MergeConcave_BuildGridTree	cod2map/tris_mergeconcave.cpp	original name unknown
+00438fb0	MergeSurfaces_Init	cod2map/tris_mergeconcave.cpp	original name unknown
+00439090	MergeSurfaces_Shutdown	cod2map/tris_mergeconcave.cpp	original name unknown
+00439100	WindingEdgesIntersect	cod2map/tris_mergeconcave.cpp	original name unknown
+00439300	WindingHasCrossingEdge	cod2map/tris_mergeconcave.cpp	original name unknown
+00439370	AnyWindingHasCrossingEdge	cod2map/tris_mergeconcave.cpp	original name unknown
+004393b0	FindWindingDiagonal	cod2map/tris_mergeconcave.cpp	original name unknown
+00439570	WindingCopyArc	cod2map/tris_mergeconcave.cpp	original name unknown
+004396a0	AllocWindingForArc	cod2map/tris_mergeconcave.cpp	original name unknown
+00439710	IsEdgeConcave	cod2map/tris_mergeconcave.cpp	original name unknown
+00439940	MergeWindingsAtBridge	cod2map/tris_mergeconcave.cpp	original name unknown
+00439d50	FindBestBridgeEdge	cod2map/tris_mergeconcave.cpp	original name unknown
+0043a0f0	InsertHole	cod2map/tris_mergeconcave.cpp	original name unknown
+0043a540	FindHoles	cod2map/tris_mergeconcave.cpp	original name unknown
+0043a940	WindingInsideBSP	cod2map/tris_mergeconcave.cpp	original name unknown
+0043aa60	IsValidHole	cod2map/tris_mergeconcave.cpp	original name unknown
+0043aaf0	CollectHoles	cod2map/tris_mergeconcave.cpp	original name unknown
+0043ac50	MergeHoles	cod2map/tris_mergeconcave.cpp	original name unknown
+0043aef0	RemoveDuplicateIndices	cod2map/tris_mergeconcave.cpp	original name unknown
+0043b0a0	BuildIndexList	cod2map/tris_mergeconcave.cpp	original name unknown
+0043b230	InitVertMap	cod2map/tris_mergeconcave.cpp	original name unknown
+0043b390	CanRemoveVert	cod2map/tris_mergeconcave.cpp	original name unknown
+0043b410	CollapseCollinearVerts	cod2map/tris_mergeconcave.cpp	original name unknown
+0043b5b0	ValidateHoles	cod2map/tris_mergeconcave.cpp	original name unknown
+0043b6d0	RemoveSharedBoundaryPoints	cod2map/tris_mergeconcave.cpp	original name unknown
+0043b8d0	SpliceWindingsAtSharedEdge	cod2map/tris_mergeconcave.cpp	original name unknown
+0043bac0	MergeGroupSurfaces	cod2map/tris_mergeconcave.cpp	original name unknown
+0043bcc0	MergeReturnSurfaces	cod2map/tris_mergeconcave.cpp	original name unknown
+0043bd50	MergeVisGroupList	cod2map/tris_mergeconcave.cpp	original name unknown
+0043bf30	PlugNotchesInList	cod2map/tris_mergeconcave.cpp	original name unknown
+0043c000	HashVertCell	cod2map/tris_mergeverts.cpp	original name unknown
+0043c020	VertAtIndex	cod2map/tris_mergeverts.cpp	original name unknown
+0043c030	NextVert	cod2map/tris_mergeverts.cpp	original name unknown
+0043c040	FreeSurface	cod2map/tris_mergeverts.cpp	original name unknown
+0043c050	FindLoopLength	cod2map/tris_mergeverts.cpp	original name unknown
+0043c0e0	TriMerge_Unused	cod2map/tris_mergeverts.cpp	not recorded
+0043c0f0	FindLoops	cod2map/tris_mergeverts.cpp	original name unknown
+0043c330	LoopMatches	cod2map/tris_mergeverts.cpp	original name unknown
+0043c3a0	HashVert	cod2map/tris_mergeverts.cpp	original name unknown
+0043c410	BuildMergeMap	cod2map/tris_mergeverts.cpp	original name unknown
+0043c8f0	ApplyMergeMap	cod2map/tris_mergeverts.cpp	original name unknown
+0043cc50	RemoveLoops	cod2map/tris_mergeverts.cpp	original name unknown
+0043cd40	RemoveDuplicateLoops	cod2map/tris_mergeverts.cpp	original name unknown
+0043cdd0	SnapAndMergeWinding	cod2map/tris_mergeverts.cpp	original name unknown
+0043ce90	TessSplitPointCompare	cod2map/tris_tesselate.cpp	original name unknown
+0043ced0	SignedDistanceAlongSide	cod2map/tris_tesselate.cpp	text in the program
+0043cf00	SignedDistanceFromSide	cod2map/tris_tesselate.cpp	original name unknown
+0043cf30	PointOutsideSide	cod2map/tris_tesselate.cpp	original name unknown
+0043cf70	PointBehindSide	cod2map/tris_tesselate.cpp	original name unknown
+0043cfa0	SetupTriSide	cod2map/tris_tesselate.cpp	original name unknown
+0043d0e0	PointOutsideTriangle	cod2map/tris_tesselate.cpp	original name unknown
+0043d150	TrisCheckBothEdges	cod2map/tris_tesselate.cpp	original name unknown
+0043d190	TrisVerticesCoincident2D	cod2map/tris_tesselate.cpp	original name unknown
+0043d220	TrisLargestAngleCosine	cod2map/tris_tesselate.cpp	original name unknown
+0043d2c0	TrisSetupTrianglePlanes	cod2map/tris_tesselate.cpp	original name unknown
+0043d3e0	TesselateCheckEarValidity	cod2map/tris_tesselate.cpp	original name unknown
+0043d710	TrisLoadWindingBin	cod2map/tris_tesselate.cpp	original name unknown
+0043d7e0	TesselateNoopCallback	cod2map/tris_tesselate.cpp	original name unknown
+0043d7f0	Vec3Avg	cod2map/tris_tesselate.cpp	later Call of Duty
+0043d830	TesselateInsertVertices	cod2map/tris_tesselate.cpp	original name unknown
+0043dc40	TesselateFindSplitCandidates	cod2map/tris_tesselate.cpp	original name unknown
+0043de70	TesselateRemoveDegenerateEdges	cod2map/tris_tesselate.cpp	original name unknown
+0043e0a0	TesselateEdgesIntersect	cod2map/tris_tesselate.cpp	original name unknown
+0043e2d0	TesselateFixIntersections	cod2map/tris_tesselate.cpp	original name unknown
+0043e570	TesselateRemoveVertex	cod2map/tris_tesselate.cpp	original name unknown
+0043e650	TesselateClipEar	cod2map/tris_tesselate.cpp	original name unknown
+0043e9a0	TesselateWinding	cod2map/tris_tesselate.cpp	original name unknown
+0043eb30	TrisTestWindingBin	cod2map/tris_tesselate.cpp	original name unknown
+0043eb70	TJunc_ClearHashes	cod2map/tris_tjunc.cpp	original name unknown
+0043eba0	TjuncReset	cod2map/tris_tjunc.cpp	original name unknown
+0043ebe0	TJuncResetPoints	cod2map/tris_tjunc.cpp	original name unknown
+0043ec10	TjuncClampNode	cod2map/tris_tjunc.cpp	original name unknown
+0043ee40	TJunc_AddSurfListToGrid	cod2map/tris_tjunc.cpp	original name unknown
+0043ee70	TJunc_ProcessBrushList	cod2map/tris_tjunc.cpp	original name unknown
+0043eea0	TJunc_SetBounds	cod2map/tris_tjunc.cpp	original name unknown
+0043eee0	TJunc_SetSnapTolerance	cod2map/tris_tjunc.cpp	original name unknown
+0043ef10	TJunc_SetCreateNonAxial	cod2map/tris_tjunc.cpp	original name unknown
+0043ef20	TJunc_Init	cod2map/tris_tjunc.cpp	original name unknown
+0043efb0	TJunc_MergePoint	cod2map/tris_tjunc.cpp	original name unknown
+0043f060	TJunc_InsertPoint	cod2map/tris_tjunc.cpp	original name unknown
+0043f170	TJunc_ClassifyAndInsertEdge	cod2map/tris_tjunc.cpp	original name unknown
+0043f220	TJunc_HashLookup	cod2map/tris_tjunc.cpp	original name unknown
+0043f2f0	TJunc_DirectionToHashKey	cod2map/tris_tjunc.cpp	original name unknown
+0043f370	TJunc_AddEdgeLine	cod2map/tris_tjunc.cpp	original name unknown
+0043f4c0	TJunc_DistToEdgeLine	cod2map/tris_tjunc.cpp	original name unknown
+0043f5d0	TJunc_FindBestInBucket	cod2map/tris_tjunc.cpp	original name unknown
+0043f620	TJunc_FindEdgeLineByHash	cod2map/tris_tjunc.cpp	original name unknown
+0043f6e0	TJunc_FindEdgeLineBrute	cod2map/tris_tjunc.cpp	original name unknown
+0043f740	TJunc_FindMatchingEdgeLine	cod2map/tris_tjunc.cpp	original name unknown
+0043f790	TJunc_FindEdgeLineByIndex	cod2map/tris_tjunc.cpp	original name unknown
+0043f7e0	TJunc_FindEdge	cod2map/tris_tjunc.cpp	original name unknown
+0043f8b0	TJunc_ClassifyEdgeAxis	cod2map/tris_tjunc.cpp	original name unknown
+0043f970	TJunc_AddEdge	cod2map/tris_tjunc.cpp	original name unknown
+0043f9e0	TJunc_ProcessWinding	cod2map/tris_tjunc.cpp	original name unknown
+0043fb90	TJunc_ProcessSurface	cod2map/tris_tjunc.cpp	original name unknown
+0043fc30	TJunc_ProcessSurfaceList	cod2map/tris_tjunc.cpp	original name unknown
+0043fc50	FixSurfaceJunctions	cod2map/tris_tjunc.cpp	Quake III Arena
+0043fff0	TJunc_ForEachPointOnEdge	cod2map/tris_tjunc.cpp	original name unknown
+00440120	TjuncFixSurfaceEdges	cod2map/tris_tjunc.cpp	original name unknown
+00440180	TjuncFixFaces	cod2map/tris_tjunc.cpp	original name unknown
+004402f0	RemoveDegenerateEdges	cod2map/tris_tjunc.cpp	original name unknown
+00440510	RemoveDegenerateEdgesForFace	cod2map/tris_tjunc.cpp	original name unknown
+00440550	TjuncProcessFace	cod2map/tris_tjunc.cpp	original name unknown
+00440570	TjuncOctreeProcess	cod2map/tris_tjunc.cpp	original name unknown
+004406f0	TjuncFixAll	cod2map/tris_tjunc.cpp	original name unknown
+00440710	NewWinding	cod2map/vis.c	Quake III Arena
+00440760	prl	cod2map/vis.c	Quake III Arena
+004407f0	PComp	cod2map/vis.c	Quake III Arena
+00440820	SortPortals	cod2map/vis.c	Quake III Arena
+00440870	LeafVectorFromPortalVector	cod2map/vis.c	Quake III Arena
+00440970	ClusterMerge	cod2map/vis.c	Quake III Arena
+00440b60	CalcPortalVis	cod2map/vis.c	Quake III Arena
+00440b80	CalcPassagePortalVis	cod2map/vis.c	Quake III Arena
+00440bc0	CalcFastVis	cod2map/vis.c	Quake III Arena
+00440c00	CalcVis	cod2map/vis.c	Quake III Arena
+00440cd0	UpdatePortals	cod2map/vis.c	Quake III Arena
+00440d50	CountActivePortals	cod2map/vis.c	Quake III Arena
+00440d90	WritePortals	cod2map/vis.c	Quake III Arena
+00440f00	CalcPHS	cod2map/vis.c	Quake III Arena
+004410b0	PlaneFromWinding	cod2map/vis.c	Quake III Arena
+00441130	SetPortalSphere	cod2map/vis.c	Quake III Arena
+00441290	Winding_PlanesConcave	cod2map/vis.c	Quake III Arena
+00441350	TryMergeLeaves	cod2map/vis.c	Quake III Arena
+00441570	MergeLeaves	cod2map/vis.c	Quake III Arena
+00441630	TryMergeWinding	cod2map/vis.c	Quake III Arena
+004419d0	MergeLeafPortals	cod2map/vis.c	Quake III Arena
+00441b10	LoadPortals	cod2map/vis.c	Quake III Arena
+00442220	VisMain	cod2map/vis.c	Quake III Arena
+004426c0	CountBits	cod2map/flow.c	Quake III Arena
+00442700	CheckStack	cod2map/flow.c	Quake III Arena
+00442780	AllocStackWinding	cod2map/flow.c	Quake III Arena
+004427d0	FreeStackWinding	cod2map/flow.c	Quake III Arena
+00442830	RecursivePassageFlow	cod2map/flow.c	Quake III Arena
+00442a40	PassageFlow	cod2map/flow.c	Quake III Arena
+00442b20	PassageChopWinding	cod2map/flow.c	Quake III Arena
+00442d60	AddSeperators	cod2map/flow.c	Quake III Arena
+00443170	CreatePassages	cod2map/flow.c	Quake III Arena
+00443540	PassageMemory	cod2map/flow.c	Quake III Arena
+004435d0	SimpleFlood	cod2map/flow.c	Quake III Arena
+00443690	BasePortalVis	cod2map/flow.c	Quake III Arena
+00443a80	RecursiveLeafBitFlow	cod2map/flow.c	Quake III Arena
+00443c00	BetterPortalVis	cod2map/flow.c	Quake III Arena
+00443c60	VisChopWinding	cod2map/flow.c	Quake III Arena
+00443fb0	ClipToSeperators	cod2map/flow.c	Quake III Arena
+00444430	RecursiveLeafFlow	cod2map/flow.c	Quake III Arena
+004448c0	PortalFlow	cod2map/flow.c	Quake III Arena
+00444a40	RecursivePassagePortalFlow	cod2map/flow.c	Quake III Arena
+00444f10	PassagePortalFlow	cod2map/flow.c	Quake III Arena
+00444ff0	EmitMaterial	cod2map/writebsp.c	original name unknown
+004450b0	RemapNodePlanes	cod2map/writebsp.c	original name unknown
+004451a0	SetModelNumbers	cod2map/writebsp.c	Quake III Arena
+00445220	ProcessCoronaLights	cod2map/writebsp.c	original name unknown
+00445360	BeginBSPFile	cod2map/writebsp.c	Quake III Arena
+00445390	RemapBrushSidePlanes	cod2map/writebsp.c	original name unknown
+004454f0	EmitBrushes	cod2map/writebsp.c	Quake III Arena
+004456d0	Vec3Mid	cod2map/writebsp.c	original name unknown
+00445710	BeginModel	cod2map/writebsp.c	Quake III Arena
+00445840	EmitPlanes	cod2map/writebsp.c	Quake III Arena
+004458f0	EmitCollisionAABBs_r	cod2map/writebsp.c	original name unknown
+00445a20	EmitLeaf	cod2map/writebsp.c	Quake III Arena
+00445b00	EmitDrawNode_r	cod2map/writebsp.c	Quake III Arena
+00445c20	EndBSPFile	cod2map/writebsp.c	Quake III Arena
+00445ce0	EndModel	cod2map/writebsp.c	Quake III Arena
+00445d60	FS_Initialized	universal/com_files.cpp	Mac debug symbols
+00445d70	FS_CheckFileSystemStarted	universal/com_files.cpp	Mac debug symbols
+00445d90	FS_LoadStack	universal/com_files.cpp	Mac debug symbols
+00445da0	FS_UseSearchPath	universal/com_files.cpp	Mac debug symbols
+00445dd0	FS_LanguageHasAssets	universal/com_files.cpp	Mac debug symbols
+00445e00	FS_HashFileName	universal/com_files.cpp	Mac debug symbols
+00445e70	FS_HandleForFile	universal/com_files.cpp	Mac debug symbols
+00445f40	FS_FileForHandle	universal/com_files.cpp	Mac debug symbols
+00446040	FS_filelength	universal/com_files.cpp	Mac debug symbols
+00446100	FS_ReplaceSeparators	universal/com_files.cpp	Quake III Arena
+00446140	FS_CreatePath	universal/com_files.cpp	Mac debug symbols
+004461b0	FS_CopyFile	universal/com_files.cpp	Mac debug symbols
+00446290	FS_Remove	universal/com_files.cpp	Mac debug symbols
+004462a0	FS_FCloseFile	universal/com_files.cpp	Mac debug symbols
+00446340	FS_GetHandleAndOpenFile	universal/com_files.cpp	later Call of Duty
+004463b0	FS_FilenameCompare	universal/com_files.cpp	Mac debug symbols
+00446430	FS_FileCompare	universal/com_files.cpp	RTCW, Enemy Territory
+004465c0	FS_ShiftedStrStr	universal/com_files.cpp	Quake III Arena
+00446630	FS_IsBackupSubStr	universal/com_files.cpp	later Call of Duty
+00446650	FS_IsPathSepChar	universal/com_files.cpp	not recorded
+00446670	FS_SanitizeFilename	universal/com_files.cpp	Mac debug symbols
+00446900	FS_Read	universal/com_files.cpp	Mac debug symbols
+004469f0	FS_Write	universal/com_files.cpp	Mac debug symbols
+00446aa0	FS_Seek	universal/com_files.cpp	Mac debug symbols
+00446d70	FS_ResetFiles	universal/com_files.cpp	Mac debug symbols
+00446d80	FS_FreeFile	universal/com_files.cpp	Mac debug symbols
+00446e00	FS_ReturnPath	universal/com_files.cpp	Quake III Arena
+00446e60	FS_AddFileToList	universal/com_files.cpp	Quake III Arena
+00446eb0	FS_CheckLocation	universal/com_files.cpp	later Call of Duty
+00446f60	FS_FreeFileList	universal/com_files.cpp	Mac debug symbols
+00446fb0	FS_ConvertPath	universal/com_files.cpp	Mac debug symbols
+00446fe0	FS_PathCmp	universal/com_files.cpp	Quake III Arena
+00447060	FS_SortFileList	universal/com_files.cpp	Mac debug symbols
+00447110	FS_DisplayPath	universal/com_files.cpp	Mac debug symbols
+004471e0	FS_FullPath_f	universal/com_files.cpp	Mac debug symbols
+004471f0	FS_Path_f	universal/com_files.cpp	Mac debug symbols
+00447200	IwdFileLanguage	universal/com_files.cpp	later Call of Duty
+004472a0	iwdsort	universal/com_files.cpp	Mac debug symbols
+00447340	FS_AddSearchPath	universal/com_files.cpp	later Call of Duty
+00447370	FS_ShutdownSearchPaths	universal/com_files.cpp	later Call of Duty
+004473d0	FS_Shutdown	universal/com_files.cpp	Mac debug symbols
+00447420	FS_RegisterDvars	universal/com_files.cpp	Mac debug symbols
+00447520	FS_ClearIwdReferences	universal/com_files.cpp	Mac debug symbols
+00447550	FS_FTell	universal/com_files.cpp	Mac debug symbols
+00447590	FS_Flush	universal/com_files.cpp	Mac debug symbols
+004475b0	GetBspExtension	universal/com_files.cpp	Mac debug symbols
+00447630	FS_BuildOSPath_Internal	universal/com_files.cpp	Mac debug symbols
+004477e0	FS_BuildOSPath	universal/com_files.cpp	Mac debug symbols
+00447800	FS_FileExists	universal/com_files.cpp	Mac debug symbols
+00447880	FS_Rename	universal/com_files.cpp	Mac debug symbols
+00447990	FS_FOpenFileWrite	universal/com_files.cpp	Mac debug symbols
+00447a50	FS_FOpenTextFileWrite	universal/com_files.cpp	Mac debug symbols
+00447b60	FS_FOpenFileAppend	universal/com_files.cpp	Mac debug symbols
+00447c60	FS_FilesAreLoadedGlobally	universal/com_files.cpp	later Call of Duty
+00447d10	FS_FOpenFileRead_Internal	universal/com_files.cpp	Mac debug symbols
+00448260	FS_FOpenFileReadStream	universal/com_files.cpp	Mac debug symbols
+00448280	FS_FOpenFileRead	universal/com_files.cpp	Mac debug symbols
+004482b0	FS_TouchFile	universal/com_files.cpp	Mac debug symbols
+004482f0	FS_ShortOSFilePath	universal/com_files.cpp	Mac debug symbols
+004483a0	FS_Delete	universal/com_files.cpp	Mac debug symbols
+00448470	FS_SetWritable	universal/com_files.cpp	text in the program
+00448560	FS_Printf	universal/com_files.cpp	Mac debug symbols
+004485d0	FS_ReadFile	universal/com_files.cpp	Mac debug symbols
+00448690	FS_WriteFile	universal/com_files.cpp	Mac debug symbols
+00448790	FS_GetFileOsPath	universal/com_files.cpp	Mac debug symbols
+004488d0	FS_OpenFileOverwrite	universal/com_files.cpp	Mac debug symbols
+004489e0	FS_LoadZipFile	universal/com_files.cpp	Quake III Arena
+00448d50	FS_ListFilteredFiles	universal/com_files.cpp	Mac debug symbols
+00449200	FS_ListFiles	universal/com_files.cpp	Mac debug symbols
+00449230	FS_ListFilteredFilesInLocation	universal/com_files.cpp	later Call of Duty
+00449360	FS_GetFileList	universal/com_files.cpp	Mac debug symbols
+00449440	FS_AddIwdFilesForGameDirectory	universal/com_files.cpp	Mac debug symbols
+004496e0	FS_AddGameDirectory	universal/com_files.cpp	Mac debug symbols
+00449900	FS_AddLocalizedGameDirectory	universal/com_files.cpp	later Call of Duty
+00449930	FS_Startup	universal/com_files.cpp	Mac debug symbols
+00449df0	FS_HasDefaultConfig	universal/com_files.cpp	not recorded
+00449eb0	FS_DefaultConfigExists	universal/com_files.cpp	not recorded
+00449ec0	FS_InitFilesystem	universal/com_files.cpp	Mac debug symbols
+00449f30	FS_Restart	universal/com_files.cpp	Mac debug symbols
+0044a0b0	FS_ConditionalRestart	universal/com_files.cpp	Mac debug symbols
+0044a0e0	FS_FOpenFileByMode	universal/com_files.cpp	Mac debug symbols
+0044a1b0	FS_ListFilesInLocation	universal/com_files.cpp	later Call of Duty
+0044a1e0	randomf	universal/com_math.cpp	Mac debug symbols
+0044a200	crandom	universal/com_math.cpp	Mac debug symbols
+0044a230	floorf	universal/com_math.cpp	library source
+0044a250	logf	universal/com_math.cpp	library source
+0044a260	sinf	universal/com_math.cpp	library source
+0044a270	tanf	universal/com_math.cpp	library source
+0044a280	GraphGetValueFromFraction	universal/com_math.cpp	Mac debug symbols
+0044a5d0	floor	universal/com_math.cpp	Quake III Arena
+0044a5f0	log	universal/com_math.cpp	later Call of Duty
+0044a600	sin	universal/com_math.cpp	Quake III Arena
+0044a610	Q_log2	universal/com_math.cpp	Quake III Arena
+0044a630	tan	universal/com_math.cpp	Quake III Arena
+0044a640	Q_acos	universal/com_math.cpp	Mac debug symbols
+0044a690	ClampChar	universal/com_math.cpp	Mac debug symbols
+0044a6b0	ClampShort	universal/com_math.cpp	Quake III Arena
+0044a6d0	VecNCompareCustomEpsilon	universal/com_math.cpp	Mac debug symbols
+0044a730	Vec3Cross	universal/com_math.cpp	Mac debug symbols
+0044a770	Vec3Normalize	universal/com_math.cpp	Mac debug symbols
+0044a800	I_fclamp	universal/com_math.cpp	later Call of Duty
+0044a840	Vec2Normalize	universal/com_math.cpp	Mac debug symbols
+0044a8b0	Vec4Normalize	universal/com_math.cpp	later Call of Duty
+0044a950	Vec3UnpackUnitVec	universal/com_math.cpp	later Call of Duty
+0044a9b0	Vec3MaxComponent	universal/com_math.cpp	original name unknown
+0044a9f0	Vec3Rotate	universal/com_math.cpp	text in the program
+0044aa90	FastSinCos	universal/com_math.cpp	later Call of Duty
+0044aab0	SinCos	universal/com_math.cpp	original name unknown
+0044aad0	Vec3RotateTranspose	universal/com_math.cpp	Mac debug symbols
+0044ab70	Vector2Clear	universal/com_math.cpp	not recorded
+0044ab90	Vector2Set	universal/com_math.cpp	original name unknown
+0044abb0	Vec2Length	universal/com_math.cpp	later Call of Duty
+0044abd0	vectoyaw	universal/com_math.cpp	Mac debug symbols
+0044ac60	vectosignedyaw	universal/com_math.cpp	Mac debug symbols
+0044ad70	vectopitch	universal/com_math.cpp	Mac debug symbols
+0044ae40	vectosignedpitch	universal/com_math.cpp	Mac debug symbols
+0044af00	vectoangles	universal/com_math.cpp	Mac debug symbols
+0044b030	Vec3Mul	universal/com_math.cpp	later Call of Duty
+0044b060	vectosignedangles	universal/com_math.cpp	Mac debug symbols
+0044b170	AngleVectors	universal/com_math.cpp	Mac debug symbols
+0044b2b0	YawVectors	universal/com_math.cpp	Mac debug symbols
+0044b320	PerpendicularVector	universal/com_math.cpp	Mac debug symbols
+0044b480	PlaneNormalFromPoints	universal/com_math.cpp	original name unknown
+0044b520	ProjectPointOntoVector	universal/com_math.cpp	Quake III Arena
+0044b5f0	PointToLineDistSq	universal/com_math.cpp	later Call of Duty
+0044b700	PointToBoxDistSq	universal/com_math.cpp	Mac debug symbols
+0044b7e0	AxisClear	universal/com_math.cpp	Quake III Arena
+0044b860	VectorScale4	universal/com_math.cpp	Quake III Arena
+0044b890	MatrixIdentity44	universal/com_math.cpp	Mac debug symbols
+0044b900	MatrixSet44	universal/com_math.cpp	Mac debug symbols
+0044b980	MatrixMultiply	universal/com_math.cpp	Mac debug symbols
+0044ba70	Vec4LengthSq	universal/com_math.cpp	later Call of Duty
+0044bab0	MatrixMultiplyEquals	universal/com_math.cpp	Mac debug symbols
+0044bbc0	MatrixMultiply34	universal/com_math.cpp	text in the program
+0044bd90	MatrixMultiply43	universal/com_math.cpp	Mac debug symbols
+0044bf60	MatrixMultiply44	universal/com_math.cpp	Mac debug symbols
+0044c200	MatrixTranspose	universal/com_math.cpp	Mac debug symbols
+0044c290	MatrixTranspose44	universal/com_math.cpp	Mac debug symbols
+0044c340	MatrixInverse	universal/com_math.cpp	Mac debug symbols
+0044c4e0	ConvertQuatToMat	universal/com_math.cpp	later Call of Duty
+0044c6e0	MatrixInverse44	universal/com_math.cpp	Mac debug symbols
+0044cc60	MatrixTransformVectorQuatTrans	universal/com_math.cpp	Mac debug symbols
+0044cce0	MatrixTransformVector	universal/com_math.cpp	Mac debug symbols
+0044cd80	MatrixTransformVector44	universal/com_math.cpp	Mac debug symbols
+0044ce60	MatrixTransposeTransformVector	universal/com_math.cpp	Mac debug symbols
+0044cf00	MatrixTransformVector43	universal/com_math.cpp	Mac debug symbols
+0044cfb0	MatrixTransposeTransformVector43	universal/com_math.cpp	Mac debug symbols
+0044d070	MatrixTransformVector43Equals	universal/com_math.cpp	later Call of Duty
+0044d0e0	VectorAngleMultiply	universal/com_math.cpp	Mac debug symbols
+0044d140	QuatMultiply	universal/com_math.cpp	Mac debug symbols
+0044d1d0	QuatInverse	universal/com_math.cpp	Mac debug symbols
+0044d200	QuatToAxis	universal/com_math.cpp	Mac debug symbols
+0044d380	QuatEigenTrace	universal/com_math.cpp	Mac debug symbols
+0044d420	AngleEigenTrace	universal/com_math.cpp	Mac debug symbols
+0044d450	QuatDiffAxisLengthSq	universal/com_math.cpp	original name unknown
+0044d4a0	RotationToYaw	universal/com_math.cpp	Mac debug symbols
+0044d560	PitchToQuat	universal/com_math.cpp	Mac debug symbols
+0044d5b0	QuatFromYaw	universal/com_math.cpp	original name unknown
+0044d600	RollToQuat	universal/com_math.cpp	Mac debug symbols
+0044d640	AngleAxisToQuat	universal/com_math.cpp	Mac debug symbols
+0044d6a0	MatrixRotationX	universal/com_math.cpp	later Call of Duty
+0044d710	MatrixRotationY	universal/com_math.cpp	later Call of Duty
+0044d780	MatrixRotationZ	universal/com_math.cpp	later Call of Duty
+0044d7f0	InfinitePerspectiveMatrix	universal/com_math.cpp	Mac debug symbols
+0044d900	OrthographicMatrix	universal/com_math.cpp	Mac debug symbols
+0044da70	MatrixForViewer	universal/com_math.cpp	Mac debug symbols
+0044dbf0	ColorBytes3	universal/com_math.cpp	Quake III Arena
+0044dc30	ColorBytes4	universal/com_math.cpp	Quake III Arena
+0044dc80	ColorNormalize	universal/com_math.cpp	Mac debug symbols
+0044dd00	AngleMod	universal/com_math.cpp	Mac debug symbols
+0044dd30	LerpAngle	universal/com_math.cpp	Mac debug symbols
+0044dd90	AngleSubtract	universal/com_math.cpp	Mac debug symbols
+0044de10	AnglesSubtract	universal/com_math.cpp	Mac debug symbols
+0044de50	AngleNormalize360	universal/com_math.cpp	Mac debug symbols
+0044de80	AngleNormalize180	universal/com_math.cpp	Mac debug symbols
+0044ded0	AngleNormalize360Accurate	universal/com_math.cpp	Mac debug symbols
+0044df40	AngleNormalize180Accurate	universal/com_math.cpp	Mac debug symbols
+0044dfb0	AngleDelta	universal/com_math.cpp	Mac debug symbols
+0044e000	RadiusFromBounds	universal/com_math.cpp	Mac debug symbols
+0044e0f0	RadiusFromBounds2D	universal/com_math.cpp	Mac debug symbols
+0044e1a0	ExtendBounds	universal/com_math.cpp	Mac debug symbols
+0044e220	ExpandBoundsToWidth	universal/com_math.cpp	Mac debug symbols
+0044e380	ShrinkBoundsToHeight	universal/com_math.cpp	Mac debug symbols
+0044e4f0	ClearBounds	universal/com_math.cpp	Mac debug symbols
+0044e520	ClearBounds2D	universal/com_math.cpp	later Call of Duty
+0044e550	AddPointToBounds	universal/com_math.cpp	Mac debug symbols
+0044e5d0	AddPointToBounds2D	universal/com_math.cpp	later Call of Duty
+0044e630	PointInBounds	universal/com_math.cpp	later Call of Duty
+0044e760	PointInBounds2D	universal/com_math.cpp	later Call of Duty
+0044e870	BoundsOverlap	universal/com_math.cpp	later Call of Duty
+0044e8e0	BoundsOverlap2D	universal/com_math.cpp	original name unknown
+0044e930	BoundsOverlapEpsilon	universal/com_math.cpp	original name unknown
+0044e9b0	BoundsOverlapEpsilon2D	universal/com_math.cpp	original name unknown
+0044ea10	ExpandBounds	universal/com_math.cpp	Mac debug symbols
+0044ea90	ExpandBounds2D	universal/com_math.cpp	later Call of Duty
+0044eaf0	GetRotatedBounds	universal/com_math.cpp	Mac debug symbols
+0044ebb0	ExpandRotatedBounds	universal/com_math.cpp	Mac debug symbols
+0044ebf0	AxisIdentity	universal/com_math.cpp	original name unknown
+0044ec20	AxisCopy	universal/com_math.cpp	Mac debug symbols
+0044ec60	AxisTranspose	universal/com_math.cpp	later Call of Duty
+0044ecf0	AxisTransformVector	universal/com_math.cpp	Mac debug symbols
+0044ed50	AnglesToAxis	universal/com_math.cpp	Mac debug symbols
+0044eda0	YawToAxis	universal/com_math.cpp	Mac debug symbols
+0044ee00	AxisToAngles	universal/com_math.cpp	Mac debug symbols
+0044ef20	AxisToSignedAngles	universal/com_math.cpp	Mac debug symbols
+0044f040	IntersectPlanes	universal/com_math.cpp	later Call of Duty
+0044f1c0	SnapPointToIntersectingPlanes	universal/com_math.cpp	later Call of Duty
+0044f410	SnapPointToPlanes	universal/com_math.cpp	original name unknown
+0044f960	PlaneFromPoints	universal/com_math.cpp	Quake III Arena
+0044fa20	ProjectPointOnPlane	universal/com_math.cpp	Mac debug symbols
+0044fb30	SetPlaneSignbits	universal/com_math.cpp	Quake III Arena
+0044fb80	BoxOnPlaneSide	universal/com_math.cpp	Mac debug symbols
+0044fe10	IsPosInsideArc	universal/com_math.cpp	Mac debug symbols
+0044ff80	BoxDistSqrdExceeds	universal/com_math.cpp	Mac debug symbols
+004500d0	Q_round	universal/com_math.cpp	original name unknown
+00450100	Vec3ScaleToUnitMax	universal/com_math.cpp	original name unknown
+00450190	VectorRotate	universal/com_math.cpp	Quake III Arena
+00450290	VectorRotateAnglesAroundPoint	universal/com_math.cpp	Mac debug symbols
+004502f0	SphericalToCartesian	universal/com_math.cpp	original name unknown
+00450360	PitchForYawOnNormal	universal/com_math.cpp	Mac debug symbols
+00450440	Rand_Init	universal/com_math.cpp	Mac debug symbols
+00450450	flrand	universal/com_math.cpp	Mac debug symbols
+004504a0	irand	universal/com_math.cpp	Mac debug symbols
+004504d0	TransformVectorByAnimMat	universal/com_math.cpp	original name unknown
+004504e0	ConvertMatToQuat	universal/com_math.cpp	Mac debug symbols
+00450710	SinCosDegrees	universal/com_math.cpp	text in the program
+00450850	SnapFloatBits	universal/com_math.cpp	original name unknown
+004508a0	SnapFloatToGrid	universal/com_math.cpp	original name unknown
+00450a70	GaussianRandom	universal/com_math.cpp	Mac debug symbols
+00450bb0	PointInCircleFromUniformDeviates	universal/com_math.cpp	later Call of Duty
+00450c10	PointOnSphereFromUniformDeviates	universal/com_math.cpp	not recorded
+00450c90	PointOnHemisphereFromUniformDeviates	universal/com_math.cpp	not recorded
+00450d00	SpiralPointsInCircle	universal/com_math.cpp	text in the program
+00450e30	UniformPointsOnHemisphere	universal/com_math.cpp	Mac debug symbols
+00450f70	SpiralPointsOnSphere	universal/com_math.cpp	text in the program
+004510d0	LinearTrack	universal/com_math.cpp	later Call of Duty
+00451140	LinearTrackAngle	universal/com_math.cpp	Mac debug symbols
+00451220	DiffTrack	universal/com_math.cpp	Mac debug symbols
+00451280	DiffTrackAngle	universal/com_math.cpp	Mac debug symbols
+00451360	DirToByte	universal/com_math.cpp	Mac debug symbols
+004513c0	ByteToDir	universal/com_math.cpp	Mac debug symbols
+00451410	Vec3Distance	universal/com_math.cpp	Mac debug symbols
+00451460	Vec3DistanceSq	universal/com_math.cpp	Mac debug symbols
+004514a0	Vec3DistanceSqToSegment	universal/com_math.cpp	Mac debug symbols
+00451580	Vec2Distance	universal/com_math.cpp	Mac debug symbols
+004515c0	Vec2DistanceSq	universal/com_math.cpp	Mac debug symbols
+004515f0	Vec3MajorAxis	universal/com_math.cpp	Mac debug symbols
+004516a0	Vec3ProjectionCoords	universal/com_math.cpp	later Call of Duty
+004517c0	Vec3NormalizeTo	universal/com_math.cpp	Mac debug symbols
+00451860	Vec2NormalizeTo	universal/com_math.cpp	Mac debug symbols
+004518e0	Vec3PackUnitVec	universal/com_math.cpp	later Call of Duty
+00451970	RotatePointAroundVector	universal/com_math.cpp	Mac debug symbols
+00451c80	RotateAroundDirection	universal/com_math.cpp	Quake III Arena
+00451d10	MakeNormalVectors	universal/com_math.cpp	Mac debug symbols
+00451db0	MatrixInverseOrthogonal43	universal/com_math.cpp	Mac debug symbols
+00451e00	WindingContainsCoplanarPoint	universal/com_math.cpp	Mac debug symbols
+00451ee0	Com_HashKey	universal/com_shared.cpp	Mac debug symbols
+00451f30	Com_RealTime	universal/com_shared.cpp	Mac debug symbols
+00451fa0	_copyDWord	universal/com_shared.cpp	Quake III Arena
+00452030	Com_Memset	universal/com_shared.cpp	Mac debug symbols
+004520e0	Com_Memcmp	universal/com_shared.cpp	Quake III Arena
+00452180	Com_Prefetch	universal/com_shared.cpp	Quake III Arena
+004521c0	Com_StringContains	universal/com_shared.cpp	Quake III Arena
+00452220	Com_Filter	universal/com_shared.cpp	Mac debug symbols
+00452440	Com_FilterPath	universal/com_shared.cpp	Mac debug symbols
+004524e0	Com_Memcpy	universal/com_shared.cpp	Mac debug symbols
+004526a0	Dvar_SetInAutoExec	universal/dvar.cpp	Mac debug symbols
+004526b0	Dvar_IsSystemActive	universal/dvar.cpp	Mac debug symbols
+004526c0	generateHashValue	universal/dvar.cpp	Quake III Arena
+00452710	Dvar_IsValidName	universal/dvar.cpp	Mac debug symbols
+00452760	Dvar_AllocVector	universal/dvar.cpp	text in the program
+00452820	Dvar_AllocVectors	universal/dvar.cpp	text in the program
+00452850	Dvar_FreeVectors	universal/dvar.cpp	not recorded
+00452860	Dvar_AllocNameString	universal/dvar.cpp	text in the program
+00452870	Dvar_FreeNameString	universal/dvar.cpp	later Call of Duty
+00452880	Dvar_FreeInternString	universal/dvar.cpp	not recorded
+004528b0	Dvar_FreeCurrentString	universal/dvar.cpp	not recorded
+00452900	Dvar_FreeLatchedString	universal/dvar.cpp	not recorded
+00452950	Dvar_FreeResetString	universal/dvar.cpp	Mac debug symbols
+004529a0	Dvar_EnumToString	universal/dvar.cpp	Mac debug symbols
+00452b40	Dvar_ValueToString	universal/dvar.cpp	Mac debug symbols
+00452e00	Dvar_StringToBool	universal/dvar.cpp	later Call of Duty
+00452e60	Dvar_StringToInt	universal/dvar.cpp	later Call of Duty
+00452ec0	Dvar_StringToFloat	universal/dvar.cpp	later Call of Duty
+00452f10	Dvar_DisplayableValue	universal/dvar.cpp	Mac debug symbols
+00452f80	Dvar_DisplayableResetValue	universal/dvar.cpp	Mac debug symbols
+00452ff0	Dvar_DisplayableLatchedValue	universal/dvar.cpp	Mac debug symbols
+00453060	Dvar_ClampVectorToDomain	universal/dvar.cpp	text in the program
+004530a0	Dvar_VectorInDomain	universal/dvar.cpp	later Call of Duty
+004530e0	Dvar_ClampValueToDomain	universal/dvar.cpp	Mac debug symbols
+00453460	Dvar_ValueInDomain	universal/dvar.cpp	Mac debug symbols
+00453680	Vector2Compare	universal/dvar.cpp	not recorded
+004536b0	Dvar_VectorDomainToString	universal/dvar.cpp	Mac debug symbols
+00453750	Dvar_DomainToString_Internal	universal/dvar.cpp	Mac debug symbols
+00453b10	Dvar_DomainToString	universal/dvar.cpp	later Call of Duty
+00453b40	Dvar_DomainToString_GetLines	universal/dvar.cpp	Mac debug symbols
+00453bb0	Dvar_PrintDomain	universal/dvar.cpp	Mac debug symbols
+00453c00	Dvar_FindMalleableVar	universal/dvar.cpp	text in the program
+00453c40	Dvar_FindVar	universal/dvar.cpp	Mac debug symbols
+00453c90	Vec4Compare	universal/dvar.cpp	later Call of Duty
+00453ce0	Dvar_ClearModified	universal/dvar.cpp	Mac debug symbols
+00453d40	Dvar_SetModified	universal/dvar.cpp	Mac debug symbols
+00453da0	Dvar_UpdateEnumDomain	universal/dvar.cpp	Mac debug symbols
+00453f90	Byte4Compare	universal/dvar.cpp	not recorded
+00453fb0	Dvar_GetBool	universal/dvar.cpp	Mac debug symbols
+00454050	Dvar_GetInt	universal/dvar.cpp	Mac debug symbols
+004540f0	Dvar_GetFloat	universal/dvar.cpp	Mac debug symbols
+00454190	Dvar_GetString	universal/dvar.cpp	Mac debug symbols
+00454230	Dvar_GetVariantString	universal/dvar.cpp	Mac debug symbols
+00454260	Dvar_Shutdown	universal/dvar.cpp	Mac debug symbols
+004543b0	Dvar_UpdateRegistration	universal/dvar.cpp	text in the program
+004543e0	Dvar_AddFlags	universal/dvar.cpp	Mac debug symbols
+00454490	Dvar_SerializeDvars	universal/dvar.cpp	Mac debug symbols
+004545f0	Com_SaveDvarsToBuffer	universal/dvar.cpp	Mac debug symbols
+00454720	Dvar_CopyString	universal/dvar.cpp	Mac debug symbols
+004547e0	Dvar_AssignCurrentStringValue	universal/dvar.cpp	later Call of Duty
+00454890	Dvar_AssignLatchedStringValue	universal/dvar.cpp	later Call of Duty
+00454940	Dvar_AssignResetString	universal/dvar.cpp	Mac debug symbols
+00454a20	Dvar_IndexStringToEnumString	universal/dvar.cpp	Mac debug symbols
+00454c60	Dvar_StringToVec2	universal/dvar.cpp	text in the program
+00454cf0	Dvar_StringToVec3	universal/dvar.cpp	text in the program
+00454d80	Dvar_StringToVec4	universal/dvar.cpp	text in the program
+00454e20	Dvar_StringToEnum	universal/dvar.cpp	Mac debug symbols
+00454f50	Dvar_StringToColor	universal/dvar.cpp	Mac debug symbols
+00455110	Dvar_StringToValue	universal/dvar.cpp	Mac debug symbols
+00455270	Dvar_ValuesEqual	universal/dvar.cpp	Mac debug symbols
+00455430	Dvar_SetLatchedValue	universal/dvar.cpp	Mac debug symbols
+004554d0	Dvar_HasLatchedValue	universal/dvar.cpp	Mac debug symbols
+004554f0	Dvar_IsAtDefaultValue	universal/dvar.cpp	Mac debug symbols
+00455510	Dvar_SetVariant	universal/dvar.cpp	Mac debug symbols
+004558c0	Dvar_GetVec2	universal/dvar.cpp	text in the program
+00455960	Dvar_GetVec3	universal/dvar.cpp	text in the program
+00455a00	Dvar_GetVec4	universal/dvar.cpp	text in the program
+00455aa0	Dvar_GetUnpackedColor	universal/dvar.cpp	Mac debug symbols
+00455bc0	Dvar_GetUnpackedColorByName	universal/dvar.cpp	Mac debug symbols
+00455c10	Dvar_PerformUnregistration	universal/dvar.cpp	Mac debug symbols
+00455ce0	Dvar_ClearFlags	universal/dvar.cpp	text in the program
+00455e60	Dvar_UnregisterSystem	universal/dvar.cpp	Mac debug symbols
+00455ee0	Dvar_UpdateResetValue	universal/dvar.cpp	Mac debug symbols
+00455fc0	Dvar_ChangeResetValue	universal/dvar.cpp	Mac debug symbols
+004560c0	Dvar_UpdateValue	universal/dvar.cpp	text in the program
+004561b0	Dvar_MakeExplicitType	universal/dvar.cpp	Mac debug symbols
+00456360	Dvar_GetReinterpretedResetValue	universal/dvar.cpp	text in the program
+004563a0	Dvar_ReinterpretDvar	universal/dvar.cpp	later Call of Duty
+00456490	Dvar_MakeLatchedValueCurrent	universal/dvar.cpp	later Call of Duty
+004564b0	Dvar_ClearLatchedValue	universal/dvar.cpp	later Call of Duty
+004564e0	Dvar_Reregister	universal/dvar.cpp	later Call of Duty
+00456800	Dvar_RegisterNew	universal/dvar.cpp	later Call of Duty
+004569e0	Dvar_RegisterVariant	universal/dvar.cpp	Mac debug symbols
+00456b00	Dvar_RegisterBool	universal/dvar.cpp	Mac debug symbols
+00456b30	Dvar_RegisterInt	universal/dvar.cpp	Mac debug symbols
+00456b60	Dvar_RegisterFloat	universal/dvar.cpp	Mac debug symbols
+00456ba0	Dvar_RegisterVec2	universal/dvar.cpp	Mac debug symbols
+00456be0	Dvar_RegisterVec3	universal/dvar.cpp	Mac debug symbols
+00456c30	Dvar_RegisterVec4	universal/dvar.cpp	Mac debug symbols
+00456c80	Dvar_RegisterString	universal/dvar.cpp	Mac debug symbols
+00456d90	Dvar_RegisterEnum	universal/dvar.cpp	Mac debug symbols
+00456eb0	Dvar_RegisterColor	universal/dvar.cpp	Mac debug symbols
+00457040	Dvar_SetBoolFromSource	universal/dvar.cpp	Mac debug symbols
+00457170	Dvar_SetIntFromSource	universal/dvar.cpp	Mac debug symbols
+004572b0	Dvar_SetFloatFromSource	universal/dvar.cpp	Mac debug symbols
+004573f0	Dvar_SetVec2FromSource	universal/dvar.cpp	text in the program
+00457540	Dvar_SetVec3FromSource	universal/dvar.cpp	text in the program
+004576a0	Dvar_SetVec4FromSource	universal/dvar.cpp	text in the program
+00457820	Dvar_SetStringFromSource	universal/dvar.cpp	text in the program
+00457a00	Dvar_SetColorFromSource	universal/dvar.cpp	Mac debug symbols
+00457d10	Dvar_SetBool	universal/dvar.cpp	Mac debug symbols
+00457d30	Dvar_SetInt	universal/dvar.cpp	Mac debug symbols
+00457d50	Dvar_SetFloat	universal/dvar.cpp	Mac debug symbols
+00457d70	Dvar_SetVec2	universal/dvar.cpp	Mac debug symbols
+00457d90	Dvar_SetVec3	universal/dvar.cpp	Mac debug symbols
+00457db0	Dvar_SetVec4	universal/dvar.cpp	Mac debug symbols
+00457de0	Dvar_SetString	universal/dvar.cpp	Mac debug symbols
+00457e00	Dvar_SetColor	universal/dvar.cpp	Mac debug symbols
+00457e30	Dvar_SetFromStringFromSource	universal/dvar.cpp	Mac debug symbols
+00457ed0	Dvar_SetFromString	universal/dvar.cpp	Mac debug symbols
+00457ef0	Dvar_SetBoolByName	universal/dvar.cpp	Mac debug symbols
+00457f40	Dvar_SetIntByName	universal/dvar.cpp	Mac debug symbols
+00457fb0	Dvar_SetFloatByName	universal/dvar.cpp	Mac debug symbols
+00458000	Dvar_SetVec2ByName	universal/dvar.cpp	Mac debug symbols
+00458060	Dvar_SetVec3ByName	universal/dvar.cpp	Mac debug symbols
+004580d0	Dvar_SetVec4ByName	universal/dvar.cpp	Mac debug symbols
+00458140	Dvar_SetStringByName	universal/dvar.cpp	Mac debug symbols
+00458180	Dvar_SetColorByName	universal/dvar.cpp	Mac debug symbols
+00458220	Dvar_SetFromStringByNameFromSource	universal/dvar.cpp	Mac debug symbols
+00458270	Dvar_SetFromStringByName	universal/dvar.cpp	Mac debug symbols
+004582b0	Dvar_SetCommand	universal/dvar.cpp	Mac debug symbols
+00458320	Dvar_Reset	universal/dvar.cpp	Mac debug symbols
+00458380	Dvar_SetCheatState	universal/dvar.cpp	Mac debug symbols
+004583b0	Dvar_Init	universal/dvar.cpp	Mac debug symbols
+004583f0	Dvar_AnyLatchedValues	universal/dvar.cpp	Mac debug symbols
+00458430	Dvar_DeserializeDvars	universal/dvar.cpp	Mac debug symbols
+00458570	Dvar_ResetDvars	universal/dvar.cpp	Mac debug symbols
+004585b0	Com_LoadDvarsFromBuffer	universal/dvar.cpp	Mac debug symbols
+00458920	Com_GetParseThreadInfo	universal/q_parse.cpp	later Call of Duty
+00458930	Com_InitParseInfo	universal/q_parse.cpp	later Call of Duty
+00458980	Com_BeginParseSession	universal/q_parse.cpp	Mac debug symbols
+00458a60	Com_EndParseSession	universal/q_parse.cpp	Mac debug symbols
+00458a80	Com_ResetParseSessions	universal/q_parse.cpp	Mac debug symbols
+00458a90	Com_SetSpaceDelimited	universal/q_parse.cpp	Mac debug symbols
+00458ab0	Com_SetKeepStringQuotes	universal/q_parse.cpp	Mac debug symbols
+00458ad0	Com_SetCSV	universal/q_parse.cpp	Mac debug symbols
+00458af0	Com_SetParseNegativeNumbers	universal/q_parse.cpp	later Call of Duty
+00458b10	Com_GetCurrentParseLine	universal/q_parse.cpp	Mac debug symbols
+00458b30	Com_SetScriptErrorPrefix	universal/q_parse.cpp	later Call of Duty
+00458c00	Com_SetScriptWarningPrefix	universal/q_parse.cpp	Mac debug symbols
+00458cd0	Com_ScriptError	universal/q_parse.cpp	Mac debug symbols
+00458d80	Com_ScriptWarning	universal/q_parse.cpp	Mac debug symbols
+00458e30	Com_UngetToken	universal/q_parse.cpp	Mac debug symbols
+00458e90	Com_ParseSetMark	universal/q_parse.cpp	Mac debug symbols
+00458f60	Com_ParseReturnToMark	universal/q_parse.cpp	Mac debug symbols
+00459030	SkipWhitespace	universal/q_parse.cpp	Quake III Arena
+00459080	Com_Compress	universal/q_parse.cpp	Mac debug symbols
+00459120	Com_GetLastTokenPos	universal/q_parse.cpp	Mac debug symbols
+00459130	Com_ParseCSV	universal/q_parse.cpp	later Call of Duty
+00459200	Com_SkipRestOfLine	universal/q_parse.cpp	Mac debug symbols
+00459250	Com_ParseExt	universal/q_parse.cpp	Mac debug symbols
+00459610	Com_Parse	universal/q_parse.cpp	Mac debug symbols
+00459660	Com_ParseOnLine	universal/q_parse.cpp	Mac debug symbols
+004596c0	Com_MatchToken	universal/q_parse.cpp	Mac debug symbols
+00459780	Com_SkipBracedSection	universal/q_parse.cpp	Quake III Arena
+00459820	Com_GetArgCountOnLine	universal/q_parse.cpp	Mac debug symbols
+004598b0	Com_ParseRestOfLine	universal/q_parse.cpp	Quake III Arena
+00459960	Com_ParseFloat	universal/q_parse.cpp	Mac debug symbols
+004599b0	Com_ParseFloatOnLine	universal/q_parse.cpp	later Call of Duty
+004599d0	Com_ParseInt	universal/q_parse.cpp	Mac debug symbols
+00459a20	Com_ParseIntOnLine	universal/q_parse.cpp	original name unknown
+00459a40	Com_Parse1DMatrix	universal/q_parse.cpp	Quake III Arena
+00459b30	Com_Parse2DMatrix	universal/q_parse.cpp	Quake III Arena
+00459be0	Com_Parse3DMatrix	universal/q_parse.cpp	Quake III Arena
+00459ca0	ColorIndex	universal/q_shared.cpp	Mac debug symbols
+00459cc0	Com_SkipPath	universal/q_shared.cpp	Mac debug symbols
+00459cf0	Com_GetExtensionSubString	universal/q_shared.cpp	Mac debug symbols
+00459d70	Com_StripExtension	universal/q_shared.cpp	Mac debug symbols
+00459da0	Com_StripFilename	universal/q_shared.cpp	not recorded
+00459df0	BigShort	universal/q_shared.cpp	Quake III Arena
+00459e00	BigLong	universal/q_shared.cpp	Quake III Arena
+00459e10	LittleLong64	universal/q_shared.cpp	Quake III Arena
+00459e30	LittleShort	universal/q_shared.cpp	Mac debug symbols
+00459e40	LittleLong	universal/q_shared.cpp	Mac debug symbols
+00459e50	LittleFloatRead	universal/q_shared.cpp	Mac debug symbols
+00459e60	LittleFloatWrite	universal/q_shared.cpp	Mac debug symbols
+00459e70	LittleShort_Util	universal/q_shared.cpp	Mac debug symbols
+00459e80	LittleLong_Util	universal/q_shared.cpp	Mac debug symbols
+00459e90	LittleFloatRead_Util	universal/q_shared.cpp	Mac debug symbols
+00459ea0	LittleFloatWrite_Util	universal/q_shared.cpp	Mac debug symbols
+00459eb0	ShortSwap	universal/q_shared.cpp	Mac debug symbols
+00459ed0	ShortNoSwap	universal/q_shared.cpp	Mac debug symbols
+00459ee0	LongSwap	universal/q_shared.cpp	Mac debug symbols
+00459f10	LongNoSwap	universal/q_shared.cpp	Mac debug symbols
+00459f20	Long64Swap	universal/q_shared.cpp	Mac debug symbols
+0045a030	Long64NoSwap	universal/q_shared.cpp	Mac debug symbols
+0045a040	FloatReadSwap	universal/q_shared.cpp	Mac debug symbols
+0045a070	FloatWriteSwap	universal/q_shared.cpp	Mac debug symbols
+0045a0a0	Swap_InitBigEndian	universal/q_shared.cpp	later Call of Duty
+0045a0f0	I_isprint	universal/q_shared.cpp	not recorded
+0045a110	I_islower	universal/q_shared.cpp	Mac debug symbols
+0045a130	I_isupper	universal/q_shared.cpp	Mac debug symbols
+0045a150	I_isalpha	universal/q_shared.cpp	later Call of Duty
+0045a180	I_isdigit	universal/q_shared.cpp	Mac debug symbols
+0045a1a0	I_isalnum	universal/q_shared.cpp	later Call of Duty
+0045a1d0	I_isforfilename	universal/q_shared.cpp	Mac debug symbols
+0045a210	I_strnicmp	universal/q_shared.cpp	Mac debug symbols
+0045a270	I_strncmp	universal/q_shared.cpp	Mac debug symbols
+0045a2b0	I_stricmp	universal/q_shared.cpp	Mac debug symbols
+0045a360	I_strcmp	universal/q_shared.cpp	Mac debug symbols
+0045a430	I_stricmpwild	universal/q_shared.cpp	later Call of Duty
+0045a530	I_strlwr	universal/q_shared.cpp	Mac debug symbols
+0045a560	I_strupr	universal/q_shared.cpp	Mac debug symbols
+0045a590	I_DrawStrlen	universal/q_shared.cpp	Mac debug symbols
+0045a5d0	Com_sprintf	universal/q_shared.cpp	Mac debug symbols
+0045a600	CanKeepStringPointer	universal/q_shared.cpp	later Call of Duty
+0045a640	va	universal/q_shared.cpp	Mac debug symbols
+0045a6d0	Com_WideToNarrow	universal/q_shared.cpp	original name unknown
+0045a710	Info_ValueForKey	universal/q_shared.cpp	Mac debug symbols
+0045a830	FloatIdentity	universal/q_shared.cpp	original name unknown
+0045a840	Info_NextPair	universal/q_shared.cpp	Mac debug symbols
+0045a8a0	Info_RemoveKey	universal/q_shared.cpp	Mac debug symbols
+0045a9d0	Info_RemoveKey_Big	universal/q_shared.cpp	Mac debug symbols
+0045ab00	Info_Validate	universal/q_shared.cpp	Mac debug symbols
+0045ab30	Info_SetValueForKey	universal/q_shared.cpp	Mac debug symbols
+0045ae00	Info_SetValueForKey_Big	universal/q_shared.cpp	Mac debug symbols
+0045b0d0	OrientationPosToWorldPos	universal/q_shared.cpp	Mac debug symbols
+0045b180	OrientationDirToWorldDir	universal/q_shared.cpp	Mac debug symbols
+0045b220	OrientationPlaneToWorldPlane	universal/q_shared.cpp	Mac debug symbols
+0045b2a0	OrientationPosFromWorldPos	universal/q_shared.cpp	Mac debug symbols
+0045b350	OrientationDirFromWorldDir	universal/q_shared.cpp	Mac debug symbols
+0045b3f0	OrientationConcatenate	universal/q_shared.cpp	later Call of Duty
+0045b4c0	OrientationPlaneFromWorldPlane	universal/q_shared.cpp	Mac debug symbols
+0045b540	ScaledOrientationPosToWorldPos	universal/q_shared.cpp	Mac debug symbols
+0045b5f0	ScaledOrientationPlaneToWorldPlane	universal/q_shared.cpp	Mac debug symbols
+0045b670	ScaledOrientationPosFromWorldPos	universal/q_shared.cpp	Mac debug symbols
+0045b780	ScaledOrientationPlaneFromWorldPlane	universal/q_shared.cpp	Mac debug symbols
+0045b800	Com_AssembleFilepath	universal/q_shared.cpp	later Call of Duty
+0045ba10	FloatReadNoSwap	universal/q_shared.cpp	Mac debug symbols
+0045ba20	FloatWriteNoSwap	universal/q_shared.cpp	Mac debug symbols
+0045ba30	Swap_InitLittleEndian	universal/q_shared.cpp	later Call of Duty
+0045ba80	Swap_Init	universal/q_shared.cpp	Mac debug symbols
+0045bb30	I_strncpyz	universal/q_shared.cpp	Mac debug symbols
+0045bc30	I_strncat	universal/q_shared.cpp	Mac debug symbols
+0045bcd0	ParseConfigStringToStruct	universal/q_shared.cpp	Mac debug symbols
+0045bfb0	Com_DefaultExtension	universal/q_shared.cpp	Mac debug symbols
+0045c030	Sys_Mkdir	win32/win_common.cpp	Mac debug symbols
+0045c040	Sys_Cwd	win32/win_common.cpp	Quake III Arena
+0045c060	Sys_DefaultCDPath	win32/win_common.cpp	Mac debug symbols
+0045c070	Sys_DefaultHomePath	win32/win_common.cpp	Mac debug symbols
+0045c080	Sys_DefaultInstallPath	win32/win_common.cpp	Mac debug symbols
+0045c0e0	Sys_ListFilteredFiles	win32/win_common.cpp	Mac debug symbols
+0045c2a0	HasFileExtension	win32/win_common.cpp	later Call of Duty
+0045c2f0	Sys_ListFiles	win32/win_common.cpp	Mac debug symbols
+0045c540	Sys_FreeFileList	win32/win_common.cpp	Mac debug symbols
+0045c580	Sys_DirectoryHasContents	win32/win_common.cpp	Mac debug symbols
+0045c670	Sys_InitStreamThread	win32/win_common.cpp	Mac debug symbols
+0045c680	Sys_ShutdownStreamThread	win32/win_common.cpp	Quake III Arena
+0045c690	Sys_BeginStreamedFile	win32/win_common.cpp	Mac debug symbols
+0045c6a0	Sys_EndStreamedFile	win32/win_common.cpp	Mac debug symbols
+0045c6b0	Sys_StreamedRead	win32/win_common.cpp	Mac debug symbols
+0045c6d0	Sys_StreamSeek	win32/win_common.cpp	Mac debug symbols
+0045c6e0	Sys_RemoveDirTree	win32/win_common.cpp	Mac debug symbols
+0045c860	Sys_InitMainThread	universal/win_threads.cpp	Mac debug symbols
+0045c870	Sys_IsRenderThread	universal/win_threads.cpp	later Call of Duty
+0045c880	Sys_IsMainThread	universal/win_threads.cpp	Mac debug symbols
+0045c890	Sys_SetValue	universal/win_threads.cpp	Mac debug symbols
+0045c8b0	Sys_GetValue	universal/win_threads.cpp	Mac debug symbols
+0045c8c0	adler32	zlib/adler32.c	library source
+0045c9f0	compress2	zlib/compress.c	library source
+0045caa0	compress	zlib/compress.c	library source
+0045cac0	deflateSetDictionary	zlib/deflate.c	library source
+0045cbb0	putShortMSB	zlib/deflate.c	library source
+0045cbe0	flush_pending	zlib/deflate.c	library source
+0045cc50	deflate	zlib/deflate.c	library source
+0045cee0	deflateEnd	zlib/deflate.c	library source
+0045cfa0	deflateCopy	zlib/deflate.c	library source
+0045d150	read_buf	zlib/deflate.c	library source
+0045d1c0	lm_init	zlib/deflate.c	library source
+0045d250	longest_match	zlib/deflate.c	library source
+0045d3c0	fill_window	zlib/deflate.c	library source
+0045d550	deflate_stored	zlib/deflate.c	library source
+0045d760	deflate_fast	zlib/deflate.c	library source
+0045dad0	deflate_slow	zlib/deflate.c	library source
+0045dec0	deflateReset	zlib/deflate.c	library source
+0045df40	deflateParams	zlib/deflate.c	library source
+0045e1c0	deflateInit2_	zlib/deflate.c	library source
+0045e3b0	deflateInit_	zlib/deflate.c	library source
+0045e3e0	inflate_blocks_reset	zlib/infblock.c	library source
+0045e460	inflate_blocks_new	zlib/infblock.c	library source
+0045e500	inflate_blocks	zlib/infblock.c	library source
+0045f090	inflate_blocks_free	zlib/infblock.c	library source
+0045f120	inflate_set_dictionary	zlib/infblock.c	library source
+0045f160	inflate_blocks_sync_point	zlib/infblock.c	library source
+0045f170	inflate_codes_new	zlib/infcodes.c	library source
+0045f1b0	inflate_codes	zlib/infcodes.c	library source
+0045f8d0	inflate_codes_free	zlib/infcodes.c	library source
+0045f8f0	inflate_fast	zlib/inffast.c	library source
+0045fc90	inflateReset	zlib/inflate.c	library source
+0045fce0	inflateEnd	zlib/inflate.c	library source
+0045fd30	inflateInit2_	zlib/inflate.c	library source
+0045fe30	inflateInit_	zlib/inflate.c	library source
+0045fe50	inflate	zlib/inflate.c	library source
+00460250	inflateSetDictionary	zlib/inflate.c	library source
+004602e0	inflateSync	zlib/inflate.c	library source
+004603b0	inflateSyncPoint	zlib/inflate.c	library source
+004603e0	huft_build	zlib/inftrees.c	library source
+004608d0	inflate_trees_bits	zlib/inftrees.c	library source
+00460980	inflate_trees_dynamic	zlib/inftrees.c	library source
+00460b10	inflate_trees_fixed	zlib/inftrees.c	library source
+00460b40	inflate_flush	zlib/infutil.c	library source
+00460c80	tr_static_init	zlib/trees.c	library source
+00460c90	init_block	zlib/trees.c	library source
+00460d00	pqdownheap	zlib/trees.c	library source
+00460dd0	gen_bitlen	zlib/trees.c	library source
+00461010	scan_tree	zlib/trees.c	library source
+004610f0	send_tree	zlib/trees.c	library source
+00461600	send_all_trees	zlib/trees.c	library source
+00461870	_tr_tally	zlib/trees.c	library source
+00461920	compress_block	zlib/trees.c	library source
+00461d40	set_data_type	zlib/trees.c	library source
+00461dd0	bi_reverse	zlib/trees.c	library source
+00461df0	bi_flush	zlib/trees.c	library source
+00461e70	bi_windup	zlib/trees.c	library source
+00461ee0	copy_block	zlib/trees.c	library source
+00461f70	_tr_init	zlib/trees.c	library source
+00461fe0	gen_codes	zlib/trees.c	library source
+00462070	build_tree	zlib/trees.c	library source
+00462270	build_bl_tree	zlib/trees.c	library source
+004622e0	_tr_stored_block	zlib/trees.c	library source
+00462380	_tr_align	zlib/trees.c	library source
+00462580	_tr_flush_block	zlib/trees.c	library source
+00462770	uncompress	zlib/uncompr.c	library source
+00462810	unzlocal_getShort	zlib/unzip.c	library source
+00462840	unzlocal_getLong	zlib/unzip.c	library source
+00462870	strcmpcasenosensitive_internal	zlib/unzip.c	library source
+004628b0	unzStringFileNameCompare	zlib/unzip.c	library source
+00462910	unzlocal_SearchCentralDir	zlib/unzip.c	library source
+00462a40	unzReOpen	zlib/unzip.c	library source
+00462a90	unzGetGlobalInfo	zlib/unzip.c	library source
+00462ac0	unzlocal_DosDateToTmuDate	zlib/unzip.c	library source
+00462b10	unzlocal_GetCurrentFileInfoInternal	zlib/unzip.c	library source
+00462e70	unzGetCurrentFileInfo	zlib/unzip.c	library source
+00462ea0	unzGoToFirstFile	zlib/unzip.c	library source
+00462ef0	unzGoToNextFile	zlib/unzip.c	library source
+00462f70	unzGetCurrentFileInfoPosition	zlib/unzip.c	library source
+00462f90	unzSetCurrentFileInfoPosition	zlib/unzip.c	library source
+00462fe0	unzLocateFile	zlib/unzip.c	library source
+00463130	unzlocal_CheckCurrentFileCoherencyHeader	zlib/unzip.c	library source
+004632d0	unzReadCurrentFile	zlib/unzip.c	library source
+00463490	unztell	zlib/unzip.c	library source
+004634b0	unzeof	zlib/unzip.c	library source
+004634e0	unzGetLocalExtrafield	zlib/unzip.c	library source
+00463570	unzCloseCurrentFile	zlib/unzip.c	library source
+004635e0	unzGetGlobalComment	zlib/unzip.c	library source
+00463660	unzOpen	zlib/unzip.c	library source
+004637e0	unzClose	zlib/unzip.c	library source
+00463820	unzOpenCurrentFile	zlib/unzip.c	library source
+00463930	zlibVersion	zlib/zutil.c	library source
+00463940	zError	zlib/zutil.c	library source
+00463960	zcalloc	zlib/zutil.c	library source
+00463980	zcfree	zlib/zutil.c	library source
+004639a0	InitFilesystem	common/initfilesystem.cpp	not recorded
+00463a00	ShutdownFilesystem	common/initfilesystem.cpp	original name unknown
+00478a5b	_ehhandler$?InternString@@YAPADPAUStrTable@@PBD@Z	universal/assertive.cpp	made by the compiler

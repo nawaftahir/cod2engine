@@ -15,7 +15,6 @@ struct FxChannel
 	FxRange scaleRange;
 };
 
-// Pre-curve channel description kept for old effect files.
 struct FxChannelBackwardCompatible
 {
 	FxRange start[3];
@@ -48,14 +47,14 @@ void FxChannel_CreateDefault( FxChannel *createe, int dimensions, float value1, 
 	Vector2Set( &createe->scaleRange.min, 1.0f, 1.0f );
 }
 
-// Nothing in the game calls this; original name unknown.
+// original name unknown
 void FxChannel_Copy( const FxChannel *source, FxChannel *target )
 {
 	target->curve = FxCurve_Reference( source->curve );
 	target->scaleRange = source->scaleRange;
 }
 
-// The three curve shapes a migrated channel can take; original names unknown.
+// original names unknown
 static void FxChannel_CreateLinear( FxChannel *target, int dimensions, const float *startVals, const float *endVals )
 {
 	float keys[16];

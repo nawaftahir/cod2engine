@@ -1,0 +1,778 @@
+#include "../qcommon/qcommon.h"
+#include "g_shared.h"
+#include "g_local.h"
+#include "g_scr_main.h"
+#include "../script/script_public.h"
+
+#define HEOFS( x ) ( (int)&( ( (game_hudelem_t *)0 )->x ) )
+
+ALIGNED(128) game_hudelem_t g_hudelems[MAX_HUDELEMENTS];
+
+void HudElem_SetLocalizedString( game_hudelem_t *hud, int offset );
+void HudElem_SetBoolean( game_hudelem_t *hud, int offset );
+void HudElem_SetColor(game_hudelem_t *hud, int offset);
+void HudElem_GetColor( game_hudelem_t *hud, int offset );
+void HudElem_SetAlpha( game_hudelem_t *hud, int offset );
+void HudElem_GetAlpha( game_hudelem_t *hud, int offset );
+void HudElem_SetFontScale( game_hudelem_t *hud, int offset );
+void HudElem_SetFont( game_hudelem_t *hud, int offset );
+void HudElem_GetFont( game_hudelem_t *hud, int offset );
+void HudElem_SetAlignX( game_hudelem_t *hud, int offset );
+void HudElem_GetAlignX( game_hudelem_t *hud, int offset );
+void HudElem_SetAlignY( game_hudelem_t *hud, int offset );
+void HudElem_GetAlignY( game_hudelem_t *hud, int offset );
+void HudElem_SetHorzAlign( game_hudelem_t *hud, int offset );
+void HudElem_GetHorzAlign( game_hudelem_t *hud, int offset );
+void HudElem_SetVertAlign( game_hudelem_t *hud, int offset );
+void HudElem_GetVertAlign( game_hudelem_t *hud, int offset );
+static const game_hudelem_field_t fields[] =
+{
+	{ "x", HEOFS( elem.x ), F_FLOAT, 0, 0, NULL, NULL },
+	{ "y", HEOFS( elem.y ), F_FLOAT, 0, 0, NULL, NULL },
+	{ "z", HEOFS( elem.z ), F_FLOAT, 0, 0, NULL, NULL },
+	{ "fontscale", HEOFS( elem.fontScale ), F_FLOAT, -1, 0, HudElem_SetFontScale, NULL },
+	{ "font", HEOFS( elem.font ), F_INT, -1, 0, HudElem_SetFont, HudElem_GetFont },
+	{ "alignx", HEOFS( elem.alignOrg ), F_INT, 3, 2, HudElem_SetAlignX, HudElem_GetAlignX },
+	{ "aligny", HEOFS( elem.alignOrg ), F_INT, 3, 0, HudElem_SetAlignY, HudElem_GetAlignY },
+	{ "horzalign", HEOFS( elem.alignScreen ), F_INT, 7, 3, HudElem_SetHorzAlign, HudElem_GetHorzAlign },
+	{ "vertalign", HEOFS( elem.alignScreen ), F_INT, 7, 0, HudElem_SetVertAlign, HudElem_GetVertAlign },
+	{ "color", HEOFS( elem.color ), F_INT, -1, 0, HudElem_SetColor, HudElem_GetColor },
+	{ "alpha", HEOFS( elem.color ), F_INT, -1, 0, HudElem_SetAlpha, HudElem_GetAlpha },
+	{ "label", HEOFS( elem.label ), F_INT, -1, 0, HudElem_SetLocalizedString, NULL },
+	{ "sort", HEOFS( elem.sort ), F_FLOAT, 0, 0, NULL, NULL },
+	{ "foreground", HEOFS( elem.foreground ), F_INT, -1, 0, HudElem_SetBoolean, NULL },
+	{ NULL, 0, F_INT, 0, 0, NULL, NULL }
+};
+
+static const char *g_he_font[] = { "default", "bigfixed", "smallfixed" };
+static const char *g_he_alignx[] = { "left", "center", "right" };
+static const char *g_he_aligny[] = { "top", "middle", "bottom" };
+
+static const char *g_he_horzalign[] =
+{
+	"subleft",
+	"left",
+	"center",
+	"right",
+	"fullscreen",
+	"noscale",
+	"alignto640",
+	"center_safearea"
+};
+
+static const char *g_he_vertalign[] =
+{
+	"subtop",
+	"top",
+	"middle",
+	"bottom",
+	"fullscreen",
+	"noscale",
+	"alignto480",
+	"center_safearea"
+};
+
+void HudElem_ClearTypeSettings( game_hudelem_t *hud )
+{
+	hud->elem.width = 0;
+	hud->elem.height = 0;
+	hud->elem.materialIndex = 0;
+	hud->elem.fromX = 0;
+	hud->elem.fromY = 0;
+	hud->elem.fromAlignOrg = 0;
+	hud->elem.fromAlignScreen = 0;
+	hud->elem.fromWidth = 0;
+	hud->elem.fromHeight = 0;
+	hud->elem.scaleStartTime = 0;
+	hud->elem.scaleTime = 0;
+	hud->elem.time = 0;
+	hud->elem.duration = 0;
+	hud->elem.value = 0;
+	hud->elem.text = 0;
+}
+
+void HudElem_SetDefaults( game_hudelem_t *hud )
+{
+	assert((unsigned)(hud - g_hudelems) < ARRAY_COUNT( g_hudelems ));
+
+	hud->elem.type = HE_TYPE_TEXT;
+	hud->elem.x = 0;
+	hud->elem.y = 0;
+	hud->elem.z = 0;
+	hud->elem.fontScale = 1.0f;
+	hud->elem.font = 0;
+	hud->elem.alignOrg = 0;
+	hud->elem.alignScreen = 0;
+	hud->elem.color.rgba = 0xffffffff;
+	hud->elem.fromColor.rgba = 0;
+	hud->elem.fadeStartTime = 0;
+	hud->elem.fadeTime = 0;
+	hud->elem.label = 0;
+	hud->elem.sort = 0;
+	hud->elem.foreground.rgba = 0;
+
+	HudElem_ClearTypeSettings(hud);
+}
+
+game_hudelem_t *HudElem_Alloc()
+{
+	for ( int i = 0; i < ARRAY_COUNT(g_hudelems); i++ )
+	{
+		if ( g_hudelems[i].elem.type == HE_TYPE_FREE )
+		{
+			HudElem_SetDefaults(&g_hudelems[i]);
+			return &g_hudelems[i];
+		}
+	}
+
+	return NULL;
+}
+
+void HudElem_Free( game_hudelem_t *hud )
+{
+	assert((unsigned)(hud - g_hudelems) < ARRAY_COUNT( g_hudelems ));
+	assert(hud->elem.type > HE_TYPE_FREE && hud->elem.type < HE_TYPE_COUNT);
+	Scr_FreeHudElem(hud);
+	hud->elem.type = HE_TYPE_FREE;
+}
+
+void HudElem_DestroyAll()
+{
+	for ( int i = 0; i < ARRAY_COUNT(g_hudelems); i++ )
+	{
+		if ( g_hudelems[i].elem.type == HE_TYPE_FREE )
+		{
+			continue;
+		}
+
+		HudElem_Free(&g_hudelems[i]);
+	}
+
+	memset(g_hudelems, 0, sizeof(g_hudelems));
+}
+
+static void HudElem_SetEnumString( game_hudelem_t *hud, const game_hudelem_field_t *f, const char **names, int nameCount )
+{
+	int nameIndex;
+	const char *selectedName;
+	char errormsg[2048];
+	int *value;
+
+	assert(hud);
+	assert(f);
+	assert(names);
+	assert(nameCount > 0);
+
+	value = (int *)((byte *)hud + f->ofs);
+	selectedName = Scr_GetString(0);
+
+	for ( nameIndex = 0; nameIndex < nameCount; nameIndex++ )
+	{
+		if ( !I_stricmp(selectedName, names[nameIndex]) )
+		{
+			*value &= ~(f->mask << f->shift);
+			*value |= nameIndex << f->shift;
+			return;
+		}
+	}
+
+	sprintf(errormsg, "\"%s\" is not a valid value for hudelem field \"%s\"\nShould be one of:", selectedName, f->name);
+
+	for ( nameIndex = 0; nameIndex < nameCount; nameIndex++ )
+	{
+		strncat(errormsg, va(" %s", names[nameIndex]), sizeof(errormsg));
+		errormsg[sizeof(errormsg) - 1] = 0;
+	}
+
+	Scr_Error(errormsg);
+}
+
+void HudElem_GetEnumString( game_hudelem_t *hud, const game_hudelem_field_t *f, const char **names, int nameCount )
+{
+	int *value;
+	int index;
+
+	value = (int *)( (byte *)hud + f->ofs );
+	index = ( *value >> f->shift ) & f->mask;
+	Scr_AddString(names[index]);
+}
+
+void HudElem_SetLocalizedString( game_hudelem_t *hud, int offset )
+{
+	const game_hudelem_field_t *f;
+	char string[1024];
+
+	f = &fields[offset];
+	Scr_ConstructMessageString(0, 0, "Hud Elem String", string, sizeof(string));
+
+	*(int *)((byte *)hud + f->ofs) = G_LocalizedStringIndex(string);
+}
+
+void HudElem_SetBoolean( game_hudelem_t *hud, int offset )
+{
+	const game_hudelem_field_t *f;
+	int value;
+
+	f = &fields[offset];
+	value = Scr_GetInt(0);
+	*(int *)((byte *)hud + f->ofs) = value;
+}
+
+void HudElem_SetColor(game_hudelem_t *hud, int offset)
+{
+	vec3_t color;
+	assert(fields[offset].ofs == HEOFS( elem.color ));
+
+	Scr_GetVector(0, color);
+
+	hud->elem.color.split.r = I_fround(I_fmax(0.0f, I_fmin(1.0f, color[0])) * 255);
+	hud->elem.color.split.g = I_fround(I_fmax(0.0f, I_fmin(1.0f, color[1])) * 255);
+	hud->elem.color.split.b = I_fround(I_fmax(0.0f, I_fmin(1.0f, color[2])) * 255);
+}
+
+void HudElem_GetColor( game_hudelem_t *hud, int offset )
+{
+	vec3_t color;
+
+	assert(fields[offset].ofs == HEOFS( elem.color ));
+
+	color[0] = hud->elem.color.split.r * (1.0f/255);
+	color[1] = hud->elem.color.split.g * (1.0f/255);
+	color[2] = hud->elem.color.split.b * (1.0f/255);
+
+	Scr_AddVector(color);
+}
+
+void HudElem_SetAlpha( game_hudelem_t *hud, int offset )
+{
+	float alpha;
+	assert(fields[offset].ofs == HEOFS( elem.color ));
+
+	alpha = Scr_GetFloat(0);
+	hud->elem.color.split.a = I_fround(I_fmax(0.0f, I_fmin(1.0f, alpha)) * 255);
+}
+
+void HudElem_GetAlpha( game_hudelem_t *hud, int offset )
+{
+	assert(fields[offset].ofs == HEOFS( elem.color ));
+	Scr_AddFloat(hud->elem.color.split.a * (1.0f/255));
+}
+
+void HudElem_SetFontScale( game_hudelem_t *hud, int offset )
+{
+	float scale;
+
+	assert(fields[offset].ofs == HEOFS( elem.fontScale ));
+	scale = Scr_GetFloat(0);
+
+	if ( scale <= 0 )
+	{
+		Scr_Error(va("font scale was %g; should be > 0", scale));
+	}
+
+	hud->elem.fontScale = scale;
+}
+
+void HudElem_SetFont( game_hudelem_t *hud, int offset )
+{
+	HudElem_SetEnumString(hud, &fields[offset], g_he_font, ARRAY_COUNT(g_he_font));
+}
+
+void HudElem_GetFont( game_hudelem_t *hud, int offset )
+{
+	HudElem_GetEnumString(hud, &fields[offset], g_he_font, ARRAY_COUNT(g_he_font));
+}
+
+void HudElem_SetAlignX( game_hudelem_t *hud, int offset )
+{
+	HudElem_SetEnumString(hud, &fields[offset], g_he_alignx, ARRAY_COUNT(g_he_alignx));
+}
+
+void HudElem_GetAlignX( game_hudelem_t *hud, int offset )
+{
+	HudElem_GetEnumString(hud, &fields[offset], g_he_alignx, ARRAY_COUNT(g_he_alignx));
+}
+
+void HudElem_SetAlignY( game_hudelem_t *hud, int offset )
+{
+	HudElem_SetEnumString(hud, &fields[offset], g_he_aligny, ARRAY_COUNT(g_he_aligny));
+}
+
+void HudElem_GetAlignY( game_hudelem_t *hud, int offset )
+{
+	HudElem_GetEnumString(hud, &fields[offset], g_he_aligny, ARRAY_COUNT(g_he_aligny));
+}
+
+void HudElem_SetHorzAlign( game_hudelem_t *hud, int offset )
+{
+	HudElem_SetEnumString(hud, &fields[offset], g_he_horzalign, ARRAY_COUNT(g_he_horzalign));
+}
+
+void HudElem_GetHorzAlign( game_hudelem_t *hud, int offset )
+{
+	HudElem_GetEnumString(hud, &fields[offset], g_he_horzalign, ARRAY_COUNT(g_he_horzalign));
+}
+
+void HudElem_SetVertAlign( game_hudelem_t *hud, int offset )
+{
+	HudElem_SetEnumString(hud, &fields[offset], g_he_vertalign, ARRAY_COUNT(g_he_vertalign));
+}
+
+void HudElem_GetVertAlign( game_hudelem_t *hud, int offset )
+{
+	HudElem_GetEnumString(hud, &fields[offset], g_he_vertalign, ARRAY_COUNT(g_he_vertalign));
+}
+
+void Scr_GetHudElemField( int entnum, int offset )
+{
+	const game_hudelem_field_t *f;
+	game_hudelem_t *hud;
+
+	assert((unsigned)offset < ARRAY_COUNT( fields ) - 1);
+	assert((unsigned)entnum < ARRAY_COUNT( g_hudelems ));
+
+	f = &fields[offset];
+	hud = &g_hudelems[entnum];
+
+	if ( f->getter )
+	{
+		f->getter(hud, offset);
+	}
+	else
+	{
+		Scr_GetGenericField((byte *)hud, f->type, f->ofs);
+	}
+}
+
+void Scr_SetHudElemField( int entnum, int offset )
+{
+	const game_hudelem_field_t *f;
+	game_hudelem_t *hud;
+
+	assert((unsigned)offset < ARRAY_COUNT( fields ) - 1);
+	assert((unsigned)entnum < ARRAY_COUNT( g_hudelems ));
+
+	f = &fields[offset];
+	hud = &g_hudelems[entnum];
+
+	if ( f->setter )
+	{
+		f->setter(hud, offset);
+	}
+	else
+	{
+		Scr_SetGenericField((byte *)hud, f->type, f->ofs);
+	}
+}
+
+void Scr_FreeHudElemConstStrings( game_hudelem_t *hud )
+{
+	const game_hudelem_field_t *f;
+
+	for ( f = fields; f->name; f++ )
+	{
+		if ( f->type == F_STRING )
+		{
+			Scr_SetString((unsigned short *)((byte *)hud + f->ofs), 0);
+		}
+	}
+}
+
+void GScr_NewHudElem()
+{
+	game_hudelem_t *hud;
+
+	hud = HudElem_Alloc();
+
+	if ( !hud )
+		Scr_Error("out of hudelems");
+
+	Scr_AddHudElem(hud);
+}
+
+void GScr_AddFieldsForHudElems()
+{
+	const game_hudelem_field_t *f;
+
+	for ( f = fields; f->name; f++ )
+	{
+		Scr_AddClassField(CLASS_NUM_HUDELEM, f->name, (unsigned short)( f - fields ));
+	}
+}
+
+game_hudelem_t* HECmd_GetHudElem( scr_entref_t entref )
+{
+	if ( entref.classnum == CLASS_NUM_HUDELEM )
+	{
+		assert(entref.entnum < ARRAY_COUNT( g_hudelems ));
+		return &g_hudelems[entref.entnum];
+	}
+
+	Scr_ObjectError("not a hud element");
+	return NULL;
+}
+
+void HECmd_SetText( scr_entref_t entref )
+{
+	char string[1024];
+	game_hudelem_t *hud;
+
+	hud = HECmd_GetHudElem(entref);
+
+	HudElem_ClearTypeSettings(hud);
+
+	hud->elem.type = HE_TYPE_TEXT;
+	Scr_ConstructMessageString(0, 0, "Hud Elem String", string, sizeof(string));
+	hud->elem.text = G_LocalizedStringIndex(string);
+}
+
+void HECmd_SetMaterial( scr_entref_t entref )
+{
+	game_hudelem_t *hud;
+	int numParam;
+	int width;
+	int height;
+	int materialIndex;
+
+	hud = HECmd_GetHudElem(entref);
+	numParam = Scr_GetNumParam();
+
+	if ( numParam != 1 && numParam != 3 )
+	{
+		Scr_Error("Incorrect number of parameters");
+	}
+
+	materialIndex = G_MaterialIndex(Scr_GetString(0));
+
+	if ( numParam == 1 )
+	{
+		width = 0;
+		height = 0;
+	}
+	else
+	{
+		width = Scr_GetInt(1);
+
+		if ( width < 0 )
+		{
+			Scr_ParamError(1, va("width %i < 0", width));
+		}
+
+		height = Scr_GetInt(2);
+
+		if ( height < 0 )
+		{
+			Scr_ParamError(2, va("height %i < 0", height));
+		}
+	}
+
+	HudElem_ClearTypeSettings(hud);
+
+	hud->elem.type = HE_TYPE_MATERIAL;
+	hud->elem.materialIndex = materialIndex;
+	hud->elem.width = width;
+	hud->elem.height = height;
+}
+
+static void HECmd_SetTimer_Internal( scr_entref_t entref, he_type_t type )
+{
+	game_hudelem_t *hud;
+	int iTime;
+	float seconds;
+
+	hud = HECmd_GetHudElem(entref);
+
+	if ( Scr_GetNumParam() != 1 )
+	{
+		Scr_Error(va("Incorrect number of parameters\n"));
+	}
+
+	seconds = Scr_GetFloat(0) * 1000.0f;
+	FAST_CEIL(iTime, seconds);
+
+	if ( iTime <= 0 && type != HE_TYPE_TIMER_UP )
+	{
+		Scr_ParamError(0, va("time %g should be > 0", iTime * 0.001f));
+	}
+
+	HudElem_ClearTypeSettings(hud);
+
+	hud->elem.type = type;
+	hud->elem.time = level.time + iTime;
+}
+
+static void HECmd_SetClock_Internal( scr_entref_t entref, he_type_t type )
+{
+	game_hudelem_t *hud;
+	int numParam;
+	int iTime;
+	int duration;
+	int materialIndex;
+	int width;
+	int height;
+
+	hud = HECmd_GetHudElem(entref);
+	numParam = Scr_GetNumParam();
+
+	if ( numParam != 3 && numParam != 5 )
+	{
+		Scr_Error(va("Incorrect number of parameters"));
+	}
+
+	{
+		float seconds = Scr_GetFloat(0) * 1000;
+		FAST_CEIL(iTime, seconds);
+	}
+
+	if ( iTime <= 0 && type != HE_TYPE_CLOCK_UP )
+	{
+		Scr_ParamError(0, va("time %g should be > 0", iTime * 0.001f));
+	}
+
+	{
+		float seconds = Scr_GetFloat(1) * 1000;
+		FAST_CEIL(duration, seconds);
+	}
+
+	if ( duration <= 0 )
+	{
+		Scr_ParamError(1, va("duration %g should be > 0", duration * 0.001f));
+	}
+
+	materialIndex = G_MaterialIndex(Scr_GetString(2));
+
+	if ( numParam == 3 )
+	{
+		width = 0;
+		height = 0;
+	}
+	else
+	{
+		width = Scr_GetInt(3);
+
+		if ( width < 0 )
+		{
+			Scr_ParamError(3, va("width %i < 0", width));
+		}
+
+		height = Scr_GetInt(4);
+
+		if ( height < 0 )
+		{
+			Scr_ParamError(4, va("height %i < 0", height));
+		}
+	}
+
+	HudElem_ClearTypeSettings(hud);
+
+	hud->elem.type = type;
+	hud->elem.time = level.time + iTime;
+	hud->elem.duration = duration;
+	hud->elem.materialIndex = materialIndex;
+	hud->elem.width = width;
+	hud->elem.height = height;
+}
+
+void HECmd_SetTimer( scr_entref_t entref )
+{
+	HECmd_SetTimer_Internal(entref, HE_TYPE_TIMER_DOWN);
+}
+
+void HECmd_SetTimerUp( scr_entref_t entref )
+{
+	HECmd_SetTimer_Internal(entref, HE_TYPE_TIMER_UP);
+}
+
+void HECmd_SetTenthsTimer( scr_entref_t entref )
+{
+	HECmd_SetTimer_Internal(entref, HE_TYPE_TENTHS_TIMER_DOWN);
+}
+
+void HECmd_SetTenthsTimerUp( scr_entref_t entref )
+{
+	HECmd_SetTimer_Internal(entref, HE_TYPE_TENTHS_TIMER_UP);
+}
+
+void HECmd_SetClock( scr_entref_t entref )
+{
+	HECmd_SetClock_Internal(entref, HE_TYPE_CLOCK_DOWN);
+}
+
+void HECmd_SetClockUp( scr_entref_t entref )
+{
+	HECmd_SetClock_Internal(entref, HE_TYPE_CLOCK_UP);
+}
+
+void HECmd_SetValue( scr_entref_t entref )
+{
+	float value;
+	game_hudelem_t *hud;
+
+	hud = HECmd_GetHudElem(entref);
+	value = Scr_GetFloat(0);
+
+	HudElem_ClearTypeSettings(hud);
+
+	hud->elem.type = HE_TYPE_VALUE;
+	hud->elem.value = value;
+}
+
+void HECmd_FadeOverTime( scr_entref_t entref )
+{
+	game_hudelem_t *hud;
+	float fadeTime;
+
+	hud = HECmd_GetHudElem(entref);
+	fadeTime = Scr_GetFloat(0);
+
+	if ( fadeTime <= 0 )
+	{
+		Scr_ParamError(0, va("fade time %g <= 0", fadeTime));
+	}
+	else if ( fadeTime > 60 )
+	{
+		Scr_ParamError(0, va("fade time %g > 60", fadeTime));
+	}
+
+	BG_LerpHudColors(&hud->elem, level.time, &hud->elem.fromColor);
+	hud->elem.fadeStartTime = level.time;
+	hud->elem.fadeTime = I_fround(fadeTime * 1000);
+}
+
+void HECmd_ScaleOverTime( scr_entref_t entref )
+{
+	game_hudelem_t *hud;
+	float scaleTime;
+	int width;
+	int height;
+
+	hud = HECmd_GetHudElem(entref);
+
+	if ( Scr_GetNumParam() != 3 )
+	{
+		Scr_Error("hudelem scaleOverTime(time_in_seconds, new_width, new_height)");
+	}
+
+	scaleTime = Scr_GetFloat(0);
+
+	if ( scaleTime <= 0 )
+	{
+		Scr_ParamError(0, va("scale time %g <= 0", scaleTime));
+	}
+
+	else if ( scaleTime > 60 )
+	{
+		Scr_ParamError(0, va("scale time %g > 60", scaleTime));
+	}
+
+	width = Scr_GetInt(1);
+	height = Scr_GetInt(2);
+
+	hud->elem.scaleStartTime = level.time;
+	hud->elem.scaleTime = I_fround(scaleTime * 1000);
+	hud->elem.fromWidth = hud->elem.width;
+	hud->elem.fromHeight = hud->elem.height;
+	hud->elem.width = width;
+	hud->elem.height = height;
+}
+
+void HECmd_MoveOverTime( scr_entref_t entref )
+{
+	game_hudelem_t *hud;
+	float movetime;
+
+	hud = HECmd_GetHudElem(entref);
+	movetime = Scr_GetFloat(0);
+
+	if ( movetime <= 0 )
+	{
+		Scr_ParamError(0, va("move time %g <= 0", movetime));
+	}
+
+	else if ( movetime > 60 )
+	{
+		Scr_ParamError(0, va("move time %g > 60", movetime));
+	}
+
+	hud->elem.moveStartTime = level.time;
+	hud->elem.moveTime = I_fround(movetime * 1000);
+	hud->elem.fromX = hud->elem.x;
+	hud->elem.fromY = hud->elem.y;
+	hud->elem.fromAlignOrg = hud->elem.alignOrg;
+	hud->elem.fromAlignScreen = hud->elem.alignScreen;
+}
+
+void HECmd_Reset( scr_entref_t entref )
+{
+	game_hudelem_t *hud;
+
+	hud = HECmd_GetHudElem(entref);
+	HudElem_SetDefaults(hud);
+}
+
+void HECmd_Destroy( scr_entref_t entref )
+{
+	game_hudelem_t *hud;
+
+	hud = HECmd_GetHudElem(entref);
+	HudElem_Free(hud);
+}
+
+static const BuiltinMethodDef methods[] =
+{
+	{"settext", HECmd_SetText, 0 },
+	{"setshader", HECmd_SetMaterial, 0 },
+	{"settimer", HECmd_SetTimer, 0 },
+	{"settimerup", HECmd_SetTimerUp, 0 },
+	{"settenthstimer", HECmd_SetTenthsTimer, 0 },
+	{"settenthstimerup", HECmd_SetTenthsTimerUp, 0 },
+	{"setclock", HECmd_SetClock, 0 },
+	{"setclockup", HECmd_SetClockUp, 0 },
+	{"setvalue", HECmd_SetValue, 0 },
+	{"fadeovertime", HECmd_FadeOverTime, 0 },
+	{"scaleovertime", HECmd_ScaleOverTime, 0 },
+	{"moveovertime", HECmd_MoveOverTime, 0 },
+	{"reset", HECmd_Reset, 0 },
+	{"destroy", HECmd_Destroy, 0 }
+};
+
+void (*HudElem_GetMethod( const char **pName ))( scr_entref_t )
+{
+	int i;
+	const char *name;
+
+	name = *pName;
+
+	for ( i = 0; i < ARRAY_COUNT(methods); i++ )
+	{
+		if ( !strcmp(name, methods[i].actionString) )
+		{
+			*pName = methods[i].actionString;
+			return methods[i].actionFunc;
+		}
+	}
+
+	return NULL;
+}
+
+void HudElem_UpdateClient( gclient_t *client )
+{
+	unsigned int i;
+	hudelem_t *elem;
+	game_hudelem_t *hud;
+
+	assert(client);
+
+	elem = client->ps.hud.elem;
+	memset(elem, 0, sizeof(client->ps.hud.elem));
+
+	for ( hud = g_hudelems, i = 0; i < MAX_HUDELEMENTS; i++, hud++ )
+	{
+		if ( hud->elem.type != HE_TYPE_FREE )
+		{
+			hudelem_t *dest = elem++;
+			*dest = hud->elem;
+		}
+	}
+}
+

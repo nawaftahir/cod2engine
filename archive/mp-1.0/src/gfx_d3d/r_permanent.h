@@ -1,4 +1,3 @@
-// Shared PC permanent renderer state; storage remains owned by r_init.cpp.
 #pragma once
 #include <stddef.h>
 

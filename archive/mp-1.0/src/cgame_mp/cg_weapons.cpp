@@ -221,8 +221,6 @@ static void StartWeaponAnim(int weaponNum, struct XAnimTree_s *tree, int activeA
 
 
 
-
-// kisak name; retail 0x4cd480
 static void StartWeaponAnim(int weaponNum, struct XAnimTree_s *tree, int activeAnim)
 {
     int i;
@@ -684,7 +682,7 @@ void CG_RegisterWeapon(int weaponNum)
     }
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void ChangeViewmodelDobj(int weaponIdx, const char *handModel)
 {
     weaponInfo_t *weapInfo;
@@ -823,7 +821,6 @@ void CalculateWeaponPosition_SwayMovement(float *origin)
     origin[2] = cg->swayOffset[2] + origin[2];
 }
 
-// com_math.h
 inline float I_fmax(const float x, const float y)
 {
     return I_fsel(x - y, x, y);
@@ -1062,7 +1059,7 @@ void CalculateWeaponPostion_PositionToADS(void)
     }
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void WeaponFlash(int dobjHandle, int weaponNum, int bViewFlash, const vec_t *origin, unsigned int flashTag)
 {
     void *fx;
@@ -1806,7 +1803,7 @@ void CG_FireWeapon(centity_t *cent, int event, int barrel)
         return;
     }
 
-    ent = &cent->nextState; // retail reloads ent->weapon below
+    ent = &cent->nextState;
     weapInfo = &cg_weaponsArray[ent->weapon];
     cent->bMuzzleFlash = 1;
 
@@ -1922,7 +1919,6 @@ void CG_SpawnTracer(vec_t *pstart, vec_t *pend)
     VectorScale(dir, cg_tracerSpeed->current.value, le->pos.trDelta);
 }
 
-// retail 0x4d1340; Kisak name (SUPPORTED)
 inline float CalcTracerFinalScale(float tracerScaleDistRange, float dist, float tracerScale)
 {
     float scale;
@@ -1938,8 +1934,6 @@ inline float CalcTracerFinalScale(float tracerScaleDistRange, float dist, float 
     return tracerScale;
 }
 
-
-// retail 0x4d1390; Kisak name (SUPPORTED)
 static void ScaleTracer(const float *start, const float *finish, float *startWidth, float *finishWidth)
 {
     float startDist;
@@ -1965,7 +1959,6 @@ static void ScaleTracer(const float *start, const float *finish, float *startWid
     }
 }
 
-// Q3 CG_Tracer shape
 void CG_DrawTracer(vec_t *start, vec_t *finish)
 {
     vec3_t forward;
@@ -2070,7 +2063,6 @@ static qboolean __attribute_regparm__(3) CG_CalcMuzzlePoint(int entityNum, vec_t
     return 1;
 }
 
-// Tracer and whizby for a bullet hit. Name from the Mac Steam symbols.
 static void CG_BulletTrajectoryEffects(int sourceEntityNum, vec_t *position, unsigned int flashTag)
 {
     vec3_t muzzle;
@@ -2088,7 +2080,6 @@ static void CG_BulletTrajectoryEffects(int sourceEntityNum, vec_t *position, uns
 void CG_BulletHitEvent(int sourceEntityNum, vec_t *position, vec_t *normal, vec_t *reflected, int surfType, int event)
 {
     snd_alias_list_t *alias;
-    // table rows: 23 surface types each
     const FxEffectDef *fxNormal;
     const FxEffectDef *fxReflect;
 
@@ -2137,7 +2128,7 @@ void CG_BulletHitClientEvent(int sourceEntityNum, vec_t *position, int surfType,
     CG_BulletTrajectoryEffects(sourceEntityNum, position, *s_barrelTags[0]);
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void ParseWeaponDefFiles(const char **ppszFiles, int iNumFiles)
 {
     const char *name;

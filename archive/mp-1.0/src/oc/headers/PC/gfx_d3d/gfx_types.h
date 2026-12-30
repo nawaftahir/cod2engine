@@ -825,7 +825,6 @@ struct DxGlobals {
     IDirect3DQuery9 *flushGpuQuery;
     int gpuSyncDelay;
 #if GFX_VERSION >= 13
-    // 1.3 layout, see gfx_d3d/r_local.h
     Bool flushGpuQueryIssued;
     volatile LONG frameData;
     Bool capsMinFilterBit;
@@ -861,7 +860,6 @@ struct DxGlobals {
     byte *tempSkinBuf;
     int tempSkinPos;
 #else
-    // 1.3 SMP state, Retail 101d49cc/d0/d1 (dx+2ddc..); names from KisakCOD r_glob
     int smpFrame;
     Bool haveThreadOwnership;
     Bool startedRenderThread;

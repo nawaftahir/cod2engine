@@ -30,7 +30,6 @@ static void SE_R_ListFiles( const char *psExtension, const char *psDir, std::str
 	dirFiles = FS_ListFiles(psDir, "/", FS_LIST_PURE_ONLY, &numdirs, 10);
 	for ( i = 0; i < numdirs; i++ )
 	{
-		// skip blanks, plus ".", ".." etc
 		if ( dirFiles[i][0] && dirFiles[i][0] != '.' )
 		{
 			char sDirName[MAX_QPATH];

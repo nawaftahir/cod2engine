@@ -1,7 +1,5 @@
 #pragma once
 
-// Sound alias system: csv-defined aliases, loaded per system (ui/cgame/game).
-
 enum snd_alias_system_t
 {
 	SASYS_UI = 0,
@@ -74,8 +72,6 @@ struct SoundFileInfo
 	SoundFile *files;
 };
 
-// flags: bit 0 looping, 1 master, 2 slave, 3 full dry level, 4 no wet level,
-// bits 5-6 snd_alias_type_t, bits 7-10 channel
 struct snd_alias_t
 {
 	const char *aliasName;

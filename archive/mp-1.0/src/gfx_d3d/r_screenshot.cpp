@@ -1,11 +1,9 @@
-// Screenshots, console captures and cubemap shots.
 #include "r_local.h"
 #include <math.h>
 #include <stdio.h>
 #include <dxerr9.h>
 #include "gfx.h"
 
-// r_screenshot.cpp - cubemap shots and screenshots.
 extern "C" void Com_Memcpy(void *dest, const void *src, int count);
 Bool R_GetFrontBufferData(int x, int y, int width, int height, int bytesPerPixel, byte *buffer);
 void R_DownsamplePixelData(int oldSize, int newSize, int stride, int bytesPerPixel, byte *src, byte *dst);
@@ -21,16 +19,13 @@ struct CubemapShotGlob
     unsigned char *pixels[6];
 };
 
-// Retail 0x10696bb4
 CubemapShotGlob cubeShotGlob;
-// Stand-in: retail has 4 unreferenced bytes here (10696bcc).
 int r_screenshotUnknown;
 
 void RB_SetRenderTarget(GfxRenderTargetId newTargetId);
 void R_GammaCorrect(int bufferSize, byte *buffer);
 extern const dvar_t *r_overbrightBits;
 
-// Retail 0x101903a8; index 0 is CUBEMAPSHOT_NONE.
 const float cubemapShotAxis[7][3][3] =
 {
     { { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f }, { 0.0f, 0.0f, 0.0f } },
@@ -44,12 +39,8 @@ const float cubemapShotAxis[7][3][3] =
 
 float FresnelTerm(float n0, float n1, float cosIncidentAngle);
 
-// Console screenshot and level shot capture.
 extern vidConfig_t vidConfig;
 
-// Retail 1076a834: shared numbering for JPEG and TGA console captures.
-/* Retail keeps this counter at 1076a834, the function-static slot after q_shared
-   (Mac: R_ScreenshotCommand::lastNumber); the q_shared stand-in holds that slot. */
 extern int q_sharedUnknownTail;
 #define lastScreenShotNumber q_sharedUnknownTail
 
@@ -93,7 +84,6 @@ void R_Cmd_ScreenshotJpeg();
 static __forceinline void R_TakeScreenshotJpg(int x, int y, int width, int height, const char *filename);
 void R_SaveGameShot(const char *name);
 
-// Retail 10025960: invalid signed numbers use the final screenshot name.
 void R_ScreenshotFilename(int number, const char *extension, char *filename)
 {
     if (number < 0 || number > 9999)
@@ -227,7 +217,6 @@ void R_ResampleImage(int oldWidth, int oldHeight, int newWidth, int newHeight, i
     }
 }
 
-// Retail: retail 0x10025e80; the PC path captures the D3D front buffer.
 Bool R_GetFrontBufferData(int x, int y, int width, int height, int bytesPerPixel, byte *buffer)
 {
     IDirect3DSurface9 *surface = NULL;
@@ -348,7 +337,6 @@ byte *R_TakeResampledScreenshot(int width, int height, int bytesPerPixel, int he
     int allocWidth = I_max(width, vidConfig.width);
     int allocHeight = I_max(height, vidConfig.height);
     byte *buffer = (byte *)ri.Z_MallocInternal(allocWidth * allocHeight * bytesPerPixel + headerSize);
-    // Retail captures at the buffer start, then resamples after the header.
     if (!R_GetFrontBufferData(0, 0, vidConfig.width, vidConfig.height, bytesPerPixel, buffer))
     {
         ri.Z_FreeInternal(buffer);
@@ -375,7 +363,6 @@ void R_TakeScreenshotTga(int x, int y, int width, int height, const char *filena
     ri.Z_FreeInternal(buffer);
 }
 
-// Retail 10026240/78: capture failure still frees the pixel allocation.
 static __forceinline void R_TakeScreenshotJpg(int x, int y, int width, int height, const char *filename)
 {
     byte *buffer = (byte *)ri.Z_MallocInternal(width * height * 3);
@@ -384,7 +371,6 @@ static __forceinline void R_TakeScreenshotJpg(int x, int y, int width, int heigh
     ri.Z_FreeInternal(buffer);
 }
 
-// Retail: retail 0x10026290 reads GfxWorld::baseName at +4.
 void R_LevelShot()
 {
     char filename[256];
@@ -404,7 +390,6 @@ void R_LevelShot()
     }
 }
 
-// Retail 10026330/101: savegame thumbnails use512-square resampled JPEGs.
 void R_SaveGameShot(const char *name)
 {
     char filename[256];
@@ -417,7 +402,6 @@ void R_SaveGameShot(const char *name)
     }
 }
 
-// Retail 100263a0/567: preserve the original9999 rejection and negative-counter fallback.
 void R_ScreenshotCommand(int type)
 {
     const char *extension;
@@ -477,7 +461,6 @@ void R_ScreenshotCommand(int type)
         ri.Printf(0, "Wrote %s\n", filename);
 }
 
-// Retail 100265e0: the ray is normalized before using its Z for Fresnel alpha.
 static __declspec(noinline) byte R_CubemapShotCalcReflectionFactor(int shotIndex, int column, int row, float n0, float n1)
 {
     vec3_t direction;
@@ -488,7 +471,6 @@ static __declspec(noinline) byte R_CubemapShotCalcReflectionFactor(int shotIndex
     return (byte)I_fround(FresnelTerm(n0, n1, direction[2]) * 255.0f);
 }
 
-// Retail 100266f0: flip complete BGRA words, leaving the odd middle row alone.
 static __declspec(noinline) void R_CubemapShotFlipVerticalBuffer(byte *buffer)
 {
     for (int row = 0; row < dx.cubemapShotRes / 2; ++row)
@@ -504,7 +486,6 @@ static __declspec(noinline) void R_CubemapShotFlipVerticalBuffer(byte *buffer)
     }
 }
 
-// Name unconfirmed; Retail 10026760/65: retail keeps a standalone copy of the capture tail.
 static __forceinline void R_FinishCubemapShotCapture(int bufferSize, byte *buffer)
 {
     R_GetFrontBufferData(dx.cubemapShotPixelBorder, dx.cubemapShotPixelBorder,
@@ -514,7 +495,6 @@ static __forceinline void R_FinishCubemapShotCapture(int bufferSize, byte *buffe
         R_GammaCorrect(bufferSize, buffer);
 }
 
-// CoD4 name; Retail 100267b0/46: retail keeps a standalone copy of the TGA header init.
 static __forceinline void R_CubemapShotWriteTargaHeader(byte *targa, int resolution)
 {
     memset(targa, 0, 18);
@@ -526,10 +506,9 @@ static __forceinline void R_CubemapShotWriteTargaHeader(byte *targa, int resolut
     targa[16] = 32;
 }
 
-// Retail 100267e0: preserve BGRA channel order after the18-byte TGA header.
 static __declspec(noinline) void R_CopyCubemapShot(const byte *source, byte *targa)
 {
-    byte *pixels = targa + 18;  // skip the 18-byte targa header
+    byte *pixels = targa + 18;
     for (int row = 0; row < dx.cubemapShotRes; ++row)
     {
         for (int column = 0; column < dx.cubemapShotRes; ++column)
@@ -543,7 +522,6 @@ static __declspec(noinline) void R_CopyCubemapShot(const byte *source, byte *tar
     }
 }
 
-// Retail 10026840: only the alpha byte is replaced, including for failed writes.
 static __declspec(noinline) void R_CubemapShotApplyFresnelToTarga(int shotIndex, float n0, float n1, byte *targa)
 {
     for (int row = 0; row < dx.cubemapShotRes; ++row)
@@ -556,7 +534,6 @@ static __declspec(noinline) void R_CubemapShotApplyFresnelToTarga(int shotIndex,
     }
 }
 
-// Retail 100268b0: failed capture still follows the flip/gamma path.
 static __declspec(noinline) void R_CaptureCubemapShot(int shotIndex)
 {
     int bufferSize = dx.cubemapShotRes * dx.cubemapShotRes * 4;
@@ -565,7 +542,6 @@ static __declspec(noinline) void R_CaptureCubemapShot(int shotIndex)
     R_FinishCubemapShotCapture(bufferSize, buffer);
 }
 
-// Retail 10026920: release both buffers without clearing the saved face pointer.
 static __declspec(noinline) void R_CubemapShotWriteTargaFile(int shotIndex, const char *filename, float n0, float n1)
 {
     int fileSize = dx.cubemapShotRes * dx.cubemapShotRes * 4 + 18;
@@ -579,20 +555,17 @@ static __declspec(noinline) void R_CubemapShotWriteTargaFile(int shotIndex, cons
     ri.Z_FreeInternal(cubeShotGlob.pixels[shotIndex - 1]);
 }
 
-// Retail 100269c0; descriptive name, historical helper name unconfirmed.
 static __declspec(noinline) void R_ClearForCubemapShot()
 {
     RB_SetRenderTarget(R_RENDERTARGET_FRAME_BUFFER);
     R_DX_CALL(dx.device->Clear( 0, 0, D3DCLEAR_TARGET | D3DCLEAR_ZBUFFER | D3DCLEAR_STENCIL, D3DCOLOR_ARGB(255,255,0,255), 1, 0 ));
 }
 
-// Name unconfirmed; Retail 10026a40/7: retail keeps a standalone copy of this restore.
 static __forceinline void R_RestoreFrameBufferTarget()
 {
     RB_SetRenderTarget(R_RENDERTARGET_FRAME_BUFFER);
 }
 
-// Retail 10026a50: API59 slot64 narrows both arguments to unsigned shorts.
 void R_BeginCubemapShot(int pixelWidthHeight, int pixelBorder)
 {
     dx.cubemapShotRes = (unsigned short)pixelWidthHeight;
@@ -600,20 +573,17 @@ void R_BeginCubemapShot(int pixelWidthHeight, int pixelBorder)
     R_ClearForCubemapShot();
 }
 
-// Retail 10026a70: API59 slot65 restores the framebuffer after capture.
 void R_EndCubemapShot(int shotIndex)
 {
     R_CaptureCubemapShot(shotIndex);
     R_RestoreFrameBufferTarget();
 }
 
-// Retail 10026a90: API59 slot66 adapts the public filename-first parameter order.
 void R_SaveCubemapShot(const char *filename, int shotIndex, float n0, float n1)
 {
     R_CubemapShotWriteTargaFile(shotIndex, filename, n0, n1);
 }
 
-// CoD4 name; Retail 10026ab0/121: retail keeps a standalone copy.
 static __forceinline void R_GetDirForCubemapPixel(int faceIndex, float x, float y, float *dir)
 {
     int shotIndex = faceIndex + 1;

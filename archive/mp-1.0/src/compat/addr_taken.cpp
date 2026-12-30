@@ -1,4 +1,3 @@
-// Takes the address of these like client code does (renderer imports, callbacks)
 #include "../qcommon/qcommon.h"
 #include "../server_mp/server.h"
 #include "../bgame/bg_public.h"

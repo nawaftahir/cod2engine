@@ -1,4 +1,3 @@
-// PC surface tessellation; the command table is owned by rb_backend.
 #include "gfx.h"
 #include "rb_tess.h"
 #include "r_tess_dispatch.h"
@@ -52,7 +51,6 @@ typedef char rigidTessLayoutCheck[(sizeof(GfxModelRigidSurface) == 56
     && offsetof(DxState, streams) == 0x20d0
     && offsetof(GfxEntity, scale) == 56 && sizeof(GfxDrawPrimArgs) == 20) ? 1 : -1];
 
-// Retail PC skinned-model submission, 10041140..100413b5.
 extern GfxBackEndData *backEndData;
 void XSurfaceGetTris(const XSurface *surface, r_index_t *out, short offset);
 
@@ -62,7 +60,6 @@ typedef char skinnedTessLayoutCheck[(sizeof(GfxModelSkinnedSurface) == 16
     && sizeof(r_vb_state_t) == 12 && offsetof(r_vb_state_t, buffer) == 8
     && offsetof(GfxBackEndData, skinnedCacheVb) == 0x217c78) ? 1 : -1];
 
-// Retail PC particle-cloud submission, 10040ca0..10041024.
 #include <math.h>
 float Vec3Normalize(float *vector);
 
@@ -76,12 +73,10 @@ void MakeNormalVectors(const vec3_t forward, vec3_t right, vec3_t up);
 
 extern const dvar_t *r_railCoreWidth;
 
-// Private name unconfirmed; Retail 1003ee10/68 is an out-of-line two-pointer call.
 #pragma optimize("p", on)
 static int RB_ParticleCloudOriginsMatch(const float *a, const float *b)
 {
     int index = 0;
-    // stand-in: a holds the byte distance from b, for the retail address operand order
     a = (const float *)((const byte *)a - (const byte *)b);
     for (; index < 3; ++index)
     {
@@ -94,8 +89,6 @@ static int RB_ParticleCloudOriginsMatch(const float *a, const float *b)
 
 #pragma optimize("p", off)
 
-/* Header-style inline helpers. Retail keeps uncalled copies at 1003ee60/4, 1003ee70/3,
-   1003ee80/24 (Retail); names unconfirmed. */
 inline IDirect3DIndexBuffer9 *XSurfaceGetIndexBuffer(const XSurface *surface)
 {
     return surface->indexBuffer;
@@ -112,7 +105,6 @@ inline void RB_CheckOptimizedIndexOverflow(int indexCount)
         RB_TessOverflow();
 }
 
-// Private name unconfirmed; Retail 1003eea0/123, called only by RB_TessXModelRigid.
 static void RB_SetWorldMatrixFromBoneAxis(const GfxModelRigidSurface *surface,
     const GfxEntity *ent)
 {
@@ -136,12 +128,10 @@ static void RB_SetWorldMatrixFromBoneAxis(const GfxModelRigidSurface *surface,
     RB_ChangedWorldMatrix(ent->scale);
 }
 
-// Retail 1003ef20 is an actual empty return, not a replacement for missing kinds.
 void RB_TessBad(const surfaceType_t *surfType)
 {
 }
 
-// Retail 1003ef30: declaration1, world vertices, then triangle-fan indices.
 void RB_TessPoly(const surfaceType_t *surfType)
 {
     const srfPoly_t *poly = (const srfPoly_t *)surfType;
@@ -156,7 +146,6 @@ void RB_TessPoly(const surfaceType_t *surfType)
         RB_TessOverflow();
     if (r_rendererInUse->current.integer == 2)
     {
-        // stand-in: user-local byteOffset gets smaller symbol number than poly->verts reload so SIB puts base=poly->verts, index=esi
         int index = 0;
         if (poly->vertCount > 0)
         {
@@ -191,8 +180,6 @@ void RB_TessPoly(const surfaceType_t *surfType)
     tess.vertexCount += poly->vertCount;
 }
 
-// Sprite geometry and projection.
-// Retail 1003f120: corner sums/differences precede the origin addition.
 static void RB_AddQuadStamp(const float *origin, const float *left, const float *up,
     unsigned int color, float s0, float t0, float s1, float t1)
 {
@@ -244,7 +231,6 @@ static void RB_AddQuadStamp(const float *origin, const float *left, const float 
     tess.indexCount += 6;
 }
 
-// Retail 1003f410: corner sums/differences precede the origin addition.
 static void RB_AddQuadStampDx7(const float *origin, const float *left, const float *up,
     unsigned int color, float s0, float t0, float s1, float t1)
 {
@@ -284,7 +270,6 @@ static void RB_AddQuadStampDx7(const float *origin, const float *left, const flo
     tess.indexCount += 6;
 }
 
-// Retail 1003f620: signed frame division; the column byte is at material+0xf.
 static void RB_GetEntityAtlasCoords(const GfxEntity *ent, float *uv)
 {
     const Material *material = ent->customMaterial;
@@ -306,7 +291,6 @@ static void RB_GetEntityAtlasCoords(const GfxEntity *ent, float *uv)
     uv[3] = uv[1] + inverseRows;
 }
 
-// Retail 1003f6c0: lifted origin, BGRA color and optional camera-plane rotation.
 static void RB_BuildSprite(const GfxEntity *ent, const float *radius)
 {
     float origin[3];
@@ -343,7 +327,6 @@ static void RB_BuildSprite(const GfxEntity *ent, const float *radius)
         RB_AddQuadStamp(origin, left, up, color, uv[0], uv[1], uv[2], uv[3]);
 }
 
-// Name unconfirmed; Retail out-of-line copy 1003f8b0/48, inlined by radius projection helpers.
 inline void RB_TransformPointClipW(const float *point, float *outW)
 {
     const D3DMATRIX *matrix = &backEnd.viewParms->viewProjectionMatrix;
@@ -351,7 +334,6 @@ inline void RB_TransformPointClipW(const float *point, float *outW)
         + point[0] * matrix->m[0][3] + matrix->m[3][3];
 }
 
-// Name unconfirmed; Retail out-of-line copy 1003f8e0/66, inlined by RB_WorldRadiusToScreen.
 inline void RB_TransformPointClipXY(const float *point, float *outXy)
 {
     const D3DMATRIX *matrix = &backEnd.viewParms->viewProjectionMatrix;
@@ -363,7 +345,6 @@ inline void RB_TransformPointClipXY(const float *point, float *outXy)
     outXy[1] = y + matrix->m[1][1] * point[1] + matrix->m[3][1];
 }
 
-// Retail 1003f930: reject ordered W<=0, while unordered enters the projection.
 static bool RB_ScreenRadiusToWorld(const float *origin, float height, float *radius)
 {
     const GfxViewParms *view = backEnd.viewParms;
@@ -384,7 +365,6 @@ static bool RB_ScreenRadiusToWorld(const float *origin, float height, float *rad
     return true;
 }
 
-// Retail 1003f9b0: offset the camera origin and project at the entity's W.
 static bool RB_WorldRadiusToScreen(const float *origin, const float *radius, float *screen)
 {
     const GfxViewParms *view = backEnd.viewParms;
@@ -405,7 +385,6 @@ static bool RB_WorldRadiusToScreen(const float *origin, const float *radius, flo
     return true;
 }
 
-// Name unconfirmed; Retail out-of-line copy 1003fab0/48, inlined by RB_TessSprite.
 inline void RB_TessScreenSprite(const GfxEntity *ent)
 {
     float radius[2];
@@ -415,7 +394,6 @@ inline void RB_TessScreenSprite(const GfxEntity *ent)
     RB_BuildSprite(ent, radius);
 }
 
-// Retail 1003fae0: NaN minimum size skips the ordered-positive clamp path.
 static void RB_TessWorldSprite(const GfxEntity *ent)
 {
     const float *entRadius = ent->radius;
@@ -435,7 +413,6 @@ static void RB_TessWorldSprite(const GfxEntity *ent)
     RB_BuildSprite(ent, radius);
 }
 
-// Retail 1003fb50: screen-space sprites use one projected radius for both axes.
 void RB_TessSprite(const GfxEntity *ent)
 {
     if (ent->renderFxFlags & 0x2000)
@@ -444,7 +421,6 @@ void RB_TessSprite(const GfxEntity *ent)
         RB_TessWorldSprite(ent);
 }
 
-// Retail 1003fba0: oriented quads use entity axis0, without sprite size/lift flags.
 void RB_TessOrientedQuad(const GfxEntity *ent)
 {
     float right[3], left[3], up[3];
@@ -481,8 +457,6 @@ void RB_TessOrientedQuad(const GfxEntity *ent)
         RB_AddQuadStamp(ent->origin, left, up, color, uv[0], uv[1], uv[2], uv[3]);
 }
 
-// Cylinder geometry and entity dispatch.
-// Retail 1003fdb0: LOD count before overflow, basis/radii afterward; normals untouched.
 static void RB_TessCylinder(const GfxEntity *ent)
 {
     float center[3];
@@ -559,7 +533,6 @@ static void RB_TessCylinder(const GfxEntity *ent)
     tess.vertexCount += segments * 2 + 2;
 }
 
-// Retail 100401a0: LOD count before overflow, basis/radii afterward; normals untouched.
 static void RB_TessCylinderDx7(const GfxEntity *ent)
 {
     float center[3];
@@ -631,8 +604,6 @@ static void RB_TessCylinderDx7(const GfxEntity *ent)
     tess.vertexCount += segments * 2 + 2;
 }
 
-// Line and rail geometry.
-// Retail 10040580: frame vectors precede overflow; endpoint positions follow it.
 static void RB_AddLine(const float *start, const float *end, float width,
     unsigned int color, float s0, float t0, float s1, float t1)
 {
@@ -687,7 +658,6 @@ static void RB_AddLine(const float *start, const float *end, float width,
     tess.indexCount += 6;
 }
 
-// Retail 10040920: frame vectors precede overflow; endpoint positions follow it.
 static void RB_AddLineDx7(const float *start, const float *end, float width,
     unsigned int color, float s0, float t0, float s1, float t1)
 {
@@ -732,7 +702,6 @@ static void RB_AddLineDx7(const float *start, const float *end, float width,
     tess.indexCount += 6;
 }
 
-// Retail 10040c00: rail width is the dvar; longitudinal UV is length/256.
 void RB_TessRailCore(const GfxEntity *ent)
 {
     const float *origin = ent->origin;
@@ -755,7 +724,6 @@ void RB_TessRailCore(const GfxEntity *ent)
             color, 0.0f, 0.0f, 1.0f, length * 0.00390625f);
 }
 
-// CoD4 name; Retail 10040ca0 uses Z,Y,X accumulation order.
 static void RB_Vec3DirWorldToView(const float *in, float *out)
 {
     const D3DMATRIX *view = &backEnd.viewParms->viewMatrix;
@@ -766,7 +734,6 @@ static void RB_Vec3DirWorldToView(const float *in, float *out)
     MatrixTransformVector(in, matrix, out);
 }
 
-// CoD4 name; Retail 10040d40 tests signed components, not fabs.
 static void RB_CreateParticleCloud2dAxis(const GfxEntity *ent, const float *viewUp, float *axis)
 {
     if (viewUp[0] < 0.001f && viewUp[1] < 0.001f)
@@ -792,7 +759,6 @@ static void RB_CreateParticleCloud2dAxis(const GfxEntity *ent, const float *view
     }
 }
 
-// Private name unconfirmed; Retail 10040df0 publishes axis49 and RGBA48.
 static void RB_SetParticleCloudConstants(const GfxEntity *ent)
 {
     float axis[4];
@@ -817,7 +783,7 @@ static void RB_SetParticleCloudConstants(const GfxEntity *ent)
         RB_CreateParticleCloud2dAxis(ent, viewUp, axis);
     }
     RB_SetCodeConstantVec4(177, axis);
-    const float oneOver255 = 0.003921568859368563f; // Retail float at1019bd54.
+    const float oneOver255 = 0.003921568859368563f;
     float color[4];
     color[0] = ent->materialRGBA[0] * oneOver255;
     color[1] = ent->materialRGBA[1] * oneOver255;
@@ -826,7 +792,6 @@ static void RB_SetParticleCloudConstants(const GfxEntity *ent)
     RB_SetCodeConstantVec4(176, color);
 }
 
-// Retail 10040f30/245: PC does not add the reference's DX7 early return.
 void RB_TessParticleCloud(const GfxEntity *ent)
 {
     if (tess.indexCount || tess.optimizedIndexCount)
@@ -849,7 +814,6 @@ void RB_TessParticleCloud(const GfxEntity *ent)
     RB_DrawTechnique(2, &args);
 }
 
-// Retail 10041030: entity radius0 and the same signed frame atlas as sprites.
 void RB_TessLine(const GfxEntity *ent)
 {
     GfxColor rgba;
@@ -866,7 +830,6 @@ void RB_TessLine(const GfxEntity *ent)
         RB_AddLine(ent->origin, ent->endpos, ent->radius[0], color, uv[0], uv[1], uv[2], uv[3]);
 }
 
-// Retail 100410b0: physical case-block order differs from the entity enum.
 void RB_TessEntity(const GfxEntity *ent)
 {
     switch (ent->reType)
@@ -885,7 +848,6 @@ void RB_TessEntity(const GfxEntity *ent)
     }
 }
 
-// Retail 10041130: the surface argument is unused; the live backend entity owns it.
 void RB_TessBackEndEntity(const surfaceType_t *surfType)
 {
     RB_TessEntity((const GfxEntity *)backEnd.currentEntity);
@@ -937,7 +899,6 @@ static void RB_TessXModelSkinnedUncached(const GfxModelSkinnedSurface *surface)
     tess.indexCount += indexCount;
 }
 
-// Retail 10041390/38: cache eligibility is the signed offset, not renderer type.
 void RB_TessXModelSkinned(const surfaceType_t *surfType)
 {
     const GfxModelSkinnedSurface *surface = (const GfxModelSkinnedSurface *)surfType;
@@ -947,7 +908,6 @@ void RB_TessXModelSkinned(const surfaceType_t *surfType)
         RB_TessXModelSkinnedUncached(surface);
 }
 
-// Retail 100413c0: bind buffers, push the bone matrix, draw and restore.
 void RB_TessXModelRigid(const surfaceType_t *surfType)
 {
     if (tess.indexCount || tess.optimizedIndexCount)
@@ -975,7 +935,6 @@ void RB_TessXModelRigid(const surfaceType_t *surfType)
     RB_PopMatrixStack();
 }
 
-// Retail 10041510: capture signed triangle count, publish counts before copying.
 void RB_TessStaticModelCached(const surfaceType_t *surfType)
 {
     const GfxStaticModelCachedSurface *surface = (const GfxStaticModelCachedSurface *)surfType;
@@ -992,7 +951,6 @@ void RB_TessStaticModelCached(const surfaceType_t *surfType)
     Com_Memcpy(out, in, indexCount * 2);
 }
 
-// Retail 100415f0: ordinary tess data is retained; optimized indices own these counts.
 void RB_TessTriangles(const surfaceType_t *surfType)
 {
     const srfTriangles_t *triangles = (const srfTriangles_t *)surfType;

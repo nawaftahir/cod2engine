@@ -1,7 +1,6 @@
 #include "../qcommon/qcommon.h"
 #include "../script/script_public.h"
 
-// Renderer export slots used by the surface loader
 struct refexport_t
 {
 	void *unused0[96];

@@ -1,11 +1,8 @@
-// World (BSP) loading.
 #include "gfx.h"
-// Same identity helpers as q_shared.h, which clashes with gfx.h types.
 static inline short LittleShort(short l) { return l; }
 static inline int LittleLong(int l) { return l; }
 static inline float FloatFromBits(int l) { int bits = l; return FloatIdentity(*(float *)&bits); }
 #include "universal/parse_inline.h"
-// Expands Com_ParseInternal here; retail keeps no out-of-line copy of it in this TU.
 #define R_PARSE_TOKEN(token, data_p) { ParseThreadInfo *parse = Com_GetParseThreadInfo(); parseInfo_t *pi = &parse->parseInfo[parse->parseInfoNum]; if (pi->ungetToken) { pi->ungetToken = false; *(data_p) = pi->backup_text; pi->lines = pi->backup_lines; } token = Com_ParseExt(data_p, 1); }
 #include <stdio.h>
 #include <stdlib.h>
@@ -23,7 +20,6 @@ typedef char staticModelEntityLayoutCheck[(sizeof(GfxStaticModelInstance) == 96
 
 extern GfxWorld s_world;
 extern const dvar_t *r_showGroundLit;
-// Retail 100030d9/10003128 call model registration out of line.
 XModel *R_RegisterModel(const char *name);
 bool R_ValidateStaticModel(XModel *model);
 void R_CreateStaticModel(GfxWorld *world, XModel *model, const float *origin,
@@ -47,16 +43,13 @@ GfxImage *Image_Alloc(const char *name, int category, byte semantic, int imageTr
 void Image_Setup(GfxImage *image, int width, int height, int depth, int imageFlags, DWORD usage, D3DFORMAT imageFormat);
 void Image_UploadData(GfxImage *image, D3DFORMAT format, D3DCUBEMAP_FACES cubemapFace, unsigned int mipLevel, const unsigned char *src);
 
-// Unreferenced 4-byte global after s_world in retail; name unknown.
+// original name unknown
 int r_bspLoadUnknown4;
 r_globals_load_t rgl;
-// Unreferenced 16 bytes after rgl in retail; name unknown.
+// original name unknown
 int r_bspLoadUnknown16[4];
 typedef char occluderSizeCheck[sizeof(GfxOccluder) == 0x24 ? 1 : -1];
 
-// Retail 10001940: lump element count, never inlined in retail (22 calls).
-
-// CoD4 name; Retail out-of-line copy at 10001900: frustum side offsets from the coefficient signs.
 void R_SetDpvsPlaneSides(DpvsPlane *plane)
 {
     plane->side[0] = FloatAsInt(&plane->coeffs[0]) > 0 ? 12 : 0;
@@ -77,7 +70,6 @@ static __declspec(noinline) int R_GetLumpElemCount(const GfxBspLoad *load, int l
     return count;
 }
 
-// Disk layout of lump 35: 48 bytes, Kisak DiskBrushModel.
 struct DiskBrushModel
 {
     float mins[3];
@@ -87,7 +79,6 @@ struct DiskBrushModel
     int unused[4];
 };
 
-// Likely name/signature: KisakCOD r_bsp_load_obj.cpp; Retail 100019c0.
 void R_CopyLightmap(const byte *srcImage, int srcWidth, int srcHeight, int bytesPerPixel,
     byte *dstImage, int tileX, int tileY, int tilesWide)
 {
@@ -100,7 +91,6 @@ void R_CopyLightmap(const byte *srcImage, int srcWidth, int srcHeight, int bytes
     }
 }
 
-// Retail 10001a20: vertex weight shared by each lightmap pair, per material.
 static int R_DetermineLightmapCoupling(const GfxBspLoad *load, int (*coupling)[31])
 {
     const lump_t *lump = &load->header->lumps[7];
@@ -149,7 +139,6 @@ static int R_DetermineLightmapCoupling(const GfxBspLoad *load, int (*coupling)[3
     return lmapCount;
 }
 
-// Retail 10001bc0: greedy grouping of strongly coupled lightmaps into tiles.
 static int R_BuildLightmapMergability(const GfxBspLoad *load, r_lightmapGroup_t *groupInfo, int *reorder)
 {
     int index;
@@ -242,13 +231,11 @@ static int R_BuildLightmapMergability(const GfxBspLoad *load, r_lightmapGroup_t 
     return lmapCount;
 }
 
-// Retail 10001e30: fold sun visibility into one half-res lightmap for DX7.
 static void R_CombineLightmapsForDx7(int height, int width, const float *sunColor, byte **images)
 {
     int pixel = 0;
     if (height > 0)
     {
-        // stand-in: guarded user-local sunRow gives sunPixel smaller symbol number than images[3] reload (SIB [edx+esi*1])
         int sunRow = 0;
         int rem = height;
         do
@@ -276,18 +263,15 @@ static void R_CombineLightmapsForDx7(int height, int width, const float *sunColo
 void Image_Generate2D(GfxImage *image, byte *pixels, int width, int height, D3DFORMAT format);
 void Image_Upload2D(GfxImage *image, D3DFORMAT format, D3DCUBEMAP_FACES cubemapFace, unsigned int mipLevel, const unsigned char *src);
 void Image_Upload3D(GfxImage *image, D3DFORMAT format, unsigned int mipLevel, const unsigned char *src);
-// Expands Image_UploadData at the sites where retail inlines it.
 #define R_UPLOAD_LIGHTMAP(image, format, src) Image_UploadData(image, format, D3DCUBEMAP_FACE_POSITIVE_X, 0, src)
-// Retail 10001fb0: merge the lump 1 pages into tiled lightmap images.
-// stand-in: dead math, only uses up compiler symbol ids
 #define DEAD_OPS_10(x, a, b) x = x * a + b * a + b * a + b * a + b * a + b;
 #define DEAD_OPS_50(x, a, b) \
     DEAD_OPS_10(x, a, b) DEAD_OPS_10(x, a, b) DEAD_OPS_10(x, a, b) DEAD_OPS_10(x, a, b) DEAD_OPS_10(x, a, b)
 
 void R_LoadLightmaps(GfxBspLoad *load)
 {
-    int row = 0;  // stand-in: first reference
-    int tileCount = 0;  // stand-in: first reference
+    int row = 0;
+    int tileCount = 0;
     vec3_t sunColor;
     VectorCopy(s_world.sunLight.color, sunColor);
     load->lmapMergeInfo[31].index = 31;
@@ -318,7 +302,6 @@ void R_LoadLightmaps(GfxBspLoad *load)
     widths[3] = 1024;
     heights[3] = 1024;
     images[0] = (byte *)ri.Hunk_AllocateTempMemoryInternal(totalImageSize);
-    // stand-in: zero terms fold after the merge pass, so retail's three multiplies stay
     images[1] = images[0] + ((high0 << 20) + (wide0 ^ groupInfo[0].wideCount)) * wide0;
     images[2] = images[1] + ((high0 << 20) + (wide0 ^ groupInfo[0].wideCount)) * (wide0 + (wide0 - groupInfo[0].wideCount));
     images[3] = images[2] + ((high0 << 20) + (wide0 ^ groupInfo[0].wideCount)) * (wide0 + (high0 ^ groupInfo[0].highCount));
@@ -372,7 +355,6 @@ void R_LoadLightmaps(GfxBspLoad *load)
         }
         placed += tileCount;
     }
-    // stand-in: 250 dead operations give the retail operand order in the inlined R_CopyLightmap
     int unused = lmapCount;
     DEAD_OPS_50(unused, lmapCount, lmapDataSize)
     DEAD_OPS_50(unused, lmapCount, lmapDataSize)
@@ -385,7 +367,6 @@ void R_LoadLightmaps(GfxBspLoad *load)
 #undef DEAD_OPS_10
 #undef DEAD_OPS_50
 
-// Likely name: KisakCOD r_bsp_load_obj.cpp; Retail out-of-line copy 100025d0.
 void R_LoadLightGridColors(GfxBspLoad *load)
 {
     const lump_t *lump = &load->header->lumps[3];
@@ -395,7 +376,6 @@ void R_LoadLightGridColors(GfxBspLoad *load)
     Com_Memcpy(s_world.lightGrid.colors, in, lump->filelen);
 }
 
-// Retail 10002620: lump 2, 8-byte points copied field by field.
 void R_LoadLightGridPoints(GfxBspLoad *load)
 {
     const lump_t *lump = &load->header->lumps[2];
@@ -412,7 +392,6 @@ void R_LoadLightGridPoints(GfxBspLoad *load)
     }
 }
 
-// Likely name: KisakCOD r_bsp_load_obj.cpp; Retail out-of-line copy 10002690.
 void R_LoadMaterials(GfxBspLoad *load)
 {
     const lump_t *lump = &load->header->lumps[0];
@@ -420,7 +399,6 @@ void R_LoadMaterials(GfxBspLoad *load)
     load->materials = (const dmaterial_t *)(load->fileBase + lump->fileofs);
 }
 
-// Retail 100026c0: triangle bounds and merged lightmap coords per index.
 static void R_SetSurfaceBoundsAndLmapCoords(srfTriangles_t *tris, GfxWorldVertex *verts,
     const DiskGfxVertex *diskVerts, const r_lightmapMerge_t *merge)
 {
@@ -442,7 +420,6 @@ static void R_SetSurfaceBoundsAndLmapCoords(srfTriangles_t *tris, GfxWorldVertex
     }
 }
 
-// Retail 100027c0: reuse the sort group of an identical earlier surface.
 static unsigned short R_GetSurfaceSortGroup(const Material *material, const GfxSurface *surfaces,
     int surfCount, const srfTriangles_t *tris)
 {
@@ -463,7 +440,6 @@ static unsigned short R_GetSurfaceSortGroup(const Material *material, const GfxS
     return sortGroup;
 }
 
-// Retail 10002840: the first surface seeds the bounds.
 void ExpandBounds(const vec3_t addedmins, const vec3_t addedmaxs, vec3_t mins, vec3_t maxs);
 struct R_Vec3Bits { float v[3]; };
 static void R_CalculateWorldBounds(float *mins, float *maxs)
@@ -488,7 +464,6 @@ static void R_CalculateWorldBounds(float *mins, float *maxs)
     }
 }
 
-// Retail 10002940: Kisak R_SetSkyImage, name compare instead of hash.
 static void R_SetSkyImage(const Material *skyMaterial)
 {
     for (int index = 0; index < skyMaterial->textureCount; ++index)
@@ -505,7 +480,6 @@ static void R_SetSkyImage(const Material *skyMaterial)
     }
 }
 
-// Retail 100029c0: lumps 7-9, vertices then triangle surfaces.
 void R_LoadSurfaces(GfxBspLoad *load)
 {
     int surfCount = R_GetLumpElemCount(load, 7, sizeof(DiskTriangleSoup));
@@ -546,7 +520,6 @@ void R_LoadSurfaces(GfxBspLoad *load)
     int indexLen = indexLump->filelen;
     if (indexLen < 0 || indexLen / 2 * 2 != indexLen)
         R_Error(ERR_DROP, "LoadMap: funny lump size in %s", s_world.name);
-    // stand-in: volatile read keeps header a named value, for the retail registers
     const dheader_t *header = *(const dheader_t *const volatile *)&load->header;
     const byte *indexBase = load->fileBase + header->lumps[9].fileofs;
     s_world.surfaceCount = surfCount;
@@ -567,7 +540,6 @@ void R_LoadSurfaces(GfxBspLoad *load)
         tris->indexCount = in[index].indexCount;
         tris->indices = (int (*)[4])indexMem;
         Com_Memcpy(indexMem, indexBase + in[index].firstIndex * 2, tris->indexCount * 2);
-        // stand-in: volatile read, for the retail merge address
         int lmapIndex = *(const volatile short *)&in[index].lightmapIndex;
         const r_lightmapMerge_t *merge = &load->lmapMergeInfo[lmapIndex];
         R_SetSurfaceBoundsAndLmapCoords(tris, verts, diskVerts, merge);
@@ -608,7 +580,6 @@ void R_LoadSurfaces(GfxBspLoad *load)
     s_world.vd.worldVb = R_CreateWorldVertexBuffer(s_world.vd.vertices, s_world.vertexCount);
 }
 
-// Retail 10002db0: Kisak R_LoadSubmodels.
 void R_LoadSubmodels(GfxBspLoad *load)
 {
     int count = R_GetLumpElemCount(load, 35, sizeof(DiskBrushModel));
@@ -630,7 +601,6 @@ void R_LoadSubmodels(GfxBspLoad *load)
     }
 }
 
-// Likely name: Mac r_bsp_load_obj.c; Retail out-of-line copy 10002e40 (inlined at every call).
 const char *R_ValueForKey(const char *key, const char *(*vars)[2], int count)
 {
     for (int index = 1; index < count; ++index)
@@ -639,7 +609,6 @@ const char *R_ValueForKey(const char *key, const char *(*vars)[2], int count)
     return 0;
 }
 
-// Retail 10002e80; descriptive name.
 double R_FloatForKey(const char *key, float defaultValue,
     const char *(*vars)[2], int count)
 {
@@ -649,7 +618,6 @@ double R_FloatForKey(const char *key, float defaultValue,
     return atof(value);
 }
 
-// Retail 10002ed0; descriptive name.
 Bool R_VectorForKey(const char *key, const char *defaultValue,
     const char *(*vars)[2], int count, float *out)
 {
@@ -673,7 +641,6 @@ Bool R_VectorForKey(const char *key, const char *defaultValue,
     return found;
 }
 
-// Retail 10002f50: four unsigned hex components.
 Bool R_Vec4ForKeyHex(const char *key, const char *defaultValue,
     const char *(*vars)[2], int count, float *out)
 {
@@ -699,7 +666,6 @@ Bool R_Vec4ForKeyHex(const char *key, const char *defaultValue,
     return found;
 }
 
-// Name unconfirmed; Retail out-of-line copy at 10003010, no direct callers in retail.
 Bool R_IsMissingOrBadModel(const XModel *model)
 {
     if (!model)
@@ -707,7 +673,6 @@ Bool R_IsMissingOrBadModel(const XModel *model)
     return ri.XModelBad(model) != 0;
 }
 
-// Retail 10003030: validation failure retries the original default static model.
 Bool R_IsValidStaticModel(const char *(*vars)[2], int count,
     XModel **outModel, float *outOrigin)
 {
@@ -746,7 +711,6 @@ foundModel:
     return 1;
 }
 
-// Name unconfirmed; Retail out-of-line copy 10003180/38.
 void R_GetDebugGroundLightColor(float *ground, bool hasGroundLight, Bool foundGround)
 {
     if (hasGroundLight)
@@ -765,7 +729,6 @@ void R_GetDebugGroundLightColor(float *ground, bool hasGroundLight, Bool foundGr
     }
 }
 
-// Retail 100031b0: use the Z component of modelscale_vec, as in the PC caller.
 void R_LoadMiscModel(const char *(*vars)[2], int count)
 {
     XModel *model;
@@ -818,7 +781,6 @@ const char *R_ParseSunLight(SunLightParseParams *params, const char *text)
     char key[2048];
     char value[2048];
 
-    // stand-in: dead call only sets where this function falls in the compile order.
     if (0) R_LoadLightGridColors(0);
     for (;;)
     {
@@ -899,14 +861,12 @@ const char *R_ParseSunLight(SunLightParseParams *params, const char *text)
 
 void R_InterpretSunLightParseParamsIntoLights(SunLightParseParams *sunParse, GfxLight *sunLight);
 
-// KisakCOD name; Retail out-of-line copy 100037e0/45.
 void R_LoadSunSettings(GfxBspLoad *load)
 {
     R_ParseSunLight(&s_world.sunParse, (const char *)(load->fileBase + load->header->lumps[37].fileofs));
     R_InterpretSunLightParseParamsIntoLights(&s_world.sunParse, &s_world.sunLight);
 }
 
-// name unconfirmed: local BSP node layout
 struct BspNodeA
 {
     int childCount;
@@ -923,14 +883,13 @@ struct BspNodeA
 
 void R_SetParentAndCell_r(BspNodeA *node, BspNodeA *parent);
 
-// Unreferenced 8 bytes before s_world in retail; name unknown.
+// original name unknown
 int r_bspLoadUnknown8[2];
 GfxWorld s_world;
 
 void R_AllocStaticModels(GfxAabbTree *tree);
 void R_SortGfxAabbTree(GfxWorld *world, GfxAabbTree *tree);
 
-// name unconfirmed: builds the static model aabb trees of every cell
 void R_BuildCellAabbTrees()
 {
     int cellIndex;
@@ -945,7 +904,6 @@ void R_PrepareStaticModelLightingCache(GfxWorld *world, int count);
 void R_FinishStaticModelLightingCache(GfxWorld *world);
 void R_BuildCellAabbTrees();
 
-// Retail 10003880: both passes inline the same entity key/value loop; a macro leaves no stray copy.
 #define R_PARSE_SPAWN_VARS(textp, characters, vars, count) { \
     (vars)[0][0] = ""; \
     (count) = 1; \
@@ -978,7 +936,6 @@ void R_BuildCellAabbTrees();
         R_Error(ERR_DROP, "\x15R_LoadEntities: entity without a classname\n"); \
 }
 
-// Retail 10003880/1214: count valid models before allocating and loading them.
 void R_LoadEntities(GfxBspLoad *load)
 {
     const char *start = (const char *)load->fileBase + load->header->lumps[37].fileofs;
@@ -1017,7 +974,6 @@ void R_LoadEntities(GfxBspLoad *load)
     ri.Hunk_ClearTempMemory();
 }
 
-// Retail 10003d40: bounds come from the surfaces or the child trees.
 static int R_FinishLoadingAabbTrees_r(GfxAabbTree *tree, int totalTreesUsed)
 {
     tree->mins[0] = 131072.0f;
@@ -1052,7 +1008,6 @@ static int R_FinishLoadingAabbTrees_r(GfxAabbTree *tree, int totalTreesUsed)
     return totalTreesUsed;
 }
 
-// Retail 10003ee0: lump 22, then each root tree claims its children.
 void R_LoadAabbTrees(GfxBspLoad *load)
 {
     int count = R_GetLumpElemCount(load, 22, sizeof(DiskGfxAabbTree));
@@ -1071,7 +1026,6 @@ void R_LoadAabbTrees(GfxBspLoad *load)
         index = R_FinishLoadingAabbTrees_r(&rgl.aabbTrees[index], index + 1);
 }
 
-// Retail 10003f90: lump 23; portals hold an index until R_LoadPortals.
 void R_LoadCells(GfxBspLoad *load)
 {
     int count = R_GetLumpElemCount(load, 23, sizeof(DiskGfxCell));
@@ -1099,7 +1053,6 @@ void R_LoadCells(GfxBspLoad *load)
     }
 }
 
-// Retail 10004080: lump 17, Kisak name.
 void R_LoadPortalVerts(GfxBspLoad *load)
 {
     int count = R_GetLumpElemCount(load, 17, sizeof(vec3_t));
@@ -1118,7 +1071,6 @@ typedef char planeSlotCheck[offsetof(refimport_t, CM_GetPlaneNum)
     - offsetof(refimport_t, Hunk_AllocInternal) == (GFX_VERSION >= 13 ? 0x270 : 0x240) ? 1 : -1];
 void PerpendicularVector(const vec3_t src, vec3_t dst);
 
-// Retail 10004170: lump 24, then cell portal indices become pointers.
 void R_LoadPortals(GfxBspLoad *load)
 {
     int count = R_GetLumpElemCount(load, 24, sizeof(DiskGfxPortal));
@@ -1129,7 +1081,6 @@ void R_LoadPortals(GfxBspLoad *load)
         int planeIndex = in[index].planeIndex;
         const float *plane = (const float *)ri.CM_GetPlaneNum(planeIndex);
         GfxPortal *out = &portals[index];
-        // stand-in: volatile coeffs[0] store keeps R_SetDpvsPlaneSides reloading coeffs[0] from memory
         *(volatile float *)&out->plane.coeffs[0] = plane[0];
         out->plane.coeffs[1] = plane[1];
         out->plane.coeffs[2] = plane[2];
@@ -1154,7 +1105,6 @@ void R_LoadPortals(GfxBspLoad *load)
     }
 }
 
-// Retail 10004300: lump 10, Kisak R_LoadCullGroups.
 void R_LoadCullGroups(GfxBspLoad *load)
 {
     int count = R_GetLumpElemCount(load, 10, sizeof(DiskGfxCullGroup));
@@ -1180,7 +1130,6 @@ void R_LoadCullGroups(GfxBspLoad *load)
     }
 }
 
-// Retail 100043d0: lump 11, Kisak name.
 __declspec(noinline) void R_LoadCullGroupIndices(GfxBspLoad *load)
 {
     int count = R_GetLumpElemCount(load, 11, 4);
@@ -1191,7 +1140,6 @@ __declspec(noinline) void R_LoadCullGroupIndices(GfxBspLoad *load)
         out[index] = in[index];
 }
 
-// Retail 10004430: lumps 18-20, planes come from the collision map.
 void R_LoadOccluders(GfxBspLoad *load)
 {
     int occluderIndex;
@@ -1244,7 +1192,6 @@ void R_LoadOccluders(GfxBspLoad *load)
     }
 }
 
-// Retail 10004670: lump 21 holds short occluder indices.
 void R_LoadOccluderIndices(GfxBspLoad *load)
 {
     int count = R_GetLumpElemCount(load, 21, 2);
@@ -1268,7 +1215,6 @@ void R_SetParentAndCell_r(BspNodeA *node, BspNodeA *parent)
     }
 }
 
-// Retail 10004730: nodes (lump 25) then leafs (lump 26), 36 bytes each.
 void R_LoadNodesAndLeafs(GfxBspLoad *load)
 {
     int nodeCount = R_GetLumpElemCount(load, 25, 36);
@@ -1323,7 +1269,6 @@ static void R_LoadStep(const char *what)
     ri.Cbuf_ExecuteText(0, "updatescreen\n");
 }
 
-// Retail 10004890: load every BSP lump into s_world.
 GfxWorld *R_LoadWorldInternal(const char *name)
 {
     GfxBspLoad load;
@@ -1397,8 +1342,7 @@ GfxWorld *R_LoadWorldInternal(const char *name)
     R_RegisterOutdoorImage(&s_world);
     return &s_world;
 }
-// Name and param order unconfirmed; Retail out-of-line copy at 10004d80, inlined into its only caller (this order gives retail regs).
-// Name unconfirmed; Retail out-of-line copy at 10004d80, inlined into its only caller.
+
 inline void R_SetSunLightVectors(GfxLight *sunLight, const vec3_t sunColor, const vec3_t ambient, const vec3_t sunDirection)
 {
     VectorCopy(sunDirection, sunLight->position);

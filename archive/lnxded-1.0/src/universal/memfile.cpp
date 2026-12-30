@@ -39,7 +39,6 @@ void MemFile_InitForWriting( MemoryFile *memFile, int size, void *buffer, bool e
 	memFile->archiveProc = MemFile_WriteDataForArchive;
 }
 
-// unreferenced; clears only a pointer's worth (sizeof applied to the pointer)
 void MemFile_Shutdown( MemoryFile *memFile )
 {
 	memset( memFile, 0, sizeof( memFile ) );

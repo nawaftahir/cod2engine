@@ -425,7 +425,7 @@ static_assert((sizeof(scrCompilePub_t) == 0x1038), "ERROR: scrCompilePub_t size 
 #endif
 
 #ifdef __cplusplus
-extern "C" scrCompilePub_t scrCompilePub; // also referenced from scr_yacc.c
+extern "C" scrCompilePub_t scrCompilePub;
 #else
 extern scrCompilePub_t scrCompilePub;
 #endif
@@ -781,7 +781,6 @@ enum scr_builtin_type_t
 struct scr_localVar_t
 {
 	unsigned int name;
-	// unsigned int sourcePos;
 };
 
 struct Scr_SourcePos_t
@@ -1291,7 +1290,6 @@ void Scr_CompileShutdown();
 extern "C" int yyparse();
 extern "C" void ScriptParse(sval_u *parseData, unsigned char user);
 
-// Parse tree builders called from the C grammar.
 extern "C"
 {
 sval_u node0( int type );

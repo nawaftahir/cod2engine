@@ -1,0 +1,11 @@
+# The binary this target rebuilds. Measured values only.
+cod2rad.exe:
+  platform: windows x86 (PE32 console, fixed image base 0x400000)
+  compiler: Visual C++ .NET 2003 (cl 13.10.3077) /O2, link 7.10, static CRT (libcmt)
+  size: 401408
+  sha256: 6d335d7eaa8bc4e981f924bc6d9672f3e662d2f93295a1ba70a4e88faed3bdba
+  sections:
+    .text:  253952    # @ 0x00401000
+    .rdata: 110592    # @ 0x0043f000
+    .data:  32768     # @ 0x0045a000
+  status: identical

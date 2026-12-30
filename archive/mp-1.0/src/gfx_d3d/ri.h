@@ -1,5 +1,3 @@
-// Engine import table (refimport_t) with only the base types it needs, so a TU can pair it
-// either with the opencod2 type universe (gfx.h) or with the real Windows/D3D headers (r_local.h).
 #pragma once
 
 #ifndef GFX_OC_TYPES
@@ -59,8 +57,6 @@ union DvarValue;
 union XAssetHeader;
 #endif
 
-// Engine services passed to GetRefAPI. Slot order pinned from the 1.0 client's
-// CL_InitRef stores; names from matched client functions or the GLM table.
 struct centity_s;
 
 struct refimport_t
@@ -83,15 +79,15 @@ struct refimport_t
     void (*Hunk_ShowTempMemory)(void *mark);
     void * (*Hunk_AllocateTempMemoryHighInternal)(int size);
     void (*Hunk_ClearTempMemoryHigh)();
-    int (*HiAlloc)(int size);  // Retail LargeLocalBegin, import18
-    void (*HiSetOffset)(int offset);  // Retail LargeLocalEnd, import19
-    void *(*HiOffToPtr)(int offset);  // Retail LargeLocalGetBuf, import20
+    int (*HiAlloc)(int size);
+    void (*HiSetOffset)(int offset);
+    void *(*HiOffToPtr)(int offset);
     void (*Sys_DirectXFatalError)();
     void (*Sys_ShowSplashWindow)();
     void (*Sys_HideSplashWindow)();
     void (*Sys_LoadingKeepAlive)();
 #if GFX_VERSION >= 13
-    const dvar_t * (*Dvar_FindVar)(const char *dvarName);  // 1.3 client CL_InitRef
+    const dvar_t * (*Dvar_FindVar)(const char *dvarName);
 #endif
     const dvar_t * (*Dvar_RegisterBool)(const char *dvarName, int value, int flags);
     const dvar_t * (*Dvar_RegisterInt)(const char *dvarName, int value, int min, int max, int flags);
@@ -159,37 +155,36 @@ struct refimport_t
     void (*CM_SaveLump)(int lumpnum, byte *newLump, int size, int *checksum);
     void (*CM_BoxTrace)(trace_t *results, const vec_t *start, const vec_t *end, const vec_t *mins, const vec_t *maxs, clipHandle_t model, int brushmask);
     int (*CM_BoxSightTrace)(int oldHitNum, const vec_t *start, const vec_t *end, const vec_t *mins, const vec_t *maxs, clipHandle_t model, int brushmask);
-    int (*CM_RayTriangleIntersect)();  // Mac order between pinned neighbours
-    struct XModel * (*XModelPrecache)(const char *name, Alloc_t Alloc, Alloc_t AllocColl);  // Mac order between pinned neighbours
+    int (*CM_RayTriangleIntersect)();
+    struct XModel * (*XModelPrecache)(const char *name, Alloc_t Alloc, Alloc_t AllocColl);
     int (*XModelGetSurfaces)(const XModel *model, struct XSurface_s ***surfaces, int lod, int **partBits);
     int (*XModelBad)(const XModel *model);
     void (*Hunk_OverrideDataForFile)(int type, const char *name, void *data);
     int (*XModelGetNumLods)(const XModel *model);
-    void (*XModelSetTestLods)(int lodLevel, float dist);  // Mac order between pinned neighbours
+    void (*XModelSetTestLods)(int lodLevel, float dist);
     int (*XModelGetLodForDist)(const XModel *model, float dist);
     float (*XModelGetLodOutDist)(const XModel *model);
     const char * (*XModelGetSurfaceName)(const XModel *model, int subMatIndex, int lod);
     const char * (*XModelGetName)(const XModel *model);
-    unsigned char (*XModelGetFlags)(const XModel *model);  // Mac order between pinned neighbours
+    unsigned char (*XModelGetFlags)(const XModel *model);
     int (*XModelNumBones)(const XModel *model);
     const trXSkin_t * (*XModelGetSkins)(const XModel *model);
     int (*XModelGetMemUsage)(const XModel *model);
-    const char * (*XModelGetLodName)(const XModel *model, int lod);  // Mac order between pinned neighbours
+    const char * (*XModelGetLodName)(const XModel *model, int lod);
     const DObjAnimMat * (*XModelGetBasePose)(const XModel *model);
-    const DObjAnimMat * (*XModelGetBasePoseBone)(const XModel *model, int skelMatBoneOffset);  // Mac order between pinned neighbours
+    const DObjAnimMat * (*XModelGetBasePoseBone)(const XModel *model, int skelMatBoneOffset);
     int (*DObjBad)(const DObj *obj);
     void (*DB_EnumXAssets)(int type, void (*func)(union XAssetHeader, void *), void *data, int overrides);
-    void *(*Sys_GetValue)(int valueIndex);  // client 0x45f950 body: threadValues[valueIndex]
+    void *(*Sys_GetValue)(int valueIndex);
 #if GFX_VERSION >= 13
-    bool (*Sys_IsMainThread)();  // test al at 1.3 100210f4
+    bool (*Sys_IsMainThread)();
 #else
-    int (*Sys_IsMainThread)();  // client 0x45f920 body: GetCurrentThreadId() == main thread id
+    int (*Sys_IsMainThread)();
 #endif
 #if GFX_VERSION >= 13
-    // 1.3 thread slots, order from the 1.3 client CL_InitRef
     int (*Sys_IsSecondThread)();
     void (*Sys_ResumeThread)(int index);
-    bool (*Sys_CreateThread)(void (*threadMain)());  // test al at 1.3 10013040
+    bool (*Sys_CreateThread)(void (*threadMain)());
     void (*Sys_Handshake)();
     void (*Sys_SetEventA)();
     void (*Sys_SignalB)(int value);
@@ -200,62 +195,62 @@ struct refimport_t
     void (*Sys_WaitEventB)();
     void (*Sys_SetEventD)();
 #else
-    void (*slot113)();  // unidentified
+    void (*slot113)();
 #endif
     void (*DObjGetBounds)(const DObj *obj, vec_t *mins, vec_t *maxs);
-    XSurface * (*DObjGetSurface)(const DObj *obj, int modelIndex, int subMatIndex, int lod);  // Mac order between pinned neighbours
+    XSurface * (*DObjGetSurface)(const DObj *obj, int modelIndex, int subMatIndex, int lod);
     int (*DObjGetNumModels)(const DObj *obj);
-    int (*DObjGetNumSurfaces)(const DObj *obj, char *lods);  // Mac order between pinned neighbours
+    int (*DObjGetNumSurfaces)(const DObj *obj, char *lods);
     int (*DObjGetSurfaceList)(const DObj *obj, DSurface_s *surfaces, int *partBits, char *lods);
-    int * (*DObjGetPartBits)();  // Mac order between pinned neighbours
+    int * (*DObjGetPartBits)();
     DObjAnimMat * (*DObjGetRotTransArray)(const DObj *obj);
     int (*DObjSkelAreBonesUpToDate)(const DObj *obj, int *partBits);
     int (*DObjGetMatOffset)(const DObj *obj, int modelIndex);
     struct XModel * (*DObjGetModel)(const DObj *obj, int modelIndex);
-    const char * (*DObjGetSurfaceName)(DObj *obj, int modelIndex, int subMatIndex, int lod);  // Mac order between pinned neighbours
+    const char * (*DObjGetSurfaceName)(DObj *obj, int modelIndex, int subMatIndex, int lod);
     void (*DObjCreate)(DObjModel_s *dobjModels, unsigned int numModels, XAnimTree_s *tree, char *buf, unsigned int entnum);
     int (*DObjGetAllocSkelSize)(const DObj *obj);
     void (*DObjCreateSkel)(const DObj *obj, char *buf, int timeStamp);
-    void (*slot128)();  // unidentified
-    void (*slot129)();  // unidentified
+    void (*slot128)();
+    void (*slot129)();
     int (*DObjNumBones)(const DObj *obj);
     void (*DObjGetBoneInfo)(const DObj *obj, XBoneInfo **boneInfo);
-    int (*DObjGetLodForDist)(const DObj *obj, int modelIndex, float dist);  // Mac order between pinned neighbours
+    int (*DObjGetLodForDist)(const DObj *obj, int modelIndex, float dist);
     float (*DObjGetMaxLodOutDist)(const DObj *obj);
-    void (*DObjCompleteHierarchyBits)(const DObj *obj, int *partBits);  // Mac order between pinned neighbours
-    void (*DObjSetModel)(DObj *obj, const XModel *model);  // Mac order between pinned neighbours
-    void (*CIN_UploadCinematic)(int handle);  // Mac order between pinned neighbours
-    int (*CIN_PlayCinematic)(const char *arg, int x, int y, int w, int h, int systemBits);  // Mac order between pinned neighbours
-    e_status (*CIN_RunCinematic)(int handle);  // Mac order between pinned neighbours
-    void (*slot139)();  // unidentified
+    void (*DObjCompleteHierarchyBits)(const DObj *obj, int *partBits);
+    void (*DObjSetModel)(DObj *obj, const XModel *model);
+    void (*CIN_UploadCinematic)(int handle);
+    int (*CIN_PlayCinematic)(const char *arg, int x, int y, int w, int h, int systemBits);
+    e_status (*CIN_RunCinematic)(int handle);
+    void (*slot139)();
     void (*CG_CullIn)(const centity_s *cent);
     void (*CG_UsedDObjCalcPose)(const centity_s *cent);
     void (*CG_AddMarks)();
-    void (*slot143)();  // unidentified
-    void (*slot144)();  // unidentified
-    float (*GetVirtualWidthFromRealWidth)(float width);  // Retail slot145 call at10030719
-    void (*slot146)();  // unidentified
+    void (*slot143)();
+    void (*slot144)();
+    float (*GetVirtualWidthFromRealWidth)(float width);
+    void (*slot146)();
     void * (*CM_GetPlaneNum)(int planeNum);
-    void (*slot148)();  // unidentified
-    void (*slot149)();  // unidentified
-    void (*slot150)();  // unidentified
-    void (*slot151)();  // unidentified
-    void (*slot152)();  // unidentified
-    void (*slot153)();  // unidentified
-    void (*slot154)();  // unidentified
-    void (*slot155)();  // unidentified
-    void (*slot156)();  // unidentified
-    void (*slot157)();  // unidentified
-    void (*slot158)();  // unidentified
-    void (*slot159)();  // unidentified
-    void (*slot160)();  // unidentified
-    void (*slot161)();  // unidentified
-    void (*slot162)();  // unidentified
-    void (*slot163)();  // unidentified
-    void (*slot164)();  // unidentified
+    void (*slot148)();
+    void (*slot149)();
+    void (*slot150)();
+    void (*slot151)();
+    void (*slot152)();
+    void (*slot153)();
+    void (*slot154)();
+    void (*slot155)();
+    void (*slot156)();
+    void (*slot157)();
+    void (*slot158)();
+    void (*slot159)();
+    void (*slot160)();
+    void (*slot161)();
+    void (*slot162)();
+    void (*slot163)();
+    void (*slot164)();
     void (*FX_UpdateNonBolt)();
     void (*FX_UpdateBolt)();
-    void (*FX_UpdateAndDraw)();  // signature unverified
+    void (*FX_UpdateAndDraw)();
     const char * (*CL_GetHudMsgIconMaterialName)(int index);
 };
 

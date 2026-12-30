@@ -2,7 +2,7 @@
 #define WIN32_SHIM_SYS_SOCKET_H
 #ifdef _WIN32
 #if defined(_MSC_VER)
-#define COD2_WINAPI __stdcall      /* MSVC no-ops __attribute__; need real stdcall to match ws2_32 (_bind@12) */
+#define COD2_WINAPI __stdcall
 #else
 #define COD2_WINAPI __attribute__((__stdcall__))
 #endif

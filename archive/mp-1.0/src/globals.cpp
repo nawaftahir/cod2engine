@@ -1,4 +1,3 @@
-// Storage for globals that the oc/ files only declare.
 #include "common_types.h"
 #include "imports.h"
 

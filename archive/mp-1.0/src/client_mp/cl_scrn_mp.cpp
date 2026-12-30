@@ -32,18 +32,12 @@ typedef void (*re_int_func)(int);
 typedef void (*re_int2_func)(int, int);
 typedef void (*re_int4_func)(int, int, int, int);
 typedef void (*re_floatp_func)(float *);
-/* the font parameter is a FontHandle (pointer); the decomp typed it as int,
- * which truncates the 8-byte handle on x64 -> R_TextHeight etc. deref garbage. */
 typedef float (*re_font_height_func)(FontHandle, float);
 typedef int (*re_font_iheight_func)(FontHandle);
 typedef void (*re_draw_string_func)(const char *, int, FontHandle, float, float, float, float, const float *, int);
 typedef void (*re_draw_console_func)(const short int *, int, int, float, float, float, float, const float *, int);
 typedef void (*re_write_cubemap_func)(const char *, int, float, float);
 
-/* The offsets are x86 byte offsets into refexport_t's function-pointer table
- * (field index * 4). On x64 the pointers are 8 bytes, so the same field lives at
- * field index * 8 == double the x86 byte offset. refexport_t is a pure vtable
- * (all function pointers) so the doubling is exact. */
 #if defined(COD2_X64)
 #define RE_FUNC(re, offset, type) ((type)(*(void **)((byte *)(re) + (offset) * 2)))
 #else
@@ -92,14 +86,12 @@ static void SCR_UpdateFrame(void);
 void SCR_UpdateScreenInternal(void);
 void SCR_UpdateScreen(void);
 
-// retail 0x412ff0, unreferenced; Q3 SCR_DrawPic (SUPPORTED)
 void SCR_DrawPic(float x, float y, float width, float height, int horzAlign, int vertAlign, MaterialHandle material)
 {
     CalcScreenPlacement(&x, &y, &width, &height, horzAlign, vertAlign);
     re.DrawStretchPic(x, y, width, height, 0.0f, 0.0f, 1.0f, 1.0f, NULL, material);
 }
 
-// retail 0x413040, unreferenced; Q3 SCR_DrawSmallChar (SUPPORTED)
 void SCR_DrawSmallChar(int x, int y, int ch, const vec_t *setColor)
 {
     char string[2];
@@ -133,7 +125,6 @@ void SCR_DrawConsoleString(int x, int y, const short int *string, int maxChars, 
     re.DrawConsoleText(string, maxChars, cls.consoleFont, (float)x, fy, 1.0f, 1.0f, setColor, 0);
 }
 
-// retail 0x413170
 void SCR_DrawDemoRecording(void)
 {
     char string[1024];
@@ -163,13 +154,11 @@ void SCR_Init(void)
     scr_initialized = 1;
 }
 
-// retail 0x4132a0; Kisak cl_scrn_mp
 DemoType CL_GetDemoType(void)
 {
     return (DemoType)(clc.demoplaying != 0);
 }
 
-// retail 0x4132b0
 qboolean CL_CGameRendering(qboolean renderScreen)
 {
     DemoType demoType;
@@ -178,7 +167,7 @@ qboolean CL_CGameRendering(qboolean renderScreen)
     return CG_DrawActiveFrame(clients[0].serverTime, demoType, CUBEMAPSHOT_NONE, 0, renderScreen);
 }
 
-// retail 0x4132e0, unreferenced; same body as Con_DrawConsole, name unknown
+// original name unknown
 void SCR_DrawConsole_4132e0(void)
 {
     Con_CheckResize();
@@ -186,7 +175,6 @@ void SCR_DrawConsole_4132e0(void)
         Con_DrawSolidConsole();
 }
 
-// retail 0x413310
 void SCR_DrawScreenField(void)
 {
     if (!cls.uiStarted) {
@@ -276,7 +264,7 @@ float CL_GetMenuBlurRadius(void)
     return 0.0f;
 }
 
-// retail 0x413500, empty and unreferenced; name unknown
+// original name unknown
 void SCR_Stub_413500(void)
 {
 }

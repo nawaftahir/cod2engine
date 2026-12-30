@@ -1,4 +1,3 @@
-// Retail 100129c0/10012b90: PC window parameters, not the Mac window record.
 #pragma once
 #include <stddef.h>
 

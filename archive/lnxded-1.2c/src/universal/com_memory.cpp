@@ -5,7 +5,6 @@
 static fileData_t *com_fileDataHashTable[FILEDATA_HASH_SIZE];
 static fileData_t *com_hunkData;
 
-// storage in its original order; the unreferenced blocks keep that layout
 static int g_largeLocalPos;
 static char mem_unreferenced0[0x58] __attribute__((aligned(4)));
 static byte g_largeLocalBuf[0x80000];
@@ -27,7 +26,6 @@ void Z_VirtualFreeInternal( void *ptr )
 	free( ptr );
 }
 
-// unreferenced; its name is not known
 static void Z_FreeRaw( void *ptr )
 {
 	free( ptr );
@@ -92,13 +90,11 @@ void *Z_VirtualAllocInternal( unsigned int size )
 	return buf;
 }
 
-// unreferenced; its name is not known
 static void *Z_VirtualCommit( int size )
 {
 	return calloc( 1, size );
 }
 
-// unreferenced; its name is not known
 static void Z_VirtualDecommit( void *ptr, int size )
 {
 	memset( ptr, 0, size );

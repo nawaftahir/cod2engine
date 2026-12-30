@@ -1,13 +1,3 @@
-/* MSVC-build freeze watchdog.
- *
- * The reconstructed engine can hang (e.g. map load) with no crash/exit, so a
- * debugger-attach is needed to see where. cdb isn't always installed, so this
- * acts as an in-process debugger: a background thread periodically suspends the
- * main thread and walks its stack (dbghelp, already linked) into
- * cod2_msvc_freeze.txt. When the engine is frozen, successive dumps show the
- * same stack -- that's the hang site. Isolated TU (includes <windows.h> but no
- * engine headers). Compiled only in the MSVC build.
- */
 #ifdef _MSC_VER
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
@@ -15,7 +5,6 @@
 #include <stdio.h>
 #pragma comment(lib, "dbghelp.lib")
 
-/* CONTEXT register names and the StackWalk image type differ by arch. */
 #if defined(_M_X64)
 #define WD_PC       Rip
 #define WD_FRAME    Rbp

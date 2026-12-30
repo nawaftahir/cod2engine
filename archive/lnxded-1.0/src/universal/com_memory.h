@@ -112,8 +112,6 @@ void Com_InitHunkMemory( void );
 #define FreeString Z_FreeInternal
 
 #ifdef __cplusplus
-// Scoped temp-hunk buffer for large stack-hungry locals; 16 bytes in 1.0
-// frames, fields past pos not referenced by any caller.
 class LargeLocal
 {
 public:

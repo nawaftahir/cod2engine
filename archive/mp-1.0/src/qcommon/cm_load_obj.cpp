@@ -3,14 +3,12 @@
 
 #define VIS_HEADER  8
 
-// raw lump descriptor as stored in the bsp header
 struct cmvis_lump_t
 {
 	int filelen;
 	int fileofs;
 };
 
-// the bsp header viewed as its lump table
 struct cm_bsp_lumps_t
 {
 	cmvis_lump_t lumps[LUMP_COUNT];
@@ -18,7 +16,6 @@ struct cm_bsp_lumps_t
 
 static char *cmod_base;
 static byte *cm_lumpData_67;
-/* Unreferenced in retail. Names are picked so the linker keeps retail's order here. */
 int cmFill_106;
 int cmFill_290;
 
@@ -96,11 +93,6 @@ struct dnode_t
 	int maxs[3];
 };
 
-/*
-=================
-CMod_LoadBrushes
-=================
-*/
 #define MIN_NUM_SIDES 6
 
 struct DiskLeafCollision
@@ -161,24 +153,8 @@ struct DiskCollAabbTree
 	};
 };
 
-/*
-===================
-CMod_LoadVisibility
-===================
-*/
-
-/*
-=================
-CM_LoadLumpFromFile
-=================
-*/
 #define BSP_HEADER_SIZE 320
 
-/*
-===================
-CMod_LoadMaterials
-===================
-*/
 static void CMod_LoadMaterials( cmvis_lump_t *l )
 {
 	dmaterial_t *in;
@@ -217,11 +193,6 @@ static void CMod_LoadMaterials( cmvis_lump_t *l )
 	}
 }
 
-/*
-=================
-CMod_AllocLeafBrushNode
-=================
-*/
 static cLeafBrushNode_s *CMod_AllocLeafBrushNode()
 {
 	cLeafBrushNode_s *node;
@@ -311,11 +282,6 @@ static void CMod_LoadSubmodels( cmvis_lump_t *l )
 	}
 }
 
-/*
-=================
-CMod_AllocLeafBrushNode
-=================
-*/
 static float CMod_GetPartitionScore(uint16_t *leafBrushes, int numLeafBrushes, int axis, const vec3_t mins, const vec3_t maxs, float *dist)
 {
 	int rightBrushCount;
@@ -368,11 +334,6 @@ static float CMod_GetPartitionScore(uint16_t *leafBrushes, int numLeafBrushes, i
 	return minCount > 0 ? I_fmin(max - mins[axis], maxs[axis] - min) * minCount : 0;
 }
 
-/*
-=================
-CMod_PartionLeafBrushes_r
-=================
-*/
 cLeafBrushNode_s* CMod_PartionLeafBrushes_r(uint16_t *leafBrushes, int numLeafBrushes, const vec3_t mins, const vec3_t maxs)
 {
 	unsigned char i;
@@ -557,11 +518,6 @@ cLeafBrushNode_s* CMod_PartionLeafBrushes_r(uint16_t *leafBrushes, int numLeafBr
 	return node;
 }
 
-/*
-=================
-CMod_PartionLeafBrushes
-=================
-*/
 static void CMod_PartionLeafBrushes(uint16_t *leafBrushes, int numLeafBrushes, cLeaf_s *leaf)
 {
 	vec3_t mins;
@@ -612,11 +568,6 @@ static void CMod_PartionLeafBrushes(uint16_t *leafBrushes, int numLeafBrushes, c
 	CM_Hunk_ClearTempMemoryHigh();
 }
 
-/*
-=================
-CMod_GetLeafTerrainContents
-=================
-*/
 static int CMod_GetLeafTerrainContents(cLeaf_s *leaf)
 {
 	int contents = 0;
@@ -629,11 +580,6 @@ static int CMod_GetLeafTerrainContents(cLeaf_s *leaf)
 	return contents;
 }
 
-/*
-=================
-CMod_LoadSubmodelBrushNodes
-=================
-*/
 static void CMod_LoadSubmodelBrushNodes( cmvis_lump_t *l )
 {
 	DiskBrushModel *in;
@@ -730,6 +676,11 @@ static void CMod_LoadNodes( cmvis_lump_t *l )
 	}
 }
 
+/*
+=================
+CMod_LoadBrushes
+=================
+*/
 static void CMod_LoadBrushes( cmvis_lump_t *lBrushes, cmvis_lump_t *lSides )
 {
 	dbrush_t *inBrush;
@@ -928,11 +879,6 @@ static void CMod_LoadLeafs( cmvis_lump_t *l, bool usePvs )
 	}
 }
 
-/*
-=================
-CMod_LoadLeafBrushNodes
-=================
-*/
 static void CMod_LoadLeafBrushNodes( cmvis_lump_t *l )
 {
 	int leafIter;
@@ -1095,11 +1041,6 @@ static void CMod_LoadLeafSurfaces( cmvis_lump_t *l )
 	}
 }
 
-/*
-===================
-CMod_LoadCollisionVerts
-===================
-*/
 static void CMod_LoadCollisionVerts( cmvis_lump_t *l )
 {
 	int vertIter;
@@ -1129,11 +1070,6 @@ static void CMod_LoadCollisionVerts( cmvis_lump_t *l )
 	}
 }
 
-/*
-===================
-CMod_LoadCollisionEdges
-===================
-*/
 static void CMod_LoadCollisionEdges( cmvis_lump_t *l )
 {
 	int edgeIter;
@@ -1183,11 +1119,6 @@ static void CMod_LoadCollisionEdges( cmvis_lump_t *l )
 	}
 }
 
-/*
-===================
-CMod_LoadCollisionTriangles
-===================
-*/
 static void CMod_LoadCollisionTriangles( cmvis_lump_t *l )
 {
 	int triIter;
@@ -1237,11 +1168,6 @@ static void CMod_LoadCollisionTriangles( cmvis_lump_t *l )
 	}
 }
 
-/*
-===================
-CMod_LoadCollisionBorders
-===================
-*/
 static void CMod_LoadCollisionBorders( cmvis_lump_t *l )
 {
 	int index;
@@ -1276,11 +1202,6 @@ static void CMod_LoadCollisionBorders( cmvis_lump_t *l )
 	}
 }
 
-/*
-===================
-CMod_LoadCollisionPartitions
-===================
-*/
 static void CMod_LoadCollisionPartitions( cmvis_lump_t *l )
 {
 	int index;
@@ -1312,11 +1233,6 @@ static void CMod_LoadCollisionPartitions( cmvis_lump_t *l )
 	}
 }
 
-/*
-=================
-CMod_LoadCollisionAabbTrees
-=================
-*/
 static void CMod_LoadCollisionAabbTrees( cmvis_lump_t *l )
 {
 	int index;
@@ -1366,6 +1282,11 @@ static void CMod_LoadEntityString( cmvis_lump_t *l )
 	Com_Memcpy(cm.entityString, cmod_base + l->fileofs, l->filelen);
 }
 
+/*
+===================
+CMod_LoadVisibility
+===================
+*/
 static void CMod_LoadVisibility( cmvis_lump_t *l )
 {
 	int len;
@@ -1389,11 +1310,6 @@ static void CMod_LoadVisibility( cmvis_lump_t *l )
 	Com_Memcpy( cm.visibility, buf + VIS_HEADER, len - VIS_HEADER );
 }
 
-/*
-===================
-CMod_LoadBrushRelated
-===================
-*/
 static void CMod_LoadBrushRelated( cmvis_lump_t *lumps, bool usePvs )
 {
 	int leafbrushNodesCount;
@@ -1429,16 +1345,10 @@ static void CMod_LoadBrushRelated( cmvis_lump_t *lumps, bool usePvs )
 	CM_Hunk_ClearTempMemory();
 }
 
-/*
-===================
-CM_LoadMapFromBsp
-===================
-*/
 void CM_LoadMapFromBsp(const char *name, bool usePvs)
 {
 	dheader_t *header;
 
-	// free old stuff (1.0 CM state is 0x110 bytes; the trailing plane block is separate)
 	Com_Memset( &cm, 0, 0x110 );
 	Com_Memset( &cme.planeCount, 0, 0xc );
 
@@ -1513,21 +1423,11 @@ static void CM_InitBoxHull( void )
 	cm.leafbrushes[cm.numLeafBrushes] = cm.numBrushes;
 }
 
-/*
-=================
-CM_Cleanup
-=================
-*/
 void CM_Cleanup( void )
 {
 	cmod_base = NULL;
 }
 
-/*
-=================
-CM_GetPlaneNum
-=================
-*/
 cplane_t *CM_GetPlaneNum( int planeNum )
 {
 	return &cme.planes[planeNum];
@@ -1571,12 +1471,11 @@ int CM_LoadLumpFromFile( int lump, byte **data )
 	return len;
 }
 
-// Unreferenced. Name from the Mac demo symbols.
 void CM_FreeLump( void )
 {
 	Hunk_FreeTempMemory(cm_lumpData_67);
 }
 
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static int unusedStorage[2];

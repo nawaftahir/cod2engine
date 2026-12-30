@@ -1,4 +1,3 @@
-// Image-list ABI shared by the registry and image-residency traversal.
 #pragma once
 struct GfxImage;
 struct ImageList

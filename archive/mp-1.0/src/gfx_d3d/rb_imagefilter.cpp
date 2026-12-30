@@ -1,4 +1,3 @@
-// Retail PC filter generators 10034ca0--100353be.
 #include "gfx.h"
 #include <math.h>
 
@@ -9,14 +8,12 @@ extern vidConfig_t vidConfig;
 typedef char filter_pass_size[(sizeof(GfxImageFilterPass) == 0x98) ? 1 : -1];
 typedef char filter_material_offset[(offsetof(r_global_permanent_t, symmetricFilterMaterial) == 0x10b0) ? 1 : -1];
 
-// Retail 10034c60 (KisakCOD name): radius in 480-line virtual units to scene pixels.
 void RB_VirtualToSceneRadius(float radius, float *radiusX, float *radiusY)
 {
-    *radiusY = (((float)backEnd.viewParms->viewport.Height * radius)) * 0.0020833334f;  // doubled parens: retail schedules the scale late
+    *radiusY = (((float)backEnd.viewParms->viewport.Height * radius)) * 0.0020833334f;
     *radiusX = *radiusY * vidConfig.aspectRatioPixel;
 }
 
-// Retail 10034c90 (KisakCOD name).
 int RB_PickSymmetricFilterMaterial(int halfTapCount, const Material **material)
 {
     *material = rgp.symmetricFilterMaterial[halfTapCount - 1];
@@ -186,8 +183,6 @@ int RB_GenerateGaussianFilterChain(float radiusX, float radiusY, int srcWidth,
     return passCount;
 }
 
-// Filter application and glow images.
-
 typedef char imageFilterLayoutCheck[(offsetof(GfxImageFilter, sourceImage) == 0x984
     && offsetof(GfxImageFilter, pingPongTargets) == 0x98c) ? 1 : -1];
 void RB_SetRenderTarget(GfxRenderTargetId target);
@@ -195,7 +190,6 @@ void RB_DrawStretchPic(const Material *material, float x, float y, float width, 
     float s0, float t0, float s1, float t1, unsigned int color);
 void RB_EndSurface();
 
-// Retail 100353c0: filter constants begin at slot33, not the Mac decompile's35.
 static void RB_SetFilterConstants(const GfxImageFilterPass *pass)
 {
     for (int index = 0; index < pass->tapHalfCount; ++index)
@@ -209,7 +203,6 @@ static void RB_SetFilterConstants(const GfxImageFilterPass *pass)
     }
 }
 
-// Name unconfirmed; Retail 10035430/73: uncalled retail copy of the RB_ApplyFilterPasses target selection.
 void RB_BindFilterPassTarget(GfxImageFilter *filter, int index)
 {
     int pingPong = index & 1;
@@ -221,12 +214,10 @@ void RB_BindFilterPassTarget(GfxImageFilter *filter, int index)
         : filter->pingPongTargets[pingPong]);
 }
 
-// Name unconfirmed; Retail 10035480/1: uncalled retail empty function.
 void RB_FilterNoOp()
 {
 }
 
-// Retail 10035490: live count, source from the preceding ping-pong target.
 static void RB_ApplyFilterPasses(GfxImageFilter *filter)
 {
     for (int index = 0; index < filter->passCount; ++index)
@@ -246,7 +237,6 @@ static void RB_ApplyFilterPasses(GfxImageFilter *filter)
     }
 }
 
-// Retail 10035560: scale radius by viewport height and the pixel aspect ratio.
 void RB_GaussianFilterImage(float radius, GfxRenderTargetId target)
 {
     float radiusX, radiusY;
@@ -256,14 +246,13 @@ void RB_GaussianFilterImage(float radius, GfxRenderTargetId target)
     GfxImageFilter filter;
     filter.pingPongTargets[0] = R_RENDERTARGET_PINGPONG_0;
     filter.pingPongTargets[1] = R_RENDERTARGET_PINGPONG_1;
-    filter.sourceImage = sourceImage;  // stored before the chain call (1.3 10035a20)
+    filter.sourceImage = sourceImage;
     filter.finalTarget = target;
     filter.passCount = RB_GenerateGaussianFilterChain(radiusX, radiusY,
         vidConfig.width, vidConfig.height, width, height, filter.passes);
     RB_ApplyFilterPasses(&filter);
 }
 
-// Retail 10035620: zero radius or an empty chain returns the SOURCE target.
 static GfxRenderTargetId RB_ApplyGlowFilter(GfxRenderTargetId source, GfxRenderTargetId target, float radius)
 {
     if (radius == 0.0f)
@@ -296,7 +285,6 @@ static GfxRenderTargetId RB_ApplyGlowFilter(GfxRenderTargetId source, GfxRenderT
     return target;
 }
 
-// Retail 10035740: the second blur adds variance to the already blurred first.
 void RB_GlowFilterImage(float radius[2])
 {
     if (radius[0] == 0.0f)

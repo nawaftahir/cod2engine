@@ -1,4 +1,3 @@
-// PC backend command records; include r_local.h and rb_backend.h first.
 #pragma once
 #include <stddef.h>
 #include "r_scene_records.h"

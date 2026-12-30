@@ -1,4 +1,3 @@
-// Font registry.
 #include "gfx.h"
 #include "r_font.h"
 #include <string.h>
@@ -61,7 +60,6 @@ Glyph *R_GetCharacterGlyph(Font_s *font, unsigned int letter)
     return &font->glyphs[14];
 }
 
-// Retail 1000bce0: this uses the same registry as font duplication.
 Font_s *R_RegisterFont(const char *name, int imageTrack)
 {
     for (int index = 0; index < registeredFontCount; ++index)
@@ -112,12 +110,10 @@ void R_DuplicateFont(Font_s *fontCopy, const char *name)
     registeredFontCount++;
 }
 
-// Mac name; Retail 1000bf20/1. Empty uncalled retail function.
 void R_InitFonts()
 {
 }
 
-// Retail, in 10013080: keep stale entries; the count owns their visibility.
 void R_ShutdownFonts()
 {
     registeredFontCount = 0;
@@ -173,7 +169,6 @@ void R_DrawText(const char *text, int maxChars, FontHandle font, float x, float 
     R_AddCmdDrawTextWithCursor(text, maxChars, font, x, y, xScale, yScale, color, style, -1, 0);
 }
 
-// Retail 1000c0f0: the cap counts input entries, not expanded color bytes.
 static const short *R_GetConsoleString(const short *string, int *limit, char *text,
     float *color, Bool *foundIcon)
 {
@@ -239,7 +234,6 @@ static const short *R_GetConsoleString(const short *string, int *limit, char *te
     return next;
 }
 
-// Retail 1000c250: only a material entry consumes the icon and updates the limit.
 static const short *R_GetConsoleIcon(const short *string, int *limit, float *width,
     float *height, Material **material, float *color, Bool *horzFlip)
 {
@@ -290,7 +284,6 @@ static const short *R_GetConsoleIcon(const short *string, int *limit, float *wid
     return 0;
 }
 
-// Retail 1000c390: icon width is added in its original unscaled units.
 int R_ConsoleTextWidth(const short *string, int maxChars, Font_s *font)
 {
     float width = 0.0f;
@@ -311,7 +304,6 @@ int R_ConsoleTextWidth(const short *string, int maxChars, Font_s *font)
     return (int)width;
 }
 
-// Name unconfirmed; Retail 1000c450/87. Inlined in R_DrawConsoleText, retail keeps the body.
 void R_DrawConsoleIcon(float x, float y, float w, float h, const float *color,
     Material *material, Bool horzFlip)
 {
@@ -321,7 +313,6 @@ void R_DrawConsoleIcon(float x, float y, float w, float h, const float *color,
         R_AddCmdDrawStretchPic(x, y, w, h, 0.0f, 0.0f, 1.0f, 1.0f, color, material);
 }
 
-// Retail 1000c4b0: update the text offset only when an icon follows it.
 void R_DrawConsoleText(const short *string, int maxChars, Font_s *font, float x,
     float y, float xScale, float yScale, const float *color, int style)
 {
@@ -345,7 +336,6 @@ void R_DrawConsoleText(const short *string, int maxChars, Font_s *font, float x,
         string = R_GetConsoleString(string, &maxChars, convertedString, curColor, &iconWasFound);
         if (convertedString[0])
         {
-            // stand-in: volatile read keeps style in its stack slot instead of promoting it to ebp.
             R_DrawText(convertedString, 0x7fffffff, font, xOfs + x, y, xScale, yScale, curColor, *(const volatile int *)&style);
             if (iconWasFound)
                 xOfs += (float)R_TextWidth(convertedString, maxChars, font) * xScale;

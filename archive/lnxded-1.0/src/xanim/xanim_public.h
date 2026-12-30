@@ -295,7 +295,7 @@ static_assert((sizeof(XModelParts) == 100), "ERROR: XModelParts size is invalid!
 
 typedef struct XModelSurfs_s
 {
-	struct XSurface *surf; // !!! Not loaded in server binary
+	struct XSurface *surf;
 	int partBits[4];
 } XModelSurfs;
 #if defined(__i386__)
@@ -334,7 +334,7 @@ typedef struct
 	vec3_t maxs;
 	short numLods;
 	short collLod;
-	struct Material *xskins; // !!! Not loaded in server binary
+	struct Material *xskins;
 	int memUsage;
 	const char *name;
 	char flags;

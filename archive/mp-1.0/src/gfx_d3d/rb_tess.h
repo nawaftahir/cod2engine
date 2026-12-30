@@ -1,4 +1,3 @@
-// Retail PC 1.0 tess: base106d3200, material1072d9bc, counts1072d9d0/d4.
 #pragma once
 #include <stddef.h>
 struct Material;

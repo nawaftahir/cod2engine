@@ -212,7 +212,7 @@ static Bool __attribute_regparm__(2) UI_ParseMenuInternal(const char *menuFile, 
 
 
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void UI_ParseMenuMaterial(const char *key, const char *value)
 {
     MaterialHandle material;
@@ -312,7 +312,7 @@ qboolean PC_Float_Parse(int handle, float *f)
         *f = token.floatvalue;
     return 1;
 }
-// name unconfirmed; PC_Int_Parse on the current line only
+
 qboolean PC_Int_ParseLine(int handle, int *i)
 {
     pc_token_t token;
@@ -915,7 +915,6 @@ void Menu_SetupKeywordHash(void)
         KeywordHash_Add(menuParseKeywordHash, &menuParseKeywords[i]);
 }
 
-// name from KisakCOD; 1.0 has no buffer-size check
 char *UI_FileText(const char *fileName)
 {
     int len;
@@ -1978,7 +1977,7 @@ qboolean Menu_Parse(int handle, menuDef_t *menu)
 
 void Menu_PostParse(menuDef_t *menu)
 {
-    int size = ((menuDef_t *)menu)->itemCount * (int)sizeof(itemDef_t *);   /* was *4 (x86 ptr) */
+    int size = ((menuDef_t *)menu)->itemCount * (int)sizeof(itemDef_t *);
     void *items = UI_Alloc(size, 4);
     (*(void **)&((menuDef_t *)menu)->items) = items;
     memcpy(items, g_load.items, size);
@@ -2054,7 +2053,6 @@ MenuList *UI_LoadMenu(const char *menuFile, int imageTrack)
     return &g_load.menuList;
 }
 
-// name from Q3 ui_main.c
 static qboolean Load_Menu(const char **p, int imageTrack)
 {
     const char *token;

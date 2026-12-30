@@ -87,7 +87,6 @@ extern "C" __declspec(dllimport) void __stdcall AIL_set_DirectSound_HWND(void *d
 extern "C" __declspec(dllimport) void __stdcall AIL_set_digital_master_reverb_levels(void *dig, float dry, float wet);
 extern "C" __declspec(dllimport) void __stdcall AIL_set_3D_room_type(void *provider, int room_type);
 extern "C" __declspec(dllimport) int __stdcall AIL_startup(void);
-// mss.h: register AIL_shutdown with atexit on first startup (MSS_auto_cleanup lives in mss32.lib)
 extern "C" int __cdecl MSS_auto_cleanup(void);
 #define AIL_startup() (MSS_auto_cleanup(), AIL_startup())
 extern "C" __declspec(dllimport) void __stdcall AIL_set_redist_directory(const char *dir);
@@ -249,7 +248,6 @@ Bool SND_InitDriver(void);
 void SND_SetStreamChannelFromSaveInfo(int index, snd_save_stream_t *info);
 void SND_DriverPostUpdate(void);
 
-// universal/com_math.h inlines
 inline float DotProduct(const vec3_t a, const vec3_t b)
 {
     return a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
@@ -274,7 +272,7 @@ void *Hunk_AllocAlignInternal(int size, int align);
 
 
 
-// retail 0x4b2580, unreferenced; name unknown
+// original name unknown
 void *MSS_HunkAlloc_4b2580(int size)
 {
     return Hunk_AllocAlignInternal(size, 32);
@@ -317,14 +315,13 @@ static long unsigned int __stdcall MSS_FileReadCallback(long unsigned int hFileH
     return FS_Read(pBuffer, (int)bytes, (int)hFileHandle);
 }
 
-// retail 0x4b2670, unreferenced; name unknown
+// original name unknown
 HDIGDRIVER MSS_open_digital_driver(int hertz, int bits, int channels)
 {
     AIL_set_preference(1, 53);
     return (HDIGDRIVER)AIL_open_digital_driver(hertz, bits, channels, 0);
 }
 
-// retail 0x4b26a0, unreferenced; KisakCOD MSS_GetDryLevel (SUPPORTED)
 float MSS_GetDryLevel(void)
 {
     return 1.0f;
@@ -400,7 +397,7 @@ bool MSS_Init(void)
     return 1;
 }
 
-// Original name unknown.
+// original name unknown
 static bool MSS_Open3DProvider(const char *wantedName, bool verbose)
 {
     void *providerIter;
@@ -572,7 +569,6 @@ void SND_Set3DPosition(int index, const vec_t *org)
     vec3_t delta;
     vec3_t pos;
 
-    // 1.0 always spatializes against listener 0
     delta[0] = org[0] - g_snd.listeners[0].orient.origin[0];
     delta[1] = org[1] - g_snd.listeners[0].orient.origin[1];
     delta[2] = org[2] - g_snd.listeners[0].orient.origin[2];
@@ -691,7 +687,7 @@ Bool SND_IsStreamChannelFree(int index)
     return 0;
 }
 
-// Retail 0x4b30f0; historical name unknown.
+// original name unknown
 int SND_GetSampleType_4b30f0(int format, int channels, int bits)
 {
     if (channels == 1) {
@@ -989,7 +985,6 @@ float SND_Get2DChannelVolume(int index)
     return left + right;
 }
 
-// retail 0x4b3bc0; CoD4 name, pan read back from Miles
 void SND_Set2DChannelVolume(int index, float volume)
 {
     float pan;
@@ -1001,7 +996,7 @@ void SND_Set2DChannelVolume(int index, float volume)
         AIL_set_sample_volume_levels(milesGlob.handle_2D[index - 45], (1.0f - pan) * volume, pan * volume);
 }
 
-// Original name unknown.
+// original name unknown
 void SND_Set2DChannelVolumePan(int index, float volume, float pan)
 {
     if (g_snd.chaninfo[index].srcChannelCount == 2) {
@@ -1016,7 +1011,6 @@ float SND_Get3DChannelVolume(int index)
     return pow(AIL_3D_sample_volume(milesGlob.handle_3D[index]), 1.0f / 0.6f);
 }
 
-// retail 0x4b3cb0; CoD4 name
 void SND_Set3DChannelVolume(int index, float volume)
 {
     AIL_set_3D_sample_volume(milesGlob.handle_3D[index], pow(volume, 0.6f));
@@ -1035,7 +1029,6 @@ float SND_GetStreamChannelVolume(int index)
     return left + right;
 }
 
-// retail 0x4b3d60; CoD4 name, pan read back from Miles
 void SND_SetStreamChannelVolume(int index, float volume)
 {
     float pan;
@@ -1047,7 +1040,7 @@ void SND_SetStreamChannelVolume(int index, float volume)
         AIL_set_stream_volume_levels(milesGlob.handle_stream[index - 32], (1.0f - pan) * volume, pan * volume);
 }
 
-// Original name unknown.
+// original name unknown
 void SND_SetStreamChannelVolumePan(int index, float volume, float pan)
 {
     if (g_snd.chaninfo[index].srcChannelCount == 2 && !SND_IsAliasChannel3D((g_snd.chaninfo[index].pAlias0->flags & 0x780) >> 7)) {
@@ -1219,7 +1212,7 @@ void SND_SetStreamChannelFromSaveInfo(int index, snd_save_stream_t *info)
     SND_SetStreamChannelVolumePan(index, info->volume * g_snd.volume, info->pan);
 }
 
-// retail 0x4b4330; name unknown
+// original name unknown
 static void SND_InitRawSamples(int rate, int width, int s_channels)
 {
     int format, bufSize;
@@ -1345,8 +1338,7 @@ void SND_RawSamples(int samples, int rate, int width, int s_channels, const byte
     }
 }
 
-/* Original name unknown (KisakCOD: SND_LoadFromBuffer). sound is never read
-   (overwritten before use), but callers still pass it in 1.0. */
+// original name unknown
 MssSound *SND_LoadFromBuffer(void *buffer, const char *realname, MssSound *sound)
 {
     AILMIXINFO mixinfo;
@@ -1416,7 +1408,7 @@ MssSound *SND_LoadFromBuffer(void *buffer, const char *realname, MssSound *sound
     return sound;
 }
 
-// retail 0x4b4890, unreferenced; name unknown
+// original name unknown
 void SND_LoadFromSound_4b4890(MssSound **sound, const char *realname)
 {
     SND_LoadFromBuffer((*sound)->data, realname, *sound);
@@ -1453,7 +1445,7 @@ void SND_DriverPreUpdate(int frametime)
 {
 }
 
-// retail 0x4b4950, unreferenced; name unknown
+// original name unknown
 void SND_DriverPostUpdate_4b4950(void)
 {
     SND_DriverPostUpdate();

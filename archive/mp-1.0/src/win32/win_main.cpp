@@ -30,14 +30,6 @@ void CL_ShutdownHunkUsers( void );
 void CL_ShutdownRef( void );
 LONG WINAPI MainWndProc( HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam );
 
-/*
-========================================================================
-
-HARDWARE INFO
-
-========================================================================
-*/
-
 typedef struct
 {
 	double cpuGHz;
@@ -59,14 +51,6 @@ int Sys_SystemMemoryMB( void );
 void Sys_DetectVideoCard( char *description );
 bool Sys_SupportsSSE( void );
 
-/*
-========================================================================
-
-RENDERER DLL
-
-========================================================================
-*/
-
 struct refexport_t;
 struct refimport_t;
 typedef refexport_t *(*GetRefAPI_t)( int apiVersion, refimport_t *rimp );
@@ -76,27 +60,7 @@ const char *Dvar_EnumToString( const dvar_t *dvar );
 static const char *gfx_driverNames[] = { "d3d", NULL };
 static HMODULE hGfxDll;
 
-/*
-==================
-Sys_ShouldUpdateForConfigChange
-==================
-*/
-
 void Sys_ArchiveInfo( int checksum );
-
-/*
-==================
-Sys_ShouldUpdateForInfoChange
-==================
-*/
-
-/*
-==================
-Sys_ArchiveInfo
-==================
-*/
-
-
 
 static void Sys_ShutdownEvents( void );
 
@@ -117,24 +81,6 @@ static byte sys_packetReceived[MAX_MSGLEN];
 
 char *Sys_ConsoleInput( void );
 
-/*
-==================
-Sys_Print
-==================
-*/
-
-/*
-==================
-Sys_NoFreeFilesError
-==================
-*/
-
-
-/*
-==================
-Sys_LoadRenderer
-==================
-*/
 GetRefAPI_t Sys_LoadRenderer( void )
 {
 	const dvar_t *gfx_driver;
@@ -156,11 +102,6 @@ GetRefAPI_t Sys_LoadRenderer( void )
 	return getRefAPI;
 }
 
-/*
-==================
-Sys_UnloadRenderer
-==================
-*/
 void Sys_UnloadRenderer( void )
 {
 	if ( hGfxDll )
@@ -170,11 +111,6 @@ void Sys_UnloadRenderer( void )
 	}
 }
 
-/*
-==================
-Sys_GetInfo
-==================
-*/
 void Sys_GetInfo( SysInfo *info )
 {
 	*info = sys_info;
@@ -188,11 +124,6 @@ bool Sys_ShouldUpdateForConfigChange( void )
 	return false;
 }
 
-/*
-==================
-Sys_RegisterInfoDvars
-==================
-*/
 void Sys_RegisterInfoDvars( void )
 {
 	sys_cpuGHz = Dvar_RegisterFloat( "sys_cpuGHz", 0.0f, -FLT_MAX, FLT_MAX, DVAR_ARCHIVE | DVAR_INIT | DVAR_CHANGEABLE_RESET );
@@ -201,11 +132,6 @@ void Sys_RegisterInfoDvars( void )
 	sys_configSum = Dvar_RegisterInt( "sys_configSum", 0, INT_MIN, INT_MAX, DVAR_ARCHIVE | DVAR_INIT | DVAR_CHANGEABLE_RESET );
 }
 
-/*
-==================
-Sys_HasConfigureChecksumChanged
-==================
-*/
 bool Sys_HasConfigureChecksumChanged( int checksum )
 {
 	bool changed;
@@ -222,11 +148,6 @@ bool Sys_HasConfigureChecksumChanged( int checksum )
 	return changed;
 }
 
-/*
-==================
-Sys_FindInfo
-==================
-*/
 void Sys_FindInfo( void )
 {
 	dvar_t *sys_SSE;
@@ -251,11 +172,7 @@ bool Sys_ShouldUpdateForInfoChange( void )
 
 	return false;
 }
-/*
-==================
-Sys_HasInfoChanged
-==================
-*/
+
 bool Sys_HasInfoChanged( void )
 {
 	Sys_RegisterInfoDvars();
@@ -284,7 +201,7 @@ void Sys_ArchiveInfo( int checksum )
 	Dvar_SetString( sys_gpu, sys_info.gpuDescription );
 	Dvar_SetInt( sys_configSum, checksum );
 }
-// Original name unknown.
+// original name unknown
 qboolean Sys_FunctionsMatch( const unsigned char *func1, const unsigned char *func2 )
 {
 	unsigned char marker[32] = { 0xC3, 0x90, 0x90, 0x00 };
@@ -330,7 +247,7 @@ qboolean Sys_FunctionsMatch( const unsigned char *func1, const unsigned char *fu
 	return qtrue;
 }
 
-// Original name unknown.
+// original name unknown
 unsigned int Sys_FunctionChecksum( const unsigned char *func )
 {
 	unsigned char marker[32] = { 0xC3, 0x90, 0x90, 0x00 };
@@ -356,7 +273,7 @@ unsigned int Sys_FunctionChecksum( const unsigned char *func )
 	return Com_BlockChecksum( (void *)code, len + 2 );
 }
 
-// Retail keeps this as a separate call from Sys_Error (0x4627b0); name unknown.
+// original name unknown
 static void Sys_ErrorShutdown( void )
 {
 	Sys_DestroySplashWindow();
@@ -366,11 +283,6 @@ static void Sys_ErrorShutdown( void )
 	CL_ShutdownRef();
 }
 
-/*
-==================
-Sys_DirectXFatalError
-==================
-*/
 void Sys_DirectXFatalError( void )
 {
 	MessageBoxA( NULL, Win_LocalizeRef( "WIN_DIRECTX_INIT_BODY" ), Win_LocalizeRef( "WIN_DIRECTX_INIT_TITLE" ), MB_ICONERROR );
@@ -378,11 +290,6 @@ void Sys_DirectXFatalError( void )
 	exit( -1 );
 }
 
-/*
-==================
-Sys_OutOfMemErrorInternal
-==================
-*/
 void Sys_OutOfMemErrorInternal( const char *filename, int line )
 {
 	Com_Printf( "Out of memory: filename '%s', line %d\n", filename, line );
@@ -390,7 +297,7 @@ void Sys_OutOfMemErrorInternal( const char *filename, int line )
 	exit( -1 );
 }
 
-// name unknown
+// original name unknown
 void Sys_UnableToLoadDllError_4628d0( void )
 {
 	Com_Error( ERR_FATAL, "%s\n", Win_LocalizeRef( "WIN_UNABLE_LOAD_DLL_BODY" ) );
@@ -505,18 +412,16 @@ void Sys_Quit( void )
 	exit( 0 );
 }
 
+/*
+==================
+Sys_Print
+==================
+*/
 void Sys_Print( const char *msg )
 {
 	Conbuf_AppendText( msg );
 }
 
-/*
-================
-Sys_ScanForCD
-
-Search all the disks for the CD (retail 0x462c10, unreferenced)
-================
-*/
 qboolean Sys_ScanForCD( void )
 {
 	static char cddir[MAX_OSPATH];
@@ -602,11 +507,6 @@ char *Sys_GetClipboardData( void )
 	return data;
 }
 
-/*
-==================
-Sys_SetClipboardData (retail 0x462da0, unreferenced)
-==================
-*/
 qboolean Sys_SetClipboardData( const char *text )
 {
 	HGLOBAL hglbCopy;
@@ -672,11 +572,6 @@ void Sys_QueEvent( int time, sysEventType_t type, int value, int value2, int ptr
 	ev->evPtr = ptr;
 }
 
-/*
-================
-Sys_ShutdownEvents
-================
-*/
 static void Sys_ShutdownEvents( void )
 {
 	sysEvent_t *ev;
@@ -692,13 +587,6 @@ static void Sys_ShutdownEvents( void )
 	}
 }
 
-/*
-==================
-Sys_LoadingKeepAlive
-
-Keeps power-management messages flowing and the display awake during long loads.
-==================
-*/
 void Sys_LoadingKeepAlive( void )
 {
 	MSG msg;
@@ -813,21 +701,11 @@ void Sys_In_Restart_f( void )
 	IN_Init();
 }
 
-/*
-=================
-Sys_Net_Restart_f
-=================
-*/
 static void Sys_Net_Restart_f( void )
 {
 	NET_Restart();
 }
 
-/*
-================
-Sys_Init
-================
-*/
 void Sys_Init( void )
 {
 	OSVERSIONINFOA osversion;
@@ -867,11 +745,6 @@ static void Sys_NoFreeFilesError( void )
 	exit( -1 );
 }
 
-/*
-==================
-Sys_IsGameProcess
-==================
-*/
 static qboolean Sys_IsGameProcess( DWORD id )
 {
 	HANDLE process;
@@ -921,11 +794,6 @@ static qboolean Sys_IsGameProcess( DWORD id )
 	return isGame;
 }
 
-/*
-==================
-Sys_GetSemaphoreFileName
-==================
-*/
 void Sys_GetSemaphoreFileName( void )
 {
 	char modulePath[MAX_PATH];
@@ -947,13 +815,6 @@ void Sys_GetSemaphoreFileName( void )
 	sprintf( sys_processSemaphoreFile, "__%s", moduleName );
 }
 
-/*
-==================
-Sys_CheckCrashOrRerun
-
-Returns false if another instance is running or the user cancelled.
-==================
-*/
 static qboolean Sys_CheckCrashOrRerun( void )
 {
 	HANDLE file;
@@ -1007,21 +868,11 @@ static qboolean Sys_CheckCrashOrRerun( void )
 	return qtrue;
 }
 
-/*
-==================
-Sys_NormalExit
-==================
-*/
 void Sys_NormalExit( void )
 {
 	DeleteFileA( sys_processSemaphoreFile );
 }
 
-/*
-==================
-Win_RegisterClass
-==================
-*/
 static void Win_RegisterClass( void )
 {
 	WNDCLASSEXA wc;
@@ -1039,11 +890,6 @@ static void Win_RegisterClass( void )
 		Com_Error( ERR_FATAL, "EXE_ERR_COULDNT_REGISTER_WINDOW" );
 }
 
-/*
-==================
-PrintWorkingDir
-==================
-*/
 static void PrintWorkingDir( void )
 {
 	char cwd[256];
@@ -1126,5 +972,4 @@ int WINAPI WinMain( HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLin
 	return 0;
 }
 
-// unreferenced in retail, keeps the .bss layout
 int winMainPad13, winMainPad19, winMainPad22;

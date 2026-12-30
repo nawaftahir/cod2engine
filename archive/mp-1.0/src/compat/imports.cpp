@@ -1,4 +1,3 @@
-// Engine functions the client passes to the renderer by pointer
 #include "../qcommon/qcommon.h"
 #include "../qcommon/cm_public.h"
 #include "../qcommon/cmd.h"
@@ -39,4 +38,3 @@ void Dvar_ClearFlagsFromAll(int flags);
 char *XModelGetBasePoseOffset(const XModel *model, unsigned int offset);
 void DB_EnumXAssets(XAssetType type, void (*func)(XAssetHeader, void *), void *inData, bool includeOverride);
 void FX_DrawScheduledEffects();
-/* Dead pointers (keep the callees address-taken); parked at the end of .data */

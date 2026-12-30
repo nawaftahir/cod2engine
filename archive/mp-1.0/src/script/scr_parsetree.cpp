@@ -1,11 +1,6 @@
 #include "../qcommon/qcommon.h"
 #include "script_public.h"
 
-/*
-==============
-node1_
-==============
-*/
 sval_u node1_( int val1 )
 {
 	sval_u result;
@@ -14,11 +9,6 @@ sval_u node1_( int val1 )
 	return result;
 }
 
-/*
-==============
-node_pos
-==============
-*/
 sval_u node_pos( unsigned int sourcePos )
 {
 	sval_u result;
@@ -27,11 +17,6 @@ sval_u node_pos( unsigned int sourcePos )
 	return result;
 }
 
-/*
-==============
-node0
-==============
-*/
 sval_u node0( int type )
 {
 	sval_u result;
@@ -41,11 +26,6 @@ sval_u node0( int type )
 	return result;
 }
 
-/*
-==============
-node1
-==============
-*/
 sval_u node1( int type, sval_u val1 )
 {
 	sval_u result;
@@ -56,11 +36,6 @@ sval_u node1( int type, sval_u val1 )
 	return result;
 }
 
-/*
-==============
-node2
-==============
-*/
 sval_u node2( int type, sval_u val1, sval_u val2 )
 {
 	sval_u result;
@@ -72,11 +47,6 @@ sval_u node2( int type, sval_u val1, sval_u val2 )
 	return result;
 }
 
-/*
-==============
-node2_
-==============
-*/
 sval_u node2_( sval_u val1, sval_u val2 )
 {
 	sval_u result;
@@ -87,11 +57,6 @@ sval_u node2_( sval_u val1, sval_u val2 )
 	return result;
 }
 
-/*
-==============
-node3
-==============
-*/
 sval_u node3( int type, sval_u val1, sval_u val2, sval_u val3 )
 {
 	sval_u result;
@@ -104,11 +69,6 @@ sval_u node3( int type, sval_u val1, sval_u val2, sval_u val3 )
 	return result;
 }
 
-/*
-==============
-node3_
-==============
-*/
 sval_u node3_( sval_u val1, sval_u val2, sval_u val3 )
 {
 	sval_u result;
@@ -120,11 +80,6 @@ sval_u node3_( sval_u val1, sval_u val2, sval_u val3 )
 	return result;
 }
 
-/*
-==============
-node4
-==============
-*/
 sval_u node4( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4 )
 {
 	sval_u result;
@@ -138,11 +93,6 @@ sval_u node4( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4 )
 	return result;
 }
 
-/*
-==============
-node4_
-==============
-*/
 sval_u node4_( sval_u val1, sval_u val2, sval_u val3, sval_u val4 )
 {
 	sval_u result;
@@ -155,11 +105,6 @@ sval_u node4_( sval_u val1, sval_u val2, sval_u val3, sval_u val4 )
 	return result;
 }
 
-/*
-==============
-node5
-==============
-*/
 sval_u node5( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval_u val5 )
 {
 	sval_u result;
@@ -174,11 +119,6 @@ sval_u node5( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval
 	return result;
 }
 
-/*
-==============
-node6
-==============
-*/
 sval_u node6( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval_u val5, sval_u val6 )
 {
 	sval_u result;
@@ -194,11 +134,6 @@ sval_u node6( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval
 	return result;
 }
 
-/*
-==============
-node7
-==============
-*/
 sval_u node7( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval_u val5, sval_u val6, sval_u val7 )
 {
 	sval_u result;
@@ -215,11 +150,6 @@ sval_u node7( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval
 	return result;
 }
 
-/*
-==============
-node8
-==============
-*/
 sval_u node8( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval_u val5, sval_u val6, sval_u val7, sval_u val8 )
 {
 	sval_u result;
@@ -237,11 +167,6 @@ sval_u node8( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval
 	return result;
 }
 
-/*
-==============
-linked_list_end
-==============
-*/
 sval_u linked_list_end( sval_u val1 )
 {
 	sval_u list;
@@ -256,11 +181,6 @@ sval_u linked_list_end( sval_u val1 )
 	return list;
 }
 
-/*
-==============
-prepend_node
-==============
-*/
 sval_u prepend_node( sval_u val1, sval_u list )
 {
 	sval_u *node;
@@ -272,11 +192,6 @@ sval_u prepend_node( sval_u val1, sval_u list )
 	return list;
 }
 
-/*
-==============
-append_node
-==============
-*/
 sval_u append_node( sval_u list, sval_u val1 )
 {
 	sval_u *node;
@@ -289,11 +204,6 @@ sval_u append_node( sval_u list, sval_u val1 )
 	return list;
 }
 
-/*
-==============
-concat_list
-==============
-*/
 sval_u concat_list( sval_u list1, sval_u list2 )
 {
 	list1.node[1].node[1].node = list2.node[0].node;

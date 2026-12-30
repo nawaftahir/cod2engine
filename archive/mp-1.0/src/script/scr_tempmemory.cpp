@@ -9,21 +9,11 @@ char *TempMallocAlign( int len );
 char *TempMallocAlignStrict( int len );
 void TempMemorySetPos( char *pos );
 
-/*
-==============
-TempMemoryReset
-==============
-*/
 void TempMemoryReset()
 {
 	currentPos = 0;
 }
 
-/*
-==============
-TempMalloc
-==============
-*/
 char *TempMalloc( int len )
 {
 	char *buf;
@@ -35,31 +25,16 @@ char *TempMalloc( int len )
 	return buf;
 }
 
-/*
-==============
-TempMallocAlign
-==============
-*/
 char *TempMallocAlign( int len )
 {
 	return TempMalloc( len );
 }
 
-/*
-==============
-TempMallocAlignStrict
-==============
-*/
 char *TempMallocAlignStrict( int len )
 {
 	return TempMalloc( len );
 }
 
-/*
-==============
-TempMemorySetPos
-==============
-*/
 void TempMemorySetPos( char *pos )
 {
 	char *end;

@@ -237,7 +237,6 @@ static void CG_TeamVoiceChat_f(void)
     Cbuf_AddText(va("cmd vsay_team %s\n", chatCmd));
 }
 
-// order and entries from retail 0x55ddb8; "mr" is forwarded to the server
 static const consoleCommand_t commandsList[] = {
     { "viewpos", CG_Viewpos_f },
     { "+scores", CG_ScoresDown_f },

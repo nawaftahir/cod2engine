@@ -1,4 +1,3 @@
-// Outdoor lookup state and world-to-texture mapping.
 #include "gfx.h"
 #include <stddef.h>
 void MatrixIdentity44(float matrix[4][4]);
@@ -6,12 +5,11 @@ void ExpandBounds(const vec3_t addedMins, const vec3_t addedMaxs, vec3_t mins, v
 void Image_Setup(GfxImage *image, int width, int height, int depth, int flags, DWORD usage, D3DFORMAT format);
 void Image_UploadData(GfxImage *image, D3DFORMAT format, D3DCUBEMAP_FACES face, unsigned int mip, const byte *pixels);
 
-// Retail 101da980..101da9bf; names are descriptive, not PC debug provenance.
 static OutdoorGlob outdoorGlob;
-// Unreferenced 8 bytes after outdoorGlob in retail; name unknown.
+// original name unknown
 int r_outdoorUnknown3[2];
 static const int outdoorMapSize[3] = { 512, 512, 256 };
-// Unreferenced 1.0f after outdoorMapSize in retail (101903a4); name unknown.
+// original name unknown
 extern const float r_outdoorUnknownOne = 1.0f;
 typedef char OutdoorLayout[
     sizeof(OutdoorGlob) == 64 && sizeof(trace_t) == 36 &&
@@ -20,19 +18,16 @@ typedef char OutdoorLayout[
     offsetof(GfxWorld, surfaceCount) == 0x10 && offsetof(GfxWorld, surfaces) == 0x14 &&
     offsetof(GfxWorld, outdoorLookupMatrix) == 0x1c0 ? 1 : -1];
 
-// Retail 10020560/20, uncalled copy; name from KisakCOD r_outdoor.cpp.
 void Outdoor_TempHunkAllocatePic()
 {
     outdoorGlob.pic = (byte *)ri.Hunk_AllocateTempMemoryInternal(262144);
 }
 
-// Retail 10020580/14, uncalled copy; name from KisakCOD r_outdoor.cpp.
 void Outdoor_TempHunkFreePic()
 {
     ri.Hunk_FreeTempMemory(outdoorGlob.pic);
 }
 
-// Retail 10020590/175: trace from above the world to below it.
 float Outdoor_TraceHeightInWorld(float x, float y)
 {
     float startZ = outdoorGlob.bbox[1][2] + 1.0f;
@@ -53,7 +48,6 @@ struct OutdoorSurfaceBounds
     vec3_t maxs;
 };
 
-// Retail 10020640/329: material flag8 excludes a surface from outdoor bounds.
 void R_ComputeOutdoorBounds(const GfxWorld *world)
 {
     ClearBounds(outdoorGlob.bbox[0], outdoorGlob.bbox[1]);
@@ -80,7 +74,6 @@ void R_ComputeOutdoorBounds(const GfxWorld *world)
     }
 }
 
-// Retail 10020790/82: the depth map has256 levels, not512.
 void Outdoor_UpdateTransforms()
 {
     for (int axis = 0; axis != 3; ++axis)
@@ -92,7 +85,6 @@ void Outdoor_UpdateTransforms()
     }
 }
 
-// Retail 100207f0/150: renderer matrix storage is row-major.
 void Outdoor_SetRendererOutdoorLookupMatrix(GfxWorld *world)
 {
     vec3_t scale;
@@ -112,20 +104,17 @@ void Outdoor_SetRendererOutdoorLookupMatrix(GfxWorld *world)
     world->outdoorLookupMatrix[3][2] = translate[2];
 }
 
-// Retail 10020890/25: coordinates refer to texel centers.
 float R_OutdoorTexelToWorld(int axis, int texel)
 {
     return ((float)texel + 0.5f - outdoorGlob.add[axis]) * outdoorGlob.invScale[axis];
 }
 
-// CoD4 name; Retail 100208b0/77, no retail callers.
 int Outdoor_TransformToTextureClamped(int axis, float world)
 {
     return I_clamp(I_ffloor(world * outdoorGlob.scale[axis] + outdoorGlob.add[axis]),
         0, outdoorMapSize[axis] - 1);
 }
 
-// Name unconfirmed; Retail 10020900/78.
 inline void R_OutdoorEncodeHeight(float height, byte *out)
 {
     int value = I_ffloor(outdoorGlob.scale[2] * height + outdoorGlob.add[2]);
@@ -136,7 +125,6 @@ inline void R_OutdoorEncodeHeight(float height, byte *out)
     *out = (byte)value;
 }
 
-// Retail 10020950/201: map traces to clamped depth bytes; instruction tuning remains deferred.
 void Outdoor_ComputeTexels()
 {
     byte *pixel = outdoorGlob.pic;
@@ -155,7 +143,6 @@ void Outdoor_ComputeTexels()
 
 GfxImage *Image_Register(const char *name, byte semantic, int imageTrack);
 
-// Retail 10020a20: DX7 has no outdoor image.
 #pragma inline_depth(0)
 void R_RegisterOutdoorImage(GfxWorld *world)
 {
@@ -171,7 +158,6 @@ void R_RegisterOutdoorImage(GfxWorld *world)
 }
 #pragma inline_depth()
 
-// Retail 10020a70/136: the saved upload pointer and the pointer freed later differ in ownership.
 void R_GenerateOutdoorImage(GfxImage *image)
 {
     outdoorGlob.pic = (byte *)ri.Hunk_AllocateTempMemoryInternal(262144);
@@ -182,7 +168,6 @@ void R_GenerateOutdoorImage(GfxImage *image)
     ri.Hunk_FreeTempMemory(outdoorGlob.pic);
 }
 
-// Name unconfirmed; Retail 10020b00/14, no retail callers or pointers.
 void R_OutdoorClear16(unsigned int *out)
 {
     out[0] = 0;
@@ -194,13 +179,11 @@ void R_OutdoorClear16(unsigned int *out)
 extern const dvar_t *r_zFeather;
 extern DxGlobals dx;
 
-// Name unconfirmed; Retail 10020b10/14, no retail callers.
 bool R_HasFloatZTarget()
 {
     return dx.renderTargets[6].colorSurface != 0;
 }
 
-// Name unconfirmed; Retail 10020b20/24, no retail callers.
 Bool R_IsZFeatherActive()
 {
     if (r_rendererInUse->current.integer == 2)
@@ -208,7 +191,6 @@ Bool R_IsZFeatherActive()
     return r_zFeather->current.enabled;
 }
 
-// Name unconfirmed; Retail 10020b40 empty body, no retail callers or pointers.
 void R_OutdoorNop()
 {
 }

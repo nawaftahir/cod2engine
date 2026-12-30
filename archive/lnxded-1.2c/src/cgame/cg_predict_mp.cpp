@@ -1,7 +1,6 @@
 #include "../qcommon/qcommon.h"
 #include "../bgame/bg_public.h"
 
-// Client entity; only the collision fields are used on the server.
 struct centity_t
 {
 	entityState_t currentState;
@@ -30,18 +29,10 @@ void CG_ClearSolidList( void )
 	cg_numTriggerEntities = 0;
 }
 
-// The client body is compiled out of the dedicated server.
 void CG_BuildSolidList( void )
 {
 }
 
-/*
-==================
-Trace_CalcBounds
-
-Bounds of the swept box from start to the fraction reached so far.
-==================
-*/
 static void Trace_CalcBounds( const float *start, const float *mins, const float *maxs, const float *end, float fraction, vec3_t bounds[2] )
 {
 	vec3_t hit;

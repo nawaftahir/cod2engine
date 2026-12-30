@@ -12,11 +12,6 @@ void Sys_DestroySplashWindow( void );
 void Sys_ShowSplashWindow( void );
 void Sys_HideSplashWindow( void );
 
-/*
-==================
-Sys_CreateSplashWindow
-==================
-*/
 void Sys_CreateSplashWindow( void )
 {
 	WNDCLASSA wc;
@@ -68,11 +63,6 @@ void Sys_CreateSplashWindow( void )
 	SetWindowPos( g_splashWnd, NULL, rc.left, rc.top, rc.right - rc.left, rc.bottom - rc.top, SWP_NOZORDER );
 }
 
-/*
-==================
-Sys_DestroySplashWindow
-==================
-*/
 void Sys_DestroySplashWindow( void )
 {
 	if ( g_splashWnd )
@@ -83,11 +73,6 @@ void Sys_DestroySplashWindow( void )
 	}
 }
 
-/*
-==================
-Sys_ShowSplashWindow
-==================
-*/
 void Sys_ShowSplashWindow( void )
 {
 	if ( g_splashWnd )
@@ -97,11 +82,6 @@ void Sys_ShowSplashWindow( void )
 	}
 }
 
-/*
-==================
-Sys_HideSplashWindow
-==================
-*/
 void Sys_HideSplashWindow( void )
 {
 	if ( g_splashWnd )

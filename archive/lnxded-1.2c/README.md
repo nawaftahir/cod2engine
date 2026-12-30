@@ -23,7 +23,7 @@ script parser, and the new server and game features of the 1.2 patch.
 | `src/compat/` | Compiler shim |
 
 The compiler, startup objects, libraries and linker are those of the toolchain image
-([`archive/toolchains/linux-breezy`](../toolchains/linux-breezy)). The link is the original
+([`toolchains/linux-breezy`](../../toolchains/linux-breezy)). The link is the original
 `g++ -ldl -lpthread <objects>`.
 
 ## Build
@@ -60,6 +60,6 @@ that address and compares `.text`, `.rodata`, `.data`, `.gcc_except_table` and i
   have no references left in the binary. Their sizes and positions are fixed by the
   layout; their names are neutral placeholders.
 - **Unrecovered constructs.** `SV_DirectConnect` has a dead `guid` test that only a
-  register-to-register body reproduces at `-O0`; the original statement is unknown and
-  the comment there says so. `Scr_ReadTsc` reads the time-stamp counter with a
+  register-to-register body reproduces at `-O0`; the original statement is
+  unknown. `Scr_ReadTsc` reads the time-stamp counter with a
   one-instruction `rdtsc` inline assembly.

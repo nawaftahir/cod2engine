@@ -251,7 +251,6 @@ const char *eventnames[] =
 	"EV_OBITUARY"
 };
 
-// events that are only sent to the client that caused them
 SCE_CONST int singleClientEvents[] =
 {
 	EV_STANCE_FORCE_STAND,
@@ -266,11 +265,6 @@ SCE_CONST int singleClientEvents[] =
 
 void BG_EvaluateTrajectory( const trajectory_t *tr, int atTime, vec3_t result );
 
-/*
-================
-BG_RegisterDvars
-================
-*/
 void BG_RegisterDvars()
 {
 	unsigned short flags = DVAR_CODINFO;
@@ -335,11 +329,6 @@ gitem_t* BG_FindItemForWeapon( int weapon )
 	return &bg_itemlist[weapon];
 }
 
-/*
-===============
-G_FindItem
-===============
-*/
 gitem_t* G_FindItem( const char *pickupName )
 {
 	int iIndex;
@@ -614,14 +603,6 @@ void BG_GetMarkDir( const vec3_t dir, const vec3_t normal, vec3_t out )
 	vec3_t ndir, lnormal;
 	float minDot = 0.3;
 
-	/*
-	if ( dir[0] < 0.001 && dir[1] < 0.001 )
-	{
-		VectorCopy( dir, out );
-		return;
-	}
-	*/
-
 	if ( VectorLength( normal ) < ( 1.f ) )      // this is needed to get rid of (0,0,0) normals (happens with entities?)
 	{
 		VectorSet( lnormal, 0.f, 0.f, 1.f );
@@ -629,8 +610,6 @@ void BG_GetMarkDir( const vec3_t dir, const vec3_t normal, vec3_t out )
 	else
 	{
 		VectorCopy( normal, lnormal );
-		//VectorNormalizeFast( lnormal );
-		//VectorNormalize2( normal, lnormal );
 	}
 
 	VectorNegate( dir, ndir );
@@ -650,11 +629,6 @@ void BG_GetMarkDir( const vec3_t dir, const vec3_t normal, vec3_t out )
 	VectorCopy( ndir, out );
 }
 
-/*
-================
-BG_AddPredictableEventToPlayerstate
-================
-*/
 void BG_AddPredictableEventToPlayerstate( int newEvent, int eventParm, playerState_t *ps )
 {
 	assert(ps);
@@ -838,11 +812,6 @@ void BG_PlayerStateToEntityState( playerState_t *ps, entityState_t *s, qboolean 
 	s->groundEntityNum = (unsigned short)ps->groundEntityNum; // xkan, 1/10/2003
 }
 
-/*
-============
-BG_CheckProneValid
-============
-*/
 static qboolean BG_CheckProneValid( int passEntityNum, const vec3_t vPos, float fSize,  float fHeight,float fYaw,
                                     float *pfTorsoHeight, float *pfTorsoPitch, float *pfWaistPitch, qboolean bAlreadyProne, qboolean bOnGround,
                                     const vec3_t vGroundNormal, byte handler, int proneCheckType,  float prone_feet_dist)
@@ -1143,11 +1112,6 @@ fail:
 	return qfalse;
 }
 
-/*
-============
-BG_CheckProne
-============
-*/
 qboolean BG_CheckProne(int passEntityNum, const vec3_t vPos, float fSize, float fHeight, float fYaw,
                        float *pfTorsoHeight, float *pfTorsoPitch, float *pfWaistPitch, qboolean bAlreadyProne, qboolean bOnGround,
                        const vec3_t vGroundNormal, byte handler, int proneCheckType, float prone_feet_dist)
@@ -1155,11 +1119,6 @@ qboolean BG_CheckProne(int passEntityNum, const vec3_t vPos, float fSize, float 
 	return BG_CheckProneValid(passEntityNum, vPos, fSize, fHeight, fYaw, pfTorsoHeight, pfTorsoPitch, pfWaistPitch, bAlreadyProne, bOnGround, vGroundNormal, handler, proneCheckType, prone_feet_dist);
 }
 
-/*
-==================
-BG_LerpHudColors
-==================
-*/
 void BG_LerpHudColors( const hudelem_t *elem, int time, hudelem_color_t *toColor )
 {
 	float lerp;

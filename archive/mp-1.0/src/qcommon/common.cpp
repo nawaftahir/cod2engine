@@ -11,7 +11,7 @@
 
 const dvar_t *com_statmon;
 
-// storage with no remaining references; size from the layout, name unknown
+// original name unknown
 static char com_unreferenced0[0x16c];
 
 static errorParm_t comFill_44;
@@ -52,7 +52,6 @@ static dvar_t *ui_errorMessage;
 static dvar_t *ui_errorTitle;
 
 #define MAX_PUSHED_EVENTS 256
-// unreferenced storage, sized from the retail gap before com_errorMessage
 char com_unreferencedEv[0xc8];
 static int com_pushedEventsHead = 0;
 static int com_pushedEventsTail = 0;
@@ -89,12 +88,10 @@ quake3 set test blah + map test
 
 void SND_ShutdownChannels( void );
 
-// 1.0 build date, baked into the startup banner
 #define BUILD_DATE "Oct  6 2005"
 
 extern "C" const char *getBuildNumber( void );
 void FxMem_Init( void );
-// empty in the dedicated build
 inline void Com_SyncThreads( void )
 {
 }
@@ -126,8 +123,6 @@ void Com_Close();
 void Com_Restart();
 
 
-
-// Leading members only; the full layouts live in oc/headers/common_types.h.
 struct refexport_t
 {
 	void (*Shutdown)( int );
@@ -164,29 +159,16 @@ extern ALIGNED(128) refexport_t re;
 extern clientStatic_t cls;
 extern unsigned char updateScreenCalled;
 
-/*
-=============
-Com_ShutdownInternal
-=============
-*/
 void CL_ShutdownCGame( void );
 qboolean CL_ShutdownUI( void );
 void FS_FCloseFile( fileHandle_t f );
 
 
-
-/*
-=================
-Com_SetErrorMessage
-=================
-*/
 const char *SEH_LocalizeTextMessage( const char *pszInputBuffer, const char *pszMessageType, msgLocErrType_t errType );
 
 static int com_unreferenced5;
-// unreferenced in retail (0xafaacc, 0xafaad4)
 int com_unreferenced24;
 int com_unreferenced41;
-// unreferenced in retail (4 B after logfile, retail 0xafd50c); name chosen for its slot
 int comUnref19;
 
 
@@ -214,52 +196,17 @@ extern const dvar_t *com_statmon;
 
 void Com_CheckSetRecommended( void );
 
-/*
-================
-Com_WriteConfigToFile
-================
-*/
 extern void Key_WriteBindings( fileHandle_t f );
 
 
 extern const dvar_t *com_playerProfile;
 
-/*
-==================
-Com_UpdateStatMonWarnings
-==================
-*/
 extern int com_fileAccessed;
 extern void StatMon_Warning( int type, int duration, const char *materialName );
 
 
 
-
-/*
-================
-Com_CloseLogfiles
-================
-*/
-
-
-
-
-
-
-
-
 extern dvar_t *loc_language;
-
-/*
-========================================================================
-
-AUTOCONFIGURE
-
-Picks CPU/GPU dvar presets from configure_mp.csv based on measured hardware,
-and re-runs the pick whenever the hardware or the csv itself changes.
-
-========================================================================
-*/
 
 struct SysInfo
 {
@@ -276,33 +223,9 @@ extern void Sys_ArchiveInfo( int checksum );
 extern dvar_t *Dvar_SetFromStringByNameFromSource( const char *dvarName, const char *string, DvarSetSource source );
 extern bool Dvar_AnyLatchedValues( void );
 
-/*
-==================
-Com_GpuStringCompare
-==================
-*/
-
-/*
-==================
-Com_SkipConfigureBlankLines
-==================
-*/
-
-/*
-==================
-Com_HasConfigureChecksumChanged
-==================
-*/
-// retail calls FS_FreeFile here
 #pragma inline_depth(0)
 #pragma inline_depth()
 
-
-/*
-================
-Com_BeginRedirect
-================
-*/
 void Com_BeginRedirect( char *buffer, int buffersize, void (*flush)( char *) )
 {
 	if (!buffer || !buffersize || !flush)
@@ -314,11 +237,6 @@ void Com_BeginRedirect( char *buffer, int buffersize, void (*flush)( char *) )
 	*rd_buffer = 0;
 }
 
-/*
-================
-Com_EndRedirect
-================
-*/
 void Com_EndRedirect( void )
 {
 	if ( comFill_187 )
@@ -331,11 +249,6 @@ void Com_EndRedirect( void )
 	comFill_187 = NULL;
 }
 
-/*
-===================
-Com_PrintMessage
-===================
-*/
 void Com_PrintMessage( print_msg_type_t channel, const char *msg )
 {
 	static qboolean opening_qconsole = qfalse;
@@ -503,28 +416,17 @@ void Com_Shutdown( const char *finalmsg )
 #endif
 }
 
-/*
-=================
-Com_ClearTempMemory
-=================
-*/
 void Com_ClearTempMemory()
 {
 	Hunk_ClearTempMemoryInternal();
 	Hunk_ClearTempMemoryHighInternal();
 }
 
-/*
-==================
-Com_SetTimeScale
-==================
-*/
 void Com_SetTimeScale( float timescale )
 {
 	com_codeTimeScale = timescale;
 }
 
-// errors that end a session without a drop dialog
 const char *noticeErrors[] =
 {
 	"EXE_SERVER_DISCONNECTED",
@@ -591,11 +493,6 @@ void Com_SetErrorMessage( const char *errorMessage )
 	}
 }
 
-/*
-================
-Com_ErrorCleanup
-================
-*/
 void Com_ErrorCleanup( void )
 {
 	static int	lastErrorTime;
@@ -848,11 +745,6 @@ qboolean Com_SafeMode( void )
 	return com_safemode;
 }
 
-/*
-=================
-Com_ForceSafeMode
-=================
-*/
 void Com_ForceSafeMode()
 {
 	com_safemode = qtrue;
@@ -931,11 +823,6 @@ qboolean Com_AddStartupCommands( void )
 	return added;
 }
 
-/*
-=============
-Info_Print
-=============
-*/
 void Info_Print( const char *s )
 {
 	char key[512];
@@ -1076,7 +963,6 @@ int Com_EventLoop( void )
 	LargeLocal	bufLarge( MAX_MSGLEN );
 	byte		*bufData = (byte *)bufLarge.GetBuf();
 
-	/* interns this string before the oversize one: retail pool order */
 	const char *evBad = "" "Com_EventLoop: bad event type %i";
 	(void)evBad;
 	MSG_Init( &buf, bufData, MAX_MSGLEN );
@@ -1123,7 +1009,6 @@ int Com_EventLoop( void )
 			evFrom = *(netadr_t *)ev.evPtr;
 			buf.cursize = ev.evPtrLength - sizeof( evFrom );
 
-			// the size check is unsigned
 			if ( (unsigned int)buf.cursize > (unsigned int)buf.maxsize )
 			{
 				Z_Free( ev.evPtr );
@@ -1151,11 +1036,6 @@ int Com_EventLoop( void )
 	}
 }
 
-/*
-===================
-Debug_EventLoop
-===================
-*/
 #pragma inline_depth(0)
 int Debug_EventLoop( void )
 {
@@ -1204,11 +1084,6 @@ int Debug_EventLoop( void )
 }
 #pragma inline_depth()
 
-/*
-================
-Com_Milliseconds
-================
-*/
 int Com_Milliseconds( void )
 {
 	sysEvent_t	ev;
@@ -1227,11 +1102,6 @@ int Com_Milliseconds( void )
 	return ev.evTime;
 }
 
-/*
-================
-Com_PumpMessageLoop
-================
-*/
 void Com_PumpMessageLoop()
 {
 	sysEvent_t ev;
@@ -1312,7 +1182,7 @@ static void Com_Crash_f( void )
 	* ( int * ) 0 = 0x12345678;
 }
 
-// retail 0x4317f0; name unknown
+// original name unknown
 static void Com_ClearCDKey( void )
 {
 	strcpy( cl_cdkey, "                " );
@@ -1358,13 +1228,6 @@ void Com_ReadCDKey( void )
 	Com_ClearCDKey();
 }
 
-/*
-=================
-Com_WriteCDKey
-
-Stores a valid key and its checksum in the registry; an invalid key is blanked.
-=================
-*/
 void Com_WriteCDKey( void )
 {
 	HKEY hKey;
@@ -1387,12 +1250,6 @@ void Com_WriteCDKey( void )
 	RegCloseKey( hKey );
 }
 
-/*
-==================
-Com_SetRecommended
-==================
-*/
-// CoD4 name (KisakCOD com_playerprofile.cpp)
 int Com_ConfigureChecksum( const char *buffer, int size )
 {
 	int checksum;
@@ -1455,11 +1312,7 @@ static int Com_GpuStringCompare( const char *wild, const char *s )
 	} while ( charWild );
 	return 0;
 }
-/*
-==================
-Com_MatchGpuTemplate
-==================
-*/
+
 static bool Com_MatchGpuTemplate( const char *find, const char *gpuDescription )
 {
 	char wildcard[0x400];
@@ -1500,11 +1353,6 @@ static bool Com_MatchGpuTemplate( const char *find, const char *gpuDescription )
 	return Com_GpuStringCompare( wildcard, gpuDescription ) == 0;
 }
 
-/*
-==================
-Com_GetConfigureDvarNames
-==================
-*/
 static int Com_GetConfigureDvarNames( const char **text, char *dvarNames )
 {
 	int dvarCount = 0;
@@ -1528,11 +1376,6 @@ static int Com_GetConfigureDvarNames( const char **text, char *dvarNames )
 	}
 }
 
-/*
-==================
-Com_GetConfigureDvarValues
-==================
-*/
 static void Com_GetConfigureDvarValues( int dvarCount, const char **text, char *dvarValues )
 {
 	int dvarIndex;
@@ -1559,11 +1402,6 @@ static void Com_GetConfigureDvarValues( int dvarCount, const char **text, char *
 	}
 }
 
-/*
-==================
-Com_SetConfigureDvars
-==================
-*/
 static void Com_SetConfigureDvars( int dvarCount, const char *dvarNames, const char *dvarValues )
 {
 	int dvarIndex;
@@ -1579,11 +1417,6 @@ static void Com_SetConfigureDvars( int dvarCount, const char *dvarNames, const c
 	}
 }
 
-/*
-==================
-Com_ParseCpuConfig
-==================
-*/
 static bool Com_ParseCpuConfig( const SysInfo *info, const char **text )
 {
 	char dvarNames[0x40 * 0x20];
@@ -1661,11 +1494,6 @@ static bool Com_ParseCpuConfig( const SysInfo *info, const char **text )
 	return true;
 }
 
-/*
-==================
-Com_ParseGpuConfig
-==================
-*/
 static bool Com_ParseGpuConfig( const char **text, const SysInfo *info )
 {
 	char dvarNames[0x40 * 0x20];
@@ -1723,7 +1551,6 @@ void Com_SetRecommended( qboolean restart )
 	Com_Printf( "========= autoconfigure\n" );
 
 	Sys_GetInfo( &info );
-	// startup code can leave MMX state live, which corrupts the first x87 op
 	info.cpuGHz *= 1.02;
 	if ( info.sysMB >= 0x80 )
 		info.sysMB += 8;
@@ -1757,11 +1584,6 @@ void Com_SetRecommended( qboolean restart )
 		Cbuf_AddText( "snd_restart\n" );
 }
 
-/*
-==================
-Com_CheckSetRecommended
-==================
-*/
 void Com_CheckSetRecommended( void )
 {
 	if ( !com_recommendedSet->current.boolean || Com_HasConfigureChecksumChanged() )
@@ -1784,11 +1606,6 @@ void Com_SetScriptSettings( void )
 	Scr_Settings(developer, com_developer_script->current.boolean, developerLevel);
 }
 
-/*
-==================
-COM_PlayIntroMovies
-==================
-*/
 void COM_PlayIntroMovies()
 {
 	if ( com_dedicated->current.integer )
@@ -1835,11 +1652,6 @@ void Com_InitDvars()
 	}
 }
 
-/*
-===================
-Com_RunAutoExec
-===================
-*/
 void Com_RunAutoExec()
 {
 	Dvar_SetInAutoExec(qtrue);
@@ -1847,11 +1659,6 @@ void Com_RunAutoExec()
 	Dvar_SetInAutoExec(qfalse);
 }
 
-/*
-===================
-Com_ExecStartupConfigs
-===================
-*/
 void Com_ExecStartupConfigs( const char *configFile )
 {
 	Cbuf_AddText("exec default_mp.cfg\n");
@@ -2063,11 +1870,6 @@ void Com_WriteConfiguration( void )
 	Com_WriteConfigToFile( filename );
 }
 
-/*
-=============
-Com_WriteConfig_f
-=============
-*/
 static void Com_WriteConfig_f( void )
 {
 	char filename[MAX_QPATH];
@@ -2085,11 +1887,6 @@ static void Com_WriteConfig_f( void )
 	Com_WriteConfigToFile(filename);
 }
 
-/*
-=============
-Com_WriteDefaults_f
-=============
-*/
 static void Com_WriteDefaults_f( void )
 {
 	char filename[MAX_QPATH];
@@ -2107,11 +1904,6 @@ static void Com_WriteDefaults_f( void )
 	Com_WriteDefaultsToFile(filename);
 }
 
-/*
-==============
-Com_GetTimescaleForSnd
-==============
-*/
 float Com_GetTimescaleForSnd()
 {
 	if ( com_fixedtime->current.integer )
@@ -2188,11 +1980,6 @@ int Com_ModifyMsec( int msec )
 	return msec;
 }
 
-/*
-==================
-Com_DedicatedModified
-==================
-*/
 void Com_DedicatedModified()
 {
 	if ( com_dedicated->flags & DVAR_ROM )
@@ -2236,11 +2023,6 @@ static void Com_UpdateStatMonWarnings()
 		StatMon_Warning(0, 3000, "gfx/2d/warning@fps.jpg");
 }
 
-/*
-==================
-Com_ViewLogModified
-==================
-*/
 static void Com_ViewLogModified()
 {
 	if ( !com_viewlog->modified )
@@ -2252,14 +2034,8 @@ static void Com_ViewLogModified()
 	Dvar_ClearModified( com_viewlog );
 }
 
-/*
-=================
-Com_Frame_Try_Block_Function
-=================
-*/
 static void Com_Frame_Try_Block_Function()
 {
-	// the frame reserves a third int slot here that the code never reads
 	int msec, minMsec, unusedMsec;
 
 	Com_WriteConfiguration();
@@ -2311,9 +2087,7 @@ done:
 	Com_UpdateStatMonWarnings();
 }
 
-// empty in the dedicated build
-// retail 0x433820
-// retail 0x433800, unreferenced (inlined at its callers); name unknown
+// original name unknown
 void Com_StartHunkUsersNoMap_433800( void )
 {
 	UI_SetMap("", "");
@@ -2338,17 +2112,11 @@ void Com_StartHunkUsers( void )
 	}
 }
 
-/*
-================
-Com_ResetFrametime
-================
-*/
 void Com_ResetFrametime()
 {
 	com_lastFrameTime = Sys_MilliSeconds();
 }
 
-// empty in the dedicated build
 void Com_CheckSyncFrame( void )
 {
 }
@@ -2380,11 +2148,6 @@ void Com_CloseLogfiles()
 	}
 }
 
-/*
-===============
-Com_Close
-===============
-*/
 void Com_Close()
 {
 	Com_ShutdownDObj();
@@ -2404,11 +2167,6 @@ void Field_Clear( field_t *edit )
 	edit->drawWidth = 256;
 }
 
-/*
-===============
-Com_Restart
-===============
-*/
 void Com_Restart()
 {
 	CL_ShutdownHunkUsers();
@@ -2418,7 +2176,6 @@ void Com_Restart()
 	DObjShutdown();
 	XAnimShutdown();
 	CM_Shutdown();
-	// an empty stub in the dedicated build
 	SND_ShutdownChannels();
 	Hunk_Clear();
 	Scr_Init();
@@ -2444,11 +2201,6 @@ void Com_XAnimFreeSmallTree( XAnimTree_s *animtree )
 	XAnimFreeTree(animtree, MT_Free);
 }
 
-/*
-==============
-Com_SetWeaponInfoMemory
-==============
-*/
 void Com_SetWeaponInfoMemory( int iSource )
 {
 	iWeaponInfoSource = iSource;
@@ -2512,11 +2264,6 @@ char Com_GetDecimalDelimiter( void )
 		return '.';
 }
 
-/*
-================
-Com_LocalizedFloatToString
-================
-*/
 void Com_LocalizedFloatToString( float f, char *buffer, unsigned int maxlen, unsigned int numDecimalPlaces )
 {
 	unsigned int charPos;

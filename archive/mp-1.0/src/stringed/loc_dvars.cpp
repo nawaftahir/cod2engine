@@ -1,5 +1,5 @@
-// Original file name unknown. Localization dvars, registered by stringed_hooks.
+// original file name unknown
 #include "../qcommon/qcommon.h"
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 int locDvarUnknown[8];

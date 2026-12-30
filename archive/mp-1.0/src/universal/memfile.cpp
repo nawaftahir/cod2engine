@@ -42,7 +42,6 @@ void MemFile_InitForWriting( MemoryFile *memFile, int size, void *buffer, bool e
 	memFile->archiveProc = MemFile_WriteDataForArchive;
 }
 
-// unreferenced; clears only a pointer's worth (sizeof applied to the pointer)
 void MemFile_Shutdown( MemoryFile *memFile )
 {
 	memset( memFile, 0, sizeof( memFile ) );
@@ -180,12 +179,12 @@ const char *MemFile_ReadCString( MemoryFile *memFile )
 	return string;
 }
 
-// retail 0x441f80, empty and unreferenced; name unknown
+// original name unknown
 void MemFile_Stub_441f80(void)
 {
 }
 
-// retail 0x441f90, empty and unreferenced; name unknown
+// original name unknown
 void MemFile_Stub_441f90(void)
 {
 }

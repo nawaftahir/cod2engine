@@ -1,9 +1,6 @@
 #ifndef COD2_STDINT_H
 #define COD2_STDINT_H
 
-/* stdint.h for MSVC 7.1 (no C99 header shipped). Used only by the opencod2
- * lift; the client target was built with this same 2003 compiler. */
-
 typedef signed __int8    int8_t;
 typedef signed __int16   int16_t;
 typedef signed __int32   int32_t;

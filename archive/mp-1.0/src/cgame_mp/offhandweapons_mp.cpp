@@ -30,10 +30,6 @@ extern void Com_Printf(const char *fmt, ...);
 
 extern const dvar_t *hud_fade_offhand;
 
-/* offhandStrings: migrated from the ILP32 data blob to typed C (re-lays-out per
- * target). Blob extent was 12 B of pointers + 20 B inter-symbol padding (next
- * symbol hintStrings distinct; indexed [weaponType] in 0..2). [0] is the empty
- * literal (literals32.c); the other two are in common.c. (x64 port Stage 2.) */
 static const char *offhandStrings[3] = {
     "",
     "WEAPON_FRAGGRENADE",
@@ -63,8 +59,6 @@ void CG_OffhandRegisterDvars(void)
     hud_flash_period_offhand = Dvar_RegisterFloat("hud_flash_period_offhand", 0.5f, 0.0f, 30.0f, 0x1001);
 }
 
-
-// retail 0x4d1cc0, called from one site only
 static int GetBestOffhand(int offhandClass)
 {
     int newOffhand;
@@ -75,7 +69,6 @@ static int GetBestOffhand(int offhandClass)
     return newOffhand;
 }
 
-// retail 0x4d1ce0
 static Bool IsOffHandDisplayVisible(void)
 {
     return cg->predictedPlayerState.pm_type < 6;
@@ -121,7 +114,6 @@ void CG_DrawOffHandIcon(rectDef_s *rect, float scale, vec_t *color, MaterialHand
                      drawColor, iconMaterial);
 }
 
-// retail 0x4d1df0
 static void OffHandFlash(const float *baseColor, float *outColor)
 {
     float flashTime;
@@ -135,7 +127,6 @@ static void OffHandFlash(const float *baseColor, float *outColor)
         outColor[3] = baseColor[3] * ((cosf(flashTime / hud_flash_period_offhand->current.value * 6.2831855f) + 1.0f) * 0.5f);
 }
 
-// retail 0x4d1e60
 static int CalcOffHandAmmo(int weaponType)
 {
     int ammoCount;
@@ -292,8 +283,6 @@ void CG_PrepOffHand(entityState_t *ent, int event, int eventParam)
 
     wi = &((cg_weaponsArray))[eventParam];
 
-    /* pullbackSound is a snd_alias_list_t*; pass the whole pointer (see the note
-     * in CG_UseOffHand -- the `(int)(intptr_t)` truncation crashes on x64). */
     if (wi->pullbackSound != NULL) {
         CG_PlayEntitySoundAlias(ent->number, wi->pullbackSound);
     }
@@ -308,10 +297,6 @@ void CG_UseOffHand(centity_t *cent, int event, int eventParam)
 
     wi = &((cg_weaponsArray))[eventParam];
 
-    /* flashSound is a snd_alias_list_t* -- test the whole pointer (the decomp's
-     * `(int)(intptr_t)` truncated it to 32 bits, which both mis-detects NULL and,
-     * below, passed a truncated/garbage list pointer to CG_PlaySoundAlias -> crash
-     * in Com_PickSoundAliasFromList reading list->head on x64). */
     if (wi->flashSound == NULL)
         return;
 

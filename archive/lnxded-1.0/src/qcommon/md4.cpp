@@ -280,8 +280,6 @@ static void Decode( UINT4 *output, const unsigned char *input, unsigned int len 
 		output[i] = ( (UINT4)input[j] ) | ( ( (UINT4)input[j + 1] ) << 8 ) | ( ( (UINT4)input[j + 2] ) << 16 ) | ( ( (UINT4)input[j + 3] ) << 24 );
 }
 
-//===================================================================
-
 unsigned int Com_BlockChecksum( void *buffer, int length ) {
 	int digest[4];
 	unsigned val;

@@ -1,4 +1,3 @@
-// Backend frame driver: GPU fence sync and benchmarking.
 #include "r_local.h"
 #include "rb_backend.h"
 #include "rb_tess.h"
@@ -12,40 +11,23 @@
 #define RB_GPU_STATIC static
 #endif
 
-// Retail: seven surface implementations and the raw-geometry null entry.
 GfxTessSurfaceFunction const rb_tessTable[SF_NUM_SURFACE_TYPES] =
 {
     RB_TessBad, RB_TessPoly, RB_TessBackEndEntity, RB_TessXModelSkinned,
     RB_TessXModelRigid, RB_TessStaticModelCached, RB_TessTriangles, 0
 };
 
-// 2D state, stretch quads and tess overflow.
 extern const float identityMatrix44[4][4];
 void RB_EndSurface();
 void RB_BeginSurface(const Material *material, int technique, int lightmap);
 void RB_SetVertex2D(int index, float x, float y, float s, float t, unsigned int color);
 
-/* Header-style inline helpers. Retail keeps their out-of-line copies at the head of this
-   object (Retail 1002ddc0/10, 1002de70/26, 1002ded0/62, 1002df10/40); names unconfirmed. */
 inline int RB_ClampNonNegative(int value)
 {
     return value & ~(value >> 31);
 }
 
 
-
-
-/* Uncalled retail head copies, names unconfirmed: Retail 1002ddf0/19 vec2 scale,
-   1002de10/35 RGBA->BGRA swap, 1002de40/25 byte pack, 1002de90/34 and 1002dec0/12 code const. */
-
-
-
-
-
-
-
-/* Uncalled retail copies, names unconfirmed: Retail 1002dfd0/6 feedback image set,
-   1002dfe0/18 index buffer change. */
 
 void RB_ChangeIndices(IDirect3DIndexBuffer9 *ib);
 
@@ -55,18 +37,11 @@ void RB_ChangeIndices(IDirect3DIndexBuffer9 *ib);
 
 
 
-
-// Retail 106d3194, distinct from frontEndDataOut at 101da9c8.
 struct GfxBackEndData;
 GfxBackEndData *backEndData;
 #include "universal/com_math.h"
 
 #include "rb_commands.h"
-
-/* Header-style command walkers; retail keeps out-of-line copies at 1002e000/1002e010.
-   Names unconfirmed. */
-
-
 
 void RB_SetViewport(const GfxViewport *viewport);
 void R_QuantizeCachedColor(const float *color, byte *out);
@@ -119,27 +94,22 @@ struct GfxVertexDx7
 	float texCoord[2];
 };
 
-// Backend command handlers.
 void RB_EndSurface();
 void RB_SetRenderTarget(GfxRenderTargetId target);
 void RB_UpdateViewportConstants();
 
-// Backend 2D commands.
 void RB_DrawStretchPic(const Material *material, float x, float y, float w, float h,
     float s0, float t0, float s1, float t1, unsigned int color);
 void RB_Set2D();
 void RB_BeginSurface(const Material *material, int technique, int lightmap);
 void RB_TessOverflow();
 
-// Backend view setup.
 void MatrixIdentity44(float matrix[4][4]);
 void RB_ChangedWorldMatrix(float scale);
 void RB_SetMatricesForView(const GfxViewParms *viewParms);
 
-// Backend image residency command.
 void RB_TouchAllImages();
 
-// Backend screen copy, shadow blur and saved-screen commands.
 static __forceinline __int64 RB_Rdtsc();
 void RB_SetFrustumConstants();
 RB_GPU_STATIC Bool RB_IsGpuFinished();
@@ -241,11 +211,9 @@ typedef char screenCopyStateLayoutCheck[(offsetof(r_global_permanent_t, savedScr
     && offsetof(r_global_permanent_t, shadowCookieBlurMaterial) == 0x1054
     && offsetof(r_global_permanent_t, shellShockMaterial) == 0x10d0) ? 1 : -1];
 
-// Backend point geometry.
 void RB_ProjectionMatrixChanged();
 void RB_SetViewMatrix(const D3DMATRIX *matrix);
 
-// Backend line geometry.
 struct GfxLineMaterialStateView
 {
     byte prefix[0x2c];
@@ -253,7 +221,6 @@ struct GfxLineMaterialStateView
 };
 typedef char lineMaterialStateLayoutCheck[(offsetof(GfxLineMaterialStateView, stateBits) + sizeof(unsigned int) == 0x30) ? 1 : -1];
 
-// Backend presentation.
 extern const dvar_t *r_gamma;
 extern const dvar_t *r_ignoreHwGamma;
 void R_FlushStaticModelCache();
@@ -264,7 +231,6 @@ typedef char framePresentationLayoutCheck[(offsetof(r_backEndGlobals_t, projecti
     && offsetof(DxGlobals, dynamicIndexBuffer) == (GFX_VERSION >= 13 ? 0x2d98 : 0x2d8c)
     && offsetof(vidConfig_t, deviceSupportsGamma) == 0x28) ? 1 : -1];
 
-// Retail PC backend dvar updates, 10033c50/207.
 extern const dvar_t *r_textureMode;
 extern const dvar_t *r_anisotropy;
 extern const dvar_t *r_cosinePowerMapShift;
@@ -278,8 +244,6 @@ void Image_RebuildCosinePowerMap(float shift);
 typedef char backendDvarFieldsCheck[(offsetof(r_backEndGlobals_t, codeConsts) + 50 * 16 == 0x320
     && offsetof(DxGlobals, hasTransparencyMsaa) == (GFX_VERSION >= 13 ? 0x2d8a : 0x2d7e)
     && offsetof(DxState, activeStateBits) == 0x2008) ? 1 : -1];
-
-// Retail PC text drawing, 10032370..10032c92.
 
 static void RB_CopyBackBufferToSurface(GfxImage *image);
 static void RB_ApplyEarlyPostEffectsCmd(GfxRenderCommandExecState *state);
@@ -361,12 +325,8 @@ typedef char commandTextLayoutCheck[(sizeof(Glyph) == 24 && sizeof(Font_s) == 20
 
 
 
-
-// Backend sprite command.
 void RB_TessEntity(const GfxEntity *ent);
 
-
-// Backend draw-surface dispatch.
 struct GfxDrawSurf
 {
     unsigned int sort;
@@ -395,8 +355,6 @@ void MatrixSet44(float out[4][4], const vec3_t origin, const vec3_t axis[3], flo
 
 
 
-
-// Backend sun commands.
 struct GfxCmdSunView { GfxCmdHeader header; int viewIndex; };
 void RB_DrawSun(int viewIndex);
 void RB_DrawSunQuerySprite(SunFlareDynamic *flare);
@@ -405,8 +363,6 @@ extern const dvar_t *r_drawSun;
 void RB_DrawSunPostEffects(int viewIndex);
 
 
-
-// Backend late-post effects.
 extern const dvar_t *r_glowRadius[2], *r_glowSkyBleedIntensity[2], *r_glowBloomIntensity[2];
 extern const dvar_t *r_glowBloomCutoff, *r_glowBloomDesaturation, *r_showFloatZDebug, *sc_showDebug;
 void RB_GlowFilterImage(float radius[2]);
@@ -429,8 +385,6 @@ struct GfxPostWorldView { byte beforeSky[0x20]; GfxImage *skyImage; };
 
 struct GfxCmdLatePost { GfxCmdHeader header; float blurRadius; };
 
-
-// Complete retail command dispatch.
 typedef void (*GfxRenderCommandFunction)(GfxRenderCommandExecState *state);
 extern GfxRenderCommandFunction const RB_RenderCommandTable[34];
 inline void RB_EndTessSurface();
@@ -542,7 +496,6 @@ static int RB_GetGlowRadii(float radius[2]);
 static void RB_CalcGlowEffect();
 static void RB_BlurScreen(float radius);
 #if GFX_VERSION >= 13
-// 1.3 inlines this into RB_ApplyLatePostEffectsCmd and keeps a copy (Retail 10030d20, 1003102c)
 __forceinline void RB_DrawDebugPostEffects();
 #else
 static void RB_DrawDebugPostEffects();
@@ -565,7 +518,6 @@ void RB_InitBackendGlobalStructs();
 void RB_RegisterBackendAssets();
 void RB_SetCodeConstantFromArgs(int constant, float x, float y, float z, float w);
 
-// Retail 10190518: command0 terminates; every other slot is a real handler.
 GfxRenderCommandFunction const RB_RenderCommandTable[34] =
 {
     0,
@@ -604,28 +556,11 @@ GfxRenderCommandFunction const RB_RenderCommandTable[34] =
     RB_TouchAllImagesCmd
 };
 
-// GPU fill and transform benchmarks.
 extern const dvar_t *r_testFill, *r_testFillEnable, *r_testTransform;
 Bool Material_IsDefault(const Material *material);
 void MatrixForViewer(float matrix[4][4], const vec3_t origin, const vec3_t axis[3]);
 void InfinitePerspectiveMatrix(float matrix[4][4], float fovX, float fovY, float nearClip);
 
-
-/* Name unconfirmed. Retail 10033190 (64 B): uncalled copy of the 2D fill pass that
-   RB_TestFill inlines. */
-
-// Retail 100331d0: retail writes all four setup corners to vertex ZERO.
-
-
-
-/* Names unconfirmed. Retail 10033970/10033980/10033990: uncalled copies of the vertex
-   rate passes RB_TestTransform inlines. */
-
-
-
-
-// Render-command execution.
-// Role name from the reference; Retail standalone zero-initialized word101d0a8c.
 extern int g_disableRendering;
 extern const dvar_t *r_skipBackEnd, *developer;
 Bool R_RecoverLostDevice();
@@ -669,7 +604,6 @@ unsigned int RB_PackColorBytes(unsigned char r, unsigned char g, unsigned char b
     return *(unsigned int *)color;
 }
 
-// Mac rdtsc_lo; retail inlines a raw rdtsc and keeps edx:eax.
 static __forceinline __int64 RB_Rdtsc()
 {
 	__asm rdtsc
@@ -713,7 +647,6 @@ inline void RB_SetTessDeclType(int declType)
     }
 }
 
-// Retail 1002df40: resume the current material while preserving declaration type.
 void RB_TessOverflow()
 {
     int declaration = tess.declType;
@@ -722,7 +655,6 @@ void RB_TessOverflow()
     RB_SetTessDeclType(declaration);
 }
 
-// Name Likely (Quake III / coduomp); Retail out-of-line copy 1002dfa0.
 #pragma inline_depth(0)
 void RB_CheckOverflow(int vertexCount, int indexCount)
 {
@@ -753,7 +685,6 @@ inline void RB_AdvanceCmd(GfxRenderCommandExecState *state)
 }
 
 #pragma optimize("p", on)
-// Retail 1002e020: preserve unused cache fields and use live state after flush.
 void RB_Set2D()
 {
     RB_EndTessSurface();
@@ -820,7 +751,6 @@ void RB_Set2D()
 }
 #pragma optimize("", on)
 
-// Retail 1002e380: restore 3D matrices before publishing fresh view vectors.
 void RB_Set3D()
 {
     RB_EndTessSurface();
@@ -835,7 +765,6 @@ void RB_Set3D()
     RB_SetCodeConstant(14, viewParms->axis[2][0], viewParms->axis[2][1], viewParms->axis[2][2], 0.0f);
 }
 
-// Retail 1002e470: packed color is passed by value on the 2D path.
 void RB_SetVertex2D(int index, float x, float y, float s, float t, GfxColor color)
 {
     if (r_rendererInUse->current.integer == 2)
@@ -856,7 +785,6 @@ void RB_SetVertex2D(int index, float x, float y, float s, float t, GfxColor colo
     }
 }
 
-// Retail 1002e550: XYZ is unprojected and packed color is passed by pointer.
 void RB_SetVertex3D(int index, float x, float y, float z,
     float s, float t, const GfxColor *color)
 {
@@ -878,7 +806,6 @@ void RB_SetVertex3D(int index, float x, float y, float z,
     }
 }
 
-// Retail 1002e640: only DX7 divides homogeneous coordinates by W.
 void RB_SetVertex4D(int index, float x, float y, float z, float w,
     float s, float t, const GfxColor *color)
 {
@@ -901,7 +828,6 @@ void RB_SetVertex4D(int index, float x, float y, float z, float w,
     }
 }
 
-// Retail 1002e740: explicit normal; no historical helper name is asserted.
 void RB_SetLitVertex4D(int index, float x, float y, float z, float w,
     float nx, float ny, float nz, float s, float t, const GfxColor *color)
 {
@@ -924,8 +850,6 @@ void RB_SetLitVertex4D(int index, float x, float y, float z, float w,
     }
 }
 
-
-// Retail 1002e850: PC has eight float arguments and a packed color, no stats arg.
 void RB_DrawStretchPic(const Material *material, float x, float y, float width, float height,
     float s0, float t0, float s1, float t1, unsigned int color)
 {
@@ -950,7 +874,6 @@ void RB_DrawStretchPic(const Material *material, float x, float y, float width, 
     tess.indexCount += 6;
 }
 
-// Retail out-of-line copies 1002e9e0/1002ea20/1002ea60 (KisakCOD names): whole-target quads.
 void RB_DrawFullScreenColoredQuad(const Material *material, float s0, float t0, float s1, float t1,
     unsigned int color)
 {
@@ -970,7 +893,6 @@ void RB_FullScreenFilter(const Material *material)
         (float)dxState.renderTargetHeight, 0.0f, 0.0f, 1.0f, 1.0f, 0xffffffff);
 }
 
-// Retail 1002eaa0: both the copy and the release use the original retry path.
 static void RB_CopyBackBufferToSurface(GfxImage *image)
 {
     IDirect3DSurface9 *imageSurface = Image_GetSurface(image);
@@ -978,13 +900,11 @@ static void RB_CopyBackBufferToSurface(GfxImage *image)
     R_DX_CALL(imageSurface->Release());
 }
 
-// Retail 1002eb60: jump without touching the return stack.
 static void RB_GotoCmd(GfxRenderCommandExecState *state)
 {
     state->cmd = ((const GfxCmdJump *)state->cmd)->next;
 }
 
-// Retail 1002eb70: save the variable-sized return address before jumping.
 static void RB_CallCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdJump *cmd = (const GfxCmdJump *)state->cmd;
@@ -993,14 +913,12 @@ static void RB_CallCmd(GfxRenderCommandExecState *state)
     state->cmd = cmd->next;
 }
 
-// Retail 1002eb90: the command producer owns the two-level stack bounds.
 static void RB_ReturnCmd(GfxRenderCommandExecState *state)
 {
     --state->stackPos;
     state->cmd = state->retCmd[state->stackPos];
 }
 
-// Retail 1002ebb0: arguments are captured before the drawing helper runs.
 static void RB_StretchPicCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdStretchPic *cmd = (const GfxCmdStretchPic *)state->cmd;
@@ -1010,7 +928,6 @@ static void RB_StretchPicCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 1002ec00: reuse the existing FSINCOS helper; no new authored assembly.
 static void RB_StretchPicRotateCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdStretchPicRotate *cmd = (const GfxCmdStretchPicRotate *)state->cmd;
@@ -1045,7 +962,6 @@ static void RB_StretchPicRotateCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 1002ee80: publish counts before calling the vertex setters.
 static void RB_DrawQuadPicCmd(GfxRenderCommandExecState *state)
 {
     int index;
@@ -1076,7 +992,6 @@ static void RB_DrawQuadPicCmd(GfxRenderCommandExecState *state)
     RB_AdvanceCmd(state);
 }
 
-// Retail 1002eff0: capture packet, read fields after callbacks, advance live cursor.
 static void RB_DrawSpriteCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdDrawSprite *cmd = (const GfxCmdDrawSprite *)state->cmd;
@@ -1099,7 +1014,6 @@ static void RB_DrawSpriteCmd(GfxRenderCommandExecState *state)
     state->cmd = next + ((const GfxCmdHeader *)next)->byteCount;
 }
 
-// Retail 1002f0c0: use the current target extent, not the scene viewport.
 static void RB_DrawFullScreenColoredQuadCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdDrawFullScreenColoredQuad *cmd = (const GfxCmdDrawFullScreenColoredQuad *)state->cmd;
@@ -1110,8 +1024,6 @@ static void RB_DrawFullScreenColoredQuadCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Backend raw-frame command.
-// Retail 1002f110: role name; PC creates a surface rather than a texture.
 static void RB_StretchRaw(int x, int y, int w, int h, int cols, int rows,
     const byte *data)
 {
@@ -1129,7 +1041,6 @@ static void RB_StretchRaw(int x, int y, int w, int h, int cols, int rows,
         for (int col = 0; col < cols; ++col)
         {
             byte alpha = data[3], blue = data[2], red = data[0];
-            // stand-in: match retail 4-byte aligned spill slot [esp+0x10] for green
             __declspec(align(4)) byte green = data[1];
             destination[2] = red;
             destination[1] = green;
@@ -1151,7 +1062,6 @@ static void RB_StretchRaw(int x, int y, int w, int h, int cols, int rows,
     rawSurf->Release();
 }
 
-// Retail 1002f260: capture arguments before COM work; advance from live state.
 static void RB_StretchRawCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdStretchRaw *cmd = (const GfxCmdStretchRaw *)state->cmd;
@@ -1160,7 +1070,6 @@ static void RB_StretchRawCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 1002f2a0: keep the fractional frame time for both render paths.
 static void RB_SetMaterialTime(float time)
 {
     float fraction = time - floorf(time);
@@ -1177,7 +1086,6 @@ static void RB_SetMaterialTime(float time)
     }
 }
 
-// Retail 1002f330: choose the light source and filter model depth passes.
 static int RB_DrawSurfTechnique(int technique, int lightmap, int entityIndex)
 {
     if (technique == 6 && lightmap == 31)
@@ -1207,7 +1115,6 @@ addFog:
     return technique + RB_FogOffset();
 }
 
-// Name unconfirmed; Retail 1002f3f0/32, out-of-line copy of the decal filter.
 bool RB_IsDecalHidden(const GfxDrawMaterialView *view)
 {
     if (!r_drawDecals->current.enabled && (view->stateBits[1] & 0x30))
@@ -1215,7 +1122,6 @@ bool RB_IsDecalHidden(const GfxDrawMaterialView *view)
     return false;
 }
 
-// Name unconfirmed; Retail 1002f410/32, out-of-line copy of the technique check.
 static bool RB_HasTechnique(const GfxDrawMaterialView *view, int technique)
 {
     if (technique == -1)
@@ -1225,10 +1131,8 @@ static bool RB_HasTechnique(const GfxDrawMaterialView *view, int technique)
     return false;
 }
 
-// Retail 1002f430: sorted runs share surfaces only across compatible entities.
 static void RB_RenderDrawSurfList(GfxDrawSurf *drawSurfs, int count, int technique, int order)
 {
-    // Retail 1019806c: entity types whose vertices already use world coordinates.
     static const Bool refEntIsInWorldSpace[10] = {0,0,0,0,1,1,0,1,1,1};
     const Material *previousMaterial = 0;
     int previousLightmap = 31;
@@ -1236,7 +1140,6 @@ static void RB_RenderDrawSurfList(GfxDrawSurf *drawSurfs, int count, int techniq
     int previousEntity = 2046;
     int depthRange = 0;
     unsigned int previousSort = 0xffffffff;
-    // 1.3 retail 1002f896: kept across the loop, the final restore tests it
     int nextDepth = 0;
     float materialTime = 0.0f, previousTime = 3.402823466e+38F;
     int previousTechnique = technique;
@@ -1265,7 +1168,6 @@ static void RB_RenderDrawSurfList(GfxDrawSurf *drawSurfs, int count, int techniq
         }
         {
             previousSort = sort;
-            // 1.3 retail 1002f8f0: each field shifts in its own branch
             unsigned int extended = sort & 0x80000000;
             int entityIndex;
             if (extended)
@@ -1356,7 +1258,6 @@ static void RB_RenderDrawSurfList(GfxDrawSurf *drawSurfs, int count, int techniq
                             break;
                         case 16: case 24: RB_SetDepthRange(0.0f, 0.5f); break;
                         }
-                        // 1.3 retail 1002fc16: the helper body inlined here (fchs twice)
                         if (depthRange == 8)
                         {
                             float nearClip = -backEnd.viewParms->projectionMatrix._43;
@@ -1377,7 +1278,6 @@ static void RB_RenderDrawSurfList(GfxDrawSurf *drawSurfs, int count, int techniq
     if (depthRange)
     {
         RB_SetDepthRange(0.0f, 1.0f);
-        // 1.3 retail 1002fc28: restore goes through the helper (fchs twice)
         if (depthRange == 8)
             RB_SetDepthHackNearClip(-backEnd.viewParms->projectionMatrix._43);
     }
@@ -1387,7 +1287,6 @@ static void RB_RenderDrawSurfList(GfxDrawSurf *drawSurfs, int count, int techniq
     backEnd.currentEntityLighting = 0;
 }
 
-// Retail 1002f900: advance the packet before any render callbacks.
 static void RB_DrawSurfsCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdDrawSurfs *cmd = (const GfxCmdDrawSurfs *)state->cmd;
@@ -1401,12 +1300,10 @@ static void RB_DrawSurfsCmd(GfxRenderCommandExecState *state)
         RB_RenderDrawSurfList(cmd->drawSurfs, cmd->drawSurfCount, cmd->techType, cmd->order);
 }
 
-// Retail 1002f970: draw directly, then advance the live packet.
 static void RB_DrawSunCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdSunView *cmd = (const GfxCmdSunView *)state->cmd;
 #if GFX_VERSION >= 13
-    // RB_DrawSun inlined (Retail 1002fda0)
     int viewIndex = cmd->viewIndex;
     if (r_drawSun->current.enabled && ((const GfxSunWorldView *)rgp.world)->sun.hasValidData)
     {
@@ -1423,7 +1320,6 @@ static void RB_DrawSunCmd(GfxRenderCommandExecState *state)
     state->cmd = next + ((const GfxCmdHeader *)next)->byteCount;
 }
 
-// Retail 1002f990: invalidate stack zero, regardless of the active stack level.
 static void RB_SetShadowCookieCmd(GfxRenderCommandExecState *state)
 {
     RB_EndTessSurface();
@@ -1434,7 +1330,6 @@ static void RB_SetShadowCookieCmd(GfxRenderCommandExecState *state)
     backEnd.codeMatrixStack[0].shadowLookupMatrix.valid[1] = 0;
     backEnd.codeMatrixStack[0].shadowLookupMatrix.valid[2] = 0;
     backEnd.codeMatrixStack[0].shadowLookupMatrix.valid[3] = 0;
-    // two width reads keep retail's two size copies
     float w = size;
     float h = (float)dx.renderTargets[R_RENDERTARGET_SHADOWCOOKIE].width;
     RB_SetCodeConstantFromArgs(44 + 128, w, h, 1.0f / w, 1.0f / h);
@@ -1443,7 +1338,6 @@ static void RB_SetShadowCookieCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 1002fa50: cache publication follows the retried device call.
 static void RB_SetStencilRefValueCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdSetStencilRefValue *cmd = (const GfxCmdSetStencilRefValue *)state->cmd;
@@ -1457,8 +1351,6 @@ static void RB_SetStencilRefValueCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Backend stencil-plane and triangle geometry.
-// Retail 1002faf0: geometry follows overflow, counts follow all vertex/index writes.
 static void RB_StencilPlanesCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdStencilPlanes *cmd = (const GfxCmdStencilPlanes *)state->cmd;
@@ -1489,7 +1381,6 @@ static void RB_StencilPlanesCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 1002fd60: no surface flush; counts are reloaded after device callbacks.
 static void RB_SetClipPlanesCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdSetClipPlanes *cmd = (const GfxCmdSetClipPlanes *)state->cmd;
@@ -1504,7 +1395,6 @@ static void RB_SetClipPlanesCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 1002fe70: full-target viewport and BGRA color conversion.
 void RB_ClearScreen(byte whichToClear, const float *color, float depth, byte stencil)
 {
 	DWORD clearFlags = 0;
@@ -1526,7 +1416,6 @@ void RB_ClearScreen(byte whichToClear, const float *color, float depth, byte ste
 	R_DX_CALL(dx.device->Clear( 0, 0, clearFlags, nativeColor.packed, depth, stencil ));
 }
 
-// Retail 1002ff50: advance using the possibly updated execution-state pointer.
 void RB_ClearScreenCmd(GfxRenderCommandExecState *execState)
 {
 	const GfxCmdClearScreen *cmd = (const GfxCmdClearScreen *)execState->cmd;
@@ -1535,7 +1424,6 @@ void RB_ClearScreenCmd(GfxRenderCommandExecState *execState)
 	execState->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 1002ff80: preserve constant27 across four channel mixer draws.
 static void RB_DrawResolvedChannelDebug()
 {
     float width = dxState.renderTargetWidth * 0.5f;
@@ -1548,7 +1436,6 @@ static void RB_DrawResolvedChannelDebug()
     backEnd.currentFeedbackImage = dx.renderTargets[R_RENDERTARGET_DYNAMICSHADOWS].image;
     float quarterWidth = width * 0.5f, quarterHeight = height * 0.5f;
     RB_SetRenderTarget(R_RENDERTARGET_FRAME_BUFFER);
-    // retail writes the four draws out, one channel each
     backEnd.codeConsts[27][0] = 1.0f;
     backEnd.codeConsts[27][1] = 0.0f;
     backEnd.codeConsts[27][2] = 0.0f;
@@ -1583,13 +1470,11 @@ static void RB_DrawResolvedChannelDebug()
     backEnd.codeConsts[27][3] = saved[3];
 }
 
-// Retail 10030190: three color quadrants and a separate alpha quadrant.
 static void RB_DrawFrameColorDebug()
 {
     float width = dxState.renderTargetWidth * 0.5f;
     float height = dxState.renderTargetHeight * 0.5f;
     float quarterWidth = width * 0.5f, quarterHeight = height * 0.5f;
-    // Retail 10030190/286: retail builds each color byte by byte
     byte color[4];
     color[2] = 255; color[1] = 0; color[3] = 255; color[0] = 0;
     RB_DrawStretchPic(rgp.frameColorDebugMaterial, quarterWidth, quarterHeight, quarterWidth,
@@ -1605,7 +1490,6 @@ static void RB_DrawFrameColorDebug()
     RB_EndSurface();
 }
 
-// Retail 100302b0: the existence check tests the float-Z SURFACE, not its image.
 static void RB_ShowFloatZDebug()
 {
     if (!dx.renderTargets[R_RENDERTARGET_FLOAT_Z].colorSurface)
@@ -1632,7 +1516,6 @@ static void RB_ShowFloatZDebug()
     backEnd.codeConsts[27][3] = saved[3];
 }
 
-// Retail 100303c0: the dynamic-shadow RGB view uses the original luminance mix.
 static void RB_ShowShadowsDebug()
 {
     float width = dxState.renderTargetWidth * 0.5f;
@@ -1657,7 +1540,6 @@ static void RB_ShowShadowsDebug()
     backEnd.codeConsts[27][3] = saved[3];
 }
 
-// Retail 100304d0: intensity indexing follows the sorted glow radius index.
 static void RB_ApplyGlowEffectPass(int index, GfxImage *image)
 {
     float sky = ((const GfxPostWorldView *)rgp.world)->skyImage
@@ -1674,7 +1556,6 @@ static void RB_ApplyGlowEffectPass(int index, GfxImage *image)
     RB_EndSurface();
 }
 
-// Retail 10030580: images stay in filter order; intensity index alternates.
 static void RB_ApplyGlowEffect()
 {
     int index = backEnd.glowIndexFirst;
@@ -1686,7 +1567,6 @@ static void RB_ApplyGlowEffect()
     backEnd.glowCount = 0;
 }
 
-// Retail 100305d0: ascending active radii and their original intensity ordering.
 static int RB_GetGlowRadii(float radius[2])
 {
     radius[0] = 0.0f;
@@ -1707,7 +1587,6 @@ static int RB_GetGlowRadii(float radius[2])
     return 0;
 }
 
-// Retail 100306b0: float desaturation, no invented pass counters.
 static void RB_CalcGlowEffect()
 {
     float cutoff = r_glowBloomCutoff->current.value;
@@ -1721,7 +1600,6 @@ static void RB_CalcGlowEffect()
     RB_GlowFilterImage(radius);
 }
 
-// Retail 10030710: small radii use a fixed filter with reduced HIGH alpha.
 static void RB_BlurScreen(float radius)
 {
     float minimum = ri.GetVirtualWidthFromRealWidth(3.0f);
@@ -1738,7 +1616,6 @@ static void RB_BlurScreen(float radius)
     RB_EndSurface();
 }
 
-// Retail 100307e0: replicate the one-channel table for the target swap chain.
 void RB_SetGammaRamp(const GfxGammaRamp *gammaTable)
 {
 	D3DGAMMARAMP ramp;
@@ -1751,14 +1628,12 @@ void RB_SetGammaRamp(const GfxGammaRamp *gammaTable)
 	dx.device->SetGammaRamp(dx.targetWindowIndex, 0, &ramp);
 }
 
-// CoD4 name; Retail out-of-line copy 10030840.
 unsigned char RB_UsingBlur(float blurRadius)
 {
     return r_rendererInUse->current.integer != 2
         && (r_blur->current.value > 0.0f || blurRadius > 0.0f);
 }
 
-// Name unconfirmed; Retail out-of-line copy 10030880.
 unsigned char RB_NeedsGlow()
 {
     if (r_rendererInUse->current.integer == 2)
@@ -1768,7 +1643,6 @@ unsigned char RB_NeedsGlow()
     return r_glow->current.enabled && !r_fullbright->current.enabled ? 1 : 0;
 }
 
-// Retail 100308c0: debug paths are mutually exclusive and ordered.
 #if GFX_VERSION >= 13
 __forceinline void RB_DrawDebugPostEffects()
 #else
@@ -1789,7 +1663,6 @@ static void RB_DrawDebugPostEffects()
     }
 }
 
-// Retail 10030920: role name; dimensions/image precede copy, material follows it.
 static void RB_BlurShadowPass(float minCoord, float maxCoord)
 {
     float width = (float)dxState.renderTargetWidth;
@@ -1802,7 +1675,6 @@ static void RB_BlurShadowPass(float minCoord, float maxCoord)
     RB_EndSurface();
 }
 
-// Retail 100309a0, command28: complete both passes before reloading sc_blur.
 static void RB_BlurShadowCookieCmd(GfxRenderCommandExecState *state)
 {
     RB_EndTessSurface();
@@ -1815,14 +1687,12 @@ static void RB_BlurShadowCookieCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// CoD4 name; Retail out-of-line copy 10030a20.
 float RB_GetBlurRadius(float blurRadius)
 {
     float blur = r_blur->current.value;
     return sqrtf(blur * blur + blurRadius * blurRadius);
 }
 
-// name unconfirmed: needCopy test from the late post-effects command
 unsigned char RB_NeedsSceneCopy(float blurRadius)
 {
 	int renderer;
@@ -1841,7 +1711,6 @@ unsigned char RB_NeedsSceneCopy(float blurRadius)
 	return 0;
 }
 
-// Retail 10030ab0: resolve once, glow first, blur second.
 static void RB_ApplyLatePostEffects(float blurRadius)
 {
     if (backEnd.resolvedSceneTarget == R_RENDERTARGET_NONE)
@@ -1864,7 +1733,6 @@ static void RB_ApplyLatePostEffects(float blurRadius)
     }
 }
 
-// Retail 10030b60: capture packet before the flush; advance live state after effects.
 static void RB_DrawSunPostEffectsCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdSunView *cmd = (const GfxCmdSunView *)state->cmd;
@@ -1874,7 +1742,6 @@ static void RB_DrawSunPostEffectsCmd(GfxRenderCommandExecState *state)
     state->cmd = next + ((const GfxCmdHeader *)next)->byteCount;
 }
 
-// Retail 10030ba0: capture packet before flush, target after it; advance live cursor.
 static void RB_ApplyLatePostEffectsCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdLatePost *cmd = (const GfxCmdLatePost *)state->cmd;
@@ -1889,7 +1756,6 @@ static void RB_ApplyLatePostEffectsCmd(GfxRenderCommandExecState *state)
     state->cmd = next + ((const GfxCmdHeader *)next)->byteCount;
 }
 
-// Retail 10030c10, command25: publish the resolved target only after copying.
 static void RB_ApplyEarlyPostEffectsCmd(GfxRenderCommandExecState *state)
 {
     RB_EndTessSurface();
@@ -1904,7 +1770,6 @@ static void RB_ApplyEarlyPostEffectsCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 10030c90: publish current scene time after the surface callbacks.
 static void RB_SaveScreenCmd(GfxRenderCommandExecState *state)
 {
     RB_EndTessSurface();
@@ -1914,11 +1779,9 @@ static void RB_SaveScreenCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 10030cd0: alpha is the high byte; existing I_fround stays uncredited.
 static void RB_BlendSavedScreenCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdBlendSavedScreen *cmd = (const GfxCmdBlendSavedScreen *)state->cmd;
-    // stand-in: dead call only sets where this function falls in the compile order.
     if (0) RB_TestFill();
     RB_EndTessSurface();
     if (!backEnd.projection2D)
@@ -1938,7 +1801,6 @@ static void RB_BlendSavedScreenCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 10030de0: size stays captured; geometry follows any overflow callback.
 static void RB_DrawPoints2D(const GfxCmdDrawPoints *cmd)
 {
     RB_SetTessTechnique(rgp.whiteMaterial, 3, 31);
@@ -1968,7 +1830,6 @@ static void RB_DrawPoints2D(const GfxCmdDrawPoints *cmd)
     }
 }
 
-// Retail 10031070: retain clip coordinates across overflow, restore the live view.
 static void RB_DrawPoints3D(const GfxCmdDrawPoints *cmd)
 {
     RB_SetTessTechnique(rgp.pointMaterial, 3, 31);
@@ -2021,7 +1882,6 @@ static void RB_DrawPoints3D(const GfxCmdDrawPoints *cmd)
     RB_SetMatricesForView(backEnd.viewParms);
 }
 
-// Retail 10031420, command30: the cursor is reloaded after drawing.
 static void RB_DrawPointsCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdDrawPoints *cmd = (const GfxCmdDrawPoints *)state->cmd;
@@ -2033,7 +1893,6 @@ static void RB_DrawPointsCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 10031470: PC takes no width; perpendicular offsets precede overflow.
 static void RB_DrawLines2D(int count, const GfxPointVertex *verts)
 {
     RB_SetTessTechnique(rgp.whiteMaterial, 3, 31);
@@ -2068,13 +1927,11 @@ static void RB_DrawLines2D(int count, const GfxPointVertex *verts)
     }
 }
 
-// Name unconfirmed; Retail 10031770/12: uncalled line material depth-test bits setter.
 void RB_SetLineMaterialDepthBits(GfxLineMaterialStateView *material, unsigned int bits)
 {
     material->stateBits[1] = (material->stateBits[1] & ~0xeu) | bits;
 }
 
-// Retail 10031780: debug callers also pass depthTest0; command31 passes1.
 void RB_DrawLines3D(int count, int width, const GfxPointVertex *verts, bool depthTest)
 {
     RB_SetTessTechnique(rgp.lineMaterial, 3, 31);
@@ -2103,13 +1960,11 @@ void RB_DrawLines3D(int count, int width, const GfxPointVertex *verts, bool dept
         v[0] = &verts[2 * lineIndex];
         const float *m = transform;
         xyz[0][0] = ((transform[0] * v[0]->xyz[0] + v[0]->xyz[1] * transform[4]) + transform[8] * v[0]->xyz[2]) + transform[12];
-        // four paren layers: retail schedule
         xyz[0][1] = ((((((m[5] * v[0]->xyz[1])))) + m[9] * v[0]->xyz[2]) + m[1] * v[0]->xyz[0]) + m[13];
         xyz[0][2] = ((((verts[2 * lineIndex].xyz[2] * m[10])) + (m[2] * verts[2 * lineIndex].xyz[0])) + verts[2 * lineIndex].xyz[1] * m[6]) + m[14];
         xyz[0][3] = (((((m[7] * v[0]->xyz[1] + m[11] * v[0]->xyz[2]) + (((m[3] * v[0]->xyz[0]))))))) + m[15];
         v[1] = &verts[2 * lineIndex + 1];
         xyz[1][0] = (((m[8] * v[1]->xyz[2]) + v[1]->xyz[1] * m[4]) + m[0] * v[1]->xyz[0]) + m[12];
-        // four paren layers: retail schedule
         xyz[1][1] = ((((m[9] * v[1]->xyz[2])) + m[5] * v[1]->xyz[1]) + v[1]->xyz[0] * m[1]) + m[13];
         xyz[1][2] = ((m[2] * v[1]->xyz[0] + v[1]->xyz[2] * m[10]) + v[1]->xyz[1] * m[6]) + m[14];
         xyz[1][3] = ((transform[11] * v[1]->xyz[2] + transform[7] * v[1]->xyz[1]) + v[1]->xyz[0] * transform[3]) + transform[15];
@@ -2152,7 +2007,6 @@ void RB_DrawLines3D(int count, int width, const GfxPointVertex *verts, bool dept
     }
 }
 
-// Retail 10031cc0: capture signed scalar arguments, advance the live cursor.
 static void RB_DrawLinesCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdDrawLines *cmd = (const GfxCmdDrawLines *)state->cmd;
@@ -2164,7 +2018,6 @@ static void RB_DrawLinesCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 10031d20: role name; retain packet arrays/counts across surface callbacks.
 static void RB_DrawTriangles(const Material *material, int technique, short indexCount,
     const unsigned short *indices, short vertexCount, const float (*xyzw)[4],
     const float (*normals)[3], const GfxColor *colors, const float (*texCoords)[2])
@@ -2186,7 +2039,6 @@ static void RB_DrawTriangles(const Material *material, int technique, short inde
     RB_EndSurface();
 }
 
-// Retail 10031e90, command32: signed short counts determine the five packed arrays.
 static void RB_DrawTrianglesCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdDrawTriangles *cmd = (const GfxCmdDrawTriangles *)state->cmd;
@@ -2207,7 +2059,6 @@ static void RB_DrawTrianglesCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 10031ef0: image traversal may replace the live command cursor.
 static void RB_TouchAllImagesCmd(GfxRenderCommandExecState *state)
 {
     RB_TouchAllImages();
@@ -2215,7 +2066,6 @@ static void RB_TouchAllImagesCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 10031f10: capture the payload before flushing; advance from live state.
 static void RB_SetMaterialColorCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdSetMaterialColor *cmd = (const GfxCmdSetMaterialColor *)state->cmd;
@@ -2228,8 +2078,6 @@ static void RB_SetMaterialColorCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Backend light, stencil, shadow and clip commands.
-// Retail 10031f60: keep the original payload across the surface flush.
 static void RB_SetLightPropertiesCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdSetLightProperties *cmd = (const GfxCmdSetLightProperties *)state->cmd;
@@ -2299,7 +2147,6 @@ static void RB_SetLightPropertiesCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 100320e0: target selection can change the live command pointer.
 static void RB_SetRenderTargetCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdSetRenderTarget *cmd = (const GfxCmdSetRenderTarget *)state->cmd;
@@ -2309,7 +2156,6 @@ static void RB_SetRenderTargetCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// name unconfirmed: frustum vectors from RB_BeginViewCmd
 void RB_SetFrustumConstants()
 {
 	const GfxViewParms *viewParms;
@@ -2324,7 +2170,6 @@ void RB_SetFrustumConstants()
 	RB_SetCodeConstant(17, -(twoInvProjDist * viewParms->inverseViewProjectionMatrix._21), -(twoInvProjDist * viewParms->inverseViewProjectionMatrix._22), -(twoInvProjDist * viewParms->inverseViewProjectionMatrix._23), 0.0f);
 }
 
-// Retail 100321f0: retain packet across flush, then use shared viewport/matrix code.
 static void RB_BeginViewCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdBeginView *cmd = (const GfxCmdBeginView *)state->cmd;
@@ -2350,7 +2195,6 @@ static void RB_BeginViewCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Retail 10032310: copy the captured rectangle, then update constants.
 static void RB_SetViewportCmd(GfxRenderCommandExecState *state)
 {
     const GfxCmdSetViewport *cmd = (const GfxCmdSetViewport *)state->cmd;
@@ -2362,7 +2206,6 @@ static void RB_SetViewportCmd(GfxRenderCommandExecState *state)
     state->cmd = (const byte *)header + header->byteCount;
 }
 
-// Q3 ColorIndex with the PC out-of-range fallback to white.
 #define ColorIndex(c) ((unsigned char)((unsigned char)((c) - '0') < 10 ? (unsigned char)((c) - '0') : 7))
 
 void RB_LookupColor(byte c, byte *color)
@@ -2392,14 +2235,12 @@ void RB_LookupColor(byte c, byte *color)
     }
 }
 
-// Name unconfirmed; Retail 100323c0/49: uncalled glyph quad draw through RB_DrawStretchPic.
 void RB_DrawChar(const Material *material, float x, float y, float w, float h,
     const Glyph *glyph, unsigned int color)
 {
     RB_DrawStretchPic(material, x, y, w, h, glyph->s0, glyph->t0, glyph->s1, glyph->t1, color);
 }
 
-// CoD4 name; the PC cursor has one pass and signed time division.
 static void RB_DrawCursor(const Material *material, char cursor, float x, float y,
     Font_s *font, float xScale, float yScale, GfxColor color)
 {
@@ -2411,7 +2252,6 @@ static void RB_DrawCursor(const Material *material, char cursor, float x, float 
         glyph->s0, glyph->t0, glyph->s1, glyph->t1, color);
 }
 
-// Mac name RB_UpdateColorInternal.
 static void RB_UpdateColorInternal(const float *floatColor, unsigned char *color)
 {
 	color[0] = (unsigned char)I_fround(floatColor[0] * 255.0f);
@@ -2420,7 +2260,6 @@ static void RB_UpdateColorInternal(const float *floatColor, unsigned char *color
 	color[3] = (unsigned char)I_fround(floatColor[3] * 255.0f);
 }
 
-// Retail symbol R_ShutdownDebug is a Ghidra mislabel; Mac name RB_UpdateColor.
 void RB_UpdateColor(const float *color_allies, const float *color_axis)
 {
 	RB_UpdateColorInternal(color_allies, (unsigned char *)&backEnd.color_allies);
@@ -2494,14 +2333,11 @@ static void RB_DrawTextWithCursor(const char *text, int maxChars, Font_s *font,
         RB_DrawCursor(material, cursor, xOffset + x, y, font, xScale, yScale, newColor.packed);
 }
 
-// KisakCOD name; Retail 10032850/64: uncalled wrapper.
-
 void RB_DrawText(const char *text, Font_s *font, float x, float y, GfxColorArg color)
 {
     RB_DrawTextWithCursor(text, 0x7fffffff, font, x, y, 1.0f, 1.0f, color, 0, -1, 0);
 }
 
-// CoD4 name; PC 10032890 uses a 16-bit index write cursor.
 static void RB_DrawCharInSpace(const Material *material, const float *org,
     const float *width, const float *height, const Glyph *glyph, GfxColor color)
 {
@@ -2575,7 +2411,6 @@ static void RB_DrawTextInSpaceCmd(GfxRenderCommandExecState *execState)
     execState->cmd = next + ((const GfxCmdHeader *)next)->byteCount;
 }
 
-// Kisak name (r_setstate_d3d.cpp); always inlined in retail. 1.3 keeps a copy (Retail 10033140).
 RB_GPU_STATIC Bool RB_IsGpuFinished()
 {
 	HRESULT hr;
@@ -2586,7 +2421,6 @@ RB_GPU_STATIC Bool RB_IsGpuFinished()
 	return hr != S_FALSE;
 }
 
-// Kisak name.
 #if GFX_VERSION >= 13
 int RB_IsGpuFenceFinishedLocal();
 #define RB_FENCE_DONE RB_IsGpuFenceFinishedLocal
@@ -2600,7 +2434,6 @@ void RB_FinishGpuFence()
 		;
 }
 
-// Kisak name.
 void R_InsertGpuFence()
 {
 	R_DX_CALL(dx.flushGpuQuery->Issue( D3DISSUE_END ));
@@ -2608,20 +2441,16 @@ void R_InsertGpuFence()
 }
 
 #if GFX_VERSION >= 13
-// 1.3 refexport slot 106, Retail 10033210; the 1.3 client uses it as the CL_SyncGpu wait limit. Mac name.
 int RB_GpuSyncDelay()
 {
 	return dx.gpuSyncDelay;
 }
 #else
-// refexport slot 106.
 void RB_GpuWaited(int ticks)
 {
 	dx.gpuSyncAlreadyWaited = ticks;
 }
 
-
-// refexport slot 105.
 void RB_AdaptiveGpuSyncWait()
 {
 	__int64 startTime;
@@ -2657,14 +2486,12 @@ void RB_AdaptiveGpuSyncTarget()
 }
 #endif
 
-// Kisak name.
 void RB_AbandonGpuFence()
 {
 	dx.flushGpuQueryIssued = 0;
 }
 
 #if GFX_VERSION >= 13
-// 1.3 form, Retail 10033230 (Kisak shape): decay on an early fence, else sleep-wait and grow by 1/32.
 void RB_AdaptiveGpuSyncFinal()
 {
 	__int64 startTime;
@@ -2691,7 +2518,6 @@ void RB_AdaptiveGpuSyncFinal()
 		dx.gpuSyncDelay += waitedTime / 32;
 }
 #else
-// Kisak name; CoD2 abandons the fence once the wait exceeds gpuSyncDelay.
 void RB_AdaptiveGpuSyncFinal()
 {
 	__int64 startTime;
@@ -2712,8 +2538,6 @@ void RB_AdaptiveGpuSyncFinal()
 #endif
 
 #if GFX_VERSION >= 13
-/* 1.3 keeps the 1.0 fence test here (uncalled copy Retail 10033310); r_init's
-   RB_IsGpuFenceFinished adds the frame check. Name unconfirmed. */
 int RB_IsGpuFenceFinishedLocal()
 {
 	if (!dx.flushGpuQueryIssued)
@@ -2725,8 +2549,6 @@ int RB_IsGpuFenceFinishedLocal()
 }
 #endif
 
-// refexport slot 104 (Mac RB_IsGpuFenceFinished follows AbortRenderCommands).
-// 1.3 defines it in r_init.cpp
 #if GFX_VERSION < 13
 int RB_IsGpuFenceFinished()
 {
@@ -2739,7 +2561,6 @@ int RB_IsGpuFenceFinished()
 }
 #endif
 
-// Retail 10032f80/15, uncalled copy; name from KisakCOD rb_pixelcost.cpp.
 void RB_FinishGpu()
 {
 	RB_FinishGpuFence();
@@ -2767,7 +2588,6 @@ void RB_EndBenchmarkGpu(LARGE_INTEGER *time)
 	QueryPerformanceCounter(time);
 }
 
-// name unconfirmed: seconds between two QueryPerformanceCounter samples.
 double RB_BenchmarkSeconds(const LARGE_INTEGER *start, const LARGE_INTEGER *end)
 {
 	LARGE_INTEGER frequency;
@@ -2779,7 +2599,6 @@ double RB_BenchmarkSeconds(const LARGE_INTEGER *start, const LARGE_INTEGER *end)
 	return (double)(endTicks - startTicks) / (double)frequency.QuadPart;
 }
 
-// Retail 100330c0: count is captured before timing; default aliases return zero.
 static float RB_BenchmarkRepeatedCalls(const Material *material, float width, float height, int count)
 {
     if (Material_IsDefault(material))
@@ -2853,7 +2672,6 @@ static float RB_TestFillPass3D(const Material *material, int technique)
 }
 #pragma optimize("", on)
 
-// Retail 100335d0: preserve the live iteration count and original report order.
 static void RB_TestFill()
 {
     if (!r_testFillEnable->current.enabled)
@@ -2909,7 +2727,6 @@ float RB_TestTransformDynamic(const Material *material)
     return rate / 60.0f;
 }
 
-// Retail 100339b0: four static/skinned report values are genuinely zero.
 static void RB_TestTransform()
 {
     float staticRate = RB_TestTransformStatic();
@@ -2925,7 +2742,6 @@ static void RB_TestTransform()
     ri.Printf(0, "-----------------------------------------------\n");
 }
 
-// name unconfirmed: BeginScene tail of RB_ExecuteRenderCommands
 void RB_BeginScene()
 {
 #if GFX_VERSION >= 13
@@ -2944,7 +2760,6 @@ void RB_BeginScene()
 	backEnd.frameCount++;
 }
 
-// Retail 10033b20: present once; a returning fatal error still takes the lost path.
 void RB_EndFrame()
 {
     RB_LogPrint("***************** RB_SwapBuffers *****************\n\n\n");
@@ -2971,7 +2786,6 @@ void RB_EndFrame()
     }
 }
 
-// Name unconfirmed. Retail 10033c20: uncalled copy of the r_outdoorFeather constant update.
 void RB_UpdateOutdoorFeather()
 {
     float value = r_outdoorFeather->current.value;
@@ -2981,7 +2795,6 @@ void RB_UpdateOutdoorFeather()
     backEnd.codeConsts[50][3] = value;
 }
 
-// The private PC helper name is unconfirmed.
 void RB_UpdateBackEndDvarOptions()
 {
     if (r_textureMode->modified)
@@ -3016,7 +2829,6 @@ void RB_UpdateBackEndDvarOptions()
     }
 }
 
-// Retail 10033d20: recover, begin, dispatch, clean up, benchmark, then fence.
 void RB_ExecuteRenderCommands(const void *data)
 {
     int disabled = g_disableRendering;
@@ -3029,7 +2841,7 @@ void RB_ExecuteRenderCommands(const void *data)
         if (result == D3DERR_DEVICELOST || result == D3DERR_DEVICENOTRESET)
             dx.deviceLost = 1;
     }
-    Bool touchImages = dx.deviceLost;  // reuses the loaded byte (1.3 10034139)
+    Bool touchImages = dx.deviceLost;
     if (dx.deviceLost && !R_RecoverLostDevice())
         return;
     backEndData = (GfxBackEndData *)data;
@@ -3040,7 +2852,6 @@ void RB_ExecuteRenderCommands(const void *data)
     if (!r_skipBackEnd->current.enabled)
     {
         GfxRenderCommandExecState state;
-        // Retail frame command array begins at219d0c; see r_rendercmds layout check.
         state.cmd = (const byte *)backEndData + (GFX_VERSION >= 13 ? 0x219d14 : 0x219d0c);
         state.stackPos = 0;
         while (((const GfxCmdHeader *)state.cmd)->id)
@@ -3071,7 +2882,6 @@ void RB_ExecuteRenderCommands(const void *data)
         ri.Dvar_SetInt(r_testTransform, 0);
     }
 #if GFX_VERSION >= 13
-    // Retail 1.3 1003431e: the adaptive sync moved here from RB_BeginScene
     if (dx.gpuSync == 3)
     {
         RB_AdaptiveGpuSyncFinal();
@@ -3098,8 +2908,6 @@ void RB_ExecuteRenderCommands(const void *data)
 #if GFX_VERSION >= 13
 #include <setjmp.h>
 
-// 1.3 only. Names unconfirmed; Retail 10034350 and 10034370.
-
 void RB_RenderCommandFrame(const void *data)
 {
     RB_ExecuteRenderCommands(data);
@@ -3109,7 +2917,6 @@ void RB_RenderCommandFrame(const void *data)
 
 void RB_RenderThread()
 {
-    // retail keeps this as a function-local static (109be67c)
     static const void *s_renderThreadData;
     while (setjmp(*(jmp_buf *)ri.Sys_GetValue(2)))
     {
@@ -3141,19 +2948,17 @@ void RB_RenderThread()
 void RB_InitBackendGlobalStructs()
 {
 	memset(&backEnd, 0, sizeof(backEnd));
-	backEnd.worldEntityReType = 3;	// RT_MODEL
+	backEnd.worldEntityReType = 3;
 	backEnd.resolvedPostSunTarget = 0xe;
 	backEnd.resolvedSceneTarget = 0xe;
 	RB_InitSceneViewport();
 }
 
-// Name Likely (KisakBlack); Retail 10033fc0/21, uncalled (R_Init inlines it).
 void RB_RegisterBackendAssets()
 {
 	backEnd.debugFont = R_RegisterFont("fonts/smalldevfont", 1);
 }
 
-// Name unconfirmed; Retail 10033fe0/39: uncalled codeConsts[c-128] setter.
 void RB_SetCodeConstantFromArgs(int constant, float x, float y, float z, float w)
 {
 	float *dst = backEnd.codeConsts[constant - 128];

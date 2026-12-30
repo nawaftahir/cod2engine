@@ -15,7 +15,6 @@
 
 #define BAN_LIST_NAME "ban.txt"
 
-// Snapshot limits. Possibly calculated from max clients/ents somehow?
 #define ARCHIVED_SNAPSHOT_BUFFER_SIZE  33554432
 #define CACHED_SNAPSHOT_ENTITY_SIZE    16384
 #define CACHED_SNAPSHOT_CLIENT_SIZE    4096
@@ -179,11 +178,6 @@ typedef struct client_s
 	char			PBguid[33];
 	char			clientPBguid[33];
 } client_t;
-/*
-#if defined(__i386__)
-static_assert((sizeof(client_t) == 0x79064), "ERROR: client_t size is invalid!");
-#endif
-*/
 
 typedef struct archivedSnapshot_s
 {
@@ -263,11 +257,6 @@ typedef struct
 	netProfileInfo_t *pOOBProf;
 	tempBanSlot_t tempBans[MAX_TEMPBAN_SLOTS];
 } serverStatic_t;
-/*
-#if defined(__i386__)
-static_assert((sizeof(serverStatic_t) == 0x1D10C), "ERROR: serverStatic_t size is invalid!");
-#endif
-*/
 
 extern serverStatic_t svs;
 
@@ -462,7 +451,7 @@ int SV_GetArchivedClientInfo(int clientNum, int *pArchiveTime, playerState_t *ps
 int SV_SightTraceToEntity( const vec3_t start, const vec3_t mins, const vec3_t maxs, const vec3_t end, int entityNum, int contentmask );
 void SV_LocationalTraceToEntity( trace_t *results, const vec3_t start, const vec3_t end, int entIndex, int contentMask, unsigned char *priorityMap );
 void SV_LocateGameData(gentity_s *gEnts, int numGEntities, int sizeofGEntity_t, playerState_s *clients, int sizeofGameClient);
-void SV_AddCachedEntitiesVisibleFromPoint(int from_num_entities, int from_first_entity, float *origin, int clientNum, snapshotEntityNumbers_t *eNums, playerState_t *ps); // ps unused
+void SV_AddCachedEntitiesVisibleFromPoint(int from_num_entities, int from_first_entity, float *origin, int clientNum, snapshotEntityNumbers_t *eNums, playerState_t *ps);
 qboolean SV_inSnapshot(const float *origin, int iEntityNum);
 cachedSnapshot_t* SV_GetCachedSnapshot(int *pArchiveTime);
 void SV_BuildClientSnapshot( client_t *client );

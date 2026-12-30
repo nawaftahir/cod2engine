@@ -1,4 +1,3 @@
-// Retail retail surface dispatch, including the raw-geometry null slot.
 #pragma once
 #ifndef GFX_OC_TYPES
 enum surfaceType_t

@@ -17,7 +17,6 @@ extern field_t historyEditLines[];
 extern qkey_t *keys;
 extern clientActive_t clients[1];
 extern ALIGNED(128) field_t g_consoleField;
-/* dvar globals */
 extern const dvar_t *cg_hudSayPosition;
 extern const dvar_t *cl_noprint;
 
@@ -29,7 +28,7 @@ extern float floorf(float x);
 
 
 
-// unreferenced com_math.h helper copies retail keeps in this file (names unknown, retail addresses)
+// original names unknown
 void Vec4Scale(const vec4_t v, const float s, vec4_t o)
 {
     o[0] = s * v[0];
@@ -233,7 +232,7 @@ void CL_DeathMessagePrint(const char *attackerName, const vec_t *attackerColor, 
 
 
 
-// retail 0x4036a0, unreferenced; name unknown
+// original name unknown
 void CL_InitHudMsgIconMaterials_4036a0(void)
 {
     registeredIconMaterialCount = 0;
@@ -283,7 +282,7 @@ static unsigned char CL_FindHudMsgIconMaterialIndex(const char *iconShader)
     return 0;
 }
 
-// retail 0x403810, empty and unreferenced; name unknown
+// original name unknown
 void Con_Stub_403810(void)
 {
 }
@@ -308,7 +307,7 @@ toggle:
     clients[0].keyCatchers ^= 1;
 }
 
-// retail 0x4038a0/0x4038b0/0x4038d0, unreferenced; names unknown
+// original names unknown
 void Con_OpenConsole(void)
 {
     if (!(clients[0].keyCatchers & 1))
@@ -419,7 +418,6 @@ void Con_ClearNotify(void)
     MsgWnd_Clear(&con.messageBuffer->boldgamemsg);
 }
 
-// retail 0x403be0, unreferenced; CoD4 Con_ClearMiniConsole (SUPPORTED)
 void Con_ClearMiniConsole(void)
 {
     MsgWnd_Clear(&con.messageBuffer->minicon);
@@ -507,7 +505,7 @@ void Con_CheckResize(void)
     con.display = con.currentLine;
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void Con_InitMessageWindow(MessageWindow *msgwnd, MessageLine *lines, int lineCount, int padding, int scrollTime, int fadeIn, int fadeOut)
 {
     msgwnd->lines = lines;
@@ -556,7 +554,7 @@ void Con_Init(void)
     CL_RegisterHudMsgIconMaterial("killiconsuicide");
 }
 
-// retail 0x4040a0, unreferenced tail-call thunk; name unknown
+// original name unknown
 void Con_Shutdown_4040a0(void)
 {
     Con_Shutdown();
@@ -967,7 +965,7 @@ Bool Con_AnySpaceAfterCommand(void)
     return 0;
 }
 
-// retail 0x404fc0, unreferenced; name unknown
+// original name unknown
 int ConDrawInput_TextHeight_404fc0(FontHandle font)
 {
     return re.TextHeight(font);
@@ -996,7 +994,7 @@ static void ConDrawInput_NextLine(void)
     conDrawInputGlob.x = conDrawInputGlob.leftX;
 }
 
-// retail 0x405090, unreferenced; name unknown
+// original name unknown
 void ConDrawInput_Over_405090(int width)
 {
     conDrawInputGlob.x += (float)width;
@@ -1042,7 +1040,7 @@ static void ConDrawInput_Box(int lines, const vec_t *color)
     ConDraw_Box(x, y, w, h, color);
 }
 
-// retail 0x4052a0, unreferenced; name unknown
+// original name unknown
 int ConDrawInput_IsMatch_4052a0(const char *str)
 {
     return I_strnicmp(str, conDrawInputGlob.inputText, conDrawInputGlob.inputTextLen) == 0;
@@ -1694,7 +1692,6 @@ const vec4_t g_color_table[8] = {
 
 static const vec4_t con_versionColor = { 1.0f, 1.0f, 0.0f, 1.0f };
 
-/* unreferenced in retail code; unnamed (retail .rdata 0x55c048) */
 extern const float con_unk_55c048;
 const float con_unk_55c048 = 4.0f;
 
@@ -1708,7 +1705,6 @@ static const vec4_t con_inputDvarInactiveValueColor = { 0.8f, 0.8f, 0.8f, 1.0f }
 
 static const vec4_t con_inputDvarInfoColor = { 0.8f, 0.8f, 1.0f, 1.0f };
 
-/* unreferenced in retail code; unnamed (retail .rdata 0x55c09c) */
 extern const float con_unk_55c09c[4];
 const float con_unk_55c09c[4] = { 6.0f, 32.0f, 6.0f, 10.0f };
 
@@ -1718,4 +1714,4 @@ clientActive_t * const cl = &clients[0];
 extern clientConnection_t * const clc;
 clientConnection_t * const clc = &clientConnections[0];
 
-// retail 0x406be0, empty and unreferenced; name unknown
+// original name unknown

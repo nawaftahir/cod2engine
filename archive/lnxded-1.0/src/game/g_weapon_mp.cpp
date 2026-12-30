@@ -1,14 +1,13 @@
 #include "../qcommon/qcommon.h"
 #include "g_shared.h"
 
-// Original name unknown; unreferenced.
+// original name unknown
 static const float unusedConstant = 8192.0f;
 
 void G_CalcMuzzlePoints( gentity_t *ent, weaponParms *wp );
 
 #define MAX_BULLET_RESURSIONS 12
 
-// melee trace pattern: centre, then the four corners
 extern const vec2_t traceOffsets[];
 
 const vec2_t traceOffsets[] =
@@ -123,11 +122,6 @@ void RoundFloatArray(float *x, float *y)
 	}
 }
 
-/*
-===============
-gunrandom
-===============
-*/
 void gunrandom( float *x, float *y )
 {
 	float theta, r, sinT, cosT;
@@ -141,11 +135,6 @@ void gunrandom( float *x, float *y )
 	*y = r * sinT;
 }
 
-/*
-===============
-Bullet_Endpos
-===============
-*/
 void Bullet_Endpos( float spread, vec3_t end, const weaponParms *wp, float maxRange )
 {
 	float right;
@@ -182,11 +171,6 @@ void Bullet_Endpos( float spread, vec3_t end, const weaponParms *wp, float maxRa
 	assert(!IS_NAN((end)[0]) && !IS_NAN((end)[1]) && !IS_NAN((end)[2]));
 }
 
-/*
-===============
-Bullet_GetDamage
-===============
-*/
 int Bullet_GetDamage( const weaponParms *wp, float dist )
 {
 	int damage;
@@ -219,11 +203,6 @@ int Bullet_GetDamage( const weaponParms *wp, float dist )
 	return damage;
 }
 
-/*
-===============
-G_AntiLagRewindClientPos
-===============
-*/
 void G_AntiLagRewindClientPos( int gameTime, AntilagClientStore *antilagStore )
 {
 	int client;
@@ -263,11 +242,6 @@ void G_AntiLagRewindClientPos( int gameTime, AntilagClientStore *antilagStore )
 	}
 }
 
-/*
-===============
-G_AntiLag_RestoreClientPos
-===============
-*/
 void G_AntiLag_RestoreClientPos( AntilagClientStore *antilagStore )
 {
 	if ( !g_antilag->current.boolean )
@@ -349,7 +323,6 @@ void Bullet_Fire_Extended( const gentity_t *source, gentity_t *attacker,
 	// send bullet impact
 	if ( !( tr.surfaceFlags & SURF_SKY ) && !traceEnt->client && tr.fraction < 1.0 )
 	{
-		// legacy?
 		if ( wp->weapDef->weaponClass == WEAPCLASS_SPREAD )
 		{
 			event = EV_BULLET_HIT_SMALL;
@@ -424,11 +397,6 @@ void Bullet_Fire_Extended( const gentity_t *source, gentity_t *attacker,
 	}
 }
 
-/*
-===============
-G_BulletFireSpread
-===============
-*/
 void G_BulletFireSpread( const gentity_t *weaponEnt, gentity_t *attacker, const weaponParms *wp, int gameTime, float spread )
 {
 	vec3_t end;
@@ -474,11 +442,6 @@ void Bullet_Fire( gentity_t *attacker, float spread, weaponParms *wp, gentity_t 
 	G_AntiLag_RestoreClientPos(&antilagClients);
 }
 
-/*
-===============
-weapon_grenadelauncher_fire
-===============
-*/
 gentity_t *weapon_grenadelauncher_fire( gentity_t *ent, int grenType, weaponParms *wp )
 {
 	gentity_t *m;
@@ -500,11 +463,6 @@ gentity_t *weapon_grenadelauncher_fire( gentity_t *ent, int grenType, weaponParm
 	return m;
 }
 
-/*
-===============
-Weapon_RocketLauncher_Fire
-===============
-*/
 void Weapon_RocketLauncher_Fire( gentity_t *ent, float spread, weaponParms *wp )
 {
 	float fKickDist;
@@ -650,11 +608,6 @@ void FireWeaponAntiLag( gentity_t *ent, int gametime )
 	FireWeapon(ent, level.time);
 }
 
-/*
-===============
-G_UseOffHand
-===============
-*/
 void G_UseOffHand( gentity_t *ent )
 {
 	weaponParms wp;
@@ -669,11 +622,6 @@ void G_UseOffHand( gentity_t *ent )
 	weapon_grenadelauncher_fire(ent, ent->client->ps.offHandIndex, &wp);
 }
 
-/*
-===============
-FireWeaponMelee
-===============
-*/
 void FireWeaponMelee( gentity_t *ent )
 {
 	weaponParms wp;
@@ -781,11 +729,6 @@ qboolean G_GivePlayerWeapon( playerState_t *pPS, int iWeaponIndex )
 	return qtrue;
 }
 
-/*
-===============
-G_SetupWeaponDef
-===============
-*/
 void G_SetupWeaponDef()
 {
 	Com_DPrintf("----------------------\n");
@@ -805,11 +748,6 @@ void G_SetupWeaponDef()
 	Com_DPrintf("----------------------\n");
 }
 
-/*
-===============
-G_GetWeaponIndexForName
-===============
-*/
 int G_GetWeaponIndexForName( const char *name )
 {
 	if ( level.initializing )
@@ -820,21 +758,11 @@ int G_GetWeaponIndexForName( const char *name )
 	return BG_FindWeaponIndexForName(name);
 }
 
-/*
-===============
-G_SelectWeaponIndex
-===============
-*/
 void G_SelectWeaponIndex( int clientnum, int iWeaponIndex )
 {
 	SV_GameSendServerCommand(clientnum, SV_CMD_RELIABLE, va("%c %i", 97, iWeaponIndex));
 }
 
-/*
-===============
-G_SetEquippedOffHand
-===============
-*/
 void G_SetEquippedOffHand( int clientNum, int offHandIndex )
 {
 	SV_GameSendServerCommand(clientNum, SV_CMD_RELIABLE, va("%c %i", 67, offHandIndex));

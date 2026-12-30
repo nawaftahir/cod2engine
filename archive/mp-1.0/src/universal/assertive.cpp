@@ -32,13 +32,6 @@ static BOOL CALLBACK HideWindowCallback( HWND hwnd, LPARAM lParam )
 	return TRUE;
 }
 
-/*
-============
-FixWindowsDesktop
-
-Restores the desktop mode and a linear gamma ramp after a fatal error.
-============
-*/
 void FixWindowsDesktop()
 {
 	HWND hwndDesktop;
@@ -63,22 +56,12 @@ void FixWindowsDesktop()
 	ReleaseDC( hwndDesktop, hdc );
 }
 
-/*
-============
-RefreshQuitOnErrorCondition
-============
-*/
 void RefreshQuitOnErrorCondition()
 {
 	if ( Dvar_IsSystemActive() )
 		shouldQuitOnError = Dvar_GetBool("QuitOnError") || Dvar_GetInt("r_vc_compile") == 2;
 }
 
-/*
-============
-QuitOnError
-============
-*/
 bool QuitOnError()
 {
 	RefreshQuitOnErrorCondition();

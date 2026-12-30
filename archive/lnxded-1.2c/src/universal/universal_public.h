@@ -7,5 +7,4 @@
 #include "com_memory.h"
 #include "surfaceflags.h"
 
-// Assertive
 bool QuitOnError();

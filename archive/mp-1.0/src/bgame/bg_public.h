@@ -355,8 +355,6 @@ static_assert((sizeof(bgs_t) == 0xC6A00), "ERROR: bgs_t size is invalid!");
 
 extern ALIGNED(16) bgs_t level_bgs;
 
-// The bgame state the BG_* code reads; game code points it at level_bgs
-// before entering shared code, SV_Shutdown clears it.
 extern bgs_t *bgs;
 
 enum weapType_t
@@ -1321,58 +1319,51 @@ enum ViewLockTypes
 #define PMF_LADDER          0x20
 #define PMF_ADS             0x40
 #define PMF_BACKWARDS_RUN   0x80
-#define PMF_ADS_WALK        0x100 // player can walk in ads mode
+#define PMF_ADS_WALK        0x100
 #define PMF_TIME_SLIDE      0x200
 #define PMF_TIME_KNOCKBACK  0x400 // pm_time is an air-accelerate only time
-#define PMF_ADS_OVERRIDE    0x800 // ads will be cleared if player has moved aka when prone
+#define PMF_ADS_OVERRIDE    0x800
 #define PMF_RESPAWNED       0x1000
 #define PMF_MELEE           0x2000
 #define PMF_BREATH          0x4000
-#define PMF_FROZEN          0x8000 // freezeControls func
+#define PMF_FROZEN          0x8000
 #define PMF_PRONE_BLOCKED   0x10000
 #define PMF_BINOCULARS      0x20000
-#define PMF_LADDER_END      0x40000 // something to help with ladder transition
+#define PMF_LADDER_END      0x40000
 #define PMF_TIME_LAND       0x80000 // pm_time is time before rejump
-#define PMF_LOOKAT_FRIEND	0x100000 // green crosshair
-#define PMF_LOOKAT_ENEMY	0x200000 // red crosshair
-#define PMF_FOLLOW          0x400000 // POF_FOLLOW in newer cod's
-#define PMF_PLAYER          0x800000 // POF_PLAYER in newer cod's
+#define PMF_LOOKAT_FRIEND	0x100000
+#define PMF_LOOKAT_ENEMY	0x200000
+#define PMF_FOLLOW          0x400000
+#define PMF_PLAYER          0x800000
 #define PMF_SPECTATOR_FREE  0x1000000
 #define PMF_SPECTATOR_FOLLOW 0x2000000
 #define PMF_DISABLEWEAPON   0x4000000
 
 #define PMF_ALL_TIMES   ( PMF_TIME_SLIDE | PMF_TIME_KNOCKBACK | PMF_TIME_LAND )
 
-// playerState_t->eFlags
-// entityState_t->eFlags
-//
-// Only those with a comment are currently in use and verified usage-wise. For
-// reference, see Enemy-Territory:
-// https://github.com/id-Software/Enemy-Territory/blob/40342a9e3690cb5b627a433d4d5cbf30e3c57698/src/game/bg_public.h#L649
-//
 #define EF_NONSOLID_BMODEL  0x00000001      // bmodel is visible, but not solid
 #define EF_TELEPORT_BIT 0x2         // Toggled every time the origin abruptly changes
-#define EF_CROUCH       0x4         //
-#define EF_PRONE        0x8         //
+#define EF_CROUCH       0x4
+#define EF_PRONE        0x8
 #define EF_NODRAW       0x20
 #define EF_FIRING       0x40
 #define EF_CONNECTION   0x80
-#define EF_TURRET_PRONE 0x100       // See EF_TURRET_ACTIVE
-#define EF_TURRET_DUCK  0x200       // See EF_TURRET_ACTIVE
-#define EF_TURRET_ACTIVE 0x300      // Set on players that use a turret
-#define EF_PROJECTILE   0x400       // guessed
-#define EF_AIMASSIST    0x800       // guessed
-#define EF_MANTLE       0x4000      //
+#define EF_TURRET_PRONE 0x100
+#define EF_TURRET_DUCK  0x200
+#define EF_TURRET_ACTIVE 0x300
+#define EF_PROJECTILE   0x400
+#define EF_AIMASSIST    0x800
+#define EF_MANTLE       0x4000
 #define EF_TAGCONNECT   0x8000      // Connected to another entity via tag
-#define EF_UNKNOWN      0x10000     //
-#define EF_DEAD         0x20000     //
-#define EF_AIMDOWNSIGHT 0x40000     //
+#define EF_UNKNOWN      0x10000
+#define EF_DEAD         0x20000
+#define EF_AIMDOWNSIGHT 0x40000
 #define EF_BODY_START   0x80000
-#define EF_VOTED        0x100000    //
-#define EF_TALK         0x200000    //
-#define EF_TAUNT        0x400000    // pingPlayer func
-#define EF_PING         0x800000    // only for non-pvs ent
-#define EF_BOUNCE       0x1000000   // Missile/grenade/gravity-enabled entity bounce
+#define EF_VOTED        0x100000
+#define EF_TALK         0x200000
+#define EF_TAUNT        0x400000
+#define EF_PING         0x800000
+#define EF_BOUNCE       0x1000000
 
 extern dvar_t *player_view_pitch_up;
 extern dvar_t *player_view_pitch_down;

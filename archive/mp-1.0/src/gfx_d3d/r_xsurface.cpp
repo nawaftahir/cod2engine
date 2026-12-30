@@ -45,7 +45,6 @@ int XSurfaceGetNumTris(const XSurface *surface)
     return surface->triCount;
 }
 
-// PC 1.0 takes a 16-bit offset (retail loads the argument word-sized); the Mac 1.3 build declares int.
 void XSurfaceGetTris(const XSurface *surface, r_index_t *dstIndices, short offset)
 {
     short sOffset = (short)offset;

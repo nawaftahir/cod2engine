@@ -1,7 +1,3 @@
-/* AUTO-GENERATED: MSVC /alternatename directives replacing the GNU
- * __attribute__((alias(..))) on the data-blob / stub pointer symbols.
- * Regenerate by scanning the blobs for extern .. X __attribute__((alias("Y"))).
- * Included by msvc_link_glue.c so the directives reach the linker. */
 #ifdef _MSC_VER
 COD2_ALT("g_bobMax_ptr", "imp_bg_bobMax")
 COD2_ALT("cg_dvar_shellshock_max", "imp_bg_fallDamageMaxHeight")

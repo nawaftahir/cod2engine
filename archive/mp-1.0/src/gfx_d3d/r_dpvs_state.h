@@ -1,4 +1,3 @@
-// Mac debug info owner; PC field addresses agree at 101ce588..101ce5f3.
 #pragma once
 #include <stddef.h>
 

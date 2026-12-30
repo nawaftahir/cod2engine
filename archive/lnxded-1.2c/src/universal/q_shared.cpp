@@ -147,7 +147,6 @@ void Com_DefaultExtension( char *path, int maxSize, const char *extension )
 	Com_sprintf( path, maxSize, "%s%s", oldPath, extension );
 }
 
-// byte order handlers, bound once by Swap_Init
 static short ( *_BigShort )( short l );
 static short ( *_LittleShort )( short l );
 static int ( *_BigLong )( int l );
@@ -171,7 +170,6 @@ int64_t LittleLong64( int64_t l )
 	return _LittleLong64( l );
 }
 
-// the header's inline LittleShort/LittleLong serve the engine; these go through the table
 short LittleShortRuntime( short l )
 {
 	return _LittleShort( l );
@@ -441,7 +439,6 @@ int I_strcmp( const char *s0, const char *s1 )
 	return I_strncmp( s0, s1, 0x7FFFFFFF );
 }
 
-// '*' matches any run of characters, '?' any single character
 int I_stricmpwild( const char *wild, const char *s )
 {
 	char charWild;
@@ -530,7 +527,6 @@ void I_strncat( char *dest, int size, const char *src )
 	I_strncpyz( dest + l1, src, size - l1 );
 }
 
-// length without ^N color codes
 int I_DrawStrlen( const char *str )
 {
 	const char *s;
@@ -583,7 +579,6 @@ char *I_CleanStr( char *string )
 	return string;
 }
 
-// maps the typographic right quote to an apostrophe
 char I_CleanChar( char character )
 {
 	const int rightQuote = 146;
@@ -610,7 +605,6 @@ int Com_sprintf( char *dest, size_t size, const char *format, ... )
 	return result;
 }
 
-// false when the string lives on the current stack or in this thread's va() buffer
 bool CanKeepStringPointer( const char *string )
 {
 	int stackLocal;
@@ -666,7 +660,6 @@ void Com_InitThreadData( int threadContext )
 	Sys_SetValue( THREAD_VALUE_TRACE, &g_traceThreadInfo[threadContext] );
 }
 
-// narrows a little-endian UTF-16 string, keeping the high byte of each unit
 void Com_WideToNarrow( const char *in, char *out, int len )
 {
 	int i;
@@ -682,7 +675,6 @@ void Com_WideToNarrow( const char *in, char *out, int len )
 // two buffers so compares work without stomping on each other
 char infoValue[2][BIG_INFO_VALUE];
 
-// searches a string of the form \key\value\key\value
 const char *Info_ValueForKey( const char *s, const char *key )
 {
 	char pkey[BIG_INFO_KEY];
@@ -1147,7 +1139,6 @@ qboolean ParseConfigStringToStruct( unsigned char *pStruct, const cspField_t *pF
 				*(int *)&pStruct[pField->iOffset] = (float)atof( pszKeyValue ) * 1000.0f;
 				break;
 			default:
-				// a check compiled out of this build; its empty test still shapes the code
 				if ( pszKeyValue )
 				{
 				}
@@ -1296,5 +1287,5 @@ void ScaledOrientationPlaneToLocal( const orientation_t *orient, float scale, co
 	out[3] = ( plane[3] - DotProduct( orient->origin, plane ) ) / scale;
 }
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static int unusedStorage[2];

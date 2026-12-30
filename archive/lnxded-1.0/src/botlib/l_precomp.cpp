@@ -19,7 +19,6 @@ along with Foobar; if not, write to the Free Software
 Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 ===========================================================================
 */
-//
 
 /*****************************************************************************
  * name:		l_precomp.c
@@ -276,13 +275,11 @@ int PC_ReadDefineParms(source_t *source, define_t *define, token_t **parms, int 
 		SourceError(source, "define %s missing parms", define->name);
 		return qfalse;
 	} //end if
-	//
 	if (define->numparms > maxparms)
 	{
 		SourceError(source, "define with more than %d parameters", maxparms);
 		return qfalse;
 	} //end if
-	//
 	for (i = 0; i < define->numparms; i++) parms[i] = NULL;
 	//if no leading "("
 	if (strcmp(token.string, "("))
@@ -309,13 +306,11 @@ int PC_ReadDefineParms(source_t *source, define_t *define, token_t **parms, int 
 		last = NULL;
 		while(!done)
 		{
-			//
 			if (!PC_ReadSourceToken(source, &token))
 			{
 				SourceError(source, "define %s incomplete", define->name);
 				return qfalse;
 			} //end if
-			//
 			if (!strcmp(token.string, ","))
 			{
 				if (indent <= 0)
@@ -326,7 +321,6 @@ int PC_ReadDefineParms(source_t *source, define_t *define, token_t **parms, int 
 				} //end if
 			} //end if
 			lastcomma = 0;
-			//
 			if (!strcmp(token.string, "("))
 			{
 				indent++;
@@ -344,10 +338,8 @@ int PC_ReadDefineParms(source_t *source, define_t *define, token_t **parms, int 
 					break;
 				} //end if
 			} //end if
-			//
 			if (numparms < define->numparms)
 			{
-				//
 				t = PC_CopyToken(&token);
 				t->next = NULL;
 				if (last) last->next = t;
@@ -688,7 +680,6 @@ int PC_ExpandDefine(source_t *source, token_t *deftoken, define_t *define,
 				//the stringizing operator must be followed by a define parameter
 				if (dt->next) parmnum = PC_FindDefineParm(define, dt->next->string);
 				else parmnum = -1;
-				//
 				if (parmnum >= 0)
 				{
 					//step over the stringizing operator
@@ -757,7 +748,6 @@ int PC_ExpandDefine(source_t *source, token_t *deftoken, define_t *define,
 			PC_FreeToken(pt);
 		} //end for
 	} //end for
-	//
 	return qtrue;
 } //end of the function PC_ExpandDefine
 //============================================================================
@@ -823,7 +813,6 @@ int PC_Directive_include(source_t *source)
 	char path[MAX_PATH];
 
 	if (source->skip > 0) return qtrue;
-	//
 	if (!PC_ReadSourceToken(source, &token))
 	{
 		SourceError(source, "#include without file name");
@@ -907,7 +896,6 @@ int PC_ReadLine(source_t *source, token_t *token)
 			PC_UnreadSourceToken(source, token);
 			return qfalse;
 		} //end if
-		//expand defines on the line
 		if (token->type == TT_NAME)
 		{
 			define = PC_FindHashedDefine(source->definehash, token->string);
@@ -956,7 +944,6 @@ int PC_Directive_undef(source_t *source)
 	int hash;
 
 	if (source->skip > 0) return qtrue;
-	//
 	if (!PC_ReadLine(source, &token))
 	{
 		SourceError(source, "undef without name");
@@ -1002,7 +989,6 @@ int PC_Directive_define(source_t *source)
 	define_t *define;
 
 	if (source->skip > 0) return qtrue;
-	//
 	if (!PC_ReadLine(source, &token))
 	{
 		SourceError(source, "#define without name");
@@ -1059,7 +1045,6 @@ int PC_Directive_define(source_t *source)
 					SourceError(source, "invalid define parameter");
 					return qfalse;
 				} //end if
-				//
 				if (PC_FindDefineParm(define, token.string) >= 0)
 				{
 					SourceError(source, "two the same define parameters");
@@ -1079,7 +1064,6 @@ int PC_Directive_define(source_t *source)
 					SourceError(source, "define parameters not terminated");
 					return qfalse;
 				} //end if
-				//
 				if (!strcmp(token.string, ")")) break;
 				//then it must be a comma
 				if (strcmp(token.string, ","))
@@ -1107,7 +1091,6 @@ int PC_Directive_define(source_t *source)
 		else define->tokens = t;
 		last = t;
 	} while(PC_ReadLine(source, &token));
-	//
 	if (last)
 	{
 		//check for merge operators at the beginning or end
@@ -1158,15 +1141,12 @@ define_t *PC_DefineFromString(char *string)
 			break;
 		} //end if
 	} //end for
-	//
 	FreeMemory(src.definehash);
-	//
 	FreeScript(script);
 	//if the define was created succesfully
 	if (res > 0) return def;
 	//free the define is created
 	if (src.defines) PC_FreeDefine(def);
-	//
 	return NULL;
 } //end of the function PC_DefineFromString
 //============================================================================
@@ -1459,7 +1439,6 @@ int PC_OperatorPriority(int op)
 	else												\
 		val = &value_heap[numvalues++];
 #define FreeValue(val)
-//
 #define AllocOperator(op)								\
 	if (numoperators >= MAX_OPERATORS) {				\
 		SourceError(source, "out of operator space\n");	\
@@ -1485,7 +1464,6 @@ int PC_EvaluateTokens(source_t *source, token_t *tokens, signed long int *intval
 	double questmarkfloatvalue = 0;
 	int gotquestmarkvalue = qfalse;
 	int lastoperatortype = 0;
-	//
 	operator_t operator_heap[MAX_OPERATORS];
 	int numoperators = 0;
 	value_t value_heap[MAX_VALUES];
@@ -1586,7 +1564,6 @@ int PC_EvaluateTokens(source_t *source, token_t *tokens, signed long int *intval
 				lastvalue = v;
 				//last token was a value
 				lastwasvalue = 1;
-				//
 				negativevalue = 0;
 				break;
 			} //end case
@@ -1732,7 +1709,6 @@ int PC_EvaluateTokens(source_t *source, token_t *tokens, signed long int *intval
 			error = 1;
 		} //end else if
 	} //end if
-	//
 	gotquestmarkvalue = qfalse;
 	questmarkintvalue = 0;
 	questmarkfloatvalue = 0;
@@ -1860,7 +1836,6 @@ int PC_EvaluateTokens(source_t *source, token_t *tokens, signed long int *intval
 		{
 			//remove the second value if not question mark operator
 			if (o->op != P_QUESTIONMARK) v = v->next;
-			//
 			if (v->prev) v->prev->next = v->next;
 			else firstvalue = v->next;
 			if (v->next) v->next->prev = v->prev;
@@ -1914,7 +1889,6 @@ int PC_Evaluate(source_t *source, signed long int *intvalue,
 
 	if (intvalue) *intvalue = 0;
 	if (floatvalue) *floatvalue = 0;
-	//
 	if (!PC_ReadLine(source, &token))
 	{
 		SourceError(source, "no value after #if/#elif");
@@ -1972,15 +1946,12 @@ int PC_Evaluate(source_t *source, signed long int *intvalue,
 			return qfalse;
 		} //end else
 	} while(PC_ReadLine(source, &token));
-	//
 	if (!PC_EvaluateTokens(source, firsttoken, intvalue, floatvalue, integer)) return qfalse;
-	//
 	for (t = firsttoken; t; t = nexttoken)
 	{
 		nexttoken = t->next;
 		PC_FreeToken(t);
 	} //end for
-	//
 	return qtrue;
 } //end of the function PC_Evaluate
 //============================================================================
@@ -1999,7 +1970,6 @@ int PC_DollarEvaluate(source_t *source, signed long int *intvalue,
 
 	if (intvalue) *intvalue = 0;
 	if (floatvalue) *floatvalue = 0;
-	//
 	if (!PC_ReadSourceToken(source, &token))
 	{
 		SourceError(source, "no leading ( after $evalint/$evalfloat");
@@ -2066,15 +2036,12 @@ int PC_DollarEvaluate(source_t *source, signed long int *intvalue,
 			return qfalse;
 		} //end else
 	} while(PC_ReadSourceToken(source, &token));
-	//
 	if (!PC_EvaluateTokens(source, firsttoken, intvalue, floatvalue, integer)) return qfalse;
-	//
 	for (t = firsttoken; t; t = nexttoken)
 	{
 		nexttoken = t->next;
 		PC_FreeToken(t);
 	} //end for
-	//
 	return qtrue;
 } //end of the function PC_DollarEvaluate
 //============================================================================
@@ -2186,7 +2153,6 @@ int PC_Directive_eval(source_t *source)
 	token_t token;
 
 	if (!PC_Evaluate(source, &value, NULL, qtrue)) return qfalse;
-	//
 	token.line = source->scriptstack->line;
 	token.whitespace_p = source->scriptstack->script_p;
 	token.endwhitespace_p = source->scriptstack->script_p;
@@ -2291,7 +2257,6 @@ int PC_DollarDirective_evalint(source_t *source)
 	token_t token;
 
 	if (!PC_DollarEvaluate(source, &value, NULL, qtrue)) return qfalse;
-	//
 	token.line = source->scriptstack->line;
 	token.whitespace_p = source->scriptstack->script_p;
 	token.endwhitespace_p = source->scriptstack->script_p;
@@ -2558,7 +2523,6 @@ int PC_CheckTokenString(source_t *source, char *string)
 	if (!PC_ReadToken(source, &tok)) return qfalse;
 	//if the token is available
 	if (!strcmp(tok.string, string)) return qtrue;
-	//
 	PC_UnreadSourceToken(source, &tok);
 	return qfalse;
 } //end of the function PC_CheckTokenString
@@ -2580,7 +2544,6 @@ int PC_CheckTokenType(source_t *source, int type, int subtype, token_t *token)
 		memcpy(token, &tok, sizeof(token_t));
 		return qtrue;
 	} //end if
-	//
 	PC_UnreadSourceToken(source, &tok);
 	return qfalse;
 } //end of the function PC_CheckTokenType
@@ -2752,7 +2715,6 @@ void FreeSource(source_t *source)
 		source->indentstack = source->indentstack->next;
 		FreeMemory(indent);
 	} //end for
-	//
 	if (source->definehash) FreeMemory(source->definehash);
 	//free the source itself
 	FreeMemory(source);
@@ -2849,7 +2811,7 @@ int PC_ReadLineHandle(int handle, pc_token_t *pc_token)
 	if (pc_token->type == TT_STRING)
 		StripDoubleQuotes(pc_token->string);
 	return ret;
-} //end of the function PC_ReadLineHandle
+}
 //============================================================================
 //
 // Parameter:			-
@@ -2897,5 +2859,5 @@ void PC_CheckOpenSourceHandles(void)
 	} //end for
 } //end of the function PC_CheckOpenSourceHandles
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static int unusedStorage[2];

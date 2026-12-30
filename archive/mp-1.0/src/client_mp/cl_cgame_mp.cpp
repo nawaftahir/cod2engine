@@ -14,7 +14,6 @@ extern clientConnection_t clientConnections[1];
 #define clc clientConnections[0]
 extern clientStatic_t cls;
 extern const dvar_t *cl_activeAction;
-/* dvar globals */
 extern const dvar_t *cl_showServerCommands;
 extern const dvar_t *cl_showTimeDelta;
 extern const dvar_t *com_statmon;
@@ -264,7 +263,6 @@ extern void *s_cmdList;
 
 int g_cginit_loading;
 
-// retail 0x401240, unreferenced; Q3 CL_GetGameState (SUPPORTED)
 void CL_GetGameState(gameState_t *gs)
 {
     *gs = clients->gameState;
@@ -397,7 +395,7 @@ void CL_SetUserCmdInShellshock(qboolean shocked)
     cl->cgameInShellshock = shocked;
 }
 
-// retail 0x4014e0, unreferenced; name unknown
+// original name unknown
 qboolean CL_GetUserCmdInShellshock_4014e0(void)
 {
     clientActive_t *cl = CL_LOCAL;
@@ -663,7 +661,6 @@ qboolean CL_DObjCreateSkelForBones(const struct DObj_s *obj, int *partBits, int 
     return 1;
 }
 
-/* Unreferenced retail copy of Com_SurfaceTypeFromName (0x401ec0) */
 extern infoParm_t infoParms[];
 
 int Com_SurfaceTypeFromName_401ec0(const char *name)
@@ -683,7 +680,6 @@ int Com_SurfaceTypeFromName_401ec0(const char *name)
     return -1;
 }
 
-// retail 0x401f20, unreferenced copy kept in this file; server surfaceflags.cpp body
 const char *Com_SurfaceTypeToName_401f20(int iTypeIndex)
 {
     if (iTypeIndex > 0 && iTypeIndex < 23) {
@@ -724,7 +720,6 @@ snd_alias_t *CL_PickSoundAlias(const char *aliasname)
     return Com_PickSoundAlias(aliasname);
 }
 
-// retail 0x402040, unreferenced. Name from the Mac symbols.
 void CL_DObjCreate(struct DObjModel_s *dobjModels, unsigned short numModels, struct XAnimTree_s *tree, struct DObj_s *obj)
 {
     DObjCreate(dobjModels, numModels, tree, obj, 0);
@@ -745,7 +740,6 @@ void CL_FinishLoadingModels(void)
     RE->FinishLoadingModels();
 }
 
-// retail 0x402090, unreferenced. Name from the Mac symbols.
 void CL_SetIgnorePrecacheErrors(qboolean ignore)
 {
     RE->SetIgnorePrecacheErrors(ignore);
@@ -874,13 +868,13 @@ void CL_DrawStretchPic(float x, float y, float w, float h, int horzAlign, int ve
 }
 
 #if !defined(COD2_X64) || defined(COD2_GFX_DLL)
-// retail 0x4022d0, unreferenced; name unknown
+// original name unknown
 void CL_DrawStretchPicRotate_4022d0(float x, float y, float w, float h, float s1, float t1, float s2, float t2, float angle, const vec_t *color, MaterialHandle material)
 {
     RE->DrawStretchPicRotate(x, y, w, h, s1, t1, s2, t2, angle, color, material);
 }
 
-// retail 0x402310, unreferenced; name unknown
+// original name unknown
 void CL_GetWorldBounds_402310(vec_t *mins, vec_t *maxs)
 {
     RE->GetWorldBounds(mins, maxs);
@@ -948,7 +942,6 @@ void CL_ClosePopup(const char *menu)
     if (UI_IsFullscreen())
         return;
 
-    // retail tests SCRIPT_POPUP for both names
     if ((!I_stricmp(menu, "UIMENU_SCRIPT_POPUP_NO_MOUSE") && UI_GetActiveMenu() == UIMENU_SCRIPT_POPUP)
         || (!I_stricmp(menu, "UIMENU_SCRIPT_POPUP") && UI_GetActiveMenu() == UIMENU_SCRIPT_POPUP))
         UI_CloseFocusedMenu();
@@ -995,7 +988,6 @@ void CL_CapTurnRate(float maxPitchSpeed, float maxYawSpeed)
     cl->cgameMaxYawSpeed = maxYawSpeed;
 }
 
-// retail 0x4025e0, unreferenced. Name from the Mac symbols.
 void CL_SetViewAngles(const vec_t *angles)
 {
     clientActive_t *cl = CL_LOCAL;
@@ -1290,7 +1282,6 @@ void CL_FirstSnapshot(void)
 
 }
 
-// retail 0x402e70
 char *CL_TimeDemoLogBaseName(void)
 {
     char *mapname;
@@ -1316,7 +1307,6 @@ char *CL_TimeDemoLogBaseName(void)
     return name;
 }
 
-// retail 0x402ed0
 void CL_UpdateTimeDemo(void)
 {
     int now;
@@ -1399,7 +1389,6 @@ void CL_SetCGameTime(void)
     }
 }
 
-// retail 0x403170, no callers
 void CL_SetADS(unsigned char ads)
 {
     clientActive_t *cl = CL_LOCAL;
@@ -1489,4 +1478,4 @@ void R_UpdateEffectsNonBolt(void)
     RE->UpdateEffectsNonBolt();
 }
 
-// retail 0x4032c0; name unknown
+// original name unknown

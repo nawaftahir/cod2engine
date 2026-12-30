@@ -1,4 +1,3 @@
-// Renderer console commands.
 #include "r_local.h"
 
 void R_ScreenshotCommand(int type);
@@ -10,25 +9,21 @@ void R_Cmd_SaveSun();
 void R_StaticModelCacheStats_f();
 void R_StaticModelCacheFlush_f();
 
-// Retail 10005290/5: the registered command is a separate tail call.
 void R_Cmd_ApplyPicmip()
 {
     Material_UpdatePicmipAll();
 }
 
-// Retail 100052a0/9: type1 is TGA.
 void R_Cmd_Screenshot()
 {
     R_ScreenshotCommand(1);
 }
 
-// Retail 100052b0/9: type0 is JPEG.
 void R_Cmd_ScreenshotJpeg()
 {
     R_ScreenshotCommand(0);
 }
 
-// Retail 100052c0/151: every callback has real source in its owning module.
 void R_RegisterCmds()
 {
     ri.Cmd_AddCommand("screenshot", R_Cmd_Screenshot);
@@ -42,7 +37,6 @@ void R_RegisterCmds()
     ri.Cmd_AddCommand("r_smc_flush", R_StaticModelCacheFlush_f);
 }
 
-// Retail 10005360: shutdown also removes the legacy vertex-cache command.
 void R_UnregisterCmds()
 {
     ri.Cmd_RemoveCommand("r_applyPicmip");

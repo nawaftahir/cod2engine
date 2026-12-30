@@ -1,5 +1,3 @@
-// Model registration, bounds, skinning and skinned-cache helpers.
-// The decompile's float-array __m128 is not the compiler's SIMD type.
 #define __m128 CoD2DecompileVector4
 #include "gfx.h"
 #undef __m128
@@ -37,7 +35,6 @@ void XModelUnoptimize(XModel *model);
 void XModelOptimize(XModel *model);
 extern const dvar_t *r_optimizeXModels;
 
-// PC 1.0 model bounds/debug cohort, 1001d9f0--100201a3.
 extern "C" __declspec(dllimport) long __stdcall InterlockedCompareExchange(long volatile *, long, long);
 extern const dvar_t *developer;
 #include "xanim/xanim_quat.h"
@@ -53,7 +50,6 @@ static void R_DObjCalcPose(const GfxSceneEntity *sceneEnt, const DObj *obj, int 
 static int R_GetSurfaceData(const GfxEntity *ent, const DObj *obj,
     DSurface_s *surfaces, int *partBits, char *lods);
 
-// Retail 10190278: twelve consecutive endpoint pairs.
 static const int boxVerts[24][3] = {
     {0,0,0},{1,0,0}, {0,0,0},{0,1,0},
     {1,1,0},{1,0,0}, {1,1,0},{0,1,0},
@@ -72,7 +68,6 @@ static void R_ExpandBoneBounds(const vec3_t *bounds, const float *origin,
 const DObj *R_GetGfxEntityDObj(const GfxSceneEntity *sceneEnt, const GfxEntity *ent);
 void R_UpdateXModelBounds(GfxSceneEntity *sceneEnt, const GfxEntity *ent);
 
-// Retail PC rigid vertex transforms, 1001e260/1001e3a0/1001ed70/1001ee00.
 typedef char rigid_vertex_layout[(sizeof(XVertexInfo) == 64
     && sizeof(GfxVertex) == 64 && sizeof(GfxVertexDx7) == 36
     && offsetof(XSurface, verts) == 12 && offsetof(XSurface, vertCount) == 2) ? 1 : -1];
@@ -84,7 +79,6 @@ typedef char skinning_layout[(sizeof(XBlendInfo) == 16 && offsetof(XBlendInfo, b
     && offsetof(GfxEntity, axis) == 20 && offsetof(GfxEntity, scale) == 56
     && offsetof(GfxEntity, origin) == 60) ? 1 : -1];
 
-// Helper names, formal argument order and TU grouping are provisional.
 static void MatrixTransformVertexAndBasis(const float *position, const float *normal, const float *binormal, const float *tangent, GfxVertex *out, const DObjSkelMat *bone);
 static void R_TransformRigidVertexDx7(const float *position, const float *normal, GfxVertexDx7 *out, const DObjSkelMat *bone);
 void R_SkinXSurfaceRigid(const XSurface *surface, const DObjSkelMat *bones, GfxVertex *out, int boneOffset);
@@ -112,10 +106,9 @@ typedef char skin_command_layout[(sizeof(SkinBuffers) == 40960
     && offsetof(SkinXModelCmd, matOffset) == 30) ? 1 : -1];
 
 extern SkinBuffers g_skinBuffers[];
-// Unreferenced 16 bytes in retail between mtlLoadGlob and the r_outdoor data; name unknown.
+// original name unknown
 int r_modelUnknown[4];
 
-// Retail PC pre-skin surface publication, 1001f120/1001f2a0.
 extern const dvar_t *r_skinCache;
 extern const dvar_t *r_smc_enable;
 GfxStaticModelSurfaceCached *R_CacheStaticModelSurface(GfxStaticSurface *surface,
@@ -139,7 +132,6 @@ typedef char preSkinSurfaceLayoutCheck[(offsetof(XSurface, surfRigid) == 16
     && offsetof(MaterialTechnique, passArray) + offsetof(MaterialPassDx7, gridLighting) == 12
     && sizeof(GfxStaticModelCachedSurface) == 16) ? 1 : -1];
 
-// Retail PC model scene publication, 1001f6f0/1001fa70.
 typedef char modelPublicationLayoutCheck[(offsetof(GfxScene, sceneEntMaterialCount) == 0x1a55c
     && offsetof(GfxScene, sceneMaterials) == 0x1a560
     && offsetof(GfxBackEndData, surfPos) == 0x80008
@@ -340,7 +332,6 @@ void *Model_Alloc(int size);
 static void R_OptimizeModel(XAssetHeader header, void *data);
 void R_OptimizeAllModels();
 
-// Name unconfirmed: DObjAnimMat to 4x4 skeleton matrix.
 inline void R_ConvertAnimMatToSkelMat(const DObjAnimMat *in, DObjSkelMat *out)
 {
     float xx, xy, xz, xw, yy, yz, yw, zz, zw;
@@ -374,7 +365,6 @@ inline void R_ConvertAnimMatToSkelMat(const DObjAnimMat *in, DObjSkelMat *out)
     out->origin[3] = 1.0f;
 }
 
-// Name unconfirmed; Retail out-of-line copy 1001d800/4, no callers: returns the third word.
 int R_GetThirdWord(const int *data)
 {
     return data[2];
@@ -390,7 +380,6 @@ static void *Hunk_AllocXModelPrecacheColl(int size)
     return ri.Hunk_AllocInternal(size);
 }
 
-// Retail 100030d9/10003128 call this body out of line.
 __declspec(noinline) XModel *R_RegisterModel(const char *name)
 {
     if (!R_ValidXModelName(name))
@@ -444,7 +433,7 @@ void R_ModelBounds(const vec_t *bounds, vec_t *mins, vec_t *maxs)
         maxs[2] = 0.0f;
     }
 }
-// Retail 1001d960; descriptive name.
+
 float R_GetModelLodDistance(const float *origin, float scale)
 {
     float distance = Vec3Distance(origin, rg.lodParms.origin);
@@ -464,7 +453,6 @@ static int R_GetSurfaceData(const GfxEntity *ent, const DObj *obj,
     return ri.DObjGetSurfaceList(obj, surfaces, partBits, lods);
 }
 
-// Retail ri+0x22c: pose context, DObj, four part-bit words.
 static void R_DObjCalcPose(const GfxSceneEntity *sceneEnt, const DObj *obj, int *partBits)
 {
     if (sceneEnt->cent)
@@ -551,7 +539,6 @@ static void R_XModelDebugAxes(const GfxSceneEntity *sceneEnt, const GfxEntity *e
     }
 }
 
-// Retail 1001e220/50; composite debug helper CoD4 name.
 static void R_XModelDebug(const GfxSceneEntity *sceneEnt, const GfxEntity *ent, const DObj *obj)
 {
     if (r_xdebug->current.integer & 1)
@@ -654,8 +641,6 @@ static void R_TransformRigidVertexDx7(const float *position, const float *normal
     out->xyz[2] = d;
 }
 
-// Retail 1001e920/344 and 1001ec20/330: only position is blended.
-// Uncalled in retail (1001e650, y term first); the blend loops spell the sum out, z first.
 void R_BlendSkinPosition(const float *in,
     const DObjSkelMat *bone, float weight, float *out)
 {
@@ -678,7 +663,7 @@ void R_LockSkinnedCache(int lockType)
 
     vb = (void *)frontEndDataOut->skinnedCacheVb->buffer;
 #if GFX_VERSION >= 13
-    lockFlags = 0x2000;  // Retail 1.3 1001e6c0: always discard
+    lockFlags = 0x2000;
 #else
     if (dx.gpuSync || lockType)
         lockFlags = 0x1000;
@@ -738,7 +723,6 @@ int R_AllocSkinnedCachedVerts(int vertCount)
     return offset;
 }
 
-// Name unconfirmed; Retail out-of-line copy 1001e640/31, no callers: 64 B aligned matrix copy.
 void R_CopySkelMat(DObjSkelMat *out, const DObjSkelMat *in)
 {
     _mm_store_ps(out->axis[0], _mm_load_ps(in->axis[0]));
@@ -765,7 +749,6 @@ static __forceinline __m128 R_SkinVectorSse(const __m128 &in, const __m128 *matr
         _mm_mul_ps(matrixValues[2], Vec4SplatZ(in)));
 }
 
-// Retail 1001e6e0/567: aligned loads, position weights and four streaming stores.
 static void R_SkinXSurfaceBlendedSse(const DObjSkelMat *bones, GfxVertex *out, const XSurface *surface)
 {
     const XVertexInfo *in = &surface->verts->v;
@@ -848,7 +831,6 @@ static void R_SkinXSurfaceBlended(const XSurface *surface, const DObjSkelMat *bo
                 bone = (const DObjSkelMat *)((const byte *)bones + blend->boneOffset);
                 weight = (float)blend->boneWeight * (1.0f / 65536.0f);
                 --weights;
-                // stand-in: dead call keeps R_BlendSkinPosition's register convention
                 if (0) R_BlendSkinPosition(0, 0, 0.0f, 0);
                 {
                     const float *pos = blend->offset;
@@ -873,7 +855,6 @@ static void R_SkinXSurfaceBlended(const XSurface *surface, const DObjSkelMat *bo
     }
 }
 
-// Retail 1001ea80/408: the DX7 output is a 36-byte copy, not a streaming store.
 static void R_SkinXSurfaceBlendedDx7Sse(const XSurface *surface, GfxVertexDx7 *out, const DObjSkelMat *bones)
 {
     GfxVertexDx7 *dst = out;
@@ -980,7 +961,6 @@ static void R_SkinXSurfaceBlendedDx7(const XSurface *surface, const DObjSkelMat 
 void R_SkinXSurfaceRigid(const XSurface *surface, const DObjSkelMat *bones, GfxVertex *out, int boneOffset)
 {
     GfxVertex *dst = out;
-    // stand-in: retail reloads bone from its slot every vertex
     const DObjSkelMat *volatile bone = (const DObjSkelMat *)((const byte *)bones + boneOffset);
     const XVertexInfo *in = &surface->verts->v;
     int remaining = surface->vertCount;
@@ -1019,7 +999,6 @@ void R_SkinXSurfaceRigidDx7(const XSurface *surface, const DObjSkelMat *bones,
     }
 }
 
-// Retail 1001ee70: four transformed rows; only translation adds origin.
 void R_GetRigidTransform(const DObjSkelMat *bone, const float *origin,
     const vec3_t *axis, float scale, vec3_t *boneAxis)
 {
@@ -1053,7 +1032,6 @@ void R_GetRigidTransform(const DObjSkelMat *bone, const float *origin,
         + bone->origin[1] * scaledAxis[1][2] + bone->origin[2] * scaledAxis[2][2] + origin[2];
 }
 
-// Retail 1001f000/37: rigid surface transform wrapper.
 void R_SkinRigidSurface(const XSurface *xsurf, const DObjSkelMat *bone, const float *origin,
     const vec3_t *axis, float scale, vec3_t *boneAxis)
 {
@@ -1061,7 +1039,6 @@ void R_SkinRigidSurface(const XSurface *xsurf, const DObjSkelMat *bone, const fl
         origin, axis, scale, boneAxis);
 }
 
-// Retail 1001f030/195: cached byte offsets and per-surface rigid/blended routing.
 static void R_SkinXSurfaceSkinned(GfxModelSkinnedSurface *modelSurface, const DObjSkelMat *bones)
 {
     void *out;
@@ -1097,13 +1074,11 @@ static void R_SkinXSurfaceSkinned(GfxModelSkinnedSurface *modelSurface, const DO
     }
 }
 
-// Name unconfirmed; Retail out-of-line copy 1001f100/19, no direct callers in retail.
 const trXSkin_t *R_GetDObjModelSkins(const DObj *obj, int modelIndex)
 {
     return ri.XModelGetSkins(ri.DObjGetModel(obj, modelIndex));
 }
 
-// Retail 1001f120/347: material assignment precedes every allocation path.
 static int R_PreSkinXSurface(GfxSceneEntity *sceneEnt, const DObj *obj,
     const DSurface_s *surface, int surfaceIndex, const char *lods, byte *surfPos)
 {
@@ -1161,7 +1136,6 @@ done:
     return sizeof(GfxModelRigidSurface);
 }
 
-// Retail 1001f280/24: check if DX7 technique has gridLighting on pass 0.
 __forceinline byte Material_UsesDx7GridLighting(const Material *material)
 {
     const MaterialTechnique *technique = material->techniqueSet->techniques[12];
@@ -1170,7 +1144,6 @@ __forceinline byte Material_UsesDx7GridLighting(const Material *material)
     return technique->passArray.dx7[0].gridLighting;
 }
 
-// Retail 1001f2a0/479: DX7 cache publication requires a grid-lighting pass.
 static int R_PreSkinStaticSurface(GfxSceneEntity *sceneEnt, GfxEntity *ent, int smodelIndex,
     const XModel *model, XSurface *xsurf, int surfaceIndex, int lod,
     qboolean *needSkinningSurf, byte *surfPos)
@@ -1250,7 +1223,6 @@ done:
     return sizeof(GfxModelRigidSurface);
 }
 
-// Retail 1001f480/65; the helper name is descriptive.
 byte *R_SkinXModelSurface(const DObjSkelMat *bone, const GfxEntity *entity, byte *cursor)
 {
     GfxModelSurface *surface = (GfxModelSurface *)cursor;
@@ -1267,7 +1239,6 @@ byte *R_SkinXModelSurface(const DObjSkelMat *bone, const GfxEntity *entity, byte
     return cursor + 16;
 }
 
-// Name unconfirmed; Retail out-of-line copy 1001f4d0/71, inlined into R_SkinXModelCmd.
 byte *R_SkinXModelCmdSurface(const DObjSkelMat *bones, int matOffset, const GfxEntity *entity, byte *cursor)
 {
     const DObjSkelMat *bone = bones + matOffset;
@@ -1284,7 +1255,6 @@ byte *R_SkinXModelCmdSurface(const DObjSkelMat *bones, int matOffset, const GfxE
     return cursor + 56;
 }
 
-// Retail 1001f520/135: one aligned pose, then variable-size surface records.
 void R_SkinRigidXModelCmd(SkinRigidXModelCmd *cmd)
 {
     byte boneStorage[sizeof(DObjSkelMat) + 16];
@@ -1295,7 +1265,6 @@ void R_SkinRigidXModelCmd(SkinRigidXModelCmd *cmd)
         cursor = R_SkinXModelSurface(bone, cmd->e, cursor);
 }
 
-// Retail 1001f5b0/84: convert only the bones selected by the surface bitset.
 static __declspec(noinline) void R_ConvertSurfaceBones(const SkinXModelCmd *cmd, DObjSkelMat *out)
 {
     int count = cmd->boneCount;
@@ -1307,7 +1276,6 @@ static __declspec(noinline) void R_ConvertSurfaceBones(const SkinXModelCmd *cmd,
     }
 }
 
-// Retail 1001f610/152: offsets select a skeleton base before per-surface routing.
 void R_SkinXModelCmd(SkinXModelCmd *cmd, int context)
 {
     DObjSkelMat *bones = g_skinBuffers[context].matArrayBuf;
@@ -1317,7 +1285,6 @@ void R_SkinXModelCmd(SkinXModelCmd *cmd, int context)
         cursor = R_SkinXModelCmdSurface(bones, cmd->matOffset[index], cmd->e, cursor);
 }
 
-// Retail 1001f6b0/34: select DObj or bind model to rg.modelDObj.
 const DObj *R_GetGfxEntityDObj(const GfxSceneEntity *sceneEnt, const GfxEntity *ent)
 {
     if (ent->reType == 0)
@@ -1327,8 +1294,6 @@ const DObj *R_GetGfxEntityDObj(const GfxSceneEntity *sceneEnt, const GfxEntity *
     return obj;
 }
 
-// Retail 1001f6f0/886: all-cached static surfaces need no further skinning.
-// CoD4 name; Retail out-of-line copy 1001f6e0/8: skinning finished.
 void R_FlagXModelAsSkinned(GfxSceneEntity *sceneEnt)
 {
     sceneEnt->cullState = 4;
@@ -1448,7 +1413,6 @@ void R_SkinXModel(GfxSceneEntity *sceneEnt, GfxEntity *ent, int smodelIndex)
     R_FlagXModelAsSkinned(sceneEnt);
 }
 
-// Retail 1001fa70/766: acquire state 2 -> 3 before publishing scene surfaces.
 void R_SkinSceneDObj(GfxSceneEntity *sceneEnt, GfxEntity *ent)
 {
     static int skinWarnFrame;
@@ -1564,7 +1528,6 @@ void R_SkinSceneEnt(GfxSceneEntity *sceneEnt, GfxEntity *ent)
         R_SkinSceneDObj(sceneEnt, ent);
 }
 
-// Mac entry points; the PC draw caller inlines this routing.
 void R_SkinStaticModel(GfxSceneEntity *sceneEnt, GfxEntity *ent, int smodelIndex)
 {
     R_SkinXModel(sceneEnt, ent, smodelIndex);
@@ -1576,7 +1539,6 @@ static void R_SetEntityOriginBounds(GfxSceneEntity *sceneEnt, const float *origi
     VectorCopy(origin, sceneEnt->curMaxs);
 }
 
-// Retail 1001fdd0; no historical helper name is asserted.
 static void R_ExpandBoneBounds(const vec3_t *bounds, const float *origin,
     const vec3_t *axis, vec3_t *out)
 {
@@ -1596,7 +1558,6 @@ static void R_ExpandBoneBounds(const vec3_t *bounds, const float *origin,
     }
 }
 
-// Name unconfirmed; Retail out-of-line copy 1001ffb0/8: bounds published.
 void R_SetSceneEntBounded(GfxSceneEntity *sceneEnt)
 {
     sceneEnt->cullState = 2;
@@ -1704,13 +1665,11 @@ void R_DObjReplaceMaterial(DObj *obj, char lod, int surfaceIndex, MaterialHandle
         ((MaterialHandle **)skins)[lods[modelIndex]][surfaces[surfaceIndex].subMatIndex] = material;
 }
 
-// Retail 10020310/21: Mac name; same body as R_ReleaseAllModels.
 void R_ShutdownModels()
 {
     ri.DB_EnumXAssets(1, R_ReleaseModel, 0, 1);
 }
 
-// Retail order: release helpers sit right after R_DObjReplaceMaterial (10020330, 10020350).
 static void R_ReleaseModel(XAssetHeader header, void *data)
 {
     if (ri.XModelBad(header.model))
@@ -1723,7 +1682,6 @@ void R_ReleaseAllModels()
     ri.DB_EnumXAssets(1, R_ReleaseModel, 0, 1);
 }
 
-// Retail 10020370/11: Mac name, no retail caller.
 void *Model_Alloc(int size)
 {
     return ri.Hunk_AllocInternal(size);
@@ -1736,7 +1694,6 @@ static void R_OptimizeModel(XAssetHeader header, void *data)
     XModelOptimize(header.model);
 }
 
-// Retail 100203a0/33: Mac name; same body as R_FinishLoadingModels.
 void R_OptimizeAllModels()
 {
     if (!r_optimizeXModels->current.integer)
@@ -1744,7 +1701,6 @@ void R_OptimizeAllModels()
     ri.DB_EnumXAssets(1, R_OptimizeModel, 0, 1);
 }
 
-// Name unconfirmed; Retail out-of-line copies 100203d0/100203e0/100203f0 (r_model tail).
 inline __m128 Vec4SplatX(const __m128 &v)
 {
     return _mm_shuffle_ps(v, v, 0);

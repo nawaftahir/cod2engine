@@ -1,4 +1,3 @@
-// Shared PC sun-query storage; the common type view must keep the same layout.
 #pragma once
 #include <stddef.h>
 
@@ -35,7 +34,6 @@ struct GfxSunParams
 struct GfxSunWorldView { byte beforeSun[0x160]; GfxSunParams sun; };
 #endif
 
-// 1.3 inlines RB_DrawSun into RB_DrawSunCmd, so its helpers leave rb_sky.
 #if GFX_VERSION >= 13
 #define RB_SKY_STATIC
 #else

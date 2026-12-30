@@ -1,10 +1,8 @@
-// Font file loading.
 #include "gfx.h"
 #include <string.h>
 
 Material *Material_Register(const char *name, int imageTrack);
 
-// Retail 1000c6a0: the disk header omits the runtime glyph pointer.
 struct FontFileHeader
 {
     unsigned int nameOffset;

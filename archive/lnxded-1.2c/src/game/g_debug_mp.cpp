@@ -1,4 +1,3 @@
-// Debug drawing; the dedicated server builds these without a renderer, so lines draw nothing.
 #include "../qcommon/qcommon.h"
 #include "g_shared.h"
 
@@ -69,7 +68,7 @@ void G_DebugCircleEx( const float *center, float radius, const float *dir, const
 	vec3_t up;
 	int i;
 	float angle;
-	float unused;	// never referenced
+	float unused;
 	float s;
 	float c;
 
@@ -99,7 +98,7 @@ void G_DebugArc( const float *center, float radius, float angle0, float angle1, 
 	int i;
 	float angleStep;
 	float angle;
-	float unused;	// never referenced
+	float unused;
 	float s;
 	float c;
 

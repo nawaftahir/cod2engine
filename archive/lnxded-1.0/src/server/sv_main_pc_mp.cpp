@@ -3,11 +3,6 @@
 
 #define SV_OUTPUTBUF_LENGTH ( 16384 - 16 )
 
-/*
-=================
-SV_MasterAddress
-=================
-*/
 netadr_t *SV_MasterAddress()
 {
 	static netadr_t adr;
@@ -84,11 +79,6 @@ void SV_MasterHeartbeat( const char *hbname )
 	}
 }
 
-/*
-=================
-SV_MasterGameCompleteStatus
-=================
-*/
 void SV_MasterGameCompleteStatus()
 {
 	netadr_t *adr;
@@ -114,19 +104,11 @@ Informs all masters that this server is going down
 */
 void SV_MasterShutdown( void )
 {
-	// send a heartbeat right now
 	svs.nextHeartbeatTime = INT_MIN;
 
 	SV_MasterHeartbeat( HEARTBEAT_DEAD );
 }
 
-/*
-=================
-SV_FlushRedirect
-
-Ships redirected console output to the rcon client in packet-sized pieces.
-=================
-*/
 void SV_FlushRedirect( char *outputbuf )
 {
 	int len;
@@ -134,7 +116,7 @@ void SV_FlushRedirect( char *outputbuf )
 	char buf[FRAGMENT_SIZE];
 	int chunk;
 
-	chunk = FRAGMENT_SIZE - 6;   // stored but never read; every use below is the constant
+	chunk = FRAGMENT_SIZE - 6;
 
 	len = strlen( outputbuf );
 
@@ -174,7 +156,6 @@ void SVC_RemoteCommand( netadr_t from, msg_t *msg )
 	char sv_outputbuf[SV_OUTPUTBUF_LENGTH];
 	static int lasttime = 0;
 
-	// prevent using rcon as an amplifier and make dictionary attacks impractical
 	time = Com_Milliseconds();
 
 	if ( lasttime && time - lasttime < 500 )
@@ -237,14 +218,9 @@ void SVC_RemoteCommand( netadr_t from, msg_t *msg )
 	Com_EndRedirect();
 }
 
-/*
-=================
-SV_MatchEnd
-=================
-*/
 void SV_MatchEnd( void )
 {
 }
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static int unusedStorage;

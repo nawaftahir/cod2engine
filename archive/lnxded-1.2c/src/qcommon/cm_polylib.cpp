@@ -1,4 +1,3 @@
-// winding utilities from the q3 polylib; only the chop path survives on the server
 #include "qcommon.h"
 
 #define MAX_POINTS_ON_WINDING 64
@@ -154,7 +153,7 @@ winding_t *CopyWinding( winding_t *w )
 	return c;
 }
 
-static int polylib_unreferenced;	// unreferenced storage, sized from the layout
+static int polylib_unreferenced;
 static float dot;
 
 void ChopWindingInPlace( winding_t **inout, vec3_t normal, float dist, float epsilon )

@@ -115,7 +115,7 @@ void LAN_GetServerAddressString(int source, int n, char *buf, int buflen)
     buf[0] = 0;
 }
 
-// Original name unknown.
+// original name unknown
 static qboolean LAN_ReadServerCache(fileHandle_t fileIn)
 {
     int version;

@@ -94,11 +94,6 @@ bool SV_Netchan_Transmit( client_t *client, byte *data, int length )
 	return Netchan_Transmit(&client->netchan, length, data);
 }
 
-/*
-==================
-SV_Netchan_AddOOBProfilePacket
-==================
-*/
 void SV_Netchan_AddOOBProfilePacket( int iLength )
 {
 	if ( net_profile->current.integer )
@@ -108,11 +103,6 @@ void SV_Netchan_AddOOBProfilePacket( int iLength )
 	}
 }
 
-/*
-==================
-SV_Netchan_SendOOBPacket
-==================
-*/
 void SV_Netchan_SendOOBPacket( int iLength, const void *pData, netadr_t to )
 {
 	if ( *(int *)pData != -1 )
@@ -123,11 +113,6 @@ void SV_Netchan_SendOOBPacket( int iLength, const void *pData, netadr_t to )
 	SV_Netchan_AddOOBProfilePacket(iLength);
 }
 
-/*
-==================
-SV_Netchan_UpdateProfileStats
-==================
-*/
 void SV_Netchan_UpdateProfileStats()
 {
 	int i;
@@ -155,11 +140,6 @@ void SV_Netchan_UpdateProfileStats()
 	}
 }
 
-/*
-==================
-SV_Netchan_PrintProfileStats
-==================
-*/
 void SV_Netchan_PrintProfileStats( int bPrintToConsole )
 {
 	int i;
@@ -378,7 +358,6 @@ void SV_Netchan_PrintProfileStats( int bPrintToConsole )
 				iFragmentTotal = 0;
 			}
 
-			// newest snapshot, then the unacked runs walking forward from it
 			iLastSent = 0;
 			iLatest = 0;
 

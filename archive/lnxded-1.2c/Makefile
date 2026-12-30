@@ -23,7 +23,7 @@ verify: all
 	tools/verify.sh
 
 toolchain:
-	docker build --platform linux/386 -t $(IMAGE) ../toolchains/linux-breezy
+	docker build --platform linux/386 -t $(IMAGE) ../../toolchains/linux-breezy
 
 clean:
 	rm -rf build

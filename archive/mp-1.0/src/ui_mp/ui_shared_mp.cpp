@@ -284,7 +284,6 @@ static bool Item_IsTextField(itemDef_t *item);
 extern const char *Dvar_GetVariantString(const char *dvarName);
 extern int inHandleKey;
 
-// unreferenced field getters, kept by /OPT:NOREF
 extern int CL_Zero_40b4d0(void);
 int Window_Getter_533860(Window *w) { return w->offsetTime[0]; }
 UiRectangle *Window_Getter_533870(Window *w) { return &w->rectClient[0]; }
@@ -371,12 +370,11 @@ qboolean String_Parse(const char **p, char *out, int len)
     return 0;
 }
 
-// retail 0x533b50, empty and unreferenced; name unknown
+// original name unknown
 void UI_Stub_533b50(void)
 {
 }
 
-// retail 0x533b60
 void Fade(int *flags, float *f, float clamp, int *nextTime, int offsetTime, qboolean bFlags, float fadeAmount, float fadeInAmount, displayContextDef_t *dc)
 {
     if (*flags & 0x30) {
@@ -415,7 +413,6 @@ void Window_Paint(displayContextDef_t *dc, float (*w_param)[4][32], float fadeAm
         return;
 
     int border = 0;
-    // always true; keeps border in a register across blocks like retail
     if (!border)
         border = w->border;
     if (border) {
@@ -487,7 +484,6 @@ void Window_Paint(displayContextDef_t *dc, float (*w_param)[4][32], float fadeAm
     }
 }
 
-// retail 0x5340d0
 void Item_UpdatePosition(itemDef_t *item)
 {
     menuDef_t *menu;
@@ -507,7 +503,7 @@ void Item_UpdatePosition(itemDef_t *item)
 
     Item_SetScreenCoords(item, x, y, menu->window.rect[0].horzAlign, menu->window.rect[0].vertAlign);
 }
-// retail 0x534130
+
 itemDef_t *Menu_ClearFocus(displayContextDef_t *dc, menuDef_t *menu)
 {
     itemDef_t *ret;
@@ -526,7 +522,6 @@ itemDef_t *Menu_ClearFocus(displayContextDef_t *dc, menuDef_t *menu)
     return ret;
 }
 
-// retail 0x5341d0
 qboolean IsVisible(int flags)
 {
     return (flags & 4) && !(flags & 0x10);
@@ -1138,7 +1133,7 @@ void Script_SetDvar(displayContextDef_t *dc, itemDef_t *item, const char **args)
     Dvar_SetFromStringByName(dvarName, val);
 }
 
-// retail 0x535660, unreferenced; name unknown
+// original name unknown
 void Script_ExecHandler(int execWhen, const char **args)
 {
     char val[0x400];
@@ -1200,7 +1195,6 @@ static Bool Script_ExecIfIntsEqual(const char *dvarValue, const char *testValue)
     return atoi(dvarValue) == atoi(testValue) ? 1 : 0;
 }
 
-// com_math.h
 inline float I_fabs(const float value)
 {
     return fabs(value);
@@ -1389,7 +1383,6 @@ qboolean Item_SetFocus(displayContextDef_t *dc, itemDef_t *item, float x, float 
     return 1;
 }
 
-// retail 0x535e10
 int Item_ListBox_MaxScroll(itemDef_t *item)
 {
     listBoxDef_s *listPtr;
@@ -1409,7 +1402,6 @@ int Item_ListBox_MaxScroll(itemDef_t *item)
     return max;
 }
 
-// retail 0x535e80
 int Item_ListBox_ThumbPosition(itemDef_t *item)
 {
     listBoxDef_s *listPtr;
@@ -1486,7 +1478,6 @@ float Item_Slider_ThumbPosition(itemDef_t *item)
     return value + baseX + 6.0f;
 }
 
-// retail 0x5360b0
 static int Item_Slider_OverSlider(itemDef_t *item, float x, float y)
 {
     rectDef_t r;
@@ -1516,13 +1507,11 @@ int Item_ListBox_OverLB(itemDef_t *item, float x, float y)
     r.horzAlign = item->window.rect[0].horzAlign;
     r.vertAlign = item->window.rect[0].vertAlign;
     if (Window_IsHorizontal((Window *)item)) {
-        // left arrow
         r.y = item->window.rect[0].h + item->window.rect[0].y - 16.0f;
         r.x = item->window.rect[0].x;
         r.h = r.w = 16.0f;
         if (Rect_ContainsPoint(&r, x, y))
             return 0x100;
-        // right arrow
         r.x = item->window.rect[0].x + item->window.rect[0].w - 16.0f;
         if (Rect_ContainsPoint(&r, x, y))
             return 0x200;
@@ -1660,7 +1649,6 @@ void Item_MouseLeave(displayContextDef_t *dc, itemDef_t *item)
     Window_RemoveDynamicFlags( (Window *)((itemDef_t *)((void *)item)), 0x300);
 }
 
-// retail 0x5366a0, unreferenced; Q3 Menu_HitTest (SUPPORTED)
 itemDef_t *Menu_HitTest(menuDef_t *menu, float x, float y)
 {
     int i;
@@ -1682,7 +1670,6 @@ static void Item_SetMouseOver(itemDef_t *item, qboolean focus)
     }
 }
 
-// retail 0x536730
 static qboolean Item_OwnerDraw_HandleKey(itemDef_t *item, int key)
 {
     return UI_OwnerDrawHandleKey(item->window.ownerDraw, item->window.ownerDrawFlags, &item->special, key);
@@ -1899,7 +1886,6 @@ static int Item_ContainsMouse(displayContextDef_t *dc, itemDef_t *item)
     return Rect_ContainsPoint(&item->window.rect[0], (float)dc->cursorx, (float)dc->cursory);
 }
 
-// retail 0x536d20
 static bool Item_ShouldHandleKey(displayContextDef_t *dc, itemDef_t *item, int key)
 {
     if (!Window_HasFocus(&item->window))
@@ -1909,7 +1895,6 @@ static bool Item_ShouldHandleKey(displayContextDef_t *dc, itemDef_t *item, int k
     return true;
 }
 
-// retail 0x536d80
 qboolean Item_YesNo_HandleKey(displayContextDef_t *dc, itemDef_t *item, int key)
 {
     char dvarString[25];
@@ -1928,7 +1913,6 @@ qboolean Item_YesNo_HandleKey(displayContextDef_t *dc, itemDef_t *item, int key)
     return 0;
 }
 
-// retail 0x536e60
 int Item_Multi_CountSettings(itemDef_t *item)
 {
     multiDef_t *multiPtr;
@@ -1939,7 +1923,6 @@ int Item_Multi_CountSettings(itemDef_t *item)
     return multiPtr->count;
 }
 
-// retail 0x536e80
 int Item_DvarEnum_CountSettings(itemDef_t *item)
 {
     struct dvar_s *enumDvar;
@@ -1950,7 +1933,6 @@ int Item_DvarEnum_CountSettings(itemDef_t *item)
     return enumDvar->domain.enumeration.stringCount;
 }
 
-// retail 0x536ea0
 static int Item_Multi_FindDvarByValue(itemDef_t *item)
 {
     multiDef_t *multiPtr;
@@ -1977,7 +1959,6 @@ static int Item_Multi_FindDvarByValue(itemDef_t *item)
     return 0;
 }
 
-// retail 0x536fa0
 static const char *Item_Multi_GetText(itemDef_t *item)
 {
     multiDef_t *multiDef;
@@ -2005,7 +1986,6 @@ static const char *Item_Multi_GetText(itemDef_t *item)
     return "";
 }
 
-// retail 0x5370a0
 static int Item_Enum_GetIndex(itemDef_t *item)
 {
     struct dvar_s *dvar;
@@ -2029,7 +2009,6 @@ static int Item_Enum_GetIndex(itemDef_t *item)
     return 0;
 }
 
-// retail 0x537140, unreferenced; Kisak Item_DvarEnum_Setting (SUPPORTED)
 const char *Item_DvarEnum_Setting(itemDef_t *item)
 {
     struct dvar_s *enumDvar;
@@ -2044,7 +2023,6 @@ const char *Item_DvarEnum_Setting(itemDef_t *item)
     return enumDvar->domain.enumeration.strings[Item_Enum_GetIndex(item)];
 }
 
-// retail 0x537190
 static int Item_List_NextEntryForKey(int key, int current, int count)
 {
     if (!count)
@@ -2056,7 +2034,6 @@ static int Item_List_NextEntryForKey(int key, int current, int count)
     return current;
 }
 
-// retail 0x5371f0
 static qboolean Item_Multi_HandleKey(displayContextDef_t *dc, itemDef_t *item, int key)
 {
     multiDef_t *multiPtr;
@@ -2081,7 +2058,6 @@ static qboolean Item_Multi_HandleKey(displayContextDef_t *dc, itemDef_t *item, i
     return 1;
 }
 
-// retail 0x5372a0
 static qboolean Item_DvarEnum_HandleKey(displayContextDef_t *dc, itemDef_t *item, int key)
 {
     int current;
@@ -2099,7 +2075,6 @@ static qboolean Item_DvarEnum_HandleKey(displayContextDef_t *dc, itemDef_t *item
     return 1;
 }
 
-// retail 0x537320
 static bool Item_IsTextField(itemDef_t *item)
 {
     switch (item->type) {
@@ -2114,7 +2089,6 @@ static bool Item_IsTextField(itemDef_t *item)
     }
 }
 
-// retail 0x537360
 static void Item_TextField_BeginEdit(itemDef_t *item)
 {
     editFieldDef_t *editDef;
@@ -2128,7 +2102,6 @@ static void Item_TextField_BeginEdit(itemDef_t *item)
     Key_SetOverstrikeMode(1);
 }
 
-// retail 0x5373a0
 static void Item_TextField_EnsureCursorVisible(itemDef_t *item, const char *text)
 {
     editFieldDef_t *editPtr;
@@ -2261,13 +2234,11 @@ qboolean Item_TextField_HandleKey(displayContextDef_t *dc, itemDef_t *item, int 
     return 1;
 }
 
-// q3 ui_shared.c shape
 static void Scroll_ListBox_AutoFunc(displayContextDef_t *dc, void *p)
 {
     scrollInfo_s *si = (scrollInfo_s *)p;
 
     if (dc->realTime > si->nextScrollTime) {
-        // hold to keep scrolling
         Item_ListBox_HandleKey(dc, si->item, si->scrollKey, 1, 0);
         si->nextScrollTime = dc->realTime + si->adjustValue;
     }
@@ -2317,7 +2288,6 @@ static void Scroll_ListBox_ThumbFunc(displayContextDef_t *dc, void *p)
     }
 
     if (dc->realTime > si->nextScrollTime) {
-        // hold to keep scrolling
         Item_ListBox_HandleKey(dc, si->item, si->scrollKey, 1, 0);
         si->nextScrollTime = dc->realTime + si->adjustValue;
     }
@@ -2329,7 +2299,6 @@ static void Scroll_ListBox_ThumbFunc(displayContextDef_t *dc, void *p)
     }
 }
 
-// retail 0x537b90
 static void Scroll_Slider_SetThumbPos(displayContextDef_t *dc, itemDef_t *item)
 {
     editFieldDef_t *editDef;
@@ -2364,7 +2333,6 @@ static void Scroll_Slider_ThumbFunc(displayContextDef_t *dc, void *p)
     Scroll_Slider_SetThumbPos(dc, *(itemDef_t **)(scroll + 0x18));
 }
 
-// retail 0x537ce0
 static void Item_StartCapture(displayContextDef_t *dc, itemDef_t *item, int key)
 {
     int flags;
@@ -2407,7 +2375,7 @@ static void Item_StartCapture(displayContextDef_t *dc, itemDef_t *item, int key)
     }
 }
 
-// retail 0x537de0, empty and unreferenced; name unknown
+// original name unknown
 void UI_Stub_537de0(void)
 {
 }
@@ -2501,7 +2469,6 @@ qboolean Item_HandleKey(displayContextDef_t *dc, itemDef_t *item, int key, qbool
     }
 }
 
-// retail 0x538050
 static void Item_Action(displayContextDef_t *dc, itemDef_t *item)
 {
     if (item)
@@ -2756,7 +2723,6 @@ void Menu_HandleKey(displayContextDef_t *dc, menuDef_t *menu, int key, qboolean 
             item = menu->items[i];
     }
 
-    // mouse wheel only scrolls listboxes
     if (key == 205 || key == 206) {
         if (!item || item->type != 6)
             return;
@@ -2842,7 +2808,6 @@ void Menu_HandleKey(displayContextDef_t *dc, menuDef_t *menu, int key, qboolean 
     }
 }
 
-// retail 0x538d10
 void ToWindowCoords(float *x, float *y, Window *window)
 {
     if (window->border) {
@@ -2853,8 +2818,7 @@ void ToWindowCoords(float *x, float *y, Window *window)
     *y += window->rect[0].y;
 }
 
-// retail 0x538d60
-// retail 0x538d40, unreferenced; name unknown
+// original name unknown
 FontHandle Item_GetFont_538d40(itemDef_t *item)
 {
     return UI_GetFontHandle(item->fontEnum, item->textscale);
@@ -2915,7 +2879,6 @@ void Item_SetTextExtents(itemDef_t *item, int *width, int *height, const char *t
     *textRect = newRect;
 }
 
-// retail 0x539040
 void Item_TextColor(displayContextDef_t *dc, itemDef_t *item, vec4_t *newColor)
 {
     vec4_t lowLight;
@@ -3291,13 +3254,11 @@ static void Item_List_Paint(displayContextDef_t *dc, itemDef_t *item, const char
     }
 }
 
-// retail 0x53a040
 static void Item_Multi_Paint(displayContextDef_t *dc, itemDef_t *item)
 {
     Item_List_Paint(dc, item, Item_Multi_GetText(item));
 }
 
-// retail 0x53a060
 static void Item_Enum_Paint(displayContextDef_t *dc, itemDef_t *item)
 {
     const char *text;
@@ -3426,7 +3387,7 @@ void Controls_SetConfig(qboolean restart)
 
 void Controls_SetDefaults(void)
 {
-    int i;   /* was byte-stride 0x14 (x86 sizeof(bind_t)) */
+    int i;
     for (i = 0; i < 56; i++) {
         g_bindings[i].bind1 = g_bindings[i].defaultbind1;
         g_bindings[i].bind2 = g_bindings[i].defaultbind2;
@@ -4190,7 +4151,6 @@ void Item_Paint(displayContextDef_t *dc, itemDef_t *item)
     }
 }
 
-// retail 0x53bf60, unreferenced; Q3 Menu_GetFocusedItem (SUPPORTED)
 itemDef_t *Menu_GetFocusedItem(menuDef_t *menu)
 {
     int i;
@@ -4214,7 +4174,6 @@ menuDef_t *Menu_GetFocused(displayContextDef_t *dc)
     return NULL;
 }
 
-// retail 0x53c030, q3 shape; no callers in 1.0
 void Menu_ScrollFeeder(displayContextDef_t *dc, menuDef_t *menu, int feeder, qboolean down)
 {
     if (menu) {
@@ -4375,11 +4334,6 @@ void Menu_Paint(displayContextDef_t *dc, menuDef_t *menu, qboolean forcePaint)
 
 
 
-
-// retail 0x53cdd0, unreferenced; Kisak UI_AddMenu (SUPPORTED)
-
-
-
 #if COD2_TRACE
 void diag_item_paint_enter(void *item)
 {
@@ -4408,12 +4362,8 @@ static void Script_ConditionalExecHandler(int execWhen, Bool (*shouldExec)(const
 }
 
 
-// retail 0x5348c0, unreferenced twin of Menus_MenuIsInStack; name unknown
+// original name unknown
 
-
-
-
-// retail 0x533bd0
 
 
 #if COD2_TRACE
@@ -4444,9 +4394,6 @@ static const char *UI_TraceScriptItemParentName(itemDef_t *item)
 }
 #endif
 
-
-
-// retail 0x536760
 
 int Menu_Count(displayContextDef_t *dc)
 {
@@ -4548,7 +4495,6 @@ void UI_AddMenuList(displayContextDef_t *dc, MenuList *menuList)
 {
     int i;
 
-    /* was raw x86 offsets: menus ptr @+4 read as 4-byte (truncated), Menus[] stride *4 */
     if (!menuList)
         return;
 

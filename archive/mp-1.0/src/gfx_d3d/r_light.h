@@ -1,4 +1,3 @@
-// Shared light definition view; offsets are pinned on the PC loader and shader use.
 #pragma once
 #include <stddef.h>
 

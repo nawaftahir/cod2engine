@@ -4,12 +4,6 @@
 #include "../server_mp/server.h"
 
 
-
-/*
-===============
-StuckInClient
-===============
-*/
 #define PLAYER_PUSH_TIME 300
 
 /*
@@ -258,7 +252,6 @@ void G_TouchTriggers( gentity_t *ent )
 			// MrE: always use capsule for player
 			if ( !SV_EntityContact( mins, maxs, hit ) )
 			{
-				//if ( !SV_EntityContact( mins, maxs, hit ) ) {
 				continue;
 			}
 		}
@@ -299,7 +292,6 @@ void SpectatorThink( gentity_t *ent, usercmd_t *ucmd )
 
 	if ( client->sess.forceSpectatorClient < 0 && G_ClientCanSpectateTeam(client, TEAM_NUM_TEAMS) && client->spectatorClient >= 0 )
 	{
-		// melee button to go freespec
 		if ( (client->buttons & BUTTON_MELEE) != (client->oldbuttons & BUTTON_MELEE) )
 		{
 			// code moved to StopFollowing
@@ -307,7 +299,6 @@ void SpectatorThink( gentity_t *ent, usercmd_t *ucmd )
 		}
 	}
 
-	// attack and ads button cycles through spectators
 	if ( ( client->buttons & BUTTON_ATTACK ) && !( client->oldbuttons & BUTTON_ATTACK ) )
 	{
 		Cmd_FollowCycle_f(ent, 1);
@@ -507,11 +498,6 @@ void ClientEvents( gentity_t *ent, int oldEventSequence )
 	}
 }
 
-/*
-===============
-G_SetLastServerTime
-===============
-*/
 void G_SetLastServerTime( int clientNum, int lastServerTime )
 {
 	gentity_t *ent;
@@ -526,11 +512,6 @@ void G_SetLastServerTime( int clientNum, int lastServerTime )
 		ent->client->lastServerTime = lastServerTime;
 }
 
-/*
-===============
-G_SetClientContents
-===============
-*/
 void G_SetClientContents( gentity_t *pEnt )
 {
 
@@ -577,7 +558,6 @@ void G_PlayerStateToEntityStateExtrapolate( playerState_t *ps, entityState_t *s,
 
 	s->angles2[YAW] = (float)ps->movementDir;
 	s->eFlags = ps->eFlags;
-// from MP
 	if ( ps->entityEventSequence - ps->eventSequence < 0 )
 	{
 		int seq;
@@ -708,11 +688,6 @@ void G_PlayerStateToEntityStateExtrapolate( playerState_t *ps, entityState_t *s,
 	}
 }
 
-/*
-==================
-G_AddPlayerMantleBlockage
-==================
-*/
 void G_AddPlayerMantleBlockage( vec3_t endPos, int duration, pmove_t *pm )
 {
 	gentity_s *ent;
@@ -742,17 +717,6 @@ void G_AddPlayerMantleBlockage( vec3_t endPos, int duration, pmove_t *pm )
 	ent->nextthink = level.time + duration + timeBuffer;
 }
 
-/*
-==============
-ClientThink
-
-This will be called once for each client frame, which will
-usually be a couple times for each server frame on fast clients.
-
-If "g_synchronousClients 1" is set, this will be called exactly
-once for each server frame, which makes for smooth demo recording.
-==============
-*/
 void ClientThink_real( gentity_t *ent, usercmd_t *ucmd )
 {
 	gclient_t *client;
@@ -805,7 +769,6 @@ void ClientThink_real( gentity_t *ent, usercmd_t *ucmd )
 		msec = 200;
 	}
 
-	// freezeControls func
 	if ( client->bFrozen )
 		client->ps.pm_flags |= PMF_FROZEN;
 	else
@@ -858,7 +821,6 @@ void ClientThink_real( gentity_t *ent, usercmd_t *ucmd )
 	//----(SA)	added
 	client->buttonsSinceLastFrame |= client->latched_buttons;
 
-	// save view state
 	vs.ps = &client->ps;
 	vs.damageTime = client->damageTime;
 	vs.time = level.time;
@@ -890,7 +852,6 @@ void ClientThink_real( gentity_t *ent, usercmd_t *ucmd )
 
 	BG_CalculateWeaponPosition_Sway(&client->ps, client->swayViewAngles, client->swayOffset, client->swayAngles, 1.0, msec);
 
-	// save weapon state
 	ws.ps = vs.ps;
 	ws.xyspeed = vs.xyspeed;
 	ws.frametime = msec * 0.001f;
@@ -1004,6 +965,18 @@ ClientThink
 A new command has arrived from the client
 ==================
 */
+
+/*
+==============
+ClientThink
+
+This will be called once for each client frame, which will
+usually be a couple times for each server frame on fast clients.
+
+If "g_synchronousClients 1" is set, this will be called exactly
+once for each server frame, which makes for smooth demo recording.
+==============
+*/
 void ClientThink( int clientNum )
 {
 	gentity_t *ent;
@@ -1052,22 +1025,11 @@ void G_RunClient( gentity_t *ent )
 		}
 		else if ( ent->client->ps.pm_type == PM_NORMAL_LINKED || ent->client->ps.pm_type == PM_DEAD_LINKED )
 		{
-			// linked types sit one above their unlinked counterparts
 			ent->client->ps.pm_type--;
 		}
 	}
 }
 
-/*
-==================
-G_RunClient
-==================
-*/
-/*
-===============
-ClientIntermission
-===============
-*/
 void ClientIntermission( gentity_t *ent )
 {
 	gclient_t *client;
@@ -1210,21 +1172,11 @@ LABEL_found:
 		client->ps.pm_flags &= ~PMF_SPECTATOR_FREE;
 }
 
-/*
-===============
-G_ClientCanSpectateTeam
-===============
-*/
 qboolean G_ClientCanSpectateTeam( gclient_t *client, int team )
 {
 	return (client->sess.noSpectate & (1 << team)) == qfalse;
 }
 
-/*
-===============
-GetFollowPlayerState
-===============
-*/
 qboolean GetFollowPlayerState( int clientNum, playerState_t *ps )
 {
 	gentity_t *ent;
@@ -1382,11 +1334,6 @@ qboolean StuckInClient( gentity_t *self )
 	return qfalse;
 }
 
-/*
-===============
-G_PlayerController
-===============
-*/
 void G_PlayerController( gentity_t *self, int *partBits )
 {
 	clientInfo_t *ci;
@@ -1400,11 +1347,6 @@ void G_PlayerController( gentity_t *self, int *partBits )
 	BG_Player_DoControllers(Com_GetServerDObj(self->s.number), &self->s, partBits, ci, level.frameTime);
 }
 
-/*
-==================
-G_UpdateClientInfo
-==================
-*/
 qboolean G_UpdateClientInfo( gentity_t *ent )
 {
 	clientInfo_t *ci;
@@ -1603,7 +1545,6 @@ void ClientEndFrame( gentity_t *ent )
 
 	if ( ent->health > 0 && StuckInClient( ent ) )
 	{
-		//G_DPrintf( "%s is stuck in a client.\n", ent->client->pers.netname );
 		ent->r.contents = CONTENTS_CORPSE;
 	}
 
@@ -1679,12 +1620,6 @@ void ClientEndFrame( gentity_t *ent )
 	ent->client->buttonsSinceLastFrame = 0;
 }
 
-
-/*
-===============
-G_PlayerEvent
-===============
-*/
 void G_PlayerEvent( int clientNum, int event )
 {
 	vec3_t kickAVel;

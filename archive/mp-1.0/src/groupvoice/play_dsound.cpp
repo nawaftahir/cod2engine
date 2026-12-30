@@ -254,7 +254,6 @@ dsound_sample_t *DSound_NewSample( void )
 	return sample;
 }
 
-// Name not recovered; starts looping playback with no stop position.
 int DSound_PlaySample( dsound_sample_t *sample )
 {
 	HRESULT hr;
@@ -289,7 +288,6 @@ bool DSound_StopSample( dsound_sample_t *sample )
 	return true;
 }
 
-// Name not recovered; stops at the current write offset after a trailing block of silence.
 bool DSound_FinishSample( dsound_sample_t *sample )
 {
 	char silence[0x800];
@@ -300,7 +298,7 @@ bool DSound_FinishSample( dsound_sample_t *sample )
 	return true;
 }
 
-// retail 0x4b6f60, returns -1 and unreferenced; name unknown
+// original name unknown
 int DSound_Stub_4b6f60( void )
 {
 	return -1;
@@ -337,7 +335,6 @@ void DSound_Frame( void )
 {
 }
 
-// Name not recovered; frequency change for a live sample.
 bool DSound_SetSampleFrequency( dsound_sample_t *sample, int frequency )
 {
 	sample->frequency = frequency;

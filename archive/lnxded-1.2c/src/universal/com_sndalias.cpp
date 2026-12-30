@@ -318,7 +318,6 @@ snd_alias_t *Com_PickSoundAlias( const char *aliasName )
 	return Com_PickSoundAliasFromList(aliasList);
 }
 
-// the dedicated server has no custom falloff curves
 SndCurve *Com_RegisterSoundAliasVolumeFalloffCurve( const char *filename, const char *sourceFile )
 {
 	int curveIndex;

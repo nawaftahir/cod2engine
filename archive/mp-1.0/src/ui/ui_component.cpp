@@ -11,7 +11,6 @@ extern sharedUiInfo_t sharedUiInfo;
 extern qkey_t *keys;
 
 ALIGNED(16) UI_Component_data_t __ZN12UI_Component1gE;
-// unreferenced storage, size from the retail layout after UI_Component::g
 char uiComponentUnreferenced[0x18];
 #define UI_Component_g __ZN12UI_Component1gE
 extern ALIGNED(128) refexport_t re;
@@ -19,7 +18,6 @@ extern void *imp_com_developer;
 
 void Con_ToggleConsole_f(void);
 
-// Key numbers (KisakCOD keycodes).
 #define UIC_K_UPARROW       154
 #define UIC_K_DOWNARROW     155
 #define UIC_K_LEFTARROW     156
@@ -117,7 +115,6 @@ struct UI_VerticalDivider : UI_Component
 void UI_Component_Init(void);
 int UI_Component_IsCursorHidden(void);
 
-// universal/com_math.h inlines
 inline void Vector2Copy(const vec2_t a, vec2_t b)
 {
     b[0] = a[0];
@@ -130,7 +127,7 @@ inline void Vector2Add(const vec2_t a, const vec2_t b, vec2_t c)
     c[1] = a[1] + b[1];
 }
 
-// retail 0x45f980, unreferenced; name unknown
+// original name unknown
 void UI_Component_InitIfStarted_45f980(void)
 {
     if (cls.uiStarted)
@@ -210,7 +207,7 @@ void UI_Component::MouseEvent(int x, int y)
     }
 }
 
-// Original name unknown.
+// original name unknown
 int UI_Component_IsCursorHidden(void)
 {
     return UI_Component_g.hideCursor;

@@ -3,7 +3,6 @@
 
 int XModelTraceLine(const XModel *model, trace_t *results, DObjAnimMat *pose, const float *localStart, const float *localEnd, int contentmask);
 
-// Backing storage for the placeholder model used when a load fails.
 struct XModelDefaults
 {
 	unsigned short boneNames[1];
@@ -17,13 +16,11 @@ struct XModelDefaults
 static XModelDefaults xmodelDefaults;
 static int xmodelUnusedValue = 0;
 
-// grouping pins retail fadd order (XModelTraceLine 0x48d430)
 qboolean XModelBad(XModel *model)
 {
 	return model->bad;
 }
 
-// unreferenced; the stored value is never read
 void XModelSetUnusedValue(int value)
 {
 	xmodelUnusedValue = value;
@@ -439,7 +436,6 @@ bool Com_ValidXModelName(const char *name)
 	return !strncasecmp(name, "xmodel", 6) && (name[6] == '/' || name[6] == PATH_SEP);
 }
 
-// Renderer export slots 86 and 87 (unnamed); only the two wrappers below use them
 struct refexport_t
 {
 	void *unused0[86];
@@ -448,21 +444,19 @@ struct refexport_t
 };
 extern ALIGNED(128) refexport_t re;
 
-// retail 0xe23438, read only by the wrapper below; name unknown
+// original name unknown
 int xmodel_unk_e23438;
 
-// retail 0x48d8a0, unreferenced; name unknown
+// original name unknown
 void XModel_RendererSlot86()
 {
 	re.unknown86();
 }
 
-// retail 0x48d8b0, unreferenced; name unknown
+// original name unknown
 void XModel_RendererSlot87(const void *arg)
 {
 	re.unknown87(arg, xmodel_unk_e23438);
 }
 
-
-// unreferenced in retail, keeps the .bss layout
 int xmodelPad1;

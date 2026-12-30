@@ -30,7 +30,7 @@ struct FxChannelInstance
 	FxCurveIterator curveIterator;
 	float scale;
 };
-// Only the member called here.
+
 struct trace_t;
 #include "FxHelper.h"
 extern FxHelper *theFxHelper;
@@ -39,8 +39,6 @@ Material *FX_RegisterMaterial( const char *name );
 XModel *FX_ModelRegister( const char *name );
 const char *XModelGetName( const XModel *model );
 int Com_sprintf( char *dest, size_t size, const char *fmt, ... );
-// Run-length coded stream: a control byte gives a literal count and a
-// following run of zero bytes.
 class FxArchive
 {
 public:
@@ -368,7 +366,6 @@ void FxArchive::WriteData( const void *p, int count )
 				else if ( ( memFile->buffer[controlPos] & 0x3F ) > 5 && !in[i]
 					&& !memFile->buffer[memFile->bytesUsed - 2] && !memFile->buffer[memFile->bytesUsed - 1] )
 				{
-					// Split a long literal run so its last two zero bytes become a zero run.
 					memFile->buffer[controlPos] -= 3;
 					memFile->buffer[memFile->bytesUsed - 2] = memFile->buffer[memFile->bytesUsed - 3];
 					memFile->buffer[memFile->bytesUsed - 3] = 0x02;

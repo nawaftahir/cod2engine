@@ -1,6 +1,5 @@
 #include <string.h>
 
-// The statistics overlay; its warnings are drawn by the client only, so the server keeps the storage.
 struct Material;
 
 struct statmonitor_s

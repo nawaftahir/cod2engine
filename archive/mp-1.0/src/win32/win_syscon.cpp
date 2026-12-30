@@ -1,4 +1,3 @@
-
 #if defined(_WIN32) || defined(COD2_VC71_COMPAT_H)
 
 #    include <stdio.h>
@@ -305,7 +304,6 @@ char *Sys_ConsoleInput(void)
     return s_wcd.returnedText;
 }
 
-// Q_IsColorString plus the CoD2 digit check.
 #define I_IsColorString(p) ((p) && *(p) == '^' && *((p) + 1) && *((p) + 1) != '^' && *((p) + 1) >= '0' && *((p) + 1) <= '9')
 
 void Conbuf_AppendText(const char *pMsg)

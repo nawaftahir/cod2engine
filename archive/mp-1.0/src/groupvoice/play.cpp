@@ -30,7 +30,6 @@ int Sound_DestroySample(dsound_sample_t *sample)
     return Record_DestroySample(sample);
 }
 
-// Names of the next five wrappers not recovered (not in the Mac build).
 int Sound_PlaySample(dsound_sample_t *sample)
 {
     return DSound_PlaySample(sample);
@@ -46,7 +45,7 @@ bool Sound_FinishSample(dsound_sample_t *sample)
     return DSound_FinishSample(sample);
 }
 
-// retail 0x4b68c0, returns -1 and unreferenced; name unknown
+// original name unknown
 int Sound_Stub_4b68c0(void)
 {
     return -1;

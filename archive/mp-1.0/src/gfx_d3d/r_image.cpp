@@ -1,4 +1,3 @@
-// Image registry and Direct3D texture creation.
 #include "r_local.h"
 #include "r_image_registry.h"
 #include <string.h>
@@ -10,8 +9,6 @@
 int R_HashAssetName(const char *name);
 void Image_BuildWaterMap(GfxImage *image);
 
-// Field names KisakCOD; Retail on PC 1.0: imageHashTable 0x101cea68, picmip 0x101d0a68, picmipBump 0x101d0a6c,
-// picmipSpec 0x101d0a70, totalMemory 0x101d0a74 (Image_PicmipForSemantic, Image_TrackTexture). Later fields not reconstructed.
 struct ImageGlobals
 {
     GfxImage *imageHashTable[2048];
@@ -19,13 +16,12 @@ struct ImageGlobals
     int picmipBump;
     int picmipSpec;
     int totalMemory[2];
-    int unknown[4]; // Retail size: g_disableRendering follows at 0x101d0a8c
+    int unknown[4];
 };
 
 ImageGlobals imageGlobals;
 
-// Retail: PC 0x101ce890 holds 13 programmable images, each 36 bytes.
-// Unreferenced 16 bytes before g_imageProgs in retail; name unknown.
+// original name unknown
 int r_imageUnknown[4];
 GfxImage g_imageProgs[13];
 const char *g_imageProgNames[13] = {
@@ -42,7 +38,6 @@ void R_FreeImageAllocations();
 int R_GetMinSpecImageMemory();
 void R_GetImageMemory(Image_MemUsage *usage);
 
-// PINNED101a59fc/101a5a24: track labels and platform labels, respectively.
 static const char *imageTypeName[10] = {
     "misc  ", "debug ", "$tex+?", "ui    ", "lmap  ",
     "light ", "f/x   ", "hud   ", "model ", "world "
@@ -57,7 +52,6 @@ extern const dvar_t *r_picmip_bump;
 extern const dvar_t *r_picmip_spec;
 unsigned int R_AvailableTextureMemory();
 
-// Retail: retail 0x1000d680 uses unsigned memory thresholds.
 void R_SetPicmip();
 
 int Image_GetCardMemoryAmount(int imageFlags, D3DFORMAT format, int width, int height, int depth);
@@ -87,7 +81,6 @@ GfxImage *Image_LoadBuiltin(const char *name, byte semantic, int imageTrack);
 qboolean R_WatersEquivalent(const water_t *w0, const water_t *w1);
 void R_CreateWaterSetup(const water_t *source, int waterMapSetupIndex, water_t *destination);
 
-// Retail 1000d320/202: rebuild the existing lookup without changing its tracking.
 void RB_UnbindImage(const GfxImage *image);
 void Image_BuildSpecularityMap(float shift, unsigned char *pic);
 void Image_UploadData(GfxImage *image, D3DFORMAT format, D3DCUBEMAP_FACES cubeFace,
@@ -137,19 +130,16 @@ void R_InitImages();
 water_t *R_LoadWaterSetup(const water_t *water);
 void Image_RebuildCosinePowerMap(float shift);
 
-// Name unconfirmed; Retail 1000c7a0/17. Uncalled retail copy of one mip dimension.
 int Image_MipDimension(int size, int mipLevel)
 {
     return I_max(1, size >> mipLevel);
 }
 
-// PINNED1000c7c0: preserve the signed track test, including negative inputs.
 static Bool Image_IsCodeTrack(int track)
 {
     return track >= 0 && (track <= 1 || track == 4);
 }
 
-// PINNED1000c7e0: the callback keeps its ordinary two-stack-argument ABI.
 static void R_AddImageToList(GfxImage *image, void *data)
 {
     ImageList *list = (ImageList *)data;
@@ -157,14 +147,12 @@ static void R_AddImageToList(GfxImage *image, void *data)
     ++list->count;
 }
 
-// PINNED1000c800; names and list shape agree with the Mac reference.
 void R_GetImageList(ImageList *list)
 {
     list->count = 0;
     Image_Iterate(R_AddImageToList, list);
 }
 
-// PINNED1000c820: minspec is the second platform's tracked memory counter.
 void R_GetImageMemory(Image_MemUsage *usage)
 {
     ImageList list;
@@ -191,13 +179,11 @@ int R_GetMinSpecImageMemory()
     return imageGlobals.totalMemory[1];
 }
 
-// Name unconfirmed; Retail 1000c8e0/48. Uncalled retail copy of the image-name hash bucket.
 int Image_HashBucket(const char *name)
 {
     return R_HashAssetName(name) & 0x7ff;
 }
 
-// Retail: retail 0x1000c910; the same release path is inlined in lost-image cleanup.
 void Image_Release(GfxImage *image)
 {
     int track = image->track;
@@ -221,7 +207,6 @@ void Image_Release(GfxImage *image)
     image->mapType = 0;
 }
 
-// 1000c970: no direct callers in retail (inlined); name and shape from KisakCOD r_image_load_common.
 void Image_GetMipmapResolution(int baseWidth, int baseHeight, int mipmap,
     unsigned short *mipWidth, unsigned short *mipHeight)
 {
@@ -251,7 +236,6 @@ int Image_GetPlatformScreenHeight(int platform)
     }
 }
 
-// Retail: PC 0x1000c9d0 accumulates, with dimensions truncated to 16 bits.
 void Image_TrackFullscreenTexture(GfxImage *image, int picmip, D3DFORMAT format)
 {
     int screenWidth;
@@ -328,7 +312,6 @@ static int Image_GetAvailableHashLocation(const char *name)
     return hashIndex;
 }
 
-// 1000cba0: no direct callers in retail (inlined into Image_Alloc); name and shape from KisakCOD.
 void Image_Construct(const char *name, int nameLen, int category, int semantic, int imageTrack, GfxImage *image)
 {
     memcpy((void *)image->name, name, nameLen);
@@ -367,21 +350,17 @@ GfxImage *Image_Alloc(const char *name, int category, byte semantic, int imageTr
     return image;
 }
 
-// Retail 1000cc80: native bool preserves the full-register true/false constants.
 inline bool Image_IsCodeImage(const GfxImage *image)
 {
     uintptr_t address = (uintptr_t)image;
     return address >= (uintptr_t)g_imageProgs && address < (uintptr_t)(g_imageProgs + 13);
 }
 
-// 1000cca0: Likely, KisakCOD r_image.cpp Image_Free(image) just calls Image_Release.
 void Image_Free(GfxImage *image)
 {
     Image_Release(image);
 }
 
-/* Name unconfirmed; Retail 1000ccb0/53, uncalled. Retail sizes the block from
-   a field read through a null image and copies "$temp" into the unset name. */
 GfxImage *Image_AllocTemp()
 {
     GfxImage *image = 0;
@@ -393,14 +372,12 @@ GfxImage *Image_AllocTemp()
     return image;
 }
 
-// Name unconfirmed; Retail 1000ccf0/20. Uncalled retail release of a Z_Malloc image.
 void Image_FreeZ(GfxImage *image)
 {
     Image_Release(image);
     ri.Z_FreeInternal(image);
 }
 
-// Retail 1000cd10: preserve programmable images and rebuild their hash entries.
 void R_ShutdownImages()
 {
     if (!dx.deviceLost)
@@ -435,8 +412,6 @@ void R_ShutdownImages()
     }
 }
 
-// PINNED1000c8d0; this accessor is also present as a public retail body.
-// Retail 1000ce60/1000ce70: these PC API callbacks contain only RET.
 void R_ResetImageAllocations()
 {
 }
@@ -495,7 +470,6 @@ void Image_CreateCubeTexture(GfxImage *image, int edgeLen, int mipmapCount, D3DF
     }
 }
 
-// Retail 1000d010/53 and1000d050/56: account the stored 16-bit dimensions.
 void Image_SetupRenderTarget(GfxImage *image, int width, int height, D3DFORMAT format)
 {
     Image_Create2DTexture(image, width, height, 1, D3DUSAGE_RENDERTARGET, format, D3DPOOL_DEFAULT);
@@ -540,15 +514,12 @@ void Image_PicmipForSemantic(unsigned char semantic, Picmip *picmip)
     picmip->platform[0] = (unsigned char)picmipUsed;
 }
 
-/* CoD4 name (role of KisakCOD R_RebuildLostImage); Retail 1000d0f0/74.
-   Category 5 is the dynamic water texture; Image_BuildWaterMap is inlined here. */
 void R_RebuildLostImage(GfxImage *image)
 {
     if (image->category == 5)
         Image_BuildWaterMap(image);
 }
 
-// Retail 1000d140: byte-sized predicate, then a normalized mask selects the pointer.
 GfxImage *Image_FindExisting(const char *name)
 {
     unsigned int index = R_HashAssetName(name) & 0x7ff;
@@ -561,7 +532,6 @@ GfxImage *Image_FindExisting(const char *name)
     return Image_IsCodeImage(image) ? 0 : image;
 }
 
-// Retail 1000d200/94; also inlined in Material_FinishLoadingInstance at1001c4e0.
 GfxImage *Image_Register(const char *name, byte semantic, int imageTrack)
 {
     GfxImage *image = Image_FindExisting(name);
@@ -596,7 +566,6 @@ void R_ReleaseLostImages()
     }
 }
 
-// Retail 1000d2e0: retained program images and already-created textures are skipped.
 void R_ReloadLostImages()
 {
     for (unsigned int index = 0; index < 2048; ++index)
@@ -623,7 +592,6 @@ void Image_RebuildCosinePowerMap(float shift)
     Image_UploadData(rgp.specularityImage, D3DFMT_L8, D3DCUBEMAP_FACE_POSITIVE_X, 0, pixels);
 }
 
-// Likely name: Mac r_image.c; Retail 1000d3f0/82, called from the material picmip reload.
 void Image_UpdatePicmip(GfxImage *image)
 {
     Picmip picmip;
@@ -637,8 +605,6 @@ void Image_UpdatePicmip(GfxImage *image)
         R_Error(ERR_DROP, "failed to load image '%s'", image->name);
 }
 
-
-// Retail 1000d450/42: release first, then reload or raise ERR_DROP.
 void Image_Reload(GfxImage *image)
 {
     Image_Release(image);
@@ -646,8 +612,6 @@ void Image_Reload(GfxImage *image)
         R_Error(ERR_DROP, "failed to load image '%s'", image->name);
 }
 
-
-// PINNED1000d480: programmable images are excluded by their whole address range.
 void Image_Iterate(void (*callback)(GfxImage *, void *), void *data)
 {
     for (unsigned int index = 0; index < 2048; ++index)
@@ -666,7 +630,6 @@ IDirect3DSurface9 *Image_GetSurface(GfxImage *image)
     return surface;
 }
 
-// Retail 1000d510/80: uncalled retail copy, inlined in R_InitImages.
 void R_InitRawImage()
 {
     rgp.rawImage = Image_AllocProg(12, 4);
@@ -675,7 +638,6 @@ void R_InitRawImage()
     rgp.rawTexdef.u.image = rgp.rawImage;
 }
 
-// Retail 1000d560/276: DX7 creates water color instead of the DX9 lookup family.
 void R_RegisterBuiltinImages()
 {
     rgp.whiteImage = Image_Register("$white", 1, 0);
@@ -818,7 +780,6 @@ void R_SetPicmip()
     ri.Printf(0, "Using picmip %i on most textures, %i on normal maps, and %i on specular maps\n", imageGlobals.picmip, imageGlobals.picmipBump, imageGlobals.picmipSpec);
 }
 
-// Retail 1000d880/124: preserve raw texture-definition name and padding fields.
 void R_InitImages()
 {
     R_SetPicmip();
@@ -828,7 +789,6 @@ void R_InitImages()
     R_InitRawImage();
 }
 
-// PINNED1000d900: ascending track, then ascending current-platform memory.
 static int imagecompare(GfxImage *first, GfxImage *second)
 {
     if (first->track > second->track)
@@ -838,7 +798,6 @@ static int imagecompare(GfxImage *first, GfxImage *second)
     return first->cardMemory.platform[0] < second->cardMemory.platform[0];
 }
 
-// PINNED1000d940: PC has13 programmable images and the real SDK texture descs.
 void R_ImageList_f()
 {
     ImageList list;
@@ -847,7 +806,6 @@ void R_ImageList_f()
     Bool listAllImages = 0;
     int index;
     int platform;
-    // stand-in: dead call only sets where this function falls in the compile order.
     if (0) R_GetImageMemory(0);
     if (ri.Cmd_Argc() == 2 && !I_stricmp(ri.Cmd_Argv(1), "all"))
         listAllImages = 1;
@@ -958,7 +916,6 @@ water_t *R_LoadWaterSetup(const water_t *water)
 	return &rg.sceneWaterMapSetups[waterMapSetupIndex];
 }
 
-// 1000ddf0/1000de00: Likely, Mac r_image_load_obj.c externs; uncalled copies kept in this object.
 void *Hunk_AllocateTempMemoryInternal(int size)
 {
     return ri.Hunk_AllocateTempMemoryInternal(size);
@@ -969,7 +926,6 @@ void Hunk_FreeTempMemory(void *buf)
     ri.Hunk_FreeTempMemory(buf);
 }
 
-// Retail 1000de10: source and destination may be the same mip buffer.
 __declspec(noinline) void R_DownsampleMipMapBilinear(const byte *src, int srcBufferSize,
     int srcWidth, int srcHeight, int texelPitch, byte *dst, int dstBufferSize)
 {

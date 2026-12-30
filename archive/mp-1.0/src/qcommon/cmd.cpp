@@ -13,7 +13,6 @@ typedef struct
 static int			cmd_wait;
 cmd_t		cmd_texts[1];
 cmd_t		*cmd_text = cmd_texts;
-// each command buffer sits on a 128-byte boundary
 static ALIGNED(128) byte		cmd_text_buf[MAX_CMD_BUFFER];
 
 typedef struct cmd_function_s
@@ -25,7 +24,7 @@ typedef struct cmd_function_s
 	xcommand_t function;
 } cmd_function_t;
 
-// unreferenced 4 bytes at retail 0xa6ee84; original name unknown
+// original name unknown
 int cmdUnknown18;
 static int cmd_argc;
 static ALIGNED(128) char *cmd_argv[MAX_STRING_TOKENS];        // points into cmd_tokenized
@@ -65,13 +64,6 @@ void Cmd_ExecuteString( const char *text );
 void Cmd_List_f( void );
 void Cmd_Init( void );
 
-// the server command context: same token table, separate entry points
-
-/*
-============
-Cmd_Argc
-============
-*/
 /*
 ============
 Cmd_Wait_f
@@ -82,6 +74,12 @@ bind g "cmd use rocket ; +attack ; wait ; -attack ; cmd use blaster"
 */
 void Cmd_Wait_f( void )
 {
+
+/*
+============
+Cmd_Argc
+============
+*/
 	if ( Cmd_Argc() == 2 )
 	{
 		cmd_wait = atoi( Cmd_Argv( 1 ) );
@@ -194,11 +192,6 @@ void Cbuf_ExecuteText( int exec_when, const char *text )
 	}
 }
 
-/*
-============
-Cbuf_ExecuteInternal
-============
-*/
 void Cbuf_ExecuteInternal( void )
 {
 	int i;
@@ -269,11 +262,6 @@ void Cbuf_Execute( void )
 	Cbuf_ExecuteInternal();
 }
 
-/*
-===============
-Cmd_Exec_f
-===============
-*/
 bool Cmd_ExecFromDisk( const char *filename )
 {
 	char *text;
@@ -290,6 +278,11 @@ bool Cmd_ExecFromDisk( const char *filename )
 	return true;
 }
 
+/*
+===============
+Cmd_Exec_f
+===============
+*/
 void Cmd_Exec_f( void )
 {
 	char filename[MAX_QPATH];
@@ -415,14 +408,14 @@ void SV_Cmd_ArgvBuffer( int arg, char *buffer, int bufferLength )
 	Q_strncpyz( buffer, SV_Cmd_Argv( arg ), bufferLength );
 }
 
+static ALIGNED(128) char cmd_args[MAX_STRING_CHARS];
+
 /*
 ============
 Cmd_Args
 Returns a single string containing argv(1) to argv(argc()-1)
 ============
 */
-static ALIGNED(128) char cmd_args[MAX_STRING_CHARS];
-
 char *Cmd_Args( int start )
 {
 	int i;
@@ -440,25 +433,11 @@ char *Cmd_Args( int start )
 	return cmd_args;
 }
 
-/*
-============
-Cmd_ArgsBuffer
-============
-*/
 void Cmd_ArgsBuffer( char *buffer, int bufferLength )
 {
 	I_strncpyz( buffer, Cmd_Args( 1 ), bufferLength );
 }
 
-/*
-============
-Cmd_TokenizeString
-Parses the given string into command line tokens.
-The text is copied to a seperate buffer and 0 characters
-are inserted in the apropriate place, The argv array
-will point into this temporary buffer.
-============
-*/
 int Cmd_TokenizeStringInternal( const char *text_in, int max_tokens, char **argv, char *textOut )
 {
 	const char *str;
@@ -610,6 +589,15 @@ void SV_Cmd_TokenizeStringWithLimit( const char *text_in, int max_tokens )
 	cmd_argc = Cmd_TokenizeStringInternal(text_in, max_tokens, cmd_argv, cmd_tokenized);
 }
 
+/*
+============
+Cmd_TokenizeString
+Parses the given string into command line tokens.
+The text is copied to a seperate buffer and 0 characters
+are inserted in the apropriate place, The argv array
+will point into this temporary buffer.
+============
+*/
 void Cmd_TokenizeString( const char *text_in )
 {
 	Cmd_TokenizeString2(text_in, 0);
@@ -620,11 +608,6 @@ void SV_Cmd_TokenizeString( const char *text_in )
 	SV_Cmd_TokenizeStringWithLimit(text_in, 0);
 }
 
-/*
-==============
-Cmd_FindCommand
-==============
-*/
 cmd_function_t* Cmd_FindCommand( const char *cmdName )
 {
 	cmd_function_t *cmd;
@@ -692,11 +675,6 @@ void Cmd_RemoveCommand(const char *cmd_name)
 	}
 }
 
-/*
-==============
-Cmd_SetAutoComplete
-==============
-*/
 void Cmd_SetAutoComplete( const char *cmdName, const char *dir, const char *ext )
 {
 	cmd_function_t* cmd;
@@ -706,11 +684,6 @@ void Cmd_SetAutoComplete( const char *cmdName, const char *dir, const char *ext 
 	cmd->autoCompleteExt = ext;
 }
 
-/*
-==============
-Cmd_Shutdown
-==============
-*/
 void Cmd_Shutdown()
 {
 	cmd_function_t *func;
@@ -724,11 +697,6 @@ void Cmd_Shutdown()
 	}
 }
 
-/*
-============
-Cmd_ForEach
-============
-*/
 void Cmd_ForEach( void(*callback)(const char *s) )
 {
 	cmd_function_t	*cmd;
@@ -739,11 +707,6 @@ void Cmd_ForEach( void(*callback)(const char *s) )
 	}
 }
 
-/*
-============
-Cmd_GetAutoCompleteFileList
-============
-*/
 const char **Cmd_GetAutoCompleteFileList( const char *cmdName, int *fileCount, int allocTrackType )
 {
 	cmd_function_t *cmd;
@@ -802,7 +765,6 @@ void Cmd_ExecuteString( const char *text )
 		}
 	}
 
-	// check dvars
 	if ( Dvar_Command() )
 	{
 		return;
@@ -874,7 +836,7 @@ void Cmd_Init( void )
 	Cmd_AddCommand("wait", Cmd_Wait_f);
 }
 
-// retail 0x41fec0, unreferenced empty function; name unknown
+// original name unknown
 void Cmd_Stub_41fec0(void)
 {
 }

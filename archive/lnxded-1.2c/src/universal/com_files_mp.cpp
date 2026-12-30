@@ -4,7 +4,6 @@
 #include "dvar.h"
 #include "../stringed/stringed_public.h"
 
-// result buffers in storage order; the unreferenced blocks keep that layout
 static char fs_unreferenced0[0x180];
 static char fs_loadedIwdChecksums[BIG_INFO_STRING];
 static char fs_loadedIwdNames[BIG_INFO_STRING];
@@ -214,17 +213,6 @@ int FS_Read2( void *buffer, int len, fileHandle_t f )
 	return FS_Read(buffer, len, f);
 }
 
-/*
-=======================
-Sys_ConcatenateFileLists
-
-mkv: Naive implementation. Concatenates three lists into a
-	 new list, and frees the old lists from the heap.
-bk001129 - from cvs1.17 (mkv)
-
-FIXME TTimo those two should move to common.c next to Sys_ListFiles
-=======================
- */
 static unsigned int Sys_CountFileList( char **list )
 {
 	int i = 0;
@@ -240,6 +228,17 @@ static unsigned int Sys_CountFileList( char **list )
 	return i;
 }
 
+/*
+=======================
+Sys_ConcatenateFileLists
+
+mkv: Naive implementation. Concatenates three lists into a
+	 new list, and frees the old lists from the heap.
+bk001129 - from cvs1.17 (mkv)
+
+FIXME TTimo those two should move to common.c next to Sys_ListFiles
+=======================
+ */
 static char** Sys_ConcatenateFileLists( char **list0, char **list1, char **list2 )
 {
 	int totalLength = 0;
@@ -556,7 +555,6 @@ qboolean FS_iwIwd(char *iwd, const char *base)
 	return qfalse;
 }
 
-// Name as zk_libcod guesses it. Server-only iwds carry "_svr_" in their name.
 qboolean FS_svrIwd( const char *iwd )
 {
 	char name[64];
@@ -609,18 +607,15 @@ qboolean FS_CompareIwds( char *neededIwds, int len, qboolean dlstring )
 		{
 			if ( dlstring )
 			{
-				// Remote name
 				I_strncat( neededIwds, len, "@" );
 				I_strncat( neededIwds, len, fs_serverReferencedIwdNames[i] );
 				I_strncat( neededIwds, len, ".iwd" );
 
-				// Local name
 				I_strncat( neededIwds, len, "@" );
 
 				// Do we have one with the same name?
 				if ( FS_SV_FileExists( va( "%s.iwd", fs_serverReferencedIwdNames[i] ) ) )
 				{
-					// Make sure the server cannot make us write to non-iwd files
 					Com_sprintf( st, sizeof( st ), "%s.%08x.iwd", fs_serverReferencedIwdNames[i], fs_serverReferencedIwds[i] );
 					I_strncat( neededIwds, len, st );
 				}
@@ -691,7 +686,6 @@ void FS_SetRestrictions( void )
 	{
 		// look for the full game id
 
-		// NO RESTRICTIONS IN RELEASE GAME
 		return;
 	}
 #endif
@@ -726,7 +720,6 @@ const char *FS_LoadedIwdChecksums()
 
 	for ( search = fs_searchpaths; search; search = search->next )
 	{
-		// is the element a iwd file?
 		if ( !search->iwd )
 			continue;
 
@@ -747,7 +740,6 @@ const char *FS_LoadedIwdNames()
 
 	for ( search = fs_searchpaths; search; search = search->next )
 	{
-		// is the element a iwd file?
 		if ( !search->iwd )
 			continue;
 
@@ -771,7 +763,6 @@ const char *FS_LoadedIwdPureChecksums()
 
 	for ( search = fs_searchpaths; search; search = search->next )
 	{
-		// is the element a iwd file?
 		if ( !search->iwd )
 			continue;
 
@@ -792,7 +783,6 @@ const char *FS_ReferencedIwdChecksums()
 
 	for ( search = fs_searchpaths ; search ; search = search->next )
 	{
-		// is the element a iwd file?
 		if ( !search->iwd )
 			continue;
 
@@ -814,7 +804,6 @@ const char *FS_ReferencedIwdNames()
 	// and referenced one's from base
 	for ( search = fs_searchpaths ; search ; search = search->next )
 	{
-		// is the element a iwd file?
 		if ( !search->iwd )
 			continue;
 
@@ -842,7 +831,6 @@ const char *FS_ReferencedIwdPureChecksums()
 	checksum = fs_checksumFeed;
 	numIwds = 0;
 
-	// add a delimiter between must haves and general refs
 	fs_referencedIwdPureChecksums[strlen( fs_referencedIwdPureChecksums ) + 1] = '\0';
 	fs_referencedIwdPureChecksums[strlen( fs_referencedIwdPureChecksums ) + 2] = '\0';
 	fs_referencedIwdPureChecksums[strlen( fs_referencedIwdPureChecksums )] = '@';
@@ -850,7 +838,6 @@ const char *FS_ReferencedIwdPureChecksums()
 
 	for ( search = fs_searchpaths; search; search = search->next )
 	{
-		// is the element a iwd file?
 		if ( !search->iwd )
 			continue;
 
@@ -1035,5 +1022,5 @@ char *FS_GetMapBaseName(const char *mapname)
 	return fs_mapBaseName;
 }
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static int unusedStorage;

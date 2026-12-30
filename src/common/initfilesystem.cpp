@@ -1,0 +1,23 @@
+// original file name unknown
+#include "../src/universal/q_shared.h"
+#include "../src/universal/dvar.h"
+#include "../src/universal/com_files.h"
+
+extern "C" void InitFilesystem(const char *installDir, const char *game, const char *baseGame)
+{
+	Swap_Init();
+	Dvar_Init();
+	if (installDir)
+		Dvar_SetStringByName("fs_basepath", installDir);
+	if (baseGame)
+		Dvar_SetStringByName("fs_basegame", baseGame);
+	if (game)
+		Dvar_SetStringByName("fs_game", game);
+	FS_InitFilesystem();
+}
+
+void ShutdownFilesystem(void) // original name unknown
+{
+	FS_Shutdown(1);
+	Dvar_Shutdown();
+}

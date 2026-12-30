@@ -40,7 +40,6 @@ struct audioSample_t
 extern int g_sound_recordFrequency;
 extern int g_sound_channels;
 
-// play_dsound
 int DSound_UpdateSample( dsound_sample_t *sample, char *data, unsigned int data_len );
 void DSound_SampleFrame( dsound_sample_t *sample );
 dsound_sample_t *DSound_NewSample( void );
@@ -52,7 +51,6 @@ int DSound_PlaySample( dsound_sample_t *sample );
 bool DSound_FinishSample( dsound_sample_t *sample );
 bool DSound_SetSampleFrequency( dsound_sample_t *sample, int frequency );
 
-// record_dsound
 void DSOUNDRecord_UpdateSample( dsound_sample_t *pRecSample );
 void DSOUNDRecord_Frame( void );
 dsound_sample_t *DSOUNDRecord_NewSample( void );

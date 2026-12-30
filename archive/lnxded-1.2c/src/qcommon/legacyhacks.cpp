@@ -1,6 +1,6 @@
 #include "../qcommon/qcommon.h"
 
-// The two functions and the table are not in the Mac build; their names and meaning are unknown.
+// original names unknown
 
 void UnusedStubA(void)
 {

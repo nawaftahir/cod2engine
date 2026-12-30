@@ -71,7 +71,6 @@ qboolean CG_DrawShellShockSavedScreenBlend(const shellshock_parms_t *parms, int 
 void CG_SetShellShockParmsFromDvars(shellshock_parms_t *parms);
 void CG_UpdateShellShock(const shellshock_parms_t *parms, int start, int duration);
 
-/* migrated from the ILP32 data blob to typed C (x64 port Stage 2). */
 static const char *cg_shock_dvar_names[29] = {
     "cg_shock_screenBlendTime",
     "cg_shock_screenBlendFadeTime",
@@ -271,7 +270,7 @@ inline void FastSinCos(const float value, float *pSin, float *pCos)
     }
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static float CubicInterpolate(float t, float x0, float x1, float x2, float x3)
 {
     float a;
@@ -284,7 +283,7 @@ static float CubicInterpolate(float t, float x0, float x1, float x2, float x3)
     return ((t * a + b) * t + c) * t + x1;
 }
 
-// Original name unknown.
+// original name unknown
 static void CG_RandomPerturbation(const float *prev, float *out, float minDist)
 {
     float angle;
@@ -307,7 +306,7 @@ static void CG_RandomPerturbation(const float *prev, float *out, float minDist)
     } while (delta[1] * delta[1] + delta[0] * delta[0] < minDistSq);
 }
 
-// Original name unknown.
+// original name unknown
 void CG_PrintPerturbations(void)
 {
     vec2_t table[128];
@@ -555,7 +554,7 @@ void CG_SetShellShockParmsFromDvars(shellshock_parms_t *parms)
     *(int *)&parms->mouse.sensitivity = dvar_get_int(cg_shock_mouse_sensitivityscale);
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void EndShellShockSound(void)
 {
     SND_DeactivateChannelVolumes(3, 0);
@@ -571,21 +570,21 @@ static void EndShellShockSound(void)
     }
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void EndShellShockLookControl(void)
 {
     cg->shellshock.sensitivity = 1.0f;
     CL_CapTurnRate(0.0f, 0.0f);
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void EndShellShockCamera(void)
 {
     cg->shellshock.viewDelta[0] = 0.0f;
     cg->shellshock.viewDelta[1] = 0.0f;
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 void EndShellShock(void)
 {
     EndShellShockSound();
@@ -594,7 +593,7 @@ void EndShellShock(void)
     CL_SetUserCmdInShellshock(0);
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void UpdateShellShockSound(const shellshock_parms_t *parms, int time, int duration)
 {
     float channelvolume[11];
@@ -660,7 +659,7 @@ static void UpdateShellShockSound(const shellshock_parms_t *parms, int time, int
     }
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void UpdateShellShockLookControl(const shellshock_parms_t *parms, int time, int duration)
 {
     float fade;
@@ -689,7 +688,7 @@ endLook:
     EndShellShockLookControl();
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void UpdateShellShockCamera(const shellshock_parms_t *parms, int time, int duration)
 {
     int dt;
@@ -735,7 +734,6 @@ void CG_UpdateShellShock(const shellshock_parms_t *parms, int start, int duratio
     CL_SetUserCmdInShellshock(time < duration ? 1 : 0);
 }
 
-// retail 0x4cd070, unreferenced; CoD4 CG_StartShellShock (SUPPORTED)
 void CG_StartShellShock(const shellshock_parms_t *parms, int start, int duration)
 {
     cg->shellshock.parms = parms;

@@ -1,4 +1,3 @@
-// PC 1.0 wavelet decoder; names from references, layouts from the anchor.
 #include "gfx.h"
 #include "r_image_wavelet_tables.h"
 
@@ -55,7 +54,6 @@ static void Wavelet_AddDeltaToMipmap(byte *inout, int size, WaveletDecode *decod
     }
 }
 
-// Retail: decode fields value/bit/data 0/2/4, dimensions 8/c, channels/bpp 10/14.
 void Wavelet_DecompressLevel(byte *src, byte *dst, WaveletDecode *decode)
 {
     int coeff[4][3];
@@ -150,7 +148,6 @@ void Wavelet_DecompressLevel(byte *src, byte *dst, WaveletDecode *decode)
     {
         if (w < 1) w = 1;
         if (h < 1) h = 1;
-        // Retail PC small-mip bound is w+h-1, not the CoD4 reference's product.
         int size = w + h - 1;
         do
         {

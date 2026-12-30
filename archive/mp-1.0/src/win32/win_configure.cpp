@@ -10,7 +10,6 @@ int Sys_SystemMemoryMB( void );
 void Sys_DetectVideoCard( char *description );
 bool Sys_SupportsSSE( void );
 
-// rounds up for anything past an exact integer
 int Sys_RoundUp( float x )
 {
 	int result;
@@ -23,11 +22,6 @@ int Sys_RoundUp( float x )
 	return result;
 }
 
-/*
-==============
-Sys_BenchmarkGHz
-==============
-*/
 double Sys_BenchmarkGHz( void )
 {
 	unsigned __int64 tscStart;
@@ -60,11 +54,6 @@ double Sys_BenchmarkGHz( void )
 	return ghz;
 }
 
-/*
-==============
-Sys_SystemMemoryMB
-==============
-*/
 int Sys_SystemMemoryMB( void )
 {
 	HMODULE hm;
@@ -116,11 +105,6 @@ int Sys_SystemMemoryMB( void )
 	return sysMB;
 }
 
-/*
-==============
-Sys_DetectVideoCard
-==============
-*/
 void Sys_DetectVideoCard( char *description )
 {
 	D3DADAPTER_IDENTIFIER9 id;
@@ -138,11 +122,6 @@ void Sys_DetectVideoCard( char *description )
 	d3d9->Release();
 }
 
-/*
-==============
-Sys_SupportsSSE
-==============
-*/
 bool Sys_SupportsSSE( void )
 {
 	bool result;
@@ -171,7 +150,7 @@ noSSE:
 	return result;
 }
 
-// retail 0x4619d0 and 0x4619e0, unreferenced empty functions; names unknown
+// original names unknown
 void Sys_Stub_4619d0( void )
 {
 }

@@ -18,13 +18,13 @@
 #define MAX_SCRIPT_IO_FILE_HANDLES 1
 #define MAX_EFFECT_NAMES 64
 #define MAX_EFFECT_TAGS 256
-#define MAX_HUDELEMS_TOTAL MAX_GENTITIES // meh
+#define MAX_HUDELEMS_TOTAL MAX_GENTITIES
 #define MAX_WEAPONS         128  // (SA) and yet more!
 #define MAX_TRIGGERS 256
 #define EVENT_PARM_MAX 2048
 #define MAX_PLAYER_CORPSES 8
 #define MAX_DROPPED_WEAPONS 32
-#define MAX_SOUNDALIASES 256 // configstring
+#define MAX_SOUNDALIASES 256
 #define MAX_TAGS 32
 #define MAX_SHADERS 128
 #define MAX_LOCALIZED_STRINGS 256
@@ -112,16 +112,16 @@ typedef struct entityState_s
 	union
 	{
 		vec3_t angles2;
-		struct // loop fx
+		struct
 		{
 			float cullDist;
-			float period; // client expects float
+			float period;
 		};
-		struct // Earthquake
+		struct
 		{
 			float scale2;
 			float radius;
-			float duration; // client expects float
+			float duration;
 		};
 	};
 	int otherEntityNum;
@@ -718,15 +718,15 @@ extern level_locals_t level;
 
 enum fieldtype_t
 {
-	F_INT, // 0
-	F_FLOAT, // 1
-	F_LSTRING, // 2
-	F_STRING, // 3
-	F_VECTOR, // 4
-	F_ENTITY, // 5
-	F_VECTORHACK, // 6
-	F_OBJECT, // 7
-	F_MODEL // 8
+	F_INT,
+	F_FLOAT,
+	F_LSTRING,
+	F_STRING,
+	F_VECTOR,
+	F_ENTITY,
+	F_VECTORHACK,
+	F_OBJECT,
+	F_MODEL
 };
 
 typedef struct game_hudelem_s
@@ -1136,7 +1136,6 @@ typedef enum
 	EV_MAX_EVENTS
 } entity_event_t;
 
-// const (.rodata) only in the TUs that use it; elsewhere the facts assume the .data copy
 #ifndef SCE_CONST
 #define SCE_CONST
 #endif
@@ -1286,12 +1285,12 @@ extern vec3_t playerMaxs;
 // in entityStates (level eType), so the game must explicitly flag
 // special server behaviors
 #define	SVF_NOCLIENT  0x00000001 // don't send entity to clients, even if it has effects
-#define	SVF_BODY      0x00000002 // player or corpse
-#define	SVF_MODEL     0x00000004 // can be player model, script model, item.
+#define	SVF_BODY      0x00000002
+#define	SVF_MODEL     0x00000004
 #define	SVF_BROADCAST 0x00000008 // send to all connected clients
-#define	SVF_OBJECTIVE 0x00000010 // entity has an objective on it
-#define SVF_CYLINDER  0x00000020 // trigger_radius and few other things
-#define SVF_DISK      0x00000040 // trigger_disk and few other things
+#define	SVF_OBJECTIVE 0x00000010
+#define SVF_CYLINDER  0x00000020
+#define SVF_DISK      0x00000040
 
 // damage flags
 #define DAMAGE_RADIUS               0x00000001  // damage was indirect

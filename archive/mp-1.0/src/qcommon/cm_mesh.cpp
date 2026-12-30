@@ -13,11 +13,6 @@ void CM_SightTraceThroughAabbTree( traceWork_t *tw, CollisionAabbTree_t *aabbTre
 void CM_MeshTestInLeaf( traceWork_t *tw, cLeaf_t *leaf, trace_t *trace );
 bool CM_RayIntersectTriangle( const float *orig, const float *dir, const float *vert0, const float *vert1, const float *vert2, float *t, float *u, float *v );
 
-/*
-==================
-CM_CullBox
-==================
-*/
 bool CM_CullBox( traceWork_t *tw, const vec3_t origin, const vec3_t halfSize )
 {
 	vec3_t distorig;
@@ -64,11 +59,6 @@ bool CM_CullBox( traceWork_t *tw, const vec3_t origin, const vec3_t halfSize )
 	return false;
 }
 
-/*
-==================
-CM_TracePointThroughTriangle
-==================
-*/
 static inline void CM_TracePointThroughTriangle( traceWork_t *tw, CollisionTriangle_t *tri, trace_t *trace )
 {
 	float t;
@@ -122,11 +112,6 @@ static inline void CM_TracePointThroughTriangle( traceWork_t *tw, CollisionTrian
 	VectorCopy(tri->plane, trace->normal);
 }
 
-/*
-==================
-CM_PositionTestCapsuleInTriangle
-==================
-*/
 void CM_PositionTestCapsuleInTriangle( traceWork_t *tw, CollisionTriangle_t *tri, trace_t *trace )
 {
 	int i;
@@ -305,11 +290,6 @@ void CM_PositionTestCapsuleInTriangle( traceWork_t *tw, CollisionTriangle_t *tri
 	}
 }
 
-/*
-==================
-CM_TraceCapsuleThroughTriangle
-==================
-*/
 static inline void CM_TraceCapsuleThroughTriangle( traceWork_t *tw, CollisionTriangle_t *tri, float offsetZ, trace_t *trace )
 {
 	int i;
@@ -641,11 +621,6 @@ static inline void CM_TraceCapsuleThroughTriangle( traceWork_t *tw, CollisionTri
 	}
 }
 
-/*
-==================
-CM_TraceCapsuleThroughBorder
-==================
-*/
 static inline void CM_TraceCapsuleThroughBorder( traceWork_t *tw, CollisionBorder *border, trace_t *trace )
 {
 	float radius;
@@ -815,11 +790,6 @@ tail:
 	VectorSet(trace->normal, border->distEq[0], border->distEq[1], 0.0f);
 }
 
-/*
-==================
-CM_TraceThroughAabbTree_r
-==================
-*/
 static void CM_TraceThroughAabbTree_r( traceWork_t *tw, CollisionAabbTree_t *aabbTree, trace_t *trace )
 {
 	int childIndex;
@@ -894,11 +864,6 @@ static void CM_TraceThroughAabbTree_r( traceWork_t *tw, CollisionAabbTree_t *aab
 	}
 }
 
-/*
-==================
-CM_PositionTestInAabbTree_r
-==================
-*/
 static void CM_PositionTestInAabbTree_r( traceWork_t *tw, CollisionAabbTree_t *aabbTree, trace_t *trace )
 {
 	int childIndex;
@@ -940,11 +905,6 @@ static void CM_PositionTestInAabbTree_r( traceWork_t *tw, CollisionAabbTree_t *a
 	}
 }
 
-/*
-==================
-CM_TraceThroughAabbTree
-==================
-*/
 void CM_TraceThroughAabbTree( traceWork_t *tw, CollisionAabbTree_t *aabbTree, trace_t *trace )
 {
 	float oldFraction;
@@ -968,11 +928,6 @@ void CM_TraceThroughAabbTree( traceWork_t *tw, CollisionAabbTree_t *aabbTree, tr
 	}
 }
 
-/*
-==================
-CM_SightTraceThroughAabbTree
-==================
-*/
 void CM_SightTraceThroughAabbTree( traceWork_t *tw, CollisionAabbTree_t *aabbTree, trace_t *trace )
 {
 	if ( !(tw->contents & cm.materials[aabbTree->materialIndex].contentFlags) )
@@ -983,11 +938,6 @@ void CM_SightTraceThroughAabbTree( traceWork_t *tw, CollisionAabbTree_t *aabbTre
 	CM_TraceThroughAabbTree(tw, aabbTree, trace);
 }
 
-/*
-==================
-CM_MeshTestInLeaf
-==================
-*/
 void CM_MeshTestInLeaf( traceWork_t *tw, cLeaf_t *leaf, trace_t *trace )
 {
 	int k;
@@ -1021,11 +971,6 @@ void CM_MeshTestInLeaf( traceWork_t *tw, cLeaf_t *leaf, trace_t *trace )
 	}
 }
 
-/*
-==================
-CM_RayIntersectTriangle
-==================
-*/
 bool CM_RayIntersectTriangle( const float *orig, const float *dir, const float *vert0, const float *vert1, const float *vert2, float *t, float *u, float *v )
 {
 	float uDet;

@@ -23,11 +23,6 @@ trigger_hurt
 ==============================================================================
 */
 
-/*
-==============
-G_Trigger
-==============
-*/
 void G_Trigger( gentity_t *self, gentity_t *other )
 {
 	trigger_info_t *ti;
@@ -57,11 +52,6 @@ void G_Trigger( gentity_t *self, gentity_t *other )
 	ti->otherUseCount = other->useCount;
 }
 
-/*
-==============
-InitTrigger
-==============
-*/
 void InitTrigger( gentity_t *self )
 {
 	SV_SetBrushModel(self);
@@ -85,11 +75,6 @@ void InitTriggerWait( gentity_t *ent, int spawnflag )
 		ent->spawnflags |= spawnflag;
 }
 
-/*
-==============
-InitSentientTrigger
-==============
-*/
 void InitSentientTrigger( gentity_t *self )
 {
 	assert(self);
@@ -108,11 +93,6 @@ void InitSentientTrigger( gentity_t *self )
 		self->r.contents |= CONTENTS_CLUSTERPORTAL;
 }
 
-/*
-==============
-multi_trigger
-==============
-*/
 // the trigger was just activated
 // ent->activator should be set to the activator so it can be held through a delay
 // so wait for the delay time before firing
@@ -126,11 +106,6 @@ void multi_trigger( gentity_t *ent, gentity_t *activator )
 	G_FreeEntityDelay(ent);
 }
 
-/*
-==============
-Touch_Multi
-==============
-*/
 void Touch_Multi( gentity_t *self, gentity_t *other, qboolean bTouched )
 {
 	G_Trigger(self, other);
@@ -289,11 +264,6 @@ void hurt_touch( gentity_t *self, gentity_t *other, qboolean bTouched )
 	}
 }
 
-/*
-==============
-hurt_use
-==============
-*/
 void hurt_use( gentity_t *self, gentity_t *other, gentity_t *activator )
 {
 	if ( self->handler == ENT_HANDLER_TRIGGER_HURT_TOUCH )
@@ -353,11 +323,6 @@ void SP_trigger_once( gentity_t *ent )
 	SV_LinkEntity(ent);
 }
 
-/*
-==============
-Respond_trigger_damage
-==============
-*/
 qboolean Respond_trigger_damage( gentity_t *pEnt, int iMOD )
 {
 	int flags = pEnt->spawnflags;
@@ -428,11 +393,6 @@ qboolean Respond_trigger_damage( gentity_t *pEnt, int iMOD )
 	return qtrue;
 }
 
-/*
-==============
-Activate_trigger_damage
-==============
-*/
 void Activate_trigger_damage( gentity_t *pEnt, gentity_t *pOther, int iDamage, int iMOD )
 {
 	if ( pEnt->trigger.threshold > 0 && iDamage < pEnt->trigger.threshold )
@@ -465,21 +425,11 @@ void Activate_trigger_damage( gentity_t *pEnt, gentity_t *pOther, int iDamage, i
 	G_FreeEntityDelay(pEnt);
 }
 
-/*
-==============
-Use_trigger_damage
-==============
-*/
 void Use_trigger_damage( gentity_t *pEnt, gentity_t *pOther, gentity_t *pActivator )
 {
 	Activate_trigger_damage(pEnt, pOther, pEnt->trigger.accumulate + 1, -1);
 }
 
-/*
-==============
-Pain_trigger_damage
-==============
-*/
 void Pain_trigger_damage( gentity_t *pSelf, gentity_t *pAttacker, int iDamage, const vec3_t vPoint, int iMod, const vec3_t vDir, int hitLoc )
 {
 	Activate_trigger_damage(pSelf, pAttacker, iDamage, iMod);
@@ -490,11 +440,6 @@ void Pain_trigger_damage( gentity_t *pSelf, gentity_t *pAttacker, int iDamage, c
 	}
 }
 
-/*
-==============
-Die_trigger_damage
-==============
-*/
 void Die_trigger_damage( gentity_t *pSelf, gentity_t *pInflictor, gentity_t *pAttacker, int iDamage, int iMod, int iWeapon, const vec3_t vDir, int hitLoc, int timeOffset )
 {
 	Activate_trigger_damage(pSelf, pAttacker, iDamage, iMod);
@@ -505,11 +450,6 @@ void Die_trigger_damage( gentity_t *pSelf, gentity_t *pInflictor, gentity_t *pAt
 	}
 }
 
-/*
-==============
-SP_trigger_damage
-==============
-*/
 void SP_trigger_damage( gentity_t *pSelf )
 {
 	G_SpawnInt("accumulate", "0", &pSelf->trigger.accumulate);
@@ -525,11 +465,6 @@ void SP_trigger_damage( gentity_t *pSelf )
 	SV_LinkEntity(pSelf);
 }
 
-/*
-==============
-G_CheckHitTriggerDamage
-==============
-*/
 void G_CheckHitTriggerDamage( gentity_t *pActivator, const vec3_t vStart, const vec3_t vEnd, int iDamage, int iMOD )
 {
 	int i;
@@ -626,11 +561,6 @@ void G_GrenadeTouchTriggerDamage( gentity_t *pActivator, const vec3_t vStart, co
 	}
 }
 
-/*
-==============
-SP_trigger_lookat
-==============
-*/
 void SP_trigger_lookat( gentity_t *self )
 {
 	SV_SetBrushModel(self);

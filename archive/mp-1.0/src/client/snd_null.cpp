@@ -1,9 +1,5 @@
 #include "../qcommon/qcommon.h"
 
-// Sound entry points for the dedicated server. Only SND_Init and
-// SND_ShutdownChannels are referenced; the remaining stubs are unreferenced
-// and their original names are not recoverable from this binary.
-
 const dvar_t *snd_errorOnMissing;
 
 void SND_NullStub1()

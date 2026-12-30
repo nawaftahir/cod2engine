@@ -25,38 +25,19 @@ const char *g_HitLocNames[] =
 	"gun",
 };
 
-// hit location priorities for G_LocationalTrace
 unsigned char bulletPriorityMap[] = { 1, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 3, 0 };
 unsigned char riflePriorityMap[] = { 1, 9, 9, 9, 8, 7, 6, 6, 6, 6, 5, 5, 4, 4, 4, 4, 3, 3, 0 };
 
 float g_fHitLocDamageMult[HITLOC_NUM];
 unsigned short g_HitLocConstNames[HITLOC_NUM];
 
-/*
-============
-CanDamage
-
-Returns qtrue if the inflictor can directly damage the target.  Used for
-explosions and melee attacks.
-============
-*/
 #define MASK_CAN_DAMAGE ( CONTENTS_SOLID | CONTENTS_GLASS | CONTENTS_MISSILECLIP | CONTENTS_SKY | CONTENTS_CLIPSHOT | CONTENTS_UNKNOWN )
 
-/*
-============
-G_HitLocStrcpy
-============
-*/
 void G_HitLocStrcpy( unsigned char *member, const char *keyValue )
 {
 	strcpy((char *)member, keyValue);
 }
 
-/*
-==================
-G_ParseHitLocDmgTable
-==================
-*/
 void G_ParseHitLocDmgTable()
 {
 	int i;
@@ -83,7 +64,6 @@ void G_ParseHitLocDmgTable()
 		g_HitLocConstNames[i] = Scr_AllocString(g_HitLocNames[i], 1);
 	}
 
-	// the gun itself takes no damage
 	g_fHitLocDamageMult[HITLOC_GUN] = 0;
 
 	len = FS_FOpenFileByMode(filename, &f, FS_READ);
@@ -122,7 +102,7 @@ void G_ParseHitLocDmgTable()
 }
 
 
-// unreferenced; original name unknown
+// original name unknown
 void G_NullStub()
 {
 }
@@ -178,11 +158,6 @@ const char *modNames[] =
 	"MOD_EXPLOSIVE",
 };
 
-/*
-==================
-G_IndexForMeansOfDeath
-==================
-*/
 int G_IndexForMeansOfDeath( const char *name )
 {
 	for ( int i = 0; i < MOD_NUM; i++ )
@@ -216,7 +191,6 @@ void player_die( gentity_t *self, gentity_t *inflictor, gentity_t *attacker,
 		return;
 	}
 
-	// only a living player can die
 	if ( self->client->ps.pm_type != PM_NORMAL )
 	{
 		if ( self->client->ps.pm_type == PM_NORMAL_LINKED )
@@ -249,7 +223,6 @@ alive:
 			}
 		}
 
-		// drop a grenade the player was still holding
 		if ( self->client->ps.grenadeTimeLeft )
 		{
 			launchvel[0] = crandom();
@@ -303,12 +276,6 @@ alive:
 	}
 }
 
-
-/*
-===============
-G_GetWeaponHitLocationMultiplier
-===============
-*/
 float G_GetWeaponHitLocationMultiplier( int hitLoc, int weapon )
 {
 	WeaponDef *weapDef;
@@ -330,11 +297,6 @@ float G_GetWeaponHitLocationMultiplier( int hitLoc, int weapon )
 	return weapDef->locationDamageMultipliers[hitLoc];
 }
 
-/*
-==================
-G_DamageClient
-==================
-*/
 void G_DamageClient( gentity_t *self, gentity_t *inflictor, gentity_t *attacker,
                      const vec3_t vDir, const vec3_t vPoint, int damage, int dflags,
                      int meansOfDeath, int hitLoc, int timeOffset )
@@ -476,8 +438,7 @@ void G_Damage( gentity_t *targ, gentity_t *inflictor, gentity_t *attacker, const
 			die(targ, inflictor, attacker, damage, mod, inflictor->s.weapon, localdir, hitLoc, timeOffset);
 		}
 
-		// Original statement unknown. A discarded 64-bit register value here
-		// reproduces the original branch layout and generates no code.
+		// original statement unknown
 		register long long unused = ~(long long)damage;
 		return;
 	}
@@ -490,6 +451,14 @@ void G_Damage( gentity_t *targ, gentity_t *inflictor, gentity_t *attacker, const
 	}
 }
 
+/*
+============
+CanDamage
+
+Returns qtrue if the inflictor can directly damage the target.  Used for
+explosions and melee attacks.
+============
+*/
 float CanDamage( gentity_t *targ, const vec3_t centerPos )
 {
 	float fOffset;
@@ -715,7 +684,6 @@ qboolean G_RadiusDamage( const vec3_t origin, gentity_t *inflictor, gentity_t *a
 				VectorSubtract(dest, origin, dest);
 				dist = VectorLength(dest);
 
-				// closer than a fifth of the radius
 				if ( radius * 0.2f > dist )
 				{
 					if ( LogAccuracyHit(ent, attacker) )
@@ -735,23 +703,12 @@ qboolean G_RadiusDamage( const vec3_t origin, gentity_t *inflictor, gentity_t *a
 	return hitClient;
 }
 
-
-/*
-===============
-G_GetHitLocationString
-===============
-*/
 unsigned short G_GetHitLocationString( int hitLoc )
 {
 	assert((unsigned)hitLoc < HITLOC_NUM);
 	return g_HitLocConstNames[hitLoc];
 }
 
-/*
-===============
-G_GetHitLocationIndexFromString
-===============
-*/
 int G_GetHitLocationIndexFromString( unsigned short sString )
 {
 	for ( int i = 0; i < HITLOC_NUM; i++ )

@@ -1,4 +1,3 @@
-// CL_KeyEvent body; KE_RETURN is return in CL_KeyEvent and a jump past the expansion in Key_ClearStates
     char *kb;
     char cmd[1024];
     qboolean bypassMenu;
@@ -24,7 +23,6 @@
         }
     }
 
-    // only a few keys repeat
     if (down && keys[key].repeats > 1) {
         if (!(clients->keyCatchers & (1 | 0x10))) {
             if (!(clients->keyCatchers & 8))
@@ -60,7 +58,6 @@
         KE_RETURN;
     }
 
-    // any key during a demo or cinematic acts like escape
     if (down && (key < 0x80 || key == 0xc8) && (clc.demoplaying || clc.state == CA_CINEMATIC || clc.state == CA_LOGO)
         && !clients->keyCatchers) {
         Dvar_SetString((dvar_t *)nextdemo, "");

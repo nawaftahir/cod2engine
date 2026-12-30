@@ -17,7 +17,6 @@ inline void AxisTransposeTransformVector(const vec3_t in, const vec3_t mat[3], v
 	out[2] = in[0] * mat[2][0] + in[1] * mat[2][1] + in[2] * mat[2][2];
 }
 
-// Backing storage for the default model used when a load fails.
 struct XModelDefault
 {
 	unsigned short boneNames[1];
@@ -30,7 +29,7 @@ struct XModelDefault
 };
 
 XModelDefault g_default;
-static int xmodel_unreferenced[2];	// unreferenced storage, sized from the layout
+static int xmodel_unreferenced[2];
 static int xmodelUnusedValue;
 
 qboolean XModelBad(XModel *model)
@@ -38,7 +37,6 @@ qboolean XModelBad(XModel *model)
 	return model->bad;
 }
 
-// unreferenced; the stored value is never read
 void XModelSetUnusedValue(int value)
 {
 	xmodelUnusedValue = value;
@@ -438,16 +436,14 @@ bool Com_ValidXModelName(const char *name)
 	return !strncasecmp(name, "xmodel", 6) && (name[6] == '/' || name[6] == PATH_SEP);
 }
 
-// unreferenced
 int XModelReturnZero()
 {
 	return 0;
 }
 
-// unreferenced
 void XModelIgnoreChar(char c)
 {
 }
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static char xmodel_unreferenced2[32];

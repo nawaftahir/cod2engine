@@ -1,4 +1,3 @@
-// Same type tokens as the reference type header; PC layout pinned from loads.
 #pragma once
 struct WaveletDecode {
     short unsigned int value;

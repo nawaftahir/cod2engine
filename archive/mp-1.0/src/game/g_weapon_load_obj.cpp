@@ -12,11 +12,6 @@ static bool G_ParseAIWeaponAccurayGraphFile( const char *buffer, const char *fil
 static bool G_ParseWeaponAccurayGraphInternal( WeaponDef *weaponDef, const char *dirName, const char *graphName, float (*knots)[2], int *knotCount );
 bool G_ParseWeaponAccurayGraphs( WeaponDef *weaponDef );
 
-/*
-====================
-G_ParseAIWeaponAccurayGraphFile
-====================
-*/
 static bool G_ParseAIWeaponAccurayGraphFile( const char *buffer, const char *fileName, float (*knots)[2], int *knotCount )
 {
 	const char *token;
@@ -67,11 +62,6 @@ static bool G_ParseAIWeaponAccurayGraphFile( const char *buffer, const char *fil
 	return true;
 }
 
-/*
-====================
-G_ParseWeaponAccurayGraphInternal
-====================
-*/
 static bool G_ParseWeaponAccurayGraphInternal( WeaponDef *weaponDef, const char *dirName, const char *graphName, float (*knots)[2], int *knotCount )
 {
 	int l;
@@ -136,11 +126,6 @@ static bool G_ParseWeaponAccurayGraphInternal( WeaponDef *weaponDef, const char 
 	return true;
 }
 
-/*
-====================
-G_ParseWeaponAccurayGraphs
-====================
-*/
 bool G_ParseWeaponAccurayGraphs( WeaponDef *weaponDef )
 {
 	float accuracyGraphKnots[16][2];

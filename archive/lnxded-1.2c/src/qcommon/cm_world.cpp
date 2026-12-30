@@ -6,11 +6,6 @@
 
 cm_world_t cm_world;
 
-/*
-================
-CM_AllocWorldSector
-================
-*/
 static unsigned short CM_AllocWorldSector( vec2_t mins, vec2_t maxs )
 {
 	vec2_t size;
@@ -52,11 +47,6 @@ static unsigned short CM_AllocWorldSector( vec2_t mins, vec2_t maxs )
 	return nodeIndex;
 }
 
-/*
-================
-CM_ClearWorld
-================
-*/
 void CM_ClearWorld()
 {
 	int i;
@@ -84,22 +74,12 @@ void CM_ClearWorld()
 	assert(!cm_world.sectors[SECTOR_HEAD].tree.child[1]);
 }
 
-/*
-================
-CM_LinkWorld
-================
-*/
 void CM_LinkWorld()
 {
 	CM_ClearWorld();
 	CM_LinkAllStaticModels();
 }
 
-/*
-===============
-CM_UnlinkEntity
-===============
-*/
 void CM_UnlinkEntity( svEntity_t *ent )
 {
 	svEntity_t *scan;
@@ -195,11 +175,6 @@ Loop:
 	goto Loop;
 }
 
-/*
-================
-CM_AddEntityToNode
-================
-*/
 static void CM_AddEntityToNode( svEntity_t *ent, unsigned short childNodeIndex )
 {
 	uint16_t *prevEnt;
@@ -218,11 +193,6 @@ static void CM_AddEntityToNode( svEntity_t *ent, unsigned short childNodeIndex )
 	*prevEnt = entnum + 1;
 }
 
-/*
-================
-CM_AddStaticModelToNode
-================
-*/
 static void CM_AddStaticModelToNode( cStaticModel_t *staticModel, unsigned short childNodeIndex )
 {
 	cStaticModel_t *prevStaticModel;
@@ -240,11 +210,6 @@ static void CM_AddStaticModelToNode( cStaticModel_t *staticModel, unsigned short
 	prevStaticModel->writable.nextModelInWorldSector = modelnum + 1;
 }
 
-/*
-================
-CM_SortNode
-================
-*/
 static void CM_SortNode( unsigned short nodeIndex, vec2_t mins, vec2_t maxs )
 {
 	svEntity_t *ent;
@@ -268,7 +233,6 @@ static void CM_SortNode( unsigned short nodeIndex, vec2_t mins, vec2_t maxs )
 	axis = node->tree.axis;
 	dist = node->tree.dist;
 
-	// Sort entities
 	prevEnt = NULL;
 	entnum = node->contents.entities;
 
@@ -336,7 +300,6 @@ addEntity:
 			prevEnt->nextEntityInWorldSector = entnum;
 	}
 
-	// Sort static models
 	prevStaticModel = NULL;
 	modelnum = node->contents.staticModels;
 
@@ -405,11 +368,6 @@ addStaticModel:
 	}
 }
 
-/*
-================
-CM_LinkEntity
-================
-*/
 void CM_LinkEntity( svEntity_t *ent, vec3_t absmin, vec3_t absmax, clipHandle_t clipHandle )
 {
 	unsigned short nodeIndex;
@@ -511,11 +469,6 @@ LABEL_18:
 	CM_SortNode(nodeIndex, mins, maxs);
 }
 
-/*
-================
-CM_LinkStaticModel
-================
-*/
 void CM_LinkStaticModel( cStaticModel_t *staticModel )
 {
 	unsigned short nodeIndex;
@@ -587,11 +540,6 @@ done:
 	CM_SortNode(nodeIndex, mins, maxs);
 }
 
-/*
-================
-CM_LinkAllStaticModels
-================
-*/
 void CM_LinkAllStaticModels()
 {
 	cStaticModel_t *staticModel;
@@ -610,11 +558,6 @@ void CM_LinkAllStaticModels()
 	}
 }
 
-/*
-================
-CM_AreaEntities_r
-================
-*/
 static void CM_AreaEntities_r( unsigned int nodeIndexIn, areaParms_t *ap )
 {
 	unsigned short nodeIndex;
@@ -673,11 +616,6 @@ static void CM_AreaEntities_r( unsigned int nodeIndexIn, areaParms_t *ap )
 	}
 }
 
-/*
-================
-CM_AreaEntities
-================
-*/
 int CM_AreaEntities( const vec3_t mins, const vec3_t maxs, int *entityList, int maxcount, int contentmask )
 {
 	areaParms_t ap;
@@ -694,11 +632,6 @@ int CM_AreaEntities( const vec3_t mins, const vec3_t maxs, int *entityList, int 
 	return ap.count;
 }
 
-/*
-================
-CM_PointTraceStaticModels_r
-================
-*/
 static void CM_PointTraceStaticModels_r( locTraceWork_t *tw, unsigned short nodeIndex, const vec4_t p1_, const vec4_t p2, trace_t *trace )
 {
 	float t1;
@@ -775,11 +708,6 @@ static void CM_PointTraceStaticModels_r( locTraceWork_t *tw, unsigned short node
 	}
 }
 
-/*
-================
-CM_PointTraceStaticModels
-================
-*/
 void CM_PointTraceStaticModels( trace_t *results, const vec3_t start, const vec3_t end, int contentmask )
 {
 	locTraceWork_t tw;
@@ -802,11 +730,6 @@ void CM_PointTraceStaticModels( trace_t *results, const vec3_t start, const vec3
 	CM_PointTraceStaticModels_r(&tw, 1, start_, end_, results);
 }
 
-/*
-================
-CM_PointTraceStaticModelsComplete_r
-================
-*/
 static qboolean CM_PointTraceStaticModelsComplete_r( staticmodeltrace_t *clip, unsigned short nodeIndex, const vec3_t p1_, const vec3_t p2 )
 {
 	float t1;
@@ -889,11 +812,6 @@ static qboolean CM_PointTraceStaticModelsComplete_r( staticmodeltrace_t *clip, u
 	return qfalse;
 }
 
-/*
-================
-CM_PointTraceStaticModelsComplete
-================
-*/
 qboolean CM_PointTraceStaticModelsComplete( const vec3_t start, const vec3_t end, int contentmask )
 {
 	staticmodeltrace_t clip;
@@ -911,11 +829,6 @@ qboolean CM_PointTraceStaticModelsComplete( const vec3_t start, const vec3_t end
 	return hit;
 }
 
-/*
-================
-CM_ClipMoveToEntities_r
-================
-*/
 static void CM_ClipMoveToEntities_r( moveclip_t *clip, unsigned short nodeIndex, const vec4_t p1, const vec4_t p2, trace_t *trace )
 {
 	float t1;
@@ -1031,11 +944,6 @@ static void CM_ClipMoveToEntities_r( moveclip_t *clip, unsigned short nodeIndex,
 	}
 }
 
-/*
-================
-CM_ClipMoveToEntities
-================
-*/
 void CM_ClipMoveToEntities( moveclip_t *clip, trace_t *trace )
 {
 	vec4_t start;
@@ -1052,11 +960,6 @@ void CM_ClipMoveToEntities( moveclip_t *clip, trace_t *trace )
 	CM_ClipMoveToEntities_r(clip, 1, start, end, trace);
 }
 
-/*
-================
-CM_ClipSightTraceToEntities_r
-================
-*/
 static int CM_ClipSightTraceToEntities_r( sightclip_t *clip, unsigned short nodeIndex, const vec3_t p1, const vec3_t p2 )
 {
 	float t1;
@@ -1168,11 +1071,6 @@ static int CM_ClipSightTraceToEntities_r( sightclip_t *clip, unsigned short node
 	}
 }
 
-/*
-================
-CM_ClipSightTraceToEntities
-================
-*/
 int CM_ClipSightTraceToEntities( sightclip_t *clip )
 {
 	int hitNum;
@@ -1181,11 +1079,6 @@ int CM_ClipSightTraceToEntities( sightclip_t *clip )
 	return hitNum;
 }
 
-/*
-================
-CM_PointTraceToEntities_r
-================
-*/
 static void CM_PointTraceToEntities_r( pointtrace_t *clip, unsigned short nodeIndex, const vec4_t p1, const vec4_t p2, trace_t *trace )
 {
 	float t1;
@@ -1249,11 +1142,6 @@ static void CM_PointTraceToEntities_r( pointtrace_t *clip, unsigned short nodeIn
 	}
 }
 
-/*
-================
-CM_PointTraceToEntities
-================
-*/
 void CM_PointTraceToEntities( pointtrace_t *clip, trace_t *trace )
 {
 	vec4_t start;
@@ -1270,11 +1158,6 @@ void CM_PointTraceToEntities( pointtrace_t *clip, trace_t *trace )
 	CM_PointTraceToEntities_r(clip, 1, start, end, trace);
 }
 
-/*
-================
-CM_PointSightTraceToEntities_r
-================
-*/
 static int CM_PointSightTraceToEntities_r( sightpointtrace_t *clip, unsigned short nodeIndex, const vec3_t p1, const vec3_t p2 )
 {
 	float t1;
@@ -1348,11 +1231,6 @@ static int CM_PointSightTraceToEntities_r( sightpointtrace_t *clip, unsigned sho
 	return 0;
 }
 
-/*
-================
-CM_PointSightTraceToEntities
-================
-*/
 int CM_PointSightTraceToEntities( sightpointtrace_t *clip )
 {
 	int hitNum;

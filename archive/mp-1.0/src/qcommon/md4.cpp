@@ -99,7 +99,6 @@ static void MD4Transform( UINT4 [4], const unsigned char [64] );
 static void Encode( unsigned char *, UINT4 *, unsigned int );
 static void Decode( UINT4 *, const unsigned char *, unsigned int );
 
-// Mac STABS: one LegacyHacks object, not the padded BSS span.
 struct engineState_t;
 __declspec(align(16)) LegacyHacks legacyHacksArray[1];
 engineState_t *engineState = (engineState_t *)legacyHacksArray;
@@ -285,8 +284,6 @@ static void Decode( UINT4 *output, const unsigned char *input, unsigned int len 
 	for ( i = 0, j = 0; j < len; i++, j += 4 )
 		output[i] = ( (UINT4)input[j] ) | ( ( (UINT4)input[j + 1] ) << 8 ) | ( ( (UINT4)input[j + 2] ) << 16 ) | ( ( (UINT4)input[j + 3] ) << 24 );
 }
-
-//===================================================================
 
 unsigned int Com_BlockChecksum( void *buffer, int length ) {
 	int digest[4];

@@ -1,5 +1,3 @@
-// autolift-tu
-/* UINT16_MAX_shim */
 #ifndef UINT16_MAX
 #define UINT16_MAX 65535
 #endif
@@ -61,16 +59,11 @@ int			ipx_socket;
 #define	MAX_IPS		16
 int		numIP;
 byte	localIP[MAX_IPS][4];
-// Unreferenced: a 32-aligned .bss object of up to this size sits
-// between localIP and NET_BaseAdrToString's buffer. The binary is stripped, so
-// only its extent is known.
 static byte	unix_net_unused[0x2040];
 
 int NET_Socket (char *net_interface, int port);
 int NET_IPSocket (const char *net_interface, int port);
 char *NET_ErrorString (void);
-
-//=============================================================================
 
 void NetadrToSockadr (netadr_t *a, struct sockaddr_in *s)
 {
@@ -108,14 +101,6 @@ char	*NET_BaseAdrToString (netadr_t a)
 	return s;
 }
 
-/*
-=============
-Sys_StringToAdr
-
-idnewt
-192.246.40.70
-=============
-*/
 qboolean	Sys_StringToSockaddr (const char *s, struct sockaddr *sadr)
 {
 	struct hostent	*h;
@@ -151,6 +136,15 @@ idnewt:28000
 192.246.40.70:28000
 =============
 */
+
+/*
+=============
+Sys_StringToAdr
+
+idnewt
+192.246.40.70
+=============
+*/
 qboolean	Sys_StringToAdr (const char *s, netadr_t *a)
 {
 	struct sockaddr_in sadr;
@@ -162,9 +156,6 @@ qboolean	Sys_StringToAdr (const char *s, netadr_t *a)
 
 	return qtrue;
 }
-
-
-//=============================================================================
 
 qboolean	Sys_GetPacket (netadr_t *net_from, msg_t *net_message)
 {
@@ -217,8 +208,6 @@ qboolean	Sys_GetPacket (netadr_t *net_from, msg_t *net_message)
 	return qfalse;
 }
 
-//=============================================================================
-
 bool	Sys_SendPacket( int length, const void *data, netadr_t to )
 {
 	int		ret;
@@ -261,9 +250,6 @@ bool	Sys_SendPacket( int length, const void *data, netadr_t to )
 	
 	return qtrue;
 }
-
-
-//=============================================================================
 
 /*
 ==================

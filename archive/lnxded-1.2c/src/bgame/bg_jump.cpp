@@ -6,18 +6,13 @@ dvar_t *jump_stepSize;
 dvar_t *jump_slowdownEnable;
 dvar_t *jump_ladderPushVel;
 dvar_t *jump_spreadAdd;
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 int jump_unreferenced;
 
 #define JUMP_LAND_SLOWDOWN_TIME 1800
 
 float Jump_GetSlowdownFriction( playerState_t *ps );
 
-/*
-==================
-Jump_RegisterDvars
-==================
-*/
 void Jump_RegisterDvars()
 {
 	unsigned short flags;
@@ -32,22 +27,12 @@ void Jump_RegisterDvars()
 	jump_spreadAdd = Dvar_RegisterFloat("jump_spreadAdd", 64, 0, 512, flags);
 }
 
-/*
-==================
-Jump_ClearState
-==================
-*/
 void Jump_ClearState( playerState_t *ps )
 {
 	ps->pm_flags &= ~PMF_TIME_LAND;
 	ps->jumpOriginZ = 0;
 }
 
-/*
-==================
-Jump_GetStepHeight
-==================
-*/
 bool Jump_GetStepHeight( playerState_t *ps, const vec3_t origin, float *stepSize )
 {
 	assert(ps->pm_flags & PMF_TIME_LAND);
@@ -69,22 +54,12 @@ bool Jump_GetStepHeight( playerState_t *ps, const vec3_t origin, float *stepSize
 	return false;
 }
 
-/*
-==================
-Jump_IsPlayerAboveMax
-==================
-*/
 bool Jump_IsPlayerAboveMax( playerState_t *ps )
 {
 	assert(ps->pm_flags & PMF_TIME_LAND);
 	return ps->origin[2] >= ps->jumpOriginZ + jump_height->current.decimal;
 }
 
-/*
-==================
-Jump_ActivateSlowdown
-==================
-*/
 void Jump_ActivateSlowdown( playerState_t *ps )
 {
 	if ( !ps->pm_time )
@@ -94,11 +69,6 @@ void Jump_ActivateSlowdown( playerState_t *ps )
 	}
 }
 
-/*
-==================
-Jump_ApplySlowdown
-==================
-*/
 void Jump_ApplySlowdown( playerState_t *ps )
 {
 	float scale;
@@ -134,11 +104,6 @@ void Jump_ApplySlowdown( playerState_t *ps )
 	VectorScale(ps->velocity, scale, ps->velocity);
 }
 
-/*
-==================
-Jump_GetSlowdownFriction
-==================
-*/
 float Jump_GetSlowdownFriction( playerState_t *ps )
 {
 	assert(ps->pm_flags & PMF_TIME_LAND);
@@ -157,11 +122,6 @@ float Jump_GetSlowdownFriction( playerState_t *ps )
 	return ps->pm_time * 1.5f * 0.00058823527f + 1.0f;
 }
 
-/*
-==================
-Jump_ReduceFriction
-==================
-*/
 float Jump_ReduceFriction( playerState_t *ps )
 {
 	float result;
@@ -179,11 +139,6 @@ float Jump_ReduceFriction( playerState_t *ps )
 	return result;
 }
 
-/*
-==================
-Jump_ClampVelocity
-==================
-*/
 void Jump_ClampVelocity( playerState_t *ps, const vec3_t origin )
 {
 	float heightDiff;
@@ -216,11 +171,6 @@ void Jump_ClampVelocity( playerState_t *ps, const vec3_t origin )
 	}
 }
 
-/*
-==================
-Jump_GetLandFactor
-==================
-*/
 float Jump_GetLandFactor( playerState_t *ps )
 {
 	assert(ps->pm_flags & PMF_TIME_LAND);
@@ -239,11 +189,6 @@ float Jump_GetLandFactor( playerState_t *ps )
 	return ps->pm_time * 1.5f * 0.00058823527f + 1.0f;
 }
 
-/*
-==================
-Jump_Start
-==================
-*/
 void Jump_Start( pmove_t *pm, pml_t *pml, float height )
 {
 	float velocitySqrd;
@@ -278,11 +223,6 @@ void Jump_Start( pmove_t *pm, pml_t *pml, float height )
 	}
 }
 
-/*
-==================
-Jump_PushOffLadder
-==================
-*/
 void Jump_PushOffLadder( playerState_t *ps, pml_t *pml )
 {
 	vec3_t pushOffDir;
@@ -314,11 +254,6 @@ void Jump_PushOffLadder( playerState_t *ps, pml_t *pml )
 	ps->pm_flags &= ~PMF_LADDER;
 }
 
-/*
-==================
-Jump_AddSurfaceEvent
-==================
-*/
 void Jump_AddSurfaceEvent( playerState_t *ps, pml_t *pml )
 {
 	if ( (ps->pm_flags & PMF_LADDER) )
@@ -337,11 +272,6 @@ void Jump_AddSurfaceEvent( playerState_t *ps, pml_t *pml )
 	PM_AddEvent(ps, EV_JUMP_DEFAULT + surfType);
 }
 
-/*
-==================
-Jump_Start
-==================
-*/
 bool Jump_Check( pmove_t *pm, pml_t *pml )
 {
 	playerState_t *ps;

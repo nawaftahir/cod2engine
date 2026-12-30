@@ -1,4 +1,3 @@
-// Sun file loading.
 #include "gfx.h"
 #include "r_sun_state.h"
 
@@ -6,7 +5,6 @@ extern const char *sunDvarNames[21];
 void R_SetSunFromDvars(sunflare_t *sun);
 void Com_Memset(void *dest, int val, int count);
 
-// Retail 100291c0/102: parse success updates the sun before freeing the input.
 void R_LoadSunThroughDvars(const char *name, sunflare_t *sun)
 {
     const char *path = va("sun/%s.sun", name);
@@ -21,7 +19,6 @@ void R_LoadSunThroughDvars(const char *name, sunflare_t *sun)
     ri.FS_FreeFile(buffer);
 }
 
-// Retail 10029230: strip the path and extension, then load sun/<name>.sun.
 void R_LoadSun(const char *name, sunflare_t *sun)
 {
     char sunFile[64];

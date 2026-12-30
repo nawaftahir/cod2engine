@@ -26,8 +26,6 @@ static SOCKET ipx_socket;
 static int numIP;
 static byte localIP[MAX_IPS][4];
 
-//=============================================================================
-
 /*
 ====================
 NET_ErrorString
@@ -88,6 +86,12 @@ const char *NET_ErrorString( void )
 	}
 }
 
+#define DO( src, dest ) \
+	copy[0] = s[src]; \
+	copy[1] = s[src + 1]; \
+	sscanf( copy, "%x", &val ); \
+	((struct sockaddr_ipx *)sadr)->dest = val
+
 /*
 =============
 Sys_StringToSockaddr
@@ -97,12 +101,6 @@ idnewt
 12121212.121212121212
 =============
 */
-#define DO( src, dest ) \
-	copy[0] = s[src]; \
-	copy[1] = s[src + 1]; \
-	sscanf( copy, "%x", &val ); \
-	((struct sockaddr_ipx *)sadr)->dest = val
-
 qboolean Sys_StringToSockaddr( const char *s, struct sockaddr *sadr )
 {
 	struct hostent *h;
@@ -154,11 +152,6 @@ qboolean Sys_StringToSockaddr( const char *s, struct sockaddr *sadr )
 
 #undef DO
 
-/*
-====================
-NetadrToSockadr
-====================
-*/
 void NetadrToSockadr( netadr_t *a, struct sockaddr *s )
 {
 	memset( s, 0, sizeof( *s ) );
@@ -191,11 +184,6 @@ void NetadrToSockadr( netadr_t *a, struct sockaddr *s )
 	}
 }
 
-/*
-====================
-SockadrToNetadr
-====================
-*/
 void SockadrToNetadr( struct sockaddr *s, netadr_t *a )
 {
 	if ( s->sa_family == AF_INET )
@@ -213,11 +201,6 @@ void SockadrToNetadr( struct sockaddr *s, netadr_t *a )
 	}
 }
 
-/*
-=============
-Sys_StringToAdr
-=============
-*/
 qboolean Sys_StringToAdr( const char *s, netadr_t *a )
 {
 	struct sockaddr sadr;
@@ -228,8 +211,6 @@ qboolean Sys_StringToAdr( const char *s, netadr_t *a )
 	SockadrToNetadr( &sadr, a );
 	return qtrue;
 }
-
-//=============================================================================
 
 /*
 ==================
@@ -305,8 +286,6 @@ qboolean Sys_GetPacket( netadr_t *net_from, msg_t *net_message )
 	return qfalse;
 }
 
-//=============================================================================
-
 static char socksBuf[4096];
 
 /*
@@ -379,8 +358,6 @@ bool Sys_SendPacket( int length, const void *data, netadr_t to )
 	return true;
 }
 
-//=============================================================================
-
 /*
 ==================
 Sys_IsLANAddress
@@ -441,8 +418,6 @@ void Sys_ShowIP( void )
 	for ( i = 0; i < numIP; i++ )
 		Com_Printf( "IP: %i.%i.%i.%i\n", localIP[i][0], localIP[i][1], localIP[i][2], localIP[i][3] );
 }
-
-//=============================================================================
 
 /*
 ====================
@@ -848,13 +823,6 @@ void NET_OpenIPX( void )
 	ipx_socket = NET_IPXSocket( port->current.integer );
 }
 
-//===================================================================
-
-/*
-====================
-NET_GetDvars
-====================
-*/
 static qboolean NET_GetDvars( void )
 {
 	qboolean modified;
@@ -903,7 +871,6 @@ void NET_Config( qboolean enableNetworking )
 	qboolean stop;
 	qboolean start;
 
-	// get any latched changes to dvars
 	modified = NET_GetDvars();
 
 	if ( net_noudp->current.boolean && net_noipx->current.boolean )
@@ -973,11 +940,6 @@ void NET_Config( qboolean enableNetworking )
 
 /*
 ====================
-NET_Init
-====================
-*/
-/*
-====================
 NET_Shutdown
 ====================
 */
@@ -991,20 +953,16 @@ void NET_Shutdown( void )
 	winsockInitialized = qfalse;
 }
 
-/*
-====================
-NET_Sleep
-====================
-*/
-/*
-====================
-NET_Restart
-====================
-*/
 void NET_Restart( void )
 {
 	NET_Config( networkingEnabled );
 }
+
+/*
+====================
+NET_Init
+====================
+*/
 void NET_Init( void )
 {
 	int r;

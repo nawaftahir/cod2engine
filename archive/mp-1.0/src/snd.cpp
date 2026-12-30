@@ -16,7 +16,6 @@ static const dvar_t *snd_slaveFadeTime;
 static const dvar_t *snd_enable2D;
 static const dvar_t *snd_enable3D;
 static const dvar_t *snd_enableStream;
-/* migrated from the ILP32 data blob to typed C (x64 port Stage 2). */
 static const char *snd_roomStrings[] = {
     "generic",
     "paddedcell",
@@ -410,7 +409,7 @@ void SND_DeactivateEnvironmentEffects_f(void)
     SND_DeactivateEnvironmentEffects(priority, fademsec);
 }
 
-// retail 0x44a6a0, unreferenced; name unknown
+// original name unknown
 int SND_Stub_44a6a0(void)
 {
     return 0;
@@ -561,7 +560,7 @@ void SND_SetChannelInfo(int index, int entnum, const snd_alias_t *pAlias0, const
     g_snd.chaninfo[index].system = system;
 }
 
-// retail 0x44ab00, unreferenced (inlined in SND_FindReplaceableChannel); name unknown
+// original name unknown
 int SND_CompareChannels_44ab00(int i, int best, int entnum)
 {
     int diff;
@@ -578,13 +577,13 @@ int SND_CompareChannels_44ab00(int i, int best, int entnum)
     return diff;
 }
 
-// retail 0x44ab50, unreferenced; name unknown
+// original name unknown
 Bool SND_ChannelEntchannelAtMost_44ab50(int index, int entchannel)
 {
     return g_snd.chaninfo[index].entchannel <= entchannel;
 }
 
-// Original name unknown (KisakCOD: SND_FindReplaceableChannel).
+// original name unknown
 static int SND_FindReplaceableChannel(int entnum, int entchannel, int first, int count)
 {
     int diff;
@@ -645,7 +644,7 @@ int SND_FindFree3DChannel(int entnum, int entchannel)
     return best;
 }
 
-// Original name unknown (KisakCOD: SND_FindFreeStreamChannel).
+// original name unknown
 static int SND_FindFreeStreamChannel(void)
 {
     int i;
@@ -1054,7 +1053,6 @@ int SND_PlayLocalSoundAliasByName(const char *aliasname, snd_alias_system_t syst
     return 0;
 }
 
-// retail 0x44bc50, unreferenced; KisakCOD SND_SetPauseSettings (SUPPORTED)
 void SND_SetPauseSettings(const Bool *pauseSettings)
 {
     int i;
@@ -1063,7 +1061,6 @@ void SND_SetPauseSettings(const Bool *pauseSettings)
         g_snd.pauseSettings[i] = pauseSettings[i];
 }
 
-// retail 0x44bc80, unreferenced; KisakCOD SND_ResetPauseSettingsToDefaults (SUPPORTED)
 void SND_ResetPauseSettingsToDefaults(void)
 {
     int i;
@@ -1149,7 +1146,6 @@ static void SND_UnpauseSounds(void)
     g_snd.pausetime = 0;
 }
 
-// Name from the Mac Steam symbols.
 void SND_UpdatePause(void)
 {
     Bool paused;
@@ -1480,7 +1476,7 @@ int SND_Is3DChannelPlaying(int index)
     return !SND_Is3DChannelFree(index) && !g_snd.chaninfo[index].startDelay;
 }
 
-// retail 0x44cdf0, unreferenced; name unknown
+// original name unknown
 int SND_IsStreamChannelPlaying(int index)
 {
     return !SND_IsStreamChannelFree(index) && !g_snd.chaninfo[index].startDelay;
@@ -2205,7 +2201,6 @@ void SND_Restore(MemoryFile *memFile)
         ;
 }
 
-// retail 0x44f360, unreferenced; CoD4 SND_RestoreEventually (SUPPORTED)
 void SND_RestoreEventually(int size, const void *data)
 {
     SND_StopSounds(SND_KEEP_MUSIC_AND_AMBIENT);
@@ -2359,11 +2354,9 @@ int SND_GetSoundOverlay(snd_overlay_type_t type, snd_overlay_info_t *info, int m
 
 
 
-// retail 0x44cd50, unreferenced; name unknown (busy and not delayed)
+// original name unknown
 
-// retail 0x44cda0, unreferenced; name unknown
+// original name unknown
 
 
-
-// unreferenced in retail (keeps the .bss layout)
 int sdF157;

@@ -95,8 +95,6 @@ void CG_BuildSolidList(void)
 
 static void Trace_CalcBounds( const float *start, const float *mins, const float *maxs, const float *end, float fraction, vec3_t bounds[2] );
 
-
-// from universal/q_shared.h, surfaceflags.h, com_math.h (not in the oc headers)
 #define SOLID_BMODEL 0xffffff
 #define CONTENTS_SOLID 0x00000001
 #define CONTENTS_BODY 0x02000000
@@ -121,13 +119,6 @@ inline void Vec3Lerp(const vec3_t start, const vec3_t end, float fraction, vec3_
     endpos[2] = start[2] + fraction * (end[2] - start[2]);
 }
 
-/*
-==================
-Trace_CalcBounds
-
-Bounds of the swept box from start to the fraction reached so far.
-==================
-*/
 static void Trace_CalcBounds( const float *start, const float *mins, const float *maxs, const float *end, float fraction, vec3_t bounds[2] )
 {
 	vec3_t hit;
@@ -325,7 +316,7 @@ int CG_PointContents( const float *point, int passEntityNum, int contentMask )
 }
 
 
-#if 0  // engine source
+#if 0
 int CG_PointContents(const vec_t *point, int passEntityNum, int contentmask)
 {
     int contents;
@@ -505,7 +496,7 @@ static void CG_TouchTriggerPrediction(void)
     }
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void CG_PredictPlayerState_Internal(void)
 {
     playerState_t *oldPlayerState;
@@ -660,7 +651,7 @@ void CG_PredictPlayerState(void)
     memcpy(&cg->predictedPlayerEntity.currentState, &cg->predictedPlayerEntity.nextState, sizeof(entityState_t));
 }
 
-#if 0  // engine source
+#if 0
 void CG_ClipMoveToEntities(const vec_t *start, const vec_t *mins, const vec_t *maxs, const vec_t *end, int skipNumber, int mask, int capsule, trace_t *tr)
 {
     int i;

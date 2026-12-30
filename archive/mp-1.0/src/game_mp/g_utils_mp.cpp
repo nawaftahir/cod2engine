@@ -3,25 +3,6 @@
 #include "../script/script_public.h"
 #include "../server_mp/server.h"
 
-/*
-=============
-G_FindStr
-
-Searches all active entities for the next one that holds
-the matching string at fieldofs (use the FOFS() macro) in the structure.
-
-Searches beginning at the entity after from, or the beginning if NULL
-NULL will be returned if the end of the list is reached.
-
-=============
-*/
-/*
-=============
-G_PickTarget
-
-Selects a random entity from among the targets
-=============
-*/
 #define MAXCHOICES 32
 
 static XModel* cached_models[MAX_MODELS];
@@ -142,11 +123,6 @@ int G_FindConfigstringIndex( const char *name, int start, int max, qboolean crea
 	return i;
 }
 
-/*
-================
-G_LocalizedStringIndex
-================
-*/
 int G_LocalizedStringIndex( const char *string )
 {
 	assert(string);
@@ -158,11 +134,6 @@ int G_LocalizedStringIndex( const char *string )
 	return G_FindConfigstringIndex( string, CS_LOCALIZED_STRINGS, MAX_LOCALIZED_STRINGS, level.initializing, "localized string" );
 }
 
-/*
-================
-G_ShaderIndex
-================
-*/
 int G_ShaderIndex( const char *name )
 {
 	char s[MAX_QPATH];
@@ -173,11 +144,6 @@ int G_ShaderIndex( const char *name )
 	return G_FindConfigstringIndex( s, CS_SHADERS, MAX_SHADERS, level.initializing, "shader" );
 }
 
-/*
-================
-G_ModelIndex
-================
-*/
 int G_ModelIndex( const char *name )
 {
 	int i;
@@ -219,84 +185,44 @@ int G_ModelIndex( const char *name )
 	return i;
 }
 
-/*
-=================
-G_GetModel
-=================
-*/
 XModel* G_GetModel( int index )
 {
 	assert(index > 0 && index < MAX_MODELS);
 	return cached_models[index];
 }
 
-/*
-================
-G_XModelBad
-================
-*/
 int G_XModelBad( int index )
 {
 	assert(index);
 	return XModelBad( G_GetModel(index) );
 }
 
-/*
-===============
-G_ModelName
-===============
-*/
 const char* G_ModelName( int index )
 {
 	assert((unsigned)index < MAX_MODELS);
 	return SV_GetConfigstringConst( CS_MODELS + index );
 }
 
-/*
-================
-G_TagIndex
-================
-*/
 int G_TagIndex( const char *name )
 {
 	return G_FindConfigstringIndex( name, CS_TAGS, MAX_TAGS, qtrue, NULL );
 }
 
-/*
-================
-G_EffectIndex
-================
-*/
 int G_EffectIndex( const char *name )
 {
 	return G_FindConfigstringIndex( name, CS_EFFECT_NAMES, MAX_EFFECT_NAMES, level.initializing, "effect" );
 }
 
-/*
-================
-G_ShellShockIndex
-================
-*/
 int G_ShellShockIndex( const char *name )
 {
 	return G_FindConfigstringIndex( name, CS_SHELLSHOCKS, MAX_SHELLSHOCKS, qtrue, NULL );
 }
 
-/*
-================
-G_SoundAliasIndex
-================
-*/
 int G_SoundAliasIndex( const char *name )
 {
 	return G_FindConfigstringIndex( name, CS_SOUND_ALIASES, MAX_SOUNDALIASES, qtrue, NULL );
 }
 
-/*
-=================
-G_DObjUpdate
-=================
-*/
 void G_DObjUpdate( gentity_t *ent )
 {
 	DObjModel_s dobjModels[DOBJ_MAX_SUBMODELS];
@@ -359,11 +285,6 @@ void G_DObjUpdate( gentity_t *ent )
 	G_UpdateTagInfoOfChildren(ent, qtrue);
 }
 
-/*
-================
-G_SetModel
-================
-*/
 void G_SetModel( gentity_t *ent, const char *modelName )
 {
 	int modelIndex;
@@ -378,11 +299,6 @@ void G_SetModel( gentity_t *ent, const char *modelName )
 	ent->model = modelIndex;
 }
 
-/*
-====================
-G_OverrideModel
-====================
-*/
 void G_OverrideModel( int modelIndex, const char *defaultModelName )
 {
 	assert(modelIndex);
@@ -394,11 +310,6 @@ void G_OverrideModel( int modelIndex, const char *defaultModelName )
 	Hunk_OverrideDataForFile(FILEDATA_XMODEL, modelName + 7, model);
 }
 
-/*
-=================
-G_EntAttach
-=================
-*/
 qboolean G_EntAttach( gentity_t *ent, const char *modelName, unsigned int tagName, qboolean ignoreCollision )
 {
 	int i;
@@ -434,11 +345,6 @@ qboolean G_EntAttach( gentity_t *ent, const char *modelName, unsigned int tagNam
 	return qfalse;
 }
 
-/*
-=================
-G_EntDetach
-=================
-*/
 qboolean G_EntDetach( gentity_t *ent, const char *modelName, unsigned int tagName )
 {
 	int i;
@@ -490,11 +396,6 @@ qboolean G_EntDetach( gentity_t *ent, const char *modelName, unsigned int tagNam
 	return qfalse;
 }
 
-/*
-=================
-G_EntDetachAll
-=================
-*/
 void G_EntDetachAll( gentity_t *ent )
 {
 	for ( int i = 0; i < MAX_MODEL_ATTACHMENTS + 1; i++ )
@@ -567,11 +468,6 @@ qboolean G_EntLinkToInternal( gentity_t *ent, gentity_t *parent, unsigned int ta
 	return qtrue;
 }
 
-/*
-=================
-G_EntLinkTo
-=================
-*/
 qboolean G_EntLinkTo( gentity_t *ent, gentity_t *parent, unsigned int tagName )
 {
 	if ( !G_EntLinkToInternal(ent, parent, tagName) )
@@ -583,11 +479,6 @@ qboolean G_EntLinkTo( gentity_t *ent, gentity_t *parent, unsigned int tagName )
 	return qtrue;
 }
 
-/*
-====================
-G_EntLinkToWithOffset
-====================
-*/
 qboolean G_EntLinkToWithOffset( gentity_t *ent, gentity_t *parent, unsigned int tagName, const vec3_t originOffset, const vec3_t anglesOffset )
 {
 	if ( !G_EntLinkToInternal(ent, parent, tagName) )
@@ -603,11 +494,6 @@ qboolean G_EntLinkToWithOffset( gentity_t *ent, gentity_t *parent, unsigned int 
 	return qtrue;
 }
 
-/*
-====================
-G_EntUnlink
-====================
-*/
 void G_EntUnlink( gentity_t *ent )
 {
 	tagInfo_s *tagInfo;
@@ -658,21 +544,11 @@ void G_EntUnlink( gentity_t *ent )
 	MT_Free(tagInfo, sizeof(*tagInfo));
 }
 
-/*
-===============
-G_EntIsLinkedTo
-===============
-*/
 qboolean G_EntIsLinkedTo( gentity_t *ent, gentity_t *parent )
 {
 	return ent->tagInfo && ent->tagInfo->parent == parent;
 }
 
-/*
-====================
-G_UpdateTagInfo
-====================
-*/
 void G_UpdateTagInfo( gentity_t *parent, qboolean bParentHasDObj )
 {
 	tagInfo_s *tagInfo = parent->tagInfo;
@@ -698,11 +574,6 @@ void G_UpdateTagInfo( gentity_t *parent, qboolean bParentHasDObj )
 	}
 }
 
-/*
-====================
-G_UpdateTagInfoOfChildren
-====================
-*/
 void G_UpdateTagInfoOfChildren( gentity_t *parent, qboolean bHasDObj )
 {
 	gentity_s *ent, *next;
@@ -746,11 +617,6 @@ void G_CalcTagParentAxis( gentity_t *ent, float parentAxis[4][3] )
 	}
 }
 
-/*
-=================
-G_CalcTagParentRelAxis
-=================
-*/
 void G_CalcTagParentRelAxis( gentity_t *ent, float parentAxis[4][3] )
 {
 	float invParentAxis[4][3];
@@ -787,11 +653,6 @@ void G_CalcTagAxis( gentity_t *ent, qboolean bAnglesOnly )
 	}
 }
 
-/*
-=================
-G_SetFixedLink
-=================
-*/
 void G_SetFixedLink( gentity_t *ent, int eAngles )
 {
 	tagInfo_s *tagInfo;
@@ -824,11 +685,6 @@ void G_SetFixedLink( gentity_t *ent, int eAngles )
 	}
 }
 
-/*
-=================
-G_GeneralLink
-=================
-*/
 void G_GeneralLink( gentity_t *ent )
 {
 	assert(ent->tagInfo);
@@ -843,31 +699,16 @@ void G_GeneralLink( gentity_t *ent )
 	SV_LinkEntity(ent);
 }
 
-/*
-====================
-G_SafeDObjFree
-====================
-*/
 void G_SafeDObjFree( gentity_t *ent )
 {
 	Com_SafeServerDObjFree(ent->s.number);
 }
 
-/*
-=================
-G_DObjUpdateServerTime
-=================
-*/
 int G_DObjUpdateServerTime( gentity_t *ent, qboolean bNotify )
 {
 	return SV_DObjUpdateServerTime(ent, level.frameTime * 0.001f, bNotify);
 }
 
-/*
-=================
-G_DObjCalcPose
-=================
-*/
 void G_DObjCalcPose( gentity_t *ent )
 {
 	void (*controller)(gentity_t *, int *);
@@ -892,11 +733,6 @@ void G_DObjCalcPose( gentity_t *ent )
 	SV_DObjCalcSkel(ent, partBits);
 }
 
-/*
-=================
-G_DObjCalcBone
-=================
-*/
 void G_DObjCalcBone( gentity_t *ent, int boneIndex )
 {
 	void (*controller)(gentity_t *, int *);
@@ -920,11 +756,6 @@ void G_DObjCalcBone( gentity_t *ent, int boneIndex )
 	SV_DObjCalcSkel(ent, partBits);
 }
 
-/*
-=================
-G_DObjGetLocalTagMatrix
-=================
-*/
 DObjAnimMat* G_DObjGetLocalTagMatrix( gentity_t *ent, unsigned int tagName )
 {
 	DObjAnimMat *mat;
@@ -943,11 +774,6 @@ DObjAnimMat* G_DObjGetLocalTagMatrix( gentity_t *ent, unsigned int tagName )
 	return &mat[boneIndex];
 }
 
-/*
-=================
-G_DObjGetWorldTagMatrix
-=================
-*/
 qboolean G_DObjGetWorldTagMatrix( gentity_t *ent, unsigned int tagName, float tagMat[4][3] )
 {
 	DObjAnimMat *mat;
@@ -972,11 +798,6 @@ qboolean G_DObjGetWorldTagMatrix( gentity_t *ent, unsigned int tagName, float ta
 	return qtrue;
 }
 
-/*
-=================
-G_DObjGetWorldTagPos
-=================
-*/
 qboolean G_DObjGetWorldTagPos( gentity_t *ent, unsigned int tagName, vec3_t pos )
 {
 	DObjAnimMat *mat;
@@ -1041,6 +862,18 @@ gentity_t *G_Find( gentity_t *from, int fieldofs, unsigned short match )
 	return NULL;
 }
 
+/*
+=============
+G_FindStr
+
+Searches all active entities for the next one that holds
+the matching string at fieldofs (use the FOFS() macro) in the structure.
+
+Searches beginning at the entity after from, or the beginning if NULL
+NULL will be returned if the end of the list is reached.
+
+=============
+*/
 gentity_t *G_FindStr( gentity_t *from, int fieldofs, const char *match )
 {
 	char *s;
@@ -1064,6 +897,13 @@ gentity_t *G_FindStr( gentity_t *from, int fieldofs, const char *match )
 	return NULL;
 }
 
+/*
+=============
+G_PickTarget
+
+Selects a random entity from among the targets
+=============
+*/
 gentity_t *G_PickTarget( unsigned short targetname )
 {
 	gentity_t *ent = NULL;
@@ -1101,11 +941,6 @@ gentity_t *G_PickTarget( unsigned short targetname )
 	return choice[rand() % num_choices];
 }
 
-/*
-====================
-G_InitGentity
-====================
-*/
 void G_InitGentity( gentity_t *ent )
 {
 	ent->nextFree = 0;
@@ -1120,11 +955,6 @@ void G_InitGentity( gentity_t *ent )
 	ent->freeAfterEvent = qfalse;
 }
 
-/*
-=================
-G_PrintEntities
-=================
-*/
 void G_PrintEntities()
 {
 	int i;
@@ -1147,11 +977,6 @@ void G_PrintEntities()
 	}
 }
 
-/*
-=================
-G_MaySpawnEntity
-=================
-*/
 bool G_MaySpawnEntity( gentity_t *e )
 {
 	if ( !e )
@@ -1224,11 +1049,6 @@ gentity_t* G_Spawn( void )
 	return e;
 }
 
-/*
-=================
-G_SpawnPlayerClone
-=================
-*/
 gentity_t* G_SpawnPlayerClone()
 {
 	gentity_t *e;
@@ -1251,11 +1071,6 @@ gentity_t* G_SpawnPlayerClone()
 	return e;
 }
 
-/*
-===============
-G_FreeEntityRefs
-===============
-*/
 void G_FreeEntityRefs( gentity_t *ent )
 {
 	gentity_t *other;
@@ -1331,11 +1146,6 @@ void G_FreeEntityRefs( gentity_t *ent )
 	}
 }
 
-/*
-===============
-G_GetPlayerCorpseIndex
-===============
-*/
 int G_GetPlayerCorpseIndex( gentity_t *ent )
 {
 	int num;
@@ -1394,11 +1204,6 @@ int G_GetFreePlayerCorpseIndex()
 	return bestIndex;
 }
 
-/*
-================
-PlayerCorpse_Free
-================
-*/
 void PlayerCorpse_Free( gentity_t *ent )
 {
 	int index;
@@ -1477,11 +1282,6 @@ void G_FreeEntity( gentity_t *ed )
 	assert(!ed->r.inuse);
 }
 
-/*
-=================
-G_FreeEntityDelay
-=================
-*/
 void G_FreeEntityDelay( gentity_t *ed )
 {
 	assert(g_scr_data.deletestruct);
@@ -1615,11 +1415,6 @@ void G_AddEvent( gentity_t *ent, int event, int eventParm )
 	ent->r.eventTime = level.time;
 }
 
-/*
-=================
-G_PlaySoundAliasAtPoint
-=================
-*/
 void G_PlaySoundAliasAtPoint( vec3_t origin, unsigned char alias )
 {
 	gentity_t *ent;
@@ -1631,11 +1426,6 @@ void G_PlaySoundAliasAtPoint( vec3_t origin, unsigned char alias )
 	}
 }
 
-/*
-================
-G_PlaySoundAlias
-================
-*/
 void G_PlaySoundAlias( gentity_t *ent, unsigned char alias )
 {
 	if ( alias )
@@ -1644,11 +1434,6 @@ void G_PlaySoundAlias( gentity_t *ent, unsigned char alias )
 	}
 }
 
-/*
-================
-G_PlaySoundAliasAsMaster
-================
-*/
 void G_PlaySoundAliasAsMaster( gentity_t *ent, unsigned char alias )
 {
 	if ( alias )
@@ -1728,17 +1513,11 @@ qboolean infront( gentity_t *self, gentity_t *other )
 	return qfalse;
 }
 
-// unreferenced; its name is not known
 int G_Unused( void )
 {
 	return 0;
 }
 
-/*
-====================
-G_SetConstString
-====================
-*/
 void G_SetConstString( unsigned short *to, const char *from )
 {
 	Scr_SetString(to, 0);

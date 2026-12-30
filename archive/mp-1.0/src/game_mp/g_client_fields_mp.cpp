@@ -26,11 +26,6 @@ void GScr_AddFieldsForClient();
 void Scr_SetClientField( gclient_t *client, int offset );
 void Scr_GetClientField( gclient_t *client, int offset );
 
-/*
-===============
-ClientScr_ReadOnly
-===============
-*/
 void ClientScr_ReadOnly( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	assert(pSelf);
@@ -38,11 +33,6 @@ void ClientScr_ReadOnly( gclient_t *pSelf, const game_client_field_t *pField )
 	Scr_Error(va("player field %s is read-only", pField->name));
 }
 
-/*
-===============
-ClientScr_SetSessionTeam
-===============
-*/
 void ClientScr_SetSessionTeam( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	unsigned short newTeam;
@@ -77,11 +67,6 @@ void ClientScr_SetSessionTeam( gclient_t *pSelf, const game_client_field_t *pFie
 	CalculateRanks();
 }
 
-/*
-===============
-ClientScr_GetSessionTeam
-===============
-*/
 void ClientScr_GetSessionTeam( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	assert(pSelf);
@@ -105,11 +90,6 @@ void ClientScr_GetSessionTeam( gclient_t *pSelf, const game_client_field_t *pFie
 	}
 }
 
-/*
-===============
-ClientScr_SetSessionState
-===============
-*/
 void ClientScr_SetSessionState( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	unsigned short newState;
@@ -142,11 +122,6 @@ void ClientScr_SetSessionState( gclient_t *pSelf, const game_client_field_t *pFi
 	}
 }
 
-/*
-===============
-ClientScr_GetSessionState
-===============
-*/
 void ClientScr_GetSessionState( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	assert(pSelf);
@@ -171,11 +146,6 @@ void ClientScr_GetSessionState( gclient_t *pSelf, const game_client_field_t *pFi
 	}
 }
 
-/*
-===============
-ClientScr_SetMaxHealth
-===============
-*/
 void ClientScr_SetMaxHealth( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	gentity_t *ent;
@@ -194,11 +164,6 @@ void ClientScr_SetMaxHealth( gclient_t *pSelf, const game_client_field_t *pField
 	pSelf->ps.stats[STAT_MAX_HEALTH] = pSelf->sess.maxHealth;
 }
 
-/*
-===============
-ClientScr_SetScore
-===============
-*/
 void ClientScr_SetScore( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	int score;
@@ -209,11 +174,6 @@ void ClientScr_SetScore( gclient_t *pSelf, const game_client_field_t *pField )
 	CalculateRanks();
 }
 
-/*
-===============
-ClientScr_SetSpectatorClient
-===============
-*/
 void ClientScr_SetSpectatorClient( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	int iNewSpectatorClient;
@@ -227,11 +187,6 @@ void ClientScr_SetSpectatorClient( gclient_t *pSelf, const game_client_field_t *
 	pSelf->sess.forceSpectatorClient = iNewSpectatorClient;
 }
 
-/*
-===============
-ClientScr_SetStatusIcon
-===============
-*/
 void ClientScr_SetStatusIcon( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	const char *pszIcon;
@@ -241,11 +196,6 @@ void ClientScr_SetStatusIcon( gclient_t *pSelf, const game_client_field_t *pFiel
 	pSelf->sess.status_icon = GScr_GetStatusIconIndex(pszIcon);
 }
 
-/*
-===============
-ClientScr_GetStatusIcon
-===============
-*/
 void ClientScr_GetStatusIcon( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	char szConfigString[MAX_STRING_CHARS];
@@ -263,11 +213,6 @@ void ClientScr_GetStatusIcon( gclient_t *pSelf, const game_client_field_t *pFiel
 	Scr_AddString(szConfigString);
 }
 
-/*
-===============
-ClientScr_SetHeadIcon
-===============
-*/
 void ClientScr_SetHeadIcon( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	const char *pszIcon;
@@ -281,11 +226,6 @@ void ClientScr_SetHeadIcon( gclient_t *pSelf, const game_client_field_t *pField 
 	pEnt->s.iHeadIcon = GScr_GetHeadIconIndex(pszIcon);
 }
 
-/*
-===============
-ClientScr_GetHeadIcon
-===============
-*/
 void ClientScr_GetHeadIcon( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	gentity_t *ent;
@@ -309,11 +249,6 @@ void ClientScr_GetHeadIcon( gclient_t *pSelf, const game_client_field_t *pField 
 	}
 }
 
-/*
-===============
-ClientScr_SetHeadIconTeam
-===============
-*/
 void ClientScr_SetHeadIconTeam( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	unsigned short sTeam;
@@ -337,7 +272,6 @@ void ClientScr_SetHeadIconTeam( gclient_t *pSelf, const game_client_field_t *pFi
 	{
 		pEnt->s.iHeadIconTeam = TEAM_AXIS;
 	}
-	// the test is inverted: "spectator" errors and every other string sets TEAM_SPECTATOR
 	else if ( sTeam != scr_const.spectator )
 	{
 		pEnt->s.iHeadIconTeam = TEAM_SPECTATOR;
@@ -348,11 +282,6 @@ void ClientScr_SetHeadIconTeam( gclient_t *pSelf, const game_client_field_t *pFi
 	}
 }
 
-/*
-===============
-ClientScr_GetHeadIconTeam
-===============
-*/
 void ClientScr_GetHeadIconTeam( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	gentity_t *ent;
@@ -379,55 +308,30 @@ void ClientScr_GetHeadIconTeam( gclient_t *pSelf, const game_client_field_t *pFi
 	}
 }
 
-/*
-===============
-ClientScr_SetArchiveTime
-===============
-*/
 void ClientScr_SetArchiveTime( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	assert(pSelf);
 	pSelf->sess.archiveTime = (int)(Scr_GetFloat(0) * 1000.0f);
 }
 
-/*
-===============
-ClientScr_GetArchiveTime
-===============
-*/
 void ClientScr_GetArchiveTime( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	assert(pSelf);
 	Scr_AddFloat((float)pSelf->sess.archiveTime * 0.001f);
 }
 
-/*
-===============
-ClientScr_SetPSOffsetTime
-===============
-*/
 void ClientScr_SetPSOffsetTime( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	assert(pSelf);
 	pSelf->sess.psOffsetTime = Scr_GetInt(0);
 }
 
-/*
-===============
-ClientScr_GetPSOffsetTime
-===============
-*/
 void ClientScr_GetPSOffsetTime( gclient_t *pSelf, const game_client_field_t *pField )
 {
 	assert(pSelf);
 	Scr_AddInt(pSelf->sess.archiveTime);
 }
 
-/*
-===============
-GScr_AddFieldsForClient
-===============
-*/
 void GScr_AddFieldsForClient()
 {
 	const game_client_field_t *f;
@@ -441,11 +345,6 @@ void GScr_AddFieldsForClient()
 	}
 }
 
-/*
-===============
-Scr_SetClientField
-===============
-*/
 void Scr_SetClientField( gclient_t *client, int offset )
 {
 	const game_client_field_t *f;
@@ -467,11 +366,6 @@ void Scr_SetClientField( gclient_t *client, int offset )
 	}
 }
 
-/*
-===============
-Scr_GetClientField
-===============
-*/
 void Scr_GetClientField( gclient_t *client, int offset )
 {
 	const game_client_field_t *f;
@@ -509,6 +403,6 @@ static const game_client_field_t g_client_fields[] =
 	{ "archivetime", CFOFS( sess.archiveTime ), F_FLOAT, ClientScr_SetArchiveTime, ClientScr_GetArchiveTime },
 	{ "psoffsettime", CFOFS( sess.psOffsetTime ), F_INT, ClientScr_SetPSOffsetTime, ClientScr_GetPSOffsetTime },
 	{ "pers", CFOFS( sess.scriptPersId ), F_OBJECT, ClientScr_ReadOnly, NULL },
-	{ NULL, 0, F_INT, NULL, NULL } // field terminator
+	{ NULL, 0, F_INT, NULL, NULL }
 };
 

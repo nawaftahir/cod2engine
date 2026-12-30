@@ -1,4 +1,3 @@
-// Image setup, card-memory accounting and texel upload shared by the image loaders.
 #include "r_local.h"
 #include <string.h>
 #include "universal/com_math.h"
@@ -9,7 +8,6 @@ void Image_CreateCubeTexture(GfxImage *image, int edgeLen, int mipmapCount, D3DF
 void Image_TrackTexture(GfxImage *image, int imageFlags, D3DFORMAT format, int width, int height, int depth);
 void Image_PicmipForSemantic(unsigned char semantic, Picmip *picmip);
 
-// Name from KisakCOD (CoD4); 0x1000e840.
 static int Image_SourceBytesPerSlice(D3DFORMAT format, int width, int height)
 {
     switch (format)
@@ -38,7 +36,6 @@ static int Image_SourceBytesPerSlice(D3DFORMAT format, int width, int height)
     }
 }
 
-// Name from KisakCOD (CoD4); 0x1000e900.
 static void Image_Upload2D_CopyDataBlock(int width, int height, const unsigned char *src, D3DFORMAT format, int dstPitch, unsigned char *dst)
 {
     int srcStride;
@@ -87,7 +84,6 @@ static void Image_Upload2D_CopyDataBlock(int width, int height, const unsigned c
     }
 }
 
-// Name UNCONFIRMED (Mac 1.3 inlines the 2D/cube upload into Image_UploadData); 0x1000ea20.
 void Image_Upload2D(GfxImage *image, D3DFORMAT format, D3DCUBEMAP_FACES cubemapFace, unsigned int mipLevel, const unsigned char *src)
 {
     D3DLOCKED_RECT lockedRect;
@@ -110,7 +106,6 @@ void Image_Upload2D(GfxImage *image, D3DFORMAT format, D3DCUBEMAP_FACES cubemapF
     }
 }
 
-// Name UNCONFIRMED; 0x1000ec00.
 void Image_Upload3D(GfxImage *image, D3DFORMAT format, unsigned int mipLevel, const unsigned char *src)
 {
     D3DLOCKED_BOX lockedBox;
@@ -136,7 +131,6 @@ void Image_Upload3D(GfxImage *image, D3DFORMAT format, unsigned int mipLevel, co
     R_DX_CALL(image->texture.volmap->UnlockBox( mipLevel ));
 }
 
-// Mac 1.3 r_image_load_common; inlined at every call site in retail 1.0.
 void Image_UploadData(GfxImage *image, D3DFORMAT format, D3DCUBEMAP_FACES cubemapFace, unsigned int mipLevel, const unsigned char *src)
 {
     if (image->mapType == 4)
@@ -145,7 +139,6 @@ void Image_UploadData(GfxImage *image, D3DFORMAT format, D3DCUBEMAP_FACES cubema
         Image_Upload2D(image, format, cubemapFace, mipLevel, src);
 }
 
-// Name UNCONFIRMED; Retail 1000eda0/31, no callers in retail: smallest block edge for a format.
 int Image_FormatMinSize(D3DFORMAT format)
 {
     if (format == D3DFMT_DXT1 || format == D3DFMT_DXT3 || format == D3DFMT_DXT5)
@@ -153,7 +146,6 @@ int Image_FormatMinSize(D3DFORMAT format)
     return 1;
 }
 
-// Name UNCONFIRMED (Mac 1.3 inlines this into Image_Setup); 0x1000edc0.
 static void Image_ClampPicmip(D3DFORMAT format, int width, int height, Picmip *picmip)
 {
     int minSize;
@@ -178,7 +170,6 @@ static void Image_ClampPicmip(D3DFORMAT format, int width, int height, Picmip *p
     }
 }
 
-// Mac 1.3 name (likely); Retail 1000ee10/21, no callers in retail (Setup inlines it).
 void Image_GetPicmip(const GfxImage *image, Picmip *picmip)
 {
     if (!image->noPicmip)
@@ -216,13 +207,11 @@ void Image_Setup(GfxImage *image, int width, int height, int depth, int imageFla
     Image_TrackTexture(image, imageFlags, imageFormat, width, height, depth);
 }
 
-// Mac 1.3 name (likely); Retail 1000ef30/1, no callers in retail.
 D3DCUBEMAP_FACES Image_CubemapFace(int face)
 {
     return (D3DCUBEMAP_FACES)face;
 }
 
-// Name from KisakCOD (CoD4); 0x1000ef40.
 static int Image_GetCardMemoryAmountForMipLevel(D3DFORMAT format, int width, int height, int depth)
 {
     switch (format)

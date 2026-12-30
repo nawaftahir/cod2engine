@@ -1,4 +1,3 @@
-// Material globals and vertex declarations.
 #include "r_local.h"
 #include "universal/com_math.h"
 #include <dxerr9.h>
@@ -13,7 +12,7 @@ int Com_sprintf(char *dest, unsigned int size, const char *format, ...);
 #include "gfx.h"
 #include "r_material_globals.h"
 
-// Unreferenced 16 bytes before materialGlobals in retail; name unknown.
+// original name unknown
 int r_materialUnknown[4];
 MaterialGlobals materialGlobals;
 
@@ -36,7 +35,6 @@ static bool Material_FindShaderSlot(const char *name, int shaderType, int shader
 MaterialShader *Material_FindShader(const char *name, int shaderType, int shaderVersion);
 void Material_SetShader(const char *name, int shaderType, int shaderVersion, MaterialShader *shader);
 
-// Partial layouts: only the fields read here (offsets Retail on the 1.0 binary).
 struct RefractTechnique
 {
     unsigned char pad0[4];
@@ -55,7 +53,6 @@ struct RefractMaterial
     RefractTechniqueSet *techniqueSet;
 };
 
-// Partial layouts (Mac 1.3 Material; offsets Retail on PC 1.0).
 struct MaterialInfoView
 {
     const char *name;
@@ -120,8 +117,6 @@ void Image_PicmipForSemantic(unsigned char semantic, Picmip *picmip);
 void R_SetPicmip();
 void RB_BindWhiteImages();
 
-
-// Retail 1018e988: actual pointer destinations, not offsets into a second state block.
 static const BuiltInMaterialTable s_builtInMaterials[] =
 {
     { "$default", &rgp.defaultMaterial },
@@ -154,7 +149,6 @@ static const BuiltInMaterialTable s_builtInMaterials[] =
     { "filter_symmetric_8", &rgp.symmetricFilterMaterial[7] }
 };
 
-// Retail 1018ea68, enabled by r_testFillEnable at101ce79c.
 static const BuiltInMaterialTable s_fillTestMaterials[] =
 {
     { "filltest_normal", &rgp.normalFillMaterial },
@@ -227,7 +221,6 @@ static const stream_dest_info_t s_streamDestInfo[12] =
     { D3DDECLUSAGE_TEXCOORD, 7 },
 };
 
-// Retail 1018eb34: retained technique types; three debug-only routes are unused.
 extern const byte g_useTechnique[34] =
 {
     1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,
@@ -279,26 +272,20 @@ static bool Material_Compare(const Material *left, const Material *right);
 void Material_Sort();
 int Material_LoadFile(const char *filename, int *file);
 
-// Name unconfirmed; Retail 10016290/1: an empty function; retail has an uncalled copy.
 void Material_NoOp16290()
 {
 }
 
-// Name unconfirmed; Retail 100162a0/1: an empty function; retail has an uncalled copy.
 void Material_NoOp162a0()
 {
 }
 
-// Retail 100162b0/11 (Mac 1.3 name); retail has an uncalled copy.
 void *Material_Alloc(int size)
 {
     return ri.Hunk_AllocInternal(size);
 }
 
 
-
-/* Name unconfirmed; Retail 100162c0/198, uncalled in retail. The log strings
-   name its parameters (mtlShader, shader->vs, shader->ps). */
 void Material_CreateShaderPtr(const MaterialShader *mtlShader, MaterialShaderPtr *shader)
 {
     if (!mtlShader->shaderType)
@@ -308,8 +295,6 @@ void Material_CreateShaderPtr(const MaterialShader *mtlShader, MaterialShaderPtr
 }
 
 
-
-// Retail 10016390: this routine copies a literal without incrementing the count.
 const float *Material_RegisterLiteral(const float *literal)
 {
     int index;
@@ -330,15 +315,11 @@ const float *Material_RegisterLiteral(const float *literal)
 }
 
 
-
-// Name unconfirmed; Retail 10016430/11: only Material_Shutdown calls it (inlined in retail).
 void Material_ClearLiteralTable()
 {
     materialGlobals.literalCount = 0;
 }
 
-
-// Retail 10016440: folded hash, case-sensitive identity and a 63-string limit.
 const char *Material_RegisterString(const char *string)
 {
     int hash = R_HashString(string) & 63;
@@ -359,8 +340,6 @@ const char *Material_RegisterString(const char *string)
 }
 
 
-
-// Names unconfirmed: the four table clears also exist inlined in Material_Shutdown.
 void Material_ClearStringTable()
 {
     unsigned int index;
@@ -373,15 +352,11 @@ void Material_ClearStringTable()
 }
 
 
-
-// Name unconfirmed; Retail 10016560/39, used by the technique, technique-set and material hash lookups (inlined in retail).
 int Material_HashName1024(const char *name)
 {
     return R_HashAssetName(name) & 0x3ff;
 }
 
-
-// CoD4 name; Retail 10016590/35, used by Material_AllocVertexDecl (inlined in retail).
 int Material_HashVertexDecl(const MaterialStreamRouting *routingData, int streamCount)
 {
     int hash;
@@ -442,8 +417,6 @@ static IDirect3DVertexDeclaration9 *Material_BuildVertexDecl(const MaterialStrea
 }
 
 
-
-// Retail 10016740: reload the declaration pointer after each device call.
 __declspec(noinline) void Material_BuildVertexDecls(MaterialVertexDeclaration **declaration)
 {
     for (int type = 0; type < 4; ++type)
@@ -490,8 +463,6 @@ MaterialVertexDeclaration *Material_AllocVertexDecl(MaterialStreamRouting *routi
 }
 
 
-
-// Retail 10016890: technique-set subtraction is in140-byte elements.
 static bool Material_Compare(const Material *left, const Material *right)
 {
     int diff = (int)left->info.sortKey - (int)right->info.sortKey;
@@ -505,8 +476,6 @@ static bool Material_Compare(const Material *left, const Material *right)
 }
 
 
-
-// Slot helpers: retail passes the name in EDI and the slot out-pointer in EBX (LTCG).
 static bool MaterialTechnique_FindHashLocation(const char *name, int *slot)
 {
     int hash;
@@ -548,8 +517,6 @@ void Material_SetTechnique(const char *name, MaterialTechnique *technique)
 }
 
 
-
-// Name unconfirmed; Retail 100169b0/1: an empty function; retail has an uncalled copy.
 void Material_ReleaseTechniqueTable()
 {
 }
@@ -606,8 +573,6 @@ void Material_SetTechniqueSet(const char *name, MaterialTechniqueSet *techniqueS
 }
 
 
-
-// Name unconfirmed; Retail 10016a80/1: an empty function; retail has an uncalled copy.
 void Material_ReleaseTechniqueSetTable()
 {
 }
@@ -664,8 +629,6 @@ void Material_SetStateMap(const char *name, MaterialStateMap *stateMap)
 }
 
 
-
-// Name unconfirmed; Retail 10016ba0/1: an empty function; retail has an uncalled copy.
 void Material_ReleaseStateMapTable()
 {
 }
@@ -683,8 +646,6 @@ void Material_ClearStateMapTable()
 }
 
 
-
-// Name unconfirmed; Retail 10016bd0/49, used by the shader table lookups (inlined in retail).
 int Material_HashShaderName(const char *name, int shaderType, int shaderVersion)
 {
     return R_HashAssetName(name) + shaderType * 97 + shaderVersion;
@@ -734,8 +695,6 @@ void Material_SetShader(const char *name, int shaderType, int shaderVersion, Mat
 }
 
 
-
-// Name unconfirmed; Retail 10016d40/23, loop body of Material_ReleaseShaders (inlined in retail).
 void Material_ReleaseShader(MaterialShader *shader)
 {
     if (!shader->shaderType)
@@ -744,8 +703,6 @@ void Material_ReleaseShader(MaterialShader *shader)
         shader->u.ps->Release();
 }
 
-
-// Name unconfirmed; Retail 10016d60/69, loop body of Material_ReloadShaders (inlined in retail).
 void Material_ReloadShader(MaterialShader *shader)
 {
     HRESULT hr;
@@ -758,8 +715,6 @@ void Material_ReloadShader(MaterialShader *shader)
         ri.Error(ERR_FATAL, "Couldn't reload shader '%s' when recovering from a lost device: %s (0x%08x)\n", shader->name, DXGetErrorDescription9(hr), hr);
 }
 
-
-// Name unconfirmed (Mac 1.3 inlines this into Material_ReleaseAll).
 void Material_ReleaseShaders()
 {
     unsigned int shaderIndex;
@@ -774,8 +729,6 @@ void Material_ReleaseShaders()
 }
 
 
-
-// Name unconfirmed (Mac 1.3 inlines this into Material_ReloadAll).
 void Material_ReloadShaders()
 {
     unsigned int shaderIndex;
@@ -790,16 +743,12 @@ void Material_ReloadShaders()
 }
 
 
-
-// Name unconfirmed; Retail 10016e50/23, used by Material_Shutdown (inlined in retail).
 void Material_ClearShaderTable()
 {
     Material_ReleaseShaders();
     memset(materialGlobals.shaderTable, 0, sizeof(materialGlobals.shaderTable));
 }
 
-
-// Retail 10016e70: sort the existing table, then publish every sorted index.
 #if GFX_VERSION >= 13
 void R_SyncRenderThread();
 #endif
@@ -814,8 +763,6 @@ void Material_Sort()
 }
 
 
-
-// Keep the accepted outlined body; CoD4 name (EAX material, CX slot).
 __declspec(noinline) static void Material_Add(Material *material, unsigned short hashIndex)
 {
     Material **slot = &rg.materialHashTable[hashIndex];
@@ -860,8 +807,6 @@ Material *Material_Duplicate(const Material *mtlCopy, const char *name)
 
 
 
-
-// CoD4 name; Retail 10016fe0/51, failure path of Material_Register (inlined in retail).
 Material *Material_MakeDefault(const char *name)
 {
     if (!rgp.defaultMaterial)
@@ -884,8 +829,6 @@ Bool Material_IsDefault(const Material *material)
 
 
 
-
-// Retail passes the name in EBX (LTCG).
 static void Material_GetHashIndex(const char *name, unsigned short *hashIndex, bool *found)
 {
     Material **hashTable = rg.materialHashTable;
@@ -904,8 +847,6 @@ static void Material_GetHashIndex(const char *name, unsigned short *hashIndex, b
 }
 
 
-
-// Retail 10017100/144: failed loads duplicate the default under the requested name.
 Material *Material_Register(const char *name, int imageTrack)
 {
     unsigned short hashIndex;
@@ -921,8 +862,6 @@ Material *Material_Register(const char *name, int imageTrack)
 }
 
 
-
-// Retail 10017190/88; helper name unconfirmed.
 static void Material_RegisterRawMaterial()
 {
     rgp.rawMaterial = Material_Register("$raw", 0);
@@ -934,8 +873,6 @@ static void Material_RegisterRawMaterial()
 }
 
 
-
-// Retail 100171f0/81: a default raw material never releases or loads an image.
 Material *Material_RegisterRawImage(const char *name, int imageTrack)
 {
     if (Material_IsDefault(rgp.rawMaterial))
@@ -947,8 +884,6 @@ Material *Material_RegisterRawImage(const char *name, int imageTrack)
 }
 
 
-
-// CoD4 name.
 Material *Material_Find(const char *name)
 {
     unsigned short hashIndex;
@@ -961,8 +896,6 @@ Material *Material_Find(const char *name)
 }
 
 
-
-// Retail 10017290/29: API59 retains its unused middle argument.
 Material *Material_RegisterHandle(const char *name, int baseImageFlags, int imageTrack)
 {
     if (!*name)
@@ -971,8 +904,6 @@ Material *Material_RegisterHandle(const char *name, int baseImageFlags, int imag
 }
 
 
-
-// Retail 100172b0/30: empty names return the live default material.
 Material *R_RegisterRawImage(const char *name, int baseImageFlags, int imageTrack)
 {
     if (!*name)
@@ -981,8 +912,6 @@ Material *R_RegisterRawImage(const char *name, int baseImageFlags, int imageTrac
 }
 
 
-
-// Name unconfirmed; Retail 100172d0/33, retail has an uncalled copy.
 void Material_ForEachRegistered(void (*callback)(Material *, int), int arg)
 {
     for (unsigned int slot = 0; slot < 1024; ++slot)
@@ -1022,8 +951,6 @@ bool R_IsMaterialRefractive(const RefractMaterial *material)
 }
 
 
-
-// Retail 10017350/71; helper CoD4 name.
 static void Material_LoadBuiltIn(const BuiltInMaterialTable *table, int count)
 {
     for (int index = 0; index < count; ++index)
@@ -1035,8 +962,6 @@ static void Material_LoadBuiltIn(const BuiltInMaterialTable *table, int count)
 }
 
 
-
-// Name unconfirmed; Retail 100173a0/59, tail of Material_Init (inlined in retail; retail also has an uncalled copy).
 void Material_InitRawMaterial()
 {
     Material_RegisterRawMaterial();
@@ -1047,8 +972,6 @@ void Material_InitRawMaterial()
     }
 }
 
-
-// Retail 100173e0/124: share the raw image binding without overwriting its sampler.
 void Material_Init()
 {
     memset(&materialGlobals, 0, sizeof(materialGlobals));
@@ -1059,15 +982,11 @@ void Material_Init()
     Material_InitRawMaterial();
 }
 
-
-// Mac name; Retail 10017460/1: an empty function; retail has an uncalled copy.
 void Material_FinishLoading()
 {
 }
 
 
-
-// Name unconfirmed.
 void Material_ReleaseVertexDecls()
 {
     int declIndex;
@@ -1141,8 +1060,6 @@ void Material_Shutdown()
 }
 
 
-
-// Name unconfirmed; Retail 100175f0/39, shutdown tail used by R_Shutdown (inlined in retail; retail also has an uncalled copy).
 void Material_ClearAll()
 {
     Material_Shutdown();
@@ -1151,24 +1068,18 @@ void Material_ClearAll()
     rgp.materialCount = 0;
 }
 
-
-// Name unconfirmed; Retail 10017620/10, used by R_RecoverLostDevice (inlined in retail).
 void Material_ReleaseDeviceObjects()
 {
     Material_ReleaseVertexDecls();
     Material_ReleaseShaders();
 }
 
-
-// Name unconfirmed; Retail 10017630/10, used by R_RecoverLostDevice (inlined in retail).
 void Material_ReloadDeviceObjects()
 {
     Material_ReloadAll();
     Material_ReloadShaders();
 }
 
-
-// Retail 10017640/195: visit each non-water image once, in descending address order.
 void Material_ReloadTextures(Material *material)
 {
     unsigned int count = material->textureCount;
@@ -1193,16 +1104,12 @@ void Material_ReloadTextures(Material *material)
     }
 }
 
-
-// CoD4 name; Retail 10017710/19 (tail call to Image_UpdatePicmip), retail has an uncalled copy.
 void Material_UpdatePicmipForTexdef(MaterialTextureDef *texture)
 {
     if (texture->semantic != 5 && texture->u.image)
         Image_UpdatePicmip(texture->u.image);
 }
 
-
-// Retail 10017730/357: a platform-zero change alone triggers release and reload.
 void Material_UpdatePicmipAll()
 {
     R_SetPicmip();
@@ -1222,8 +1129,6 @@ void Material_UpdatePicmipAll()
 }
 
 
-
-// Retail 100178b0/137: use the loaded material; never load a new one for this command.
 void R_Cmd_ReloadMaterialTextures()
 {
     if (ri.Cmd_Argc() != 2)
@@ -1243,8 +1148,6 @@ void R_Cmd_ReloadMaterialTextures()
 }
 
 
-
-// Retail 10017940/50: helper to open material file.
 int Material_LoadFile(const char *filename, int *file)
 {
     char fullFilename[64];

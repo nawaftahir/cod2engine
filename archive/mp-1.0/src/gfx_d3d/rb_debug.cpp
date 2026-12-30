@@ -1,4 +1,3 @@
-// Debug drawing; PC instructions pinned in proof/nov02_debug_render_primary.asm.
 #include "gfx.h"
 #include "rb_tess.h"
 #include <math.h>
@@ -26,7 +25,6 @@ typedef char debugDrawLayoutCheck[(sizeof(GfxPointVertex) == 16
 
 void R_ConvertColorToBytes(const vec_t *colorFloat, byte *colorBytes);
 
-// Retail 10034010: null means white; non-null color truncates in BGRA order.
 static int RB_AddDebugLine(const float *start, const float *end, const float *color,
     bool depthTest, int count, int limit, GfxPointVertex *vertices)
 {
@@ -49,7 +47,6 @@ int RB_EndDebugLines(bool depthTest, int count, const GfxPointVertex *vertices)
     return 0;
 }
 
-// Retail 100340f0: the two physical vertex formats keep the same debug frame.
 static void RB_SetDebugVertex(int index, const float *xyz, GfxColor color)
 {
     if (r_rendererInUse->current.integer == 2)
@@ -71,7 +68,6 @@ static void RB_SetDebugVertex(int index, const float *xyz, GfxColor color)
     }
 }
 
-// Retail 100341d0: fan winding is first/current/previous, with live counters.
 static void RB_DrawPolyInteriors()
 {
     RB_BeginSurface(rgp.whiteMaterial, 3, 0);
@@ -98,7 +94,6 @@ static void RB_DrawPolyInteriors()
     RB_EndSurface();
 }
 
-// Retail 100343d0: outlines use white, not the polygon fill color.
 static void RB_DrawPolyOutlines()
 {
     GfxPointVertex *vertices = (GfxPointVertex *)ri.Z_MallocInternal(0xaa50);
@@ -118,7 +113,6 @@ static void RB_DrawPolyOutlines()
     ri.Z_FreeInternal(vertices);
 }
 
-// Mac name; Retail 100344c0/58, inlined into RB_DrawDebug.
 void RB_DrawDebugPolys()
 {
     if (backEndData->debugGlobals.polyCount)
@@ -131,7 +125,6 @@ void RB_DrawDebugPolys()
     }
 }
 
-// Retail 10034500: flush whenever depth testing changes between lines.
 static void RB_DrawDebugLines(trDebugLine_t *lines, int count)
 {
     if (!count)
@@ -156,7 +149,6 @@ static void RB_DrawDebugLines(trDebugLine_t *lines, int count)
     ri.Z_FreeInternal(vertices);
 }
 
-// Retail 100345e0: text uses the live backend camera, font and final counters.
 static void RB_DrawDebugStrings(trDebugString_t *strings, int count)
 {
     if (!count)
@@ -177,7 +169,6 @@ static void RB_DrawDebugStrings(trDebugString_t *strings, int count)
         RB_EndSurface();
 }
 
-// Retail 10034700: expiration is inclusive and position oscillates sideways.
 static void RB_DrawDebugPlumes(const GfxViewParms *view)
 {
     for (int index = 0; index < backEndData->debugGlobals.plumeCount; ++index)
@@ -199,7 +190,6 @@ static void RB_DrawDebugPlumes(const GfxViewParms *view)
     }
 }
 
-// Retail 10034840: reload frame ownership after each callback group.
 void RB_DrawDebug(const GfxViewParms *view)
 {
     RB_DrawDebugPlumes(view);

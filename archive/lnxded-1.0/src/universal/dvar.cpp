@@ -70,7 +70,6 @@ bool Dvar_IsValidName(const char *dvarName)
 	return true;
 }
 
-// temporary vectors for string conversions; the ring wraps when full
 static float *Dvar_AllocVector(unsigned int componentCount)
 {
 	float *vector;
@@ -83,7 +82,6 @@ static float *Dvar_AllocVector(unsigned int componentCount)
 	return vector;
 }
 
-// current, latched and reset share one allocation
 static void Dvar_AllocVectors(dvar_t *dvar)
 {
 	dvar->current.vector = (float *)Z_Malloc(3 * dvar->type * sizeof(float));
@@ -106,7 +104,6 @@ static void Dvar_FreeNameString(const char *name)
 	Z_Free((void *)name);
 }
 
-// the empty string, single digits and "on"/"off" are shared constants
 static const char *Dvar_InternString(const char *string)
 {
 	unsigned int length;
@@ -305,7 +302,6 @@ static float *Dvar_StringToVec4(const char *string)
 	return vector;
 }
 
-// accepts a name, an index, or an unambiguous name prefix
 static int Dvar_StringToEnum(const DvarLimits *domain, const char *string)
 {
 	int stringIndex;
@@ -994,7 +990,6 @@ void Dvar_Shutdown()
 	memset(dvarHashTable, 0, sizeof(dvarHashTable));
 }
 
-// turns a registered dvar back into an external string dvar
 static void Dvar_PerformUnregistration(dvar_t *dvar)
 {
 	float *vector;
@@ -1446,7 +1441,6 @@ void Dvar_SetFloatFromSource(dvar_t *dvar, float value, DvarSetSource source)
 	Dvar_SetVariant(dvar, newValue, source);
 }
 
-// tests the vec4 type, so a vec2 dvar always takes the string path
 void Dvar_SetVec2FromSource(dvar_t *dvar, float x, float y, DvarSetSource source)
 {
 	DvarValue newValue;
@@ -1691,7 +1685,6 @@ void Dvar_SetStringByName(const char *dvarName, const char *value)
 		Dvar_RegisterString(dvarName, value, DVAR_EXTERNAL);
 }
 
-// the fallback passes byte components to a %g format unconverted
 void Dvar_SetColorByName(const char *dvarName, unsigned char r, unsigned char g, unsigned char b, unsigned char a)
 {
 	dvar_t *dvar;
@@ -1761,7 +1754,6 @@ void Dvar_Init()
 	Dvar_AddCommands();
 }
 
-// walks the registration chain from the first pool entry
 void Dvar_ClearServerInfoNoUpdateFlags()
 {
 	dvar_t *dvar;
@@ -1783,7 +1775,6 @@ bool Dvar_AnyLatchedValues()
 	return false;
 }
 
-// packs "name\0value\0" pairs; a NULL buffer only measures
 int Dvar_SaveDvars(char *buffer, int flags)
 {
 	dvar_t *dvar;

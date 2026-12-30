@@ -3,11 +3,6 @@
 
 void NET_OutOfBandVoiceData( netsrc_t sock, netadr_t adr, byte *format, int len );
 
-/*
-==================
-SV_WriteClientVoiceData
-==================
-*/
 void SV_WriteClientVoiceData( client_t *client, msg_t *msg )
 {
 	int i;
@@ -50,22 +45,12 @@ void SV_SendClientVoiceData( client_t *client )
 	client->voicePacketCount = 0;
 }
 
-/*
-==================
-SV_ClientWantsVoiceData
-==================
-*/
 bool SV_ClientWantsVoiceData( int clientNum )
 {
 	assert(clientNum >= 0 && clientNum < MAX_CLIENTS);
 	return svs.clients[clientNum].sendVoice;
 }
 
-/*
-==================
-SV_ClientHasClientMuted
-==================
-*/
 bool SV_ClientHasClientMuted( int listener, int talker )
 {
 	assert(listener >= 0 && listener < MAX_CLIENTS);
@@ -73,11 +58,6 @@ bool SV_ClientHasClientMuted( int listener, int talker )
 	return svs.clients[listener].muteList[talker];
 }
 
-/*
-==================
-SV_QueueVoicePacket
-==================
-*/
 void SV_QueueVoicePacket( int talkerNum, int clientNum, VoicePacket_t *voicePacket )
 {
 	client_t *talker;
@@ -99,11 +79,6 @@ void SV_QueueVoicePacket( int talkerNum, int clientNum, VoicePacket_t *voicePack
 	}
 }
 
-/*
-==================
-SV_UserVoice
-==================
-*/
 void SV_UserVoice( client_t *cl, msg_t *msg )
 {
 	VoicePacket_t voicePacket;
@@ -137,11 +112,6 @@ void SV_UserVoice( client_t *cl, msg_t *msg )
 	}
 }
 
-/*
-==================
-SV_PreGameUserVoice
-==================
-*/
 void SV_PreGameUserVoice( client_t *cl, msg_t *msg )
 {
 	VoicePacket_t voicePacket;

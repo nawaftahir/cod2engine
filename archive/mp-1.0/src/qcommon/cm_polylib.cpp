@@ -1,4 +1,3 @@
-// winding utilities from the q3 polylib; only the chop path survives on the server
 #include "qcommon.h"
 
 #define MAX_POINTS_ON_WINDING 64
@@ -157,7 +156,7 @@ winding_t *CopyWinding( winding_t *w )
 
 void ChopWindingInPlace( winding_t **inout, vec3_t normal, float dist, float epsilon )
 {
-	static float dot; // static in retail (0x1833f98)
+	static float dot;
 	winding_t *in;
 	float dists[MAX_POINTS_ON_WINDING + 4];
 	int sides[MAX_POINTS_ON_WINDING + 4];
@@ -171,7 +170,6 @@ void ChopWindingInPlace( winding_t **inout, vec3_t normal, float dist, float eps
 	int maxpts;
 
 	in = *inout;
-	// never runs: makes the optimizer compile this function at the retail position (static order after the subtitle buffer)
 	const char *Com_GetSubtitleStringEdReference( const char *text );
 	if (0) Com_GetSubtitleStringEdReference(0);
 	counts[0] = counts[1] = counts[2] = 0;

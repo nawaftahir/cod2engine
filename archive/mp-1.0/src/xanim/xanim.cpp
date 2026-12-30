@@ -3,9 +3,7 @@
 
 extern dvar_t *com_developer;
 ALIGNED(128) XAnimInfo g_xAnimInfo[4096];
-// unreferenced in retail; filler, name chosen so the linker places it in retail's slot
 int xaUnref7[2];
-// unreferenced in retail; the name keeps it first in this file's data
 int xaFill_83;
 int xaF88;
 int xaF177;
@@ -373,7 +371,6 @@ void XAnimFreeList(XAnim_s *anims)
 	}
 }
 
-// unreferenced
 void XAnimSetUnusedFlag()
 {
 	xanimUnusedFlag = 1;
@@ -1699,13 +1696,11 @@ void XAnimCalc(const DObj_s *obj, unsigned int entry, float weightScale, DObjAni
 		if ( bClear )
 			XAnimClearData(obj, rotTransArray, animInfo);
 
-		// per-anim model counters follow the animToModel table
 		modelCounters = (byte *)&obj->animToModel[tree->anims->size];
 
 		if ( !obj->animToModel[entry] )
 		{
 			byte counter = 0;
-			// always true; keeps the counter in a register across blocks like retail
 			if ( !counter )
 				counter = *modelCounters;
 			modelCounters[entry + 1] = counter;
@@ -2801,7 +2796,6 @@ void XAnimClearTreeParts(XAnimTree_s *tree)
 	int i;
 
 	size = tree->anims->size;
-	// per-anim string handles follow the info array
 	offset = 2 * size + 8;
 	parts = (unsigned short *)((char *)tree + offset);
 

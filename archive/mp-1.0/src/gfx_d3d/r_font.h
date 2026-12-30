@@ -1,4 +1,3 @@
-// Font records shared with backend drawing; storage and lookup stay in r_font.
 #pragma once
 #ifndef GFX_OC_TYPES
 struct Material;

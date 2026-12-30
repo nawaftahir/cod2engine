@@ -38,7 +38,6 @@ struct MemoryFile
 	void (*archiveProc)( MemoryFile *memFile, int bytes, void *data );
 };
 
-// Only the leading fields are read here.
 struct dvar_t
 {
 	const char *name;
@@ -225,7 +224,6 @@ struct FxHelper
 	float adsZoomFactor;
 };
 
-// Every pooled type is carved from 32 KB blocks of the shared effects arena.
 struct FxMemBlock
 {
 	char data[0x7FF0];
@@ -379,7 +377,7 @@ struct FxGfxEntity
 	vec3_t endpos;
 };
 
-// The field setters below are header inlines; their original names are unknown.
+// original names unknown
 class Effect
 {
 public:
@@ -969,7 +967,7 @@ public:
 	static FxMemMgr<Emitter> s_memMgr;
 };
 
-// Original name unknown.
+// original name unknown
 inline int FxArchive::GetUsedSize()
 {
 	return memFile->bytesUsed;
@@ -982,7 +980,6 @@ struct EffectPrimitive
 	FxBoltFramePtr boltFrame;
 };
 
-// An effect primitive whose spawn delay has not yet elapsed.
 struct ScheduledEffect
 {
 	static void operator delete( void *p );
@@ -1049,7 +1046,7 @@ struct EffectVisibility
 };
 
 extern FxScheduler *theFxScheduler;
-// Original name unknown.
+// original name unknown
 extern FxScheduler *theFxSchedulers[1];
 extern volatile int fx_camera_valid;
 
@@ -1076,21 +1073,21 @@ bool g_rendererExists = true;
 static EffectCluster effectClusterArray[1800];
 EffectCluster *effectClusters = effectClusterArray;
 dvar_t *fx_visMinTraceDist;
-int fxUtil_unreferenced;	// unreferenced storage, sized from the layout; original name unknown
+int fxUtil_unreferenced;	// original name unknown
 int effectClusterCount;
-// Original name unknown; unused on the dedicated server.
+// original name unknown
 static int effectClusterUnused;
 int *clusterSort;
-// Original name and type unknown; unused on the dedicated server.
+// original name unknown
 static int effectClusterReserved[24];
 static Effect *effectListArrayBolt[1800];
-// Original name and type unknown; unused on the dedicated server.
+// original name unknown
 static int effectListReserved[24];
 static Effect *effectListArrayNonBolt[1800];
 Effect **effectListBolt = effectListArrayBolt;
 Effect **effectListNonBolt = effectListArrayNonBolt;
 int g_effectVisArrayCount;
-// Original name and type unknown; unused on the dedicated server.
+// original name unknown
 int effectVisReserved[16];
 EffectVisibility g_effectVisArray[1800];
 int effectActiveCountBolt;
@@ -1100,7 +1097,7 @@ int privateEffectActiveCountBolt;
 int privateEffectActiveCountNonBolt;
 int initialEffectActiveCountBolt;
 int initialEffectActiveCountNonBolt;
-// Original names unknown; unused on the dedicated server.
+// original names unknown
 static int effectCountUnused1;
 static int effectCountUnused2;
 int cullEffectCountBolt;
@@ -1114,7 +1111,7 @@ int visibleEffectCountNonBolt;
 static SortedEffect visibleEffectsBolt[1800];
 int visibleEffectCountBolt;
 
-// Original name unknown.
+// original name unknown
 static inline void FX_SwapBolt( int i, int j )
 {
 	Effect *temp;
@@ -1124,7 +1121,7 @@ static inline void FX_SwapBolt( int i, int j )
 	effectListBolt[j] = temp;
 }
 
-// Original name unknown.
+// original name unknown
 static inline void FX_SwapNonBolt( int i, int j )
 {
 	Effect *temp;
@@ -1177,12 +1174,12 @@ void FX_FreeEffectInCluster( int clusterId )
 	}
 }
 
-// Original name unknown.
+// original name unknown
 void FX_UtilUnused()
 {
 }
 
-// Original name unknown.
+// original name unknown
 void FX_KillAllEffects()
 {
 	int i;
@@ -1211,7 +1208,7 @@ void FX_Free( bool bRemoveTemplates )
 	theFxSchedulers[Net_LocalClientNum()] = 0;
 }
 
-// Original name unknown.
+// original name unknown
 void FX_Reset()
 {
 	FX_KillAllEffects();
@@ -1249,7 +1246,7 @@ int FX_Init( bool rendererExists )
 	return 1;
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_RemoveEffect( Effect *fx, bool bDie )
 {
 	if ( bDie )
@@ -1258,7 +1255,7 @@ static void FX_RemoveEffect( Effect *fx, bool bDie )
 		effectBlockSightCount--;
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_RemoveBolt( int index, bool bDie )
 {
 	Effect *fx;
@@ -1268,7 +1265,7 @@ static void FX_RemoveBolt( int index, bool bDie )
 	FX_RemoveEffect(fx, bDie);
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_RemoveNonBolt( int index, bool bDie )
 {
 	Effect *fx;
@@ -1278,12 +1275,12 @@ static void FX_RemoveNonBolt( int index, bool bDie )
 	FX_RemoveEffect(fx, bDie);
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_EffectLimitReached()
 {
 }
 
-// Original name unknown.
+// original name unknown
 static Effect **FX_AllocBolt()
 {
 	int count;
@@ -1298,7 +1295,7 @@ static Effect **FX_AllocBolt()
 	return 0;
 }
 
-// Original name unknown.
+// original name unknown
 static Effect **FX_AllocNonBolt()
 {
 	int count;
@@ -1313,7 +1310,7 @@ static Effect **FX_AllocNonBolt()
 	return 0;
 }
 
-// Original name unknown.
+// original name unknown
 float FX_GetEffectVisibility( const vec3_t start, const vec3_t end )
 {
 	Effect *fx;
@@ -1346,7 +1343,7 @@ float FX_GetEffectVisibility( const vec3_t start, const vec3_t end )
 	return visibility;
 }
 
-// Original name unknown.
+// original name unknown
 void FX_AddVisibility()
 {
 	Effect *fx;
@@ -1406,7 +1403,7 @@ float FX_GetServerVisibility( const vec3_t start, const vec3_t end )
 	return visibility;
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_FreeRemovedBolt()
 {
 	Effect *fx;
@@ -1422,7 +1419,7 @@ static void FX_FreeRemovedBolt()
 	}
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_FreeRemovedNonBolt()
 {
 	Effect *fx;
@@ -1467,7 +1464,7 @@ void FX_Rewind( int time )
 	theFxScheduler->Clean(false, 0);
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_ArchiveEffect( Effect *fx, FxArchive *arch )
 {
 	arch->WriteByte(fx->TypeID());
@@ -1475,7 +1472,6 @@ static void FX_ArchiveEffect( Effect *fx, FxArchive *arch )
 	fx->Archive(arch);
 }
 
-// Name from the Mac demo symbols.
 int FX_Save( MemoryFile *memFile )
 {
 	FxArchive arch;
@@ -1499,7 +1495,7 @@ int FX_Save( MemoryFile *memFile )
 	return arch.GetUsedSize();
 }
 
-// Original name unknown.
+// original name unknown
 static const PrimitiveTemplate *FX_GetPrimTemplate( const FxEffectDef *fx, int index )
 {
 	const PrimitiveTemplate *primTemp;
@@ -1651,7 +1647,7 @@ static int CompareSortedClusters( const void *arg1, const void *arg2 )
 	return result;
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_SortEffects( SortedEffect *list, int count )
 {
 	int i;
@@ -1725,7 +1721,6 @@ void FX_UpdateAllNonBolt()
 	FX_FreeRemovedNonBolt();
 }
 
-// Name from the Mac demo symbols.
 void FX_UpdateAllBeforeDrawBolt( int start )
 {
 	Effect *fx;
@@ -1752,7 +1747,7 @@ void FX_UpdateAllBeforeDrawBolt( int start )
 	}
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_CollectVisibleBolt()
 {
 	Effect *fx;
@@ -1770,7 +1765,6 @@ static void FX_CollectVisibleBolt()
 	cullEffectCountBolt = privateEffectActiveCountBolt;
 }
 
-// Name from the Mac demo symbols.
 void FX_UpdateAllBeforeDrawNonBolt( int start )
 {
 	Effect *fx;
@@ -1797,7 +1791,7 @@ void FX_UpdateAllBeforeDrawNonBolt( int start )
 	}
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_CollectVisibleNonBolt()
 {
 	Effect *fx;
@@ -1960,7 +1954,7 @@ void FX_CalcOrigin2( const PrimitiveTemplate *primTemp, const vec3_t origin, vec
 	}
 }
 
-// Original name unknown.
+// original name unknown
 void FX_ApplyLateStart( const PrimitiveTemplate *primTemp, Particle *particle, vec3_t origin, int lateTime )
 {
 	vec3_t delta;

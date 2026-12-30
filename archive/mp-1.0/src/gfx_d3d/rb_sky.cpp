@@ -1,4 +1,3 @@
-// Sun and sky backend helpers.
 #include "r_local.h"
 #include "rb_backend.h"
 #include "rb_tess.h"
@@ -31,19 +30,16 @@ struct GfxVertexDx7
 
 __declspec(align(128)) GfxTess tess;
 
-// Retail 10764590: four 48-byte per-view records, in the zero-init group after rb_logfile.
-// Unreferenced 8 bytes before sunFlareState in retail; name unknown.
+// original name unknown
 int rb_skyUnknown[2] = { 0 };
 SunFlareDynamic sunFlareState[4] = { 0 };
 
-// Sun sprite query calibration.
 void RB_ClearScreen(byte which, const float *color, float depth, byte stencil);
 void RB_EndSurface();
 void RB_DrawStretchPic(const Material *material, float x, float y, float width, float height,
     float s0, float t0, float s1, float t1, unsigned int color);
 void RB_FullScreenColoredFilter(const Material *material, unsigned int color);
 
-// Retail 101d1b38: a read-only view of the existing rgp allocation.
 struct TwoDPermanentView
 {
     byte beforeWhiteMaterial[0x1038];
@@ -53,7 +49,6 @@ struct r_global_permanent_t;
 extern __declspec(align(128)) r_global_permanent_t rgp;
 typedef char twoDPermanentLayoutCheck[(offsetof(TwoDPermanentView, whiteMaterial) == 0x1038) ? 1 : -1];
 
-// Retail 1003a9d0: calibration of the sun sprite query, not a CPU benchmark.
 int RB_CalcSunSpriteSamples()
 {
     IDirect3DQuery9 *occlusionQuery = sunFlareState[0].sunQuery[0];
@@ -79,8 +74,6 @@ int RB_CalcSunSpriteSamples()
     return sampleCount;
 }
 
-// Sun fade and quads.
-// CoD4 name
 float R_UpdateOverTime(float current, float goal, int fadeInTime, int fadeOutTime, int frameTime)
 {
 	if (current < goal)
@@ -102,7 +95,6 @@ float R_UpdateOverTime(float current, float goal, int fadeInTime, int fadeOutTim
 	return current;
 }
 
-// Mac name: Dx7 sun quad
 GfxVertexDx7 *RB_SetTessQuadDx7(GfxColor color)
 {
 	unsigned short vertCount;
@@ -145,7 +137,6 @@ GfxVertexDx7 *RB_SetTessQuadDx7(GfxColor color)
 	return v;
 }
 
-// Mac name: sun quad
 GfxVertex *RB_SetTessQuad(GfxColor color)
 {
 	unsigned short vertCount;
@@ -193,7 +184,6 @@ GfxVertex *RB_SetTessQuad(GfxColor color)
 	return v;
 }
 
-// Sun rendering and visibility.
 #include "r_permanent.h"
 typedef char sunWorldLayoutCheck[(sizeof(GfxSunParams) == 96
     && offsetof(GfxSunWorldView, sun.sunFxPosition) == 0x1b4
@@ -209,12 +199,10 @@ void RB_SetViewMatrix(const D3DMATRIX *matrix);
 void RB_SetViewMatrixForWDx7(float w);
 extern vidConfig_t vidConfig;
 
-// Retail 1003aed0: projected sun center, divided W and a fixed depth bias.
 #pragma optimize("p", on)
 void RB_UpdateColor(const float *color_allies, const float *color_axis);
 static void RB_TessSunBillboardDx7(float width, float height, GfxColor color)
 {
-    // stand-in: dead call only sets where this function falls in the compile order.
     if (0) RB_UpdateColor(0, 0);
     const D3DMATRIX *matrix = &backEnd.viewParms->viewProjectionMatrix;
     const float *sun = ((const GfxSunWorldView *)rgp.world)->sun.sunFxPosition;
@@ -243,7 +231,6 @@ static void RB_TessSunBillboardDx7(float width, float height, GfxColor color)
     vertices[3].xyz[0] -= width; vertices[3].xyz[1] += height; vertices[3].xyz[2] -= 0.001f;
 }
 
-// Retail 1003b0c0: DX9 retains homogeneous W in all four vertices.
 static void RB_TessSunBillboard(float width, float height, GfxColor color)
 {
     if (r_rendererInUse->current.integer == 2)
@@ -253,10 +240,8 @@ static void RB_TessSunBillboard(float width, float height, GfxColor color)
     }
     float w = width, h = height;
     const D3DMATRIX *matrix = &backEnd.viewProjectionMatrix;
-    // stand-in: dead locals shift sun symbol id mod 8 to match retail v[3] term order
     float d0 = width, d1 = width, d2 = width, d3 = width, d4 = width;
     const float *sun = ((const GfxSunWorldView *)rgp.world)->sun.sunFxPosition;
-    // stand-in: keep 8-byte frame gap between offset[3] and clip[4] for retail 0x64 frame
     struct { float pad[2]; float v[4]; } clipS;
     clipS.v[0] = matrix->m[0][0] * sun[0] + matrix->m[2][0] * sun[2] + matrix->m[1][0] * sun[1];
     clipS.v[1] = matrix->m[0][1] * sun[0] + matrix->m[2][1] * sun[2] + matrix->m[1][1] * sun[1];
@@ -283,7 +268,6 @@ static void RB_TessSunBillboard(float width, float height, GfxColor color)
 }
 #pragma optimize("p", off)
 
-// CoD4 name; Retail 1003b310/407: fraction of a width x height sun sprite that lands on screen
 float RB_GetSunSampleRectRelativeArea(int width, int height)
 {
 	const D3DMATRIX *mtx;
@@ -300,7 +284,6 @@ float RB_GetSunSampleRectRelativeArea(int width, int height)
 	mtx = &backEnd.viewParms->viewProjectionMatrix;
 	sunPos = ((const GfxSunWorldView *)rgp.world)->sun.sunFxPosition;
 	clip[3] = mtx->_34 * sunPos[2] + mtx->_24 * sunPos[1] + mtx->_14 * sunPos[0];
-	// Retail 1003b35a: greater and unordered values enter projection.
 	if (clip[3] <= 0.0f)
 		return 0.0f;
 	{
@@ -327,7 +310,6 @@ float RB_GetSunSampleRectRelativeArea(int width, int height)
 	}
 }
 
-// Retail 1003b4b0: use screen coverage and reuse the last collision hit.
 static void RB_UpdateSunVisibilityWithoutQuery(SunFlareDynamic *flare)
 {
     flare->lastVisibility = RB_GetSunSampleRectRelativeArea(16, 16);
@@ -345,7 +327,6 @@ static void RB_UpdateSunVisibilityWithoutQuery(SunFlareDynamic *flare)
     }
 }
 
-// Retail 1003b550: delayed query results publish only after the final tile.
 RB_SKY_STATIC void RB_DrawSunQuerySprite(SunFlareDynamic *flare)
 {
     int queryIndex = backEnd.tileIndex * 2 + backEnd.frameCount % 2;
@@ -405,7 +386,6 @@ RB_SKY_STATIC void RB_DrawSunQuerySprite(SunFlareDynamic *flare)
     RB_PopMatrixStack();
 }
 
-// Retail 1003b750: a direction quad at infinity, with the original polar fallback.
 static void RB_DrawSunSpriteDx7()
 {
     const GfxSunParams *sun = &((const GfxSunWorldView *)rgp.world)->sun;
@@ -441,7 +421,6 @@ static void RB_DrawSunSpriteDx7()
     RB_SetViewMatrixForWDx7(1.0f);
 }
 
-// Retail 1003b990: a direction quad at infinity, with the original polar fallback.
 static void RB_DrawSunSprite()
 {
     const GfxSunParams *sun = &((const GfxSunWorldView *)rgp.world)->sun;
@@ -477,7 +456,6 @@ static void RB_DrawSunSprite()
     RB_EndSurface();
 }
 
-// Retail 1003bbe0: RGB intensity, opaque alpha, and a pushed clip-space quad.
 static void RB_DrawSunFlare(float alpha, float size)
 {
     if (tess.indexCount || tess.optimizedIndexCount)
@@ -502,7 +480,6 @@ static void RB_DrawSunFlare(float alpha, float size)
     RB_PopMatrixStack();
 }
 
-// Retail 1003bce0: visibility fades independently from angular intensity.
 static void RB_UpdateSunFlare(SunFlareDynamic *flare, int frameTime)
 {
     const GfxSunParams *sun = &((const GfxSunWorldView *)rgp.world)->sun;
@@ -518,7 +495,6 @@ static void RB_UpdateSunFlare(SunFlareDynamic *flare, int frameTime)
     }
 }
 
-// Retail 1003bda0: two independent temporal fades, then world-defined strengths.
 static void RB_CalcSunBlind(SunFlareDynamic *flare, int frameTime, float *blind, float *glare)
 {
     const GfxSunParams *sun = &((const GfxSunWorldView *)rgp.world)->sun;
@@ -558,7 +534,6 @@ static void RB_CalcSunBlind(SunFlareDynamic *flare, int frameTime, float *blind,
     }
 }
 
-// Retail 1003bf00: retain the dot value even when the sun faces away.
 RB_SKY_STATIC void RB_DrawSunSpriteForView(SunFlareDynamic *flare)
 {
     const float *forward = backEnd.viewParms->axis[0];
@@ -573,7 +548,6 @@ RB_SKY_STATIC void RB_DrawSunSpriteForView(SunFlareDynamic *flare)
     }
 }
 
-// Retail 1003bf60: glare occupies RGB and blind occupies alpha; truncate each.
 static void RB_DrawBlindAndGlare(SunFlareDynamic *flare, int frameTime)
 {
     float blind, glare;
@@ -589,7 +563,6 @@ static void RB_DrawBlindAndGlare(SunFlareDynamic *flare, int frameTime)
     RB_EndSurface();
 }
 
-// Retail 1003bff0: query visibility before drawing the directional sprite.
 void RB_DrawSun(int viewIndex)
 {
     if (r_drawSun->current.enabled && ((const GfxSunWorldView *)rgp.world)->sun.hasValidData)
@@ -602,7 +575,6 @@ void RB_DrawSun(int viewIndex)
     }
 }
 
-// Retail 1003c050: time is published even when sun rendering is disabled.
 void RB_DrawSunPostEffects(int viewIndex)
 {
     SunFlareDynamic *flare = &sunFlareState[viewIndex];

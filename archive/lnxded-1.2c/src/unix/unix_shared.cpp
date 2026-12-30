@@ -65,7 +65,6 @@ int Sys_Milliseconds( void )
 	return curtime;
 }
 
-// wall-clock milliseconds since the Epoch
 int Sys_MillisecondsRaw( void )
 {
 	struct timeval tp;
@@ -372,7 +371,7 @@ int Sys_GetProcessorId( void )
 	return CPUID_GENERIC;
 }
 
-// unreferenced; original name unknown
+// original name unknown
 int Sys_NullQuery3( void )
 {
 	return 0;
@@ -407,7 +406,6 @@ char *strlwr( char *s )
 	return s;
 }
 
-// 1.2 section count; the members are not named anywhere in the binary
 #define NUM_CRIT_SECTIONS 6
 
 static pthread_mutex_t crit_sections[NUM_CRIT_SECTIONS];

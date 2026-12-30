@@ -454,13 +454,11 @@ XModel *XModelLoadFile(const char *name, void *(*Alloc)(int), void *(*AllocColl)
 	return model;
 }
 
-// unreferenced
 bool XModelSkinsSupported()
 {
 	return false;
 }
 
-// unreferenced
 bool XModelCollSupported()
 {
 	return false;

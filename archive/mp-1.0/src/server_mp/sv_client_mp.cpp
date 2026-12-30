@@ -1,9 +1,3 @@
-// The ET-derived www-download path (downloadURL, wwwOk, downloadingWWW,
-// clientDownloadingWWW, wwwFallback) is not in the 1.0 Linux dedicated server:
-// dropping those 272 bytes from client_t gives sizeof(client_t) 0x78F14 -- the
-// stride SV_MapRestart indexes with -- and puts netchan.pProf at 0x765F0 and
-// pureAuthentic at 0x6E5B0, both as the target reads them. The code that used
-// those fields is removed here for the same reason.
 #include "../qcommon/qcommon.h"
 #include "../qcommon/netchan.h"
 
@@ -19,8 +13,6 @@ typedef struct
 
 void SV_ExecuteClientCommand( client_t *cl, const char *s, qboolean clientOK );
 
-// 1.0 reads the reliable command into msg's own scratch buffer; the
-// caller-buffer MSG_ReadString form came later.
 extern char *MSG_ReadCommandString( msg_t *msg );
 
 void SV_AuthorizeRequest( netadr_t from, int challenge );
@@ -177,11 +169,6 @@ void SV_GetChallenge( netadr_t from )
 	SV_AuthorizeRequest(from, svs.challenges[i].challenge);
 }
 
-/*
-=================
-SV_AuthorizeRequest
-=================
-*/
 void SV_AuthorizeRequest( netadr_t from, int challenge )
 {
 	dvar_t *fs_game;
@@ -205,11 +192,6 @@ void SV_AuthorizeRequest( netadr_t from, int challenge )
 	NET_OutOfBandPrint(NS_SERVER, svs.authorizeAddress, va("getIpAuthorize %i %i.%i.%i.%i %s %i", challenge, from.ip[0], from.ip[1], from.ip[2], from.ip[3], gameDir, allowAnonymous));
 }
 
-/*
-=================
-SV_IsTempBannedGuid
-=================
-*/
 qboolean SV_IsTempBannedGuid( int guid )
 {
 	unsigned int banSlot;
@@ -233,11 +215,6 @@ qboolean SV_IsTempBannedGuid( int guid )
 	return qfalse;
 }
 
-/*
-=================
-SV_IsBannedGuid
-=================
-*/
 qboolean SV_IsBannedGuid( int guid )
 {
 	char *file;
@@ -278,11 +255,6 @@ qboolean SV_IsBannedGuid( int guid )
 	return banned;
 }
 
-/*
-=================
-SV_FindFreeTempBanSlot
-=================
-*/
 unsigned int SV_FindFreeTempBanSlot()
 {
 	unsigned int banSlot;
@@ -302,11 +274,6 @@ unsigned int SV_FindFreeTempBanSlot()
 	return oldestSlot;
 }
 
-/*
-=================
-SV_BanGuidBriefly
-=================
-*/
 void SV_BanGuidBriefly( int guid )
 {
 	unsigned int slot;
@@ -317,11 +284,6 @@ void SV_BanGuidBriefly( int guid )
 	svs.tempBans[slot].banTime = svs.time;
 }
 
-/*
-=================
-SV_BanClient
-=================
-*/
 void SV_BanClient( client_t *cl )
 {
 	int file;
@@ -360,11 +322,6 @@ void SV_BanClient( client_t *cl )
 	cl->lastPacketTime = svs.time;
 }
 
-/*
-=================
-SV_UnbanClient
-=================
-*/
 void SV_UnbanClient( const char *name )
 {
 	char cleanName[64];
@@ -523,7 +480,6 @@ void SV_AuthorizeIpPacket( netadr_t from )
 		return;
 	}
 
-	// authorization denied
 	if ( !Q_stricmp( s, "deny" ) )
 	{
 		if ( !r || !r[0] )
@@ -575,11 +531,6 @@ done:
 	memset( &svs.challenges[i], 0, sizeof( svs.challenges[i] ) );
 }
 
-/*
-==================
-SV_FreeClient
-==================
-*/
 void SV_FreeClient( client_t *cl )
 {
 	assert(cl->state > CS_ZOMBIE);
@@ -597,11 +548,6 @@ void SV_FreeClient( client_t *cl )
 	SV_FreeClientScriptId(cl);
 }
 
-/*
-==================
-SV_FreeClients
-==================
-*/
 void SV_FreeClients()
 {
 	int i;
@@ -857,12 +803,6 @@ gotnewcl:
 	}
 }
 
-/*
-==================
-SV_FreeClientScriptPers
-Free client .pers array
-==================
-*/
 void SV_FreeClientScriptPers()
 {
 	int i;
@@ -950,11 +890,6 @@ void SV_DropClient( client_t *drop, const char *reason )
 	}
 }
 
-/*
-=================
-SV_DelayDropClient
-=================
-*/
 void SV_DelayDropClient( client_t *drop, const char *reason )
 {
 	assert(drop);
@@ -968,7 +903,7 @@ void SV_DelayDropClient( client_t *drop, const char *reason )
 
 	if ( drop->dropReason )
 	{
-		return; // keep the first reason
+		return;
 	}
 
 	drop->dropReason = reason;
@@ -1631,7 +1566,6 @@ void SV_UserinfoChanged( client_t *cl )
 		cl->snapshotMsec = 50;
 	}
 
-	// voice command
 	val = Info_ValueForKey (cl->userinfo, "cl_voice");
 	cl->sendVoice = atoi(val) > 0;
 	if ( cl->rate < 5000 )
@@ -1653,47 +1587,30 @@ static void SV_UpdateUserinfo_f( client_t *cl )
 	ClientUserinfoChanged(cl - svs.clients);
 }
 
-/*
-==================
-SV_MutePlayer_f
-==================
-*/
 static void SV_MutePlayer_f( client_t *cl )
 {
 	int muteClient;
 
 	muteClient = atoi( SV_Cmd_Argv( 1 ) );
 
-	// accepts MAX_CLIENTS itself
 	if ( muteClient < 0 || muteClient > MAX_CLIENTS )
 		Com_Printf( "Invalid mute client %i\n", muteClient );
 	else
 		cl->muteList[muteClient] = true;
 }
 
-/*
-==================
-SV_UnmutePlayer_f
-==================
-*/
 static void SV_UnmutePlayer_f( client_t *cl )
 {
 	int muteClient;
 
 	muteClient = atoi( SV_Cmd_Argv( 1 ) );
 
-	// accepts MAX_CLIENTS itself
 	if ( muteClient < 0 || muteClient > MAX_CLIENTS )
 		Com_Printf( "Invalid unmute client %i\n", muteClient );
 	else
 		cl->muteList[muteClient] = false;
 }
 
-/*
-=================
-SV_FX_GetVisibility
-=================
-*/
 float SV_FX_GetVisibility( const vec3_t start, const vec3_t end )
 {
 	return FX_GetServerVisibility( start, end );
@@ -1989,8 +1906,6 @@ void SV_ExecuteClientMessage( client_t *cl, msg_t *msg )
 	{
 		if ( (cl->serverId & 0xF0) == (sv_serverId_value & 0xF0) )   // TTimo - use a comparison here to catch multiple map_restart
 		{
-			// they just haven't caught the map_restart yet
-			// Com_DPrintf( "%s : ignoring pre map_restart / outdated client message\n", cl->name );
 			if ( cl->state == CS_PRIMED )
 				SV_ClientEnterWorld(cl, &cl->lastUsercmd);
 			return;

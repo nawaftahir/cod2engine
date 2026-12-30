@@ -1,11 +1,12 @@
 #include "../qcommon/qcommon.h"
 
+int sys_timeBase;
+
 /*
 ================
 Sys_Milliseconds
 ================
 */
-int sys_timeBase;
 int Sys_Milliseconds( void )
 {
 	int sys_curtime;
@@ -26,7 +27,6 @@ int Sys_MillisecondsRaw( void )
 	return timeGetTime();
 }
 
-// Q3 win_shared.c; unreferenced in this build (retail 0x465010)
 long fastftol( float f )
 {
 	static int tmp;
@@ -61,7 +61,6 @@ void Sys_SnapVector( float *v )
 	*v = i;
 }
 
-// cpuid probing relies on exact register use
 #pragma optimize( "", off )
 
 /*
@@ -200,7 +199,6 @@ int Sys_GetProcessorId( void )
 
 extern "C" __declspec(dllimport) int __stdcall GetUserNameA(char *lpBuffer, unsigned long *pcbBuffer);
 
-// retail 0x465210
 const char *Sys_GetCurrentUser( void )
 {
 	static char s_userName[1024];

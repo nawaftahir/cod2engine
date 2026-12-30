@@ -1,11 +1,6 @@
 #include "qcommon.h"
 #include "cm_local.h"
 
-/*
-==================
-CM_InitStaticModel
-==================
-*/
 static void CM_InitStaticModel( cStaticModel_t *staticModel, const vec3_t origin, const vec3_t angles, const vec3_t scale )
 {
 	vec3_t axis[3];
@@ -28,11 +23,6 @@ static void CM_InitStaticModel( cStaticModel_t *staticModel, const vec3_t origin
 	VectorAdd(staticModel->absmax, origin, staticModel->absmax);
 }
 
-/*
-==================
-CM_CreateStaticModel
-==================
-*/
 static bool CM_CreateStaticModel( cStaticModel_t *staticModel, const char *name, const vec3_t origin, const vec3_t angles, const vec3_t scale )
 {
 	XModel *model;
@@ -62,11 +52,6 @@ static bool CM_CreateStaticModel( cStaticModel_t *staticModel, const char *name,
 	return true;
 }
 
-/*
-==================
-CM_LoadStaticModels
-==================
-*/
 void CM_LoadStaticModels()
 {
 	const char *token;

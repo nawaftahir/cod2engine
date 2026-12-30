@@ -11,7 +11,6 @@ typedef struct ipFilter_s
 
 #define MAX_IPFILTERS   1024
 
-// separate globals as Q3; retail numIPFilters 0x17cc478, ipFilters 0x17cc480
 static ipFilter_t ipFilters[MAX_IPFILTERS];
 static int numIPFilters;
 
@@ -140,14 +139,13 @@ G_ProcessIPBans
 void G_ProcessIPBans( void )
 {
 	char *s, *t;
-	// parse a local copy, not the live dvar string
 	char str[1024];
 
 	numIPFilters = 0;
 
 	Q_strncpyz( str, g_banIPs->current.string, sizeof( str ) );
 
-	for ( t = s = str; *t; /* */ )
+	for ( t = s = str; *t;  )
 	{
 		s = strchr( s, ' ' );
 		if ( !s )

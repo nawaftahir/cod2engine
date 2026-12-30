@@ -1,8 +1,6 @@
-// Image creation for loaded world assets.
 #include "r_local.h"
 #include <math.h>
 #include "universal/com_math.h"
-// Name unconfirmed; Retail 1000f160/20: four-byte store, out-of-line copy of the GenerateSolidColor fill.
 inline void Byte4Set(unsigned char *to, unsigned char x, unsigned char y, unsigned char z, unsigned char w)
 {
     to[0] = x;
@@ -46,7 +44,6 @@ void Image_LoadFromData(GfxImage *image, const GfxImageFileHeader *fileHeader, c
 void Com_Printf(const char *format, ...);
 int Com_sprintf(char *dest, size_t size, const char *format, ...);
 
-// Mac 1.3 name (likely); 32x32 blend-weight image, 0x1000fe90.
 void Image_GenerateCube(GfxImage *image, int resolution, const byte *pixels,
     int faceBytes, D3DFORMAT format);
 Bool Image_LoadRaw(GfxImage *image, const char *filename, int imageTrack);
@@ -100,7 +97,6 @@ float FresnelTerm(float n0, float n1, float cosIncidentAngle);
 void R_GenerateOutdoorImage(GfxImage *image);
 void Com_Printf(const char *format, ...);
 
-// Light-grid cubemap weights.
 void Image_GetWaterColorForVector(const float *direction, int color, byte *pixel);
 void Image_GenerateWaterColor(GfxImage *image, byte red, byte green, byte blue);
 GfxImage *Image_LoadBuiltin(const char *name, byte semantic, int imageTrack);
@@ -108,8 +104,6 @@ GfxImage *Image_Load(const char *name, int semantic, int imageTrack);
 void Image_BuildWaterMap(GfxImage *image);
 int Vec3MajorAxis(const float vector[3]);
 
-
-// Retail 1000f2a0/67; compare individual tag bytes, then version5.
 Bool Image_ValidateHeader(const GfxImageFileHeader *fileHeader, const char *filepath)
 {
     if (fileHeader->tag[0] != 'I' || fileHeader->tag[1] != 'W' || fileHeader->tag[2] != 'i')
@@ -126,8 +120,6 @@ Bool Image_ValidateHeader(const GfxImageFileHeader *fileHeader, const char *file
     return 1;
 }
 
-
-// Likely name: KisakCOD Image_SetupFromFile; Retail 1000f2f0/39, no callers in retail.
 void Image_SetupFromFile(GfxImage *image, const GfxImageFileHeader *fileHeader, D3DFORMAT format)
 {
     Image_Setup(image, fileHeader->dimensions[0], fileHeader->dimensions[1],
@@ -150,9 +142,6 @@ static unsigned int Image_CountMipmapsForFile(const GfxImageFileHeader *fileHead
     return count;
 }
 
-
-// Retail 1000f5a0/527: expand BGR in-place channel order, never reverse it.
-// Likely name/shape: KisakCOD r_image_load_obj.cpp; Retail 1000f350/37.
 static void Image_ExpandBgr(const byte *src, unsigned int count, byte *dst)
 {
     do
@@ -167,8 +156,6 @@ static void Image_ExpandBgr(const byte *src, unsigned int count, byte *dst)
     } while (count);
 }
 
-
-// Retail 1000f380/537; no Mac byte swapping or extra temporary copy on PC.
 void Image_LoadWavelet(GfxImage *image, const GfxImageFileHeader *fileHeader,
     const byte *data, D3DFORMAT format, int bytesPerPixel)
 {
@@ -250,8 +237,6 @@ void Image_LoadBitmap(GfxImage *image, const GfxImageFileHeader *fileHeader,
         ri.Hunk_FreeTempMemory(expandedData);
 }
 
-
-// Retail 1000f7b0/331: each mip uses rounded-up 4x4 block dimensions.
 void Image_LoadDxtc(GfxImage *image, const GfxImageFileHeader *fileHeader,
     const byte *data, D3DFORMAT format, int bytesPerBlock)
 {
@@ -272,8 +257,6 @@ void Image_LoadDxtc(GfxImage *image, const GfxImageFileHeader *fileHeader,
     }
 }
 
-
-// Retail 1000f900/261 plus a separate 52-byte switch table at1000fa08.
 void Image_LoadFromData(GfxImage *image, const GfxImageFileHeader *fileHeader, const byte *data)
 {
     image->texture.basemap = 0;
@@ -295,8 +278,6 @@ void Image_LoadFromData(GfxImage *image, const GfxImageFileHeader *fileHeader, c
     }
 }
 
-
-// Retail 1000fa40/240. Preserve PC ordering, including noPicmip before validation.
 Bool Image_LoadFromFile(GfxImage *image)
 {
     char filepath[64];
@@ -331,8 +312,6 @@ Bool Image_LoadFromFile(GfxImage *image)
     return 1;
 }
 
-
-// Retail 1000fb30/74 and 1000fb80/75: no callers in retail (inlined everywhere).
 void Image_Generate2D(GfxImage *image, byte *pixels, int width, int height, D3DFORMAT format)
 {
     Image_Setup(image, width, height, 1, 3, 0, format);
@@ -346,8 +325,6 @@ void Image_Generate3D(GfxImage *image, byte *pixels, int width, int height, int 
     Image_UploadData(image, format, D3DCUBEMAP_FACE_POSITIVE_X, 0, pixels);
 }
 
-
-// Retail 1000fbd0/86: every face is uploaded from its own source slice.
 void Image_GenerateCube(GfxImage *image, int resolution, const byte *pixels,
     int faceBytes, D3DFORMAT format)
 {
@@ -357,8 +334,6 @@ void Image_GenerateCube(GfxImage *image, int resolution, const byte *pixels,
         Image_UploadData(image, format, (D3DCUBEMAP_FACES)face, 0, facePixels);
 }
 
-
-// Retail 1000fc30/169: imageTrack is unused by the PC raw loader.
 Bool Image_LoadRaw(GfxImage *image, const char *filename, int imageTrack)
 {
     byte *pixels = 0;
@@ -375,8 +350,6 @@ Bool Image_LoadRaw(GfxImage *image, const char *filename, int imageTrack)
     return 1;
 }
 
-
-// Retail 1000fce0/119: original lookup is32 by256, one luminance byte per texel.
 void Image_GenerateSpecularity(GfxImage *image)
 {
     byte pixels[32 * 256];
@@ -385,17 +358,13 @@ void Image_GenerateSpecularity(GfxImage *image)
     Image_UploadData(image, D3DFMT_L8, D3DCUBEMAP_FACE_POSITIVE_X, 0, pixels);
 }
 
-// Name UNCONFIRMED; Retail 1000fd60/5, no callers in retail: returns its float argument.
 float Image_IdentityFloat(float value)
 {
     return value;
 }
 
-
-// Blend weights for the 32x32 lightmap-weights image (0x1000fd70); name unconfirmed (no reference names it).
 void R_GetLightmapWeightsForDir(const float *dir, float *weights)
 {
-    // Name unconfirmed. Unused basis directions, kept by retail at 101938c4.
     static const vec3_t lightmapBasisDirs[4] = {
         {0.0f, 0.0f, 1.0f},
         {0.0f, 0.81649655f, 0.57735026f},
@@ -435,7 +404,7 @@ void R_GetLightmapWeightsForDir(const float *dir, float *weights)
     else if (weights[0] > 1.0f)
         weights[0] = 1.0f;
     else
-        weights[0] = weights[0]; // retail re-stores the unclamped value
+        weights[0] = weights[0];
     weights[1] *= 1.0f - weights[0];
     weights[2] *= 1.0f - weights[0];
     weights[3] *= 1.0f - weights[0];
@@ -465,7 +434,6 @@ void Image_LoadLightmapWeights(GfxImage *image)
             }
             dir[2] = I_sqrt(zSq);
             R_GetLightmapWeightsForDir(dir, weights);
-            // rounds in place, no I_fround call edge (keeps the the compiler alignment level low)
             {
                 const double bias0 = 1.0 / (1 << 30);
                 int rounded0;
@@ -509,8 +477,6 @@ void Image_LoadLightmapWeights(GfxImage *image)
     Image_UploadData(image, D3DFMT_A8R8G8B8, D3DCUBEMAP_FACE_POSITIVE_X, 0, &pic[0][0][0]);
 }
 
-
-// Retail 100100f0/102: the four bytes reach the texture in BGRA order.
 void Image_GenerateSolidColor(GfxImage *image, byte red, byte green, byte blue, byte alpha)
 {
     byte pixel[4];
@@ -519,12 +485,9 @@ void Image_GenerateSolidColor(GfxImage *image, byte red, byte green, byte blue, 
     Image_UploadData(image, D3DFMT_A8R8G8B8, D3DCUBEMAP_FACE_POSITIVE_X, 0, pixel);
 }
 
-
-// Retail 10010160/786: the axis descriptors are local to the original function.
 void Image_GenerateCubemapFunction(GfxImage *image, byte *pixels, int resolution,
     int userData, CubemapPixelCallback callback)
 {
-    // stand-in: an early scale reference makes it the memory operand of the up multiplies
     float scale = 0.0f;
     int faceAxis[6][3] = {
         { 0, 5, 3 }, { 1, 4, 3 }, { 2, 0, 4 },
@@ -532,7 +495,6 @@ void Image_GenerateCubemapFunction(GfxImage *image, byte *pixels, int resolution
     };
     vec3_t facePos;
     vec3_t faceVecs[3];
-    // stand-in: dead reads number facePos before faceVecs[1]
     scale = facePos[0];
     scale = facePos[1];
     scale = facePos[2];
@@ -540,7 +502,6 @@ void Image_GenerateCubemapFunction(GfxImage *image, byte *pixels, int resolution
     int pixelIndex = 0;
     for (int face = 0; face < 6; ++face)
     {
-        // stand-in: the three memcpy reads set the loop-end reload order
         int axis;
         memcpy(&axis, &faceAxis[face][0], 4);
         int component = axis >> 1;
@@ -581,7 +542,6 @@ void Image_GenerateCubemapFunction(GfxImage *image, byte *pixels, int resolution
         D3DFMT_A8R8G8B8);
 }
 
-// Mac r_image_load_obj SmoothStep (likely); Retail 10010480/21, out-of-line copy with no callers.
 float SmoothStep(float t)
 {
     return (3.0f - (t + t)) * t * t;
@@ -623,16 +583,12 @@ void Image_GetLightGridWeightsForVector(const float *facePos, int subMap, byte *
     R_QuantizeCachedColor(weights, pixel);
 }
 
-
-// Retail 10010680/43: submap is passed unchanged to every pixel callback.
 void Image_LoadLightGridWeights(GfxImage *image, int subMap)
 {
     byte pixels[6 * 32 * 32 * 4];
     Image_GenerateCubemapFunction(image, pixels, 32, subMap, Image_GetLightGridWeightsForVector);
 }
 
-
-// Cubemap pixel callback: half-angle between the sun and the face direction, packed as a byte color.
 void Image_GetSunHalfAngleForVector(const float *facePos, int unused, unsigned char *pixel)
 {
     float dirFromEye[3];
@@ -657,8 +613,6 @@ void Image_GetSunHalfAngleForVector(const float *facePos, int unused, unsigned c
     pixel[3] = 0x80;
 }
 
-
-// Retail 100107b0/46: this larger cubemap uses temporary hunk memory, not the stack.
 void Image_GenerateSunHalfAngle(GfxImage *image)
 {
     byte *pixels = (byte *)ri.Hunk_AllocateTempMemoryInternal(6 * 64 * 64 * 4);
@@ -666,8 +620,6 @@ void Image_GenerateSunHalfAngle(GfxImage *image)
     ri.Hunk_FreeTempMemory(pixels);
 }
 
-
-// Retail 100107e0/98: copy the BGRA color, then replace only alpha with Fresnel reflectance.
 void Image_GetWaterColorForVector(const float *direction, int color, byte *pixel)
 {
     float normal[3];
@@ -677,8 +629,6 @@ void Image_GetWaterColorForVector(const float *direction, int color, byte *pixel
     pixel[3] = (byte)I_fround(alpha);
 }
 
-
-// Retail 10010850/70: the callback receives packed color by value, not a stack pointer.
 void Image_GenerateWaterColor(GfxImage *image, byte red, byte green, byte blue)
 {
     byte pixels[6 * 16 * 16 * 4];
@@ -693,7 +643,7 @@ void Image_GenerateWaterColor(GfxImage *image, byte red, byte green, byte blue)
 }
 
 
-// Retail 100108a0/519: unknown builtins return null before allocating an image.
+// unknown
 GfxImage *Image_LoadBuiltin(const char *name, byte semantic, int imageTrack)
 {
     GfxImage *image;
@@ -762,8 +712,6 @@ GfxImage *Image_LoadBuiltin(const char *name, byte semantic, int imageTrack)
 }
 
 
-
-// Likely name: Mac r_image_load_obj.c; Retail 10010ab0/43.
 GfxImage *Image_Load(const char *name, int semantic, int imageTrack)
 {
     if (name[0] == '$')
@@ -772,8 +720,6 @@ GfxImage *Image_Load(const char *name, int semantic, int imageTrack)
     return Image_LoadFromFile(image) ? image : 0;
 }
 
-
-// Mac r_image_load_obj.cpp (likely); Retail 10010ae0/68, no category check, no callers.
 void Image_BuildWaterMap(GfxImage *image)
 {
     if (r_rendererInUse->current.integer == 2)

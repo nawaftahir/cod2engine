@@ -137,7 +137,7 @@ static char *CG_ClientInfoPtr(char *cg, int clientNum)
     return (char *)&((cg_t *)cg)->bgs.clientinfo[clientNum];
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void CG_CopyCorpseInfo(clientInfo_t *corpseInfo, const clientInfo_t *ci)
 {
     int attachIndex;
@@ -266,7 +266,7 @@ void CG_SetInitialSnapshot(snapshot_t *snap_param)
     cg->nextSnap = NULL;
 }
 
-// Original name unknown.
+// original name unknown
 static void CG_UpdateKillCam(void)
 {
     centity_t *cent;

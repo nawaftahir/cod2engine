@@ -1,16 +1,9 @@
-/* Win32 FindFirstFile-backed implementation of the <dirent.h> shim.
- *
- * Isolated TU: includes <windows.h> but NOT the engine headers (cod2_defs.h
- * etc.), so the Windows SDK types stay out of the engine's own Win32 universe.
- * Compiled only in the MSVC build (added to the source set in win32-msvc.cmake).
- */
 #ifdef _WIN32
 #define WIN32_LEAN_AND_MEAN
 #include <windows.h>
 #include <stdlib.h>
 #include <string.h>
 
-/* must match the declarations in shims-msvc/dirent.h */
 #define DT_UNKNOWN 0
 #define DT_DIR     4
 #define DT_REG     8
@@ -19,7 +12,7 @@ struct dirent { char d_name[260]; int d_type; };
 struct cod2_DIR {
     HANDLE          handle;
     WIN32_FIND_DATAA find;
-    int             pending;     /* a FindFirstFile result is buffered */
+    int             pending;
     char            pattern[260];
     struct dirent   ent;
 };

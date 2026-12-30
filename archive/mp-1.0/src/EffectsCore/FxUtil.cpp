@@ -37,7 +37,6 @@ struct MemoryFile
 	void (*archiveProc)( MemoryFile *memFile, int bytes, void *data );
 };
 
-// Only the leading fields are read here.
 struct dvar_s
 {
 	const char *name;
@@ -204,7 +203,6 @@ class FxArchive;
 
 #include "FxHelper.h"
 
-// Every pooled type is carved from 32 KB blocks of the shared effects arena.
 struct FxMemBlock
 {
 	char data[0x7FF0];
@@ -362,7 +360,7 @@ struct FxGfxEntity
 	vec3_t endpos;
 };
 
-// The field setters below are header inlines; their original names are unknown.
+// original names unknown
 class Effect
 {
 public:
@@ -960,13 +958,12 @@ struct EffectPrimitive
 	const PrimitiveTemplate *primTemp;
 	FxBoltFramePtr boltFrame;
 };
-// Original name unknown.
+// original name unknown
 inline int FxArchive::GetUsedSize()
 {
 	return memFile->bytesUsed;
 }
 
-// An effect primitive whose spawn delay has not yet elapsed.
 struct ScheduledEffect
 {
 	static void operator delete( void *p );
@@ -1023,7 +1020,7 @@ struct EffectVisibility
 	float visibility;
 };
 extern FxScheduler *theFxScheduler;
-// Original name unknown.
+// original name unknown
 extern FxScheduler *theFxSchedulers[1];
 extern volatile int fx_camera_valid;
 #define Net_LocalClientNum() 0
@@ -1046,16 +1043,16 @@ bool g_rendererExists = true;
 ALIGNED(128) EffectCluster effectClusterArray[1800];
 EffectCluster *effectClusters = effectClusterArray;
 int effectClusterCount;
-// Original name unknown; unused on the dedicated server.
+// original name unknown
 int *clusterSort;
-// Original name and type unknown; unused on the dedicated server.
+// original name unknown
 ALIGNED(128) Effect *effectListArrayBolt[1800];
-// Original name and type unknown; unused on the dedicated server.
+// original name unknown
 ALIGNED(128) Effect *effectListArrayNonBolt[1800];
 Effect **effectListBolt = effectListArrayBolt;
 Effect **effectListNonBolt = effectListArrayNonBolt;
 int g_effectVisArrayCount;
-// Original name and type unknown; unused on the dedicated server.
+// original name unknown
 ALIGNED(128) EffectVisibility g_effectVisArray[1800];
 int effectActiveCountBolt;
 int effectActiveCountNonBolt;
@@ -1064,8 +1061,8 @@ int privateEffectActiveCountBolt;
 int privateEffectActiveCountNonBolt;
 int initialEffectActiveCountBolt;
 int initialEffectActiveCountNonBolt;
-int fxUtilPad3; // unreferenced in retail, keeps the .bss layout
-// Original names unknown; unused on the dedicated server.
+int fxUtilPad3;
+// original names unknown
 int cullEffectCountBolt;
 int cullEffectCountNonBolt;
 int effectBlockSightCount;
@@ -1099,10 +1096,10 @@ void CL_AddDebugLine( const float *start, const float *end, const float *color, 
 
 extern void StatMon_Warning( int type, int duration, const char *materialName );
 
-// Original name unknown.
+// original name unknown
 static inline void FX_SwapBolt( int i, int j );
 
-// Original name unknown.
+// original name unknown
 static inline void FX_SwapNonBolt( int i, int j );
 
 int FX_GetCluster( const vec3_t origin )
@@ -1148,12 +1145,12 @@ void FX_FreeEffectInCluster( int clusterId )
 	}
 }
 
-// Original name unknown.
+// original name unknown
 void FX_UtilUnused()
 {
 }
 
-// Original name unknown.
+// original name unknown
 void FX_KillAllEffects()
 {
 	int i;
@@ -1182,7 +1179,7 @@ void FX_Free( bool bRemoveTemplates )
 	theFxSchedulers[Net_LocalClientNum()] = 0;
 }
 
-// Original name unknown.
+// original name unknown
 void FX_Reset()
 {
 	FX_KillAllEffects();
@@ -1275,7 +1272,7 @@ static inline void FX_SwapNonBolt( int i, int j )
 	effectListNonBolt[j] = temp;
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_RemoveEffect( Effect *fx, bool bDie )
 {
 	if ( bDie )
@@ -1284,7 +1281,7 @@ static void FX_RemoveEffect( Effect *fx, bool bDie )
 		effectBlockSightCount--;
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_RemoveBolt( int index, bool bDie )
 {
 	Effect *fx;
@@ -1294,7 +1291,7 @@ static void FX_RemoveBolt( int index, bool bDie )
 	FX_RemoveEffect(fx, bDie);
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_RemoveNonBolt( int index, bool bDie )
 {
 	Effect *fx;
@@ -1304,13 +1301,13 @@ static void FX_RemoveNonBolt( int index, bool bDie )
 	FX_RemoveEffect(fx, bDie);
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_EffectLimitReached()
 {
 	StatMon_Warning(3, 3000, "gfx/2d/warning@maxeffects.jpg");
 }
 
-// Original name unknown.
+// original name unknown
 static Effect **FX_AllocBolt()
 {
 	int count;
@@ -1325,7 +1322,7 @@ static Effect **FX_AllocBolt()
 	return 0;
 }
 
-// Original name unknown.
+// original name unknown
 static Effect **FX_AllocNonBolt()
 {
 	int count;
@@ -1340,7 +1337,7 @@ static Effect **FX_AllocNonBolt()
 	return 0;
 }
 
-// Original name unknown.
+// original name unknown
 float FX_GetEffectVisibility( const vec3_t start, const vec3_t end )
 {
 	Effect *fx;
@@ -1373,7 +1370,7 @@ float FX_GetEffectVisibility( const vec3_t start, const vec3_t end )
 	return visibility;
 }
 
-// Original name unknown.
+// original name unknown
 void FX_AddVisibility()
 {
 	Effect *fx;
@@ -1433,7 +1430,7 @@ float FX_GetServerVisibility( const vec3_t start, const vec3_t end )
 	return visibility;
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_FreeRemovedBolt()
 {
 	Effect *fx;
@@ -1449,7 +1446,7 @@ static void FX_FreeRemovedBolt()
 	}
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_FreeRemovedNonBolt()
 {
 	Effect *fx;
@@ -1494,7 +1491,7 @@ void FX_Rewind( int time )
 	theFxScheduler->Clean(false, 0);
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_ArchiveEffect( Effect *fx, FxArchive *arch )
 {
 	arch->WriteByte(fx->TypeID());
@@ -1502,7 +1499,6 @@ static void FX_ArchiveEffect( Effect *fx, FxArchive *arch )
 	fx->Archive(arch);
 }
 
-// Name from the Mac demo symbols.
 int FX_Save( MemoryFile *memFile )
 {
 	FxArchive arch;
@@ -1526,7 +1522,7 @@ int FX_Save( MemoryFile *memFile )
 	return arch.GetUsedSize();
 }
 
-// Original name unknown.
+// original name unknown
 static const PrimitiveTemplate *FX_GetPrimTemplate( const FxEffectDef *fx, int index )
 {
 	const PrimitiveTemplate *primTemp;
@@ -1614,7 +1610,6 @@ int FX_Restore( MemoryFile *memFile )
 	return arch.GetUsedSize();
 }
 
-// Name from the Mac 1.3 symbols.
 static int CompareSortedEffects( const void *arg1, const void *arg2 )
 {
 	int unused;
@@ -1663,7 +1658,6 @@ static int CompareSortedEffects( const void *arg1, const void *arg2 )
 	return result;
 }
 
-// Name from the Mac 1.3 symbols.
 static int CompareSortedClusters( const void *arg1, const void *arg2 )
 {
 	const SortedCluster *sc2;
@@ -1680,7 +1674,7 @@ static int CompareSortedClusters( const void *arg1, const void *arg2 )
 	return result;
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_SortEffects( SortedEffect *list, int count )
 {
 	int i;
@@ -1700,7 +1694,6 @@ static void FX_SortEffects( SortedEffect *list, int count )
 	clusterSort = 0;
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_UpdateAllBolt()
 {
 	int i;
@@ -1728,7 +1721,6 @@ void FX_UpdateAllBolt()
 	FX_FreeRemovedBolt();
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_UpdateAllNonBolt()
 {
 	int i;
@@ -1756,7 +1748,6 @@ void FX_UpdateAllNonBolt()
 	FX_FreeRemovedNonBolt();
 }
 
-// Name from the Mac demo symbols.
 void FX_UpdateAllBeforeDrawBolt( int start )
 {
 	Effect *fx;
@@ -1783,7 +1774,7 @@ void FX_UpdateAllBeforeDrawBolt( int start )
 	}
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_CollectVisibleBolt()
 {
 	Effect *fx;
@@ -1801,7 +1792,6 @@ static void FX_CollectVisibleBolt()
 	cullEffectCountBolt = privateEffectActiveCountBolt;
 }
 
-// Name from the Mac demo symbols.
 void FX_UpdateAllBeforeDrawNonBolt( int start )
 {
 	Effect *fx;
@@ -1828,7 +1818,7 @@ void FX_UpdateAllBeforeDrawNonBolt( int start )
 	}
 }
 
-// Original name unknown.
+// original name unknown
 static void FX_CollectVisibleNonBolt()
 {
 	Effect *fx;
@@ -1875,7 +1865,6 @@ void FX_DrawAll()
 	}
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_CalcOriginAndAxis( EffectPrimitive *prim, vec3_t out, const vec3_t origin, vec3_t axis[3] )
 {
 	float yaw;
@@ -1955,7 +1944,6 @@ void FX_CalcOriginAndAxis( EffectPrimitive *prim, vec3_t out, const vec3_t origi
 	}
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_CalcOrigin2( const PrimitiveTemplate *primTemp, const vec3_t origin, vec3_t out, const vec3_t offset, const vec3_t *axis )
 {
 	trace_t trace;
@@ -1993,7 +1981,7 @@ void FX_CalcOrigin2( const PrimitiveTemplate *primTemp, const vec3_t origin, vec
 	}
 }
 
-// Original name unknown.
+// original name unknown
 void FX_ApplyLateStart( const PrimitiveTemplate *primTemp, Particle *particle, vec3_t origin, int lateTime )
 {
 	vec3_t delta;
@@ -2042,7 +2030,6 @@ bool FX_AddPrimitive( EffectPrimitive *prim, Effect *fx, const vec3_t origin )
 	return true;
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_SetSortGroup( Effect *fx )
 {
 	fx->mSortGroup = 0;
@@ -2050,7 +2037,6 @@ void FX_SetSortGroup( Effect *fx )
 		fx->mSortGroup = -1;
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_SetMaterialAndSequenceParams( const PrimitiveTemplate *primTemp, Particle *particle, int duration, int indexInBatch )
 {
 	TMediaElement material;
@@ -2098,7 +2084,6 @@ void FX_SetMaterialAndSequenceParams( const PrimitiveTemplate *primTemp, Particl
 	FX_SetSortGroup(particle);
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_InitParticle( EffectPrimitive *prim, Particle *particle, vec3_t newOrigin, const vec3_t origin, vec3_t axis[3], int indexInBatch )
 {
 	const PrimitiveTemplate *primTemp;
@@ -2127,7 +2112,6 @@ void FX_InitParticle( EffectPrimitive *prim, Particle *particle, vec3_t newOrigi
 	particle->SetRotation(primTemp->mRotation.GetVal());
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_AddParticle( EffectPrimitive *prim, vec3_t axis[3], const vec3_t origin, int lateTime, int indexInBatch )
 {
 	Particle *particle;
@@ -2149,7 +2133,6 @@ void FX_AddParticle( EffectPrimitive *prim, vec3_t axis[3], const vec3_t origin,
 	particle->SetOrigin(newOrigin);
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_AddLine( EffectPrimitive *prim, vec3_t axis[3], const vec3_t origin, int lateTime, int indexInBatch )
 {
 	Line *line;
@@ -2202,7 +2185,6 @@ void FX_AddLine( EffectPrimitive *prim, vec3_t axis[3], const vec3_t origin, int
 	FX_SetSortGroup(line);
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_AddTail( EffectPrimitive *prim, vec3_t axis[3], const vec3_t origin, int lateTime, int indexInBatch )
 {
 	Tail *tail;
@@ -2229,7 +2211,6 @@ void FX_AddTail( EffectPrimitive *prim, vec3_t axis[3], const vec3_t origin, int
 	tail->InitEndPoint();
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_AddCylinder( EffectPrimitive *prim, vec3_t axis[3], const vec3_t origin, int lateTime, int indexInBatch )
 {
 	Cylinder *cylinder;
@@ -2266,7 +2247,6 @@ void FX_AddCylinder( EffectPrimitive *prim, vec3_t axis[3], const vec3_t origin,
 	cylinder->SetOrigin(originOut);
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_AddEmitter( EffectPrimitive *prim, vec3_t axis[3], const vec3_t origin, int lateTime, int indexInBatch )
 {
 	Emitter *emitter;
@@ -2472,7 +2452,6 @@ void FX_AddCloud( EffectPrimitive *prim, vec3_t axis[3], const vec3_t origin, in
 	cloud->mUseLength = primTemp->useLength;
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_AddScheduledEffects()
 {
 	orientation_t orient;
@@ -2509,7 +2488,6 @@ void FX_AddScheduledEffects()
 	}
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_UpdateScheduledEffectsNonBolt()
 {
 	if ( !fx_enable->current.boolean )
@@ -2520,7 +2498,6 @@ void FX_UpdateScheduledEffectsNonBolt()
 	FX_CollectVisibleNonBolt();
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_UpdateScheduledEffectsBolt()
 {
 	if ( !fx_enable->current.boolean )
@@ -2531,7 +2508,6 @@ void FX_UpdateScheduledEffectsBolt()
 	FX_CollectVisibleBolt();
 }
 
-// Name from the Mac 1.3 symbols.
 void FX_DrawScheduledEffects()
 {
 	int count;

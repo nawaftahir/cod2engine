@@ -4,7 +4,6 @@
 extern __declspec(align(128)) GfxScene scene;
 extern __declspec(align(128)) r_global_permanent_t rgp;
 
-// Retail 101a5a8c: eight surface-type callbacks, with four live entries.
 const vec_t *R_BoundsForSurf_ModelInst(const GfxDrawSurf *drawSurf, int entIndex);
 const vec_t *R_BoundsForSurf_StaticModelCached(const GfxDrawSurf *drawSurf, int entIndex);
 const vec_t *R_BoundsForSurf_Triangles(const GfxDrawSurf *drawSurf, int entIndex);

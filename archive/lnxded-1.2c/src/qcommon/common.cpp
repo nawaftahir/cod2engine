@@ -8,7 +8,7 @@
 #include "../universal/universal_public.h"
 #include "../xanim/xanim_public.h"
 
-// storage with no remaining references; size from the layout, name unknown
+// original name unknown
 char com_unreferenced0[0x16c];
 
 int com_unreferenced1;
@@ -94,7 +94,6 @@ extern "C" const char *getBuildNumber( void );
 void PbCaptureConsoleOutput( char *msg, int msglen );
 extern const char *fs_defaultConfigName;
 void FxMem_Init( void );
-// empty in the dedicated build
 inline void Com_SyncThreads( void )
 {
 }
@@ -109,16 +108,10 @@ void Com_CloseLogfiles();
 void Com_Close();
 void Com_Restart();
 
-// tab completion is not built into the dedicated server
 void Field_CompleteCommand( field_t *field )
 {
 }
 
-/*
-================
-Com_BeginRedirect
-================
-*/
 void Com_BeginRedirect( char *buffer, int buffersize, void (*flush)( char *) )
 {
 	if (!buffer || !buffersize || !flush)
@@ -130,11 +123,6 @@ void Com_BeginRedirect( char *buffer, int buffersize, void (*flush)( char *) )
 	*rd_buffer = 0;
 }
 
-/*
-================
-Com_EndRedirect
-================
-*/
 void Com_EndRedirect( void )
 {
 	if ( rd_flush )
@@ -152,11 +140,6 @@ void CL_SwitchToLocalClient( int localClientNum )
 {
 }
 
-/*
-===================
-Com_PrintMessage
-===================
-*/
 void Com_PrintMessage( conChannel_t channel, const char *msg )
 {
 	static qboolean opening_qconsole = qfalse;
@@ -294,11 +277,6 @@ void Com_DPrintf( const char *fmt, ... )
 	Com_Printf( "%s", msg );
 }
 
-/*
-=============
-Com_ShutdownInternal
-=============
-*/
 static void Com_ShutdownInternal( const char *finalmsg )
 {
 #ifndef DEDICATED
@@ -320,29 +298,17 @@ void Com_Shutdown( const char *finalmsg )
 	Com_ShutdownInternal(finalmsg);
 }
 
-/*
-=================
-Com_ClearTempMemory
-=================
-*/
 void Com_ClearTempMemory()
 {
 	Hunk_ClearTempMemoryInternal();
 	Hunk_ClearTempMemoryHighInternal();
 }
 
-/*
-==================
-Com_SetTimeScale
-==================
-*/
 void Com_SetTimeScale( float timescale )
 {
 	com_codeTimeScale = timescale;
 }
 
-
-// errors that end a session without a drop dialog
 const char *noticeErrors[] =
 {
 	"EXE_SERVER_DISCONNECTED",
@@ -368,11 +334,6 @@ int Com_IsNoticeError( const char *msg )
 	return 0;
 }
 
-/*
-=================
-Com_SetErrorMessage
-=================
-*/
 void Com_SetErrorMessage( const char *errorMessage )
 {
 	ui_errorMessage = Dvar_RegisterString("com_errorMessage", "", DVAR_ROM | DVAR_CHANGEABLE_RESET);
@@ -383,11 +344,6 @@ void Com_SetErrorMessage( const char *errorMessage )
 
 static int com_unreferenced5;
 
-/*
-================
-Com_ErrorCleanup
-================
-*/
 void Com_ErrorCleanup( void )
 {
 	static int	lastErrorTime;
@@ -597,11 +553,6 @@ qboolean Com_SafeMode( void )
 	return com_safemode;
 }
 
-/*
-=================
-Com_ForceSafeMode
-=================
-*/
 void Com_ForceSafeMode()
 {
 	com_safemode = qtrue;
@@ -680,11 +631,6 @@ qboolean Com_AddStartupCommands( void )
 	return added;
 }
 
-/*
-=============
-Info_Print
-=============
-*/
 void Info_Print( const char *s )
 {
 	char key[512];
@@ -865,7 +811,6 @@ int Com_EventLoop( void )
 			evFrom = *(netadr_t *)ev.evPtr;
 			buf.cursize = ev.evPtrLength - sizeof( evFrom );
 
-			// the size check is unsigned
 			if ( (unsigned int)buf.cursize > (unsigned int)buf.maxsize )
 			{
 				Z_Free( ev.evPtr );
@@ -886,11 +831,6 @@ int Com_EventLoop( void )
 	}
 }
 
-/*
-===================
-Debug_EventLoop
-===================
-*/
 int Debug_EventLoop( void )
 {
 	sysEvent_t	ev;
@@ -926,11 +866,6 @@ int Debug_EventLoop( void )
 	}
 }
 
-/*
-================
-Com_Milliseconds
-================
-*/
 int Com_Milliseconds( void )
 {
 	sysEvent_t	ev;
@@ -949,11 +884,6 @@ int Com_Milliseconds( void )
 	return ev.evTime;
 }
 
-/*
-================
-Com_PumpMessageLoop
-================
-*/
 void Com_PumpMessageLoop()
 {
 	sysEvent_t ev;
@@ -1045,11 +975,6 @@ void Com_SetScriptSettings( void )
 	Scr_Settings(developer, com_developer_script->current.boolean, developerLevel);
 }
 
-/*
-==================
-COM_PlayIntroMovies
-==================
-*/
 void COM_PlayIntroMovies()
 {
 	if ( com_dedicated->current.integer )
@@ -1089,11 +1014,6 @@ void Com_InitDvars()
 	}
 }
 
-/*
-===================
-Com_RunAutoExec
-===================
-*/
 void Com_RunAutoExec()
 {
 	Dvar_SetInAutoExec(qtrue);
@@ -1101,11 +1021,6 @@ void Com_RunAutoExec()
 	Dvar_SetInAutoExec(qfalse);
 }
 
-/*
-===================
-Com_ExecStartupConfigs
-===================
-*/
 void Com_ExecStartupConfigs( const char *configFile )
 {
 	Cbuf_AddText(va("exec %s\n", fs_defaultConfigName));
@@ -1215,11 +1130,6 @@ void Com_Init( char* commandLine )
 	}
 }
 
-/*
-================
-Com_WriteConfigToFile
-================
-*/
 void Com_WriteConfigToFile( const char *filename )
 {
 	fileHandle_t f = FS_FOpenFileWrite(filename);
@@ -1277,11 +1187,6 @@ void Com_WriteConfiguration( void )
 	Com_WriteConfigToFile( filename );
 }
 
-/*
-=============
-Com_WriteConfig_f
-=============
-*/
 static void Com_WriteConfig_f( void )
 {
 	char filename[MAX_QPATH];
@@ -1299,11 +1204,6 @@ static void Com_WriteConfig_f( void )
 	Com_WriteConfigToFile(filename);
 }
 
-/*
-=============
-Com_WriteDefaults_f
-=============
-*/
 static void Com_WriteDefaults_f( void )
 {
 	char filename[MAX_QPATH];
@@ -1321,11 +1221,6 @@ static void Com_WriteDefaults_f( void )
 	Com_WriteDefaultsToFile(filename);
 }
 
-/*
-==============
-Com_GetTimescaleForSnd
-==============
-*/
 float Com_GetTimescaleForSnd()
 {
 	if ( com_fixedtime->current.integer )
@@ -1402,11 +1297,6 @@ int Com_ModifyMsec( int msec )
 	return msec;
 }
 
-/*
-==================
-Com_DedicatedModified
-==================
-*/
 void Com_DedicatedModified()
 {
 	if ( !com_viewlog->modified )
@@ -1418,14 +1308,8 @@ void Com_DedicatedModified()
 	Dvar_ClearModified( com_viewlog );
 }
 
-/*
-=================
-Com_Frame_Try_Block_Function
-=================
-*/
 static void Com_Frame_Try_Block_Function()
 {
-	// the frame reserves a third int slot here that the code never reads
 	int msec, minMsec, unusedMsec;
 
 	Com_WriteConfiguration();
@@ -1463,24 +1347,15 @@ done:
 	SV_Frame( msec );
 }
 
-
-// empty in the dedicated build
 void Com_StartHunkUsers( void )
 {
 }
 
-/*
-================
-Com_ResetFrametime
-================
-*/
 void Com_ResetFrametime()
 {
 	com_lastFrameTime = Sys_MilliSeconds();
 }
 
-
-// empty in the dedicated build
 void Com_CheckSyncFrame( void )
 {
 }
@@ -1507,11 +1382,6 @@ void Com_Frame( void )
 	Sys_LeaveCriticalSection( 2 );
 }
 
-/*
-================
-Com_CloseLogfiles
-================
-*/
 void Com_CloseLogfiles()
 {
 	if ( logfile )
@@ -1521,11 +1391,6 @@ void Com_CloseLogfiles()
 	}
 }
 
-/*
-===============
-Com_Close
-===============
-*/
 void Com_Close()
 {
 	Com_ShutdownDObj();
@@ -1546,11 +1411,6 @@ void Field_Clear( field_t *edit )
 	edit->drawWidth = 256;
 }
 
-/*
-===============
-Com_Restart
-===============
-*/
 void Com_Restart()
 {
 	SV_ShutdownGameProgs();
@@ -1558,7 +1418,6 @@ void Com_Restart()
 	DObjShutdown();
 	XAnimShutdown();
 	CM_Shutdown();
-	// an empty stub in the dedicated build
 	SND_ShutdownChannels();
 	Hunk_Clear();
 	Scr_Init();
@@ -1587,11 +1446,6 @@ void Com_XAnimFreeSmallTree( XAnimTree_s *animtree )
 	XAnimFreeTree(animtree, MT_Free);
 }
 
-/*
-==============
-Com_SetWeaponInfoMemory
-==============
-*/
 void Com_SetWeaponInfoMemory( int iSource )
 {
 	iWeaponInfoSource = iSource;
@@ -1646,18 +1500,11 @@ int Com_AddToString( const char *add, char *msg, int len, int maxlen, int mayAdd
 	return len;
 }
 
-
-// the dedicated build is not localized
 char Com_GetDecimalDelimiter( void )
 {
 	return '.';
 }
 
-/*
-================
-Com_LocalizedFloatToString
-================
-*/
 void Com_LocalizedFloatToString( float f, char *buffer, unsigned int maxlen, unsigned int numDecimalPlaces )
 {
 	unsigned int charPos;
@@ -1683,5 +1530,5 @@ void Com_LocalizedFloatToString( float f, char *buffer, unsigned int maxlen, uns
 
 
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static char com_unreferenced8[192];

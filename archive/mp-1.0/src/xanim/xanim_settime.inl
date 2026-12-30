@@ -1,4 +1,3 @@
-// XAnimSetTime body; params st_tree, st_index, st_time; names st_state/st_cycle/st_oldcycle per header set
 {
 	unsigned short childIndex;
 	XAnimInfo *info;

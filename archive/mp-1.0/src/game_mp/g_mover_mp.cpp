@@ -284,7 +284,6 @@ bool G_MoverPush( gentity_t *pusher, vec3_t move, vec3_t amove, gentity_t **obst
 
 	listedEntities = CM_AreaEntities( totalMins, totalMaxs, entityList, MAX_GENTITIES, CONTENTS_MISSILECLIP | CONTENTS_UNKNOWNCLIP | CONTENTS_BODY );
 
-	// move the pusher to its final position
 	VectorAdd( pusher->r.currentOrigin, move, pusher->r.currentOrigin );
 	VectorAdd( pusher->r.currentAngles, amove, pusher->r.currentAngles );
 	SV_LinkEntity( pusher );
@@ -376,7 +375,6 @@ bool G_MoverPush( gentity_t *pusher, vec3_t move, vec3_t amove, gentity_t **obst
 		SV_LinkEntity( check );
 	}
 
-	// movement was successful
 	return moved;
 }
 
@@ -492,11 +490,6 @@ void G_RunMover( gentity_t *ent )
 	G_RunThink( ent );
 }
 
-/*
-==================
-use_trigger_use
-==================
-*/
 void use_trigger_use( gentity_t *ent, gentity_t *other, gentity_t *activator )
 {
 	;
@@ -569,21 +562,11 @@ void trigger_use_shared( gentity_t *self )
 	}
 }
 
-/*
-==================
-trigger_use
-==================
-*/
 void trigger_use( gentity_t *ent )
 {
 	trigger_use_shared( ent );
 }
 
-/*
-==================
-trigger_use_touch
-==================
-*/
 void trigger_use_touch( gentity_t *ent )
 {
 	trigger_use_shared( ent );

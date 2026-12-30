@@ -1,4 +1,3 @@
-// Renderer dvars.
 #include "gfx.h"
 
 #include <float.h>
@@ -61,7 +60,7 @@ const dvar_t *r_logFile;
 const dvar_t *r_skipBackEnd;
 #if GFX_VERSION >= 13
 const dvar_t *r_smp_backend;
-const dvar_t *r_smp_backend_allowed;  // exe dvar, found in R_CreateDevice
+const dvar_t *r_smp_backend_allowed;
 #endif
 const dvar_t *r_norefresh;
 const dvar_t *r_swapInterval;
@@ -87,7 +86,7 @@ const dvar_t *r_pvsStats;
 const dvar_t *r_portalFineCull;
 const dvar_t *r_portalBevels;
 const dvar_t *r_portalBevelsOnly;
-// Unused dvar pointers in retail (names unknown, no strings); placeholders keep the bss slots.
+// original names unknown
 const dvar_t *r_unknownDvar14;
 const dvar_t *r_unknownDvar232;
 const dvar_t *r_unknownDvar237;
@@ -162,14 +161,12 @@ const char *colorMapNames[] = { "Unchanged", "White", "Black", NULL };
 const char *normalMapNames[] = { "Unchanged", "Flat", NULL };
 const char *fbColorDebugNames[] = { "None", "Screen", "Feedback", NULL };
 const char *debugShaderNames[] = { "none", "normal", "basisTangent", "basisBinormal", "basisNormal", NULL };
-// KisakCOD name (likely); Retail 101a59a8, unreferenced in retail.
 const char *g_profile_mode_values[] = { "default", NULL };
 const char *r_forceLodNames[] = { "high", "medium", "low", "lowest", "none", NULL };
 
 void R_RegisterSunDvars();
 
 #if GFX_VERSION >= 13
-// Retail 1.3 R_RegisterDvars: 0x80 replaces 0x1 on the lod dvars and joins the light tweaks
 #define R_DVAR_LOD_FLAGS 0x2080
 #define R_DVAR_TWEAK_FLAGS 0x2280
 #else
@@ -324,7 +321,6 @@ void R_RegisterDvars()
 	r_aspectRatio = ri.Dvar_RegisterEnum("r_aspectRatio", s_aspectRatioNames, 0, 0x2021);
 }
 
-// Retail 1000bac0/13: retail keeps this out of line after R_RegisterDvars.
 void R_UnregisterDvars()
 {
 	ri.Dvar_UnregisterSystem(0x2000);

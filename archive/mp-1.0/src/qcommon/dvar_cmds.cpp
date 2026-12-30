@@ -590,7 +590,6 @@ void SV_SetConfig(int start, int max, int bit)
 	}
 }
 
-// retail 0xb3c800; the dvar_cmds block starts 128-aligned
 static ALIGNED(128) char dvar_infoString[MAX_INFO_STRING];
 
 char *Dvar_InfoString(int bit)

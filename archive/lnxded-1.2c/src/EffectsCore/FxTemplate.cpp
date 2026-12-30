@@ -52,14 +52,13 @@ struct FxChannel
 	FxRange scaleRange;
 };
 
-// Pre-curve channel description kept for old effect files.
 struct FxChannelBackwardCompatible
 {
 	FxRange start[3];
 	FxRange end[3];
 	FxRange parm;
 	int flags;
-	// Set once any key of the channel was parsed; original name unknown.
+	// original name unknown
 	bool used;
 };
 
@@ -345,7 +344,7 @@ float FxRange_GetValPct( const FxRange *range, float pct );
 
 extern bool g_rendererExists;
 
-// Original name unknown.
+// original name unknown
 template<class T> inline void Swap( T &a, T &b )
 {
 	T temp;
@@ -454,7 +453,7 @@ void PrimitiveTemplate::Shutdown()
 	mPlayFxHandles.Shutdown();
 }
 
-// Original name unknown.
+// original name unknown
 void PrimitiveTemplate::InitBackCompatibleParameters( BackCompatibleParameters *bcp )
 {
 	int channelId;
@@ -472,7 +471,7 @@ void PrimitiveTemplate::InitBackCompatibleParameters( BackCompatibleParameters *
 	}
 }
 
-// Original name unknown.
+// original name unknown
 void PrimitiveTemplate::MigrateBackCompatibleParameters( BackCompatibleParameters *bcp )
 {
 	bool forceUnitScale;
@@ -738,7 +737,7 @@ bool PrimitiveTemplate::ParseRotation( const char *val )
 	return false;
 }
 
-// Original name unknown.
+// original name unknown
 float PrimitiveTemplate::GetBackCompatibleRange( float min, float max )
 {
 	float range;
@@ -780,7 +779,7 @@ void PrimitiveTemplate::CreateBackCompatibleRotationDeltaCurve( float initialVal
 	FxRange_SetRange(&mFxChannels[channelId].scaleRange, graphScale, graphScale);
 }
 
-// Original name unknown.
+// original name unknown
 void PrimitiveTemplate::CreateBackCompatibleVelocityCurve( float initialValue, float keyScale, int channelId, float graphScale )
 {
 	const int keyCount = 2;
@@ -797,7 +796,7 @@ void PrimitiveTemplate::CreateBackCompatibleVelocityCurve( float initialValue, f
 	FxRange_SetRange(&mFxChannels[channelId].scaleRange, graphScale, graphScale);
 }
 
-// Original name unknown.
+// original name unknown
 void PrimitiveTemplate::CreateBackCompatibleAccelerationCurve( float initialValue, float keyScale, float lifetime, int channelId, float graphScale )
 {
 	const int keyCount = 2;
@@ -905,7 +904,7 @@ bool PrimitiveTemplate::ParseVelocity( const char *val )
 	return false;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseFlag( const char *flag, const FxFlagEntry *flagEntries, int flagEntryCount )
 {
 	int i;
@@ -960,13 +959,13 @@ bool PrimitiveTemplate::ParseFlags( const char *line, const FxFlagEntry *flagEnt
 	return ok;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseAttributeFlags( const char *val )
 {
 	return ParseFlags(val, fxAttributeFlags, ARRAY_COUNT(fxAttributeFlags));
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseSpawnFlags( const char *val )
 {
 	return ParseFlags(val, fxSpawnFlags, ARRAY_COUNT(fxSpawnFlags));
@@ -1119,7 +1118,7 @@ bool PrimitiveTemplate::ParseSpawnFrustumCullRadius( const char *val )
 	return true;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseBackCompatibleStart3( BackCompatibleParameters *bcp, const char *val, FxChannelId channelId )
 {
 	vec3_t min;
@@ -1136,7 +1135,7 @@ bool PrimitiveTemplate::ParseBackCompatibleStart3( BackCompatibleParameters *bcp
 	return false;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseBackCompatibleEnd3( BackCompatibleParameters *bcp, const char *val, FxChannelId channelId )
 {
 	vec3_t min;
@@ -1153,7 +1152,7 @@ bool PrimitiveTemplate::ParseBackCompatibleEnd3( BackCompatibleParameters *bcp, 
 	return false;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseBackCompatibleStart( BackCompatibleParameters *bcp, const char *val, FxChannelId channelId )
 {
 	float min;
@@ -1170,7 +1169,7 @@ bool PrimitiveTemplate::ParseBackCompatibleStart( BackCompatibleParameters *bcp,
 	return false;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseBackCompatibleEnd( BackCompatibleParameters *bcp, const char *val, FxChannelId channelId )
 {
 	float min;
@@ -1187,7 +1186,7 @@ bool PrimitiveTemplate::ParseBackCompatibleEnd( BackCompatibleParameters *bcp, c
 	return false;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseBackCompatibleParm( BackCompatibleParameters *bcp, const char *val, FxChannelId channelId )
 {
 	float min;
@@ -1202,7 +1201,7 @@ bool PrimitiveTemplate::ParseBackCompatibleParm( BackCompatibleParameters *bcp, 
 	return false;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseBackCompatibleFlags( BackCompatibleParameters *bcp, const char *val, FxChannelId channelId )
 {
 	int flags;
@@ -1528,7 +1527,7 @@ void PrimitiveTemplate::ParseChannelCurve( GPValue *pairs, FxChannelId channel )
 	Hunk_FreeTempMemory(keys);
 }
 
-// Original name unknown.
+// original name unknown
 void PrimitiveTemplate::ParseChannelScale( const char *val, FxChannelId channel )
 {
 	float min;
@@ -1589,7 +1588,7 @@ bool PrimitiveTemplate::ParseChannel( BackCompatibleParameters *bcp, GPGroup *gr
 	return true;
 }
 
-// Original name unknown.
+// original name unknown
 bool PrimitiveTemplate::ParseMaterialImpact( const char *val )
 {
 	I_strncpyz(mMaterialImpact, val, sizeof(mMaterialImpact));
@@ -1999,7 +1998,6 @@ void FX_Print( const char *fmt, ... )
 	Com_Printf(msg);
 }
 
-// Materials are not loaded on the dedicated server.
 Material *FX_RegisterMaterial( const char *name )
 {
 	return NULL;
@@ -2015,7 +2013,7 @@ XModel *FX_ModelRegister( const char *name )
 	return model;
 }
 
-// Never called; original name unknown.
+// original name unknown
 bool FX_PrimTypeIsEmitter( PrimType type )
 {
 	switch ( type )

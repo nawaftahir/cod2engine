@@ -1,4 +1,3 @@
-// Retail PC draw arguments shared by upload, pass and device callers.
 #pragma once
 #include <stddef.h>
 

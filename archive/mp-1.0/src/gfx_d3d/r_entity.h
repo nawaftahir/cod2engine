@@ -1,4 +1,3 @@
-// Shared entity record; PC offsets pinned by the sprite command and tessellators.
 #pragma once
 #include <stddef.h>
 #ifndef GFX_OC_TYPES

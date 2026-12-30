@@ -1,10 +1,8 @@
-// Debug primitive buffers.
 #include "gfx.h"
 #include <string.h>
 
 DebugGlobals debugGlobals;
 
-// Retail 10005440 through RET10005504.
 void R_AddDebugPolygon(DebugGlobals *debug, const float *color, int pointCount,
     const vec3_t *points)
 {
@@ -56,11 +54,9 @@ void R_LocateDebugLines(trDebugLine_t *lines, int lineCount, int maxLineCount);
 void R_AddPlume(const vec_t *origin, int score, const vec_t *color, int duration);
 void R_TransferDebugGlobals(DebugGlobals *debugGlobalsEntry);
 
-// Retail 10005590; eight corner choices and twelve capacity-checked line appends.
 void R_AddDebugBox(DebugGlobals *debug, const float *mins, const float *maxs,
     const float *color)
 {
-    // Retail 101924c8: twelve box edges, distinct from model-bound endpoint tables.
     static const int iEdgePairs[12][2] = {
         {0,1}, {0,2}, {0,4}, {1,3}, {1,5}, {2,3},
         {2,6}, {3,7}, {4,5}, {4,6}, {5,7}, {6,7}
@@ -73,7 +69,6 @@ void R_AddDebugBox(DebugGlobals *debug, const float *mins, const float *maxs,
         R_AddDebugLine(debug, vertices[iEdgePairs[edge][0]], vertices[iEdgePairs[edge][1]], color);
 }
 
-// Retail 10005680: 128-byte records and a 95-byte bounded text copy.
 void R_AddDebugString(DebugGlobals *debug, const float *origin, const float *color,
     float scale, const char *text)
 {
@@ -90,7 +85,6 @@ void R_AddDebugString(DebugGlobals *debug, const float *origin, const float *col
     ++debug->stringCount;
 }
 
-// Retail 10005710 through RET100057a0.
 void R_AddScaledDebugString(DebugGlobals *debug, const GfxViewParms *viewParms,
     const float *origin, const float *color, const char *text)
 {
@@ -104,7 +98,6 @@ void R_AddScaledDebugString(DebugGlobals *debug, const GfxViewParms *viewParms,
     R_AddDebugString(debug, origin, color, scale, text);
 }
 
-// Retail 100057b0/42: retail clears the entry and sets the default limits.
 void R_InitDebugEntry(DebugGlobals *debugGlobalsEntry)
 {
     memset(debugGlobalsEntry, 0, sizeof(DebugGlobals));
@@ -115,7 +108,6 @@ void R_InitDebugEntry(DebugGlobals *debugGlobalsEntry)
     debugGlobalsEntry->plumeLimit = 4096;
 }
 
-// Retail 100057e0/57: R_InitDebugEntry inlined on debugGlobals.
 void R_InitDebug()
 {
     R_InitDebugEntry(&debugGlobals);
@@ -188,7 +180,6 @@ void R_TransferDebugGlobals(DebugGlobals *debugGlobalsEntry)
     debugGlobalsEntry->plumeCount = debugGlobals.plumeCount;
 }
 
-// Retail 10005970: the refexport R_ShutdownDebug slot stores this address.
 void R_ShutdownDebug()
 {
     R_ShutdownDebugEntry(&debugGlobals);

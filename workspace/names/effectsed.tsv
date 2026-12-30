@@ -1,0 +1,2415 @@
+address	function	source file	name from
+00400008	_ehhandler$??0?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@PBD@Z	EffectsEd/SegmentPropertyPage.cpp	made by the compiler
+00400008	_ehhandler$??0?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@PBD@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/ColorBtn.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/ComError.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/DragCamera.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/EffectsEd.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/EffectsEdDoc.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/EffectsEdFormView.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/EffectsEdListView.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/EffectsEdRegistry.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/EffectsEdView.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/EkMFCUtils.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/GamePathDlg.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/GfxFakeImports.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/GfxInterface.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/GraphEditButton.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/MainFrm.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/MediaBrowser.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/MediaStore.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/MiscScene.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/NumEdit.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/NumRangeEdit.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/NumSpinEdit.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/OriginDlg.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PathDialog.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PlaybackDlg.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PlaybackToolBar.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PositiveNumEdit.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PropPageCameraShake.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PropPageColor.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PropPageEmitter.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PropPageFxRunner.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PropPageGeneration.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PropPageLine.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PropPageModel.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PropPageMotion.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PropPageMotion2.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PropPagePhysics.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PropPageShader.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/PropPageTail.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/SXButton.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/SegmentPropertyPage.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/SegmentPropertySheet.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/Spin.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/WorldToolBar.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/generic_stuff.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/shader.cpp	made by the compiler
+00400008	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/ColorBtn.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/ComError.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/DragCamera.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/EffectsEd.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/EffectsEdDoc.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/EffectsEdFormView.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/EffectsEdListView.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/EffectsEdRegistry.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/EffectsEdView.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/EkMFCUtils.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/GamePathDlg.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/GfxFakeImports.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/GfxInterface.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/GraphEditButton.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/MainFrm.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/MediaBrowser.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/MediaStore.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/MiscScene.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/NumEdit.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/NumRangeEdit.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/NumSpinEdit.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/OriginDlg.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PathDialog.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PlaybackDlg.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PlaybackToolBar.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PositiveNumEdit.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PropPageCameraShake.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PropPageColor.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PropPageEmitter.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PropPageFxRunner.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PropPageGeneration.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PropPageLine.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PropPageModel.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PropPageMotion.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PropPageMotion2.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PropPagePhysics.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PropPageShader.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/PropPageTail.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/SXButton.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/SegmentPropertyPage.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/SegmentPropertySheet.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/Spin.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/WorldToolBar.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/generic_stuff.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/shader.cpp	made by the compiler
+0040000b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/ColorBtn.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/ComError.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/DragCamera.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/EffectsEd.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/EffectsEdDoc.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/EffectsEdFormView.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/EffectsEdListView.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/EffectsEdRegistry.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/EffectsEdView.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/EkMFCUtils.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/GamePathDlg.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/GfxFakeImports.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/GfxInterface.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/GraphEditButton.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/MainFrm.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/MediaBrowser.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/MediaStore.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/MiscScene.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/NumEdit.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/NumRangeEdit.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/NumSpinEdit.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/OriginDlg.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PathDialog.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PlaybackDlg.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PlaybackToolBar.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PositiveNumEdit.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PropPageCameraShake.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PropPageColor.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PropPageEmitter.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PropPageFxRunner.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PropPageGeneration.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PropPageLine.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PropPageModel.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PropPageMotion.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PropPageMotion2.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PropPagePhysics.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PropPageShader.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/PropPageTail.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/SXButton.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/SegmentPropertyPage.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/SegmentPropertySheet.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/Spin.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/WorldToolBar.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/generic_stuff.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/shader.cpp	made by the compiler
+00400016	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+004000be	_ehhandler$??1PlaybackDlg@@UAE@XZ	EffectsEd/PlaybackDlg.cpp	made by the compiler
+00401000	ATL::CCRTAllocator::Allocate	EffectsEd/Clipboard.cpp	MFC
+00401010	ATL::CCRTAllocator::Free	EffectsEd/Clipboard.cpp	MFC
+00401020	ATL::_ATL_SAFE_ALLOCA_IMPL::_AtlVerifyStackAvailable	EffectsEd/Clipboard.cpp	MFC
+004010b0	InterlockedExchangePointer	EffectsEd/Clipboard.cpp	MFC
+004010c0	ATL::_AtlGetThreadACPFake	EffectsEd/Clipboard.cpp	MFC
+00401140	ATL::_AtlGetThreadACPReal	EffectsEd/Clipboard.cpp	MFC
+00401150	ATL::_AtlGetThreadACPThunk	EffectsEd/Clipboard.cpp	MFC
+004011c0	ATL::_AtlGetConversionACP	EffectsEd/Clipboard.cpp	MFC
+004011d0	AtlA2WHelper	EffectsEd/Clipboard.cpp	MFC
+00401210	AtlW2AHelper	EffectsEd/Clipboard.cpp	MFC
+00401250	ATL::AtlThrow	EffectsEd/Clipboard.cpp	MFC
+00401270	ATL::AtlThrowLastWin32	EffectsEd/Clipboard.cpp	MFC
+00401290	ATL::_AtlInstallStringThunk	EffectsEd/Clipboard.cpp	MFC
+004012d0	ATL::lstrcmpiWFake	EffectsEd/Clipboard.cpp	MFC
+004013a0	ATL::lstrcmpiWThunk	EffectsEd/Clipboard.cpp	MFC
+004013f0	ATL::CharLowerWFake	EffectsEd/Clipboard.cpp	MFC
+004014b0	ATL::CharLowerWThunk	EffectsEd/Clipboard.cpp	MFC
+00401500	ATL::CharUpperWFake	EffectsEd/Clipboard.cpp	MFC
+004015c0	ATL::CharUpperWThunk	EffectsEd/Clipboard.cpp	MFC
+00401610	ClipBoard_SendDIB	EffectsEd/Clipboard.cpp	text in the program
+004016c0	Clipboard_SendString	EffectsEd/Clipboard.cpp	text in the program
+004017a0	ClipBoard_GetDIB	EffectsEd/Clipboard.cpp	original name unknown
+004017d0	ScreenShot_Save	EffectsEd/Clipboard.cpp	original name unknown
+004017e0	ATL::_ATL_SAFE_ALLOCA_IMPL::CAtlSafeAllocBufferManager::CAtlSafeAllocBufferManager	EffectsEd/Clipboard.cpp	MFC
+004017f0	ATL::_ATL_SAFE_ALLOCA_IMPL::CAtlSafeAllocBufferManager::~CAtlSafeAllocBufferManager	EffectsEd/Clipboard.cpp	MFC
+00401810	ATL::CTempBuffer::CTempBuffer	EffectsEd/Clipboard.cpp	MFC
+00401820	ATL::CTempBuffer::operator cast	EffectsEd/Clipboard.cpp	MFC
+00401830	ATL::CW2AEX::~CW2AEX	EffectsEd/Clipboard.cpp	MFC
+00401850	ATL::CW2AEX::operator cast	EffectsEd/Clipboard.cpp	MFC
+00401860	ATL::CTempBuffer::FreeHeap	EffectsEd/Clipboard.cpp	MFC
+00401870	ATL::CW2AEX::Init	EffectsEd/Clipboard.cpp	MFC
+004018e0	ATL::_ATL_SAFE_ALLOCA_IMPL::CAtlSafeAllocBufferManager::CAtlSafeAllocBufferNode::GetData	EffectsEd/Clipboard.cpp	MFC
+004018f0	ATL::CTempBuffer::AllocateHeap	EffectsEd/Clipboard.cpp	MFC
+00401920	ATL::_ATL_SAFE_ALLOCA_IMPL::CAtlSafeAllocBufferManager::Allocate	EffectsEd/Clipboard.cpp	MFC
+00401950	ATL::CTempBuffer::~CTempBuffer	EffectsEd/Clipboard.cpp	MFC
+00401960	ATL::CW2AEX::CW2AEX	EffectsEd/Clipboard.cpp	MFC
+00401990	ATL::CTempBuffer::AllocateBytes	EffectsEd/Clipboard.cpp	MFC
+004019c0	ATL::CompareStringWFake	EffectsEd/Clipboard.cpp	MFC
+00401b20	ATL::CompareStringWThunk	EffectsEd/Clipboard.cpp	MFC
+00401b70	ATL::CTempBuffer::Allocate	EffectsEd/Clipboard.cpp	MFC
+00401ba0	ATL::GetEnvironmentVariableWFake	EffectsEd/Clipboard.cpp	MFC
+00401d50	ATL::GetEnvironmentVariableWThunk	EffectsEd/Clipboard.cpp	MFC
+00401da0	ATL::GetStringTypeExWFake	EffectsEd/Clipboard.cpp	MFC
+00401ea0	ATL::GetStringTypeExWThunk	EffectsEd/Clipboard.cpp	MFC
+00401ef0	I_strlen	libs/cmdlib/cmdlib.cpp	original name unknown
+00401f10	Error	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00401f30	Printf	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00401f50	ErrorNum	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00401f70	PrintfNum	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00401f90	SetErrorHandler	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00401fa0	SetPrintfHandler	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00401fb0	SetErrorHandlerNum	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00401fc0	SetPrintfHandler	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00401fd0	qblockmalloc	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402020	qmalloc	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402050	Q_filelength	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402090	SafeOpenWrite	libs/cmdlib/cmdlib.cpp	Quake III Arena
+004020d0	SafeOpenRead	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402110	SafeRead	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402190	SafeWrite	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402210	LoadFile	libs/cmdlib/cmdlib.cpp	Quake III Arena
+004022a0	LoadFileNoCrash	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402340	SaveFile	libs/cmdlib/cmdlib.cpp	Quake III Arena
+004023a0	DefaultExtension	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402410	DefaultPath	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402490	StripFilename	libs/cmdlib/cmdlib.cpp	Quake III Arena
+004024d0	StripExtension	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402510	ExtractFilePath	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402560	ExtractFileName	libs/cmdlib/cmdlib.cpp	Quake III Arena
+004025c0	ExtractFileBase	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402620	ExtractFileExtension	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402680	ConvertDOSToUnixName	libs/cmdlib/cmdlib.cpp	Quake III Arena
+004026b0	StrDup	libs/cmdlib/cmdlib.cpp	Quake III Arena
+004026f0	StrDup	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402730	qprintf	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402750	_printf	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402800	FindPrevDirComponent	libs/cmdlib/cmdlib.cpp	text in the program
+00402910	CreatePathFromMaps	libs/cmdlib/cmdlib.cpp	not recorded
+00402b00	ReplacePathComponent	libs/cmdlib/cmdlib.cpp	not recorded
+00402cb0	ExpandPath	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402d10	ExpandGamePath	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402d70	copystring	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402db0	I_FloatTime	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402dd0	Q_getwd	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402e20	Com_Printf	libs/cmdlib/cmdlib.cpp	Mac debug symbols
+00402e40	Cmdlib_Unused	libs/cmdlib/cmdlib.cpp	not recorded
+00402e50	ExpandArg	libs/cmdlib/cmdlib.cpp	Quake III Arena
+00402ed0	Engine_Init	EffectsEd/com_tools.cpp	original name unknown
+00402f30	Engine_Shutdown	EffectsEd/com_tools.cpp	original name unknown
+00402f40	CObject::CObject	EffectsEd/ColorBtn.cpp	MFC
+00402f50	CObject::~CObject	EffectsEd/ColorBtn.cpp	MFC
+00402f60	CArchive::IsStoring	EffectsEd/ColorBtn.cpp	MFC
+00402f70	AfxGetApp	EffectsEd/ColorBtn.cpp	MFC
+00402f80	CGdiObject::operator cast	EffectsEd/ColorBtn.cpp	MFC
+00402f90	CGdiObject::CGdiObject	EffectsEd/ColorBtn.cpp	MFC
+00402fa0	CObject::Serialize	EffectsEd/ColorBtn.cpp	MFC
+00402fb0	CGdiObject::~CGdiObject	EffectsEd/ColorBtn.cpp	MFC
+00402fc0	CGdiObject::CreateStockObject	EffectsEd/ColorBtn.cpp	MFC
+00402fe0	CPen::CPen	EffectsEd/ColorBtn.cpp	MFC
+00402ff0	CPen::~CPen	EffectsEd/ColorBtn.cpp	MFC
+00403000	CPen::CreatePen	EffectsEd/ColorBtn.cpp	MFC
+00403030	CBrush::CBrush	EffectsEd/ColorBtn.cpp	MFC
+00403040	CBrush::~CBrush	EffectsEd/ColorBtn.cpp	MFC
+00403050	CBrush::CreateSolidBrush	EffectsEd/ColorBtn.cpp	MFC
+00403070	CDC::SelectObject	EffectsEd/ColorBtn.cpp	MFC
+00403090	CDC::Rectangle	EffectsEd/ColorBtn.cpp	MFC
+004030c0	CDC::Rectangle	EffectsEd/ColorBtn.cpp	MFC
+004030e0	CDC::SetPixel	EffectsEd/ColorBtn.cpp	MFC
+00403100	CWnd::SendMessageA	EffectsEd/ColorBtn.cpp	MFC
+00403120	CWnd::GetWindowRect	EffectsEd/ColorBtn.cpp	MFC
+00403140	CWnd::ClientToScreen	EffectsEd/ColorBtn.cpp	MFC
+00403160	CWnd::InvalidateRect	EffectsEd/ColorBtn.cpp	MFC
+00403180	CWnd::SetCapture	EffectsEd/ColorBtn.cpp	MFC
+004031a0	CWnd::ChildWindowFromPoint	EffectsEd/ColorBtn.cpp	MFC
+004031c0	CWnd::ChildWindowFromPoint	EffectsEd/ColorBtn.cpp	MFC
+004031f0	CWnd::OnLButtonDown	EffectsEd/ColorBtn.cpp	MFC
+00403200	CWnd::OnLButtonUp	EffectsEd/ColorBtn.cpp	MFC
+00403210	CWnd::DoDataExchange	EffectsEd/ColorBtn.cpp	MFC
+00403220	CButton::CButton	EffectsEd/ColorBtn.cpp	MFC
+00403240	CWnd::BeginModalState	EffectsEd/ColorBtn.cpp	MFC
+00403250	CWnd::EndModalState	EffectsEd/ColorBtn.cpp	MFC
+00403260	CButton::`scalar deleting destructor'	EffectsEd/ColorBtn.cpp	MFC
+00403260	CButton::`vector deleting destructor'	EffectsEd/ColorBtn.cpp	MFC
+00403280	CButton::GetButtonStyle	EffectsEd/ColorBtn.cpp	MFC
+004032a0	CButton::SetButtonStyle	EffectsEd/ColorBtn.cpp	MFC
+004032c0	CCommonDialog::~CCommonDialog	EffectsEd/ColorBtn.cpp	MFC
+004032d0	CColorDialog::GetColor	EffectsEd/ColorBtn.cpp	MFC
+004032e0	CColorBtnDlg::~CColorBtnDlg	EffectsEd/ColorBtn.cpp	original name unknown
+004032f0	CColorBtn::~CColorBtn	EffectsEd/ColorBtn.cpp	original name unknown
+004033c0	CColorBtn::GetMessageMap	EffectsEd/ColorBtn.cpp	MFC
+004033d0	CColorBtn::PreSubclassWindow	EffectsEd/ColorBtn.cpp	MFC
+00403400	CColorBtn::DrawItem	EffectsEd/ColorBtn.cpp	MFC
+00403910	CColorBtn::OnClicked	EffectsEd/ColorBtn.cpp	original name unknown
+00403960	CColorBtn::Store	EffectsEd/ColorBtn.cpp	MFC
+004039c0	CColorBtn::Reset	EffectsEd/ColorBtn.cpp	MFC
+00403b20	CColorBtn::Serialize	EffectsEd/ColorBtn.cpp	MFC
+00403b70	CColorBtnDlg::CColorBtnDlg	EffectsEd/ColorBtn.cpp	original name unknown
+00403ba0	CDialog::Create	EffectsEd/ColorBtn.cpp	MFC
+00403bc0	CColorBtnDlg::`scalar deleting destructor'	EffectsEd/ColorBtn.cpp	made by the compiler
+00403bc0	CColorBtnDlg::`vector deleting destructor'	EffectsEd/ColorBtn.cpp	made by the compiler
+00403be0	CColorBtnDlg::DoDataExchange	EffectsEd/ColorBtn.cpp	MFC
+00403bf0	CColorBtnDlg::GetMessageMap	EffectsEd/ColorBtn.cpp	MFC
+00403c00	CColorBtnDlg::OnInitDialog	EffectsEd/ColorBtn.cpp	MFC
+00403cc0	CColorBtnDlg::EndDialog	EffectsEd/ColorBtn.cpp	MFC
+00403ce0	CColorBtnDlg::OnLButtonDown	EffectsEd/ColorBtn.cpp	MFC
+00403d90	CColorBtnDlg::OnDrawItem	EffectsEd/ColorBtn.cpp	MFC
+00403ee0	CColorBtnDlg::OnColor	EffectsEd/ColorBtn.cpp	original name unknown
+00403fa0	CColorDialog::~CColorDialog	EffectsEd/ColorBtn.cpp	MFC
+00403fb0	CColorBtnDlg::OnLButtonUp	EffectsEd/ColorBtn.cpp	MFC
+00404000	CGdiObject::`scalar deleting destructor'	EffectsEd/ColorBtn.cpp	MFC
+00404000	CGdiObject::`vector deleting destructor'	EffectsEd/ColorBtn.cpp	MFC
+00404020	CPen::`scalar deleting destructor'	EffectsEd/ColorBtn.cpp	MFC
+00404020	CPen::`vector deleting destructor'	EffectsEd/ColorBtn.cpp	MFC
+00404040	CBrush::`scalar deleting destructor'	EffectsEd/ColorBtn.cpp	MFC
+00404040	CBrush::`vector deleting destructor'	EffectsEd/ColorBtn.cpp	MFC
+00404060	CColorBtn::CColorBtn	EffectsEd/ColorBtn.cpp	original name unknown
+00404170	CColorBtn::`scalar deleting destructor'	EffectsEd/ColorBtn.cpp	made by the compiler
+00404170	CColorBtn::`vector deleting destructor'	EffectsEd/ColorBtn.cpp	made by the compiler
+00404190	CColorBtn::Load	EffectsEd/ColorBtn.cpp	MFC
+00404250	CColorBtnDlg::OnOther	EffectsEd/ColorBtn.cpp	original name unknown
+00404420	Com_IsBspLoaded	qcommon/com_bsp_load_obj.cpp	later Call of Duty
+00404430	Com_GetBsp	qcommon/com_bsp_load_obj.cpp	Mac debug symbols
+004044a0	Com_LoadBsp	qcommon/com_bsp_load_obj.cpp	Mac debug symbols
+004046b0	Com_UnloadBsp	qcommon/com_bsp_load_obj.cpp	Mac debug symbols
+00404710	Com_CleanupBsp	qcommon/com_bsp_load_obj.cpp	Mac debug symbols
+00404760	Com_Error	EffectsEd/ComError.cpp	Mac debug symbols
+004047f0	VectorMA	EffectsEd/DragCamera.cpp	Quake III Arena
+00404820	Drag_Begin	EffectsEd/DragCamera.cpp	later Call of Duty
+00404840	Drag_PanCamera	EffectsEd/DragCamera.cpp	original name unknown
+00404870	Drag_ZoomCamera	EffectsEd/DragCamera.cpp	original name unknown
+00404890	Drag_RotateCamera	EffectsEd/DragCamera.cpp	original name unknown
+00404980	Drag_RollCamera	EffectsEd/DragCamera.cpp	original name unknown
+00404a00	Drag_MoveSpawnOrigin	EffectsEd/DragCamera.cpp	original name unknown
+00404af0	Drag_MoveCamera	EffectsEd/DragCamera.cpp	original name unknown
+00404ba0	Drag_Update	EffectsEd/DragCamera.cpp	original name unknown
+00404c40	Drag_End	EffectsEd/DragCamera.cpp	original name unknown
+00404c50	Editor_SegmentAdded	EffectsEd/DragCamera.cpp	original name unknown
+00404c70	Editor_SegmentRemoved	EffectsEd/DragCamera.cpp	original name unknown
+00404c90	Editor_SetStatusCounts	EffectsEd/DragCamera.cpp	original name unknown
+00404cc0	CObject::operator delete	EffectsEd/EffectsEd.cpp	MFC
+00404cd0	CObject::operator new	EffectsEd/EffectsEd.cpp	MFC
+00404ce0	CWnd::GetSafeHwnd	EffectsEd/EffectsEd.cpp	MFC
+00404cf0	CWnd::UpdateWindow	EffectsEd/EffectsEd.cpp	MFC
+00404d00	EffectsEdApp::GetMessageMap	EffectsEd/EffectsEd.cpp	MFC
+00404d10	EffectsEdApp::EffectsEdApp	EffectsEd/EffectsEd.cpp	original name unknown
+00404d30	EffectsEdApp::~EffectsEdApp	EffectsEd/EffectsEd.cpp	original name unknown
+00404d40	CAboutDlg::CAboutDlg	EffectsEd/EffectsEd.cpp	MFC
+00404d60	CAboutDlg::~CAboutDlg	EffectsEd/EffectsEd.cpp	MFC
+00404d70	CAboutDlg::DoDataExchange	EffectsEd/EffectsEd.cpp	MFC
+00404d80	CAboutDlg::GetMessageMap	EffectsEd/EffectsEd.cpp	MFC
+00404d90	EffectsEdApp::OnAppAbout	EffectsEd/EffectsEd.cpp	original name unknown
+00404df0	EffectsEdApp::OnIdle	EffectsEd/EffectsEd.cpp	MFC
+00404e00	EffectsEd_EmptyStub	EffectsEd/EffectsEd.cpp	original name unknown
+00404e10	InitGame	EffectsEd/EffectsEd.cpp	original name unknown
+00404eb0	EffectsEdApp::ExitInstance	EffectsEd/EffectsEd.cpp	MFC
+00404ec0	EffectsEdApp::PreTranslateMessage	EffectsEd/EffectsEd.cpp	MFC
+00404f90	EffectsEdApp::`scalar deleting destructor'	EffectsEd/EffectsEd.cpp	made by the compiler
+00404f90	EffectsEdApp::`vector deleting destructor'	EffectsEd/EffectsEd.cpp	made by the compiler
+00404fc0	EffectsEdApp::InitInstance	EffectsEd/EffectsEd.cpp	MFC
+00405140	CAboutDlg::`scalar deleting destructor'	EffectsEd/EffectsEd.cpp	made by the compiler
+00405140	CAboutDlg::`vector deleting destructor'	EffectsEd/EffectsEd.cpp	made by the compiler
+00405170	ATL::CStringData::data	EffectsEd/EffectsEdDoc.cpp	MFC
+00405180	ATL::CStringData::AddRef	EffectsEd/EffectsEdDoc.cpp	MFC
+00405190	ATL::CStringData::IsLocked	EffectsEd/EffectsEdDoc.cpp	MFC
+004051a0	ATL::CStringData::IsShared	EffectsEd/EffectsEdDoc.cpp	MFC
+004051b0	ATL::CStringData::Lock	EffectsEd/EffectsEdDoc.cpp	MFC
+004051c0	ATL::CStringData::Release	EffectsEd/EffectsEdDoc.cpp	MFC
+004051e0	ATL::CStringData::Unlock	EffectsEd/EffectsEdDoc.cpp	MFC
+00405200	CArchive::GetFile	EffectsEd/EffectsEdDoc.cpp	MFC
+00405210	CDocument::GetTitle	EffectsEd/EffectsEdDoc.cpp	MFC
+00405220	CDocument::SetModifiedFlag	EffectsEd/EffectsEdDoc.cpp	MFC
+00405270	EffectsEdDoc::GetRuntimeClass	EffectsEd/EffectsEdDoc.cpp	MFC
+00405280	EffectsEdDoc::GetMessageMap	EffectsEd/EffectsEdDoc.cpp	MFC
+00405290	EffectsEdDoc::EffectsEdDoc	EffectsEd/EffectsEdDoc.cpp	text in the program
+004052c0	CDocument::IsModified	EffectsEd/EffectsEdDoc.cpp	MFC
+004052d0	EffectsEdDoc::~EffectsEdDoc	EffectsEd/EffectsEdDoc.cpp	text in the program
+004052e0	EffectsEdDoc::DeleteContents	EffectsEd/EffectsEdDoc.cpp	MFC
+004052f0	EffectsEdDoc::DoSave	EffectsEd/EffectsEdDoc.cpp	MFC
+00405320	SourceSafe_Release	EffectsEd/EffectsEdDoc.cpp	original name unknown
+00405460	EffectsEdDoc::UnusedReturnTrue	EffectsEd/EffectsEdDoc.cpp	original name unknown
+00405470	ATL::CSimpleStringT::operator cast	EffectsEd/EffectsEdDoc.cpp	MFC
+00405490	ATL::CSimpleStringT::StringLength	EffectsEd/EffectsEdDoc.cpp	MFC
+004054b0	ATL::CSimpleStringT::GetData	EffectsEd/EffectsEdDoc.cpp	MFC
+004054c0	ATL::CSimpleStringT::SetLength	EffectsEd/EffectsEdDoc.cpp	MFC
+004054f0	StrTraitMFC::GetDefaultManager	EffectsEd/EffectsEdDoc.cpp	not recorded
+00405530	ATL::CSimpleStringT::GetString	EffectsEd/EffectsEdDoc.cpp	MFC
+00405540	ATL::CSimpleStringT::CopyChars	EffectsEd/EffectsEdDoc.cpp	MFC
+00405560	ATL::CSimpleStringT::ThrowMemoryException	EffectsEd/EffectsEdDoc.cpp	MFC
+00405570	ATL::CSimpleStringT::Attach	EffectsEd/EffectsEdDoc.cpp	MFC
+00405580	ATL::CSimpleStringT::CloneData	EffectsEd/EffectsEdDoc.cpp	MFC
+00405620	ATL::CSimpleStringT::Reallocate	EffectsEd/EffectsEdDoc.cpp	MFC
+00405650	EffectsEdDoc::CreateObject	EffectsEd/EffectsEdDoc.cpp	MFC
+004056d0	EffectsEdDoc::`scalar deleting destructor'	EffectsEd/EffectsEdDoc.cpp	made by the compiler
+004056d0	EffectsEdDoc::`vector deleting destructor'	EffectsEd/EffectsEdDoc.cpp	made by the compiler
+00405700	EffectsEdDoc::OnNewDocument	EffectsEd/EffectsEdDoc.cpp	MFC
+00405740	EffectsEdDoc::OnCloseDocument	EffectsEd/EffectsEdDoc.cpp	MFC
+00405770	ATL::CSimpleStringT::GetLength	EffectsEd/EffectsEdDoc.cpp	MFC
+00405780	ATL::CSimpleStringT::UnlockBuffer	EffectsEd/EffectsEdDoc.cpp	MFC
+004057c0	ATL::CSimpleStringT::CSimpleStringT	EffectsEd/EffectsEdDoc.cpp	MFC
+004057e0	ATL::CSimpleStringT::CSimpleStringT	EffectsEd/EffectsEdDoc.cpp	MFC
+00405810	ATL::CSimpleStringT::~CSimpleStringT	EffectsEd/EffectsEdDoc.cpp	MFC
+00405830	ATL::CSimpleStringT::ReleaseBufferSetLength	EffectsEd/EffectsEdDoc.cpp	MFC
+00405860	ATL::CSimpleStringT::Fork	EffectsEd/EffectsEdDoc.cpp	MFC
+00405900	ATL::CSimpleStringT::PrepareWrite2	EffectsEd/EffectsEdDoc.cpp	MFC
+00405980	ATL::CStringT::CStringT	EffectsEd/EffectsEdDoc.cpp	MFC
+004059a0	ATL::CStringT::CStringT	EffectsEd/EffectsEdDoc.cpp	MFC
+004059d0	ATL::CStringT::~CStringT	EffectsEd/EffectsEdDoc.cpp	MFC
+004059f0	ATL::CSimpleStringT::operator[]	EffectsEd/EffectsEdDoc.cpp	MFC
+00405a20	ATL::CSimpleStringT::LockBuffer	EffectsEd/EffectsEdDoc.cpp	MFC
+00405a50	ATL::CSimpleStringT::GetBuffer	EffectsEd/EffectsEdDoc.cpp	MFC
+00405a70	ATL::CSimpleStringT::PrepareWrite	EffectsEd/EffectsEdDoc.cpp	MFC
+00405b00	EffectsEdDoc::CheckWritable	EffectsEd/EffectsEdDoc.cpp	original name unknown
+00405da0	EffectsEdDoc::OpenDocumentFile	EffectsEd/EffectsEdDoc.cpp	original name unknown
+00405ee0	EffectsEdDoc::OnOpenDocument	EffectsEd/EffectsEdDoc.cpp	MFC
+00405f00	EffectsEdDoc::OnSaveDocument	EffectsEd/EffectsEdDoc.cpp	MFC
+00405f30	ATL::CStringT::Delete	EffectsEd/EffectsEdDoc.cpp	MFC
+00405fd0	ATL::CSimpleStringT::GetBuffer	EffectsEd/EffectsEdDoc.cpp	MFC
+00406050	ATL::CSimpleStringT::Append	EffectsEd/EffectsEdDoc.cpp	MFC
+004060e0	EffectsEdDoc::Serialize	EffectsEd/EffectsEdDoc.cpp	MFC
+00406280	ATL::CSimpleStringT::Append	EffectsEd/EffectsEdDoc.cpp	MFC
+004062c0	ATL::CSimpleStringT::operator+=	EffectsEd/EffectsEdDoc.cpp	MFC
+00406300	ATL::CStringT::operator+=	EffectsEd/EffectsEdDoc.cpp	MFC
+00406340	EffectsEdDoc::SetModifiedFlag	EffectsEd/EffectsEdDoc.cpp	MFC
+00406450	EffectsEdDoc::SetEffectModified	EffectsEd/EffectsEdDoc.cpp	original name unknown
+00406560	CWnd::Invalidate	EffectsEd/EffectsEdFormView.cpp	MFC
+00406580	EffectsEdFormView::GetRuntimeClass	EffectsEd/EffectsEdFormView.cpp	MFC
+00406590	CFormView::~CFormView	EffectsEd/EffectsEdFormView.cpp	MFC
+004065a0	EffectsEdFormView::~EffectsEdFormView	EffectsEd/EffectsEdFormView.cpp	text in the program
+004065c0	CFormView::get_accChild	EffectsEd/EffectsEdFormView.cpp	MFC
+004065f0	CFormView::get_accChildCount	EffectsEd/EffectsEdFormView.cpp	MFC
+00406600	CFormView::get_accName	EffectsEd/EffectsEdFormView.cpp	MFC
+00406630	CFormView::accLocation	EffectsEd/EffectsEdFormView.cpp	MFC
+00406670	CFormView::accHitTest	EffectsEd/EffectsEdFormView.cpp	MFC
+00406680	EffectsEdFormView::DoDataExchange	EffectsEd/EffectsEdFormView.cpp	MFC
+00406690	EffectsEdFormView::GetMessageMap	EffectsEd/EffectsEdFormView.cpp	MFC
+004066a0	EffectsEdFormView::RestoreActivePage	EffectsEd/EffectsEdFormView.cpp	original name unknown
+00406730	EffectsEdFormView::ShowSegment	EffectsEd/EffectsEdFormView.cpp	original name unknown
+00406830	EffectsEdFormView::OnUpdate	EffectsEd/EffectsEdFormView.cpp	MFC
+00406840	EffectsEdFormView::ApplyChanges	EffectsEd/EffectsEdFormView.cpp	original name unknown
+00406880	EffectsEdFormView::OnRevert	EffectsEd/EffectsEdFormView.cpp	original name unknown
+004068c0	EffectsEdFormView::ConfirmPlay	EffectsEd/EffectsEdFormView.cpp	original name unknown
+00406900	EffectsEdFormView::ConfirmSave	EffectsEd/EffectsEdFormView.cpp	original name unknown
+00406940	EffectsEdFormView::EffectsEdFormView	EffectsEd/EffectsEdFormView.cpp	text in the program
+00406970	EffectsEdFormView::`scalar deleting destructor'	EffectsEd/EffectsEdFormView.cpp	made by the compiler
+00406970	EffectsEdFormView::`vector deleting destructor'	EffectsEd/EffectsEdFormView.cpp	made by the compiler
+004069a0	EffectsEdFormView::OnApply	EffectsEd/EffectsEdFormView.cpp	MFC
+004069e0	EffectsEdFormView::CreateObject	EffectsEd/EffectsEdFormView.cpp	MFC
+00406a70	operator new	EffectsEd/EffectsEdListView.cpp	Quake III Arena
+00406a80	operator delete	EffectsEd/EffectsEdListView.cpp	RTCW, Enemy Territory
+00406a90	CListBox::GetCount	EffectsEd/EffectsEdListView.cpp	MFC
+00406ab0	CListBox::GetCurSel	EffectsEd/EffectsEdListView.cpp	MFC
+00406ad0	CListBox::SetCurSel	EffectsEd/EffectsEdListView.cpp	MFC
+00406af0	CListBox::GetItemData	EffectsEd/EffectsEdListView.cpp	MFC
+00406b10	CListBox::SetItemData	EffectsEd/EffectsEdListView.cpp	MFC
+00406b30	CListBox::AddString	EffectsEd/EffectsEdListView.cpp	MFC
+00406b50	CListBox::ResetContent	EffectsEd/EffectsEdListView.cpp	MFC
+00406b70	CView::GetDocument	EffectsEd/EffectsEdListView.cpp	MFC
+00406b80	CListCtrl::SetItem	EffectsEd/EffectsEdListView.cpp	MFC
+00406ba0	CListCtrl::InsertItem	EffectsEd/EffectsEdListView.cpp	MFC
+00406bc0	CListCtrl::DeleteAllItems	EffectsEd/EffectsEdListView.cpp	MFC
+00406be0	CListCtrl::InsertColumn	EffectsEd/EffectsEdListView.cpp	MFC
+00406c00	CListCtrl::SortItems	EffectsEd/EffectsEdListView.cpp	MFC
+00406c20	CListCtrl::SetExtendedStyle	EffectsEd/EffectsEdListView.cpp	MFC
+00406c40	CListCtrl::GetExtendedStyle	EffectsEd/EffectsEdListView.cpp	MFC
+00406c60	CListView::CListView	EffectsEd/EffectsEdListView.cpp	MFC
+00406c80	CListView::~CListView	EffectsEd/EffectsEdListView.cpp	MFC
+00406c90	CListView::GetListCtrl	EffectsEd/EffectsEdListView.cpp	MFC
+00406cd0	EffectsEdListView::GetRuntimeClass	EffectsEd/EffectsEdListView.cpp	MFC
+00406ce0	EffectsEdListView::GetMessageMap	EffectsEd/EffectsEdListView.cpp	MFC
+00406cf0	EffectsEdListView::OnDraw	EffectsEd/EffectsEdListView.cpp	MFC
+00406d00	EffectsEdListView::PreCreateWindow	EffectsEd/EffectsEdListView.cpp	MFC
+00406d30	CompareItems	EffectsEd/EffectsEdListView.cpp	original name unknown
+00406eb0	EffectsEdListView::SortSegments	EffectsEd/EffectsEdListView.cpp	original name unknown
+00406ed0	EffectsEdListView::OnInitialUpdate	EffectsEd/EffectsEdListView.cpp	MFC
+00407010	EffectsEdListView::ToggleSegmentEnabled	EffectsEd/EffectsEdListView.cpp	original name unknown
+00407050	EffectsEdListView::OnEndLabelEdit	EffectsEd/EffectsEdListView.cpp	original name unknown
+00407100	EffectsEdListView::OnColumnClick	EffectsEd/EffectsEdListView.cpp	original name unknown
+00407150	EffectsEdListView::OnItemChanging	EffectsEd/EffectsEdListView.cpp	original name unknown
+004071e0	EffectsEdListView::OnItemChanged	EffectsEd/EffectsEdListView.cpp	original name unknown
+00407290	SegmentTypeDlg::SegmentTypeDlg	EffectsEd/EffectsEdListView.cpp	original name unknown
+004072b0	SegmentTypeDlg::~SegmentTypeDlg	EffectsEd/EffectsEdListView.cpp	original name unknown
+004072c0	SegmentTypeDlg::`scalar deleting destructor'	EffectsEd/EffectsEdListView.cpp	made by the compiler
+004072c0	SegmentTypeDlg::`vector deleting destructor'	EffectsEd/EffectsEdListView.cpp	made by the compiler
+004072f0	SegmentTypeDlg::GetMessageMap	EffectsEd/EffectsEdListView.cpp	MFC
+00407300	SegmentTypeDlg::OnOK	EffectsEd/EffectsEdListView.cpp	MFC
+004073a0	SegmentTypeDlg::OnSelChange	EffectsEd/EffectsEdListView.cpp	MFC
+00407450	SegmentTypeDlg_Choose	EffectsEd/EffectsEdListView.cpp	original name unknown
+004076f0	??_9@$BBEM@AE	EffectsEd/EffectsEdListView.cpp	made by the compiler
+00407700	CListView::`scalar deleting destructor'	EffectsEd/EffectsEdListView.cpp	made by the compiler
+00407700	CListView::`vector deleting destructor'	EffectsEd/EffectsEdListView.cpp	made by the compiler
+00407720	SegmentTypeDlg::OnInitDialog	EffectsEd/EffectsEdListView.cpp	MFC
+00407ca0	EffectsEdListView::SegmentRemoved	EffectsEd/EffectsEdListView.cpp	original name unknown
+00407d00	EffectsEdListView::NewSegment	EffectsEd/EffectsEdListView.cpp	original name unknown
+00407d70	EffectsEdListView::DeleteSelectedSegment	EffectsEd/EffectsEdListView.cpp	original name unknown
+00407dc0	EffectsEdListView::GetSelectedSegment	EffectsEd/EffectsEdListView.cpp	original name unknown
+00407e10	EffectsEdListView::OnUpdate	EffectsEd/EffectsEdListView.cpp	MFC
+004081f0	EffectsEdListView::~EffectsEdListView	EffectsEd/EffectsEdListView.cpp	text in the program
+00408490	EffectsEdListView::EffectsEdListView	EffectsEd/EffectsEdListView.cpp	text in the program
+00408520	EffectsEdListView::`scalar deleting destructor'	EffectsEd/EffectsEdListView.cpp	made by the compiler
+00408520	EffectsEdListView::`vector deleting destructor'	EffectsEd/EffectsEdListView.cpp	made by the compiler
+004086d0	EffectsEdListView::CreateObject	EffectsEd/EffectsEdListView.cpp	MFC
+004088d0	EffectsEdListView::SegmentAdded	EffectsEd/EffectsEdListView.cpp	original name unknown
+004089a0	Registry_SetApp	EffectsEd/EffectsEdRegistry.cpp	original name unknown
+004089b0	Registry_GetBool	EffectsEd/EffectsEdRegistry.cpp	original name unknown
+00408a30	Registry_GetInt	EffectsEd/EffectsEdRegistry.cpp	original name unknown
+00408aa0	Registry_GetUInt	EffectsEd/EffectsEdRegistry.cpp	original name unknown
+00408b10	Registry_GetLong	EffectsEd/EffectsEdRegistry.cpp	original name unknown
+00408b80	Registry_SetBool	EffectsEd/EffectsEdRegistry.cpp	original name unknown
+00408bf0	Registry_SetInt	EffectsEd/EffectsEdRegistry.cpp	original name unknown
+00408c50	Registry_SetFloat	EffectsEd/EffectsEdRegistry.cpp	original name unknown
+00408cd0	Registry_SetString	EffectsEd/EffectsEdRegistry.cpp	original name unknown
+00408d30	ATL::CSimpleStringT::CopyCharsOverlapped	EffectsEd/EffectsEdRegistry.cpp	MFC
+00408d40	ATL::CSimpleStringT::Empty	EffectsEd/EffectsEdRegistry.cpp	MFC
+00408db0	Registry_GetFloat	EffectsEd/EffectsEdRegistry.cpp	original name unknown
+00408e60	ATL::CSimpleStringT::SetString	EffectsEd/EffectsEdRegistry.cpp	MFC
+00408f10	ATL::CSimpleStringT::operator=	EffectsEd/EffectsEdRegistry.cpp	MFC
+00408f80	ATL::CStringT::operator=	EffectsEd/EffectsEdRegistry.cpp	MFC
+00408fa0	Registry_GetString	EffectsEd/EffectsEdRegistry.cpp	original name unknown
+00409060	CRect::CRect	EffectsEd/EffectsEdView.cpp	MFC
+00409070	CRect::Width	EffectsEd/EffectsEdView.cpp	MFC
+00409080	CRect::Height	EffectsEd/EffectsEdView.cpp	MFC
+00409090	CDC::PatBlt	EffectsEd/EffectsEdView.cpp	MFC
+004090c0	CWnd::SetTimer	EffectsEd/EffectsEdView.cpp	MFC
+004090e0	CWnd::KillTimer	EffectsEd/EffectsEdView.cpp	MFC
+00409100	CWnd::OnSize	EffectsEd/EffectsEdView.cpp	MFC
+00409110	CWnd::OnMouseMove	EffectsEd/EffectsEdView.cpp	MFC
+00409120	CWnd::OnMouseWheel	EffectsEd/EffectsEdView.cpp	MFC
+00409130	CWnd::OnTimer	EffectsEd/EffectsEdView.cpp	MFC
+00409140	EffectsEdView::GetDocument	EffectsEd/EffectsEdView.cpp	MFC
+00409150	EffectsEdView::GetRuntimeClass	EffectsEd/EffectsEdView.cpp	MFC
+00409160	EffectsEdView::GetMessageMap	EffectsEd/EffectsEdView.cpp	MFC
+00409170	EffectsEdView::EffectsEdView	EffectsEd/EffectsEdView.cpp	text in the program
+00409190	EffectsEdView::~EffectsEdView	EffectsEd/EffectsEdView.cpp	text in the program
+004091a0	EffectsEdView::PreCreateWindow	EffectsEd/EffectsEdView.cpp	MFC
+004091b0	EffectsEdView::OnSetFocus	EffectsEd/EffectsEdView.cpp	MFC
+004091e0	EffectsEdView::OnDraw	EffectsEd/EffectsEdView.cpp	MFC
+004091f0	EffectsEdView::OnPreparePrinting	EffectsEd/EffectsEdView.cpp	MFC
+00409200	EffectsEdView::OnBeginPrinting	EffectsEd/EffectsEdView.cpp	MFC
+00409210	EffectsEdView::OnEndPrinting	EffectsEd/EffectsEdView.cpp	MFC
+00409220	EffectsEdView::Create	EffectsEd/EffectsEdView.cpp	MFC
+00409230	EffectsEdView::OnCreate	EffectsEd/EffectsEdView.cpp	MFC
+00409320	EffectsEdView::OnDestroy	EffectsEd/EffectsEdView.cpp	MFC
+00409370	EffectsEdView::OnSize	EffectsEd/EffectsEdView.cpp	MFC
+00409390	EffectsEdView::OnEraseBkgnd	EffectsEd/EffectsEdView.cpp	MFC
+00409440	EffectsEdView::OnTimer	EffectsEd/EffectsEdView.cpp	MFC
+00409490	EffectsEdView::IsDragging	EffectsEd/EffectsEdView.cpp	original name unknown
+004094b0	EffectsEdView::OnLButtonDown	EffectsEd/EffectsEdView.cpp	MFC
+00409510	EffectsEdView::OnLButtonUp	EffectsEd/EffectsEdView.cpp	MFC
+00409560	EffectsEdView::OnRButtonDown	EffectsEd/EffectsEdView.cpp	MFC
+004095c0	EffectsEdView::OnRButtonUp	EffectsEd/EffectsEdView.cpp	MFC
+00409610	EffectsEdView::OnCancelMode	EffectsEd/EffectsEdView.cpp	MFC
+00409680	EffectsEdView::OnMouseMove	EffectsEd/EffectsEdView.cpp	MFC
+004096f0	EffectsEdView::OnMouseWheel	EffectsEd/EffectsEdView.cpp	MFC
+00409700	EffectsEdView::CreateObject	EffectsEd/EffectsEdView.cpp	MFC
+00409750	EffectsEdView::`scalar deleting destructor'	EffectsEd/EffectsEdView.cpp	made by the compiler
+00409750	EffectsEdView::`vector deleting destructor'	EffectsEd/EffectsEdView.cpp	made by the compiler
+00409780	CRect::OffsetRect	EffectsEd/EkMFCUtils.cpp	MFC
+004097a0	CPropertySheet::GetTabControl	EffectsEd/EkMFCUtils.cpp	MFC
+004097c0	CreateChildPropertySheet	EffectsEd/EkMFCUtils.cpp	original name unknown
+00409820	MoveChildPropertySheet	EffectsEd/EkMFCUtils.cpp	original name unknown
+00409930	PlaceChildPropertySheet	EffectsEd/EkMFCUtils.cpp	original name unknown
+004099e0	DockControlBarNextTo	EffectsEd/EkMFCUtils.cpp	original name unknown
+00409a40	CStatic::CStatic	EffectsEd/GamePathDlg.cpp	MFC
+00409a60	CStatic::`scalar deleting destructor'	EffectsEd/GamePathDlg.cpp	MFC
+00409a60	CStatic::`vector deleting destructor'	EffectsEd/GamePathDlg.cpp	MFC
+00409a80	CStatic::SetIcon	EffectsEd/GamePathDlg.cpp	MFC
+00409aa0	GamePath_LoadDefault	EffectsEd/GamePathDlg.cpp	original name unknown
+00409ac0	GamePath_InitCurrentDir	EffectsEd/GamePathDlg.cpp	original name unknown
+00409af0	GamePath_GetCurrentDir	EffectsEd/GamePathDlg.cpp	original name unknown
+00409b00	GamePath_ShowInitError	EffectsEd/GamePathDlg.cpp	original name unknown
+00409b60	GamePathDlg::DoDataExchange	EffectsEd/GamePathDlg.cpp	MFC
+00409bb0	GamePathDlg::GetMessageMap	EffectsEd/GamePathDlg.cpp	MFC
+00409bc0	CPathDialogSub::~CPathDialogSub	EffectsEd/GamePathDlg.cpp	original name unknown
+00409bd0	GamePathDlg::OnInitDialog	EffectsEd/GamePathDlg.cpp	MFC
+00409c10	ATL::ChTraitsCRT::CharNextA	EffectsEd/GamePathDlg.cpp	MFC
+00409c20	GamePath_TryDefault	EffectsEd/GamePathDlg.cpp	original name unknown
+00409c50	CPathDialog::~CPathDialog	EffectsEd/GamePathDlg.cpp	original name unknown
+00409c60	ATL::CSimpleStringT::IsEmpty	EffectsEd/GamePathDlg.cpp	MFC
+00409c70	GamePathDlg::~GamePathDlg	EffectsEd/GamePathDlg.cpp	original name unknown
+00409d00	ATL::CStringT::Replace	EffectsEd/GamePathDlg.cpp	MFC
+00409dd0	ATL::CSimpleStringT::SetString	EffectsEd/GamePathDlg.cpp	MFC
+00409e10	ATL::CSimpleStringT::operator=	EffectsEd/GamePathDlg.cpp	MFC
+00409e50	GamePathDlg::OnBrowse	EffectsEd/GamePathDlg.cpp	original name unknown
+00409fc0	ATL::CStringT::operator=	EffectsEd/GamePathDlg.cpp	MFC
+0040a000	GamePathDlg::GamePathDlg	EffectsEd/GamePathDlg.cpp	original name unknown
+0040a0c0	GamePathDlg::`scalar deleting destructor'	EffectsEd/GamePathDlg.cpp	made by the compiler
+0040a0c0	GamePathDlg::`vector deleting destructor'	EffectsEd/GamePathDlg.cpp	made by the compiler
+0040a0f0	GamePath_Prompt	EffectsEd/GamePathDlg.cpp	original name unknown
+0040a200	GamePath_Init	EffectsEd/GamePathDlg.cpp	original name unknown
+0040a2d0	GamePath_Change	EffectsEd/GamePathDlg.cpp	original name unknown
+0040a360	NormalizePath	EffectsEd/generic_stuff.cpp	original name unknown
+0040a3a0	MakeGameRelativePath	EffectsEd/generic_stuff.cpp	original name unknown
+0040a4e0	SetGamePath	EffectsEd/generic_stuff.cpp	original name unknown
+0040a5a0	va	EffectsEd/generic_stuff.cpp	Mac debug symbols
+0040a5f0	InfoBox	EffectsEd/generic_stuff.cpp	original name unknown
+0040a640	WarningBox	EffectsEd/generic_stuff.cpp	original name unknown
+0040a6c0	ErrorBox	EffectsEd/generic_stuff.cpp	original name unknown
+0040a730	FloatAsInt	EffectsEd/GfxFakeImports.cpp	Quake III Arena
+0040a740	Renderer_Printf	EffectsEd/GfxFakeImports.cpp	original name unknown
+0040a750	Renderer_Milliseconds	EffectsEd/GfxFakeImports.cpp	original name unknown
+0040a760	SEH_ReadCharFromString	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040a800	CL_UpdateDebugData	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040a810	CL_FlushDebugData	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040a820	StatMon_Warning	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040a830	Cmd_AddCommand	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040a840	Cmd_RemoveCommand	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040a850	Cmd_Argc	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040a860	Cmd_Argv	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040a870	Cbuf_ExecuteText	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040a880	Sys_DirectXFatalError	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040a890	Sys_ShowSplashWindow	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040a8a0	Sys_HideSplashWindow	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040a8b0	Sys_LoadingKeepAlive	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040a8c0	CM_SaveLump	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040a910	CMod_LoadPlanes	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040aa50	CM_LoadBoxPlanes	EffectsEd/GfxFakeImports.cpp	original name unknown
+0040aac0	CM_GetPlaneNum	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040ab30	CM_BoxTrace	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040ab60	CM_BoxSightTrace	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040ab70	Com_BlockChecksum	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040ab80	CIN_UploadCinematic	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040abd0	CIN_PlayCinematic	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040ac20	CIN_RunCinematic	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040ac70	CG_DObjCalcPose	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040acc0	Renderer_LostVisuals	EffectsEd/GfxFakeImports.cpp	original name unknown
+0040acd0	RefImport_ReturnFloat1	EffectsEd/GfxFakeImports.cpp	original name unknown
+0040ace0	RefImport_ReturnFloat2	EffectsEd/GfxFakeImports.cpp	original name unknown
+0040acf0	GetVirtualWidthFromRealWidth	EffectsEd/GfxFakeImports.cpp	Mac debug symbols
+0040ad00	RefImport_ReturnFloat3	EffectsEd/GfxFakeImports.cpp	original name unknown
+0040ad10	atan2f	EffectsEd/GfxInterface.cpp	library source
+0040ad20	cosf	EffectsEd/GfxInterface.cpp	library source
+0040ad30	sinf	EffectsEd/GfxInterface.cpp	library source
+0040ad40	atan2	EffectsEd/GfxInterface.cpp	Quake III Arena
+0040ad50	cos	EffectsEd/GfxInterface.cpp	Quake III Arena
+0040ad60	sin	EffectsEd/GfxInterface.cpp	Quake III Arena
+0040ad70	I_fsel	EffectsEd/GfxInterface.cpp	later Call of Duty
+0040ad90	I_sel	EffectsEd/GfxInterface.cpp	not recorded
+0040adb0	I_fmax	EffectsEd/GfxInterface.cpp	later Call of Duty
+0040add0	I_fmin	EffectsEd/GfxInterface.cpp	later Call of Duty
+0040adf0	I_min	EffectsEd/GfxInterface.cpp	not recorded
+0040ae10	VectorClear	EffectsEd/GfxInterface.cpp	Quake III Arena
+0040ae30	VectorSet	EffectsEd/GfxInterface.cpp	Quake III Arena
+0040ae50	VectorCopy	EffectsEd/GfxInterface.cpp	Quake III Arena
+0040ae70	VectorAdd	EffectsEd/GfxInterface.cpp	Quake III Arena
+0040aea0	VectorScale	EffectsEd/GfxInterface.cpp	Quake III Arena
+0040aed0	Gfx_LoadRenderer	EffectsEd/GfxInterface.cpp	original name unknown
+0040b4e0	Gfx_Shutdown	EffectsEd/GfxInterface.cpp	original name unknown
+0040b610	Gfx_Init	EffectsEd/GfxInterface.cpp	original name unknown
+0040b830	FX_TraceStub	EffectsEd/GfxInterface.cpp	original name unknown
+0040b8e0	CL_MarkFragments	EffectsEd/GfxInterface.cpp	Mac debug symbols
+0040b8f0	CL_AddPolyToScene	EffectsEd/GfxInterface.cpp	Mac debug symbols
+0040b900	Gfx_InitMarks	EffectsEd/GfxInterface.cpp	original name unknown
+0040b910	Gfx_AddEntity	EffectsEd/GfxInterface.cpp	original name unknown
+0040b9d0	Gfx_UpdateScene	EffectsEd/GfxInterface.cpp	original name unknown
+0040bb90	Gfx_DrawAxes	EffectsEd/GfxInterface.cpp	original name unknown
+0040bc20	Gfx_DrawWindVector	EffectsEd/GfxInterface.cpp	original name unknown
+0040bcf0	Gfx_ResizeWindow	EffectsEd/GfxInterface.cpp	original name unknown
+0040bd20	Gfx_DrawMaterialPreview	EffectsEd/GfxInterface.cpp	original name unknown
+0040bdb0	Gfx_BeginFrame	EffectsEd/GfxInterface.cpp	original name unknown
+0040be70	Gfx_RenderFrame	EffectsEd/GfxInterface.cpp	original name unknown
+0040bf70	Gfx_ViewChanged	EffectsEd/GfxInterface.cpp	original name unknown
+0040bf80	Gfx_UpdateFov	EffectsEd/GfxInterface.cpp	original name unknown
+0040c090	Gfx_GetCameraAxis	EffectsEd/GfxInterface.cpp	original name unknown
+0040c120	Gfx_UpdateCamera	EffectsEd/GfxInterface.cpp	original name unknown
+0040c200	Gfx_UpdateView	EffectsEd/GfxInterface.cpp	original name unknown
+0040c220	CDC::MoveTo	EffectsEd/GraphEditButton.cpp	MFC
+0040c240	CDC::LineTo	EffectsEd/GraphEditButton.cpp	MFC
+0040c260	CMenu::CMenu	EffectsEd/GraphEditButton.cpp	MFC
+0040c270	CMenu::~CMenu	EffectsEd/GraphEditButton.cpp	MFC
+0040c280	CMenu::CreatePopupMenu	EffectsEd/GraphEditButton.cpp	MFC
+0040c2a0	CMenu::AppendMenuA	EffectsEd/GraphEditButton.cpp	MFC
+0040c2c0	CMenu::CheckMenuItem	EffectsEd/GraphEditButton.cpp	MFC
+0040c2e0	CWnd::GetClientRect	EffectsEd/GraphEditButton.cpp	MFC
+0040c300	CWnd::BeginPaint	EffectsEd/GraphEditButton.cpp	MFC
+0040c320	CWnd::EndPaint	EffectsEd/GraphEditButton.cpp	MFC
+0040c340	CWnd::GetParent	EffectsEd/GraphEditButton.cpp	MFC
+0040c360	CWnd::OnCreate	EffectsEd/GraphEditButton.cpp	MFC
+0040c370	CWinApp::LoadStandardCursor	EffectsEd/GraphEditButton.cpp	MFC
+0040c380	CDC::GradientFill	EffectsEd/GraphEditButton.cpp	MFC
+0040c3b0	fabsf	EffectsEd/GraphEditButton.cpp	library source
+0040c3c0	abs	EffectsEd/GraphEditButton.cpp	library source
+0040c3d0	GraphEditButton::GetRuntimeClass	EffectsEd/GraphEditButton.cpp	MFC
+0040c3e0	GraphEditButton::GetMessageMap	EffectsEd/GraphEditButton.cpp	MFC
+0040c3f0	GraphEditButton::GraphEditButton	EffectsEd/GraphEditButton.cpp	text in the program
+0040c4f0	GraphEditButton::CreateDrawObjects	EffectsEd/GraphEditButton.cpp	original name unknown
+0040c690	GraphEditButton::~GraphEditButton	EffectsEd/GraphEditButton.cpp	text in the program
+0040c890	GraphEditButton::GetSubGraphCount	EffectsEd/GraphEditButton.cpp	original name unknown
+0040c8f0	GraphEditButton::GetCurrentSubGraph	EffectsEd/GraphEditButton.cpp	original name unknown
+0040cd30	GraphEditButton::SetCurrentSubGraph	EffectsEd/GraphEditButton.cpp	original name unknown
+0040ce00	GraphEditButton::FindKnotAtPoint	EffectsEd/GraphEditButton.cpp	original name unknown
+0040cf40	GraphEditButton::ClampValue	EffectsEd/GraphEditButton.cpp	original name unknown
+0040cf80	GraphEditButton::ClampToGraph	EffectsEd/GraphEditButton.cpp	original name unknown
+0040d040	GraphEditButton::PointToGraph	EffectsEd/GraphEditButton.cpp	original name unknown
+0040d120	GraphEditButton::FindLeftKnot	EffectsEd/GraphEditButton.cpp	original name unknown
+0040d220	GraphEditButton::OnLButtonDblClk	EffectsEd/GraphEditButton.cpp	MFC
+0040d230	GraphEditButton::AppendGraphMenu	EffectsEd/GraphEditButton.cpp	original name unknown
+0040d3a0	GraphEditButton::BeginDrag	EffectsEd/GraphEditButton.cpp	original name unknown
+0040d3f0	GraphEditButton::SwapKnots	EffectsEd/GraphEditButton.cpp	original name unknown
+0040d510	GraphEditButton::NotifyParent	EffectsEd/GraphEditButton.cpp	original name unknown
+0040d550	GraphEditButton::DrawColorBar	EffectsEd/GraphEditButton.cpp	original name unknown
+0040d710	GraphEditButton::DrawLine	EffectsEd/GraphEditButton.cpp	original name unknown
+0040d790	GraphEditButton::DrawBorder	EffectsEd/GraphEditButton.cpp	original name unknown
+0040d840	GraphEditButton::DrawGrid	EffectsEd/GraphEditButton.cpp	original name unknown
+0040dab0	GraphEditButton::DrawCurve	EffectsEd/GraphEditButton.cpp	original name unknown
+0040dcd0	GraphEditButton::DrawKnots	EffectsEd/GraphEditButton.cpp	original name unknown
+0040de90	GraphEditButton::DrawSelectedKnot	EffectsEd/GraphEditButton.cpp	original name unknown
+0040df80	GraphEditButton::IsEndKnot	EffectsEd/GraphEditButton.cpp	text in the program
+0040e040	GraphEditButton::ResetSubGraph	EffectsEd/GraphEditButton.cpp	original name unknown
+0040e110	GraphEditButton::GetKnots	EffectsEd/GraphEditButton.cpp	original name unknown
+0040e2f0	GraphEditButton::GetKnot	EffectsEd/GraphEditButton.cpp	original name unknown
+0040e490	GraphEditButton::GetKnotCount	EffectsEd/GraphEditButton.cpp	original name unknown
+0040e4e0	GraphEditButton::IsNear	EffectsEd/GraphEditButton.cpp	original name unknown
+0040e510	GraphEditButton::IsNearOrBelow	EffectsEd/GraphEditButton.cpp	original name unknown
+0040e540	GraphEditButton::OnGraph1	EffectsEd/GraphEditButton.cpp	original name unknown
+0040e5c0	GraphEditButton::OnGraph2	EffectsEd/GraphEditButton.cpp	original name unknown
+0040e630	GraphEditButton::OnGraph3	EffectsEd/GraphEditButton.cpp	original name unknown
+0040e6a0	GraphEditButton::OnGraph4	EffectsEd/GraphEditButton.cpp	original name unknown
+0040e710	GraphEditButton::OnGraph5	EffectsEd/GraphEditButton.cpp	original name unknown
+0040e780	GraphEditButton::OnGraph6	EffectsEd/GraphEditButton.cpp	original name unknown
+0040e7f0	GraphEditButton::SetCustomColors	EffectsEd/GraphEditButton.cpp	original name unknown
+0040e890	ATL::ChTraitsCRT::GetFormattedLength	EffectsEd/GraphEditButton.cpp	MFC
+0040e8a0	ATL::ChTraitsCRT::Format	EffectsEd/GraphEditButton.cpp	MFC
+0040e8b0	CMenu::`scalar deleting destructor'	EffectsEd/GraphEditButton.cpp	MFC
+0040e8b0	CMenu::`vector deleting destructor'	EffectsEd/GraphEditButton.cpp	MFC
+0040e8d0	GraphEditButton::CreateObject	EffectsEd/GraphEditButton.cpp	MFC
+0040e930	GraphEditButton::`scalar deleting destructor'	EffectsEd/GraphEditButton.cpp	made by the compiler
+0040e930	GraphEditButton::`vector deleting destructor'	EffectsEd/GraphEditButton.cpp	made by the compiler
+0040e960	GraphEditButton::UpdateKnotScreenPos	EffectsEd/GraphEditButton.cpp	original name unknown
+0040eac0	GraphEditButton::UpdateLayout	EffectsEd/GraphEditButton.cpp	original name unknown
+0040eb80	GraphEditButton::RemoveKnot	EffectsEd/GraphEditButton.cpp	original name unknown
+0040ecf0	GraphEditButton::RemoveHiddenKnots	EffectsEd/GraphEditButton.cpp	original name unknown
+0040edc0	GraphEditButton::InsertKnot	EffectsEd/GraphEditButton.cpp	original name unknown
+0040ef20	GraphEditButton::OnMouseMove	EffectsEd/GraphEditButton.cpp	MFC
+0040f180	GraphEditButton::EndDrag	EffectsEd/GraphEditButton.cpp	original name unknown
+0040f200	GraphEditButton::OnLButtonUp	EffectsEd/GraphEditButton.cpp	MFC
+0040f210	GraphEditButton::OnPaint	EffectsEd/GraphEditButton.cpp	MFC
+0040f3a0	GraphEditButton::OnKeyDown	EffectsEd/GraphEditButton.cpp	MFC
+0040f400	GraphEditButton::OnKillFocus	EffectsEd/GraphEditButton.cpp	MFC
+0040f430	GraphEditButton::SetKnot	EffectsEd/GraphEditButton.cpp	original name unknown
+0040f5b0	GraphEditButton::ResetGraph	EffectsEd/GraphEditButton.cpp	original name unknown
+0040f5f0	GraphEditButton::OnClear	EffectsEd/GraphEditButton.cpp	original name unknown
+0040f670	GraphEditButton::SetChannel	EffectsEd/GraphEditButton.cpp	original name unknown
+0040f720	GraphEditButton::OnRed	EffectsEd/GraphEditButton.cpp	original name unknown
+0040f730	GraphEditButton::OnGreen	EffectsEd/GraphEditButton.cpp	original name unknown
+0040f740	GraphEditButton::OnBlue	EffectsEd/GraphEditButton.cpp	original name unknown
+0040f750	GraphEditButton::OnSetKnotToZero	EffectsEd/GraphEditButton.cpp	original name unknown
+0040f880	GraphEditButton::InitGraph	EffectsEd/GraphEditButton.cpp	original name unknown
+0040f950	GraphEditButton::OnRButtonDown	EffectsEd/GraphEditButton.cpp	MFC
+0040fb40	ATL::CStringT::FormatV	EffectsEd/GraphEditButton.cpp	MFC
+0040fbc0	ATL::CStringT::Format	EffectsEd/GraphEditButton.cpp	MFC
+0040fbe0	GraphEditButton::LoadCustomColors	EffectsEd/GraphEditButton.cpp	original name unknown
+0040fcd0	GraphEditButton::SaveCustomColors	EffectsEd/GraphEditButton.cpp	original name unknown
+0040fde0	GraphEditButton::PickKnotColor	EffectsEd/GraphEditButton.cpp	original name unknown
+0040ffd0	GraphEditButton::OnPickColor	EffectsEd/GraphEditButton.cpp	original name unknown
+00410030	GraphEditButton::OnLButtonDown	EffectsEd/GraphEditButton.cpp	MFC
+00410190	CSize::CSize	EffectsEd/MainFrm.cpp	MFC
+004101b0	CRect::CRect	EffectsEd/MainFrm.cpp	MFC
+004101d0	CRect::operator cast	EffectsEd/MainFrm.cpp	MFC
+004101e0	CRect::operator=	EffectsEd/MainFrm.cpp	MFC
+004101f0	CRect::operator!=	EffectsEd/MainFrm.cpp	MFC
+00410210	CRect::NormalizeRect	EffectsEd/MainFrm.cpp	MFC
+00410230	AfxGetInstanceHandle	EffectsEd/MainFrm.cpp	MFC
+00410240	AfxGetMainWnd	EffectsEd/MainFrm.cpp	MFC
+00410260	CFont::FromHandle	EffectsEd/MainFrm.cpp	MFC
+00410270	CCmdUI::ContinueRouting	EffectsEd/MainFrm.cpp	MFC
+00410280	CWnd::GetFont	EffectsEd/MainFrm.cpp	MFC
+004102a0	CWnd::GetDC	EffectsEd/MainFrm.cpp	MFC
+004102c0	CWnd::ReleaseDC	EffectsEd/MainFrm.cpp	MFC
+004102e0	CWnd::SetIcon	EffectsEd/MainFrm.cpp	MFC
+00410300	CWaitCursor::CWaitCursor	EffectsEd/MainFrm.cpp	MFC
+00410320	CWaitCursor::~CWaitCursor	EffectsEd/MainFrm.cpp	MFC
+00410330	CToolBar::LoadToolBar	EffectsEd/MainFrm.cpp	MFC
+00410340	MainFrame::GetRuntimeClass	EffectsEd/MainFrm.cpp	MFC
+00410350	MainFrame::GetMessageMap	EffectsEd/MainFrm.cpp	MFC
+00410360	MainFrame::MainFrame	EffectsEd/MainFrm.cpp	text in the program
+00410410	MainFrame::~MainFrame	EffectsEd/MainFrm.cpp	text in the program
+004104c0	MainFrame::SetStatusText	EffectsEd/MainFrm.cpp	MFC
+00410500	MainFrame::CreateToolBars	EffectsEd/MainFrm.cpp	original name unknown
+00410640	MainFrame::SizeStatusPanes	EffectsEd/MainFrm.cpp	original name unknown
+00410800	MainFrame::DockBars	EffectsEd/MainFrm.cpp	original name unknown
+004108b0	MainFrame::OnCreate	EffectsEd/MainFrm.cpp	MFC
+00410960	MainFrame::PreCreateWindow	EffectsEd/MainFrm.cpp	MFC
+00410980	MainFrame::LoadWindowPlacement	EffectsEd/MainFrm.cpp	original name unknown
+00410bd0	MainFrame::SetSplitters	EffectsEd/MainFrm.cpp	original name unknown
+00410c40	MainFrame::SaveWindowPlacement	EffectsEd/MainFrm.cpp	original name unknown
+00410d70	MainFrame::OnBarCheck	EffectsEd/MainFrm.cpp	MFC
+00410dc0	MainFrame::OnUpdateControlBarMenu	EffectsEd/MainFrm.cpp	MFC
+00410e00	MainFrame::SetStatusCounts	EffectsEd/MainFrm.cpp	original name unknown
+00410e70	MainFrame::SetStatusMarks	EffectsEd/MainFrm.cpp	original name unknown
+00410ea0	MainFrame::OnCreateClient	EffectsEd/MainFrm.cpp	MFC
+00410f90	MainFrame::OnScreenshot	EffectsEd/MainFrm.cpp	original name unknown
+00411090	MainFrame::OnScreenshotClipboard	EffectsEd/MainFrm.cpp	original name unknown
+00411130	MainFrame::OnEditCopy	EffectsEd/MainFrm.cpp	MFC
+00411230	MainFrame::OnWallColor	EffectsEd/MainFrm.cpp	original name unknown
+00411240	MainFrame::OnReloadAssets	EffectsEd/MainFrm.cpp	original name unknown
+00411260	MainFrame::OnResetView	EffectsEd/MainFrm.cpp	original name unknown
+00411280	MainFrame::OnNewSegment	EffectsEd/MainFrm.cpp	original name unknown
+00411290	MainFrame::OnDeleteSegment	EffectsEd/MainFrm.cpp	original name unknown
+004112a0	MainFrame::OnUpdateDeleteSegment	EffectsEd/MainFrm.cpp	original name unknown
+004112d0	MainFrame::OnPause	EffectsEd/MainFrm.cpp	original name unknown
+004112e0	MainFrame::OnUpdatePause	EffectsEd/MainFrm.cpp	original name unknown
+00411340	MainFrame::OnPlay	EffectsEd/MainFrm.cpp	original name unknown
+00411370	MainFrame::OnUpdatePlay	EffectsEd/MainFrm.cpp	original name unknown
+004113d0	MainFrame::OnStop	EffectsEd/MainFrm.cpp	original name unknown
+004113e0	MainFrame::OnUpdateStop	EffectsEd/MainFrm.cpp	original name unknown
+00411410	MainFrame::OnOrientSideways	EffectsEd/MainFrm.cpp	original name unknown
+00411420	MainFrame::OnUpdateOrientSideways	EffectsEd/MainFrm.cpp	original name unknown
+00411450	MainFrame::OnOrientUp	EffectsEd/MainFrm.cpp	original name unknown
+00411460	MainFrame::OnUpdateOrientUp	EffectsEd/MainFrm.cpp	original name unknown
+00411490	MainFrame::OnOrientDown	EffectsEd/MainFrm.cpp	original name unknown
+004114a0	MainFrame::OnUpdateOrientDown	EffectsEd/MainFrm.cpp	original name unknown
+004114e0	MainFrame::OnSegmentEnabled	EffectsEd/MainFrm.cpp	original name unknown
+00411510	MainFrame::OnUpdateSegmentEnabled	EffectsEd/MainFrm.cpp	original name unknown
+00411560	Spin::~Spin	EffectsEd/MainFrm.cpp	text in the program
+00411570	NumEdit::~NumEdit	EffectsEd/MainFrm.cpp	text in the program
+00411580	MainFrame::OnUpdatePlaybackSettings	EffectsEd/MainFrm.cpp	original name unknown
+00411590	MainFrame::OnDrawAxes	EffectsEd/MainFrm.cpp	original name unknown
+004115b0	MainFrame::OnUpdateDrawAxes	EffectsEd/MainFrm.cpp	original name unknown
+004115e0	MainFrame::OnDrawWindVector	EffectsEd/MainFrm.cpp	original name unknown
+00411600	MainFrame::OnUpdateDrawWindVector	EffectsEd/MainFrm.cpp	original name unknown
+00411630	MainFrame::OnSetDefaultGamePath	EffectsEd/MainFrm.cpp	original name unknown
+00411640	MainFrame::OnDrawRoom	EffectsEd/MainFrm.cpp	original name unknown
+00411660	MainFrame::OnUpdateDrawRoom	EffectsEd/MainFrm.cpp	original name unknown
+00411690	MainFrame::OnDrawWireframe	EffectsEd/MainFrm.cpp	original name unknown
+004116b0	MainFrame::OnUpdateDrawWireframe	EffectsEd/MainFrm.cpp	original name unknown
+004116e0	MainFrame::OnEffectTextured	EffectsEd/MainFrm.cpp	original name unknown
+00411700	MainFrame::OnUpdateEffectTextured	EffectsEd/MainFrm.cpp	original name unknown
+00411740	MainFrame::OnEffectWireframe	EffectsEd/MainFrm.cpp	original name unknown
+00411760	MainFrame::OnUpdateEffectWireframe	EffectsEd/MainFrm.cpp	original name unknown
+004117a0	MainFrame::OnEffectOverdraw	EffectsEd/MainFrm.cpp	original name unknown
+004117b0	MainFrame::OnUpdateEffectOverdraw	EffectsEd/MainFrm.cpp	original name unknown
+004117e0	MainFrame::OnEditWarnings	EffectsEd/MainFrm.cpp	original name unknown
+00411800	MainFrame::OnUpdateEditWarnings	EffectsEd/MainFrm.cpp	original name unknown
+00411830	MainFrame::OnPlaybackDefaultRepeat	EffectsEd/MainFrm.cpp	original name unknown
+00411850	MainFrame::OnUpdatePlaybackDefaultRepeat	EffectsEd/MainFrm.cpp	original name unknown
+00411880	MainFrame::OnWallNoTexture	EffectsEd/MainFrm.cpp	original name unknown
+00411890	MainFrame::OnUpdateWallNoTexture	EffectsEd/MainFrm.cpp	original name unknown
+004118a0	MainFrame::OnWallBrick	EffectsEd/MainFrm.cpp	original name unknown
+004118b0	MainFrame::OnUpdateWallBrick	EffectsEd/MainFrm.cpp	original name unknown
+004118c0	MainFrame::OnWallDirt	EffectsEd/MainFrm.cpp	original name unknown
+004118d0	MainFrame::OnUpdateWallDirt	EffectsEd/MainFrm.cpp	original name unknown
+004118e0	MainFrame::OnWallStucco	EffectsEd/MainFrm.cpp	original name unknown
+004118f0	MainFrame::OnUpdateWallStucco	EffectsEd/MainFrm.cpp	original name unknown
+00411900	OriginDlg::~OriginDlg	EffectsEd/MainFrm.cpp	original name unknown
+00411910	MainFrame::OnUpdateEditCopy	EffectsEd/MainFrm.cpp	MFC
+00411940	MainFrame::OnUpdateWallColor	EffectsEd/MainFrm.cpp	original name unknown
+00411950	MainFrame::CreateObject	EffectsEd/MainFrm.cpp	MFC
+004119b0	MainFrame::`scalar deleting destructor'	EffectsEd/MainFrm.cpp	made by the compiler
+004119b0	MainFrame::`vector deleting destructor'	EffectsEd/MainFrm.cpp	made by the compiler
+004119e0	SetStatusText	EffectsEd/MainFrm.cpp	original name unknown
+00411a20	MainFrame::OnClose	EffectsEd/MainFrm.cpp	MFC
+00411a30	MainFrame::OnBackgroundColor	EffectsEd/MainFrm.cpp	original name unknown
+00411b80	NumRangeEdit::~NumRangeEdit	EffectsEd/MainFrm.cpp	text in the program
+00411b90	MainFrame::OnSpawnOrigin	EffectsEd/MainFrm.cpp	original name unknown
+00411c50	PlaybackDlg::~PlaybackDlg	EffectsEd/MainFrm.cpp	original name unknown
+00411d70	MainFrame::OnPlaybackSettings	EffectsEd/MainFrm.cpp	original name unknown
+00411df0	CListBox::CListBox	EffectsEd/MediaBrowser.cpp	MFC
+00411e10	CListBox::`scalar deleting destructor'	EffectsEd/MediaBrowser.cpp	MFC
+00411e10	CListBox::`vector deleting destructor'	EffectsEd/MediaBrowser.cpp	MFC
+00411e30	CListBox::GetSelCount	EffectsEd/MediaBrowser.cpp	MFC
+00411e50	CListBox::GetSelItems	EffectsEd/MediaBrowser.cpp	MFC
+00411e70	CFileDialog::GetStartPosition	EffectsEd/MediaBrowser.cpp	MFC
+00411e80	CMediaBrowserDlg::~CMediaBrowserDlg	EffectsEd/MediaBrowser.cpp	original name unknown
+00411ed0	CMediaBrowserDlg::CMediaBrowserDlg	EffectsEd/MediaBrowser.cpp	original name unknown
+00411f40	CMediaBrowserDlg::`scalar deleting destructor'	EffectsEd/MediaBrowser.cpp	made by the compiler
+00411f40	CMediaBrowserDlg::`vector deleting destructor'	EffectsEd/MediaBrowser.cpp	made by the compiler
+00411f70	CMediaBrowserDlg::DoDataExchange	EffectsEd/MediaBrowser.cpp	MFC
+00411fb0	CMediaBrowserDlg::GetMessageMap	EffectsEd/MediaBrowser.cpp	MFC
+00411fc0	CMediaBrowserDlg::OnNoMedia	EffectsEd/MediaBrowser.cpp	original name unknown
+00411fd0	CMediaBrowserDlg::FillList	EffectsEd/MediaBrowser.cpp	original name unknown
+00412040	CMediaBrowserDlg::OnInitDialog	EffectsEd/MediaBrowser.cpp	MFC
+00412060	CMediaBrowserDlg::OnCancel	EffectsEd/MediaBrowser.cpp	MFC
+00412090	CMediaBrowserDlg::OnShowAll	EffectsEd/MediaBrowser.cpp	original name unknown
+004120b0	ATL::ChTraitsCRT::StringFindString	EffectsEd/MediaBrowser.cpp	MFC
+004120c0	ATL::ChTraitsCRT::StringFindString	EffectsEd/MediaBrowser.cpp	MFC
+004120d0	ATL::ChTraitsCRT::SafeStringLen	EffectsEd/MediaBrowser.cpp	MFC
+004122c0	CMediaBrowserDlg::OnPreview	EffectsEd/MediaBrowser.cpp	original name unknown
+00412440	ATL::CStringT::Replace	EffectsEd/MediaBrowser.cpp	MFC
+00413310	CMediaBrowserDlg::OnOK	EffectsEd/MediaBrowser.cpp	MFC
+00413d00	Media_GetName	EffectsEd/MediaStore.cpp	original name unknown
+00413d40	MediaInfo::MediaInfo	EffectsEd/MediaStore.cpp	original name unknown
+00413d60	MediaInfo::~MediaInfo	EffectsEd/MediaStore.cpp	original name unknown
+00413e40	Media_FindHandle	EffectsEd/MediaStore.cpp	original name unknown
+00413ea0	MediaInfo::MediaInfo	EffectsEd/MediaStore.cpp	original name unknown
+00414080	MediaInfo::operator=	EffectsEd/MediaStore.cpp	not recorded
+004147f0	Media_ClearNames	EffectsEd/MediaStore.cpp	original name unknown
+00414b40	Media_SetName	EffectsEd/MediaStore.cpp	original name unknown
+00414c10	Media_Register	EffectsEd/MediaStore.cpp	original name unknown
+00414e10	Scene_ResetView	EffectsEd/MiscScene.cpp	original name unknown
+00414e60	Scene_Shutdown	EffectsEd/MiscScene.cpp	original name unknown
+00414e80	Scene_ReloadAssets	EffectsEd/MiscScene.cpp	original name unknown
+00414eb0	Scene_Frame	EffectsEd/MiscScene.cpp	original name unknown
+00414f40	CPoint::CPoint	EffectsEd/NumEdit.cpp	MFC
+00414f50	CWnd::GetCaretPos	EffectsEd/NumEdit.cpp	MFC
+00414f80	CWnd::OnChar	EffectsEd/NumEdit.cpp	MFC
+00414f90	CEdit::CEdit	EffectsEd/NumEdit.cpp	MFC
+00414fb0	CEdit::`scalar deleting destructor'	EffectsEd/NumEdit.cpp	MFC
+00414fb0	CEdit::`vector deleting destructor'	EffectsEd/NumEdit.cpp	MFC
+00414fd0	CEdit::CharFromPos	EffectsEd/NumEdit.cpp	MFC
+00415000	NumEdit::GetRuntimeClass	EffectsEd/NumEdit.cpp	MFC
+00415010	NumEdit::GetMessageMap	EffectsEd/NumEdit.cpp	MFC
+00415020	NumEdit::NumEdit	EffectsEd/NumEdit.cpp	text in the program
+00415040	NumEdit::SetDecimals	EffectsEd/NumEdit.cpp	original name unknown
+00415050	NumEdit::GetDecimals	EffectsEd/NumEdit.cpp	original name unknown
+00415060	NumEdit::OnChar	EffectsEd/NumEdit.cpp	MFC
+00415070	ATL::ChTraitsCRT::StringFindChar	EffectsEd/NumEdit.cpp	MFC
+00415080	ATL::ChTraitsCRT::StringFindCharRev	EffectsEd/NumEdit.cpp	MFC
+00415090	_Pow_int	EffectsEd/NumEdit.cpp	later Call of Duty
+004150d0	??_9@$BBDM@AE	EffectsEd/NumEdit.cpp	made by the compiler
+004150e0	pow	EffectsEd/NumEdit.cpp	later Call of Duty
+00415100	NumEdit::`scalar deleting destructor'	EffectsEd/NumEdit.cpp	made by the compiler
+00415100	NumEdit::`vector deleting destructor'	EffectsEd/NumEdit.cpp	made by the compiler
+00415120	ATL::CStringT::ReverseFind	EffectsEd/NumEdit.cpp	MFC
+00415150	ATL::CStringT::Find	EffectsEd/NumEdit.cpp	MFC
+00415190	NumEdit::GetNumber	EffectsEd/NumEdit.cpp	original name unknown
+00415220	NumEdit::CanInsertChar	EffectsEd/NumEdit.cpp	original name unknown
+004153a0	NumEdit::SetNumber	EffectsEd/NumEdit.cpp	original name unknown
+00415580	NumRangeEdit::GetRuntimeClass	EffectsEd/NumRangeEdit.cpp	MFC
+00415590	NumRangeEdit::GetMessageMap	EffectsEd/NumRangeEdit.cpp	MFC
+004155a0	NumRangeEdit::GetMax	EffectsEd/NumRangeEdit.cpp	original name unknown
+004155b0	NumRangeEdit::GetMin	EffectsEd/NumRangeEdit.cpp	original name unknown
+004155c0	NumRangeEdit::SetMinMax	EffectsEd/NumRangeEdit.cpp	original name unknown
+004155e0	NumRangeEdit::SetNumber	EffectsEd/NumRangeEdit.cpp	original name unknown
+00415640	NumRangeEdit::SetWrap	EffectsEd/NumRangeEdit.cpp	original name unknown
+00415650	ATL::ChTraitsCRT::FloodCharacters	EffectsEd/NumRangeEdit.cpp	MFC
+00415680	NumRangeEdit::NumRangeEdit	EffectsEd/NumRangeEdit.cpp	text in the program
+004156a0	NumRangeEdit::`scalar deleting destructor'	EffectsEd/NumRangeEdit.cpp	made by the compiler
+004156a0	NumRangeEdit::`vector deleting destructor'	EffectsEd/NumRangeEdit.cpp	made by the compiler
+004156c0	ATL::CStringT::CStringT	EffectsEd/NumRangeEdit.cpp	MFC
+00415780	ATL::CStringT::Insert	EffectsEd/NumRangeEdit.cpp	MFC
+00415840	NumRangeEdit::CanInsertChar	EffectsEd/NumRangeEdit.cpp	original name unknown
+004159e0	CGdiObject::GetSafeHandle	EffectsEd/NumSpinEdit.cpp	MFC
+004159f0	CWnd::SetFont	EffectsEd/NumSpinEdit.cpp	MFC
+00415a30	CWnd::OnKeyDown	EffectsEd/NumSpinEdit.cpp	MFC
+00415a40	CSpinButtonCtrl::SetBuddy	EffectsEd/NumSpinEdit.cpp	MFC
+00415a70	CSpinButtonCtrl::SetRange	EffectsEd/NumSpinEdit.cpp	MFC
+00415aa0	NumSpinEdit::GetRuntimeClass	EffectsEd/NumSpinEdit.cpp	MFC
+00415ab0	NumSpinEdit::GetMessageMap	EffectsEd/NumSpinEdit.cpp	MFC
+00415ac0	NumSpinEdit::NumSpinEdit	EffectsEd/NumSpinEdit.cpp	text in the program
+00415b60	NumSpinEdit::~NumSpinEdit	EffectsEd/NumSpinEdit.cpp	text in the program
+00415bd0	NumSpinEdit::OnCreate	EffectsEd/NumSpinEdit.cpp	MFC
+00415c70	NumSpinEdit::OnSize	EffectsEd/NumSpinEdit.cpp	MFC
+00415ce0	NumSpinEdit::OnKeyDown	EffectsEd/NumSpinEdit.cpp	MFC
+00415d20	NumSpinEdit::GetSpin	EffectsEd/NumSpinEdit.cpp	original name unknown
+00415d30	NumSpinEdit::GetEdit	EffectsEd/NumSpinEdit.cpp	original name unknown
+00415d40	NumSpinEdit::OnSetFocus	EffectsEd/NumSpinEdit.cpp	MFC
+00415d50	NumSpinEdit::PreTranslateMessage	EffectsEd/NumSpinEdit.cpp	MFC
+00415db0	NumSpinEdit::SetEditDecimals	EffectsEd/NumSpinEdit.cpp	original name unknown
+00415e20	NumSpinEdit::SetEditRange	EffectsEd/NumSpinEdit.cpp	original name unknown
+00415ec0	NumSpinEdit::SetSpinScale	EffectsEd/NumSpinEdit.cpp	original name unknown
+00415f30	NumSpinEdit::SetEditFont	EffectsEd/NumSpinEdit.cpp	original name unknown
+00415f60	NumSpinEdit::OnCtlColor	EffectsEd/NumSpinEdit.cpp	MFC
+00415fa0	NumSpinEdit::SetEditTextColor	EffectsEd/NumSpinEdit.cpp	original name unknown
+00415fc0	NumSpinEdit::GetEditNumber	EffectsEd/NumSpinEdit.cpp	original name unknown
+00415fd0	NumSpinEdit::SetEditNumber	EffectsEd/NumSpinEdit.cpp	original name unknown
+00415fe0	NumSpinEdit::`scalar deleting destructor'	EffectsEd/NumSpinEdit.cpp	made by the compiler
+00415fe0	NumSpinEdit::`vector deleting destructor'	EffectsEd/NumSpinEdit.cpp	made by the compiler
+00416010	OriginDlg::OriginDlg	EffectsEd/OriginDlg.cpp	original name unknown
+00416040	OriginDlg::ApplyOrigin	EffectsEd/OriginDlg.cpp	original name unknown
+00416070	OriginDlg::DoDataExchange	EffectsEd/OriginDlg.cpp	MFC
+004160b0	OriginDlg::GetMessageMap	EffectsEd/OriginDlg.cpp	MFC
+004160c0	OriginDlg::OnOkButton	EffectsEd/OriginDlg.cpp	original name unknown
+00416100	OriginDlg::OnApply	EffectsEd/OriginDlg.cpp	original name unknown
+00416130	OriginDlg::OnResetOrigin	EffectsEd/OriginDlg.cpp	original name unknown
+00416150	OriginDlg::`scalar deleting destructor'	EffectsEd/OriginDlg.cpp	made by the compiler
+00416150	OriginDlg::`vector deleting destructor'	EffectsEd/OriginDlg.cpp	made by the compiler
+00416180	ATL::_AtlGetStringResourceImage	EffectsEd/PathDialog.cpp	MFC
+004161e0	ATL::AtlGetStringResourceImage	EffectsEd/PathDialog.cpp	MFC
+00416220	CPathDialogSub::GetMessageMap	EffectsEd/PathDialog.cpp	MFC
+00416230	CPathDialogSub::OnChangeEditPath	EffectsEd/PathDialog.cpp	MFC
+00416290	CPathDialogSub::CPathDialogSub	EffectsEd/PathDialog.cpp	original name unknown
+004162b0	CPathDialogSub::`scalar deleting destructor'	EffectsEd/PathDialog.cpp	made by the compiler
+004162b0	CPathDialogSub::`vector deleting destructor'	EffectsEd/PathDialog.cpp	made by the compiler
+004162d0	CPathDialog::BrowseCallbackProc	EffectsEd/PathDialog.cpp	MFC
+00416490	CPathDialog::DoModal	EffectsEd/PathDialog.cpp	MFC
+00416550	CPathDialog::IsFileNameValid	EffectsEd/PathDialog.cpp	MFC
+00416630	CPathDialog::Touch	EffectsEd/PathDialog.cpp	MFC
+00416810	CPathDialog::ConcatPath	EffectsEd/PathDialog.cpp	MFC
+004168b0	StrTraitMFC::FindStringResourceInstance	EffectsEd/PathDialog.cpp	not recorded
+004168c0	ATL::ChTraitsCRT::ConvertToBaseType	EffectsEd/PathDialog.cpp	MFC
+004168f0	ATL::ChTraitsCRT::GetBaseTypeLength	EffectsEd/PathDialog.cpp	MFC
+00416920	CPathDialog::CPathDialog	EffectsEd/PathDialog.cpp	original name unknown
+00416a10	ATL::CStringT::LoadStringA	EffectsEd/PathDialog.cpp	MFC
+00416ae0	ATL::CStringT::LoadStringA	EffectsEd/PathDialog.cpp	MFC
+00416b10	ATL::CStringT::CheckImplicitLoad	EffectsEd/PathDialog.cpp	MFC
+00416b50	CPathDialog::MakeSurePathExists	EffectsEd/PathDialog.cpp	MFC
+00416cd0	CPathDialogSub::OnOK	EffectsEd/PathDialog.cpp	MFC
+00416d50	ATL::CStringT::CStringT	EffectsEd/PathDialog.cpp	MFC
+00416e00	CPathDialog::GetPathName	EffectsEd/PathDialog.cpp	MFC
+00416e20	CButton::GetCheck	EffectsEd/PlaybackDlg.cpp	MFC
+00416e40	CButton::SetCheck	EffectsEd/PlaybackDlg.cpp	MFC
+00416e60	CSliderCtrl::CSliderCtrl	EffectsEd/PlaybackDlg.cpp	MFC
+00416e80	CSliderCtrl::`scalar deleting destructor'	EffectsEd/PlaybackDlg.cpp	MFC
+00416e80	CSliderCtrl::`vector deleting destructor'	EffectsEd/PlaybackDlg.cpp	MFC
+00416ea0	CSliderCtrl::GetPos	EffectsEd/PlaybackDlg.cpp	MFC
+00416ec0	CSliderCtrl::SetPos	EffectsEd/PlaybackDlg.cpp	MFC
+00416ee0	CSliderCtrl::ClearTics	EffectsEd/PlaybackDlg.cpp	MFC
+00416f00	CSliderCtrl::SetTic	EffectsEd/PlaybackDlg.cpp	MFC
+00416f20	CSpinButtonCtrl::SetRange32	EffectsEd/PlaybackDlg.cpp	MFC
+00416f40	ceilf	EffectsEd/PlaybackDlg.cpp	library source
+00416f60	log10f	EffectsEd/PlaybackDlg.cpp	library source
+00416f70	ceil	EffectsEd/PlaybackDlg.cpp	Quake III Arena
+00416f90	log10	EffectsEd/PlaybackDlg.cpp	Quake III Arena
+00416fa0	PlaybackDlg::LoadSettings	EffectsEd/PlaybackDlg.cpp	original name unknown
+00417060	PlaybackDlg::SaveSettings	EffectsEd/PlaybackDlg.cpp	original name unknown
+00417120	PlaybackDlg::GetMessageMap	EffectsEd/PlaybackDlg.cpp	MFC
+00417130	PlaybackDlg::InitSpinEdit	EffectsEd/PlaybackDlg.cpp	original name unknown
+004171f0	PlaybackDlg::PlaybackDlg	EffectsEd/PlaybackDlg.cpp	original name unknown
+00417350	PlaybackDlg::`scalar deleting destructor'	EffectsEd/PlaybackDlg.cpp	made by the compiler
+00417350	PlaybackDlg::`vector deleting destructor'	EffectsEd/PlaybackDlg.cpp	made by the compiler
+00417380	PlaybackDlg::EnableControls	EffectsEd/PlaybackDlg.cpp	original name unknown
+004177f0	PlaybackDlg::OnPlayOnce	EffectsEd/PlaybackDlg.cpp	original name unknown
+004178e0	PlaybackDlg::OnRepeatUntilStopped	EffectsEd/PlaybackDlg.cpp	original name unknown
+004179d0	PlaybackDlg::OnRepeatForSeconds	EffectsEd/PlaybackDlg.cpp	original name unknown
+00417ac0	PlaybackDlg::OnUpdateControls	EffectsEd/PlaybackDlg.cpp	original name unknown
+00417bd0	PlaybackDlg::UpdateTotalRepetitions	EffectsEd/PlaybackDlg.cpp	original name unknown
+00417d90	PlaybackDlg::OnChangeRepeatRate	EffectsEd/PlaybackDlg.cpp	original name unknown
+00417e50	PlaybackDlg::OnChangeRepeatFrequency	EffectsEd/PlaybackDlg.cpp	original name unknown
+00417f10	PlaybackDlg::OnHScroll	EffectsEd/PlaybackDlg.cpp	MFC
+004180e0	PlaybackDlg::DoDataExchange	EffectsEd/PlaybackDlg.cpp	MFC
+00418240	PlaybackDlg::OnInitDialog	EffectsEd/PlaybackDlg.cpp	MFC
+00418580	PlaybackToolBar::PlaybackToolBar	EffectsEd/PlaybackToolBar.cpp	original name unknown
+004185f0	PlaybackToolBar::~PlaybackToolBar	EffectsEd/PlaybackToolBar.cpp	original name unknown
+00418660	PlaybackToolBar::GetMessageMap	EffectsEd/PlaybackToolBar.cpp	MFC
+00418670	PlaybackToolBar::CreateEx	EffectsEd/PlaybackToolBar.cpp	MFC
+00418880	PlaybackToolBar::OnRepeatRateChanged	EffectsEd/PlaybackToolBar.cpp	original name unknown
+004188f0	PlaybackToolBar::OnHScroll	EffectsEd/PlaybackToolBar.cpp	MFC
+004189a0	PlaybackToolBar::`scalar deleting destructor'	EffectsEd/PlaybackToolBar.cpp	made by the compiler
+004189a0	PlaybackToolBar::`vector deleting destructor'	EffectsEd/PlaybackToolBar.cpp	made by the compiler
+004189d0	CEdit::GetSel	EffectsEd/PositiveNumEdit.cpp	MFC
+004189f0	PositiveNumEdit::PositiveNumEdit	EffectsEd/PositiveNumEdit.cpp	original name unknown
+00418a10	PositiveNumEdit::~PositiveNumEdit	EffectsEd/PositiveNumEdit.cpp	original name unknown
+00418a20	PositiveNumEdit::SetDecimals	EffectsEd/PositiveNumEdit.cpp	original name unknown
+00418a30	PositiveNumEdit::SetCommandId	EffectsEd/PositiveNumEdit.cpp	original name unknown
+00418a40	PositiveNumEdit::GetMessageMap	EffectsEd/PositiveNumEdit.cpp	MFC
+00418a50	PositiveNumEdit::`scalar deleting destructor'	EffectsEd/PositiveNumEdit.cpp	made by the compiler
+00418a50	PositiveNumEdit::`vector deleting destructor'	EffectsEd/PositiveNumEdit.cpp	made by the compiler
+00418a70	ATL::CSimpleStringT::GetManager	EffectsEd/PositiveNumEdit.cpp	MFC
+00418a80	ATL::CSimpleStringT::CSimpleStringT	EffectsEd/PositiveNumEdit.cpp	MFC
+00418af0	ATL::CStringT::CStringT	EffectsEd/PositiveNumEdit.cpp	MFC
+00418b10	PositiveNumEdit::GetValue	EffectsEd/PositiveNumEdit.cpp	MFC
+00418ba0	ATL::CStringT::Right	EffectsEd/PositiveNumEdit.cpp	MFC
+00418c00	ATL::CStringT::Left	EffectsEd/PositiveNumEdit.cpp	MFC
+00418c60	ATL::CSimpleStringT::AppendChar	EffectsEd/PositiveNumEdit.cpp	MFC
+00418cc0	ATL::CSimpleStringT::operator+=	EffectsEd/PositiveNumEdit.cpp	MFC
+00418ce0	ATL::CSimpleStringT::Append	EffectsEd/PositiveNumEdit.cpp	MFC
+00418d00	PositiveNumEdit::SetValue	EffectsEd/PositiveNumEdit.cpp	MFC
+00418e40	PositiveNumEdit::ValidateText	EffectsEd/PositiveNumEdit.cpp	original name unknown
+00419100	PositiveNumEdit::PreTranslateMessage	EffectsEd/PositiveNumEdit.cpp	MFC
+00419140	PositiveNumEdit::OnKillfocus	EffectsEd/PositiveNumEdit.cpp	original name unknown
+00419150	ATL::CStringT::operator+=	EffectsEd/PositiveNumEdit.cpp	MFC
+00419170	ATL::CSimpleStringT::operator+=	EffectsEd/PositiveNumEdit.cpp	MFC
+00419190	ATL::CStringT::operator+=	EffectsEd/PositiveNumEdit.cpp	MFC
+004191b0	PositiveNumEdit::IsValidChar	EffectsEd/PositiveNumEdit.cpp	original name unknown
+004193f0	PositiveNumEdit::OnChar	EffectsEd/PositiveNumEdit.cpp	MFC
+00419430	I_fround	EffectsEd/PropPageCameraShake.cpp	original name unknown
+00419450	PropPageCameraShake::GetRuntimeClass	EffectsEd/PropPageCameraShake.cpp	MFC
+00419460	PropPageCameraShake::PropPageCameraShake	EffectsEd/PropPageCameraShake.cpp	text in the program
+00419500	PropPageCameraShake::~PropPageCameraShake	EffectsEd/PropPageCameraShake.cpp	text in the program
+00419510	PropPageCameraShake::ExchangePrimitive	EffectsEd/PropPageCameraShake.cpp	original name unknown
+00419600	PropPageCameraShake::DoDataExchange	EffectsEd/PropPageCameraShake.cpp	MFC
+004196c0	PropPageCameraShake::GetMessageMap	EffectsEd/PropPageCameraShake.cpp	MFC
+004196d0	PropPageCameraShake::OnVScroll	EffectsEd/PropPageCameraShake.cpp	MFC
+00419700	PropPageCameraShake::OnInitDialog	EffectsEd/PropPageCameraShake.cpp	MFC
+00419710	PropPageCameraShake::CreateObject	EffectsEd/PropPageCameraShake.cpp	MFC
+00419770	PropPageCameraShake::`scalar deleting destructor'	EffectsEd/PropPageCameraShake.cpp	made by the compiler
+00419770	PropPageCameraShake::`vector deleting destructor'	EffectsEd/PropPageCameraShake.cpp	made by the compiler
+004197a0	PropPageColor::GetRuntimeClass	EffectsEd/PropPageColor.cpp	MFC
+004197b0	PropPageColor::PropPageColor	EffectsEd/PropPageColor.cpp	text in the program
+00419860	PropPageColor::~PropPageColor	EffectsEd/PropPageColor.cpp	text in the program
+004198d0	PropPageColor::ExchangePrimitive	EffectsEd/PropPageColor.cpp	original name unknown
+00419a40	PropPageColor::DoDataExchange	EffectsEd/PropPageColor.cpp	MFC
+00419ae0	PropPageColor::GetMessageMap	EffectsEd/PropPageColor.cpp	MFC
+00419af0	PropPageColor::OnInitDialog	EffectsEd/PropPageColor.cpp	MFC
+00419bc0	PropPageColor::CreateObject	EffectsEd/PropPageColor.cpp	MFC
+00419c20	PropPageColor::`scalar deleting destructor'	EffectsEd/PropPageColor.cpp	made by the compiler
+00419c20	PropPageColor::`vector deleting destructor'	EffectsEd/PropPageColor.cpp	made by the compiler
+00419c50	PropPageEmitter::GetRuntimeClass	EffectsEd/PropPageEmitter.cpp	MFC
+00419c60	PropPageEmitter::PropPageEmitter	EffectsEd/PropPageEmitter.cpp	text in the program
+00419d50	PropPageEmitter::~PropPageEmitter	EffectsEd/PropPageEmitter.cpp	text in the program
+00419d60	PropPageEmitter::ExchangePrimitive	EffectsEd/PropPageEmitter.cpp	original name unknown
+00419e60	PropPageEmitter::DoDataExchange	EffectsEd/PropPageEmitter.cpp	MFC
+00419f10	PropPageEmitter::GetMessageMap	EffectsEd/PropPageEmitter.cpp	MFC
+00419f20	PropPageEmitter::OnEmitEffects	EffectsEd/PropPageEmitter.cpp	original name unknown
+00419f60	PropPageEmitter::OnInitDialog	EffectsEd/PropPageEmitter.cpp	MFC
+00419fa0	PropPageEmitter::CreateObject	EffectsEd/PropPageEmitter.cpp	MFC
+0041a000	PropPageEmitter::`scalar deleting destructor'	EffectsEd/PropPageEmitter.cpp	made by the compiler
+0041a000	PropPageEmitter::`vector deleting destructor'	EffectsEd/PropPageEmitter.cpp	made by the compiler
+0041a030	PropPageFxRunner::GetRuntimeClass	EffectsEd/PropPageFxRunner.cpp	MFC
+0041a040	PropPageFxRunner::PropPageFxRunner	EffectsEd/PropPageFxRunner.cpp	text in the program
+0041a0a0	PropPageFxRunner::~PropPageFxRunner	EffectsEd/PropPageFxRunner.cpp	text in the program
+0041a0b0	PropPageFxRunner::ExchangePrimitive	EffectsEd/PropPageFxRunner.cpp	original name unknown
+0041a130	PropPageFxRunner::DoDataExchange	EffectsEd/PropPageFxRunner.cpp	MFC
+0041a160	PropPageFxRunner::GetMessageMap	EffectsEd/PropPageFxRunner.cpp	MFC
+0041a170	PropPageFxRunner::CreateObject	EffectsEd/PropPageFxRunner.cpp	MFC
+0041a1d0	PropPageFxRunner::`scalar deleting destructor'	EffectsEd/PropPageFxRunner.cpp	made by the compiler
+0041a1d0	PropPageFxRunner::`vector deleting destructor'	EffectsEd/PropPageFxRunner.cpp	made by the compiler
+0041a200	PropPageGeneration::GetRuntimeClass	EffectsEd/PropPageGeneration.cpp	MFC
+0041a210	PropPageGeneration::PropPageGeneration	EffectsEd/PropPageGeneration.cpp	text in the program
+0041a530	PropPageGeneration::~PropPageGeneration	EffectsEd/PropPageGeneration.cpp	text in the program
+0041a540	PropPageGeneration::ExchangePrimitive	EffectsEd/PropPageGeneration.cpp	original name unknown
+0041a940	PropPageGeneration::GetMessageMap	EffectsEd/PropPageGeneration.cpp	MFC
+0041a950	PropPageGeneration::EnableOffsetControls	EffectsEd/PropPageGeneration.cpp	original name unknown
+0041aac0	PropPageGeneration::EnableCountControls	EffectsEd/PropPageGeneration.cpp	original name unknown
+0041ab20	PropPageGeneration::EnableLifeControls	EffectsEd/PropPageGeneration.cpp	original name unknown
+0041ab70	PropPageGeneration::EnableDeathEffects	EffectsEd/PropPageGeneration.cpp	original name unknown
+0041abf0	PropPageGeneration::UpdateAxisNames	EffectsEd/PropPageGeneration.cpp	original name unknown
+0041ac40	PropPageGeneration::UpdateFrustumCulling	EffectsEd/PropPageGeneration.cpp	original name unknown
+0041aca0	PropPageGeneration::UpdateControls	EffectsEd/PropPageGeneration.cpp	original name unknown
+0041ae00	PropPageGeneration::OnInitDialog	EffectsEd/PropPageGeneration.cpp	MFC
+0041ae20	PropPageGeneration::OnDeathEffects	EffectsEd/PropPageGeneration.cpp	original name unknown
+0041ae30	PropPageGeneration::OnSpecialOffset	EffectsEd/PropPageGeneration.cpp	original name unknown
+0041ae40	PropPageGeneration::OnSpherical	EffectsEd/PropPageGeneration.cpp	original name unknown
+0041ae60	PropPageGeneration::OnCylindrical	EffectsEd/PropPageGeneration.cpp	original name unknown
+0041ae80	PropPageGeneration::OnRelativeToAxis	EffectsEd/PropPageGeneration.cpp	original name unknown
+0041ae90	PropPageGeneration::OnFrustumCulling	EffectsEd/PropPageGeneration.cpp	original name unknown
+0041aea0	PropPageGeneration::CreateObject	EffectsEd/PropPageGeneration.cpp	MFC
+0041af00	PropPageGeneration::`scalar deleting destructor'	EffectsEd/PropPageGeneration.cpp	made by the compiler
+0041af00	PropPageGeneration::`vector deleting destructor'	EffectsEd/PropPageGeneration.cpp	made by the compiler
+0041af30	PropPageGeneration::DoDataExchange	EffectsEd/PropPageGeneration.cpp	MFC
+0041b290	PropPageLine::GetRuntimeClass	EffectsEd/PropPageLine.cpp	MFC
+0041b2a0	PropPageLine::PropPageLine	EffectsEd/PropPageLine.cpp	text in the program
+0041b3f0	PropPageLine::~PropPageLine	EffectsEd/PropPageLine.cpp	text in the program
+0041b400	PropPageLine::ExchangePrimitive	EffectsEd/PropPageLine.cpp	original name unknown
+0041b5b0	PropPageLine::GetMessageMap	EffectsEd/PropPageLine.cpp	MFC
+0041b5c0	PropPageLine::EnableEndpointControls	EffectsEd/PropPageLine.cpp	original name unknown
+0041b7d0	PropPageLine::OnUpdateEndpoint	EffectsEd/PropPageLine.cpp	original name unknown
+0041b870	PropPageLine::OnUseSpecifiedEndpoint	EffectsEd/PropPageLine.cpp	original name unknown
+0041ba20	PropPageLine::OnUseTraceEndpoint	EffectsEd/PropPageLine.cpp	original name unknown
+0041bc40	PropPageLine::OnEndpointRelativeToAxis	EffectsEd/PropPageLine.cpp	original name unknown
+0041bc90	PropPageLine::OnInitDialog	EffectsEd/PropPageLine.cpp	MFC
+0041bd70	PropPageLine::CreateObject	EffectsEd/PropPageLine.cpp	MFC
+0041bdd0	PropPageLine::`scalar deleting destructor'	EffectsEd/PropPageLine.cpp	made by the compiler
+0041bdd0	PropPageLine::`vector deleting destructor'	EffectsEd/PropPageLine.cpp	made by the compiler
+0041be00	PropPageLine::DoDataExchange	EffectsEd/PropPageLine.cpp	MFC
+0041bf70	PropPageModel::GetRuntimeClass	EffectsEd/PropPageModel.cpp	MFC
+0041bf80	PropPageModel::PropPageModel	EffectsEd/PropPageModel.cpp	text in the program
+0041c1a0	PropPageModel::~PropPageModel	EffectsEd/PropPageModel.cpp	text in the program
+0041c1b0	PropPageModel::ExchangePrimitive	EffectsEd/PropPageModel.cpp	original name unknown
+0041c3a0	PropPageModel::DoDataExchange	EffectsEd/PropPageModel.cpp	MFC
+0041c4c0	PropPageModel::GetMessageMap	EffectsEd/PropPageModel.cpp	MFC
+0041c4d0	PropPageModel::OnAttachModel	EffectsEd/PropPageModel.cpp	original name unknown
+0041c510	PropPageModel::OnInitDialog	EffectsEd/PropPageModel.cpp	MFC
+0041c550	PropPageModel::CreateObject	EffectsEd/PropPageModel.cpp	MFC
+0041c5b0	PropPageModel::`scalar deleting destructor'	EffectsEd/PropPageModel.cpp	made by the compiler
+0041c5b0	PropPageModel::`vector deleting destructor'	EffectsEd/PropPageModel.cpp	made by the compiler
+0041c5e0	GraphEditButton::SetRelativeToAxis	EffectsEd/PropPageMotion.cpp	original name unknown
+0041c5f0	PropPageMotion::GetRuntimeClass	EffectsEd/PropPageMotion.cpp	MFC
+0041c600	PropPageMotion::PropPageMotion	EffectsEd/PropPageMotion.cpp	text in the program
+0041c760	PropPageMotion::~PropPageMotion	EffectsEd/PropPageMotion.cpp	text in the program
+0041c7d0	PropPageMotion::ExchangePrimitive	EffectsEd/PropPageMotion.cpp	original name unknown
+0041cb30	PropPageMotion::UpdateScaleNames	EffectsEd/PropPageMotion.cpp	original name unknown
+0041cc60	PropPageMotion::DoDataExchange	EffectsEd/PropPageMotion.cpp	MFC
+0041ce00	PropPageMotion::GetMessageMap	EffectsEd/PropPageMotion.cpp	MFC
+0041ce10	PropPageMotion::OnAffectedByWind	EffectsEd/PropPageMotion.cpp	original name unknown
+0041ce80	PropPageMotion::OnInitDialog	EffectsEd/PropPageMotion.cpp	MFC
+0041cf20	PropPageMotion::CreateObject	EffectsEd/PropPageMotion.cpp	MFC
+0041cf80	PropPageMotion::`scalar deleting destructor'	EffectsEd/PropPageMotion.cpp	made by the compiler
+0041cf80	PropPageMotion::`vector deleting destructor'	EffectsEd/PropPageMotion.cpp	made by the compiler
+0041cfb0	PropPageMotion2::GetRuntimeClass	EffectsEd/PropPageMotion2.cpp	MFC
+0041cfc0	PropPageMotion2::PropPageMotion2	EffectsEd/PropPageMotion2.cpp	text in the program
+0041d080	PropPageMotion2::~PropPageMotion2	EffectsEd/PropPageMotion2.cpp	text in the program
+0041d0e0	PropPageMotion2::ExchangePrimitive	EffectsEd/PropPageMotion2.cpp	original name unknown
+0041d1f0	PropPageMotion2::DoDataExchange	EffectsEd/PropPageMotion2.cpp	MFC
+0041d260	PropPageMotion2::GetMessageMap	EffectsEd/PropPageMotion2.cpp	MFC
+0041d270	PropPageMotion2::OnInitDialog	EffectsEd/PropPageMotion2.cpp	MFC
+0041d330	PropPageMotion2::CreateObject	EffectsEd/PropPageMotion2.cpp	MFC
+0041d390	PropPageMotion2::`scalar deleting destructor'	EffectsEd/PropPageMotion2.cpp	made by the compiler
+0041d390	PropPageMotion2::`vector deleting destructor'	EffectsEd/PropPageMotion2.cpp	made by the compiler
+0041d3c0	PropPagePhysics::GetRuntimeClass	EffectsEd/PropPagePhysics.cpp	MFC
+0041d3d0	PropPagePhysics::PropPagePhysics	EffectsEd/PropPagePhysics.cpp	text in the program
+0041d560	PropPagePhysics::~PropPagePhysics	EffectsEd/PropPagePhysics.cpp	text in the program
+0041d570	PropPagePhysics::ExchangePrimitive	EffectsEd/PropPagePhysics.cpp	original name unknown
+0041d740	PropPagePhysics::GetMessageMap	EffectsEd/PropPagePhysics.cpp	MFC
+0041d750	PropPagePhysics::EnablePhysicsControls	EffectsEd/PropPagePhysics.cpp	original name unknown
+0041d970	PropPagePhysics::OnUpdatePhysics	EffectsEd/PropPagePhysics.cpp	original name unknown
+0041da10	PropPagePhysics::OnInitDialog	EffectsEd/PropPagePhysics.cpp	MFC
+0041dab0	PropPagePhysics::CreateObject	EffectsEd/PropPagePhysics.cpp	MFC
+0041db10	PropPagePhysics::`scalar deleting destructor'	EffectsEd/PropPagePhysics.cpp	made by the compiler
+0041db10	PropPagePhysics::`vector deleting destructor'	EffectsEd/PropPagePhysics.cpp	made by the compiler
+0041db40	PropPagePhysics::DoDataExchange	EffectsEd/PropPagePhysics.cpp	MFC
+0041dd40	PropPageShader::GetRuntimeClass	EffectsEd/PropPageShader.cpp	MFC
+0041dd50	PropPageShader::PropPageShader	EffectsEd/PropPageShader.cpp	text in the program
+0041dde0	PropPageShader::~PropPageShader	EffectsEd/PropPageShader.cpp	text in the program
+0041ddf0	PropPageShader::ExchangePrimitive	EffectsEd/PropPageShader.cpp	original name unknown
+0041df40	PropPageShader::GetMessageMap	EffectsEd/PropPageShader.cpp	MFC
+0041df50	PropPageShader::EnableSequenceControls	EffectsEd/PropPageShader.cpp	original name unknown
+0041e030	PropPageShader::CheckStartFrame	EffectsEd/PropPageShader.cpp	original name unknown
+0041e0c0	PropPageShader::OnChangeFixedFrame	EffectsEd/PropPageShader.cpp	original name unknown
+0041e0d0	PropPageShader::CheckPlayRate	EffectsEd/PropPageShader.cpp	original name unknown
+0041e140	PropPageShader::OnChangeFixedFps	EffectsEd/PropPageShader.cpp	original name unknown
+0041e150	PropPageShader::GetStartFrameModeSelection	EffectsEd/PropPageShader.cpp	text in the program
+0041e2e0	PropPageShader::GetPlayRateModeSelection	EffectsEd/PropPageShader.cpp	text in the program
+0041e440	PropPageShader::GetLoopModeSelection	EffectsEd/PropPageShader.cpp	text in the program
+0041e5a0	PropPageShader::CheckLoop	EffectsEd/PropPageShader.cpp	original name unknown
+0041e610	PropPageShader::OnChangeLoopTimes	EffectsEd/PropPageShader.cpp	original name unknown
+0041e620	PropPageShader::CreateObject	EffectsEd/PropPageShader.cpp	MFC
+0041e680	PropPageShader::`scalar deleting destructor'	EffectsEd/PropPageShader.cpp	made by the compiler
+0041e680	PropPageShader::`vector deleting destructor'	EffectsEd/PropPageShader.cpp	made by the compiler
+0041e6b0	PropPageShader::SetStartFrameRadioGroup	EffectsEd/PropPageShader.cpp	text in the program
+0041e730	PropPageShader::SetPlayRateRadioGroup	EffectsEd/PropPageShader.cpp	text in the program
+0041e7a0	PropPageShader::SetLoopRadioGroup	EffectsEd/PropPageShader.cpp	text in the program
+0041e810	PropPageShader::DoDataExchange	EffectsEd/PropPageShader.cpp	MFC
+0041e8c0	PropPageShader::UpdateStartFrame	EffectsEd/PropPageShader.cpp	original name unknown
+0041e8d0	PropPageShader::UpdatePlayRate	EffectsEd/PropPageShader.cpp	original name unknown
+0041e8e0	PropPageShader::UpdateLoop	EffectsEd/PropPageShader.cpp	original name unknown
+0041e8f0	PropPageShader::OnStartFrameFixed	EffectsEd/PropPageShader.cpp	original name unknown
+0041e910	PropPageShader::OnStartFrameRandom	EffectsEd/PropPageShader.cpp	original name unknown
+0041e930	PropPageShader::OnStartFrameIndexed	EffectsEd/PropPageShader.cpp	original name unknown
+0041e950	PropPageShader::OnPlayRateFixed	EffectsEd/PropPageShader.cpp	original name unknown
+0041e970	PropPageShader::OnPlayRateSyncToLifetime	EffectsEd/PropPageShader.cpp	original name unknown
+0041e990	PropPageShader::OnLoopForever	EffectsEd/PropPageShader.cpp	original name unknown
+0041e9b0	PropPageShader::OnLoopTimes	EffectsEd/PropPageShader.cpp	original name unknown
+0041e9d0	PropPageShader::OnInitDialog	EffectsEd/PropPageShader.cpp	MFC
+0041eaa0	PropPageTail::GetRuntimeClass	EffectsEd/PropPageTail.cpp	MFC
+0041eab0	PropPageTail::PropPageTail	EffectsEd/PropPageTail.cpp	text in the program
+0041ebe0	PropPageTail::~PropPageTail	EffectsEd/PropPageTail.cpp	text in the program
+0041ec60	PropPageTail::ExchangePrimitive	EffectsEd/PropPageTail.cpp	original name unknown
+0041ee60	PropPageTail::GetMessageMap	EffectsEd/PropPageTail.cpp	MFC
+0041ee70	PropPageTail::EnableSize2Controls	EffectsEd/PropPageTail.cpp	original name unknown
+0041eef0	PropPageTail::EnableLengthControls	EffectsEd/PropPageTail.cpp	original name unknown
+0041ef70	PropPageTail::UpdateSizeControls	EffectsEd/PropPageTail.cpp	original name unknown
+0041f0e0	PropPageTail::OnInitDialog	EffectsEd/PropPageTail.cpp	MFC
+0041f130	PropPageTail::CreateObject	EffectsEd/PropPageTail.cpp	MFC
+0041f190	PropPageTail::`scalar deleting destructor'	EffectsEd/PropPageTail.cpp	made by the compiler
+0041f190	PropPageTail::`vector deleting destructor'	EffectsEd/PropPageTail.cpp	made by the compiler
+0041f1c0	PropPageTail::DoDataExchange	EffectsEd/PropPageTail.cpp	MFC
+0041f2b0	PropPageTail::OnNonuniformScale	EffectsEd/PropPageTail.cpp	original name unknown
+0041f2e0	PropPageTail::OnUseLength	EffectsEd/PropPageTail.cpp	original name unknown
+0041f310	CSize::CSize	EffectsEd/SegmentPropertyPage.cpp	MFC
+0041f320	CSize::CSize	EffectsEd/SegmentPropertyPage.cpp	MFC
+0041f340	CPoint::CPoint	EffectsEd/SegmentPropertyPage.cpp	MFC
+0041f360	CListBox::GetHorizontalExtent	EffectsEd/SegmentPropertyPage.cpp	MFC
+0041f380	CListBox::SetHorizontalExtent	EffectsEd/SegmentPropertyPage.cpp	MFC
+0041f3a0	CListBox::SetSel	EffectsEd/SegmentPropertyPage.cpp	MFC
+0041f3c0	CListBox::DeleteString	EffectsEd/SegmentPropertyPage.cpp	MFC
+0041f3e0	CSpinButtonCtrl::SetAccel	EffectsEd/SegmentPropertyPage.cpp	MFC
+0041f400	SegmentSpinInfo::SegmentSpinInfo	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041f410	GraphEditButton::GetCurrentSubGraphIndex	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041f420	DDV_MinMax	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041f530	DDV_NonNegative	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041f570	DDV_NonNegativeInt	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041f5c0	DDV_NoLessThan	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041f630	SegmentPropertyPage::GetRuntimeClass	EffectsEd/SegmentPropertyPage.cpp	MFC
+0041f640	SegmentPropertyPage::GetMessageMap	EffectsEd/SegmentPropertyPage.cpp	MFC
+0041f650	SegmentPropertyPage::SetSegment	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041f680	SegmentPropertyPage::SetSheet	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041f690	SegmentPropertyPage::SetPageModified	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041f710	SegmentPropertyPage::ExchangePrimitive	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041f790	SegmentPropertyPage::OnKillActive	EffectsEd/SegmentPropertyPage.cpp	MFC
+0041f840	SegmentPropertyPage::OnControlChanged	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041f850	SegmentPropertyPage::OnGraphChanged	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041f860	SegmentPropertyPage::SetAxisLabels	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041f8c0	SegmentPropertyPage::SetMediaType	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041f8e0	IsValidModelName	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041f940	SegmentPropertyPage::EnableMediaList	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041fa60	SegmentPropertyPage::OnMediaSelChange	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041fa70	SegmentPropertyPage::OnRemoveMedia	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+0041fc10	SegmentPropertyPage::ExchangeChannel	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+00420170	SegmentPropertyPage::InitMediaButtons	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+004204f0	CDC::GetTextExtent	EffectsEd/SegmentPropertyPage.cpp	MFC
+004207f0	SegmentPropertyPage::ShowSpinEdit	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+004208c0	SegmentPropertyPage::OnInitDialog	EffectsEd/SegmentPropertyPage.cpp	MFC
+004209e0	SegmentPropertyPage::SaveMediaHandles	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+00421180	SegmentPropertyPage::AddSpinEdit	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+004213b0	SegmentPropertyPage::SegmentPropertyPage	EffectsEd/SegmentPropertyPage.cpp	text in the program
+00421490	SegmentPropertyPage::SegmentPropertyPage	EffectsEd/SegmentPropertyPage.cpp	text in the program
+00421550	SegmentPropertyPage::~SegmentPropertyPage	EffectsEd/SegmentPropertyPage.cpp	text in the program
+00421680	SegmentPropertyPage::OnAddMedia	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+00421880	SegmentPropertyPage::CreateObject	EffectsEd/SegmentPropertyPage.cpp	MFC
+004218e0	SegmentPropertyPage::`scalar deleting destructor'	EffectsEd/SegmentPropertyPage.cpp	made by the compiler
+004218e0	SegmentPropertyPage::`vector deleting destructor'	EffectsEd/SegmentPropertyPage.cpp	made by the compiler
+00421910	SegmentPropertyPage::ExchangeMediaList	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+00421b30	SegmentPropertyPage::LoadMediaHandles	EffectsEd/SegmentPropertyPage.cpp	original name unknown
+00421cf0	SegmentPropertyPage::DoDataExchange	EffectsEd/SegmentPropertyPage.cpp	MFC
+00421d30	SegmentPropertySheet::GetRuntimeClass	EffectsEd/SegmentPropertySheet.cpp	MFC
+00421d40	SegmentPropertySheet::GetMessageMap	EffectsEd/SegmentPropertySheet.cpp	MFC
+00421d50	SegmentPropertySheet::SetSheetModified	EffectsEd/SegmentPropertySheet.cpp	original name unknown
+00421e20	SegmentPropertySheet::IsSheetModified	EffectsEd/SegmentPropertySheet.cpp	original name unknown
+00421e30	SegmentPropertySheet::PromptApplyBeforePlay	EffectsEd/SegmentPropertySheet.cpp	original name unknown
+00421e60	SegmentPropertySheet::PromptApplyBeforeSave	EffectsEd/SegmentPropertySheet.cpp	original name unknown
+00422310	SegmentPropertySheet::~SegmentPropertySheet	EffectsEd/SegmentPropertySheet.cpp	text in the program
+00422410	SegmentPropertySheet::`scalar deleting destructor'	EffectsEd/SegmentPropertySheet.cpp	made by the compiler
+00422410	SegmentPropertySheet::`vector deleting destructor'	EffectsEd/SegmentPropertySheet.cpp	made by the compiler
+00422750	SegmentPropertySheet::SegmentPropertySheet	EffectsEd/SegmentPropertySheet.cpp	text in the program
+00422810	SegmentPropertySheet::SegmentPropertySheet	EffectsEd/SegmentPropertySheet.cpp	text in the program
+00422920	SegmentPropertySheet::AddSegmentPages	EffectsEd/SegmentPropertySheet.cpp	original name unknown
+00422ce0	CreateSegmentPropertySheet	EffectsEd/SegmentPropertySheet.cpp	original name unknown
+00422d50	Material_GetNextName	EffectsEd/shader.cpp	original name unknown
+00422d70	Material_FreeNames	EffectsEd/shader.cpp	original name unknown
+00422db0	Material_AddName	EffectsEd/shader.cpp	original name unknown
+00422e00	Material_FindNames	EffectsEd/shader.cpp	original name unknown
+00422f70	Material_LoadNames	EffectsEd/shader.cpp	original name unknown
+00423000	Material_RewindNames	EffectsEd/shader.cpp	original name unknown
+00423010	SS_StatusReady	EffectsEd/sourcesafe.cpp	original name unknown
+00423020	SS_SetEnabled	EffectsEd/sourcesafe.cpp	original name unknown
+00423030	StringToBSTR	EffectsEd/sourcesafe.cpp	text in the program
+004230c0	SS_EmptyStub	EffectsEd/sourcesafe.cpp	original name unknown
+004230d0	ATL::ChTraitsCRT::StringCompareIgnore	EffectsEd/sourcesafe.cpp	MFC
+004230e0	ATL::ChTraitsCRT::StringCompare	EffectsEd/sourcesafe.cpp	MFC
+004230f0	ATL::CStringT::CompareNoCase	EffectsEd/sourcesafe.cpp	MFC
+00423110	ATL::CStringT::Compare	EffectsEd/sourcesafe.cpp	MFC
+00423130	ATL::CStringT::Find	EffectsEd/sourcesafe.cpp	MFC
+00423170	ATL::operator!=	EffectsEd/sourcesafe.cpp	MFC
+00423190	ATL::CStringT::Mid	EffectsEd/sourcesafe.cpp	MFC
+00423210	ATL::CStringT::Mid	EffectsEd/sourcesafe.cpp	MFC
+00423240	SS_GetSettings	EffectsEd/sourcesafe.cpp	original name unknown
+00423270	SS_StripFilename	EffectsEd/sourcesafe.cpp	original name unknown
+00423300	BSTRToString	EffectsEd/sourcesafe.cpp	original name unknown
+004233a0	FilenameToProjectName	EffectsEd/sourcesafe.cpp	text in the program
+00423500	SS_Status	EffectsEd/sourcesafe.cpp	original name unknown
+00423590	_Open	EffectsEd/sourcesafe.cpp	not recorded
+00423750	_Close	EffectsEd/sourcesafe.cpp	not recorded
+004237f0	_ListVersions	EffectsEd/sourcesafe.cpp	not recorded
+00423b80	_ListCheckOuts	EffectsEd/sourcesafe.cpp	not recorded
+00423eb0	_IsCheckedOut	EffectsEd/sourcesafe.cpp	not recorded
+00423f60	_CheckOut	EffectsEd/sourcesafe.cpp	not recorded
+00424030	_Add	EffectsEd/sourcesafe.cpp	not recorded
+004245b0	_CheckIn	EffectsEd/sourcesafe.cpp	not recorded
+00424680	_UndoCheckOut	EffectsEd/sourcesafe.cpp	not recorded
+00424750	SS_FunctionsAvailable	EffectsEd/sourcesafe.cpp	text in the program
+00424780	SS_TestConnection	EffectsEd/sourcesafe.cpp	original name unknown
+00424800	SS_Shutdown	EffectsEd/sourcesafe.cpp	original name unknown
+00424810	SS_SetIni	EffectsEd/sourcesafe.cpp	original name unknown
+00424890	SS_SetProject	EffectsEd/sourcesafe.cpp	original name unknown
+00424910	SS_IsUnderControl	EffectsEd/sourcesafe.cpp	original name unknown
+00424a10	SS_Add	EffectsEd/sourcesafe.cpp	text in the program
+00424ae0	SS_CheckIn	EffectsEd/sourcesafe.cpp	original name unknown
+00424bb0	SS_CheckOut	EffectsEd/sourcesafe.cpp	original name unknown
+00424c80	SS_UndoCheckOut	EffectsEd/sourcesafe.cpp	original name unknown
+00424d40	SS_IsCheckedOut	EffectsEd/sourcesafe.cpp	original name unknown
+00424e60	SS_IsCheckedOutByMe	EffectsEd/sourcesafe.cpp	text in the program
+00425020	SS_ListVersions	EffectsEd/sourcesafe.cpp	original name unknown
+004250f0	SS_ListCheckOuts	EffectsEd/sourcesafe.cpp	original name unknown
+00425220	CSpinButtonCtrl::CSpinButtonCtrl	EffectsEd/Spin.cpp	MFC
+00425240	CSpinButtonCtrl::`scalar deleting destructor'	EffectsEd/Spin.cpp	MFC
+00425240	CSpinButtonCtrl::`vector deleting destructor'	EffectsEd/Spin.cpp	MFC
+00425260	CSpinButtonCtrl::GetBuddy	EffectsEd/Spin.cpp	MFC
+00425280	Spin::GetRuntimeClass	EffectsEd/Spin.cpp	MFC
+00425290	Spin::GetMessageMap	EffectsEd/Spin.cpp	MFC
+004252a0	Spin::Spin	EffectsEd/Spin.cpp	text in the program
+004252c0	Spin::StepValue	EffectsEd/Spin.cpp	original name unknown
+00425380	Spin::OnDeltaPos	EffectsEd/Spin.cpp	original name unknown
+004253c0	Spin::SetScale	EffectsEd/Spin.cpp	original name unknown
+004253d0	Spin::`scalar deleting destructor'	EffectsEd/Spin.cpp	made by the compiler
+004253d0	Spin::`vector deleting destructor'	EffectsEd/Spin.cpp	made by the compiler
+00425400	DrawState	EffectsEd/SXButton.cpp	not recorded
+00425410	CPoint::Offset	EffectsEd/SXButton.cpp	MFC
+00425430	CRect::CRect	EffectsEd/SXButton.cpp	MFC
+00425450	CRect::DeflateRect	EffectsEd/SXButton.cpp	MFC
+00425470	AfxGetResourceHandle	EffectsEd/SXButton.cpp	MFC
+00425480	CDC::DrawState	EffectsEd/SXButton.cpp	MFC
+004254c0	CDC::DrawState	EffectsEd/SXButton.cpp	MFC
+00425510	CDC::DrawState	EffectsEd/SXButton.cpp	MFC
+00425570	CDC::DrawFrameControl	EffectsEd/SXButton.cpp	MFC
+00425590	CDC::DrawFocusRect	EffectsEd/SXButton.cpp	MFC
+004255b0	CDialog::SetDefID	EffectsEd/SXButton.cpp	MFC
+004255d0	CSXButton::HasImage	EffectsEd/SXButton.cpp	original name unknown
+004255f0	CSXButton::CSXButton	EffectsEd/SXButton.cpp	original name unknown
+00425640	CSXButton::~CSXButton	EffectsEd/SXButton.cpp	original name unknown
+00425680	CSXButton::GetMessageMap	EffectsEd/SXButton.cpp	MFC
+00425690	CSXButton::Redraw	EffectsEd/SXButton.cpp	original name unknown
+004256b0	CSXButton::SetIcon	EffectsEd/SXButton.cpp	MFC
+00425710	CSXButton::SetBitmapCommon	EffectsEd/SXButton.cpp	original name unknown
+004257f0	CSXButton::SetCornerColor	EffectsEd/SXButton.cpp	original name unknown
+00425820	CSXButton::SetImageOffset	EffectsEd/SXButton.cpp	original name unknown
+00425850	CSXButton::SetTextOffset	EffectsEd/SXButton.cpp	original name unknown
+00425880	CSXButton::SetImagePos	EffectsEd/SXButton.cpp	original name unknown
+004258c0	CSXButton::SetTextPos	EffectsEd/SXButton.cpp	original name unknown
+00425900	CSXButton::CenterPoint	EffectsEd/SXButton.cpp	original name unknown
+00425950	CSXButton::PreTranslateMessage	EffectsEd/SXButton.cpp	MFC
+00425990	CWnd::GetOwner	EffectsEd/SXButton.cpp	MFC
+004259b0	CSXButton::`scalar deleting destructor'	EffectsEd/SXButton.cpp	made by the compiler
+004259b0	CSXButton::`vector deleting destructor'	EffectsEd/SXButton.cpp	made by the compiler
+004259d0	CSXButton::SetBitmap	EffectsEd/SXButton.cpp	MFC
+004259f0	CSXButton::SetMaskedBitmap	EffectsEd/SXButton.cpp	original name unknown
+00425a10	CSXButton::SetDefaultButton	EffectsEd/SXButton.cpp	MFC
+00425a70	CSXButton::DrawItem	EffectsEd/SXButton.cpp	MFC
+00425f50	WorldToolBar::WorldToolBar	EffectsEd/WorldToolBar.cpp	original name unknown
+00425fc0	WorldToolBar::~WorldToolBar	EffectsEd/WorldToolBar.cpp	original name unknown
+00426030	WorldToolBar::GetMessageMap	EffectsEd/WorldToolBar.cpp	MFC
+00426040	WorldToolBar::CreateEx	EffectsEd/WorldToolBar.cpp	MFC
+00426250	WorldToolBar::OnTimeScaleChanged	EffectsEd/WorldToolBar.cpp	original name unknown
+004262c0	WorldToolBar::OnHScroll	EffectsEd/WorldToolBar.cpp	MFC
+00426370	WorldToolBar::`scalar deleting destructor'	EffectsEd/WorldToolBar.cpp	made by the compiler
+00426370	WorldToolBar::`vector deleting destructor'	EffectsEd/WorldToolBar.cpp	made by the compiler
+004263a0	adler32	zlib/adler32.c	library source
+004264d0	compress2	zlib/compress.c	library source
+00426580	compress	zlib/compress.c	library source
+004265a0	deflateSetDictionary	zlib/deflate.c	library source
+00426690	putShortMSB	zlib/deflate.c	library source
+004266c0	flush_pending	zlib/deflate.c	library source
+00426730	deflate	zlib/deflate.c	library source
+004269c0	deflateEnd	zlib/deflate.c	library source
+00426a80	deflateCopy	zlib/deflate.c	library source
+00426c30	read_buf	zlib/deflate.c	library source
+00426ca0	lm_init	zlib/deflate.c	library source
+00426d30	longest_match	zlib/deflate.c	library source
+00426ea0	fill_window	zlib/deflate.c	library source
+00427030	deflate_stored	zlib/deflate.c	library source
+00427240	deflate_fast	zlib/deflate.c	library source
+004275b0	deflate_slow	zlib/deflate.c	library source
+004279a0	deflateReset	zlib/deflate.c	library source
+00427a20	deflateParams	zlib/deflate.c	library source
+00427ca0	deflateInit2_	zlib/deflate.c	library source
+00427e90	deflateInit_	zlib/deflate.c	library source
+00427ec0	inflate_blocks_reset	zlib/infblock.c	library source
+00427f40	inflate_blocks_new	zlib/infblock.c	library source
+00427fe0	inflate_blocks	zlib/infblock.c	library source
+00428b70	inflate_blocks_free	zlib/infblock.c	library source
+00428c00	inflate_set_dictionary	zlib/infblock.c	library source
+00428c40	inflate_blocks_sync_point	zlib/infblock.c	library source
+00428c50	inflate_codes_new	zlib/infcodes.c	library source
+00428c90	inflate_codes	zlib/infcodes.c	library source
+004293b0	inflate_codes_free	zlib/infcodes.c	library source
+004293d0	inflate_fast	zlib/inffast.c	library source
+00429770	inflateReset	zlib/inflate.c	library source
+004297c0	inflateEnd	zlib/inflate.c	library source
+00429810	inflateInit2_	zlib/inflate.c	library source
+00429910	inflateInit_	zlib/inflate.c	library source
+00429930	inflate	zlib/inflate.c	library source
+00429d30	inflateSetDictionary	zlib/inflate.c	library source
+00429dc0	inflateSync	zlib/inflate.c	library source
+00429e90	inflateSyncPoint	zlib/inflate.c	library source
+00429ec0	huft_build	zlib/inftrees.c	library source
+0042a3b0	inflate_trees_bits	zlib/inftrees.c	library source
+0042a460	inflate_trees_dynamic	zlib/inftrees.c	library source
+0042a5f0	inflate_trees_fixed	zlib/inftrees.c	library source
+0042a620	inflate_flush	zlib/infutil.c	library source
+0042a760	tr_static_init	zlib/trees.c	library source
+0042a770	init_block	zlib/trees.c	library source
+0042a7e0	pqdownheap	zlib/trees.c	library source
+0042a8b0	gen_bitlen	zlib/trees.c	library source
+0042aaf0	scan_tree	zlib/trees.c	library source
+0042abd0	send_tree	zlib/trees.c	library source
+0042b0e0	send_all_trees	zlib/trees.c	library source
+0042b350	_tr_tally	zlib/trees.c	library source
+0042b400	compress_block	zlib/trees.c	library source
+0042b820	set_data_type	zlib/trees.c	library source
+0042b8b0	bi_reverse	zlib/trees.c	library source
+0042b8d0	bi_flush	zlib/trees.c	library source
+0042b950	bi_windup	zlib/trees.c	library source
+0042b9c0	copy_block	zlib/trees.c	library source
+0042ba50	_tr_init	zlib/trees.c	library source
+0042bac0	gen_codes	zlib/trees.c	library source
+0042bb50	build_tree	zlib/trees.c	library source
+0042bd50	build_bl_tree	zlib/trees.c	library source
+0042bdc0	_tr_stored_block	zlib/trees.c	library source
+0042be60	_tr_align	zlib/trees.c	library source
+0042c060	_tr_flush_block	zlib/trees.c	library source
+0042c250	uncompress	zlib/uncompr.c	library source
+0042c2f0	unzlocal_getShort	zlib/unzip.c	library source
+0042c320	unzlocal_getLong	zlib/unzip.c	library source
+0042c350	strcmpcasenosensitive_internal	zlib/unzip.c	library source
+0042c390	unzStringFileNameCompare	zlib/unzip.c	library source
+0042c3f0	unzlocal_SearchCentralDir	zlib/unzip.c	library source
+0042c520	unzReOpen	zlib/unzip.c	library source
+0042c570	unzGetGlobalInfo	zlib/unzip.c	library source
+0042c5a0	unzlocal_DosDateToTmuDate	zlib/unzip.c	library source
+0042c5f0	unzlocal_GetCurrentFileInfoInternal	zlib/unzip.c	library source
+0042c950	unzGetCurrentFileInfo	zlib/unzip.c	library source
+0042c980	unzGoToFirstFile	zlib/unzip.c	library source
+0042c9d0	unzGoToNextFile	zlib/unzip.c	library source
+0042ca50	unzGetCurrentFileInfoPosition	zlib/unzip.c	library source
+0042ca70	unzSetCurrentFileInfoPosition	zlib/unzip.c	library source
+0042cac0	unzLocateFile	zlib/unzip.c	library source
+0042cc10	unzlocal_CheckCurrentFileCoherencyHeader	zlib/unzip.c	library source
+0042cdb0	unzReadCurrentFile	zlib/unzip.c	library source
+0042cf70	unztell	zlib/unzip.c	library source
+0042cf90	unzeof	zlib/unzip.c	library source
+0042cfc0	unzGetLocalExtrafield	zlib/unzip.c	library source
+0042d050	unzCloseCurrentFile	zlib/unzip.c	library source
+0042d0c0	unzGetGlobalComment	zlib/unzip.c	library source
+0042d140	unzOpen	zlib/unzip.c	library source
+0042d2c0	unzClose	zlib/unzip.c	library source
+0042d300	unzOpenCurrentFile	zlib/unzip.c	library source
+0042d410	zlibVersion	zlib/zutil.c	library source
+0042d420	zError	zlib/zutil.c	library source
+0042d440	zcalloc	zlib/zutil.c	library source
+0042d460	zcfree	zlib/zutil.c	library source
+0042d480	I_max	cgame/cg_marks.cpp	not recorded
+0042d4a0	Byte4Copy	cgame/cg_marks.cpp	original name unknown
+0042d4b0	Byte4PackVertexColor	cgame/cg_marks.cpp	later Call of Duty
+0042d5d0	CG_InitMarkPolys	cgame/cg_marks.cpp	Mac debug symbols
+0042d620	CG_FreeMarkPoly	cgame/cg_marks.cpp	Quake III Arena
+0042d660	CG_LeastRecentlyDrawnMark	cgame/cg_marks.cpp	original name unknown
+0042d760	CG_AllocMark	cgame/cg_marks.cpp	Quake III Arena
+0042d7f0	CG_ImpactMark	cgame/cg_marks.cpp	Mac debug symbols
+0042db00	CG_AddMarks	cgame/cg_marks.cpp	Mac debug symbols
+0042dbc0	sqrtf	xanim/dobj.cpp	library source
+0042dbd0	I_sgn	xanim/dobj.cpp	not recorded
+0042dc00	FastSinCos	xanim/dobj.cpp	later Call of Duty
+0042dc20	Vector2Copy	xanim/dobj.cpp	RTCW, Enemy Territory
+0042dc40	Dot2Product	xanim/dobj.cpp	not recorded
+0042dc60	VectorSubtract	xanim/dobj.cpp	Quake III Arena
+0042dc90	Vec3Dot	xanim/dobj.cpp	text in the program
+0042dcb0	Vec3LengthSq	xanim/dobj.cpp	Mac debug symbols
+0042dce0	Vector4Set	xanim/dobj.cpp	original name unknown
+0042dd00	Vec4LengthSq	xanim/dobj.cpp	later Call of Duty
+0042dd40	ConvertQuatToMat	xanim/dobj.cpp	later Call of Duty
+0042df40	ConvertQuatToSkelMat	xanim/dobj.cpp	later Call of Duty
+0042e1f0	MatrixTransformVectorQuatTrans	xanim/dobj.cpp	Mac debug symbols
+0042e270	DObjCalcTransWeight	xanim/dobj.cpp	not recorded
+0042e2e0	DObjInit	xanim/dobj.cpp	Mac debug symbols
+0042e320	DObjShutdown	xanim/dobj.cpp	Mac debug symbols
+0042e340	DObjAbort	xanim/dobj.cpp	Mac debug symbols
+0042e350	DObjIgnoreCollision	xanim/dobj.cpp	Mac debug symbols
+0042e370	MatrixTransformVectorQuatTransEquals	xanim/dobj.cpp	later Call of Duty
+0042e3f0	QuatMultiplyReverseEquals	xanim/dobj.cpp	later Call of Duty
+0042e490	QuatMultiplyEquals	xanim/dobj.cpp	later Call of Duty
+0042e530	DObjGetBoneIndexInternal	xanim/dobj.cpp	not recorded
+0042e640	DObjCreateDuplicateParts	xanim/dobj.cpp	Mac debug symbols
+0042eba0	DObjGetHierarchyBits	xanim/dobj.cpp	Mac debug symbols
+0042eef0	DObjCompleteHierarchyBits	xanim/dobj.cpp	Mac debug symbols
+0042f220	DObjSkelIsBoneUpToDate	xanim/dobj.cpp	Mac debug symbols
+0042f2d0	DObjSkelAreBonesUpToDate	xanim/dobj.cpp	Mac debug symbols
+0042f390	DObjSetTree	xanim/dobj.cpp	text in the program
+0042f430	DObjSetBounds	xanim/dobj.cpp	text in the program
+0042f530	DObjCreate	xanim/dobj.cpp	Mac debug symbols
+0042f980	DObjClone	xanim/dobj.cpp	Mac debug symbols
+0042fa10	DObjFree	xanim/dobj.cpp	Mac debug symbols
+0042fb90	DObjGetCreateParms	xanim/dobj.cpp	Mac debug symbols
+0042fe30	DObjGetAllocSkelSize	xanim/dobj.cpp	Mac debug symbols
+0042fe50	DObjSkelExists	xanim/dobj.cpp	Mac debug symbols
+0042fe80	DObjSkelIsValid	xanim/dobj.cpp	not recorded
+0042fea0	DObjSkelClear	xanim/dobj.cpp	Mac debug symbols
+0042feb0	DObjCreateSkel	xanim/dobj.cpp	Mac debug symbols
+0042ff30	DObjGetNumModels	xanim/dobj.cpp	Mac debug symbols
+0042ff40	DObjGetModel	xanim/dobj.cpp	Mac debug symbols
+0042ff50	DObjGetBounds	xanim/dobj.cpp	Mac debug symbols
+0042ffd0	DObjGetRotTransArray	xanim/dobj.cpp	Mac debug symbols
+00430030	DObjGetMatrixArray	xanim/dobj.cpp	text in the program
+00430120	DObjGetMatOffset	xanim/dobj.cpp	Mac debug symbols
+00430180	DObjGetBoneInfo	xanim/dobj.cpp	Mac debug symbols
+004301e0	DObjSetRotTransIndex	xanim/dobj.cpp	Mac debug symbols
+00430330	DObjSetControlRotTransIndex	xanim/dobj.cpp	text in the program
+00430490	DObjGetNumSurfaces	xanim/dobj.cpp	Mac debug symbols
+00430520	DObjGetSurface	xanim/dobj.cpp	Mac debug symbols
+00430590	DObjGetSurfaceName	xanim/dobj.cpp	Mac debug symbols
+00430660	DObjGetSurfaces	xanim/dobj.cpp	Mac debug symbols
+00430890	DObjGetBoneIndex	xanim/dobj.cpp	Mac debug symbols
+00430960	DObjGetBoneName	xanim/dobj.cpp	text in the program
+00430ab0	DObjGetTree	xanim/dobj.cpp	Mac debug symbols
+00430b00	DObjBad	xanim/dobj.cpp	Mac debug symbols
+00430b40	DObjNumBones	xanim/dobj.cpp	Mac debug symbols
+00430b50	InvMatrixTransformVectorQuatTrans	xanim/dobj.cpp	later Call of Duty
+00430bd0	DObjTraceline	xanim/dobj.cpp	Mac debug symbols
+00431a20	DObjGeomTraceline	xanim/dobj.cpp	Mac debug symbols
+00431be0	DObjGetLodForDist	xanim/dobj.cpp	Mac debug symbols
+00431c00	DObjGetLodOutDist	xanim/dobj.cpp	Mac debug symbols
+00431c60	DObjCalcAnim	xanim/dobj.cpp	Mac debug symbols
+00431eb0	DObjHasContents	xanim/dobj.cpp	Mac debug symbols
+00431f00	DObjSetLocalTagInternal	xanim/dobj.cpp	Mac debug symbols
+00432050	DObjSetControlTagAngles	xanim/dobj.cpp	Mac debug symbols
+004320a0	DObjSetLocalTag	xanim/dobj.cpp	Mac debug symbols
+004320f0	DObjSetLocalBoneIndex	xanim/dobj.cpp	Mac debug symbols
+00432130	DObjSetModel	xanim/dobj.cpp	Mac debug symbols
+00432150	DObjDumpInfo	xanim/dobj.cpp	Mac debug symbols
+004322a0	DObjCalcSkel	xanim/dobj.cpp	Mac debug symbols
+00433ec0	MT_GetSubTreeSize	script/scr_memorytree.cpp	Mac debug symbols
+00433f00	MT_NodeInfoString	script/scr_memorytree.cpp	later Call of Duty
+00433f40	MT_DumpTree	script/scr_memorytree.cpp	Mac debug symbols
+004341b0	Scr_GetStringUsage	script/scr_memorytree.cpp	Mac debug symbols
+004341c0	MT_InitBits	script/scr_memorytree.cpp	later Call of Duty
+00434230	MT_GetScore	script/scr_memorytree.cpp	text in the program
+004342f0	MT_AddMemoryNode	script/scr_memorytree.cpp	Mac debug symbols
+004345d0	MT_RemoveMemoryNode	script/scr_memorytree.cpp	Mac debug symbols
+004347c0	MT_RemoveHeadMemoryNode	script/scr_memorytree.cpp	text in the program
+00434970	MT_Init	script/scr_memorytree.cpp	Mac debug symbols
+00434a10	MT_Error	script/scr_memorytree.cpp	later Call of Duty
+00434a30	MT_GetSize	script/scr_memorytree.cpp	text in the program
+00434ac0	MT_AllocIndex	script/scr_memorytree.cpp	Mac debug symbols
+00434d90	MT_FreeIndex	script/scr_memorytree.cpp	Mac debug symbols
+00434fd0	MT_SafeFreeIndex	script/scr_memorytree.cpp	text in the program
+004351b0	MT_Alloc	script/scr_memorytree.cpp	Mac debug symbols
+004351d0	MT_Free	script/scr_memorytree.cpp	Mac debug symbols
+00435260	MT_InitForceAlloc	script/scr_memorytree.cpp	Mac debug symbols
+004352a0	MT_ForceAllocIndex	script/scr_memorytree.cpp	Mac debug symbols
+00435410	MT_FinishForceAlloc	script/scr_memorytree.cpp	Mac debug symbols
+00435460	MT_Realloc	script/scr_memorytree.cpp	Mac debug symbols
+00435490	GetRefString	script/scr_stringlist.cpp	text in the program
+00435530	GetRefString	script/scr_stringlist.cpp	text in the program
+00435590	SL_ConvertToString	script/scr_stringlist.cpp	Mac debug symbols
+004355b0	SL_DebugConvertToString	script/scr_stringlist.cpp	later Call of Duty
+004355e0	SL_GetRefStringLen	script/scr_stringlist.cpp	later Call of Duty
+00435610	SL_GetStringLen	script/scr_stringlist.cpp	Mac debug symbols
+00435690	SL_ConvertFromRefString	script/scr_stringlist.cpp	later Call of Duty
+004356a0	SL_ConvertFromString	script/scr_stringlist.cpp	Mac debug symbols
+00435700	GetHashCode	script/scr_stringlist.cpp	later Call of Duty
+00435740	SL_Init	script/scr_stringlist.cpp	Mac debug symbols
+00435830	SL_Shutdown	script/scr_stringlist.cpp	Mac debug symbols
+00435850	SL_FindStringOfLen	script/scr_stringlist.cpp	Mac debug symbols
+00435bd0	SL_FindString	script/scr_stringlist.cpp	Mac debug symbols
+00435c00	SL_FindLowercaseString	script/scr_stringlist.cpp	Mac debug symbols
+00435ca0	SL_IsLowercaseString	script/scr_stringlist.cpp	text in the program
+00435d30	SL_AddUserInternal	script/scr_stringlist.cpp	later Call of Duty
+00435d50	SL_AddUser	script/scr_stringlist.cpp	later Call of Duty
+00435d70	SL_GetStringOfLen	script/scr_stringlist.cpp	Mac debug symbols
+004365b0	SL_GetString_	script/scr_stringlist.cpp	Mac debug symbols
+004365e0	SL_GetString	script/scr_stringlist.cpp	Mac debug symbols
+00436610	SL_GetLowercaseStringOfLen	script/scr_stringlist.cpp	not recorded
+004366c0	SL_GetLowercaseString_	script/scr_stringlist.cpp	Mac debug symbols
+00436700	SL_GetLowercaseString	script/scr_stringlist.cpp	Mac debug symbols
+00436730	SL_TransferRefToUser	script/scr_stringlist.cpp	Mac debug symbols
+004367c0	SL_AddRefToString	script/scr_stringlist.cpp	Mac debug symbols
+004367e0	SL_FreeString	script/scr_stringlist.cpp	Mac debug symbols
+00436b10	SL_RemoveAllRefToString	script/scr_stringlist.cpp	not recorded
+00436b70	SL_RemoveRefToStringOfLen	script/scr_stringlist.cpp	Mac debug symbols
+00436ba0	Scr_AllocString	script/scr_stringlist.cpp	Mac debug symbols
+00436c10	SL_GetStringForFloat	script/scr_stringlist.cpp	Mac debug symbols
+00436c80	SL_GetStringForInt	script/scr_stringlist.cpp	Mac debug symbols
+00436ce0	SL_GetStringForVector	script/scr_stringlist.cpp	Mac debug symbols
+00436d60	SL_TransferSystem	script/scr_stringlist.cpp	text in the program
+00436e30	SL_Clear	script/scr_stringlist.cpp	not recorded
+00436f80	CreateCanonicalFilename	script/scr_stringlist.cpp	later Call of Duty
+00437030	Scr_CreateCanonicalFilename	script/scr_stringlist.cpp	Mac debug symbols
+00437090	SL_Restart	script/scr_stringlist.cpp	not recorded
+004370b0	SL_RemoveRefToString	script/scr_stringlist.cpp	Mac debug symbols
+00437110	Scr_SetString	script/scr_stringlist.cpp	Mac debug symbols
+00437150	Scr_SetStringFromCharString	script/scr_stringlist.cpp	Mac debug symbols
+004371a0	SL_ShutdownSystem	script/scr_stringlist.cpp	Mac debug symbols
+004372d0	Scr_ShutdownGameStrings	script/scr_stringlist.cpp	Mac debug symbols
+004372e0	SL_ConvertToLowercase	script/scr_stringlist.cpp	Mac debug symbols
+004373f0	XModelBad	xanim/xmodel.cpp	Mac debug symbols
+00437450	XModelSetOptimize	xanim/xmodel.cpp	not recorded
+00437460	XModelPartsFree	xanim/xmodel.cpp	Mac debug symbols
+004374d0	XModelFree	xanim/xmodel.cpp	Mac debug symbols
+00437530	XModelPartsFindData	xanim/xmodel.cpp	Mac debug symbols
+00437550	XModelPartsSetData	xanim/xmodel.cpp	Mac debug symbols
+00437570	XModelSurfsFindData	xanim/xmodel.cpp	Mac debug symbols
+00437590	XModelSurfsSetData	xanim/xmodel.cpp	Mac debug symbols
+004375b0	XModelFindExisting	xanim/xmodel.cpp	Mac debug symbols
+004375d0	ReplaceXModel	xanim/xmodel.cpp	Mac debug symbols
+00437660	XModelPrecache	xanim/xmodel.cpp	Mac debug symbols
+004376b0	XModelBoneNames	xanim/xmodel.cpp	Mac debug symbols
+004376c0	XModelGetBoneIndex	xanim/xmodel.cpp	Mac debug symbols
+00437730	XModelGetBounds	xanim/xmodel.cpp	Mac debug symbols
+00437760	XModelGetLodName	xanim/xmodel.cpp	Mac debug symbols
+004377c0	XModelGetContents	xanim/xmodel.cpp	Mac debug symbols
+00437810	XModelGetCollisionLod	xanim/xmodel.cpp	not recorded
+00437820	XModelGetSkins	xanim/xmodel.cpp	Mac debug symbols
+00437830	XModelGetMemUsage	xanim/xmodel.cpp	Mac debug symbols
+00437840	XModelTraceLine	xanim/xmodel.cpp	Mac debug symbols
+00437850	Com_ValidXModelName	xanim/xmodel.cpp	Mac debug symbols
+00437890	XModel_AllocSurface	xanim/xmodel.cpp	original name unknown
+004378e0	XModel_LoadSurface	xanim/xmodel.cpp	original name unknown
+00437940	floorf	xanim/xmodel_load_obj.cpp	library source
+00437960	fabs	xanim/xmodel_load_obj.cpp	library source
+00437970	floor	xanim/xmodel_load_obj.cpp	Quake III Arena
+00437990	sqrt	xanim/xmodel_load_obj.cpp	Quake III Arena
+004379a0	I_fabs	xanim/xmodel_load_obj.cpp	later Call of Duty
+004379b0	I_sqrt	xanim/xmodel_load_obj.cpp	not recorded
+004379c0	Vec3Avg	xanim/xmodel_load_obj.cpp	later Call of Duty
+00437a00	Vec3Length	xanim/xmodel_load_obj.cpp	later Call of Duty
+00437a30	XModelDataReadShort	xanim/xmodel_load_obj.cpp	not recorded
+00437a50	XModelDataReadInt	xanim/xmodel_load_obj.cpp	not recorded
+00437a70	XModelDataReadFloat	xanim/xmodel_load_obj.cpp	not recorded
+00437a90	ConsumeQuat	xanim/xmodel_load_obj.cpp	Mac debug symbols
+00437b60	XModelCalcBasePose	xanim/xmodel_load_obj.cpp	later Call of Duty
+00437d70	XModelPartsLoadFile	xanim/xmodel_load_obj.cpp	later Call of Duty
+004381f0	XModelLoadConfigFile	xanim/xmodel_load_obj.cpp	later Call of Duty
+00438320	XModelLoadCollData	xanim/xmodel_load_obj.cpp	later Call of Duty
+00438720	XModelPartsPrecache	xanim/xmodel_load_obj.cpp	later Call of Duty
+00438770	XModelLoadFile	xanim/xmodel_load_obj.cpp	later Call of Duty
+00438fc0	XModelReadSurface	xanim/xmodel_load_obj.cpp	Mac debug symbols
+00439010	XModelLoadSkins	xanim/xmodel_load_obj.cpp	later Call of Duty
+00439060	XModelAllowLoadMesh	xanim/xmodel_load_obj.cpp	later Call of Duty
+00439070	XModelReadSurfaces	xanim/xmodel_load_obj.cpp	later Call of Duty
+00439230	R_XModelSurfsLoadFile	xanim/xmodel_load_obj.cpp	later Call of Duty
+00439430	XModelSurfsPrecache	xanim/xmodel_load_obj.cpp	later Call of Duty
+00439480	XModelLoadSurfaces	xanim/xmodel_load_obj.cpp	not recorded
+004395c0	XModelLoad	xanim/xmodel_load_obj.cpp	Mac debug symbols
+00439620	XModelGetStaticBounds	xanim/xmodel_load_obj.cpp	Mac debug symbols
+00439790	XModelGetName	xanim/xmodel_utils.cpp	Mac debug symbols
+004397a0	XModelGetFlags	xanim/xmodel_utils.cpp	Mac debug symbols
+004397b0	XModelGetSurfaceName	xanim/xmodel_utils.cpp	Mac debug symbols
+00439870	XModelGetSurfaces	xanim/xmodel_utils.cpp	Mac debug symbols
+004399a0	XModelGetNumLods	xanim/xmodel_utils.cpp	Mac debug symbols
+004399b0	XModelNumBones	xanim/xmodel_utils.cpp	Mac debug symbols
+004399c0	XModelGetBasePose	xanim/xmodel_utils.cpp	Mac debug symbols
+004399d0	XModelGetBasePoseBone	xanim/xmodel_utils.cpp	Mac debug symbols
+00439ae0	XModelGetLodOutDist	xanim/xmodel_utils.cpp	Mac debug symbols
+00439b10	XModelGetLodForDist	xanim/xmodel_utils.cpp	Mac debug symbols
+00439b70	XModelSetTestLods	xanim/xmodel_utils.cpp	Mac debug symbols
+00439bf0	FixWindowsDesktop	universal/assertive.cpp	later Call of Duty
+00439c70	LineNode::LineNode	universal/assertive.cpp	original name unknown
+00439c80	LineNode::freeChainA	universal/assertive.cpp	not recorded
+00439ca0	LineNode::destroyA	universal/assertive.cpp	not recorded
+00439cd0	SymNode::SymNode	universal/assertive.cpp	original name unknown
+00439ce0	SymNode::freeChainB	universal/assertive.cpp	not recorded
+00439d00	SymNode::destroyB	universal/assertive.cpp	not recorded
+00439d30	HashNode::freeChain	universal/assertive.cpp	not recorded
+00439d60	HashNode::destroy	universal/assertive.cpp	Mac debug symbols
+00439da0	StrTable::StrTable	universal/assertive.cpp	Mac debug symbols
+00439dd0	StrTable::freeAll	universal/assertive.cpp	not recorded
+00439e90	StrTable::destroy	universal/assertive.cpp	Mac debug symbols
+00439ec0	HashString	universal/assertive.cpp	Quake III Arena
+00439ef0	ParseError	universal/assertive.cpp	later Call of Duty
+00439f10	ReadLine	universal/assertive.cpp	later Call of Duty
+00439f50	SkipLines	universal/assertive.cpp	later Call of Duty
+00439fa0	GetModuleBase	universal/assertive.cpp	later Call of Duty
+0043a060	DescribeCodeAddress	universal/assertive.cpp	original name unknown
+0043a270	Assert_Stub	universal/assertive.cpp	original name unknown
+0043a280	SetAssertHandler	universal/assertive.cpp	original name unknown
+0043a290	CopyMessageToClipboard	universal/assertive.cpp	later Call of Duty
+0043a310	AssertNotify	universal/assertive.cpp	later Call of Duty
+0043a370	RefreshQuitOnErrorCondition	universal/assertive.cpp	Mac debug symbols
+0043a380	QuitOnError	universal/assertive.cpp	Mac debug symbols
+0043a390	OutOfMemory	universal/assertive.cpp	original name unknown
+0043a3b0	HashNode::HashNode	universal/assertive.cpp	Mac debug symbols
+0043a410	InternString	universal/assertive.cpp	not recorded
+0043a540	ParseMapFile	universal/assertive.cpp	Quake III Arena
+0043ac80	LoadMapFilesForDir	universal/assertive.cpp	later Call of Duty
+0043aeb0	LoadMapFiles	universal/assertive.cpp	later Call of Duty
+0043aec0	DoStackTrace	universal/assertive.cpp	later Call of Duty
+0043af40	BuildAssertMessage	universal/assertive.cpp	later Call of Duty
+0043b010	MyAssertHandler	universal/assertive.cpp	later Call of Duty
+0043b160	FS_Initialized	universal/com_files.cpp	Mac debug symbols
+0043b170	FS_CheckFileSystemStarted	universal/com_files.cpp	Mac debug symbols
+0043b190	FS_LoadStack	universal/com_files.cpp	Mac debug symbols
+0043b1a0	FS_UseSearchPath	universal/com_files.cpp	Mac debug symbols
+0043b1d0	FS_LanguageHasAssets	universal/com_files.cpp	Mac debug symbols
+0043b200	FS_HashFileName	universal/com_files.cpp	Mac debug symbols
+0043b270	FS_HandleForFile	universal/com_files.cpp	Mac debug symbols
+0043b340	FS_FileForHandle	universal/com_files.cpp	Mac debug symbols
+0043b440	FS_filelength	universal/com_files.cpp	Mac debug symbols
+0043b500	FS_ReplaceSeparators	universal/com_files.cpp	Quake III Arena
+0043b540	FS_BuildOSPath_Internal	universal/com_files.cpp	Mac debug symbols
+0043b6f0	FS_BuildOSPath	universal/com_files.cpp	Mac debug symbols
+0043b710	FS_CreatePath	universal/com_files.cpp	Mac debug symbols
+0043b780	FS_CopyFile	universal/com_files.cpp	Mac debug symbols
+0043b860	FS_Remove	universal/com_files.cpp	Mac debug symbols
+0043b870	FS_FileExists	universal/com_files.cpp	Mac debug symbols
+0043b8f0	FS_Rename	universal/com_files.cpp	Mac debug symbols
+0043ba00	FS_FCloseFile	universal/com_files.cpp	Mac debug symbols
+0043baa0	FS_GetHandleAndOpenFile	universal/com_files.cpp	later Call of Duty
+0043bb10	FS_FOpenFileWrite	universal/com_files.cpp	Mac debug symbols
+0043bbd0	FS_FOpenTextFileWrite	universal/com_files.cpp	Mac debug symbols
+0043bce0	FS_FOpenFileAppend	universal/com_files.cpp	Mac debug symbols
+0043bde0	FS_FilenameCompare	universal/com_files.cpp	Mac debug symbols
+0043be60	FS_FileCompare	universal/com_files.cpp	RTCW, Enemy Territory
+0043bff0	FS_ShiftedStrStr	universal/com_files.cpp	Quake III Arena
+0043c060	FS_IsBackupSubStr	universal/com_files.cpp	later Call of Duty
+0043c080	FS_IsPathSepChar	universal/com_files.cpp	not recorded
+0043c0a0	FS_SanitizeFilename	universal/com_files.cpp	Mac debug symbols
+0043c330	FS_FilesAreLoadedGlobally	universal/com_files.cpp	later Call of Duty
+0043c3e0	FS_FOpenFileRead_Internal	universal/com_files.cpp	Mac debug symbols
+0043c930	FS_FOpenFileReadStream	universal/com_files.cpp	Mac debug symbols
+0043c950	FS_FOpenFileRead	universal/com_files.cpp	Mac debug symbols
+0043c980	FS_TouchFile	universal/com_files.cpp	Mac debug symbols
+0043c9c0	FS_ShortOSFilePath	universal/com_files.cpp	Mac debug symbols
+0043ca70	FS_Delete	universal/com_files.cpp	Mac debug symbols
+0043cb40	FS_SetWritable	universal/com_files.cpp	text in the program
+0043cc30	FS_Read	universal/com_files.cpp	Mac debug symbols
+0043cd20	FS_Write	universal/com_files.cpp	Mac debug symbols
+0043cdd0	FS_Printf	universal/com_files.cpp	Mac debug symbols
+0043ce40	FS_Seek	universal/com_files.cpp	Mac debug symbols
+0043d110	FS_ReadFile	universal/com_files.cpp	Mac debug symbols
+0043d1d0	FS_ResetFiles	universal/com_files.cpp	Mac debug symbols
+0043d1e0	FS_FreeFile	universal/com_files.cpp	Mac debug symbols
+0043d260	FS_WriteFile	universal/com_files.cpp	Mac debug symbols
+0043d360	FS_GetFileOsPath	universal/com_files.cpp	Mac debug symbols
+0043d4a0	FS_OpenFileOverwrite	universal/com_files.cpp	Mac debug symbols
+0043d5b0	FS_LoadZipFile	universal/com_files.cpp	Quake III Arena
+0043d920	FS_ReturnPath	universal/com_files.cpp	Quake III Arena
+0043d980	FS_AddFileToList	universal/com_files.cpp	Quake III Arena
+0043d9d0	FS_ListFilteredFiles	universal/com_files.cpp	Mac debug symbols
+0043de80	FS_ListFiles	universal/com_files.cpp	Mac debug symbols
+0043deb0	FS_CheckLocation	universal/com_files.cpp	later Call of Duty
+0043df60	FS_ListFilteredFilesInLocation	universal/com_files.cpp	later Call of Duty
+0043e090	FS_FreeFileList	universal/com_files.cpp	Mac debug symbols
+0043e0e0	FS_GetFileList	universal/com_files.cpp	Mac debug symbols
+0043e1c0	FS_ConvertPath	universal/com_files.cpp	Mac debug symbols
+0043e1f0	FS_PathCmp	universal/com_files.cpp	Quake III Arena
+0043e270	FS_SortFileList	universal/com_files.cpp	Mac debug symbols
+0043e320	FS_DisplayPath	universal/com_files.cpp	Mac debug symbols
+0043e3f0	FS_FullPath_f	universal/com_files.cpp	Mac debug symbols
+0043e400	FS_Path_f	universal/com_files.cpp	Mac debug symbols
+0043e410	IwdFileLanguage	universal/com_files.cpp	later Call of Duty
+0043e4b0	iwdsort	universal/com_files.cpp	Mac debug symbols
+0043e550	FS_AddSearchPath	universal/com_files.cpp	later Call of Duty
+0043e580	FS_AddIwdFilesForGameDirectory	universal/com_files.cpp	Mac debug symbols
+0043e820	FS_AddGameDirectory	universal/com_files.cpp	Mac debug symbols
+0043ea40	FS_AddLocalizedGameDirectory	universal/com_files.cpp	later Call of Duty
+0043ea70	FS_ShutdownSearchPaths	universal/com_files.cpp	later Call of Duty
+0043ead0	FS_Shutdown	universal/com_files.cpp	Mac debug symbols
+0043eb20	FS_RegisterDvars	universal/com_files.cpp	Mac debug symbols
+0043ec20	FS_Startup	universal/com_files.cpp	Mac debug symbols
+0043f0e0	FS_ClearIwdReferences	universal/com_files.cpp	Mac debug symbols
+0043f110	FS_HasDefaultConfig	universal/com_files.cpp	not recorded
+0043f1d0	FS_DefaultConfigExists	universal/com_files.cpp	not recorded
+0043f1e0	FS_InitFilesystem	universal/com_files.cpp	Mac debug symbols
+0043f220	FS_Restart	universal/com_files.cpp	Mac debug symbols
+0043f3a0	FS_ConditionalRestart	universal/com_files.cpp	Mac debug symbols
+0043f3d0	FS_FOpenFileByMode	universal/com_files.cpp	Mac debug symbols
+0043f4a0	FS_FTell	universal/com_files.cpp	Mac debug symbols
+0043f4e0	FS_Flush	universal/com_files.cpp	Mac debug symbols
+0043f500	GetBspExtension	universal/com_files.cpp	Mac debug symbols
+0043f580	FS_ListFilesInLocation	universal/com_files.cpp	later Call of Duty
+0043f5b0	acosf	universal/com_math.cpp	library source
+0043f5c0	logf	universal/com_math.cpp	library source
+0043f5d0	tanf	universal/com_math.cpp	library source
+0043f5e0	acos	universal/com_math.cpp	Quake III Arena
+0043f5f0	log	universal/com_math.cpp	later Call of Duty
+0043f600	tan	universal/com_math.cpp	Quake III Arena
+0043f610	I_fclamp	universal/com_math.cpp	later Call of Duty
+0043f650	SinCos	universal/com_math.cpp	original name unknown
+0043f670	Vector2Clear	universal/com_math.cpp	not recorded
+0043f690	Vector2Set	universal/com_math.cpp	original name unknown
+0043f6b0	Vector2Subtract	universal/com_math.cpp	RTCW, Enemy Territory
+0043f6d0	Vec2Length	universal/com_math.cpp	later Call of Duty
+0043f6f0	Vec3Mul	universal/com_math.cpp	later Call of Duty
+0043f720	Vec3Compare	universal/com_math.cpp	text in the program
+0043f760	Vec3IsNormalized	universal/com_math.cpp	later Call of Duty
+0043f7b0	VectorScale4	universal/com_math.cpp	Quake III Arena
+0043f7e0	randomf	universal/com_math.cpp	Mac debug symbols
+0043f800	crandom	universal/com_math.cpp	Mac debug symbols
+0043f830	GaussianRandom	universal/com_math.cpp	Mac debug symbols
+0043f970	PointInCircleFromUniformDeviates	universal/com_math.cpp	later Call of Duty
+0043f9d0	PointOnSphereFromUniformDeviates	universal/com_math.cpp	not recorded
+0043fa50	PointOnHemisphereFromUniformDeviates	universal/com_math.cpp	not recorded
+0043fac0	SpiralPointsInCircle	universal/com_math.cpp	text in the program
+0043fbf0	UniformPointsOnHemisphere	universal/com_math.cpp	Mac debug symbols
+0043fd30	SpiralPointsOnSphere	universal/com_math.cpp	text in the program
+0043fe90	LinearTrack	universal/com_math.cpp	later Call of Duty
+0043ff00	DiffTrack	universal/com_math.cpp	Mac debug symbols
+0043ff60	GraphGetValueFromFraction	universal/com_math.cpp	Mac debug symbols
+004402b0	Q_log2	universal/com_math.cpp	Quake III Arena
+004402d0	Q_acos	universal/com_math.cpp	Mac debug symbols
+00440320	ClampChar	universal/com_math.cpp	Mac debug symbols
+00440340	ClampShort	universal/com_math.cpp	Quake III Arena
+00440360	DirToByte	universal/com_math.cpp	Mac debug symbols
+004403c0	ByteToDir	universal/com_math.cpp	Mac debug symbols
+00440410	VecNCompareCustomEpsilon	universal/com_math.cpp	Mac debug symbols
+00440470	Vec3Distance	universal/com_math.cpp	Mac debug symbols
+004404c0	Vec3DistanceSq	universal/com_math.cpp	Mac debug symbols
+00440500	Vec3DistanceSqToSegment	universal/com_math.cpp	Mac debug symbols
+004405e0	Vec2Distance	universal/com_math.cpp	Mac debug symbols
+00440620	Vec2DistanceSq	universal/com_math.cpp	Mac debug symbols
+00440650	Vec3Cross	universal/com_math.cpp	Mac debug symbols
+00440690	Vec3MajorAxis	universal/com_math.cpp	Mac debug symbols
+00440740	Vec3ProjectionCoords	universal/com_math.cpp	later Call of Duty
+00440860	Vec3Normalize	universal/com_math.cpp	Mac debug symbols
+004408f0	Vec2Normalize	universal/com_math.cpp	Mac debug symbols
+00440960	Vec4Normalize	universal/com_math.cpp	later Call of Duty
+00440a00	Vec3NormalizeTo	universal/com_math.cpp	Mac debug symbols
+00440aa0	Vec2NormalizeTo	universal/com_math.cpp	Mac debug symbols
+00440b20	Vec3PackUnitVec	universal/com_math.cpp	later Call of Duty
+00440bb0	Vec3UnpackUnitVec	universal/com_math.cpp	later Call of Duty
+00440c10	Vec3MaxComponent	universal/com_math.cpp	original name unknown
+00440c50	Vec3Rotate	universal/com_math.cpp	text in the program
+00440cf0	Vec3RotateTranspose	universal/com_math.cpp	Mac debug symbols
+00440d90	MakeNormalVectors	universal/com_math.cpp	Mac debug symbols
+00440e30	vectoyaw	universal/com_math.cpp	Mac debug symbols
+00440ec0	vectosignedyaw	universal/com_math.cpp	Mac debug symbols
+00440fd0	vectopitch	universal/com_math.cpp	Mac debug symbols
+004410a0	vectosignedpitch	universal/com_math.cpp	Mac debug symbols
+00441160	vectoangles	universal/com_math.cpp	Mac debug symbols
+00441290	vectosignedangles	universal/com_math.cpp	Mac debug symbols
+004413a0	AngleVectors	universal/com_math.cpp	Mac debug symbols
+004414e0	YawVectors	universal/com_math.cpp	Mac debug symbols
+00441550	PerpendicularVector	universal/com_math.cpp	Mac debug symbols
+004416b0	PlaneNormalFromPoints	universal/com_math.cpp	original name unknown
+00441750	ProjectPointOntoVector	universal/com_math.cpp	Quake III Arena
+00441820	PointToLineDistSq	universal/com_math.cpp	later Call of Duty
+00441930	PointToBoxDistSq	universal/com_math.cpp	Mac debug symbols
+00441a10	AxisClear	universal/com_math.cpp	Quake III Arena
+00441a90	MatrixIdentity44	universal/com_math.cpp	Mac debug symbols
+00441b00	MatrixSet44	universal/com_math.cpp	Mac debug symbols
+00441b80	MatrixMultiply	universal/com_math.cpp	Mac debug symbols
+00441c70	MatrixMultiplyEquals	universal/com_math.cpp	Mac debug symbols
+00441d80	MatrixMultiply34	universal/com_math.cpp	text in the program
+00441f50	MatrixMultiply43	universal/com_math.cpp	Mac debug symbols
+00442120	MatrixMultiply44	universal/com_math.cpp	Mac debug symbols
+004423c0	MatrixTranspose	universal/com_math.cpp	Mac debug symbols
+00442450	MatrixTranspose44	universal/com_math.cpp	Mac debug symbols
+00442500	MatrixInverse	universal/com_math.cpp	Mac debug symbols
+004426a0	MatrixInverse44	universal/com_math.cpp	Mac debug symbols
+00442c20	MatrixTransformVector	universal/com_math.cpp	Mac debug symbols
+00442cc0	MatrixTransformVector44	universal/com_math.cpp	Mac debug symbols
+00442da0	MatrixTransposeTransformVector	universal/com_math.cpp	Mac debug symbols
+00442e40	MatrixTransformVector43	universal/com_math.cpp	Mac debug symbols
+00442ef0	MatrixTransposeTransformVector43	universal/com_math.cpp	Mac debug symbols
+00442fb0	MatrixTransformVector43Equals	universal/com_math.cpp	later Call of Duty
+00443020	VectorAngleMultiply	universal/com_math.cpp	Mac debug symbols
+00443080	QuatMultiply	universal/com_math.cpp	Mac debug symbols
+00443110	QuatInverse	universal/com_math.cpp	Mac debug symbols
+00443140	QuatToAxis	universal/com_math.cpp	Mac debug symbols
+004432c0	QuatEigenTrace	universal/com_math.cpp	Mac debug symbols
+00443360	AngleEigenTrace	universal/com_math.cpp	Mac debug symbols
+00443390	QuatDiffAxisLengthSq	universal/com_math.cpp	original name unknown
+004433e0	RotationToYaw	universal/com_math.cpp	Mac debug symbols
+004434a0	PitchToQuat	universal/com_math.cpp	Mac debug symbols
+004434f0	QuatFromYaw	universal/com_math.cpp	original name unknown
+00443540	RollToQuat	universal/com_math.cpp	Mac debug symbols
+00443580	AngleAxisToQuat	universal/com_math.cpp	Mac debug symbols
+004435e0	MatrixRotationX	universal/com_math.cpp	later Call of Duty
+00443650	MatrixRotationY	universal/com_math.cpp	later Call of Duty
+004436c0	MatrixRotationZ	universal/com_math.cpp	later Call of Duty
+00443730	InfinitePerspectiveMatrix	universal/com_math.cpp	Mac debug symbols
+00443840	OrthographicMatrix	universal/com_math.cpp	Mac debug symbols
+004439b0	MatrixForViewer	universal/com_math.cpp	Mac debug symbols
+00443b30	ColorBytes3	universal/com_math.cpp	Quake III Arena
+00443b70	ColorBytes4	universal/com_math.cpp	Quake III Arena
+00443bc0	ColorNormalize	universal/com_math.cpp	Mac debug symbols
+00443c40	AngleMod	universal/com_math.cpp	Mac debug symbols
+00443c70	LerpAngle	universal/com_math.cpp	Mac debug symbols
+00443cd0	AngleSubtract	universal/com_math.cpp	Mac debug symbols
+00443d50	AnglesSubtract	universal/com_math.cpp	Mac debug symbols
+00443d90	AngleNormalize360	universal/com_math.cpp	Mac debug symbols
+00443dc0	AngleNormalize180	universal/com_math.cpp	Mac debug symbols
+00443e10	AngleNormalize360Accurate	universal/com_math.cpp	Mac debug symbols
+00443e80	AngleNormalize180Accurate	universal/com_math.cpp	Mac debug symbols
+00443ef0	AngleDelta	universal/com_math.cpp	Mac debug symbols
+00443f40	RadiusFromBounds	universal/com_math.cpp	Mac debug symbols
+00444030	RadiusFromBounds2D	universal/com_math.cpp	Mac debug symbols
+004440e0	ExtendBounds	universal/com_math.cpp	Mac debug symbols
+00444160	ExpandBoundsToWidth	universal/com_math.cpp	Mac debug symbols
+004442c0	ShrinkBoundsToHeight	universal/com_math.cpp	Mac debug symbols
+00444430	ClearBounds	universal/com_math.cpp	Mac debug symbols
+00444460	ClearBounds2D	universal/com_math.cpp	later Call of Duty
+00444490	AddPointToBounds	universal/com_math.cpp	Mac debug symbols
+00444510	AddPointToBounds2D	universal/com_math.cpp	later Call of Duty
+00444570	PointInBounds	universal/com_math.cpp	later Call of Duty
+004446a0	PointInBounds2D	universal/com_math.cpp	later Call of Duty
+004447b0	BoundsOverlap	universal/com_math.cpp	later Call of Duty
+00444820	BoundsOverlap2D	universal/com_math.cpp	original name unknown
+00444870	BoundsOverlapEpsilon	universal/com_math.cpp	original name unknown
+004448f0	BoundsOverlapEpsilon2D	universal/com_math.cpp	original name unknown
+00444950	ExpandBounds	universal/com_math.cpp	Mac debug symbols
+004449d0	ExpandBounds2D	universal/com_math.cpp	later Call of Duty
+00444a30	GetRotatedBounds	universal/com_math.cpp	Mac debug symbols
+00444af0	ExpandRotatedBounds	universal/com_math.cpp	Mac debug symbols
+00444b30	AxisIdentity	universal/com_math.cpp	original name unknown
+00444b60	AxisCopy	universal/com_math.cpp	Mac debug symbols
+00444ba0	AxisTranspose	universal/com_math.cpp	later Call of Duty
+00444c30	AxisTransformVector	universal/com_math.cpp	Mac debug symbols
+00444c90	AnglesToAxis	universal/com_math.cpp	Mac debug symbols
+00444ce0	YawToAxis	universal/com_math.cpp	Mac debug symbols
+00444d40	AxisToAngles	universal/com_math.cpp	Mac debug symbols
+00444e60	AxisToSignedAngles	universal/com_math.cpp	Mac debug symbols
+00444f80	IntersectPlanes	universal/com_math.cpp	later Call of Duty
+00445100	SnapPointToIntersectingPlanes	universal/com_math.cpp	later Call of Duty
+00445350	SnapPointToPlanes	universal/com_math.cpp	original name unknown
+004458a0	WindingContainsCoplanarPoint	universal/com_math.cpp	Mac debug symbols
+00445980	PlaneFromPoints	universal/com_math.cpp	Quake III Arena
+00445a40	ProjectPointOnPlane	universal/com_math.cpp	Mac debug symbols
+00445b50	SetPlaneSignbits	universal/com_math.cpp	Quake III Arena
+00445ba0	BoxOnPlaneSide	universal/com_math.cpp	Mac debug symbols
+00445e30	IsPosInsideArc	universal/com_math.cpp	Mac debug symbols
+00445fa0	BoxDistSqrdExceeds	universal/com_math.cpp	Mac debug symbols
+004460f0	Q_round	universal/com_math.cpp	original name unknown
+00446120	Vec3ScaleToUnitMax	universal/com_math.cpp	original name unknown
+004461b0	VectorRotate	universal/com_math.cpp	Quake III Arena
+004462b0	VectorRotateAnglesAroundPoint	universal/com_math.cpp	Mac debug symbols
+00446310	SphericalToCartesian	universal/com_math.cpp	original name unknown
+00446380	PitchForYawOnNormal	universal/com_math.cpp	Mac debug symbols
+00446460	Rand_Init	universal/com_math.cpp	Mac debug symbols
+00446470	flrand	universal/com_math.cpp	Mac debug symbols
+004464c0	irand	universal/com_math.cpp	Mac debug symbols
+004464f0	TransformVectorByAnimMat	universal/com_math.cpp	original name unknown
+00446500	ConvertMatToQuat	universal/com_math.cpp	Mac debug symbols
+00446730	SinCosDegrees	universal/com_math.cpp	text in the program
+00446870	SnapFloatBits	universal/com_math.cpp	original name unknown
+004468c0	SnapFloatToGrid	universal/com_math.cpp	original name unknown
+00446a90	LinearTrackAngle	universal/com_math.cpp	Mac debug symbols
+00446b70	DiffTrackAngle	universal/com_math.cpp	Mac debug symbols
+00446c50	RotatePointAroundVector	universal/com_math.cpp	Mac debug symbols
+00446f60	RotateAroundDirection	universal/com_math.cpp	Quake III Arena
+00446ff0	MatrixInverseOrthogonal43	universal/com_math.cpp	Mac debug symbols
+00447040	Z_FreeInternal	universal/com_memory.cpp	Mac debug symbols
+00447050	Z_VirtualFreeInternal	universal/com_memory.cpp	Mac debug symbols
+00447070	Z_VirtualDecommitInternal	universal/com_memory.cpp	Mac debug symbols
+00447090	Z_MallocFailed	universal/com_memory.cpp	later Call of Duty
+00447100	Z_MallocRaw	universal/com_memory.cpp	not recorded
+00447110	Z_TryMallocInternal	universal/com_memory.cpp	Mac debug symbols
+00447140	Z_MallocInternal	universal/com_memory.cpp	Mac debug symbols
+00447180	Z_MallocGarbageInternal	universal/com_memory.cpp	Mac debug symbols
+004471b0	Z_TryVirtualAllocInternal	universal/com_memory.cpp	Mac debug symbols
+004471d0	Z_VirtualAllocInternal	universal/com_memory.cpp	Mac debug symbols
+00447260	Z_VirtualReserveInternal	universal/com_memory.cpp	Mac debug symbols
+00447280	Z_VirtualCommitInternal	universal/com_memory.cpp	Mac debug symbols
+00447310	CopyStringInternal	universal/com_memory.cpp	Mac debug symbols
+00447370	ReplaceStringInternal	universal/com_memory.cpp	Mac debug symbols
+00447400	Hunk_Shutdown	universal/com_memory.cpp	not recorded
+00447520	Hunk_FindDataForFileInternal	universal/com_memory.cpp	later Call of Duty
+00447560	Hunk_FindDataForFile	universal/com_memory.cpp	Mac debug symbols
+00447590	Hunk_DataOnHunk	universal/com_memory.cpp	Mac debug symbols
+00447650	Hunk_SetDataForFile	universal/com_memory.cpp	Mac debug symbols
+004477a0	Hunk_AddData	universal/com_memory.cpp	Mac debug symbols
+00447870	Hunk_OverrideDataForFile	universal/com_memory.cpp	Mac debug symbols
+00447960	Hunk_ClearDataFor	universal/com_memory.cpp	Mac debug symbols
+004479d0	Hunk_ClearData	universal/com_memory.cpp	Mac debug symbols
+00447a70	DB_EnumXAssetsFor	universal/com_memory.cpp	later Call of Duty
+00447ab0	DB_EnumXAssets	universal/com_memory.cpp	Mac debug symbols
+00447b00	Hunk_Clear	universal/com_memory.cpp	Mac debug symbols
+00447b70	Hunk_Used	universal/com_memory.cpp	Mac debug symbols
+00447be0	Hunk_AllocateTempMemoryHighInternal	universal/com_memory.cpp	Mac debug symbols
+00447d40	Hunk_ClearTempMemoryHigh	universal/com_memory.cpp	Mac debug symbols
+00447db0	Hunk_ConvertTempToPermLowInternal	universal/com_memory.cpp	Mac debug symbols
+00447eb0	Hunk_AllocateTempMemoryInternal	universal/com_memory.cpp	Mac debug symbols
+00448010	Hunk_ReallocateTempMemoryInternal	universal/com_memory.cpp	Mac debug symbols
+00448120	Hunk_FreeTempMemory	universal/com_memory.cpp	Mac debug symbols
+00448220	Hunk_ClearTempMemory	universal/com_memory.cpp	Mac debug symbols
+00448280	Hunk_CheckTempMemoryClear	universal/com_memory.cpp	later Call of Duty
+00448360	Hunk_CheckTempMemoryHighClear	universal/com_memory.cpp	later Call of Duty
+00448440	Hunk_HideTempMemory	universal/com_memory.cpp	Mac debug symbols
+004484b0	Hunk_ShowTempMemory	universal/com_memory.cpp	Mac debug symbols
+00448520	Hunk_HideTempMemoryHigh	universal/com_memory.cpp	not recorded
+00448590	Hunk_ShowTempMemoryHigh	universal/com_memory.cpp	not recorded
+00448600	Com_InitHunkMemory	universal/com_memory.cpp	Mac debug symbols
+00448750	Hunk_SetMark	universal/com_memory.cpp	Mac debug symbols
+004487b0	Hunk_ClearToMark	universal/com_memory.cpp	Mac debug symbols
+00448820	Hunk_SetMarkLow	universal/com_memory.cpp	Mac debug symbols
+00448880	Hunk_ClearToMarkLow	universal/com_memory.cpp	Mac debug symbols
+004488f0	Hunk_AllocAlignInternal	universal/com_memory.cpp	Mac debug symbols
+00448af0	Hunk_AllocLowAlignInternal	universal/com_memory.cpp	Mac debug symbols
+00448cf0	Hunk_AllocInternal	universal/com_memory.cpp	Mac debug symbols
+00448d60	Hunk_AllocLowInternal	universal/com_memory.cpp	Mac debug symbols
+00448dd0	Com_StringContains	universal/com_shared.cpp	Quake III Arena
+00448e30	Com_Filter	universal/com_shared.cpp	Mac debug symbols
+00449050	Com_FilterPath	universal/com_shared.cpp	Mac debug symbols
+004490f0	Com_HashKey	universal/com_shared.cpp	Mac debug symbols
+00449140	Com_RealTime	universal/com_shared.cpp	Mac debug symbols
+004491b0	_copyDWord	universal/com_shared.cpp	Quake III Arena
+00449240	Com_Memset	universal/com_shared.cpp	Mac debug symbols
+004492f0	Com_Memcmp	universal/com_shared.cpp	Quake III Arena
+00449390	Com_Prefetch	universal/com_shared.cpp	Quake III Arena
+004493d0	Com_Memcpy	universal/com_shared.cpp	Mac debug symbols
+00449590	Vector2Compare	universal/dvar.cpp	not recorded
+004495c0	Vector4Clear	universal/dvar.cpp	not recorded
+004495e0	VectorCopy4	universal/dvar.cpp	Quake III Arena
+00449610	Vec4Compare	universal/dvar.cpp	later Call of Duty
+00449660	Byte4Compare	universal/dvar.cpp	not recorded
+00449680	Dvar_SetInAutoExec	universal/dvar.cpp	Mac debug symbols
+00449690	Dvar_IsSystemActive	universal/dvar.cpp	Mac debug symbols
+004496a0	generateHashValue	universal/dvar.cpp	Quake III Arena
+004496f0	Dvar_IsValidName	universal/dvar.cpp	Mac debug symbols
+00449740	Dvar_AllocVector	universal/dvar.cpp	text in the program
+00449800	Dvar_AllocVectors	universal/dvar.cpp	text in the program
+00449830	Dvar_FreeVectors	universal/dvar.cpp	not recorded
+00449840	Dvar_AllocNameString	universal/dvar.cpp	text in the program
+00449850	Dvar_FreeNameString	universal/dvar.cpp	later Call of Duty
+00449860	Dvar_CopyString	universal/dvar.cpp	Mac debug symbols
+00449920	Dvar_FreeInternString	universal/dvar.cpp	not recorded
+00449950	Dvar_FreeCurrentString	universal/dvar.cpp	not recorded
+004499a0	Dvar_FreeLatchedString	universal/dvar.cpp	not recorded
+004499f0	Dvar_FreeResetString	universal/dvar.cpp	Mac debug symbols
+00449a40	Dvar_AssignCurrentStringValue	universal/dvar.cpp	later Call of Duty
+00449af0	Dvar_AssignLatchedStringValue	universal/dvar.cpp	later Call of Duty
+00449ba0	Dvar_AssignResetString	universal/dvar.cpp	Mac debug symbols
+00449c80	Dvar_EnumToString	universal/dvar.cpp	Mac debug symbols
+00449e20	Dvar_IndexStringToEnumString	universal/dvar.cpp	Mac debug symbols
+0044a060	Dvar_ValueToString	universal/dvar.cpp	Mac debug symbols
+0044a320	Dvar_StringToBool	universal/dvar.cpp	later Call of Duty
+0044a380	Dvar_StringToInt	universal/dvar.cpp	later Call of Duty
+0044a3e0	Dvar_StringToFloat	universal/dvar.cpp	later Call of Duty
+0044a430	Dvar_StringToVec2	universal/dvar.cpp	text in the program
+0044a4c0	Dvar_StringToVec3	universal/dvar.cpp	text in the program
+0044a550	Dvar_StringToVec4	universal/dvar.cpp	text in the program
+0044a5f0	Dvar_StringToEnum	universal/dvar.cpp	Mac debug symbols
+0044a720	Dvar_StringToColor	universal/dvar.cpp	Mac debug symbols
+0044a8e0	Dvar_StringToValue	universal/dvar.cpp	Mac debug symbols
+0044aa40	Dvar_DisplayableValue	universal/dvar.cpp	Mac debug symbols
+0044aab0	Dvar_DisplayableResetValue	universal/dvar.cpp	Mac debug symbols
+0044ab20	Dvar_DisplayableLatchedValue	universal/dvar.cpp	Mac debug symbols
+0044ab90	Dvar_ClampVectorToDomain	universal/dvar.cpp	text in the program
+0044abd0	Dvar_VectorInDomain	universal/dvar.cpp	later Call of Duty
+0044ac10	Dvar_ClampValueToDomain	universal/dvar.cpp	Mac debug symbols
+0044af90	Dvar_ValueInDomain	universal/dvar.cpp	Mac debug symbols
+0044b1b0	Dvar_VectorDomainToString	universal/dvar.cpp	Mac debug symbols
+0044b250	Dvar_DomainToString_Internal	universal/dvar.cpp	Mac debug symbols
+0044b610	Dvar_DomainToString	universal/dvar.cpp	later Call of Duty
+0044b640	Dvar_DomainToString_GetLines	universal/dvar.cpp	Mac debug symbols
+0044b6b0	Dvar_PrintDomain	universal/dvar.cpp	Mac debug symbols
+0044b700	Dvar_ValuesEqual	universal/dvar.cpp	Mac debug symbols
+0044b8c0	Dvar_SetLatchedValue	universal/dvar.cpp	Mac debug symbols
+0044b960	Dvar_HasLatchedValue	universal/dvar.cpp	Mac debug symbols
+0044b980	Dvar_IsAtDefaultValue	universal/dvar.cpp	Mac debug symbols
+0044b9a0	Dvar_SetVariant	universal/dvar.cpp	Mac debug symbols
+0044bd50	Dvar_FindMalleableVar	universal/dvar.cpp	text in the program
+0044bd90	Dvar_FindVar	universal/dvar.cpp	Mac debug symbols
+0044bde0	Dvar_ClearModified	universal/dvar.cpp	Mac debug symbols
+0044be40	Dvar_SetModified	universal/dvar.cpp	Mac debug symbols
+0044bea0	Dvar_UpdateEnumDomain	universal/dvar.cpp	Mac debug symbols
+0044c090	Dvar_GetBool	universal/dvar.cpp	Mac debug symbols
+0044c130	Dvar_GetInt	universal/dvar.cpp	Mac debug symbols
+0044c1d0	Dvar_GetFloat	universal/dvar.cpp	Mac debug symbols
+0044c270	Dvar_GetVec2	universal/dvar.cpp	text in the program
+0044c310	Dvar_GetVec3	universal/dvar.cpp	text in the program
+0044c3b0	Dvar_GetVec4	universal/dvar.cpp	text in the program
+0044c450	Dvar_GetString	universal/dvar.cpp	Mac debug symbols
+0044c4f0	Dvar_GetVariantString	universal/dvar.cpp	Mac debug symbols
+0044c520	Dvar_GetUnpackedColor	universal/dvar.cpp	Mac debug symbols
+0044c640	Dvar_GetUnpackedColorByName	universal/dvar.cpp	Mac debug symbols
+0044c690	Dvar_Shutdown	universal/dvar.cpp	Mac debug symbols
+0044c7e0	Dvar_PerformUnregistration	universal/dvar.cpp	Mac debug symbols
+0044c8b0	Dvar_ClearFlags	universal/dvar.cpp	text in the program
+0044ca30	Dvar_UnregisterSystem	universal/dvar.cpp	Mac debug symbols
+0044cab0	Dvar_UpdateResetValue	universal/dvar.cpp	Mac debug symbols
+0044cb90	Dvar_ChangeResetValue	universal/dvar.cpp	Mac debug symbols
+0044cc90	Dvar_UpdateValue	universal/dvar.cpp	text in the program
+0044cd80	Dvar_MakeExplicitType	universal/dvar.cpp	Mac debug symbols
+0044cf30	Dvar_GetReinterpretedResetValue	universal/dvar.cpp	text in the program
+0044cf70	Dvar_ReinterpretDvar	universal/dvar.cpp	later Call of Duty
+0044d060	Dvar_UpdateRegistration	universal/dvar.cpp	text in the program
+0044d090	Dvar_MakeLatchedValueCurrent	universal/dvar.cpp	later Call of Duty
+0044d0b0	Dvar_ClearLatchedValue	universal/dvar.cpp	later Call of Duty
+0044d0e0	Dvar_Reregister	universal/dvar.cpp	later Call of Duty
+0044d400	Dvar_RegisterNew	universal/dvar.cpp	later Call of Duty
+0044d5e0	Dvar_RegisterVariant	universal/dvar.cpp	Mac debug symbols
+0044d700	Dvar_RegisterBool	universal/dvar.cpp	Mac debug symbols
+0044d730	Dvar_RegisterInt	universal/dvar.cpp	Mac debug symbols
+0044d760	Dvar_RegisterFloat	universal/dvar.cpp	Mac debug symbols
+0044d7a0	Dvar_RegisterVec2	universal/dvar.cpp	Mac debug symbols
+0044d7e0	Dvar_RegisterVec3	universal/dvar.cpp	Mac debug symbols
+0044d830	Dvar_RegisterVec4	universal/dvar.cpp	Mac debug symbols
+0044d880	Dvar_RegisterString	universal/dvar.cpp	Mac debug symbols
+0044d990	Dvar_RegisterEnum	universal/dvar.cpp	Mac debug symbols
+0044dab0	Dvar_RegisterColor	universal/dvar.cpp	Mac debug symbols
+0044dc40	Dvar_SetBoolFromSource	universal/dvar.cpp	Mac debug symbols
+0044dd70	Dvar_SetIntFromSource	universal/dvar.cpp	Mac debug symbols
+0044deb0	Dvar_SetFloatFromSource	universal/dvar.cpp	Mac debug symbols
+0044dff0	Dvar_SetVec2FromSource	universal/dvar.cpp	text in the program
+0044e140	Dvar_SetVec3FromSource	universal/dvar.cpp	text in the program
+0044e2a0	Dvar_SetVec4FromSource	universal/dvar.cpp	text in the program
+0044e420	Dvar_SetStringFromSource	universal/dvar.cpp	text in the program
+0044e600	Dvar_SetColorFromSource	universal/dvar.cpp	Mac debug symbols
+0044e910	Dvar_SetBool	universal/dvar.cpp	Mac debug symbols
+0044e930	Dvar_SetInt	universal/dvar.cpp	Mac debug symbols
+0044e950	Dvar_SetFloat	universal/dvar.cpp	Mac debug symbols
+0044e970	Dvar_SetVec2	universal/dvar.cpp	Mac debug symbols
+0044e990	Dvar_SetVec3	universal/dvar.cpp	Mac debug symbols
+0044e9b0	Dvar_SetVec4	universal/dvar.cpp	Mac debug symbols
+0044e9e0	Dvar_SetString	universal/dvar.cpp	Mac debug symbols
+0044ea00	Dvar_SetColor	universal/dvar.cpp	Mac debug symbols
+0044ea30	Dvar_SetFromStringFromSource	universal/dvar.cpp	Mac debug symbols
+0044ead0	Dvar_SetFromString	universal/dvar.cpp	Mac debug symbols
+0044eaf0	Dvar_SetBoolByName	universal/dvar.cpp	Mac debug symbols
+0044eb40	Dvar_SetIntByName	universal/dvar.cpp	Mac debug symbols
+0044ebb0	Dvar_SetFloatByName	universal/dvar.cpp	Mac debug symbols
+0044ec00	Dvar_SetVec2ByName	universal/dvar.cpp	Mac debug symbols
+0044ec60	Dvar_SetVec3ByName	universal/dvar.cpp	Mac debug symbols
+0044ecd0	Dvar_SetVec4ByName	universal/dvar.cpp	Mac debug symbols
+0044ed40	Dvar_SetStringByName	universal/dvar.cpp	Mac debug symbols
+0044ed80	Dvar_SetColorByName	universal/dvar.cpp	Mac debug symbols
+0044ee20	Dvar_SetFromStringByNameFromSource	universal/dvar.cpp	Mac debug symbols
+0044ee70	Dvar_SetFromStringByName	universal/dvar.cpp	Mac debug symbols
+0044eeb0	Dvar_AddFlags	universal/dvar.cpp	Mac debug symbols
+0044ef60	Dvar_Reset	universal/dvar.cpp	Mac debug symbols
+0044efc0	Dvar_SetCheatState	universal/dvar.cpp	Mac debug symbols
+0044eff0	Dvar_Init	universal/dvar.cpp	Mac debug symbols
+0044f030	Dvar_AnyLatchedValues	universal/dvar.cpp	Mac debug symbols
+0044f070	Dvar_SerializeDvars	universal/dvar.cpp	Mac debug symbols
+0044f1d0	Dvar_DeserializeDvars	universal/dvar.cpp	Mac debug symbols
+0044f310	Dvar_ResetDvars	universal/dvar.cpp	Mac debug symbols
+0044f350	Com_SaveDvarsToBuffer	universal/dvar.cpp	Mac debug symbols
+0044f480	Com_LoadDvarsFromBuffer	universal/dvar.cpp	Mac debug symbols
+0044f7f0	Dvar_SetCommand	universal/dvar.cpp	Mac debug symbols
+0044f860	Com_GetParseThreadInfo	universal/q_parse.cpp	later Call of Duty
+0044f870	Com_InitParseInfo	universal/q_parse.cpp	later Call of Duty
+0044f8c0	Com_BeginParseSession	universal/q_parse.cpp	Mac debug symbols
+0044f9a0	Com_EndParseSession	universal/q_parse.cpp	Mac debug symbols
+0044f9c0	Com_ResetParseSessions	universal/q_parse.cpp	Mac debug symbols
+0044f9d0	Com_SetSpaceDelimited	universal/q_parse.cpp	Mac debug symbols
+0044f9f0	Com_SetKeepStringQuotes	universal/q_parse.cpp	Mac debug symbols
+0044fa10	Com_SetCSV	universal/q_parse.cpp	Mac debug symbols
+0044fa30	Com_SetParseNegativeNumbers	universal/q_parse.cpp	later Call of Duty
+0044fa50	Com_GetCurrentParseLine	universal/q_parse.cpp	Mac debug symbols
+0044fa70	Com_SetScriptErrorPrefix	universal/q_parse.cpp	later Call of Duty
+0044fb40	Com_SetScriptWarningPrefix	universal/q_parse.cpp	Mac debug symbols
+0044fc10	Com_ScriptError	universal/q_parse.cpp	Mac debug symbols
+0044fcc0	Com_ScriptWarning	universal/q_parse.cpp	Mac debug symbols
+0044fd70	Com_UngetToken	universal/q_parse.cpp	Mac debug symbols
+0044fdd0	Com_ParseSetMark	universal/q_parse.cpp	Mac debug symbols
+0044fea0	Com_ParseReturnToMark	universal/q_parse.cpp	Mac debug symbols
+0044ff70	SkipWhitespace	universal/q_parse.cpp	Quake III Arena
+0044ffc0	Com_Compress	universal/q_parse.cpp	Mac debug symbols
+00450060	Com_GetLastTokenPos	universal/q_parse.cpp	Mac debug symbols
+00450070	Com_ParseCSV	universal/q_parse.cpp	later Call of Duty
+00450140	Com_ParseExt	universal/q_parse.cpp	Mac debug symbols
+00450500	Com_Parse	universal/q_parse.cpp	Mac debug symbols
+00450550	Com_ParseOnLine	universal/q_parse.cpp	Mac debug symbols
+004505b0	Com_MatchToken	universal/q_parse.cpp	Mac debug symbols
+00450670	Com_SkipBracedSection	universal/q_parse.cpp	Quake III Arena
+00450710	Com_SkipRestOfLine	universal/q_parse.cpp	Mac debug symbols
+00450760	Com_GetArgCountOnLine	universal/q_parse.cpp	Mac debug symbols
+004507f0	Com_ParseRestOfLine	universal/q_parse.cpp	Quake III Arena
+004508a0	Com_ParseFloat	universal/q_parse.cpp	Mac debug symbols
+004508f0	Com_ParseFloatOnLine	universal/q_parse.cpp	later Call of Duty
+00450910	Com_ParseInt	universal/q_parse.cpp	Mac debug symbols
+00450960	Com_ParseIntOnLine	universal/q_parse.cpp	original name unknown
+00450980	Com_Parse1DMatrix	universal/q_parse.cpp	Quake III Arena
+00450a70	Com_Parse2DMatrix	universal/q_parse.cpp	Quake III Arena
+00450b20	Com_Parse3DMatrix	universal/q_parse.cpp	Quake III Arena
+00450be0	FloatIdentity	universal/q_shared.cpp	original name unknown
+00450bf0	ColorIndex	universal/q_shared.cpp	Mac debug symbols
+00450c10	Com_SkipPath	universal/q_shared.cpp	Mac debug symbols
+00450c40	Com_AssembleFilepath	universal/q_shared.cpp	later Call of Duty
+00450e50	Com_GetExtensionSubString	universal/q_shared.cpp	Mac debug symbols
+00450ed0	Com_StripExtension	universal/q_shared.cpp	Mac debug symbols
+00450f00	Com_StripFilename	universal/q_shared.cpp	not recorded
+00450f50	BigShort	universal/q_shared.cpp	Quake III Arena
+00450f60	BigLong	universal/q_shared.cpp	Quake III Arena
+00450f70	LittleLong64	universal/q_shared.cpp	Quake III Arena
+00450f90	LittleShort	universal/q_shared.cpp	Mac debug symbols
+00450fa0	LittleLong	universal/q_shared.cpp	Mac debug symbols
+00450fb0	LittleFloatRead	universal/q_shared.cpp	Mac debug symbols
+00450fc0	LittleFloatWrite	universal/q_shared.cpp	Mac debug symbols
+00450fd0	LittleShort_Util	universal/q_shared.cpp	Mac debug symbols
+00450fe0	LittleLong_Util	universal/q_shared.cpp	Mac debug symbols
+00450ff0	LittleFloatRead_Util	universal/q_shared.cpp	Mac debug symbols
+00451000	LittleFloatWrite_Util	universal/q_shared.cpp	Mac debug symbols
+00451010	ShortSwap	universal/q_shared.cpp	Mac debug symbols
+00451030	ShortNoSwap	universal/q_shared.cpp	Mac debug symbols
+00451040	LongSwap	universal/q_shared.cpp	Mac debug symbols
+00451070	LongNoSwap	universal/q_shared.cpp	Mac debug symbols
+00451080	Long64Swap	universal/q_shared.cpp	Mac debug symbols
+00451190	Long64NoSwap	universal/q_shared.cpp	Mac debug symbols
+004511a0	FloatReadSwap	universal/q_shared.cpp	Mac debug symbols
+004511d0	FloatReadNoSwap	universal/q_shared.cpp	Mac debug symbols
+004511e0	FloatWriteSwap	universal/q_shared.cpp	Mac debug symbols
+00451210	FloatWriteNoSwap	universal/q_shared.cpp	Mac debug symbols
+00451220	Swap_InitLittleEndian	universal/q_shared.cpp	later Call of Duty
+00451270	Swap_InitBigEndian	universal/q_shared.cpp	later Call of Duty
+004512c0	Swap_Init	universal/q_shared.cpp	Mac debug symbols
+00451370	I_isprint	universal/q_shared.cpp	not recorded
+00451390	I_islower	universal/q_shared.cpp	Mac debug symbols
+004513b0	I_isupper	universal/q_shared.cpp	Mac debug symbols
+004513d0	I_isalpha	universal/q_shared.cpp	later Call of Duty
+00451400	I_isdigit	universal/q_shared.cpp	Mac debug symbols
+00451420	I_isalnum	universal/q_shared.cpp	later Call of Duty
+00451450	I_isforfilename	universal/q_shared.cpp	Mac debug symbols
+00451490	I_strnicmp	universal/q_shared.cpp	Mac debug symbols
+004514f0	I_strncmp	universal/q_shared.cpp	Mac debug symbols
+00451530	I_stricmp	universal/q_shared.cpp	Mac debug symbols
+004515e0	I_strcmp	universal/q_shared.cpp	Mac debug symbols
+004516b0	I_stricmpwild	universal/q_shared.cpp	later Call of Duty
+004517b0	I_strlwr	universal/q_shared.cpp	Mac debug symbols
+004517e0	I_strupr	universal/q_shared.cpp	Mac debug symbols
+00451810	I_DrawStrlen	universal/q_shared.cpp	Mac debug symbols
+00451850	Com_sprintf	universal/q_shared.cpp	Mac debug symbols
+00451880	CanKeepStringPointer	universal/q_shared.cpp	later Call of Duty
+004518c0	va	universal/q_shared.cpp	Mac debug symbols
+00451950	Com_WideToNarrow	universal/q_shared.cpp	original name unknown
+00451990	Info_ValueForKey	universal/q_shared.cpp	Mac debug symbols
+00451ab0	Info_NextPair	universal/q_shared.cpp	Mac debug symbols
+00451b10	Info_RemoveKey	universal/q_shared.cpp	Mac debug symbols
+00451c40	Info_RemoveKey_Big	universal/q_shared.cpp	Mac debug symbols
+00451d70	Info_Validate	universal/q_shared.cpp	Mac debug symbols
+00451da0	Info_SetValueForKey	universal/q_shared.cpp	Mac debug symbols
+00452070	Info_SetValueForKey_Big	universal/q_shared.cpp	Mac debug symbols
+00452340	OrientationPosToWorldPos	universal/q_shared.cpp	Mac debug symbols
+004523f0	OrientationDirToWorldDir	universal/q_shared.cpp	Mac debug symbols
+00452490	OrientationPlaneToWorldPlane	universal/q_shared.cpp	Mac debug symbols
+00452510	OrientationPosFromWorldPos	universal/q_shared.cpp	Mac debug symbols
+004525c0	OrientationDirFromWorldDir	universal/q_shared.cpp	Mac debug symbols
+00452660	OrientationConcatenate	universal/q_shared.cpp	later Call of Duty
+00452730	OrientationPlaneFromWorldPlane	universal/q_shared.cpp	Mac debug symbols
+004527b0	ScaledOrientationPosToWorldPos	universal/q_shared.cpp	Mac debug symbols
+00452860	ScaledOrientationPlaneToWorldPlane	universal/q_shared.cpp	Mac debug symbols
+004528e0	ScaledOrientationPosFromWorldPos	universal/q_shared.cpp	Mac debug symbols
+004529f0	ScaledOrientationPlaneFromWorldPlane	universal/q_shared.cpp	Mac debug symbols
+00452a70	I_strncpyz	universal/q_shared.cpp	Mac debug symbols
+00452b70	I_strncat	universal/q_shared.cpp	Mac debug symbols
+00452c10	ParseConfigStringToStruct	universal/q_shared.cpp	Mac debug symbols
+00452ef0	Com_DefaultExtension	universal/q_shared.cpp	Mac debug symbols
+00452f70	Sys_InitMainThread	universal/win_threads.cpp	Mac debug symbols
+00452f80	Sys_IsRenderThread	universal/win_threads.cpp	later Call of Duty
+00452f90	Sys_IsMainThread	universal/win_threads.cpp	Mac debug symbols
+00452fa0	Sys_SetValue	universal/win_threads.cpp	Mac debug symbols
+00452fc0	Sys_GetValue	universal/win_threads.cpp	Mac debug symbols
+00452fd0	Sys_ReturnFalse1	universal/win_threads.cpp	original name unknown
+00452fe0	Sys_ReturnFalse2	universal/win_threads.cpp	original name unknown
+00452ff0	Sys_Mkdir	win32/win_common.cpp	Mac debug symbols
+00453000	Sys_RemoveDirTree	win32/win_common.cpp	Mac debug symbols
+00453180	Sys_Cwd	win32/win_common.cpp	Quake III Arena
+004531a0	Sys_DefaultCDPath	win32/win_common.cpp	Mac debug symbols
+004531b0	Sys_DefaultHomePath	win32/win_common.cpp	Mac debug symbols
+004531c0	Sys_DefaultInstallPath	win32/win_common.cpp	Mac debug symbols
+00453220	Sys_ListFilteredFiles	win32/win_common.cpp	Mac debug symbols
+004533e0	HasFileExtension	win32/win_common.cpp	later Call of Duty
+00453430	Sys_ListFiles	win32/win_common.cpp	Mac debug symbols
+00453680	Sys_FreeFileList	win32/win_common.cpp	Mac debug symbols
+004536c0	Sys_DirectoryHasContents	win32/win_common.cpp	Mac debug symbols
+004537b0	Sys_InitStreamThread	win32/win_common.cpp	Mac debug symbols
+004537c0	Sys_ShutdownStreamThread	win32/win_common.cpp	Quake III Arena
+004537d0	Sys_BeginStreamedFile	win32/win_common.cpp	Mac debug symbols
+004537e0	Sys_EndStreamedFile	win32/win_common.cpp	Mac debug symbols
+004537f0	Sys_StreamedRead	win32/win_common.cpp	Mac debug symbols
+00453810	Sys_StreamSeek	win32/win_common.cpp	Mac debug symbols
+004d3558	_ehhandler$?CompareStringWFake@ATL@@YGHKKPBGH0H@Z	EffectsEd/Clipboard.cpp	made by the compiler
+004d3586	_ehhandler$?GetEnvironmentVariableWFake@ATL@@YGKPBGPAGK@Z	EffectsEd/Clipboard.cpp	made by the compiler
+004d359b	_ehhandler$?GetStringTypeExWFake@ATL@@YGHKKPBGHPAG@Z	EffectsEd/Clipboard.cpp	made by the compiler
+004d35fd	_ehhandler$??1CColorBtn@@UAE@XZ	EffectsEd/ColorBtn.cpp	made by the compiler
+004d3620	_ehhandler$?DrawItem@CColorBtn@@UAEXPAUtagDRAWITEMSTRUCT@@@Z	EffectsEd/ColorBtn.cpp	made by the compiler
+004d3648	_ehhandler$?OnDrawItem@CColorBtnDlg@@IAEXHPAUtagDRAWITEMSTRUCT@@@Z	EffectsEd/ColorBtn.cpp	made by the compiler
+004d36bb	_ehhandler$??0CColorBtn@@QAE@XZ	EffectsEd/ColorBtn.cpp	made by the compiler
+004d36db	_ehhandler$?OnOther@CColorBtnDlg@@IAEXXZ	EffectsEd/ColorBtn.cpp	made by the compiler
+004d36f8	_ehhandler$?OnAppAbout@EffectsEdApp@@QAEXXZ	EffectsEd/EffectsEd.cpp	made by the compiler
+004d3722	_ehhandler$?InitInstance@EffectsEdApp@@UAEHXZ	EffectsEd/EffectsEd.cpp	made by the compiler
+004d373a	_ehhandler$?CreateObject@EffectsEdDoc@@SGPAVCObject@@XZ	EffectsEd/EffectsEdDoc.cpp	made by the compiler
+004d3758	_ehhandler$?CheckWritable@EffectsEdDoc@@QAEHPBD@Z	EffectsEd/EffectsEdDoc.cpp	made by the compiler
+004d3778	_ehhandler$?OpenDocumentFile@EffectsEdDoc@@QAEHPBD_N@Z	EffectsEd/EffectsEdDoc.cpp	made by the compiler
+004d37a0	_ehhandler$?Serialize@EffectsEdDoc@@UAEXAAVCArchive@@@Z	EffectsEd/EffectsEdDoc.cpp	made by the compiler
+004d37b8	_ehhandler$?SetModifiedFlag@EffectsEdDoc@@UAEXH@Z	EffectsEd/EffectsEdDoc.cpp	made by the compiler
+004d37d8	_ehhandler$?SetEffectModified@EffectsEdDoc@@QAEXH@Z	EffectsEd/EffectsEdDoc.cpp	made by the compiler
+004d37fa	_ehhandler$?CreateObject@EffectsEdFormView@@SGPAVCObject@@XZ	EffectsEd/EffectsEdFormView.cpp	made by the compiler
+004d3818	_ehhandler$?SegmentTypeDlg_Choose@@YAHXZ	EffectsEd/EffectsEdListView.cpp	made by the compiler
+004d3848	_ehhandler$??1EffectsEdListView@@UAE@XZ	EffectsEd/EffectsEdListView.cpp	made by the compiler
+004d3873	_ehhandler$??0EffectsEdListView@@QAE@XZ	EffectsEd/EffectsEdListView.cpp	made by the compiler
+004d38aa	_ehhandler$?CreateObject@EffectsEdListView@@SGPAVCObject@@XZ	EffectsEd/EffectsEdListView.cpp	made by the compiler
+004d3908	_ehhandler$?Registry_GetString@@YAXPBDPAV?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@@Z	EffectsEd/EffectsEdRegistry.cpp	made by the compiler
+004d3928	_ehhandler$?OnEraseBkgnd@EffectsEdView@@IAEHPAVCDC@@@Z	EffectsEd/EffectsEdView.cpp	made by the compiler
+004d394a	_ehhandler$?CreateObject@EffectsEdView@@SGPAVCObject@@XZ	EffectsEd/EffectsEdView.cpp	made by the compiler
+004d3968	_ehhandler$??1GamePathDlg@@UAE@XZ	EffectsEd/GamePathDlg.cpp	made by the compiler
+004d39a1	_ehhandler$?OnBrowse@GamePathDlg@@IAEXXZ	EffectsEd/GamePathDlg.cpp	made by the compiler
+004d39df	_ehhandler$??0GamePathDlg@@QAE@PAVCWnd@@@Z	EffectsEd/GamePathDlg.cpp	made by the compiler
+004d39fb	_ehhandler$?GamePath_Prompt@@YAXXZ	EffectsEd/GamePathDlg.cpp	made by the compiler
+004d3a90	_ehhandler$??0GraphEditButton@@QAE@XZ	EffectsEd/GraphEditButton.cpp	made by the compiler
+004d3b54	_ehhandler$??1GraphEditButton@@UAE@XZ	EffectsEd/GraphEditButton.cpp	made by the compiler
+004d3b6a	_ehhandler$?CreateObject@GraphEditButton@@SGPAVCObject@@XZ	EffectsEd/GraphEditButton.cpp	made by the compiler
+004d3b88	_ehhandler$?OnRButtonDown@GraphEditButton@@IAEXIVCPoint@@@Z	EffectsEd/GraphEditButton.cpp	made by the compiler
+004d3ba8	_ehhandler$?LoadCustomColors@GraphEditButton@@QAEXPAK@Z	EffectsEd/GraphEditButton.cpp	made by the compiler
+004d3bc8	_ehhandler$?SaveCustomColors@GraphEditButton@@QAEXPAK@Z	EffectsEd/GraphEditButton.cpp	made by the compiler
+004d3beb	_ehhandler$?PickKnotColor@GraphEditButton@@QAEXH@Z	EffectsEd/GraphEditButton.cpp	made by the compiler
+004d3c5c	_ehhandler$??0MainFrame@@QAE@XZ	EffectsEd/MainFrm.cpp	made by the compiler
+004d3ccc	_ehhandler$??1MainFrame@@UAE@XZ	EffectsEd/MainFrm.cpp	made by the compiler
+004d3ceb	_ehhandler$?OnScreenshot@MainFrame@@IAEXXZ	EffectsEd/MainFrm.cpp	made by the compiler
+004d3d08	_ehhandler$?OnScreenshotClipboard@MainFrame@@IAEXXZ	EffectsEd/MainFrm.cpp	made by the compiler
+004d3d2a	_ehhandler$?CreateObject@MainFrame@@SGPAVCObject@@XZ	EffectsEd/MainFrm.cpp	made by the compiler
+004d3d4b	_ehhandler$?OnBackgroundColor@MainFrame@@IAEXXZ	EffectsEd/MainFrm.cpp	made by the compiler
+004d3d6b	_ehhandler$?OnSpawnOrigin@MainFrame@@IAEXXZ	EffectsEd/MainFrm.cpp	made by the compiler
+004d3e3e	_ehhandler$??1PlaybackDlg@@UAE@XZ	EffectsEd/MainFrm.cpp	made by the compiler
+004d3e5b	_ehhandler$?OnPlaybackSettings@MainFrame@@IAEXXZ	EffectsEd/MainFrm.cpp	made by the compiler
+004d3e78	_ehhandler$??1CMediaBrowserDlg@@UAE@XZ	EffectsEd/MediaBrowser.cpp	made by the compiler
+004d3e98	_ehhandler$??0CMediaBrowserDlg@@QAE@PAVCWnd@@@Z	EffectsEd/MediaBrowser.cpp	made by the compiler
+004d3eb8	_ehhandler$?OnPreview@CMediaBrowserDlg@@IAEXXZ	EffectsEd/MediaBrowser.cpp	made by the compiler
+004d3fc8	_ehhandler$?OnOK@CMediaBrowserDlg@@UAEXXZ	EffectsEd/MediaBrowser.cpp	made by the compiler
+004d4068	_ehhandler$?Media_SetName@@YAXIPBD@Z	EffectsEd/MediaStore.cpp	made by the compiler
+004d4080	_ehhandler$?Scene_Frame@@YAXXZ	EffectsEd/MiscScene.cpp	made by the compiler
+004d4098	_ehhandler$?GetNumber@NumEdit@@UAEMXZ	EffectsEd/NumEdit.cpp	made by the compiler
+004d40b8	_ehhandler$?CanInsertChar@NumEdit@@UAE_NI@Z	EffectsEd/NumEdit.cpp	made by the compiler
+004d40e0	_ehhandler$?SetNumber@NumEdit@@UAEXM@Z	EffectsEd/NumEdit.cpp	made by the compiler
+004d40f8	_ehhandler$??0?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@DH@Z	EffectsEd/NumRangeEdit.cpp	made by the compiler
+004d4120	_ehhandler$?CanInsertChar@NumRangeEdit@@UAE_NI@Z	EffectsEd/NumRangeEdit.cpp	made by the compiler
+004d414c	_ehhandler$??0NumSpinEdit@@QAE@XZ	EffectsEd/NumSpinEdit.cpp	made by the compiler
+004d4168	_ehhandler$??1NumSpinEdit@@UAE@XZ	EffectsEd/NumSpinEdit.cpp	made by the compiler
+004d418e	_ehhandler$??0CPathDialog@@QAE@PBD00PAVCWnd@@@Z	EffectsEd/PathDialog.cpp	made by the compiler
+004d41a8	_ehhandler$?MakeSurePathExists@CPathDialog@@SAHPBD@Z	EffectsEd/PathDialog.cpp	made by the compiler
+004d41c8	_ehhandler$??0?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@QAE@PBD@Z	EffectsEd/PathDialog.cpp	made by the compiler
+004d429e	_ehhandler$??0PlaybackDlg@@QAE@PAVCWnd@@@Z	EffectsEd/PlaybackDlg.cpp	made by the compiler
+004d42b8	_ehhandler$?EnableControls@PlaybackDlg@@QAEXH_N0MM@Z	EffectsEd/PlaybackDlg.cpp	made by the compiler
+004d42d8	_ehhandler$?UpdateTotalRepetitions@PlaybackDlg@@QAEXM@Z	EffectsEd/PlaybackDlg.cpp	made by the compiler
+004d4306	_ehhandler$??0PlaybackToolBar@@QAE@XZ	EffectsEd/PlaybackToolBar.cpp	made by the compiler
+004d4326	_ehhandler$??1PlaybackToolBar@@UAE@XZ	EffectsEd/PlaybackToolBar.cpp	made by the compiler
+004d4338	_ehhandler$?GetValue@PositiveNumEdit@@QAEMXZ	EffectsEd/PositiveNumEdit.cpp	made by the compiler
+004d4360	_ehhandler$?SetValue@PositiveNumEdit@@QAEMN@Z	EffectsEd/PositiveNumEdit.cpp	made by the compiler
+004d4380	_ehhandler$?ValidateText@PositiveNumEdit@@QAEXXZ	EffectsEd/PositiveNumEdit.cpp	made by the compiler
+004d43b0	_ehhandler$?IsValidChar@PositiveNumEdit@@QAE_NI@Z	EffectsEd/PositiveNumEdit.cpp	made by the compiler
+004d43c8	_ehhandler$??0PropPageCameraShake@@QAE@XZ	EffectsEd/PropPageCameraShake.cpp	made by the compiler
+004d43ea	_ehhandler$?CreateObject@PropPageCameraShake@@SGPAVCObject@@XZ	EffectsEd/PropPageCameraShake.cpp	made by the compiler
+004d4424	_ehhandler$??0PropPageColor@@QAE@XZ	EffectsEd/PropPageColor.cpp	made by the compiler
+004d4446	_ehhandler$??1PropPageColor@@UAE@XZ	EffectsEd/PropPageColor.cpp	made by the compiler
+004d445a	_ehhandler$?CreateObject@PropPageColor@@SGPAVCObject@@XZ	EffectsEd/PropPageColor.cpp	made by the compiler
+004d4478	_ehhandler$??0PropPageEmitter@@QAE@XZ	EffectsEd/PropPageEmitter.cpp	made by the compiler
+004d449a	_ehhandler$?CreateObject@PropPageEmitter@@SGPAVCObject@@XZ	EffectsEd/PropPageEmitter.cpp	made by the compiler
+004d44b8	_ehhandler$??0PropPageFxRunner@@QAE@XZ	EffectsEd/PropPageFxRunner.cpp	made by the compiler
+004d44da	_ehhandler$?CreateObject@PropPageFxRunner@@SGPAVCObject@@XZ	EffectsEd/PropPageFxRunner.cpp	made by the compiler
+004d44f8	_ehhandler$??0PropPageGeneration@@QAE@XZ	EffectsEd/PropPageGeneration.cpp	made by the compiler
+004d451a	_ehhandler$?CreateObject@PropPageGeneration@@SGPAVCObject@@XZ	EffectsEd/PropPageGeneration.cpp	made by the compiler
+004d4538	_ehhandler$??0PropPageLine@@QAE@XZ	EffectsEd/PropPageLine.cpp	made by the compiler
+004d455a	_ehhandler$?CreateObject@PropPageLine@@SGPAVCObject@@XZ	EffectsEd/PropPageLine.cpp	made by the compiler
+004d4578	_ehhandler$??0PropPageModel@@QAE@XZ	EffectsEd/PropPageModel.cpp	made by the compiler
+004d459a	_ehhandler$?CreateObject@PropPageModel@@SGPAVCObject@@XZ	EffectsEd/PropPageModel.cpp	made by the compiler
+004d45d4	_ehhandler$??0PropPageMotion@@QAE@XZ	EffectsEd/PropPageMotion.cpp	made by the compiler
+004d45f6	_ehhandler$??1PropPageMotion@@UAE@XZ	EffectsEd/PropPageMotion.cpp	made by the compiler
+004d460a	_ehhandler$?CreateObject@PropPageMotion@@SGPAVCObject@@XZ	EffectsEd/PropPageMotion.cpp	made by the compiler
+004d4636	_ehhandler$??0PropPageMotion2@@QAE@XZ	EffectsEd/PropPageMotion2.cpp	made by the compiler
+004d4648	_ehhandler$??1PropPageMotion2@@UAE@XZ	EffectsEd/PropPageMotion2.cpp	made by the compiler
+004d466a	_ehhandler$?CreateObject@PropPageMotion2@@SGPAVCObject@@XZ	EffectsEd/PropPageMotion2.cpp	made by the compiler
+004d4688	_ehhandler$??0PropPagePhysics@@QAE@XZ	EffectsEd/PropPagePhysics.cpp	made by the compiler
+004d46aa	_ehhandler$?CreateObject@PropPagePhysics@@SGPAVCObject@@XZ	EffectsEd/PropPagePhysics.cpp	made by the compiler
+004d46c8	_ehhandler$??0PropPageShader@@QAE@XZ	EffectsEd/PropPageShader.cpp	made by the compiler
+004d46ea	_ehhandler$?CreateObject@PropPageShader@@SGPAVCObject@@XZ	EffectsEd/PropPageShader.cpp	made by the compiler
+004d4732	_ehhandler$??0PropPageTail@@QAE@XZ	EffectsEd/PropPageTail.cpp	made by the compiler
+004d4764	_ehhandler$??1PropPageTail@@UAE@XZ	EffectsEd/PropPageTail.cpp	made by the compiler
+004d477a	_ehhandler$?CreateObject@PropPageTail@@SGPAVCObject@@XZ	EffectsEd/PropPageTail.cpp	made by the compiler
+004d47e4	_ehhandler$?AddSpinEdit@SegmentPropertyPage@@QAEXHHMHHHH@Z	EffectsEd/SegmentPropertyPage.cpp	made by the compiler
+004d4830	_ehhandler$??0SegmentPropertyPage@@QAE@I@Z	EffectsEd/SegmentPropertyPage.cpp	made by the compiler
+004d488e	_ehhandler$??0SegmentPropertyPage@@QAE@XZ	EffectsEd/SegmentPropertyPage.cpp	made by the compiler
+004d48ee	_ehhandler$??1SegmentPropertyPage@@UAE@XZ	EffectsEd/SegmentPropertyPage.cpp	made by the compiler
+004d4908	_ehhandler$?OnAddMedia@SegmentPropertyPage@@IAEXXZ	EffectsEd/SegmentPropertyPage.cpp	made by the compiler
+004d492a	_ehhandler$?CreateObject@SegmentPropertyPage@@SGPAVCObject@@XZ	EffectsEd/SegmentPropertyPage.cpp	made by the compiler
+004d4950	_ehhandler$?ExchangeMediaList@SegmentPropertyPage@@QAEXPAVCDataExchange@@@Z	EffectsEd/SegmentPropertyPage.cpp	made by the compiler
+004d4973	_ehhandler$?LoadMediaHandles@SegmentPropertyPage@@QAEXPAUMediaHandles@@@Z	EffectsEd/SegmentPropertyPage.cpp	made by the compiler
+004d4996	_ehhandler$??1SegmentPropertySheet@@UAE@XZ	EffectsEd/SegmentPropertySheet.cpp	made by the compiler
+004d49d6	_ehhandler$??0SegmentPropertySheet@@QAE@IPAVCWnd@@I@Z	EffectsEd/SegmentPropertySheet.cpp	made by the compiler
+004d49f6	_ehhandler$??0SegmentPropertySheet@@QAE@PBDPAVCWnd@@I@Z	EffectsEd/SegmentPropertySheet.cpp	made by the compiler
+004d4a78	_ehhandler$?AddSegmentPages@SegmentPropertySheet@@QAEXPAVCEffectSegment@@@Z	EffectsEd/SegmentPropertySheet.cpp	made by the compiler
+004d4a9a	_ehhandler$?CreateSegmentPropertySheet@@YAPAVSegmentPropertySheet@@PAVCEffectSegment@@PAVCWnd@@@Z	EffectsEd/SegmentPropertySheet.cpp	made by the compiler
+004d4ab8	_ehhandler$?SS_StripFilename@@YAXAAV?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+004d4ad8	_ehhandler$?FilenameToProjectName@@YAPBDPBD_N@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+004d4af8	_ehhandler$?SS_Status@@YAXPBD@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+004d4b48	_ehhandler$?_Add@@YA_NPAUIVSSDatabase@@PBD1@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+004d4b68	_ehhandler$?SS_TestConnection@@YA_NXZ	EffectsEd/sourcesafe.cpp	made by the compiler
+004d4b88	_ehhandler$?SS_IsUnderControl@@YA_NPBD@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+004d4ba8	_ehhandler$?SS_Add@@YA_NPBD@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+004d4bc8	_ehhandler$?SS_CheckIn@@YA_NPBD@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+004d4be8	_ehhandler$?SS_CheckOut@@YA_NPBD@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+004d4c08	_ehhandler$?SS_UndoCheckOut@@YA_NPBD@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+004d4c28	_ehhandler$?SS_IsCheckedOut@@YA_NPBD@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+004d4c50	_ehhandler$?SS_IsCheckedOutByMe@@YA_NPBD@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+004d4c68	_ehhandler$?SS_ListVersions@@YA_NPBDPAV?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+004d4c88	_ehhandler$?SS_ListCheckOuts@@YA_NPBDPAV?$CStringT@DV?$StrTraitMFC@DV?$ChTraitsCRT@D@ATL@@@@@ATL@@PAH@Z	EffectsEd/sourcesafe.cpp	made by the compiler
+004d4cb0	_ehhandler$?DrawItem@CSXButton@@UAEXPAUtagDRAWITEMSTRUCT@@@Z	EffectsEd/SXButton.cpp	made by the compiler
+004d4cd6	_ehhandler$??0WorldToolBar@@QAE@XZ	EffectsEd/WorldToolBar.cpp	made by the compiler
+004d4cf6	_ehhandler$??1WorldToolBar@@UAE@XZ	EffectsEd/WorldToolBar.cpp	made by the compiler
+004d4d0b	_ehhandler$?InternString@@YAPADPAUStrTable@@PBD@Z	universal/assertive.cpp	made by the compiler
+004d7710	$E1	EffectsEd/EffectsEd.cpp	made by the compiler
+004d7730	$E1	EffectsEd/GamePathDlg.cpp	made by the compiler
+004d7750	$E1	EffectsEd/generic_stuff.cpp	made by the compiler
+004d7760	$E1	EffectsEd/MediaStore.cpp	made by the compiler
+004d7780	$E1	EffectsEd/sourcesafe.cpp	made by the compiler
+004d77a0	$E4	EffectsEd/sourcesafe.cpp	made by the compiler
+004d7830	$E2	EffectsEd/EffectsEd.cpp	made by the compiler
+004d7840	$E2	EffectsEd/GamePathDlg.cpp	made by the compiler
+004d7850	$E2	EffectsEd/generic_stuff.cpp	made by the compiler
+004d7880	$E2	EffectsEd/MediaStore.cpp	made by the compiler
+004d7890	$E2	EffectsEd/sourcesafe.cpp	made by the compiler
+004d78a0	$E5	EffectsEd/sourcesafe.cpp	made by the compiler
+004d78b0	$E8	EffectsEd/sourcesafe.cpp	made by the compiler
+004d78c0	$E10	EffectsEd/sourcesafe.cpp	made by the compiler

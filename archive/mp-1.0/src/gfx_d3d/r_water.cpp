@@ -1,9 +1,8 @@
-// PC 1.0 water simulation; helper names are descriptive, not debug provenance.
 #include "gfx.h"
 #include <stddef.h>
 
 static __declspec(align(128)) WaterGlob waterGlob;
-// Unreferenced 20 bytes after waterGlob in retail; name unknown.
+// original name unknown
 int r_waterUnknown0[5];
 extern __declspec(align(128)) r_backEndGlobals_t backEnd;
 extern GfxBackEndData *backEndData;
@@ -23,15 +22,12 @@ typedef char waterBitsCheck[(offsetof(r_globals_t, fftBitswap) == 0x2d10) ? 1 : 
 typedef char waterTimeCheck[(offsetof(r_backEndGlobals_t, sceneDef)
     + offsetof(GfxSceneDef, floatTime) == 0x3bc) ? 1 : -1];
 
-// Retail 1002c470: the cosine lookup is phase +255, not +256.
 __declspec(noinline) void WaterFrequenciesAtTime(water_t *water, complex_t *H, float time)
 {
     int n, m, index = 0;
     int phase;
-    // stand-in: the volatile read keeps N in memory as retail 1.0 does (1.3 has a frame pointer)
     for (n = -((volatile water_t *)water)->N / 2; n < water->N / 2; ++n)
     {
-        // both axes are centred (Retail 1.3 1002c8d0, 1.0 1002c470)
         for (m = -water->M / 2; m < water->M / 2; ++m)
         {
             if (water->wTerm[index] == 0.0f)
@@ -50,7 +46,6 @@ __declspec(noinline) void WaterFrequenciesAtTime(water_t *water, complex_t *H, f
     }
 }
 
-// Retail 1002c570: rows first, then strided columns.
 __declspec(noinline) void WaterAmplitudesFromFrequencies(water_t *water, complex_t *H)
 {
     int log2N = 0;
@@ -66,11 +61,10 @@ __declspec(noinline) void WaterAmplitudesFromFrequencies(water_t *water, complex
         FFT(H + column, log2N, water->M, rg.fftBitswap, rg.fftTrigTable);
 }
 
-// Retail 1002c620: overwrite real components with heights before differencing.
 __declspec(noinline) void R_WaterNormalMap(complex_t *H, byte *pixels, water_t *water)
 {
     int count = water->M * water->N;
-    float dx = 0.0f, dy = 0.0f, scale = 0.0f; // stand-in: dead inits give these ids below dz
+    float dx = 0.0f, dy = 0.0f, scale = 0.0f;
     float dz = (float)count;
     float dzSq = (float)count * (float)count;
     int i, x, y;
@@ -90,7 +84,6 @@ __declspec(noinline) void R_WaterNormalMap(complex_t *H, byte *pixels, water_t *
             dy = height - H[previousRow].real;
             scale = 127.5f / (float)sqrt(dx * dx + dy * dy + dzSq);
 #if GFX_VERSION >= 13
-            // 1.3 rounds in place, no I_fround call edge (Retail 1002cb43)
             {
                 const double bias0 = 1.0 / (1 << 30);
                 int rounded0;
@@ -132,7 +125,6 @@ __declspec(noinline) void R_WaterNormalMap(complex_t *H, byte *pixels, water_t *
     }
 }
 
-// Retail 1002c7b0: clamp by value -1, preserving unordered comparison behavior.
 __declspec(noinline) void R_WaterHeightMap(complex_t *H, byte *pixels, water_t *water)
 {
     int count = water->M * water->N;
@@ -148,7 +140,6 @@ __declspec(noinline) void R_WaterHeightMap(complex_t *H, byte *pixels, water_t *
     }
 }
 
-// Retail 1002c850: in-place luminance mips, including rectangular tails.
 __declspec(noinline) void GenerateMipMaps(water_t *water, GfxImage *image,
     D3DFORMAT format, byte *pixels)
 {
@@ -165,7 +156,6 @@ __declspec(noinline) void GenerateMipMaps(water_t *water, GfxImage *image,
     }
 }
 
-// Retail 1002c910: stamp even disabled water; only the DX9 path builds mips.
 void RB_UploadWaterTexture(GfxImage *image, water_t *water)
 {
     int frame = backEndData->frameCount;

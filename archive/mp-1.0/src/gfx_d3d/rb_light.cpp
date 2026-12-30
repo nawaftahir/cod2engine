@@ -1,4 +1,3 @@
-// Light grid lookup, packed colors and light visibility history.
 #include "gfx.h"
 #include <stddef.h>
 #include <universal/com_math.h>
@@ -43,9 +42,6 @@ typedef char entityLightingLayoutCheck[(offsetof(GfxEntity, renderFxFlags) == 4
     && offsetof(r_backEndGlobals_t, viewCount) == 0x3b4) ? 1 : -1];
 extern __declspec(align(128)) r_backEndGlobals_t backEnd;
 
-// Retail Win 1.0 light fitting helpers 10036720--1003766b.
-// Names are descriptive; the Mac decompile is not a PC function boundary.
-
 static const vec3_t lightBasis[8] = {
     {0.0f, 0.0f, -1.0f},
     {0.942809045f, 0.0f, 0.333333343f},
@@ -60,13 +56,11 @@ static const vec3_t lightBasis[8] = {
 extern const dvar_t *r_vc_makelog;
 void Com_StripExtension(const char *in, char *out);
 
-// PINNED10764578/7c: six-byte grid-coordinate entries and entry count.
-// Unreferenced data around s_vc in retail (24 bytes before, 4 after); names unknown.
+// original names unknown
 int rb_lightUnknownA[6] = { 0 };
 VcLog s_vc = { 0, 0 };
 int rb_lightUnknownB = 0;
 
-// Retail 10035cd0/670: display unlogged grid points in the backend debug frame.
 extern const dvar_t *r_vc_showlog;
 int R_CullPointAndRadius(const vec_t *origin, float radius,
     const DpvsPlane *planes, int planeCount);
@@ -104,7 +98,6 @@ void RB_SaveLightVisHistory();
 void RB_ShowLightVisCachePoints(const GfxViewParms *viewParms,
     const DpvsPlane *planes, int planeCount);
 
-// Retail 10035940.
 void RB_DrawGridSampleBox(const float *origin)
 {
     vec3_t mins, maxs;
@@ -115,7 +108,6 @@ void RB_DrawGridSampleBox(const float *origin)
     R_AddDebugBox(&backEndData->debugGlobals, mins, maxs, colorBlue);
 }
 
-// Retail 100359c0: integer wrapping precedes signed conversion to float.
 void RB_DrawGridCellBox(int x, int y, int z)
 {
     vec3_t origin, mins, maxs;
@@ -129,7 +121,6 @@ void RB_DrawGridCellBox(int x, int y, int z)
     R_AddDebugBox(&backEndData->debugGlobals, mins, maxs, colorWhite);
 }
 
-// Retail 10035a50.
 void RB_DrawGridPointBox(const float *origin, float radius, const float *color)
 {
     vec3_t mins, maxs;
@@ -140,7 +131,6 @@ void RB_DrawGridPointBox(const float *origin, float radius, const float *color)
     R_AddDebugBox(&backEndData->debugGlobals, mins, maxs, color);
 }
 
-// Retail 10035ac0: an unset corner bit avoids the collision query entirely.
 bool RB_IsGridPointVisible(const GfxLightGridPoint *point, unsigned int corner,
     const float *pointOrigin, const float *sampleOrigin)
 {
@@ -166,7 +156,6 @@ bool RB_IsGridPointVisible(const GfxLightGridPoint *point, unsigned int corner,
     return false;
 }
 
-// Retail 10035bd0: six-byte records in the existing history allocation.
 bool RB_InsertGridVisLog(int index, unsigned short x, unsigned short y, unsigned short z)
 {
     if (s_vc_logCount >= 0x400000)
@@ -182,7 +171,6 @@ bool RB_InsertGridVisLog(int index, unsigned short x, unsigned short y, unsigned
     return true;
 }
 
-// Retail 10035c40: existing keys do not consume capacity.
 int RB_SortedHistoryEntry(int x, int y, int z, int insert)
 {
     int top = s_vc_logCount - 1;
@@ -212,7 +200,6 @@ int RB_SortedHistoryEntry(int x, int y, int z, int insert)
     return -1;
 }
 
-// Retail 10035cd0 (name from Mac debug info).
 void RB_ShowLightVisCachePoints(const GfxViewParms *viewParms,
     const DpvsPlane *planes, int planeCount)
 {
@@ -256,8 +243,6 @@ void RB_ShowLightVisCachePoints(const GfxViewParms *viewParms,
     }
 }
 
-// Name unconfirmed; Retail 10035f70/58 B: packs a grid cell into the point sort key.
-// Uncalled retail copy: RB_FindGridPoint carries its own inlined twin.
 void RB_PackGridKey(int x, int y, int z, unsigned int *high, byte *low)
 {
     *high = (((((unsigned int)x & ~3U) << 11) | (unsigned int)y) & ~3U) << 8
@@ -265,7 +250,6 @@ void RB_PackGridKey(int x, int y, int z, unsigned int *high, byte *low)
     *low = (byte)(4 * (4 * (4 * x | y & 3) | z & 3));
 }
 
-// Retail 10035fb0: a miss returns the predecessor, including -1.
 bool RB_FindGridPoint(const GfxLightGrid *grid, int x, int y, int z, int *index)
 {
     unsigned int high = ((((unsigned int)x & ~3U) << 11) | ((unsigned int)y & ~3U)) << 8;
@@ -296,7 +280,6 @@ bool RB_FindGridPoint(const GfxLightGrid *grid, int x, int y, int z, int *index)
     return false;
 }
 
-// Retail 10036040: logging precedes lookup; callers still see trace rejection.
 const GfxLightGridPoint *RB_GetValidGridPoint(const GfxLightGrid *grid,
     int x, int y, int z, unsigned int corner, const float *sampleOrigin)
 {
@@ -314,7 +297,6 @@ const GfxLightGridPoint *RB_GetValidGridPoint(const GfxLightGrid *grid,
     return &grid->points[index];
 }
 
-// Retail 10036100: three groups of eight coefficients, not RGB per direction.
 void RB_AccumulateGridColors(vec4_t *out, const GfxLightGridColors *colors, float weight)
 {
     const unsigned char *src = &colors->rgb[0][0] + 2;
@@ -335,7 +317,6 @@ void RB_AccumulateGridColors(vec4_t *out, const GfxLightGridColors *colors, floa
     }
 }
 
-// Retail 100361e0.
 void RB_ScaleGridColors(vec4_t *out, float scale)
 {
     out[0][0] *= scale; out[0][1] *= scale; out[0][2] *= scale; out[0][3] *= scale;
@@ -346,7 +327,6 @@ void RB_ScaleGridColors(vec4_t *out, float scale)
     out[5][0] *= scale; out[5][1] *= scale; out[5][2] *= scale; out[5][3] *= scale;
 }
 
-// Retail 100362d0.
 void RB_DefaultGridColors(vec4_t *out)
 {
     Vector4Set(out[0], 0.0f, 1.0f, 0.0f, 1.0f);
@@ -357,7 +337,6 @@ void RB_DefaultGridColors(vec4_t *out)
     Vector4Set(out[5], 1.0f, 1.0f, 1.0f, 1.0f);
 }
 
-// Retail 10036320: retail deliberately consumes the predecessor on a miss.
 bool RB_GetNearestGridColors(const GfxLightGrid *grid, int x, int y, int z,
     vec4_t *out, float *sunVisibility)
 {
@@ -378,7 +357,6 @@ float RB_GetLightingAtPoint(const GfxLightGrid *grid, const float *sampleOrigin,
     int cellX, cellY, cellZ;
     float weights[3][2];
 #if GFX_VERSION >= 13
-    // 1.3 truncates with a plain cast (_ftol2 at 10036850); the offset keeps it non-negative
 #define RB_GRID_FLOOR(x) ((int)(x))
 #else
 #define RB_GRID_FLOOR(x) I_ffloor(x)
@@ -435,7 +413,6 @@ float RB_GetLightingAtPoint(const GfxLightGrid *grid, const float *sampleOrigin,
     return sunWeight;
 }
 
-// Retail 100366b0: publish viewCount before sampling, with no missing-world guard.
 void RB_SetupEntityLighting(const GfxEntity *entity, GfxEntityLighting *lighting)
 {
     lighting->viewCount = backEnd.viewCount;
@@ -463,7 +440,6 @@ static void RB_InterleaveLightColors(const float *colors, vec3_t *error)
 int XSurfaceGetBoneOffset(const XSurface *surf);
 static void RB_AverageLightColors(const float *colors, float *average)
 {
-    // stand-in: dead call to a small r_xsurface function moves this one later in the compile order (0.125f at 0x1019be34).
     if (0) XSurfaceGetBoneOffset(0);
     average[0] = 0.0f;
     average[1] = 0.0f;
@@ -509,7 +485,6 @@ static bool RB_FitDirectionalLight(int lightIndex, vec3_t *error, D3DLIGHT9 *lig
     {
         float dot = lightBasis[i][0] * direction[0]
             + lightBasis[i][2] * direction[2] + lightBasis[i][1] * direction[1];
-        // The target's unordered comparison falls through into accumulation.
         if (dot <= 0.01f)
             continue;
         VectorMA(diffuse, dot, error[i], diffuse);
@@ -548,7 +523,6 @@ static bool RB_FitDirectionalLight(int lightIndex, vec3_t *error, D3DLIGHT9 *lig
         float intensity = color[2] * 0.114f + color[0] * 0.299f + color[1] * 0.587f;
         remainingError += intensity * intensity;
     }
-    // Retail float bits3ca3d70b, one ULP above the usual0.02f.
     if (errorTotal - remainingError < 0.020000001f)
         return false;
     lights[lightIndex].Ambient.r = ambient[0] * 0.5f;
@@ -559,7 +533,6 @@ static bool RB_FitDirectionalLight(int lightIndex, vec3_t *error, D3DLIGHT9 *lig
     light->Diffuse.r = diffuse[0] * 0.5f;
     light->Diffuse.g = diffuse[1] * 0.5f;
     light->Diffuse.b = diffuse[2] * 0.5f;
-    // Retail float bits358637be, one ULP above the usual1e-6f.
     if (DotProduct(direction, direction) < 0.0000010000001f)
     {
         light->Direction.x = 0.0f;
@@ -575,7 +548,6 @@ static bool RB_FitDirectionalLight(int lightIndex, vec3_t *error, D3DLIGHT9 *lig
     return true;
 }
 
-// Name unconfirmed. Retail 100373c0/17.
 Bool RB_MaterialUsesAmbientLighting(const Material *material)
 {
     const MaterialTechnique *technique = material->techniqueSet->techniques[15];
@@ -584,7 +556,6 @@ Bool RB_MaterialUsesAmbientLighting(const Material *material)
     return technique->passArray.dx7[0].ambientLighting;
 }
 
-// Name unconfirmed. Retail 100373e0/49.
 void RB_SetAmbientLight(D3DLIGHT9 *light, const float *color)
 {
     light->Type = D3DLIGHT_DIRECTIONAL;

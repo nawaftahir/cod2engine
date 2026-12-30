@@ -1,4 +1,3 @@
-// Renderer-side copies of the engine print and error entry points.
 #include "r_local.h"
 #include <stdio.h>
 #include <stdarg.h>
@@ -29,8 +28,6 @@ void Com_Error(errorParm_t code, const char *fmt, ...)
     R_Error(code, "%s", msg);
 }
 
-/* Uncalled renderer-side forwards to the engine import table, in retail order
-   (Retail 10061d20..1006221a). Names follow the refimport_t slot they forward to. */
 int FS_FOpenFileRead(const char *filename, fileHandle_t *file, int uniqueFILE)
 {
     return ri.FS_FOpenFileRead(filename, file, uniqueFILE);
@@ -91,13 +88,11 @@ const dheader_s *Com_GetBsp(int *fileSize, unsigned int *checksum)
     return ri.Com_GetBsp(fileSize, checksum);
 }
 
-// Name unconfirmed; Retail 10061df0, second copy (r_image keeps Hunk_AllocateTempMemoryInternal).
 void *RI_Hunk_AllocateTempMemory(int size)
 {
     return ri.Hunk_AllocateTempMemoryInternal(size);
 }
 
-// Name unconfirmed; Retail 10061e00, second copy (r_image keeps Hunk_FreeTempMemory).
 void RI_Hunk_FreeTempMemory(void *buf)
 {
     ri.Hunk_FreeTempMemory(buf);
@@ -118,13 +113,11 @@ void *Hunk_AllocAlignInternal(int size, int align)
     return ri.Hunk_AllocAlignInternal(size, align);
 }
 
-// Name unconfirmed; Retail 10061e40, forwards import slot 143.
 void RI_Slot143()
 {
     ri.slot143();
 }
 
-// Name unconfirmed; Retail 10061e50, forwards import slot 144.
 void RI_Slot144()
 {
     ri.slot144();
@@ -135,7 +128,6 @@ float GetVirtualWidthFromRealWidth(float width)
     return ri.GetVirtualWidthFromRealWidth(width);
 }
 
-// Name unconfirmed; Retail 10061e70, forwards import slot 146.
 void RI_Slot146()
 {
     ri.slot146();
@@ -187,7 +179,6 @@ struct GfxImage;
 void Material_ForEachRegistered(void (*callback)(Material *, int), int arg);
 void Image_Iterate(void (*callback)(GfxImage *, void *), void *data);
 
-// Materials (type 2) and images (type 3) live in the renderer, the rest in the engine.
 void DB_EnumXAssets(int type, void (*func)(XAssetHeader, void *), void *data, int overrides)
 {
     switch (type)
@@ -220,7 +211,6 @@ Sys_IsMainThread()
 }
 
 #if GFX_VERSION >= 13
-// 1.3 forwarders at 100623e0..10062490 (Retail); slot names from the 1.3 client CL_InitRef
 int Sys_IsSecondThread()
 {
     return ri.Sys_IsSecondThread();
@@ -281,7 +271,6 @@ void Sys_SetEventD()
     ri.Sys_SetEventD();
 }
 #else
-// Mac name; Retail 10061fa0, forwards import slot 113.
 void RI_Slot113()
 {
     ri.slot113();
@@ -363,7 +352,6 @@ void DObjGetBoneInfo(const DObj *obj, XBoneInfo **boneInfo)
     ri.DObjGetBoneInfo(obj, boneInfo);
 }
 
-// Name unconfirmed; Retail 100620d0, forwards import slot 139 with three arguments.
 void RI_Slot139(int a, int b, int c)
 {
     ((void (*)(int, int, int))ri.slot139)(a, b, c);

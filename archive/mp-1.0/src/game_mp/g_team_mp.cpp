@@ -45,7 +45,7 @@ void TeamplayInfoMessage( gentity_t *ent )
 	vec3_t vStart;
 	vec3_t vEnd;
 	trace_t trace;
-	const float fUnused = 8; // never read
+	const float fUnused = 8;
 	const float fTraceDist = 8192;
 
 	if ( ent->client->sess.sessionState == SESS_STATE_PLAYING )
@@ -92,11 +92,6 @@ void TeamplayInfoMessage( gentity_t *ent )
 	ent->client->ps.stats[STAT_IDENT_CLIENT_HEALTH] = health;
 }
 
-/*
-==============
-CheckTeamStatus
-==============
-*/
 void CheckTeamStatus()
 {
 	int i;

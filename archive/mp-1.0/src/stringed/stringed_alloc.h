@@ -1,10 +1,8 @@
-// stringed_alloc.h -- StringEd string type.
 #pragma once
 #include <string>
 #include <stdlib.h>
 #include <new>
 
-// Strings and map nodes come from the C heap, not the engine allocators.
 template<class T> class se_alloc
 {
 public:
@@ -31,5 +29,5 @@ public:
 	bool operator==( const se_alloc & ) const { return true; }
 	bool operator!=( const se_alloc & ) const { return false; }
 };
-// retail string _Grow/_Tidy call malloc/free (0x4abea0), not operator new
+
 typedef std::basic_string< char, std::char_traits<char>, se_alloc<char> > se_string;

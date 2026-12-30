@@ -12,11 +12,8 @@
 #include <limits.h>
 #include <setjmp.h>
 
-// 1.2c: glibc 2.3.5 headers; in C++ the ctype predicates are real libc calls.
-
 #include "../universal/universal_public.h"
 
-// We only care about dedicated server
 #define DEDICATED
 
 #ifndef MAXPRINTMSG
@@ -251,7 +248,7 @@ typedef void (*xcommand_t)(void);
 
 #define MAX_DOWNLOAD_WINDOW         8       // max of eight download frames
 #ifdef LIBCOD
-#define MAX_DOWNLOAD_BLKSIZE        1024    // 1024 byte block chunks
+#define MAX_DOWNLOAD_BLKSIZE        1024
 #else
 #define MAX_DOWNLOAD_BLKSIZE        2048    // 2048 byte block chunks
 #endif
@@ -326,7 +323,7 @@ typedef pthread_t threadid_t;
 typedef pthread_mutex_t mutex_t;
 #endif
 
-#define NUMTHREADS 2   /* main + database thread (1.2c) */
+#define NUMTHREADS 2
 #define MAX_VASTRINGS 2
 
 #define THREAD_CONTEXT_MAIN 0
@@ -394,7 +391,6 @@ void Huff_offsetTransmit( huff_t *huff, int ch, byte *fout, int *offset );
 void Huff_putBit( int bit, byte *fout, int *offset );
 int  Huff_getBit( byte *fout, int *offset );
 
-// legacyhacks.cpp: state shared with the client and UI modules (names from the Mac build's STABS).
 struct LegacyHacks
 {
 	int cg_norender;
@@ -425,7 +421,6 @@ struct LegacyHacks
 };
 extern LegacyHacks *legacyHacks;
 
-// 1.0 msg_mp.cpp interface
 void MSG_Init( msg_t *buf, byte *data, int length );
 void MSG_BeginReading( msg_t *msg );
 int MSG_GetUsedBitCount( const msg_t *msg );

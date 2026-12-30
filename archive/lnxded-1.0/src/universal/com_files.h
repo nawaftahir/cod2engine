@@ -104,14 +104,9 @@ static_assert((sizeof(searchpath_t) == 20), "ERROR: searchpath_t size is invalid
 #endif
 
 #ifndef TU_STATIC
-#define TU_STATIC static inline   /* one copy per TU that uses it */
+#define TU_STATIC static inline
 #endif
 
-/*
-==============
-FileWrapper_Open
-==============
-*/
 TU_STATIC FILE *FileWrapper_Open(const char *ospath, const char *mode)
 {
 	FILE* file;
@@ -126,11 +121,6 @@ TU_STATIC FILE *FileWrapper_Open(const char *ospath, const char *mode)
 	return 0;
 }
 
-/*
-==============
-FileWrapper_Seek
-==============
-*/
 TU_STATIC int FileWrapper_Seek(FILE *h, int offset, int origin)
 {
 	switch (origin)
@@ -146,11 +136,6 @@ TU_STATIC int FileWrapper_Seek(FILE *h, int offset, int origin)
 	return 0;
 }
 
-/*
-==============
-FileWrapper_GetFileSize
-==============
-*/
 TU_STATIC int FileWrapper_GetFileSize(FILE *h)
 {
 	int startPos;
@@ -209,7 +194,6 @@ char *FS_GetMapBaseName(const char *mapname);
 void FS_ClearIwdReferences();
 void FS_Restart(int checksumFeed);
 void FS_ResetFiles();
-// file-system internals shared by the com_files TUs
 enum fsOrigin_t
 {
 	FS_SEEK_CUR,

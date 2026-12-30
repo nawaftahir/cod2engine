@@ -11,31 +11,16 @@ static inline unsigned int Scr_ReadTsc()
 	return tsc;
 }
 
-/*
-==============
-Scr_GetLocalVarAtIndex
-==============
-*/
 static inline unsigned int Scr_GetLocalVarAtIndex( int index )
 {
 	return *(scrVmPub.localVars - index);
 }
 
-/*
-==============
-Scr_GetLocalVar
-==============
-*/
 static inline unsigned int Scr_GetLocalVar( const char *pos )
 {
 	return Scr_GetLocalVarAtIndex( *(unsigned char *)pos );
 }
 
-/*
-==============
-Scr_ReadShort
-==============
-*/
 static inline short Scr_ReadShort( const char **pos )
 {
 	short value = *(reinterpret_cast<const short *>(*pos));
@@ -44,11 +29,6 @@ static inline short Scr_ReadShort( const char **pos )
 	return value;
 }
 
-/*
-==============
-Scr_ReadInt
-==============
-*/
 static inline int Scr_ReadInt( const char **pos )
 {
 	int value = *(reinterpret_cast<const int *>(*pos));
@@ -57,11 +37,6 @@ static inline int Scr_ReadInt( const char **pos )
 	return value;
 }
 
-/*
-==============
-Scr_ReadVector
-==============
-*/
 static inline const float* Scr_ReadVector( const char **pos )
 {
 	const float *value = reinterpret_cast<const float *>(*pos);
@@ -70,11 +45,6 @@ static inline const float* Scr_ReadVector( const char **pos )
 	return value;
 }
 
-/*
-==============
-Scr_ReadIntArray
-==============
-*/
 static inline const int* Scr_ReadIntArray( const char **pos, int count )
 {
 	const int *value = reinterpret_cast<const int *>(*pos);
@@ -83,31 +53,16 @@ static inline const int* Scr_ReadIntArray( const char **pos, int count )
 	return value;
 }
 
-/*
-==============
-Scr_ReadUnsignedShort
-==============
-*/
 static inline unsigned short Scr_ReadUnsignedShort( const char **pos )
 {
 	return (unsigned short)Scr_ReadShort(pos);
 }
 
-/*
-==============
-Scr_ReadUnsigned
-==============
-*/
 static inline unsigned int Scr_ReadUnsigned( const char **pos )
 {
 	return Scr_ReadInt( pos );
 }
 
-/*
-==============
-Scr_ReadFloat
-==============
-*/
 static inline float Scr_ReadFloat( const char **pos )
 {
 	float value = *(reinterpret_cast<const float *>(*pos));
@@ -116,11 +71,6 @@ static inline float Scr_ReadFloat( const char **pos )
 	return value;
 }
 
-/*
-==============
-Scr_ReadCodePos
-==============
-*/
 static inline const char* Scr_ReadCodePos( const char **pos )
 {
 	return (const char *)Scr_ReadInt( pos );
@@ -131,14 +81,9 @@ jmp_buf g_script_error[MAX_VM_STACK_DEPTH + 1];
 int g_script_error_level;
 
 scrVmPub_t scrVmPub __attribute__((aligned(128)));
-int scr_vm_unreferenced;	// unreferenced storage, sized from the layout; original name unknown
+int scr_vm_unreferenced;	// original name unknown
 scrVmGlob_t scrVmGlob __attribute__((aligned(128)));
 
-/*
-==============
-VM_Resume
-==============
-*/
 unsigned int VM_ExecuteInternal( function_stack_t fs );
 
 VariableStackBuffer* VM_ArchiveStack( int size, const char *pos, VariableValue *top, unsigned int localVarCount, unsigned int *localId );
@@ -149,11 +94,6 @@ void Scr_TerminalError( const char *error );
 void Scr_RunCurrentThreads();
 void Scr_ResetTimeout();
 
-/*
-==============
-Scr_ClearErrorMessage
-==============
-*/
 void Scr_ClearErrorMessage()
 {
 	scrVarPub.error_message = NULL;
@@ -162,11 +102,6 @@ void Scr_ClearErrorMessage()
 	scrVarPub.error_index = 0;
 }
 
-/*
-==============
-Scr_VM_Init
-==============
-*/
 void Scr_VM_Init()
 {
 	scrVmPub.maxstack = &scrVmPub.stack[MAX_VM_OPERAND_STACK - 1];
@@ -202,11 +137,6 @@ void Scr_VM_Init()
 	scrVmGlob.loading = false;
 }
 
-/*
-==============
-VM_Shutdown
-==============
-*/
 void VM_Shutdown()
 {
 	if ( scrVarPub.tempVariable )
@@ -247,11 +177,6 @@ void Scr_Init()
 	scrVarPub.bInited = true;
 }
 
-/*
-==============
-Scr_Settings
-==============
-*/
 void Scr_Settings( int developer, int developer_script, int abort_on_error )
 {
 	assert(!abort_on_error || developer);
@@ -262,11 +187,6 @@ void Scr_Settings( int developer, int developer_script, int abort_on_error )
 	scrVmPub.abort_on_error = abort_on_error != 0;
 }
 
-/*
-==============
-Scr_Shutdown
-==============
-*/
 void Scr_Shutdown()
 {
 	if ( !scrVarPub.bInited )
@@ -281,37 +201,21 @@ void Scr_Shutdown()
 	SL_Shutdown();
 }
 
-/*
-==============
-Scr_Abort
-==============
-*/
 void Scr_Abort()
 {
 	scrVarPub.timeArrayId = 0;
 	scrVarPub.bInited = false;
 }
 
-/*
-==============
-Scr_SetLoading
-==============
-*/
 void Scr_SetLoading( int bLoading )
 {
 	scrVmGlob.loading = bLoading;
 }
 
-/*
-==============
-Scr_ErrorInternal
-==============
-*/
 void Scr_ErrorInternal()
 {
 	if ( scrVarPub.evaluate || scrCompilePub.script_loading )
 	{
-		// intentionally empty
 		if ( scrVmPub.terminal_error )
 		{
 		}
@@ -336,21 +240,11 @@ void Scr_ErrorInternal()
 	Com_Error(ERR_DROP, "\x15%s", scrVarPub.error_message);
 }
 
-/*
-==============
-Scr_GetNumScriptThreads
-==============
-*/
 unsigned int Scr_GetNumScriptThreads()
 {
 	return 0;
 }
 
-/*
-==============
-Scr_ClearOutParams
-==============
-*/
 void Scr_ClearOutParams()
 {
 	while ( scrVmPub.outparamcount )
@@ -362,33 +256,18 @@ void Scr_ClearOutParams()
 	}
 }
 
-/*
-==============
-GetDummyObject
-==============
-*/
 unsigned int GetDummyObject( void )
 {
 	ClearVariableValue(scrVarPub.tempVariable);
 	return GetObjectA(scrVarPub.tempVariable);
 }
 
-/*
-==============
-GetDummyFieldValue
-==============
-*/
 unsigned int GetDummyFieldValue( void )
 {
 	ClearVariableValue(scrVarPub.tempVariable);
 	return scrVarPub.tempVariable;
 }
 
-/*
-==============
-VM_Execute
-==============
-*/
 unsigned int VM_ExecuteInternal( function_stack_t fs )
 {
 	unsigned int fieldValueId;
@@ -1791,11 +1670,6 @@ dec_top:
 	goto loop;
 }
 
-/*
-==============
-Scr_GetReturnPos
-==============
-*/
 char* Scr_GetReturnPos( unsigned int *localId )
 {
 	char *pos;
@@ -1814,11 +1688,6 @@ char* Scr_GetReturnPos( unsigned int *localId )
 	return 0;
 }
 
-/*
-==============
-Scr_GetNextCodepos
-==============
-*/
 const char* Scr_GetNextCodepos( VariableValue *top, const char *pos, int opcode, int mode, unsigned int *localId )
 {
 	VariableValue value;
@@ -1844,7 +1713,6 @@ const char* Scr_GetNextCodepos( VariableValue *top, const char *pos, int opcode,
 				{
 					goto LABEL_11;
 				}
-				// fallthrough
 			case 0x4f:
 			case 0x50:
 			case 0x54:
@@ -1861,7 +1729,6 @@ const char* Scr_GetNextCodepos( VariableValue *top, const char *pos, int opcode,
 				{
 					goto LABEL_11;
 				}
-				// fallthrough
 			case 0x51:
 			case 0x55:
 				if ( top->type != 9 )
@@ -2089,11 +1956,6 @@ const char* Scr_GetNextCodepos( VariableValue *top, const char *pos, int opcode,
 	}
 }
 
-/*
-==============
-VM_CancelNotifyInternal
-==============
-*/
 void VM_CancelNotifyInternal( unsigned int notifyListOwnerId, unsigned int startLocalId, unsigned int notifyListId, unsigned int notifyNameListId, unsigned int stringValue )
 {
 	assert(stringValue == Scr_GetThreadNotifyName( startLocalId ));
@@ -2114,11 +1976,6 @@ void VM_CancelNotifyInternal( unsigned int notifyListOwnerId, unsigned int start
 	}
 }
 
-/*
-==============
-VM_CancelNotify
-==============
-*/
 void VM_CancelNotify( unsigned int notifyListOwnerId, unsigned int startLocalId )
 {
 	unsigned int stringValue, notifyListId, notifyNameListId;
@@ -2131,11 +1988,6 @@ void VM_CancelNotify( unsigned int notifyListOwnerId, unsigned int startLocalId 
 	VM_CancelNotifyInternal(notifyListOwnerId, startLocalId, notifyListId, notifyNameListId, stringValue);
 }
 
-/*
-==============
-VM_ArchiveStack
-==============
-*/
 VariableStackBuffer* VM_ArchiveStack( int size, const char *pos, VariableValue *top, unsigned int localVarCount, unsigned int *localId )
 {
 	VariableStackBuffer *stackValue;
@@ -2196,11 +2048,6 @@ VariableStackBuffer* VM_ArchiveStack( int size, const char *pos, VariableValue *
 	return stackValue;
 }
 
-/*
-==============
-Scr_AddLocalVars
-==============
-*/
 int Scr_AddLocalVars( unsigned int localId )
 {
 	unsigned int fieldIndex;
@@ -2217,11 +2064,6 @@ int Scr_AddLocalVars( unsigned int localId )
 	return localVarCount;
 }
 
-/*
-==============
-VM_UnarchiveStack
-==============
-*/
 void VM_UnarchiveStack( unsigned int startLocalId, function_stack_t *fs, VariableStackBuffer *stackValue )
 {
 	char *buf;
@@ -2298,7 +2140,6 @@ void VM_UnarchiveStack( unsigned int startLocalId, function_stack_t *fs, Variabl
 
 	fs->localVarCount = Scr_AddLocalVars(fs->localId);
 
-	// compare as unsigned char on both sides
 	if ( stackValue->time != (const unsigned char)scrVarPub.time )
 	{
 		Scr_ResetTimeout();
@@ -2308,11 +2149,6 @@ void VM_UnarchiveStack( unsigned int startLocalId, function_stack_t *fs, Variabl
 	assert(scrVmPub.stack[0].type == VAR_CODEPOS);
 }
 
-/*
-==============
-VM_TerminateStack
-==============
-*/
 void VM_TerminateStack( unsigned int endLocalId, unsigned int startLocalId, VariableStackBuffer *stackValue )
 {
 	unsigned int localId;
@@ -2453,11 +2289,6 @@ void VM_TrimStack( unsigned int startLocalId, VariableStackBuffer *stackValue, b
 	MT_Free(stackValue, stackValue->bufLen);
 }
 
-/*
-==============
-Scr_TerminateRunningThread
-==============
-*/
 void Scr_TerminateRunningThread( unsigned int localId )
 {
 	int function_count, topThread, threadId;
@@ -2489,11 +2320,6 @@ void Scr_TerminateRunningThread( unsigned int localId )
 	}
 }
 
-/*
-==============
-Scr_TerminateWaitThread
-==============
-*/
 void Scr_TerminateWaitThread( unsigned int localId, unsigned int startLocalId )
 {
 	unsigned int id, iTime, stackId;
@@ -2520,11 +2346,6 @@ void Scr_TerminateWaitThread( unsigned int localId, unsigned int startLocalId )
 	VM_TerminateStack(localId, startLocalId, stackValue);
 }
 
-/*
-==============
-Scr_CancelWaittill
-==============
-*/
 void Scr_CancelWaittill( unsigned int startLocalId )
 {
 	unsigned int selfId;
@@ -2543,11 +2364,6 @@ void Scr_CancelWaittill( unsigned int startLocalId )
 	}
 }
 
-/*
-==============
-Scr_TerminateWaittillThread
-==============
-*/
 void Scr_TerminateWaittillThread( unsigned int localId, unsigned int startLocalId )
 {
 	unsigned int selfId, selfNameId, stringValue, notifyListOwnerId, notifyNameListId, notifyListId, stackId;
@@ -2594,11 +2410,6 @@ void Scr_TerminateWaittillThread( unsigned int localId, unsigned int startLocalI
 	VM_TerminateStack(localId, startLocalId, stackValue);
 }
 
-/*
-==============
-Scr_GetWaittillThreadStackId
-==============
-*/
 unsigned int Scr_GetWaittillThreadStackId( unsigned int localId, unsigned int startLocalId )
 {
 	unsigned int selfId;
@@ -2623,11 +2434,6 @@ unsigned int Scr_GetWaittillThreadStackId( unsigned int localId, unsigned int st
 	return FindVariable(startLocalId, OBJECT_STACK);
 }
 
-/*
-==============
-Scr_IsEndonThread
-==============
-*/
 bool Scr_IsEndonThread( unsigned int localId )
 {
 	unsigned int stackId;
@@ -2650,11 +2456,6 @@ bool Scr_IsEndonThread( unsigned int localId )
 	return type == VAR_UNDEFINED;
 }
 
-/*
-==============
-Scr_TerminateThread
-==============
-*/
 void Scr_TerminateThread( unsigned int localId )
 {
 	unsigned int startLocalId = GetStartLocalId(localId);
@@ -2674,16 +2475,11 @@ void Scr_TerminateThread( unsigned int localId )
 		break;
 
 	default:
-		assert(0); // unreachable
+		assert(0);
 		break;
 	}
 }
 
-/*
-==============
-VM_Notify
-==============
-*/
 void VM_Notify( unsigned int notifyListOwnerId, unsigned int stringValue, VariableValue *top )
 {
 	unsigned int notifyNameListId;
@@ -2930,11 +2726,6 @@ next:
 	scrVarPub.evaluate = false;
 }
 
-/*
-==============
-Scr_NotifyNum
-==============
-*/
 void Scr_NotifyNum( int entnum, int classnum, unsigned int stringValue, unsigned int paramcount )
 {
 	unsigned int id;
@@ -2973,11 +2764,6 @@ void Scr_NotifyNum( int entnum, int classnum, unsigned int stringValue, unsigned
 	scrVmPub.inparamcount = paramcount;
 }
 
-/*
-==============
-Scr_CancelNotifyList
-==============
-*/
 void Scr_CancelNotifyList( unsigned int notifyListOwnerId )
 {
 	unsigned int stackId, notifyNameListId, notifyListId, startLocalId;
@@ -3045,11 +2831,6 @@ void Scr_CancelNotifyList( unsigned int notifyListOwnerId )
 	}
 }
 
-/*
-==============
-VM_TerminateTime
-==============
-*/
 void VM_TerminateTime( unsigned int timeId )
 {
 	unsigned int stackId, startLocalId;
@@ -3131,11 +2912,6 @@ void VM_Resume( unsigned int timeId )
 	scrVmPub.top = scrVmPub.stack;
 }
 
-/*
-==============
-IncInParam
-==============
-*/
 void IncInParam()
 {
 	assert(((scrVmPub.top >= scrVmGlob.eval_stack - 1) && (scrVmPub.top <= scrVmGlob.eval_stack)) || ((scrVmPub.top >= scrVmPub.stack) && (scrVmPub.top <= scrVmPub.maxstack)));
@@ -3228,11 +3004,6 @@ unsigned int VM_Execute( unsigned int localId, const char *pos, unsigned int par
 	return fs.localId;
 }
 
-/*
-==============
-Scr_ExecThread
-==============
-*/
 unsigned short Scr_ExecThread( int handle, unsigned int paramcount )
 {
 	unsigned int id;
@@ -3262,11 +3033,6 @@ unsigned short Scr_ExecThread( int handle, unsigned int paramcount )
 	return id;
 }
 
-/*
-==============
-Scr_ExecEntThreadNum
-==============
-*/
 unsigned short Scr_ExecEntThreadNum( int entnum, int classnum, int handle, unsigned int paramcount )
 {
 	unsigned int id, selfId;
@@ -3290,16 +3056,9 @@ unsigned short Scr_ExecEntThreadNum( int entnum, int classnum, int handle, unsig
 	scrVmPub.top--;
 	scrVmPub.inparamcount--;
 
-	//assert(scrVmPub.localVars == scrVmGlob.localVarsStack - 1);
-
 	return id;
 }
 
-/*
-==============
-Scr_AddExecThread
-==============
-*/
 void Scr_AddExecThread( int handle, unsigned int paramcount )
 {
 	const char *pos;
@@ -3330,11 +3089,6 @@ void Scr_AddExecThread( int handle, unsigned int paramcount )
 	assert(scrVmPub.localVars == scrVmGlob.localVarsStack - 1);
 }
 
-/*
-==============
-Scr_AddExecEntThreadNum
-==============
-*/
 void Scr_AddExecEntThreadNum( int entnum, int classnum, int handle, unsigned int paramcount )
 {
 	const char *pos;
@@ -3358,11 +3112,6 @@ void Scr_AddExecEntThreadNum( int entnum, int classnum, int handle, unsigned int
 	assert(scrVmPub.localVars == scrVmGlob.localVarsStack - 1);
 }
 
-/*
-==============
-Scr_FreeThread
-==============
-*/
 void Scr_FreeThread( unsigned short handle )
 {
 	assert(scrVarPub.timeArrayId);
@@ -3371,11 +3120,6 @@ void Scr_FreeThread( unsigned short handle )
 	RemoveRefToObject(handle);
 }
 
-/*
-==============
-Scr_ExecCode
-==============
-*/
 void Scr_ExecCode( const char *pos, unsigned int localId )
 {
 	Scr_ResetTimeout();
@@ -3420,11 +3164,6 @@ void Scr_ExecCode( const char *pos, unsigned int localId )
 	scrVmPub.inparamcount = 0;
 }
 
-/*
-==============
-VM_SetTime
-==============
-*/
 void VM_SetTime()
 {
 	unsigned int id;
@@ -3447,11 +3186,6 @@ void VM_SetTime()
 	SafeRemoveVariable(scrVarPub.timeArrayId, scrVarPub.time);
 }
 
-/*
-==============
-Scr_FindAllThreadsInternal
-==============
-*/
 int Scr_FindAllThreadsInternal( unsigned int selfId, unsigned int threadId, int count, bool a4, unsigned int *threads )
 {
 	unsigned int stackId;
@@ -3522,11 +3256,6 @@ int Scr_FindAllThreads( unsigned int selfId, unsigned int *threads, unsigned int
 	return count;
 }
 
-/*
-==============
-Scr_InitSystem
-==============
-*/
 void Scr_InitSystem( int sys )
 {
 	assert(!scrVarPub.timeArrayId);
@@ -3545,11 +3274,6 @@ void Scr_InitSystem( int sys )
 	g_script_error_level = -1;
 }
 
-/*
-==============
-Scr_ShutdownSystem
-==============
-*/
 void Scr_ShutdownSystem( unsigned char sys, int bComplete )
 {
 	unsigned int id, parentId;
@@ -3611,21 +3335,11 @@ void Scr_ShutdownSystem( unsigned char sys, int bComplete )
 	Scr_FreeObjects();
 }
 
-/*
-==============
-Scr_IsSystemActive
-==============
-*/
 int Scr_IsSystemActive( bool unused )
 {
 	return scrVarPub.timeArrayId != 0;
 }
 
-/*
-==============
-Scr_GetInt
-==============
-*/
 int Scr_GetInt( unsigned int index )
 {
 	VariableValue *value;
@@ -3647,11 +3361,6 @@ int Scr_GetInt( unsigned int index )
 	return 0;
 }
 
-/*
-==============
-Scr_GetAnim
-==============
-*/
 scr_anim_s Scr_GetAnim( unsigned int index, XAnimTree_s *tree )
 {
 	VariableValue *value;
@@ -3699,12 +3408,7 @@ error:
 	return anim;
 }
 
-/*
-==============
-Scr_GetAnimTree
-==============
-*/
-scr_animtree_t Scr_GetAnimTree( unsigned int index ) // untested
+scr_animtree_t Scr_GetAnimTree( unsigned int index )
 {
 	int id;
 	VariableValue *value;
@@ -3746,11 +3450,6 @@ error:
 	return tree;
 }
 
-/*
-==============
-Scr_GetFloat
-==============
-*/
 float Scr_GetFloat( unsigned int index )
 {
 	VariableValue *value;
@@ -3777,11 +3476,6 @@ float Scr_GetFloat( unsigned int index )
 	return 0;
 }
 
-/*
-==============
-Scr_GetConstString
-==============
-*/
 unsigned int Scr_GetConstString( unsigned int index )
 {
 	VariableValue *value;
@@ -3803,11 +3497,6 @@ unsigned int Scr_GetConstString( unsigned int index )
 	return 0;
 }
 
-/*
-==============
-Scr_GetConstLowercaseString
-==============
-*/
 unsigned int Scr_GetConstLowercaseString( unsigned int index )
 {
 	char tempString[8192];
@@ -3849,21 +3538,11 @@ unsigned int Scr_GetConstLowercaseString( unsigned int index )
 	return 0;
 }
 
-/*
-==============
-Scr_GetString
-==============
-*/
 const char* Scr_GetString( unsigned int index )
 {
 	return SL_ConvertToString( Scr_GetConstString( index ) );
 }
 
-/*
-==============
-Scr_GetConstStringIncludeNull
-==============
-*/
 unsigned int Scr_GetConstStringIncludeNull( unsigned int index )
 {
 	if ( index < scrVmPub.outparamcount && (scrVmPub.top - index)->type == VAR_UNDEFINED )
@@ -3874,21 +3553,11 @@ unsigned int Scr_GetConstStringIncludeNull( unsigned int index )
 	return Scr_GetConstString(index);
 }
 
-/*
-==============
-Scr_GetStringIncludeNull
-==============
-*/
 const char* Scr_GetStringIncludeNull( unsigned int index )
 {
 	return SL_ConvertToString( Scr_GetConstString( index ) );
 }
 
-/*
-==============
-Scr_GetDebugString
-==============
-*/
 const char* Scr_GetDebugString( unsigned int index )
 {
 	VariableValue *value;
@@ -3904,11 +3573,6 @@ const char* Scr_GetDebugString( unsigned int index )
 	return 0;
 }
 
-/*
-==============
-Scr_GetConstIString
-==============
-*/
 unsigned int Scr_GetConstIString( unsigned int index )
 {
 	VariableValue *value;
@@ -3930,21 +3594,11 @@ unsigned int Scr_GetConstIString( unsigned int index )
 	return 0;
 }
 
-/*
-==============
-Scr_GetIString
-==============
-*/
 const char* Scr_GetIString( unsigned int index )
 {
 	return SL_ConvertToString( Scr_GetConstIString( index ) );
 }
 
-/*
-==============
-Scr_GetVector
-==============
-*/
 void Scr_GetVector( unsigned int index, vec3_t vectorValue )
 {
 	VariableValue *value;
@@ -3966,11 +3620,6 @@ void Scr_GetVector( unsigned int index, vec3_t vectorValue )
 	Scr_Error(va("parameter %d does not exist", index + 1));
 }
 
-/*
-==============
-Scr_GetFunc
-==============
-*/
 unsigned int Scr_GetFunc( unsigned int index )
 {
 	VariableValue *value;
@@ -3992,11 +3641,6 @@ unsigned int Scr_GetFunc( unsigned int index )
 	return 0;
 }
 
-/*
-==============
-Scr_GetEntityRef
-==============
-*/
 scr_entref_t Scr_GetEntityRef( unsigned int index )
 {
 	unsigned int id;
@@ -4032,11 +3676,6 @@ scr_entref_t Scr_GetEntityRef( unsigned int index )
 	return entref;
 }
 
-/*
-==============
-Scr_GetObject
-==============
-*/
 unsigned int Scr_GetObject( unsigned int index )
 {
 	VariableValue *value;
@@ -4058,11 +3697,6 @@ unsigned int Scr_GetObject( unsigned int index )
 	return 0;
 }
 
-/*
-==============
-Scr_GetType
-==============
-*/
 int Scr_GetType( unsigned int index )
 {
 	if ( index < scrVmPub.outparamcount )
@@ -4074,11 +3708,6 @@ int Scr_GetType( unsigned int index )
 	return 0;
 }
 
-/*
-==============
-Scr_GetTypeName
-==============
-*/
 const char* Scr_GetTypeName( unsigned int index )
 {
 	if ( index < scrVmPub.outparamcount )
@@ -4090,11 +3719,6 @@ const char* Scr_GetTypeName( unsigned int index )
 	return NULL;
 }
 
-/*
-==============
-Scr_GetPointerType
-==============
-*/
 int Scr_GetPointerType( unsigned int index )
 {
 	if ( index < scrVmPub.outparamcount )
@@ -4111,21 +3735,11 @@ int Scr_GetPointerType( unsigned int index )
 	return 0;
 }
 
-/*
-==============
-Scr_GetNumParam
-==============
-*/
 unsigned int Scr_GetNumParam()
 {
 	return scrVmPub.outparamcount;
 }
 
-/*
-==============
-Scr_AddBool
-==============
-*/
 void Scr_AddBool( int value )
 {
 	assert(value == false || value == true);
@@ -4135,11 +3749,6 @@ void Scr_AddBool( int value )
 	scrVmPub.top->u.intValue = value;
 }
 
-/*
-==============
-Scr_AddInt
-==============
-*/
 void Scr_AddInt( int value )
 {
 	IncInParam();
@@ -4148,11 +3757,6 @@ void Scr_AddInt( int value )
 	scrVmPub.top->u.intValue = value;
 }
 
-/*
-==============
-Scr_AddFloat
-==============
-*/
 void Scr_AddFloat( float value )
 {
 	IncInParam();
@@ -4161,11 +3765,6 @@ void Scr_AddFloat( float value )
 	scrVmPub.top->u.floatValue = value;
 }
 
-/*
-==============
-Scr_AddAnim
-==============
-*/
 void Scr_AddAnim( scr_anim_s value )
 {
 	IncInParam();
@@ -4174,22 +3773,12 @@ void Scr_AddAnim( scr_anim_s value )
 	scrVmPub.top->u.codePosValue = value.linkPointer;
 }
 
-/*
-==============
-Scr_AddUndefined
-==============
-*/
 void Scr_AddUndefined()
 {
 	IncInParam();
 	scrVmPub.top->type = VAR_UNDEFINED;
 }
 
-/*
-==============
-Scr_AddObject
-==============
-*/
 void Scr_AddObject( unsigned int id )
 {
 	assert(id);
@@ -4207,21 +3796,11 @@ void Scr_AddObject( unsigned int id )
 	AddRefToObject(id);
 }
 
-/*
-==============
-Scr_AddEntityNum
-==============
-*/
 void Scr_AddEntityNum( int entnum, int classnum )
 {
 	Scr_AddObject( Scr_GetEntityId( entnum, classnum ) );
 }
 
-/*
-==============
-Scr_AddStruct
-==============
-*/
 void Scr_AddStruct()
 {
 	unsigned int id = AllocObject();
@@ -4230,11 +3809,6 @@ void Scr_AddStruct()
 	RemoveRefToObject(id);
 }
 
-/*
-==============
-Scr_AddString
-==============
-*/
 void Scr_AddString( const char *value )
 {
 	assert(value);
@@ -4244,11 +3818,6 @@ void Scr_AddString( const char *value )
 	scrVmPub.top->u.stringValue = SL_GetString(value, 0);
 }
 
-/*
-==============
-Scr_AddIString
-==============
-*/
 void Scr_AddIString( const char *value )
 {
 	assert(value);
@@ -4258,11 +3827,6 @@ void Scr_AddIString( const char *value )
 	scrVmPub.top->u.stringValue = SL_GetString(value, 0);
 }
 
-/*
-==============
-Scr_AddConstString
-==============
-*/
 void Scr_AddConstString( unsigned int value )
 {
 	assert(value);
@@ -4274,11 +3838,6 @@ void Scr_AddConstString( unsigned int value )
 	SL_AddRefToString(value);
 }
 
-/*
-==============
-Scr_AddVector
-==============
-*/
 void Scr_AddVector( const vec3_t value )
 {
 	IncInParam();
@@ -4287,11 +3846,6 @@ void Scr_AddVector( const vec3_t value )
 	scrVmPub.top->u.vectorValue = Scr_AllocVector(value);
 }
 
-/*
-==============
-Scr_MakeArray
-==============
-*/
 void Scr_MakeArray()
 {
 	IncInParam();
@@ -4300,11 +3854,6 @@ void Scr_MakeArray()
 	scrVmPub.top->u.pointerValue = Scr_AllocArray();
 }
 
-/*
-==============
-Scr_AddArray
-==============
-*/
 void Scr_AddArray()
 {
 	unsigned int id;
@@ -4320,11 +3869,6 @@ void Scr_AddArray()
 	SetNewVariableValue(id, scrVmPub.top + 1);
 }
 
-/*
-==============
-Scr_AddArrayStringIndexed
-==============
-*/
 void Scr_AddArrayStringIndexed( unsigned int stringValue )
 {
 	unsigned int id;
@@ -4340,11 +3884,6 @@ void Scr_AddArrayStringIndexed( unsigned int stringValue )
 	SetNewVariableValue(id, scrVmPub.top + 1);
 }
 
-/*
-==============
-Scr_Error
-==============
-*/
 void Scr_Error( const char *error )
 {
 	if ( scrVarPub.error_message == NULL )
@@ -4355,11 +3894,6 @@ void Scr_Error( const char *error )
 	Scr_ErrorInternal();
 }
 
-/*
-==============
-Scr_ErrorWithDialogMessage
-==============
-*/
 void Scr_ErrorWithDialogMessage( const char *error, const char *dialog_error )
 {
 	scrVarPub.error_message = error;
@@ -4368,11 +3902,6 @@ void Scr_ErrorWithDialogMessage( const char *error, const char *dialog_error )
 	Scr_ErrorInternal();
 }
 
-/*
-==============
-Scr_TerminalError
-==============
-*/
 void Scr_TerminalError( const char *error )
 {
 	Scr_DumpScriptThreads();
@@ -4382,33 +3911,18 @@ void Scr_TerminalError( const char *error )
 	Scr_Error(error);
 }
 
-/*
-==============
-Scr_ParamError
-==============
-*/
 void Scr_ParamError( unsigned int index, const char *error )
 {
 	scrVarPub.error_index = index + 1;
 	Scr_Error(error);
 }
 
-/*
-==============
-Scr_ObjectError
-==============
-*/
 void Scr_ObjectError( const char *error )
 {
 	scrVarPub.error_index = -1;
 	Scr_Error(error);
 }
 
-/*
-==============
-SetEntityFieldValue
-==============
-*/
 bool SetEntityFieldValue( unsigned int classnum, int entnum, int offset, VariableValue *value )
 {
 	assert(!scrVmPub.inparamcount);
@@ -4441,11 +3955,6 @@ bool SetEntityFieldValue( unsigned int classnum, int entnum, int offset, Variabl
 	return true;
 }
 
-/*
-==============
-GetEntityFieldValue
-==============
-*/
 VariableValue GetEntityFieldValue( unsigned int classnum, int entnum, int offset )
 {
 	VariableValue value;
@@ -4469,11 +3978,6 @@ VariableValue GetEntityFieldValue( unsigned int classnum, int entnum, int offset
 	return value;
 }
 
-/*
-==============
-Scr_SetStructField
-==============
-*/
 void Scr_SetStructField( unsigned int structId, unsigned int index )
 {
 	unsigned int fieldValueId;
@@ -4494,11 +3998,6 @@ void Scr_SetStructField( unsigned int structId, unsigned int index )
 	scrVmPub.top--;
 }
 
-/*
-==============
-Scr_SetDynamicEntityField
-==============
-*/
 void Scr_SetDynamicEntityField( int entnum, int classnum, unsigned int index )
 {
 	unsigned int entId;
@@ -4509,11 +4008,6 @@ void Scr_SetDynamicEntityField( int entnum, int classnum, unsigned int index )
 	Scr_SetStructField(entId, index);
 }
 
-/*
-==============
-Scr_IncTime
-==============
-*/
 void Scr_IncTime()
 {
 	Scr_RunCurrentThreads();
@@ -4525,11 +4019,6 @@ void Scr_IncTime()
 	scrVarPub.time &= VAR_NAME_LOW_MASK;
 }
 
-/*
-==============
-Scr_DecTime
-==============
-*/
 void Scr_DecTime()
 {
 	assert(!(scrVarPub.time & ~VAR_NAME_LOW_MASK));
@@ -4537,11 +4026,6 @@ void Scr_DecTime()
 	scrVarPub.time &= VAR_NAME_LOW_MASK;
 }
 
-/*
-==============
-Scr_RunCurrentThreads
-==============
-*/
 void Scr_RunCurrentThreads()
 {
 	assert(!scrVmPub.function_count);
@@ -4554,32 +4038,17 @@ void Scr_RunCurrentThreads()
 	VM_SetTime();
 }
 
-/*
-==============
-Scr_ResetTimeout
-==============
-*/
 void Scr_ResetTimeout()
 {
 	scrVmGlob.unknownTsc = Scr_ReadTsc() >> 16;
 	scrVmGlob.starttime = Sys_MilliSeconds();
 }
 
-/*
-==============
-Scr_StackClear
-==============
-*/
 void Scr_StackClear( void )
 {
 	scrVmPub.top = scrVmPub.stack;
 }
 
-/*
-==============
-Scr_TraverseScript
-==============
-*/
 void Scr_TraverseScript( char const *pos )
 {
 	int opcode;

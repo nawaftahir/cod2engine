@@ -1,4 +1,3 @@
-// Retail PC 1.0 sampler tables at 1018eb58, 1018eb80, 1018ec0c and 1018ec38.
 static const CodeSamplerSource s_lightSamplers[] =
 {
     { "attenuation", TEXTURE_SRC_CODE_LIGHT0_ATTENUATION, 0, 0, 0 },
@@ -44,7 +43,6 @@ static const CodeSamplerSource s_codeSamplers[] =
     { 0, TEXTURE_SRC_CODE_BLACK, 0, 0, 0 }
 };
 
-// Retail 0x1018eda0.
 static const CodeSamplerSource s_defaultCodeSamplers[] =
 {
     { "specularitySampler", TEXTURE_SRC_CODE_SPECULARITY, 0, 0, 0 },
@@ -64,7 +62,6 @@ static const CodeSamplerSource s_defaultCodeSamplers[] =
     { 0, TEXTURE_SRC_CODE_BLACK, 0, 0, 0 },
 };
 
-// Retail PC 1.0 code-constant hierarchy at1018eed0..1018f61b.
 static const CodeConstantSource s_lightConsts[] =
 {
     { "position", 131, 0, 0, 0 },
@@ -178,7 +175,6 @@ static const CodeConstantSource s_codeConsts[] =
     { 0, 0, 0, 0, 0 },
 };
 
-// Retail 0x1018f620.
 static const CodeConstantSource s_defaultCodeConsts[] =
 {
     { "eyePosition", 139, 0, 0, 0 },
@@ -205,8 +201,6 @@ static const CodeConstantSource s_defaultCodeConsts[] =
     { 0, 0, 0, 0, 0 },
 };
 
-// Retail PC 1.0 material state names, values and masks (0x1018f950-0x10190100).
-// Retail: retail's state-name tables start on eight-byte boundaries.
 __declspec(align(8)) static const MtlStateMapBitName s_AlphaTestBitNames[] =
 {
     { "Always", 0x00000800 },

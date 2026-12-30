@@ -111,11 +111,6 @@ static_assert((sizeof(searchpath_t) == 20), "ERROR: searchpath_t size is invalid
 #define TU_STATIC inline
 #endif
 
-/*
-==============
-FileWrapper_Open
-==============
-*/
 TU_STATIC FILE *FileWrapper_Open(const char *ospath, const char *mode)
 {
 	FILE* file;
@@ -130,11 +125,6 @@ TU_STATIC FILE *FileWrapper_Open(const char *ospath, const char *mode)
 	return 0;
 }
 
-/*
-==============
-FileWrapper_Seek
-==============
-*/
 TU_STATIC int FileWrapper_Seek(FILE *h, int offset, int origin)
 {
 	switch (origin)
@@ -150,11 +140,6 @@ TU_STATIC int FileWrapper_Seek(FILE *h, int offset, int origin)
 	return 0;
 }
 
-/*
-==============
-FileWrapper_GetFileSize
-==============
-*/
 TU_STATIC int FileWrapper_GetFileSize(FILE *h)
 {
 	int startPos;
@@ -213,7 +198,6 @@ char *FS_GetMapBaseName(const char *mapname);
 void FS_ClearIwdReferences();
 void FS_Restart(int checksumFeed);
 void FS_ResetFiles();
-// file-system internals shared by the com_files TUs
 enum fsOrigin_t
 {
 	FS_SEEK_CUR,
@@ -239,7 +223,6 @@ extern int fs_fakeChkSum;
 void FS_BuildOSPath( const char *base, const char *game, const char *qpath, char *ospath );
 void FS_CheckFileSystemStarted( void );
 extern int fs_loadStack;
-// FS_FreeFile as retail inlines it at a few sites
 void FS_CopyFile( char *fromOSPath, char *toOSPath );
 int FS_CreatePath( char *OSPath );
 extern "C" size_t FS_FileRead( void *ptr, size_t size, size_t nmemb, FILE *stream );
@@ -259,7 +242,6 @@ extern char fs_gamedir[];
 void FS_SortFileList( char **filelist, int numfiles );
 void FS_Startup( const char *gameName );
 int FS_TouchFile( const char *filename );
-// no body in retail: every use is expanded
 #define FS_UseSearchPath(pSearch) (!((pSearch)->localized && fs_ignoreLocalized->current.boolean))
 int FS_filelength( fileHandle_t f );
 int Sys_StreamedRead( void *buffer, int size, int count, fileHandle_t f );

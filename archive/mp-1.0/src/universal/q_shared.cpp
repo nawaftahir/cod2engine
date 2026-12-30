@@ -58,7 +58,6 @@ int Com_sprintf( char *dest, size_t size, const char *format, ... );
 char *va( const char *format, ... );
 const char *Info_ValueForKey( const char *s, const char *key );
 
-// byte order handlers, bound once by Swap_Init
 static short ( *_BigShort )( short l );
 static short ( *_LittleShort )( short l );
 static int ( *_BigLong )( int l );
@@ -75,7 +74,7 @@ TraceThreadInfo g_traceThreadInfo[NUMTHREADS];
 // retail 0xb64530, 16-aligned
 static ALIGNED(16) char value1[2][BIG_INFO_VALUE];
 
-// Original use unknown; unreferenced (retail 0xb6858c, before va_info).
+// use unknown
 int q_unreferenced0;
 
 struct orientation_t
@@ -173,7 +172,6 @@ const char *Com_GetExtensionSubString( const char *filename )
 }
 
 #ifdef GFX_DLL
-// Retail 10060350: called out of line by both retail callers.
 __declspec(noinline) void Com_StripExtension( const char *in, char *out )
 #else
 void Com_StripExtension( const char *in, char *out )
@@ -225,7 +223,6 @@ void Com_DefaultExtension( char *path, int maxSize, const char *extension )
 	Com_sprintf( path, maxSize, "%s%s", oldPath, extension );
 }
 
-// byte order handlers, bound once by Swap_Init
 extern short ( *_BigShort )( short l );
 extern short ( *_LittleShort )( short l );
 extern int ( *_BigLong )( int l );
@@ -249,7 +246,6 @@ int64_t LittleLong64( int64_t l )
 	return _LittleLong64( l );
 }
 
-// the header's inline LittleShort/LittleLong serve the engine; these go through the table
 short LittleShortRuntime( short l )
 {
 	return _LittleShort( l );
@@ -524,7 +520,6 @@ int I_strcmp( const char *s0, const char *s1 )
 	return I_strncmp( s0, s1, 0x7FFFFFFF );
 }
 
-// '*' matches any run of characters, '?' any single character
 int I_stricmpwild( const char *wild, const char *s )
 {
 	char charWild;
@@ -613,7 +608,6 @@ void I_strncat( char *dest, int size, const char *src )
 	I_strncpyz( dest + l1, src, size - l1 );
 }
 
-// length without ^N color codes
 int I_DrawStrlen( const char *str )
 {
 	const char *s;
@@ -666,7 +660,6 @@ char *I_CleanStr( char *string )
 	return string;
 }
 
-// maps the typographic right quote to an apostrophe
 char I_CleanChar( char character )
 {
 	const int rightQuote = 146;
@@ -693,7 +686,6 @@ int Com_sprintf( char *dest, size_t size, const char *format, ... )
 	return result;
 }
 
-// false when the string lives on the current stack or in this thread's va() buffer
 int CanKeepStringPointer( const char *string )
 {
 	int stackLocal;
@@ -747,7 +739,6 @@ void Com_InitThreadData( int threadContext )
 }
 
 #endif
-// narrows a little-endian UTF-16 string, keeping the high byte of each unit
 void Com_WideToNarrow( const char *in, char *out, int len )
 {
 	int i;
@@ -761,11 +752,9 @@ void Com_WideToNarrow( const char *in, char *out, int len )
 }
 #ifdef GFX_DLL
 
-// two buffers so compares work without stomping on each other
-// Unreferenced 24 bytes before value1 in retail; name unknown.
+// original name unknown
 int q_sharedUnknownPre[6] = { 0 };
 char value1[2][BIG_INFO_VALUE] = { 0 };
-// Retail keeps these right after value1 in this order.
 float ( *_LittleFloatRead )( int n ) = 0;
 int ( *_LittleLong )( int l ) = 0;
 int64_t ( *_LittleLong64 )( int64_t l ) = 0;
@@ -773,16 +762,12 @@ int ( *_LittleFloatWrite )( float f ) = 0;
 short ( *_LittleShort )( short l ) = 0;
 short ( *_BigShort )( short l ) = 0;
 int ( *_BigLong )( int l ) = 0;
-// Retail data order: two unreferenced ints, then the font count used by r_font.cpp.
 int q_sharedUnknown[2] = { 0 };
 int registeredFontCount = 0;
-// Always zero; the renderer reads it to keep assert-style loops alive (Mac symbol, PC home Likely).
 int alwaysfails = 0;
-// Stand-in for the screenshot counter retail keeps here (1076a834).
 int q_sharedUnknownTail = 0;
 #endif
 
-// searches a string of the form \key\value\key\value
 const char *Info_ValueForKey( const char *s, const char *key )
 {
 	char pkey[BIG_INFO_KEY];
@@ -1244,7 +1229,6 @@ qboolean ParseConfigStringToStruct( unsigned char *pStruct, const cspField_t *pF
 				*(int *)&pStruct[pField->iOffset] = (float)atof( pszKeyValue ) * 1000.0f;
 				break;
 			default:
-				// a check compiled out of this build; its empty test still shapes the code
 				if ( pszKeyValue )
 				{
 				}
@@ -1393,5 +1377,5 @@ void ScaledOrientationPlaneToLocal( const orientation_t *orient, float scale, co
 	out[3] = ( plane[3] - DotProduct( orient->origin, plane ) ) / scale;
 }
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static int unusedStorage[2];

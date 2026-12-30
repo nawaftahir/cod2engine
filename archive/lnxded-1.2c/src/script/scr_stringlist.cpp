@@ -9,31 +9,16 @@ void SL_RemoveRefToStringOfLen( unsigned int stringValue, unsigned int len );
 void SL_Clear();
 int I_strlen( const char *s );
 
-/*
-==============
-GetRefString
-==============
-*/
 RefString *GetRefString( unsigned int stringValue )
 {
 	return (RefString *)( scrMemTreePub.mt_buffer + stringValue * sizeof( MemoryNode ) );
 }
 
-/*
-==============
-GetRefString
-==============
-*/
 RefString *GetRefString( const char *str )
 {
 	return (RefString *)( str - REFSTRING_STRING_OFFSET );
 }
 
-/*
-==============
-SL_ConvertToString
-==============
-*/
 const char *SL_ConvertToString( unsigned int stringValue )
 {
 	if ( stringValue )
@@ -46,11 +31,6 @@ const char *SL_ConvertToString( unsigned int stringValue )
 	}
 }
 
-/*
-==============
-SL_GetRefStringLen
-==============
-*/
 int SL_GetRefStringLen( RefString *refString )
 {
 	int len;
@@ -72,11 +52,6 @@ int SL_GetRefStringLen( RefString *refString )
 	return result;
 }
 
-/*
-==============
-SL_GetStringLen
-==============
-*/
 int SL_GetStringLen( unsigned int stringValue )
 {
 	RefString *refStr;
@@ -85,31 +60,16 @@ int SL_GetStringLen( unsigned int stringValue )
 	return SL_GetRefStringLen( refStr );
 }
 
-/*
-==============
-SL_ConvertFromRefString
-==============
-*/
 int SL_ConvertFromRefString( RefString *refString )
 {
 	return ( (char *)refString - scrMemTreePub.mt_buffer ) / (int)sizeof( MemoryNode );
 }
 
-/*
-==============
-SL_ConvertFromString
-==============
-*/
 unsigned int SL_ConvertFromString( const char *str )
 {
 	return SL_ConvertFromRefString( GetRefString( str ) );
 }
 
-/*
-==============
-GetHashCode
-==============
-*/
 unsigned int GetHashCode( const char *str, unsigned int len )
 {
 	unsigned int hash;
@@ -138,11 +98,6 @@ unsigned int GetHashCode( const char *str, unsigned int len )
 	}
 }
 
-/*
-==============
-SL_Init
-==============
-*/
 void SL_Init()
 {
 	unsigned int hash;
@@ -169,11 +124,6 @@ void SL_Init()
 	scrStringGlob.inited = true;
 }
 
-/*
-==============
-SL_Restart
-==============
-*/
 void SL_Restart()
 {
 	if ( scrStringGlob.inited )
@@ -186,11 +136,6 @@ void SL_Restart()
 	}
 }
 
-/*
-==============
-SL_Shutdown
-==============
-*/
 void SL_Shutdown()
 {
 	if ( !scrStringGlob.inited )
@@ -201,11 +146,6 @@ void SL_Shutdown()
 	scrStringGlob.inited = false;
 }
 
-/*
-==============
-SL_FindStringOfLen
-==============
-*/
 unsigned int SL_FindStringOfLen( const char *str, unsigned int len )
 {
 	HashEntry *entry;
@@ -261,21 +201,11 @@ unsigned int SL_FindStringOfLen( const char *str, unsigned int len )
 	return 0;
 }
 
-/*
-==============
-SL_FindString
-==============
-*/
 unsigned int SL_FindString( const char *str )
 {
 	return SL_FindStringOfLen( str, I_strlen( str ) + 1 );
 }
 
-/*
-==============
-SL_FindLowercaseString
-==============
-*/
 unsigned int SL_FindLowercaseString( const char *str )
 {
 	char buf[8192];
@@ -296,11 +226,6 @@ unsigned int SL_FindLowercaseString( const char *str )
 	return SL_FindStringOfLen(buf, len);
 }
 
-/*
-==============
-SL_AddUserInternal
-==============
-*/
 void SL_AddUserInternal( RefString *refStr, unsigned int user )
 {
 	if ( user & refStr->user )
@@ -312,21 +237,11 @@ void SL_AddUserInternal( RefString *refStr, unsigned int user )
 	refStr->refCount++;
 }
 
-/*
-==============
-SL_AddUser
-==============
-*/
 void SL_AddUser( unsigned int stringValue, unsigned int user )
 {
 	SL_AddUserInternal( GetRefString( stringValue ), user );
 }
 
-/*
-==============
-SL_GetStringOfLen
-==============
-*/
 unsigned int SL_GetStringOfLen( const char *str, unsigned int user, unsigned int len, int type )
 {
 	HashEntry *entry;
@@ -473,31 +388,16 @@ unsigned int SL_GetStringOfLen( const char *str, unsigned int user, unsigned int
 	return stringValue;
 }
 
-/*
-==============
-SL_GetString_
-==============
-*/
 unsigned int SL_GetString_( const char *str, unsigned int user, int type )
 {
 	return SL_GetStringOfLen( str, user, I_strlen( str ) + 1, type );
 }
 
-/*
-==============
-SL_GetString
-==============
-*/
 unsigned int SL_GetString( const char *str, unsigned int user )
 {
 	return SL_GetString_( str, user, 6 );
 }
 
-/*
-==============
-SL_GetLowercaseStringOfLen
-==============
-*/
 unsigned int SL_GetLowercaseStringOfLen( const char *str, unsigned int user, unsigned int len, int type )
 {
 	char buf[8192];
@@ -517,31 +417,16 @@ unsigned int SL_GetLowercaseStringOfLen( const char *str, unsigned int user, uns
 	return SL_GetStringOfLen(buf, user, len, type);
 }
 
-/*
-==============
-SL_GetLowercaseString_
-==============
-*/
 unsigned int SL_GetLowercaseString_( const char *str, unsigned int user, int type )
 {
 	return SL_GetLowercaseStringOfLen( str, user, I_strlen( str ) + 1, type );
 }
 
-/*
-==============
-SL_GetLowercaseString
-==============
-*/
 unsigned int SL_GetLowercaseString( const char *str, unsigned int user )
 {
 	return SL_GetLowercaseString_( str, user, 6 );
 }
 
-/*
-==============
-SL_ConvertToLowercase
-==============
-*/
 unsigned int SL_ConvertToLowercase( unsigned int stringValue, unsigned int user, int type )
 {
 	char buf[8192];
@@ -570,11 +455,6 @@ unsigned int SL_ConvertToLowercase( unsigned int stringValue, unsigned int user,
 	return ns;
 }
 
-/*
-==============
-SL_TransferRefToUser
-==============
-*/
 void SL_TransferRefToUser( unsigned int stringValue, unsigned int user )
 {
 	RefString *refStr = GetRefString( stringValue );
@@ -588,11 +468,6 @@ void SL_TransferRefToUser( unsigned int stringValue, unsigned int user )
 	refStr->user |= user;
 }
 
-/*
-==============
-SL_AddRefToString
-==============
-*/
 void SL_AddRefToString( unsigned int stringValue )
 {
 	RefString *refStr = GetRefString(stringValue);
@@ -600,11 +475,6 @@ void SL_AddRefToString( unsigned int stringValue )
 	refStr->refCount++;
 }
 
-/*
-==============
-SL_FreeString
-==============
-*/
 void SL_FreeString( unsigned int stringValue, RefString *refStr, unsigned int len )
 {
 	HashEntry *entry, *newEntry;
@@ -663,11 +533,6 @@ void SL_FreeString( unsigned int stringValue, RefString *refStr, unsigned int le
 	scrStringGlob.hashTable[0].status_next = newIndex;
 }
 
-/*
-==============
-SL_RemoveRefToString
-==============
-*/
 void SL_RemoveRefToString( unsigned int stringValue )
 {
 	RefString *refStr;
@@ -678,11 +543,6 @@ void SL_RemoveRefToString( unsigned int stringValue )
 	SL_RemoveRefToStringOfLen( stringValue, len );
 }
 
-/*
-==============
-SL_RemoveAllRefToString
-==============
-*/
 void SL_RemoveAllRefToString( unsigned int stringValue )
 {
 	RefString *refStr = GetRefString( stringValue );
@@ -700,11 +560,6 @@ void SL_RemoveAllRefToString( unsigned int stringValue )
 	SL_FreeString( stringValue, refStr, SL_GetRefStringLen( refStr ) + 1 );
 }
 
-/*
-==============
-SL_RemoveRefToStringOfLen
-==============
-*/
 void SL_RemoveRefToStringOfLen( unsigned int stringValue, unsigned int len )
 {
 	RefString *refStr = GetRefString(stringValue);
@@ -719,11 +574,6 @@ void SL_RemoveRefToStringOfLen( unsigned int stringValue, unsigned int len )
 	SL_FreeString(stringValue, refStr, len);
 }
 
-/*
-==============
-Scr_SetString
-==============
-*/
 void Scr_SetString( unsigned short *to, unsigned int from )
 {
 	if ( from )
@@ -739,11 +589,6 @@ void Scr_SetString( unsigned short *to, unsigned int from )
 	*to = from;
 }
 
-/*
-==============
-Scr_SetStringFromCharString
-==============
-*/
 void Scr_SetStringFromCharString( unsigned short *to, const char *from )
 {
 	if ( *to )
@@ -754,21 +599,11 @@ void Scr_SetStringFromCharString( unsigned short *to, const char *from )
 	*to = SL_GetString(from, 0);
 }
 
-/*
-==============
-Scr_AllocString
-==============
-*/
 unsigned int Scr_AllocString( const char *s, int user )
 {
 	return SL_GetString( s, 1 );
 }
 
-/*
-==============
-SL_GetStringForFloat
-==============
-*/
 unsigned int SL_GetStringForFloat( float f )
 {
 	char tempString[128];
@@ -777,11 +612,6 @@ unsigned int SL_GetStringForFloat( float f )
 	return SL_GetString_( tempString, 0, 14 );
 }
 
-/*
-==============
-SL_GetStringForInt
-==============
-*/
 unsigned int SL_GetStringForInt( int i )
 {
 	char tempString[128];
@@ -790,11 +620,6 @@ unsigned int SL_GetStringForInt( int i )
 	return SL_GetString_( tempString, 0, 14 );
 }
 
-/*
-==============
-SL_GetStringForVector
-==============
-*/
 unsigned int SL_GetStringForVector( const vec3_t v )
 {
 	char tempString[128];
@@ -803,11 +628,6 @@ unsigned int SL_GetStringForVector( const vec3_t v )
 	return SL_GetString_( tempString, 0, 14 );
 }
 
-/*
-==============
-SL_ShutdownSystem
-==============
-*/
 void SL_ShutdownSystem( unsigned int user )
 {
 	unsigned int hash;
@@ -840,21 +660,11 @@ void SL_ShutdownSystem( unsigned int user )
 	}
 }
 
-/*
-==============
-Scr_ShutdownGameStrings
-==============
-*/
 void Scr_ShutdownGameStrings()
 {
 	SL_ShutdownSystem(1);
 }
 
-/*
-==============
-SL_TransferSystem
-==============
-*/
 void SL_TransferSystem( unsigned int from, unsigned int to )
 {
 	unsigned int hash;
@@ -882,11 +692,6 @@ void SL_TransferSystem( unsigned int from, unsigned int to )
 	}
 }
 
-/*
-==============
-SL_Clear
-==============
-*/
 void SL_Clear()
 {
 	unsigned int hash;
@@ -939,11 +744,6 @@ void SL_Clear()
 	MT_FinishForceAlloc(allocBits);
 }
 
-/*
-==============
-SL_CreateCanonicalFilename
-==============
-*/
 void SL_CreateCanonicalFilename( char *newFilename, const char *filename, int count )
 {
 	unsigned int c;
@@ -991,11 +791,6 @@ void SL_CreateCanonicalFilename( char *newFilename, const char *filename, int co
 	*newFilename = 0;
 }
 
-/*
-==============
-Scr_CreateCanonicalFilename
-==============
-*/
 unsigned int Scr_CreateCanonicalFilename( const char *filename )
 {
 	char newFilename[MAX_STRING_CHARS];
@@ -1004,15 +799,10 @@ unsigned int Scr_CreateCanonicalFilename( const char *filename )
 	return SL_GetString_(newFilename, 0, 7);
 }
 
-/*
-==============
-I_strlen
-==============
-*/
 int I_strlen( const char *s )
 {
 	return strlen(s);
 }
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static int unusedStorage;

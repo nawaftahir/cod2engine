@@ -3,11 +3,6 @@
 
 void Scr_BeginLoadAnimTrees( int user );
 
-/*
-============
-Scr_IsInOpcodeMemory
-============
-*/
 int Scr_IsInOpcodeMemory( const char *pos )
 {
 	assert(scrVarPub.programBuffer);
@@ -15,11 +10,6 @@ int Scr_IsInOpcodeMemory( const char *pos )
 	return pos - scrVarPub.programBuffer < scrCompilePub.programLen;
 }
 
-/*
-============
-Scr_IsInScriptMemory
-============
-*/
 int Scr_IsInScriptMemory( const char *pos )
 {
 	int inside;
@@ -32,11 +22,6 @@ int Scr_IsInScriptMemory( const char *pos )
 	return inside;
 }
 
-/*
-============
-Scr_IsIdentifier
-============
-*/
 bool Scr_IsIdentifier( const char *token )
 {
 	while ( token[0] )
@@ -52,11 +37,6 @@ bool Scr_IsIdentifier( const char *token )
 	return true;
 }
 
-/*
-============
-Scr_GetFunctionHandle
-============
-*/
 int Scr_GetFunctionHandle( const char *filename, const char *name )
 {
 	unsigned int filePosId;
@@ -113,11 +93,6 @@ int Scr_GetFunctionHandle( const char *filename, const char *name )
 	return offset;
 }
 
-/*
-============
-Scr_InitEvaluate
-============
-*/
 void Scr_InitEvaluate()
 {
 	scrVarPub.canonicalStrMark = Hunk_SetMark();
@@ -125,22 +100,12 @@ void Scr_InitEvaluate()
 	scrVarPub.canonicalStrCount = 0;
 }
 
-/*
-============
-Scr_EndLoadEvaluate
-============
-*/
 void Scr_EndLoadEvaluate()
 {
 	scrCompilePub.archivedCanonicalStringsBuf = 0;
 	Hunk_ClearHigh(scrVarPub.canonicalStrMark);
 }
 
-/*
-============
-SL_TransferToCanonicalString
-============
-*/
 unsigned int SL_TransferToCanonicalString( unsigned int stringValue )
 {
 	unsigned int canonical;
@@ -159,11 +124,6 @@ unsigned int SL_TransferToCanonicalString( unsigned int stringValue )
 	return scrVarPub.canonicalStrCount;
 }
 
-/*
-============
-SL_GetCanonicalString
-============
-*/
 unsigned int SL_GetCanonicalString( const char *str )
 {
 	unsigned int canonical;
@@ -178,11 +138,6 @@ unsigned int SL_GetCanonicalString( const char *str )
 	return SL_TransferToCanonicalString(SL_GetString_(str, 0, 15));
 }
 
-/*
-============
-Scr_BeginLoadScripts
-============
-*/
 void Scr_BeginLoadScripts()
 {
 	assert(!scrCompilePub.script_loading);
@@ -219,14 +174,8 @@ void Scr_BeginLoadScripts()
 	Scr_BeginLoadAnimTrees(1);
 
 	TempMemoryReset();
-	//assert((!((int)scrVarPub.programBuffer & 31)));
 }
 
-/*
-============
-Scr_BeginLoadScriptsRemote
-============
-*/
 void Scr_BeginLoadScriptsRemote( void )
 {
 	scrCompilePub.script_loading = true;
@@ -234,11 +183,6 @@ void Scr_BeginLoadScriptsRemote( void )
 	scrCompilePub.loadedscripts = Scr_AllocArray();
 }
 
-/*
-============
-Scr_BeginLoadAnimTrees
-============
-*/
 void Scr_BeginLoadAnimTrees( int user )
 {
 	assert(!scrAnimPub.animtree_loading);
@@ -254,11 +198,6 @@ void Scr_BeginLoadAnimTrees( int user )
 	scrCompilePub.developer_statement = SCR_DEV_NO;
 }
 
-/*
-============
-Scr_ScanFile
-============
-*/
 int Scr_ScanFile( char *buf, int max_size )
 {
 	char c;
@@ -291,11 +230,6 @@ int Scr_ScanFile( char *buf, int max_size )
 	return n;
 }
 
-/*
-============
-Scr_LoadScript
-============
-*/
 unsigned int Scr_LoadScript( const char *filename )
 {
 	const char *sourceBuffer;
@@ -352,11 +286,6 @@ unsigned int Scr_LoadScript( const char *filename )
 	return filePosId;
 }
 
-/*
-============
-Scr_PostCompileScripts
-============
-*/
 void Scr_PostCompileScripts()
 {
 	assert( scrCompilePub.programLen == static_cast< uint >( TempMalloc( 0 ) - scrVarPub.programBuffer ) );
@@ -365,11 +294,6 @@ void Scr_PostCompileScripts()
 	Hunk_ConvertTempToPermLowInternal();
 }
 
-/*
-============
-Scr_EndLoadScripts
-============
-*/
 void Scr_EndLoadScripts()
 {
 	Scr_EndLoadEvaluate();
@@ -398,11 +322,6 @@ void Scr_EndLoadScripts()
 	scrCompilePub.builtinMeth = 0;
 }
 
-/*
-============
-Scr_PrecacheAnimTrees
-============
-*/
 void Scr_PrecacheAnimTrees( void *(*Alloc)(int), int user )
 {
 	for ( int i = 1; i <= (int)scrAnimPub.xanim_num[user]; i++ )
@@ -411,11 +330,6 @@ void Scr_PrecacheAnimTrees( void *(*Alloc)(int), int user )
 	}
 }
 
-/*
-============
-Scr_EndLoadAnimTrees
-============
-*/
 void Scr_EndLoadAnimTrees()
 {
 	assert(scrAnimPub.animtrees);
@@ -434,11 +348,6 @@ void Scr_EndLoadAnimTrees()
 	scrAnimPub.animtree_loading = false;
 }
 
-/*
-============
-Scr_FreeScripts
-============
-*/
 void Scr_FreeScripts( unsigned char sys )
 {
 	if ( scrCompilePub.script_loading )

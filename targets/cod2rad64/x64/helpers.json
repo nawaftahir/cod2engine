@@ -1,0 +1,239 @@
+{
+"cod2map/aabbtree.cpp": {
+"2": 1,
+"7": 1
+},
+"common/bspfile.c": {
+"3": 1,
+"10": 1,
+"12": 1,
+"18": 1
+},
+"libs/cmdlib/cmdlib.cpp": {
+"6": 1,
+"32": 1,
+"33": 1,
+"37": 1
+},
+"cod2rad/cmdline.cpp": {
+"11": 1,
+"13": 1,
+"22": 1
+},
+"cod2rad/cod2rad.cpp": {
+"2": 1
+},
+"common/collvec.cpp": {
+"1": 2
+},
+"cod2rad/compile.cpp": {
+"9": 1,
+"12": 2,
+"13": 1
+},
+"cod2rad/geometry.cpp": {
+"7": 1,
+"8": 1,
+"9": 1,
+"20": 1,
+"23": 2,
+"26": 1,
+"41": 1
+},
+"cod2rad/groundlight.cpp": {
+"1": 1
+},
+"cod2rad/harmonics.cpp": {
+"2": 1
+},
+"cod2rad/lightgrid.cpp": {
+"3": 1,
+"5": 2,
+"7": 1,
+"9": 1,
+"19": 1,
+"21": 1
+},
+"cod2rad/lighting.cpp": {
+"4": 1
+},
+"cod2rad/lightmap_bleed.cpp": {
+"3": 1
+},
+"src/universal/linearmapping.cpp": {
+"1": 1,
+"2": 2
+},
+"cod2rad/mapio.cpp": {
+"0": 1,
+"2": 1,
+"8": 1,
+"10": 1,
+"11": 1
+},
+"cod2rad/modelcollision.cpp": {
+"1": 1
+},
+"cod2rad/print.cpp": {
+"4": 1,
+"7": 1
+},
+"common/targetplatform.cpp": {
+"4": 1
+},
+"src/qcommon/cm_tracebox.cpp": {
+"1": 1
+},
+"src/xanim/dobj.cpp": {
+"6": 1,
+"7": 1,
+"16": 1,
+"45": 1,
+"59": 1,
+"62": 2,
+"65": 1
+},
+"src/script/scr_memorytree.cpp": {
+"11": 1,
+"15": 1,
+"16": 1,
+"18": 1,
+"20": 1,
+"21": 1
+},
+"src/script/scr_stringlist.cpp": {
+"8": 1,
+"24": 1,
+"50": 1
+},
+"src/xanim/xmodel.cpp": {
+"5": 1,
+"31": 1
+},
+"src/xanim/xmodel_load_obj.cpp": {
+"2": 2,
+"17": 1
+},
+"src/xanim/xmodel_utils.cpp": {
+"6": 2,
+"7": 1
+},
+"src/universal/assertive.cpp": {
+"32": 1
+},
+"src/universal/com_files.cpp": {
+"5": 1,
+"9": 1,
+"21": 1,
+"22": 1,
+"29": 1,
+"34": 1,
+"36": 1,
+"44": 1,
+"46": 1,
+"51": 1,
+"53": 1,
+"57": 2,
+"58": 1,
+"60": 1,
+"68": 1,
+"85": 2
+},
+"src/universal/com_math.cpp": {
+"8": 1,
+"14": 1,
+"39": 1,
+"40": 1,
+"53": 1,
+"66": 1,
+"78": 1,
+"89": 1,
+"93": 2,
+"131": 1,
+"132": 1,
+"135": 1,
+"141": 1,
+"146": 1,
+"150": 1,
+"153": 1
+},
+"src/universal/com_memory.cpp": {
+"0": 1,
+"12": 1,
+"18": 1,
+"22": 1,
+"32": 1,
+"37": 1
+},
+"src/universal/com_shared.cpp": {
+"3": 1,
+"9": 1
+},
+"src/universal/dvar.cpp": {
+"19": 1,
+"30": 2,
+"61": 1,
+"72": 1,
+"90": 1,
+"100": 1,
+"128": 1
+},
+"src/universal/q_parse.cpp": {
+"1": 1,
+"6": 1
+},
+"src/universal/q_shared.cpp": {
+"4": 1,
+"7": 1,
+"37": 1,
+"45": 1,
+"54": 1
+},
+"src/win32/win_common.cpp": {
+"0": 1,
+"1": 1,
+"7": 1,
+"19": 2
+},
+"src/zlib/deflate.c": {
+"7": 1,
+"10": 1,
+"12": 1,
+"18": 1
+},
+"src/zlib/infblock.c": {
+"3": 1
+},
+"src/zlib/inflate.c": {
+"2": 1,
+"6": 1
+},
+"src/zlib/inftrees.c": {
+"0": 1
+},
+"src/zlib/trees.c": {
+"15": 1
+},
+"src/zlib/unzip.c": {
+"4": 1,
+"11": 1,
+"13": 1
+},
+"src/zlib/zutil.c": {
+"0": 1,
+"11": 1
+},
+"src/zlib/uncompr.c": {
+"0": 1
+},
+"src/gfx_d3d/r_image_wavelet.cpp": {
+"2": 1
+},
+"src/gfx_d3d/r_imagedecode.cpp": {
+"6": 1
+},
+"src/gfx_d3d/r_xsurface.cpp": {
+"1": 1,
+"7": 1
+}
+}

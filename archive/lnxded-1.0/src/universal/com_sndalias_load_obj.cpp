@@ -202,7 +202,6 @@ void Com_LoadSoundAliasLooping( const char *token, const char *sourceFile, snd_a
 	}
 }
 
-// A leading '!' inverts the loadspec; "menu" aliases always load.
 byte Com_SoundAliasLoadspecKeep( const char *loadspec, const char *loadspecCurGame, const char *token, const char *sourceFile )
 {
 	char *found;
@@ -1312,7 +1311,6 @@ void Com_WriteStringEdReferenceToFile( const char *reference, const char *subtit
 	FS_Write(text, strlen(text), f);
 }
 
-// Rewrites subtitle.st with the reference set to this subtitle, adding it if new.
 void Com_WriteSubtitleToStringEd( const char *reference, const char *subtitle )
 {
 	char *len;

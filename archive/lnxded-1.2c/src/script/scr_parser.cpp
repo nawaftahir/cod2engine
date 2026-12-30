@@ -6,11 +6,6 @@ scrParserPub_t scrParserPub;
 
 unsigned int Scr_GetSourceBuffer( const char *codePos );
 
-/*
-==============
-Scr_InitOpcodeLookup
-==============
-*/
 void Scr_InitOpcodeLookup()
 {
 	assert(!scrParserGlob.opcodeLookup);
@@ -42,11 +37,6 @@ void Scr_InitOpcodeLookup()
 	scrParserPub.sourceBufferLookup = (SourceBufferInfo *)Z_Malloc( sizeof( *scrParserPub.sourceBufferLookup ) * scrParserGlob.sourceBufferLookupMaxLen );
 }
 
-/*
-==============
-Scr_ShutdownOpcodeLookup
-==============
-*/
 void Scr_ShutdownOpcodeLookup()
 {
 	int i;
@@ -89,11 +79,6 @@ void Scr_ShutdownOpcodeLookup()
 	}
 }
 
-/*
-==============
-AddOpcodePos
-==============
-*/
 void AddOpcodePos( unsigned int sourcePos, int type )
 {
 	OpcodeLookup *newOpcodeLookup;
@@ -194,11 +179,6 @@ void AddOpcodePos( unsigned int sourcePos, int type )
 	scrParserGlob.sourcePosLookupLen++;
 }
 
-/*
-==============
-RemoveOpcodePos
-==============
-*/
 void RemoveOpcodePos()
 {
 	OpcodeLookup *opcodeLookup;
@@ -242,11 +222,6 @@ void RemoveOpcodePos()
 	opcodeLookup->sourcePosCount = scrParserGlob.currentSourcePosCount;
 }
 
-/*
-==============
-AddThreadStartOpcodePos
-==============
-*/
 void AddThreadStartOpcodePos( unsigned int sourcePos )
 {
 	SourceLookup *sourcePosLookup;
@@ -273,11 +248,6 @@ void AddThreadStartOpcodePos( unsigned int sourcePos )
 	scrParserGlob.threadStartSourceIndex = -1;
 }
 
-/*
-==============
-Scr_GetOpcodePosOfType
-==============
-*/
 const char *Scr_GetOpcodePosOfType( unsigned int bufferIndex, unsigned int startSourcePos, unsigned int endSourcePos, int type, unsigned int *sourcePos )
 {
 	unsigned int i;
@@ -341,11 +311,6 @@ const char *Scr_GetOpcodePosOfType( unsigned int bufferIndex, unsigned int start
 	return firstOpcodePos;
 }
 
-/*
-==============
-Scr_GetClosestSourcePosOfType
-==============
-*/
 unsigned int Scr_GetClosestSourcePosOfType( unsigned int bufferIndex, unsigned int sourcePos, int type )
 {
 	unsigned int i;
@@ -400,11 +365,6 @@ unsigned int Scr_GetClosestSourcePosOfType( unsigned int bufferIndex, unsigned i
 	return bestSourcePos;
 }
 
-/*
-==============
-Scr_GetPrevSourcePosOpcodeLookup
-==============
-*/
 OpcodeLookup* Scr_GetPrevSourcePosOpcodeLookup( const char *codePos )
 {
 	int low, high, middle;
@@ -437,11 +397,6 @@ OpcodeLookup* Scr_GetPrevSourcePosOpcodeLookup( const char *codePos )
 	return NULL;
 }
 
-/*
-==============
-Scr_GetSourcePosOpcodeLookup
-==============
-*/
 OpcodeLookup* Scr_GetSourcePosOpcodeLookup( const char *codePos )
 {
 	int low, high, middle;
@@ -474,21 +429,11 @@ OpcodeLookup* Scr_GetSourcePosOpcodeLookup( const char *codePos )
 	return NULL;
 }
 
-/*
-==============
-Scr_GetPrevSourcePos
-==============
-*/
 unsigned int Scr_GetPrevSourcePos( const char *codePos, unsigned int index )
 {
 	return scrParserGlob.sourcePosLookup[ Scr_GetPrevSourcePosOpcodeLookup( codePos )->sourcePosIndex + index ].sourcePos;
 }
 
-/*
-==============
-Scr_GetLineNumInternal
-==============
-*/
 unsigned int Scr_GetLineNumInternal( const char *buf, unsigned int sourcePos, const char **startLine, int *col )
 {
 	unsigned int lineNum;
@@ -513,11 +458,6 @@ unsigned int Scr_GetLineNumInternal( const char *buf, unsigned int sourcePos, co
 	return lineNum;
 }
 
-/*
-==============
-Scr_GetLineNum
-==============
-*/
 unsigned int Scr_GetLineNum( unsigned int bufferIndex, unsigned int sourcePos )
 {
 	int col;
@@ -527,11 +467,6 @@ unsigned int Scr_GetLineNum( unsigned int bufferIndex, unsigned int sourcePos )
 	return Scr_GetLineNumInternal( scrParserPub.sourceBufferLookup[bufferIndex].sourceBuf, sourcePos, &startLine, &col );
 }
 
-/*
-==============
-Scr_GetSourcePosOfType
-==============
-*/
 int Scr_GetSourcePosOfType( const char *codePos, int type, Scr_SourcePos_t *pos )
 {
 	OpcodeLookup *opcodeLookup;
@@ -559,21 +494,11 @@ int Scr_GetSourcePosOfType( const char *codePos, int type, Scr_SourcePos_t *pos 
 	return 0;
 }
 
-/*
-==============
-Scr_IsDeveloper
-==============
-*/
 unsigned char Scr_IsDeveloper( void )
 {
 	return scrVarPub.developer;
 }
 
-/*
-==============
-Scr_GetNewSourceBuffer
-==============
-*/
 SourceBufferInfo* Scr_GetNewSourceBuffer()
 {
 	SourceBufferInfo *newSourceBufferInfo;
@@ -600,11 +525,6 @@ SourceBufferInfo* Scr_GetNewSourceBuffer()
 	return sourceBuffer;
 }
 
-/*
-==============
-Scr_AddSourceBufferInternal
-==============
-*/
 void Scr_AddSourceBufferInternal( const char *extFilename, const char *codePos, char *sourceBuf, int len, bool doEolFixup, bool archive )
 {
 	char *buf;
@@ -679,11 +599,6 @@ void Scr_AddSourceBufferInternal( const char *extFilename, const char *codePos, 
 	}
 }
 
-/*
-==============
-Scr_ReadFile
-==============
-*/
 char* Scr_ReadFile( const char *filename, const char *extFilename, const char *codePos, bool archive )
 {
 	char *buf;
@@ -710,11 +625,6 @@ char* Scr_ReadFile( const char *filename, const char *extFilename, const char *c
 
 }
 
-/*
-==============
-Scr_AddSourceBuffer
-==============
-*/
 char* Scr_AddSourceBuffer( const char *filename, const char *extFilename, const char *codePos, bool archive )
 {
 	char *dest;
@@ -770,11 +680,6 @@ char* Scr_AddSourceBuffer( const char *filename, const char *extFilename, const 
 	return sourceBuf;
 }
 
-/*
-==============
-Scr_GetLineInfo
-==============
-*/
 unsigned int Scr_GetLineInfo( const char *buf, unsigned int sourcePos, int *col, char *line )
 {
 	int len;
@@ -802,11 +707,6 @@ unsigned int Scr_GetLineInfo( const char *buf, unsigned int sourcePos, int *col,
 	return lineNum;
 }
 
-/*
-==============
-Scr_PrintSourcePos
-==============
-*/
 void Scr_PrintSourcePos( conChannel_t channel, const char *filename, const char *buf, unsigned int sourcePos )
 {
 	char line[MAX_STRING_CHARS];
@@ -828,11 +728,6 @@ void Scr_PrintSourcePos( conChannel_t channel, const char *filename, const char 
 	Com_PrintMessage(channel, "*\n");
 }
 
-/*
-==============
-Scr_GetSourcePos
-==============
-*/
 int Scr_GetSourcePos( unsigned int bufferIndex, unsigned int sourcePos, char *outBuf, int outBufLen )
 {
 	char line[MAX_STRING_CHARS];
@@ -846,11 +741,6 @@ int Scr_GetSourcePos( unsigned int bufferIndex, unsigned int sourcePos, char *ou
 	return lineNum;
 }
 
-/*
-==============
-Scr_GetSourceBuffer
-==============
-*/
 unsigned int Scr_GetSourceBuffer( const char *codePos )
 {
 	int bufferIndex;
@@ -874,11 +764,6 @@ unsigned int Scr_GetSourceBuffer( const char *codePos )
 	return bufferIndex;
 }
 
-/*
-==============
-Scr_PrintPrevCodePos
-==============
-*/
 void Scr_PrintPrevCodePos( conChannel_t channel, const char *codePos, unsigned int index )
 {
 	unsigned int bufferIndex;
@@ -912,11 +797,6 @@ void Scr_PrintPrevCodePos( conChannel_t channel, const char *codePos, unsigned i
 	}
 }
 
-/*
-==============
-Scr_GetCodePos
-==============
-*/
 void Scr_GetCodePos( const char *codePos, unsigned int index, char *outBuf, int outBufLen )
 {
 	Scr_SourcePos_t pos;
@@ -932,11 +812,6 @@ void Scr_GetCodePos( const char *codePos, unsigned int index, char *outBuf, int 
 	Scr_GetSourcePos(pos.bufferIndex, pos.sourcePos, outBuf, outBufLen);
 }
 
-/*
-==============
-Scr_GetFileAndLine
-==============
-*/
 void Scr_GetFileAndLine( const char *codePos, char **filename, int *linenum )
 {
 	OpcodeLookup *opcodeLookup;
@@ -961,11 +836,6 @@ void Scr_GetFileAndLine( const char *codePos, char **filename, int *linenum )
 	}
 }
 
-/*
-==============
-CompileError
-==============
-*/
 void CompileError( unsigned int sourcePos, const char *format, ... )
 {
 	va_list argptr;
@@ -1002,11 +872,6 @@ void CompileError( unsigned int sourcePos, const char *format, ... )
 	}
 }
 
-/*
-==============
-CompileError2
-==============
-*/
 void CompileError2( const char *codePos, const char *msg, ... )
 {
 	va_list argptr;
@@ -1029,11 +894,6 @@ void CompileError2( const char *codePos, const char *msg, ... )
 	Com_Error(ERR_SCRIPT_DROP, "\x15" "script compile error\n(see console for details)");
 }
 
-/*
-==============
-RuntimeErrorInternal
-==============
-*/
 void RuntimeErrorInternal( conChannel_t channel, const char *codePos, unsigned int index, const char *msg )
 {
 	int i;
@@ -1059,11 +919,6 @@ void RuntimeErrorInternal( conChannel_t channel, const char *codePos, unsigned i
 	Com_PrintMessage(channel, "************************************\n");
 }
 
-/*
-==============
-RuntimeError
-==============
-*/
 void RuntimeError( const char *codePos, unsigned int index, const char *msg, const char *dialogMessage )
 {
 	bool abort_on_error;
@@ -1100,21 +955,11 @@ error:
 	}
 }
 
-/*
-==============
-node1_
-==============
-*/
 sval_u node1_( sval_u val1 )
 {
 	return val1;
 }
 
-/*
-==============
-node_pos
-==============
-*/
 sval_u node_pos( unsigned int sourcePos )
 {
 	sval_u result;
@@ -1123,11 +968,6 @@ sval_u node_pos( unsigned int sourcePos )
 	return result;
 }
 
-/*
-==============
-node0
-==============
-*/
 sval_u node0( int type )
 {
 	sval_u result;
@@ -1137,11 +977,6 @@ sval_u node0( int type )
 	return result;
 }
 
-/*
-==============
-node1
-==============
-*/
 sval_u node1( int type, sval_u val1 )
 {
 	sval_u result;
@@ -1152,11 +987,6 @@ sval_u node1( int type, sval_u val1 )
 	return result;
 }
 
-/*
-==============
-node2
-==============
-*/
 sval_u node2( int type, sval_u val1, sval_u val2 )
 {
 	sval_u result;
@@ -1168,11 +998,6 @@ sval_u node2( int type, sval_u val1, sval_u val2 )
 	return result;
 }
 
-/*
-==============
-node2_
-==============
-*/
 sval_u node2_( sval_u val1, sval_u val2 )
 {
 	sval_u result;
@@ -1183,11 +1008,6 @@ sval_u node2_( sval_u val1, sval_u val2 )
 	return result;
 }
 
-/*
-==============
-node3
-==============
-*/
 sval_u node3( int type, sval_u val1, sval_u val2, sval_u val3 )
 {
 	sval_u result;
@@ -1200,11 +1020,6 @@ sval_u node3( int type, sval_u val1, sval_u val2, sval_u val3 )
 	return result;
 }
 
-/*
-==============
-node3_
-==============
-*/
 sval_u node3_( sval_u val1, sval_u val2, sval_u val3 )
 {
 	sval_u result;
@@ -1216,11 +1031,6 @@ sval_u node3_( sval_u val1, sval_u val2, sval_u val3 )
 	return result;
 }
 
-/*
-==============
-node4
-==============
-*/
 sval_u node4( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4 )
 {
 	sval_u result;
@@ -1234,11 +1044,6 @@ sval_u node4( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4 )
 	return result;
 }
 
-/*
-==============
-node4_
-==============
-*/
 sval_u node4_( sval_u val1, sval_u val2, sval_u val3, sval_u val4 )
 {
 	sval_u result;
@@ -1251,11 +1056,6 @@ sval_u node4_( sval_u val1, sval_u val2, sval_u val3, sval_u val4 )
 	return result;
 }
 
-/*
-==============
-node5
-==============
-*/
 sval_u node5( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval_u val5 )
 {
 	sval_u result;
@@ -1270,11 +1070,6 @@ sval_u node5( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval
 	return result;
 }
 
-/*
-==============
-node6
-==============
-*/
 sval_u node6( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval_u val5, sval_u val6 )
 {
 	sval_u result;
@@ -1290,11 +1085,6 @@ sval_u node6( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval
 	return result;
 }
 
-/*
-==============
-node7
-==============
-*/
 sval_u node7( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval_u val5, sval_u val6, sval_u val7 )
 {
 	sval_u result;
@@ -1311,11 +1101,6 @@ sval_u node7( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval
 	return result;
 }
 
-/*
-==============
-node8
-==============
-*/
 sval_u node8( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval_u val5, sval_u val6, sval_u val7, sval_u val8 )
 {
 	sval_u result;
@@ -1333,11 +1118,6 @@ sval_u node8( int type, sval_u val1, sval_u val2, sval_u val3, sval_u val4, sval
 	return result;
 }
 
-/*
-==============
-linked_list_end
-==============
-*/
 sval_u linked_list_end( sval_u val1 )
 {
 	sval_u list;
@@ -1352,11 +1132,6 @@ sval_u linked_list_end( sval_u val1 )
 	return list;
 }
 
-/*
-==============
-prepend_node
-==============
-*/
 sval_u prepend_node( sval_u val1, sval_u list )
 {
 	sval_u *node;
@@ -1368,11 +1143,6 @@ sval_u prepend_node( sval_u val1, sval_u list )
 	return list;
 }
 
-/*
-==============
-append_node
-==============
-*/
 sval_u append_node( sval_u list, sval_u val1 )
 {
 	sval_u *node;
@@ -1385,11 +1155,6 @@ sval_u append_node( sval_u list, sval_u val1 )
 	return list;
 }
 
-/*
-==============
-concat_list
-==============
-*/
 sval_u concat_list( sval_u list1, sval_u list2 )
 {
 	list1.node[1].node[1].node = list2.node[0].node;
@@ -1397,5 +1162,5 @@ sval_u concat_list( sval_u list1, sval_u list2 )
 	return list1;
 }
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static char scr_parser_unreferenced[160];

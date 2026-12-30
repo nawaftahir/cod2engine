@@ -1,8 +1,7 @@
-// Original file name unknown. Effects dvars; the dedicated server never
-// registers them, so every pointer stays null.
+// original file name unknown
 #include "../qcommon/qcommon.h"
 
-// Unreferenced storage; original declarations unknown (sized from the layout).
+// original declaration unknown
 static int fxDvarUnknown0[16];
 static int fxDvarUnknown1;
 static int fxDvarUnknown2;

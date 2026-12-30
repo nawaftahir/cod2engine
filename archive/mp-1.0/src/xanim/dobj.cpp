@@ -1631,7 +1631,6 @@ qboolean DObjSetLocalBoneIndex(const DObj_s *obj, int *partBits, int boneIndex, 
 	return true;
 }
 
-// retail 0x485fc0, ri.DObjSetModel
 void DObjSetModel(DObj_s *obj, XModel *model)
 {
 	obj->skel = &model->parts->skel;

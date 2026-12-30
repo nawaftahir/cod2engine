@@ -1,13 +1,11 @@
 #include "../qcommon/qcommon.h"
 #include "../universal/com_sndalias.h"
 
-// names follow CoD2rev; the binary carries no symbols for these two
 void FX_InitServer( void );
 void Sys_LoadingKeepAlive( void );
 
 qboolean gameInitialized = qfalse;
 
-// the cache sits on a 128-byte boundary
 char g_sv_skel_memory[MAX_GENTITIES * MAX_MODELS] __attribute__((aligned(128)));
 char *g_sv_skel_memory_start;
 int g_sv_skel_warn_count;
@@ -16,8 +14,6 @@ int sv_serverId_value;
 
 #define SKEL_MEM_ALIGNMENT 16
 
-// 1.0 calls this from the dedicated build too; the sound header only
-// declares it for the client.
 extern void Com_UnloadSoundAliases( snd_alias_system_t system );
 
 // these functions must be used instead of pointer arithmetic, because
@@ -130,11 +126,6 @@ void SV_SetBrushModel( gentity_t *ent )
 	SV_LinkEntity(ent);       // FIXME: remove
 }
 
-/*
-===============
-SV_inSnapshot
-===============
-*/
 qboolean SV_inSnapshot( const vec3_t origin, int iEntityNum )
 {
 	gentity_t *ent;
@@ -227,11 +218,6 @@ qboolean SV_inSnapshot( const vec3_t origin, int iEntityNum )
 	return BoxDistSqrdExceeds(ent->r.absmin, ent->r.absmax, origin, fogOpaqueDistSqrd) == 0;
 }
 
-/*
-===============
-SV_EntityContact
-===============
-*/
 qboolean SV_EntityContact( const vec3_t mins, const vec3_t maxs, const gentity_t *gEnt )
 {
 	unsigned int model;
@@ -299,11 +285,6 @@ void SV_GetServerinfo( char *buffer, int bufferSize )
 	I_strncpyz(buffer, Dvar_InfoString(DVAR_SERVERINFO | DVAR_SERVERINFO_NOUPDATE), bufferSize);
 }
 
-/*
-===============
-SV_Hunk_AllocInternal
-===============
-*/
 void* SV_Hunk_AllocInternal( int size )
 {
 	if ( sv.state != SS_LOADING )
@@ -312,11 +293,6 @@ void* SV_Hunk_AllocInternal( int size )
 	return Hunk_Alloc(size);
 }
 
-/*
-===============
-SV_Hunk_AllocAlignInternal
-===============
-*/
 void* SV_Hunk_AllocAlignInternal( int size, int aligment )
 {
 	if ( sv.state != SS_LOADING )
@@ -325,21 +301,11 @@ void* SV_Hunk_AllocAlignInternal( int size, int aligment )
 	return Hunk_AllocAlignInternal(size, aligment);
 }
 
-/*
-===============
-SV_Hunk_AllocateTempMemoryInternal
-===============
-*/
 void* SV_Hunk_AllocateTempMemoryInternal( int size )
 {
 	return Hunk_AllocateTempMemory(size);
 }
 
-/*
-===============
-SV_Hunk_FreeTempMemoryInternal
-===============
-*/
 void SV_Hunk_FreeTempMemoryInternal( void *buf )
 {
 	Hunk_FreeTempMemory(buf);
@@ -370,31 +336,16 @@ void SV_GetUsercmd( int clientNum, usercmd_t *cmd )
 	*cmd = svs.clients[clientNum].lastUsercmd;
 }
 
-/*
-===============
-SV_AllocXModelPrecache
-===============
-*/
 void *SV_AllocXModelPrecache( int size )
 {
 	return Hunk_Alloc(size);
 }
 
-/*
-===============
-SV_AllocXModelPrecacheColl
-===============
-*/
 void *SV_AllocXModelPrecacheColl( int size )
 {
 	return Hunk_Alloc(size);
 }
 
-/*
-===============
-SV_XModelGet
-===============
-*/
 XModel* SV_XModelGet( const char *name )
 {
 	if ( !Com_ValidXModelName(name) )
@@ -403,11 +354,6 @@ XModel* SV_XModelGet( const char *name )
 	return XModelPrecache(name + 7, SV_AllocXModelPrecache, SV_AllocXModelPrecacheColl);
 }
 
-/*
-===============
-SV_DObjDumpInfo
-===============
-*/
 void SV_DObjDumpInfo( gentity_t *ent )
 {
 	DObj *obj;
@@ -425,11 +371,6 @@ void SV_DObjDumpInfo( gentity_t *ent )
 		DObjDumpInfo(obj);
 }
 
-/*
-===============
-SV_ResetSkeletonCache
-===============
-*/
 void SV_ResetSkeletonCache()
 {
 	if ( !++sv.skelTimeStamp )
@@ -439,11 +380,6 @@ void SV_ResetSkeletonCache()
 	sv.skelMemPos = 0;
 }
 
-/*
-===============
-SV_AllocSkelMemory
-===============
-*/
 char* SV_AllocSkelMemory( unsigned int size )
 {
 	char *pos;
@@ -474,11 +410,6 @@ char* SV_AllocSkelMemory( unsigned int size )
 	return ret;
 }
 
-/*
-===============
-SV_DObjCreateSkelForBone
-===============
-*/
 int SV_DObjCreateSkelForBone( gentity_t *ent, int boneIndex )
 {
 	DObj *obj;
@@ -503,11 +434,6 @@ int SV_DObjCreateSkelForBone( gentity_t *ent, int boneIndex )
 	return result;
 }
 
-/*
-===============
-SV_DObjCreateSkelForBones
-===============
-*/
 int SV_DObjCreateSkelForBones( gentity_t *ent, int *partBits )
 {
 	DObj *obj;
@@ -532,11 +458,6 @@ int SV_DObjCreateSkelForBones( gentity_t *ent, int *partBits )
 	return result;
 }
 
-/*
-===============
-SV_DObjUpdateServerTime
-===============
-*/
 int SV_DObjUpdateServerTime( gentity_t *ent, float dtime, int bNotify )
 {
 	DObj *obj;
@@ -556,11 +477,6 @@ int SV_DObjUpdateServerTime( gentity_t *ent, float dtime, int bNotify )
 	return result;
 }
 
-/*
-===============
-SV_DObjInitServerTime
-===============
-*/
 void SV_DObjInitServerTime( gentity_t *ent, float dtime )
 {
 	DObj *obj;
@@ -573,11 +489,6 @@ void SV_DObjInitServerTime( gentity_t *ent, float dtime )
 	DObjInitServerTime(obj, dtime);
 }
 
-/*
-===============
-SV_DObjGetHierarchyBits
-===============
-*/
 void SV_DObjGetHierarchyBits( gentity_t *ent, int boneIndex, int *partBits )
 {
 	DObj *obj;
@@ -586,11 +497,6 @@ void SV_DObjGetHierarchyBits( gentity_t *ent, int boneIndex, int *partBits )
 	DObjGetHierarchyBits(obj, boneIndex, partBits);
 }
 
-/*
-===============
-SV_DObjCalcAnim
-===============
-*/
 void SV_DObjCalcAnim( gentity_t *ent, int *partBits )
 {
 	DObj *obj;
@@ -599,11 +505,6 @@ void SV_DObjCalcAnim( gentity_t *ent, int *partBits )
 	DObjCalcAnim(obj, partBits);
 }
 
-/*
-===============
-SV_DObjCalcSkel
-===============
-*/
 void SV_DObjCalcSkel( gentity_t *ent, int *partBits )
 {
 	DObj *obj;
@@ -612,11 +513,6 @@ void SV_DObjCalcSkel( gentity_t *ent, int *partBits )
 	DObjCalcSkel(obj, partBits);
 }
 
-/*
-===============
-SV_DObjNumBones
-===============
-*/
 int SV_DObjNumBones( gentity_t *ent )
 {
 	DObj *obj;
@@ -625,11 +521,6 @@ int SV_DObjNumBones( gentity_t *ent )
 	return DObjNumBones(obj);
 }
 
-/*
-===============
-SV_DObjGetBoneIndex
-===============
-*/
 int SV_DObjGetBoneIndex( const gentity_t *ent, unsigned int boneName )
 {
 	DObj *obj;
@@ -649,11 +540,6 @@ int SV_DObjGetBoneIndex( const gentity_t *ent, unsigned int boneName )
 	return result;
 }
 
-/*
-===============
-SV_DObjGetMatrixArray
-===============
-*/
 DObjAnimMat* SV_DObjGetMatrixArray( gentity_t *ent )
 {
 	DObj *obj;
@@ -662,11 +548,6 @@ DObjAnimMat* SV_DObjGetMatrixArray( gentity_t *ent )
 	return DObjGetRotTransArray(obj);
 }
 
-/*
-===============
-SV_DObjDisplayAnim
-===============
-*/
 void SV_DObjDisplayAnim( gentity_t *ent )
 {
 	DObj *obj;
@@ -679,11 +560,6 @@ void SV_DObjDisplayAnim( gentity_t *ent )
 	DObjDisplayAnim(obj);
 }
 
-/*
-===============
-SV_DObjGetRotTransArray
-===============
-*/
 DObjAnimMat* SV_DObjGetRotTransArray( gentity_t *ent )
 {
 	DObj *obj;
@@ -692,11 +568,6 @@ DObjAnimMat* SV_DObjGetRotTransArray( gentity_t *ent )
 	return DObjGetRotTransArray(obj);
 }
 
-/*
-===============
-SV_DObjSetRotTransIndex
-===============
-*/
 int SV_DObjSetRotTransIndex( const gentity_t *ent, int *partBits, int boneIndex )
 {
 	DObj *obj;
@@ -705,11 +576,6 @@ int SV_DObjSetRotTransIndex( const gentity_t *ent, int *partBits, int boneIndex 
 	return DObjSetRotTransIndex(obj, partBits, boneIndex);
 }
 
-/*
-===============
-SV_DObjSetControlRotTransIndex
-===============
-*/
 int SV_DObjSetControlRotTransIndex( const gentity_t *ent, int *partBits, int boneIndex )
 {
 	DObj *obj;
@@ -718,11 +584,6 @@ int SV_DObjSetControlRotTransIndex( const gentity_t *ent, int *partBits, int bon
 	return DObjSetControlRotTransIndex(obj, partBits, boneIndex);
 }
 
-/*
-===============
-SV_DObjGetTree
-===============
-*/
 XAnimTree_s* SV_DObjGetTree( gentity_t *ent )
 {
 	DObj *obj;
@@ -735,21 +596,11 @@ XAnimTree_s* SV_DObjGetTree( gentity_t *ent )
 	return NULL;
 }
 
-/*
-===============
-SV_XModelDebugBoxes
-===============
-*/
 void SV_XModelDebugBoxes( gentity_s *ent )
 {
 	;
 }
 
-/*
-====================
-SV_MapExists
-====================
-*/
 qboolean SV_MapExists( const char *name )
 {
 	const char *basename;
@@ -761,51 +612,26 @@ qboolean SV_MapExists( const char *name )
 	return FS_ReadFile(fullpath, 0) >= 0;
 }
 
-/*
-===============
-SV_ResetEntityParsePoint
-===============
-*/
 void SV_ResetEntityParsePoint()
 {
 	sv.entityParsePoint = CM_EntityString();
 }
 
-/*
-===============
-SV_DObjExists
-===============
-*/
 qboolean SV_DObjExists( gentity_t *ent )
 {
 	return Com_GetServerDObj(ent->s.number) != NULL;
 }
 
-/*
-===============
-SV_SetWeaponInfoMemory
-===============
-*/
 void SV_SetWeaponInfoMemory()
 {
 	Com_SetWeaponInfoMemory(1);
 }
 
-/*
-===============
-SV_FreeWeaponInfoMemory
-===============
-*/
 void SV_FreeWeaponInfoMemory()
 {
 	Com_FreeWeaponInfoMemory(1);
 }
 
-/*
-====================
-SV_GetEntityToken
-====================
-*/
 qboolean SV_GetEntityToken( char *buffer, int bufferSize )
 {
 	const char *s;
@@ -816,11 +642,6 @@ qboolean SV_GetEntityToken( char *buffer, int bufferSize )
 	return sv.entityParsePoint || *s;
 }
 
-/*
-===============
-SV_GetGuid
-===============
-*/
 int SV_GetGuid( int clientNum )
 {
 	assert(sv_maxclients);
@@ -833,22 +654,12 @@ int SV_GetGuid( int clientNum )
 	return svs.clients[clientNum].guid;
 }
 
-/*
-====================
-SV_GetClientPing
-====================
-*/
 int SV_GetClientPing( int clientNum )
 {
 	assert(clientNum >= 0 && clientNum < MAX_CLIENTS);
 	return svs.clients[clientNum].ping;
 }
 
-/*
-====================
-SV_IsLocalClient
-====================
-*/
 qboolean SV_IsLocalClient( int clientNum )
 {
 	assert(clientNum >= 0 && clientNum < MAX_CLIENTS);
@@ -878,11 +689,6 @@ void SV_ShutdownGameProgs()
 	gameInitialized = qfalse;
 }
 
-/*
-===============
-SV_SetGametype
-===============
-*/
 void SV_SetGametype()
 {
 	char *pszGametype;
@@ -980,7 +786,6 @@ See if the current console command is claimed by the game
 */
 qboolean SV_GameCommand( void )
 {
-	// tests sv.state inline here rather than through SV_Loaded()
 	if ( sv.state != SS_GAME )
 	{
 		return qfalse;

@@ -31,21 +31,11 @@ void PM_Weapon_Idle( playerState_t *ps );
 void PM_ExitBinocularsQuick( playerState_t *ps );
 WeaponDef *BG_LoadWeaponDef( const char *folder, const char *name );
 
-/*
-===============
-BG_ShutdownWeaponDefFiles
-===============
-*/
 void BG_ShutdownWeaponDefFiles()
 {
 	bg_iNumWeapons = 0;
 }
 
-/*
-===============
-BG_FillInWeaponItems
-===============
-*/
 void BG_FillInWeaponItems( int weapIndex )
 {
 	WeaponDef *weapDef;
@@ -70,11 +60,6 @@ void BG_FillInWeaponItems( int weapIndex )
 	item->giClipIndex = weapDef->clipIndex;
 }
 
-/*
-===============
-BG_FillInAmmoItems
-===============
-*/
 void BG_FillInAmmoItems( int (*regWeap)(int) )
 {
 	int itemIdx;
@@ -136,11 +121,6 @@ void BG_FillInAmmoItems( int (*regWeap)(int) )
 	}
 }
 
-/*
-===============
-BG_SetupAmmoIndexes
-===============
-*/
 void BG_SetupAmmoIndexes( int weapIndex )
 {
 	WeaponDef *weapDef;
@@ -186,11 +166,6 @@ void BG_SetupAmmoIndexes( int weapIndex )
 	bg_iNumAmmoTypes++;
 }
 
-/*
-===============
-BG_SetupSharedAmmoIndexes
-===============
-*/
 void BG_SetupSharedAmmoIndexes( int weapIndex )
 {
 	int sharedAmmoIndex;
@@ -244,11 +219,6 @@ void BG_SetupSharedAmmoIndexes( int weapIndex )
 	bg_iNumSharedAmmoCaps++;
 }
 
-/*
-===============
-BG_SetupClipIndexes
-===============
-*/
 void BG_SetupClipIndexes( int weapIndex )
 {
 	int clipIndex;
@@ -293,11 +263,6 @@ void BG_SetupClipIndexes( int weapIndex )
 	bg_iNumWeapClips++;
 }
 
-/*
-===============
-BG_SetupWeaponAlts
-===============
-*/
 void BG_SetupWeaponAlts( int weapIndex, int (*regWeap)(int) )
 {
 	int altWeapIndex;
@@ -325,11 +290,6 @@ void BG_SetupWeaponAlts( int weapIndex, int (*regWeap)(int) )
 		Com_Error(ERR_DROP, "\x15" "weapon '%s' does not have same slotStackable setting as its alt weapon '%s'", weapDef->szInternalName, altWeapDef->szInternalName);
 }
 
-/*
-===============
-BG_ClearWeaponDef
-===============
-*/
 void BG_ClearWeaponDef()
 {
 	int itemIdx;
@@ -354,11 +314,6 @@ void BG_ClearWeaponDef()
 	BG_InitWeaponStrings();
 }
 
-/*
-===============
-BG_SetupWeaponIndex
-===============
-*/
 void BG_SetupWeaponIndex( int weapIndex )
 {
 	BG_SetupAmmoIndexes(weapIndex);
@@ -367,11 +322,6 @@ void BG_SetupWeaponIndex( int weapIndex )
 	BG_FillInWeaponItems(weapIndex);
 }
 
-/*
-===============
-BG_SetupWeaponDef
-===============
-*/
 int BG_SetupWeaponDef( WeaponDef *weapDef, int (*regWeap)(int) )
 {
 	int weapIndex;
@@ -392,11 +342,6 @@ int BG_SetupWeaponDef( WeaponDef *weapDef, int (*regWeap)(int) )
 	return weapIndex;
 }
 
-/*
-===============
-BG_FillInAllWeaponItems
-===============
-*/
 void BG_FillInAllWeaponItems()
 {
 	int weaponIndex;
@@ -425,11 +370,6 @@ void PM_StartWeaponAnim( playerState_t *ps, int anim )
 	ps->weapAnim = ( anim | ( ps->weapAnim & ANIM_TOGGLEBIT ) ^ ANIM_TOGGLEBIT );
 }
 
-/*
-===============
-PM_ContinueWeaponAnim
-===============
-*/
 void PM_ContinueWeaponAnim( playerState_t *ps, int anim )
 {
 	assert(ps);
@@ -442,21 +382,11 @@ void PM_ContinueWeaponAnim( playerState_t *ps, int anim )
 	PM_StartWeaponAnim(ps, anim);
 }
 
-/*
-===============
-BG_GetWeaponDef
-===============
-*/
 WeaponDef *BG_GetWeaponDef( int iWeapon )
 {
 	return bg_weaponDefs[iWeapon];
 }
 
-/*
-===============
-CG_SetWeaponDefToDefaultWeapon
-===============
-*/
 void CG_SetWeaponDefToDefaultWeapon( int iWeapon )
 {
 	int animIter;
@@ -478,101 +408,51 @@ void CG_SetWeaponDefToDefaultWeapon( int iWeapon )
 	}
 }
 
-/*
-===============
-BG_GetNumWeapons
-===============
-*/
 int BG_GetNumWeapons()
 {
 	return bg_iNumWeapons;
 }
 
-/*
-===============
-BG_GetNumAmmoTypes
-===============
-*/
 int BG_GetNumAmmoTypes()
 {
 	return bg_iNumAmmoTypes;
 }
 
-/*
-===============
-BG_GetAmmoTypeMax
-===============
-*/
 int BG_GetAmmoTypeMax( int iAmmoIndex )
 {
 	return bg_weapAmmoTypes[iAmmoIndex]->maxAmmo;
 }
 
-/*
-===============
-BG_GetNumAmmoClips
-===============
-*/
 int BG_GetNumAmmoClips()
 {
 	return bg_iNumWeapClips;
 }
 
-/*
-===============
-BG_GetAmmoClipSize
-===============
-*/
 int BG_GetAmmoClipSize( int iClipIndex )
 {
 	return bg_weapClips[iClipIndex]->clipSize;
 }
 
-/*
-===============
-BG_GetSharedAmmoCapSize
-===============
-*/
 int BG_GetSharedAmmoCapSize( int iAmmoIndex )
 {
 	return bg_sharedAmmoCaps[iAmmoIndex]->sharedAmmoCap;
 }
 
-/*
-===============
-BG_GetSharedAmmoCapName
-===============
-*/
 const char *BG_GetSharedAmmoCapName( int iAmmoIndex )
 {
 	return bg_sharedAmmoCaps[iAmmoIndex]->sharedAmmoCapName;
 }
 
-/*
-===============
-BG_GetAmmoTypeName
-===============
-*/
 const char *BG_GetAmmoTypeName( int iAmmoIndex )
 {
 	return bg_weapAmmoTypes[iAmmoIndex]->ammoName;
 }
 
-/*
-===============
-BG_GetAmmoClipName
-===============
-*/
 const char *BG_GetAmmoClipName( int iClipIndex )
 {
 	return bg_weapClips[iClipIndex]->clipName;
 }
 
-/*
-===============
-BG_GetAmmoTypeForName
-===============
-*/
 int BG_GetAmmoTypeForName( const char *name )
 {
 	int curAmmoIndex;
@@ -589,11 +469,6 @@ int BG_GetAmmoTypeForName( const char *name )
 	return 0;
 }
 
-/*
-===============
-BG_GetAmmoClipForName
-===============
-*/
 int BG_GetAmmoClipForName( const char *name )
 {
 	int curClipIndex;
@@ -610,11 +485,6 @@ int BG_GetAmmoClipForName( const char *name )
 	return 0;
 }
 
-/*
-===============
-BG_FindWeaponIndexForName
-===============
-*/
 int BG_FindWeaponIndexForName( const char *name )
 {
 	int curWeaponIndex;
@@ -630,11 +500,6 @@ int BG_FindWeaponIndexForName( const char *name )
 	return WP_NONE;
 }
 
-/*
-===============
-BG_GetWeaponIndexForName
-===============
-*/
 int BG_GetWeaponIndexForName( const char *name, int (*regWeap)(int) )
 {
 	int weapIndex;
@@ -663,21 +528,11 @@ int BG_GetWeaponIndexForName( const char *name, int (*regWeap)(int) )
 	return BG_SetupWeaponDef(weapDef, regWeap);
 }
 
-/*
-===============
-CG_GetWeaponIndexForName
-===============
-*/
 int CG_GetWeaponIndexForName( const char *name )
 {
 	return BG_GetWeaponIndexForName(name, WP_NONE);
 }
 
-/*
-===============
-BG_GetBinocularWeaponIndex
-===============
-*/
 int BG_GetBinocularWeaponIndex()
 {
 	int curWeaponIndex;
@@ -693,17 +548,6 @@ int BG_GetBinocularWeaponIndex()
 	return WP_NONE;
 }
 
-/*
-===============
-BG_GetFirstEquippedOffhand
-===============
-*/
-
-/*
-===============
-BG_GetViewmodelWeaponIndex
-===============
-*/
 int BG_GetViewmodelWeaponIndex( const playerState_t *ps )
 {
 	assert(ps);
@@ -720,12 +564,6 @@ int BG_GetViewmodelWeaponIndex( const playerState_t *ps )
 
 	return ps->weapon;
 }
-
-/*
-===============
-BG_GetFirstAvailableOffhand
-===============
-*/
 
 int BG_GetFirstAvailableOffhand( const playerState_t *ps, int offhandSlot )
 {
@@ -786,31 +624,16 @@ int BG_GetFirstEquippedOffhand( const playerState_t *ps, int offhandSlot )
 	return WP_NONE;
 }
 
-/*
-===============
-BG_IsAimDownSightWeapon
-===============
-*/
 qboolean BG_IsAimDownSightWeapon( int iWeapon )
 {
 	return BG_GetWeaponDef(iWeapon)->aimDownSight;
 }
 
-/*
-===============
-BG_ValidateWeaponNumber
-===============
-*/
 bool BG_ValidateWeaponNumber( int weaponIndex )
 {
 	return weaponIndex >= WP_NONE && weaponIndex <= BG_GetNumWeapons();
 }
 
-/*
-===============
-BG_DoesWeaponRequireSlot
-===============
-*/
 bool BG_DoesWeaponRequireSlot( int weaponIndex )
 {
 	const unsigned int *weaponSlot;
@@ -819,22 +642,12 @@ bool BG_DoesWeaponRequireSlot( int weaponIndex )
 	return *weaponSlot == SLOT_PRIMARY || *weaponSlot == SLOT_PRIMARYB;
 }
 
-/*
-===============
-BG_IsAnyEmptyPrimaryWeaponSlot
-===============
-*/
 bool BG_IsAnyEmptyPrimaryWeaponSlot( const playerState_t *ps )
 {
 	assert(ps);
 	return !ps->weaponslots[SLOT_PRIMARY] || !ps->weaponslots[SLOT_PRIMARYB];
 }
 
-/*
-===============
-BG_IsWeaponValid
-===============
-*/
 bool BG_IsWeaponValid( const playerState_t *ps, int weaponIndex )
 {
 	bool valid;
@@ -873,11 +686,6 @@ bool BG_IsWeaponValid( const playerState_t *ps, int weaponIndex )
 	return valid;
 }
 
-/*
-===============
-BG_DoesWeaponNeedSlot
-===============
-*/
 bool BG_DoesWeaponNeedSlot( int weaponIndex )
 {
 	WeaponDef *weapDef;
@@ -896,11 +704,6 @@ bool BG_DoesWeaponNeedSlot( int weaponIndex )
 	return true;
 }
 
-/*
-===============
-BG_TakePlayerWeapon
-===============
-*/
 int BG_TakePlayerWeapon( playerState_t *pPS, int iWeaponIndex )
 {
 	int curWeaponIndex;
@@ -962,11 +765,6 @@ int BG_TakePlayerWeapon( playerState_t *pPS, int iWeaponIndex )
 	return qtrue;
 }
 
-/*
-===============
-BG_GetAmmoClipSize
-===============
-*/
 qboolean BG_SetPlayerWeaponForSlot( playerState_t *ps, int slot, int weaponIndex )
 {
 	int weaponSlot;
@@ -1000,11 +798,6 @@ qboolean BG_SetPlayerWeaponForSlot( playerState_t *ps, int slot, int weaponIndex
 	return qtrue;
 }
 
-/*
-===============
-BG_IsPlayerWeaponInSlot
-===============
-*/
 int BG_IsPlayerWeaponInSlot( playerState_t *pPS, int iWeaponIndex, qboolean bAnyMode )
 {
 	int index;
@@ -1050,11 +843,6 @@ int BG_IsPlayerWeaponInSlot( playerState_t *pPS, int iWeaponIndex, qboolean bAny
 	return SLOT_NONE;
 }
 
-/*
-===============
-BG_GetEmptySlotForWeapon
-===============
-*/
 int BG_GetEmptySlotForWeapon( playerState_t *pPS, int iWeaponIndex )
 {
 	unsigned int weaponSlot;
@@ -1077,11 +865,6 @@ int BG_GetEmptySlotForWeapon( playerState_t *pPS, int iWeaponIndex )
 	return SLOT_NONE;
 }
 
-/*
-===============
-BG_GetStackSlotForWeapon
-===============
-*/
 int BG_GetStackSlotForWeapon( const playerState_t *pPS, int iWeaponIndex, unsigned int preferedSlot )
 {
 	WeaponDef *weapDef;
@@ -1132,8 +915,6 @@ int BG_GetStackSlotForWeapon( const playerState_t *pPS, int iWeaponIndex, unsign
 	return SLOT_NONE;
 }
 
-// Unreferenced; the original name did not survive.
-// True if altWeaponIndex is reachable from weaponIndex's alt-weapon chain.
 qboolean BG_IsInAltWeaponChain( int weaponIndex, int altWeaponIndex )
 {
 	int index;
@@ -1150,11 +931,6 @@ qboolean BG_IsInAltWeaponChain( int weaponIndex, int altWeaponIndex )
 	return qfalse;
 }
 
-/*
-===============
-BG_GetMaxPickupableAmmo
-===============
-*/
 int BG_GetMaxPickupableAmmo( const playerState_t *ps, int weaponIndex )
 {
 	int curWeaponIndex;
@@ -1224,11 +1000,6 @@ int BG_GetMaxPickupableAmmo( const playerState_t *ps, int weaponIndex )
 	return ammo;
 }
 
-/*
-===============
-BG_GetTotalAmmoReserve
-===============
-*/
 int BG_GetTotalAmmoReserve( const playerState_t *ps, int weaponIndex )
 {
 	int curWeaponIndex;
@@ -1297,11 +1068,6 @@ int BG_GetTotalAmmoReserve( const playerState_t *ps, int weaponIndex )
 	return ammo;
 }
 
-/*
-===============
-BG_GetSpreadForWeapon
-===============
-*/
 void BG_GetSpreadForWeapon( const playerState_t *ps, int weaponIndex, float *minSpread, float *maxSpread )
 {
 	WeaponDef *weapDef;
@@ -1326,21 +1092,11 @@ void BG_GetSpreadForWeapon( const playerState_t *ps, int weaponIndex, float *min
 	}
 }
 
-/*
-===============
-PM_IsBinocularADSAllowed
-===============
-*/
 bool PM_IsBinocularADSAllowed( int iWeaponState )
 {
 	return iWeaponState == WEAPON_BINOCULARS_HOLD || iWeaponState == WEAPON_BINOCULARS_EXIT_ADS;
 }
 
-/*
-===============
-PM_IsAdsAllowed
-===============
-*/
 bool PM_IsAdsAllowed( playerState_t *ps, pml_t *pml )
 {
 	WeaponDef *weapDef;
@@ -1404,11 +1160,6 @@ bool PM_IsAdsAllowed( playerState_t *ps, pml_t *pml )
 	return true;
 }
 
-/*
-===============
-PM_IsBinocularsADS
-===============
-*/
 int PM_IsBinocularsADS( const playerState_t *ps )
 {
 	int result;
@@ -1424,11 +1175,6 @@ int PM_IsBinocularsADS( const playerState_t *ps )
 	return result;
 }
 
-/*
-===============
-PM_UpdateAimDownSightFlag
-===============
-*/
 void PM_UpdateAimDownSightFlag( pmove_t *pm, pml_t *pml )
 {
 	bool adsAllowed;
@@ -1466,11 +1212,6 @@ void PM_UpdateAimDownSightFlag( pmove_t *pm, pml_t *pml )
 		BG_UpdateConditionValue(ps->clientNum, ANIM_COND_WEAPON_POSITION, qfalse, qtrue);
 }
 
-/*
-===============
-PM_ExitAimDownSight
-===============
-*/
 void PM_ExitAimDownSight( playerState_t *ps )
 {
 	assert(ps);
@@ -1478,11 +1219,6 @@ void PM_ExitAimDownSight( playerState_t *ps )
 	ps->pm_flags &= ~PMF_ADS;
 }
 
-/*
-===============
-PM_UpdateAimDownSightLerp
-===============
-*/
 void PM_UpdateAimDownSightLerp( pmove_t *pm, pml_t *pml )
 {
 	WeaponDef *weapDef;
@@ -1568,33 +1304,18 @@ void PM_UpdateAimDownSightLerp( pmove_t *pm, pml_t *pml )
 	}
 }
 
-/*
-===============
-PM_StartHoldBreath
-===============
-*/
 void PM_StartHoldBreath( playerState_t *ps )
 {
 	assert(ps);
 	ps->pm_flags |= PMF_BREATH;
 }
 
-/*
-===============
-PM_EndHoldBreath
-===============
-*/
 void PM_EndHoldBreath( playerState_t *ps )
 {
 	assert(ps);
 	ps->pm_flags &= ~PMF_BREATH;
 }
 
-/*
-===============
-PM_HoldBreathFire
-===============
-*/
 void PM_HoldBreathFire( playerState_t *ps )
 {
 	int breathHoldTime;
@@ -1631,11 +1352,6 @@ void PM_HoldBreathFire( playerState_t *ps )
 	}
 }
 
-/*
-===============
-PM_UpdateHoldBreath
-===============
-*/
 void PM_UpdateHoldBreath( pmove_t *pm, pml_t *pml )
 {
 	WeaponDef *weapDef;
@@ -1715,11 +1431,6 @@ void PM_UpdateHoldBreath( pmove_t *pm, pml_t *pml )
 	ps->holdBreathScale = DiffTrack(targetScale, ps->holdBreathScale, lerp, pml->frametime);
 }
 
-/*
-===============
-PM_InteruptWeaponWithProneMove
-===============
-*/
 qboolean PM_InteruptWeaponWithProneMove( playerState_t *ps )
 {
 	assert(ps);
@@ -1748,41 +1459,21 @@ qboolean PM_InteruptWeaponWithProneMove( playerState_t *ps )
 	return qtrue;
 }
 
-/*
-===============
-BG_ClipForWeapon
-===============
-*/
 int BG_ClipForWeapon( int weapon )
 {
 	return BG_GetWeaponDef(weapon)->clipIndex;
 }
 
-/*
-===============
-BG_AmmoForWeapon
-===============
-*/
 int BG_AmmoForWeapon( int weapon )
 {
 	return BG_GetWeaponDef(weapon)->ammoIndex;
 }
 
-/*
-===============
-BG_WeaponIsClipOnly
-===============
-*/
 int BG_WeaponIsClipOnly( int weapon )
 {
 	return BG_GetWeaponDef(weapon)->clipOnly;
 }
 
-/*
-===============
-BG_WeaponAmmo
-===============
-*/
 int BG_WeaponAmmo( const playerState_t *ps, int weapon )
 {
 	int clipIndex;
@@ -1856,11 +1547,6 @@ void PM_ReloadClip( playerState_t *ps )
 	}
 }
 
-/*
-===============
-PM_WeaponUseAmmo
-===============
-*/
 void PM_WeaponUseAmmo( playerState_t *ps, int weaponIndex, int amount )
 {
 	int clipIndex;
@@ -1871,11 +1557,6 @@ void PM_WeaponUseAmmo( playerState_t *ps, int weaponIndex, int amount )
 	ps->ammoclip[clipIndex] -= amount;
 }
 
-/*
-===============
-PM_WeaponAmmoAvailable
-===============
-*/
 int PM_WeaponAmmoAvailable( playerState_t *ps )
 {
 	int clipIndex;
@@ -1886,11 +1567,6 @@ int PM_WeaponAmmoAvailable( playerState_t *ps )
 	return ps->ammoclip[clipIndex];
 }
 
-/*
-===============
-PM_WeaponClipEmpty
-===============
-*/
 qboolean PM_WeaponClipEmpty( playerState_t *ps )
 {
 	int result;
@@ -1903,11 +1579,6 @@ qboolean PM_WeaponClipEmpty( playerState_t *ps )
 	return result;
 }
 
-/*
-===============
-PM_Weapon_FinishRechamber
-===============
-*/
 void PM_Weapon_FinishRechamber( playerState_t *ps )
 {
 	assert(ps);
@@ -1915,11 +1586,6 @@ void PM_Weapon_FinishRechamber( playerState_t *ps )
 	ps->weaponstate = WEAPON_READY;
 }
 
-/*
-===============
-PM_Weapon_CheckForRechamber
-===============
-*/
 qboolean PM_Weapon_CheckForRechamber( playerState_t *ps, qboolean delayedAction )
 {
 	WeaponDef *weapDef;
@@ -1985,11 +1651,6 @@ qboolean PM_Weapon_CheckForRechamber( playerState_t *ps, qboolean delayedAction 
 	return qfalse;
 }
 
-/*
-===============
-PM_SetWeaponReloadAddAmmoDelay
-===============
-*/
 void PM_SetWeaponReloadAddAmmoDelay( playerState_t *ps )
 {
 	WeaponDef *weapDef;
@@ -2046,11 +1707,6 @@ void PM_SetWeaponReloadAddAmmoDelay( playerState_t *ps )
 	}
 }
 
-/*
-===============
-PM_SetReloadingState
-===============
-*/
 void PM_SetReloadingState( playerState_t *ps )
 {
 	WeaponDef *weapDef;
@@ -2211,11 +1867,6 @@ void PM_BeginWeaponChange( playerState_t *ps, int newweapon )
 
 }
 
-/*
-===============
-PM_Weapon_FinishWeaponChange
-===============
-*/
 void PM_Weapon_FinishWeaponChange( pmove_t *pm )
 {
 	WeaponDef *curWeapDef;
@@ -2313,11 +1964,6 @@ void PM_Weapon_FinishWeaponChange( pmove_t *pm )
 	}
 }
 
-/*
-===============
-PM_Weapon_FinishWeaponRaise
-===============
-*/
 void PM_Weapon_FinishWeaponRaise( playerState_t *ps )
 {
 	assert(ps);
@@ -2327,11 +1973,6 @@ void PM_Weapon_FinishWeaponRaise( playerState_t *ps )
 	PM_StartWeaponAnim(ps, WEAP_IDLE);
 }
 
-/*
-===============
-PM_Weapon_AllowReload
-===============
-*/
 qboolean PM_Weapon_AllowReload( playerState_t *ps )
 {
 	WeaponDef *weapDef;
@@ -2369,11 +2010,6 @@ qboolean PM_Weapon_AllowReload( playerState_t *ps )
 	return qfalse;
 }
 
-/*
-===============
-PM_Weapon_ReloadDelayedAction
-===============
-*/
 void PM_Weapon_ReloadDelayedAction( playerState_t *ps )
 {
 	WeaponDef *weapDef;
@@ -2450,11 +2086,6 @@ void PM_Weapon_ReloadDelayedAction( playerState_t *ps )
 	}
 }
 
-/*
-===============
-PM_Weapon_FinishReloadStart
-===============
-*/
 void PM_Weapon_FinishReloadStart( playerState_t *ps, qboolean delayedAction )
 {
 	WeaponDef *weapDef;
@@ -2498,11 +2129,6 @@ void PM_Weapon_FinishReloadStart( playerState_t *ps, qboolean delayedAction )
 	}
 }
 
-/*
-===============
-PM_Weapon_FinishReload
-===============
-*/
 void PM_Weapon_FinishReload( playerState_t *ps, qboolean delayedAction )
 {
 	WeaponDef *weapDef;
@@ -2560,11 +2186,6 @@ void PM_Weapon_FinishReload( playerState_t *ps, qboolean delayedAction )
 	}
 }
 
-/*
-===============
-PM_Weapon_FinishReloadEnd
-===============
-*/
 void PM_Weapon_FinishReloadEnd( playerState_t *ps )
 {
 	assert(ps);
@@ -2574,11 +2195,6 @@ void PM_Weapon_FinishReloadEnd( playerState_t *ps )
 	PM_StartWeaponAnim(ps, WEAP_IDLE);
 }
 
-/*
-===============
-PM_Weapon_CheckForReload
-===============
-*/
 void PM_Weapon_CheckForReload( pmove_t *pm )
 {
 	WeaponDef *weapDef;
@@ -2600,7 +2216,6 @@ void PM_Weapon_CheckForReload( pmove_t *pm )
 		return;
 	}
 
-	// Using offhand
 	if ( ps->weaponstate >= WEAPON_OFFHAND_INIT && ps->weaponstate <= WEAPON_OFFHAND_END )
 	{
 		return;
@@ -2613,7 +2228,6 @@ void PM_Weapon_CheckForReload( pmove_t *pm )
 		reloadRequested = qtrue;
 	}
 
-	// Deprecated flag, not used
 	if ( ps->pm_flags & PMF_RELOAD )
 	{
 		ps->pm_flags &= ~PMF_RELOAD;
@@ -2676,7 +2290,6 @@ void PM_Weapon_CheckForReload( pmove_t *pm )
 	{
 		if ( ps->weaponstate != WEAPON_FIRING )
 		{
-			// No ammo and player is proning and moving, reload not allowed
 			if ( !(ps->pm_flags & PMF_PRONE) || !pm->cmd.forwardmove && !pm->cmd.rightmove )
 			{
 				doReload = qtrue;
@@ -2812,11 +2425,6 @@ void PM_AdjustAimSpreadScale( pmove_t *pm, pml_t *pml )
 	}
 }
 
-/*
-===============
-PM_Weapon_WeaponTimeAdjust
-===============
-*/
 qboolean PM_Weapon_WeaponTimeAdjust( pmove_t *pm, pml_t *pml )
 {
 	WeaponDef *weapDef;
@@ -2906,11 +2514,6 @@ weaponTimeAdjust_done:
 	return result;
 }
 
-/*
-===============
-PM_Weapon_CheckForChangeWeapon
-===============
-*/
 void PM_Weapon_CheckForChangeWeapon( pmove_t *pm )
 {
 	playerState_t *ps;
@@ -2925,7 +2528,6 @@ void PM_Weapon_CheckForChangeWeapon( pmove_t *pm )
 		return;
 	}
 
-	// Using offhand
 	if ( ps->weaponstate >= WEAPON_OFFHAND_INIT && ps->weaponstate <= WEAPON_OFFHAND_END )
 	{
 		return;
@@ -2998,11 +2600,6 @@ void PM_Weapon_CheckForChangeWeapon( pmove_t *pm )
 	}
 }
 
-/*
-===============
-PM_Weapon_FinishFiring
-===============
-*/
 qboolean PM_Weapon_FinishFiring( pmove_t *pm, qboolean delayedAction )
 {
 	playerState_t *ps;
@@ -3026,11 +2623,6 @@ qboolean PM_Weapon_FinishFiring( pmove_t *pm, qboolean delayedAction )
 	return qfalse;
 }
 
-/*
-===============
-PM_Weapon_StartFiring
-===============
-*/
 void PM_Weapon_StartFiring( playerState_t *ps, qboolean delayedAction )
 {
 	WeaponDef *weapDef;
@@ -3087,17 +2679,11 @@ void PM_Weapon_StartFiring( playerState_t *ps, qboolean delayedAction )
 	PM_SetProneMovementOverride(ps);
 }
 
-// Shots fired per trigger pull; always one in this build.
 int BG_WeaponShotCount( int weapIndex )
 {
 	return 1;
 }
 
-/*
-===============
-PM_Weapon_CheckFiringAmmo
-===============
-*/
 qboolean PM_Weapon_CheckFiringAmmo( playerState_t *ps )
 {
 	WeaponDef *weapDef;
@@ -3147,11 +2733,6 @@ qboolean PM_Weapon_CheckFiringAmmo( playerState_t *ps )
 	return qtrue;
 }
 
-/*
-===============
-PM_Weapon_SetFPSFireAnim
-===============
-*/
 void PM_Weapon_SetFPSFireAnim( playerState_t *ps )
 {
 	int anim;
@@ -3174,11 +2755,6 @@ void PM_Weapon_SetFPSFireAnim( playerState_t *ps )
 	PM_StartWeaponAnim(ps, anim);
 }
 
-/*
-===============
-PM_Weapon_AddFiringAimSpreadScale
-===============
-*/
 void PM_Weapon_AddFiringAimSpreadScale( playerState_t *ps )
 {
 	WeaponDef *weapDef;
@@ -3199,11 +2775,6 @@ void PM_Weapon_AddFiringAimSpreadScale( playerState_t *ps )
 	}
 }
 
-/*
-===============
-PM_Weapon_FireWeapon
-===============
-*/
 void PM_Weapon_FireWeapon( playerState_t *ps, qboolean delayedAction )
 {
 	WeaponDef *weapDef;
@@ -3245,11 +2816,6 @@ void PM_Weapon_FireWeapon( playerState_t *ps, qboolean delayedAction )
 	PM_SwitchIfEmpty(ps);
 }
 
-/*
-===============
-PM_Weapon_FireMelee
-===============
-*/
 void PM_Weapon_FireMelee( playerState_t *ps )
 {
 	WeaponDef *weapDef;
@@ -3268,11 +2834,6 @@ void PM_Weapon_FireMelee( playerState_t *ps )
 	PM_SetProneMovementOverride(ps);
 }
 
-/*
-===============
-PM_Weapon_FinishMelee
-===============
-*/
 void PM_Weapon_FinishMelee( playerState_t *ps )
 {
 	assert(ps);
@@ -3280,11 +2841,6 @@ void PM_Weapon_FinishMelee( playerState_t *ps )
 	ps->weaponstate = WEAPON_READY;
 }
 
-/*
-===============
-PM_Weapon_CheckForMelee
-===============
-*/
 void PM_Weapon_CheckForMelee( pmove_t *pm, qboolean delayedAction )
 {
 	WeaponDef *weapDef;
@@ -3302,7 +2858,6 @@ void PM_Weapon_CheckForMelee( pmove_t *pm, qboolean delayedAction )
 		return;
 	}
 
-	// Using grenade
 	if ( ps->weaponstate >= WEAPON_OFFHAND_INIT && ps->weaponstate <= WEAPON_OFFHAND_END )
 	{
 		return;
@@ -3318,7 +2873,6 @@ void PM_Weapon_CheckForMelee( pmove_t *pm, qboolean delayedAction )
 		return;
 	}
 
-	// Reloading
 	if ( ps->weaponDelay
 	        && ps->weaponstate != WEAPON_RELOADING
 	        && ps->weaponstate != WEAPON_RELOAD_START
@@ -3378,11 +2932,6 @@ void PM_Weapon_CheckForMelee( pmove_t *pm, qboolean delayedAction )
 	}
 }
 
-/*
-===============
-PM_Weapon_Idle
-===============
-*/
 void PM_Weapon_Idle( playerState_t *ps )
 {
 	assert(ps);
@@ -3401,11 +2950,6 @@ void PM_Weapon_Idle( playerState_t *ps )
 	PM_StartWeaponAnim(ps, WEAP_IDLE);
 }
 
-/*
-===============
-PM_Weapon_OffHandInit
-===============
-*/
 void PM_Weapon_OffHandInit( playerState_t *ps )
 {
 	WeaponDef *weapDef;
@@ -3425,11 +2969,6 @@ void PM_Weapon_OffHandInit( playerState_t *ps )
 	PM_StartWeaponAnim(ps, WEAP_EMPTY_DROP);
 }
 
-/*
-===============
-PM_Weapon_OffHandPrepare
-===============
-*/
 void PM_Weapon_OffHandPrepare( playerState_t *ps )
 {
 	WeaponDef *weapDef;
@@ -3450,11 +2989,6 @@ void PM_Weapon_OffHandPrepare( playerState_t *ps )
 	PM_SetProneMovementOverride(ps);
 }
 
-/*
-===============
-PM_Weapon_OffHandHold
-===============
-*/
 void PM_Weapon_OffHandHold( playerState_t *ps )
 {
 	WeaponDef *weapDef;
@@ -3471,11 +3005,6 @@ void PM_Weapon_OffHandHold( playerState_t *ps )
 	ps->grenadeTimeLeft = weapDef->fuseTime;
 }
 
-/*
-===============
-PM_Weapon_OffHand
-===============
-*/
 void PM_Weapon_OffHand( pmove_t *pm )
 {
 	WeaponDef *weapDef;
@@ -3513,11 +3042,6 @@ void PM_Weapon_OffHand( pmove_t *pm )
 	}
 }
 
-/*
-===============
-PM_Weapon_OffHandEnd
-===============
-*/
 void PM_Weapon_OffHandEnd( playerState_t *ps )
 {
 	WeaponDef *weapDef;
@@ -3542,22 +3066,12 @@ void PM_Weapon_OffHandEnd( playerState_t *ps )
 	ps->pm_flags &= ~(PMF_FRAG | PMF_ADS_OVERRIDE);
 }
 
-/*
-===============
-PM_SendEmtpyOffhandEvent
-===============
-*/
 void PM_SendEmtpyOffhandEvent( playerState_t *ps, int offhandSlot )
 {
 	assert(ps);
 	PM_AddEvent(ps, EV_EMPTY_OFFHAND);
 }
 
-/*
-===============
-PM_Weapon_CheckForOffHand
-===============
-*/
 void PM_Weapon_CheckForOffHand( pmove_t *pm )
 {
 	WeaponDef *weapDef;
@@ -3585,7 +3099,6 @@ void PM_Weapon_CheckForOffHand( pmove_t *pm )
 		return;
 	}
 
-	// Using offhand
 	if ( ps->weaponstate >= WEAPON_OFFHAND_INIT && ps->weaponstate <= WEAPON_OFFHAND_END && ps->weaponstate != WEAPON_OFFHAND_END )
 	{
 		return;
@@ -3643,11 +3156,6 @@ void PM_Weapon_CheckForOffHand( pmove_t *pm )
 		PM_Weapon_OffHandInit(ps);
 }
 
-/*
-===============
-PM_UpdateGrenadeThrow
-===============
-*/
 bool PM_UpdateGrenadeThrow( playerState_t *ps, pml_t *pml )
 {
 	WeaponDef *weapDef;
@@ -3690,11 +3198,6 @@ bool PM_UpdateGrenadeThrow( playerState_t *ps, pml_t *pml )
 	return false;
 }
 
-/*
-===============
-PM_EnterBinoculars
-===============
-*/
 void PM_EnterBinoculars( playerState_t *ps )
 {
 	assert(ps);
@@ -3702,11 +3205,6 @@ void PM_EnterBinoculars( playerState_t *ps )
 	PM_AddEvent(ps, EV_BINOCULAR_ENTER);
 }
 
-/*
-===============
-PM_ExitBinoculars
-===============
-*/
 void PM_ExitBinoculars( playerState_t *ps )
 {
 	assert(ps);
@@ -3714,11 +3212,6 @@ void PM_ExitBinoculars( playerState_t *ps )
 	PM_AddEvent(ps, EV_BINOCULAR_EXIT);
 }
 
-/*
-===============
-PM_ExitBinocularsQuick
-===============
-*/
 void PM_ExitBinocularsQuick( playerState_t *ps )
 {
 	assert(ps);
@@ -3729,11 +3222,6 @@ void PM_ExitBinocularsQuick( playerState_t *ps )
 	PM_ExitBinoculars(ps);
 }
 
-/*
-===============
-Binocular_State_Init
-===============
-*/
 void Binocular_State_Init( playerState_t *ps )
 {
 	WeaponDef *weapDef;
@@ -3748,11 +3236,6 @@ void Binocular_State_Init( playerState_t *ps )
 	ps->weaponstate = WEAPON_BINOCULARS_INIT;
 }
 
-/*
-===============
-Binocular_State_Raise
-===============
-*/
 void Binocular_State_Raise( playerState_t *ps )
 {
 	WeaponDef *weapDef;
@@ -3767,11 +3250,6 @@ void Binocular_State_Raise( playerState_t *ps )
 	PM_StartWeaponAnim(ps, WEAP_EMPTY_DROP);
 }
 
-/*
-===============
-Binocular_State_Hold
-===============
-*/
 void Binocular_State_Hold( playerState_t *ps )
 {
 	WeaponDef *weapDef;
@@ -3790,11 +3268,6 @@ void Binocular_State_Hold( playerState_t *ps )
 	PM_StartWeaponAnim(ps, WEAP_IDLE);
 }
 
-/*
-===============
-Binocular_State_Exit_ADS
-===============
-*/
 void Binocular_State_Exit_ADS( playerState_t *ps )
 {
 	assert(ps);
@@ -3804,11 +3277,6 @@ void Binocular_State_Exit_ADS( playerState_t *ps )
 	ps->weaponDelay = 0;
 }
 
-/*
-===============
-Binocular_State_Drop
-===============
-*/
 void Binocular_State_Drop( playerState_t *ps )
 {
 	WeaponDef *weapDef;
@@ -3827,11 +3295,6 @@ void Binocular_State_Drop( playerState_t *ps )
 	PM_StartWeaponAnim(ps, WEAP_IDLE);
 }
 
-/*
-===============
-Binocular_State_End
-===============
-*/
 void Binocular_State_End( pmove_t *pm )
 {
 	WeaponDef *weapDef;
@@ -3858,11 +3321,6 @@ void Binocular_State_End( pmove_t *pm )
 	}
 }
 
-/*
-===============
-PM_Weapon_CheckForBinoculars
-===============
-*/
 void PM_Weapon_CheckForBinoculars( pmove_t *pm )
 {
 	WeaponDef *weapDef;
@@ -3880,7 +3338,6 @@ void PM_Weapon_CheckForBinoculars( pmove_t *pm )
 	ps = pm->ps;
 	weaponButtons = BUTTON_ATTACK | BUTTON_MELEE | BUTTON_RELOAD | BUTTON_FRAG | BUTTON_SMOKE;
 
-	// Disable binoculars while using scope
 	if ( !( ps->weaponstate >= WEAPON_BINOCULARS_INIT && ps->weaponstate <= WEAPON_BINOCULARS_END ) )
 	{
 		if ( ps->fWeaponPosFrac > 0.0f )
@@ -3899,7 +3356,6 @@ void PM_Weapon_CheckForBinoculars( pmove_t *pm )
 		}
 	}
 
-	// Optimization: no states except READY and binoculars are allowed
 	if ( ps->weaponstate == WEAPON_RELOADING
 	        || ps->weaponstate == WEAPON_RELOAD_START
 	        || ps->weaponstate == WEAPON_RELOAD_END
@@ -3922,7 +3378,6 @@ void PM_Weapon_CheckForBinoculars( pmove_t *pm )
 		return;
 	}
 
-	// Switching weapon ?
 	weaponChanged = ( pm->oldcmd.weapon != pm->cmd.weapon );
 	offHandChanged = ( pm->oldcmd.offHandIndex != pm->cmd.offHandIndex );
 	switching = ( ps->damageCount || weaponChanged || offHandChanged || ( pm->cmd.buttons & weaponButtons ) );
@@ -3944,7 +3399,6 @@ void PM_Weapon_CheckForBinoculars( pmove_t *pm )
 		return;
 	}
 
-	// Fire or release, used by Scr_Notify system
 	if ( ps->weaponstate == WEAPON_BINOCULARS_EXIT_ADS )
 	{
 		fire = ( !( pm->oldcmd.buttons & ( BUTTON_USE | BUTTON_USERELOAD ) ) && ( pm->cmd.buttons & ( BUTTON_USE | BUTTON_USERELOAD ) ) );
@@ -3960,7 +3414,6 @@ void PM_Weapon_CheckForBinoculars( pmove_t *pm )
 		}
 	}
 
-	// default mode is toggle
 	if ( player_toggleBinoculars->current.boolean )
 	{
 		pressed = ( !( pm->oldcmd.buttons & BUTTON_BINOCULARS ) && pm->cmd.buttons & BUTTON_BINOCULARS );
@@ -3976,10 +3429,9 @@ void PM_Weapon_CheckForBinoculars( pmove_t *pm )
 
 	if ( raise )
 	{
-		// Pressed binoculars button - switch to binoculars
 		if ( !BG_GetBinocularWeaponIndex() )
 		{
-			return; // No binoculars weapon file loaded
+			return;
 		}
 
 		if ( !pm->cmd.weapon )
@@ -3997,7 +3449,6 @@ void PM_Weapon_CheckForBinoculars( pmove_t *pm )
 	}
 	else if ( drop )
 	{
-		// Pressed binoculars button while using binoculars - drop them
 		if ( ps->weaponstate == WEAPON_BINOCULARS_RAISE )
 		{
 			Binocular_State_End(pm);
@@ -4016,7 +3467,7 @@ PM_Weapon
 */
 void PM_Weapon( pmove_t *pm, pml_t *pml )
 {
-	static const int unused = 40;	// unreferenced
+	static const int unused = 40;
 	qboolean delayedAction;
 	playerState_t *ps;
 
@@ -4166,22 +3617,12 @@ void PM_Weapon( pmove_t *pm, pml_t *pml )
 	}
 }
 
-/*
-===============
-PM_ResetWeaponState
-===============
-*/
 void PM_ResetWeaponState( playerState_t *ps )
 {
 	assert(ps);
 	PM_Weapon_Idle(ps);
 }
 
-/*
-===============
-BG_WeaponFireRecoil
-===============
-*/
 void BG_WeaponFireRecoil( playerState_t *ps, vec3_t vGunSpeed, vec3_t kickAVel )
 {
 	WeaponDef *weapDef;
@@ -4247,21 +3688,11 @@ void BG_WeaponFireRecoil( playerState_t *ps, vec3_t vGunSpeed, vec3_t kickAVel )
 	vGunSpeed[1] = vGunSpeed[1] + fYawKick;
 }
 
-/*
-===============
-BG_GetBobCycle
-===============
-*/
 float BG_GetBobCycle(const playerState_t *ps)
 {
 	return (float)(ps->bobCycle & 255) / 255.0f * M_PI + (float)(ps->bobCycle & 255) / 255.0f * M_PI + M_PI * 2;
 }
 
-/*
-===============
-BG_GetVerticalBobFactor
-===============
-*/
 float BG_GetVerticalBobFactor( const playerState_t *ps, float cycle, float speed, float maxAmp )
 {
 	float amplitude;
@@ -4288,11 +3719,6 @@ float BG_GetVerticalBobFactor( const playerState_t *ps, float cycle, float speed
 	return 0.75f * ((float)sin( cycle * 2 ) + (float)sin( cycle * 4.0f + M_PI * 0.5 ) * 0.2f) * amplitude;
 }
 
-/*
-===============
-BG_GetHorizontalBobFactor
-===============
-*/
 float BG_GetHorizontalBobFactor(const playerState_t *ps, float cycle, float speed, float maxAmp)
 {
 	float amplitude;
@@ -4310,11 +3736,6 @@ float BG_GetHorizontalBobFactor(const playerState_t *ps, float cycle, float spee
 	return bob * amplitude;
 }
 
-/*
-===============
-BG_CalculateWeaponPosition_BasePosition_angles
-===============
-*/
 void BG_CalculateWeaponPosition_BasePosition_angles( weaponState_t *ws, vec3_t angles )
 {
 	int i;
@@ -4433,11 +3854,6 @@ void BG_CalculateWeaponPosition_BasePosition_angles( weaponState_t *ws, vec3_t a
 	}
 }
 
-/*
-===============
-BG_CalculateWeaponPosition_BaseAngles
-===============
-*/
 void BG_CalculateWeaponPosition_BaseAngles(weaponState_t *ws, vec3_t angles)
 {
 	playerState_t *ps;
@@ -4452,11 +3868,6 @@ void BG_CalculateWeaponPosition_BaseAngles(weaponState_t *ws, vec3_t angles)
 	BG_CalculateWeaponPosition_BasePosition_angles(ws, angles);
 }
 
-/*
-===============
-BG_CalculateWeaponPosition_IdleAngles
-===============
-*/
 void BG_CalculateWeaponPosition_IdleAngles(weaponState_t *ws, vec3_t angles)
 {
 	WeaponDef *weapDef;
@@ -4520,11 +3931,6 @@ void BG_CalculateWeaponPosition_IdleAngles(weaponState_t *ws, vec3_t angles)
 	angles[0] += fTargScale * s * 0.0099999998f;
 }
 
-/*
-===============
-BG_CalculateWeaponPosition_BobOffset
-===============
-*/
 void BG_CalculateWeaponPosition_BobOffset(weaponState_t *ws, vec3_t angles)
 {
 	float fPositionLerp;
@@ -4560,11 +3966,6 @@ void BG_CalculateWeaponPosition_BobOffset(weaponState_t *ws, vec3_t angles)
 	VectorAdd(angles, vAngOfs, angles);
 }
 
-/*
-===============
-BG_CalculateWeaponPosition_DamageKick
-===============
-*/
 void BG_CalculateWeaponPosition_DamageKick(weaponState_t *ws, vec3_t angles)
 {
 	float fRatio;
@@ -4609,11 +4010,6 @@ void BG_CalculateWeaponPosition_DamageKick(weaponState_t *ws, vec3_t angles)
 	}
 }
 
-/*
-===============
-BG_CalculateWeaponPosition_GunRecoil_SingleAngle
-===============
-*/
 qboolean BG_CalculateWeaponPosition_GunRecoil_SingleAngle( float *fOffset, float *speed, float fTimeStep,
         float fOfsCap, float fGunKickAccel, float fGunKickSpeedMax, float fGunKickSpeedDecay, float fGunKickStaticDecay )
 {
@@ -4694,11 +4090,6 @@ qboolean BG_CalculateWeaponPosition_GunRecoil_SingleAngle( float *fOffset, float
 	return bCanStop;
 }
 
-/*
-===============
-BG_CalculateWeaponPosition_GunRecoil
-===============
-*/
 void BG_CalculateWeaponPosition_GunRecoil( weaponState_t *ws, vec3_t angles )
 {
 	float fTotalTime;
@@ -4759,11 +4150,6 @@ void BG_CalculateWeaponPosition_GunRecoil( weaponState_t *ws, vec3_t angles )
 	VectorAdd(angles, ws->vGunOffset, angles);
 }
 
-/*
-===============
-BG_CalculateWeaponAngles
-===============
-*/
 void BG_CalculateWeaponAngles( weaponState_t *ws, vec3_t angles )
 {
 	float leanFrac;
@@ -4790,11 +4176,6 @@ void BG_CalculateWeaponAngles( weaponState_t *ws, vec3_t angles )
 	angles[1] = AngleSubtract(angles[1], ws->swayAngles[1]);
 }
 
-/*
-===============
-BG_CalculateView_DamageKick
-===============
-*/
 void BG_CalculateView_DamageKick(viewState_t *vs, vec3_t angles)
 {
 	float fRatio;
@@ -4833,11 +4214,6 @@ void BG_CalculateView_DamageKick(viewState_t *vs, vec3_t angles)
 	}
 }
 
-/*
-===============
-BG_CalculateView_IdleAngles
-===============
-*/
 void BG_CalculateView_IdleAngles(viewState_t *vs, vec3_t angles)
 {
 	WeaponDef *weapDef;
@@ -4901,11 +4277,6 @@ void BG_CalculateView_IdleAngles(viewState_t *vs, vec3_t angles)
 	angles[0] += fTargScale * s * 0.0099999998f;
 }
 
-/*
-===============
-BG_CalculateView_BobAngles
-===============
-*/
 void BG_CalculateView_BobAngles(viewState_t *vs, vec3_t angles)
 {
 	float fPositionLerp;
@@ -4942,11 +4313,6 @@ void BG_CalculateView_BobAngles(viewState_t *vs, vec3_t angles)
 	VectorAdd(angles, vAngOfs, angles);
 }
 
-/*
-===============
-BG_CalculateView_Velocity
-===============
-*/
 void BG_CalculateView_Velocity(viewState_t *vs, vec3_t angles)
 {
 	float fBob;
@@ -4971,11 +4337,6 @@ void BG_CalculateView_Velocity(viewState_t *vs, vec3_t angles)
 	}
 }
 
-/*
-===============
-BG_CalculateViewAngles
-===============
-*/
 void BG_CalculateViewAngles(viewState_t *vs, vec3_t angles)
 {
 	VectorClear(angles);
@@ -4986,11 +4347,6 @@ void BG_CalculateViewAngles(viewState_t *vs, vec3_t angles)
 	BG_CalculateView_Velocity(vs, angles);
 }
 
-/*
-===============
-BG_CalculateWeaponPosition_Sway
-===============
-*/
 void BG_CalculateWeaponPosition_Sway( const playerState_t *ps, vec3_t swayViewAngles, vec3_t swayOffset, vec3_t swayAngles, float ssSwayScale, int frametime )
 {
 	WeaponDef *weapDef;
@@ -5074,11 +4430,6 @@ void BG_CalculateWeaponPosition_Sway( const playerState_t *ps, vec3_t swayViewAn
 	VectorCopy(ps->viewangles, swayViewAngles);
 }
 
-/*
-===============
-BG_LoadWeaponDef
-===============
-*/
 WeaponDef *BG_LoadWeaponDef( const char *folder, const char *name )
 {
 	WeaponDef *weapDef;

@@ -1,0 +1,6 @@
+1 ICON "..\\build\\cod2mp.ico"
+
+STRINGTABLE
+BEGIN
+    1 "Call of Duty"
+END

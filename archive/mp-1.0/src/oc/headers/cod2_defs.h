@@ -6,20 +6,6 @@
 #define COD2_ASSERT_CAT_(a, b) a##b
 #define COD2_ASSERT_CAT(a, b) COD2_ASSERT_CAT_(a, b)
 #if defined(COD2_X64) || defined(COD2_PACKED_BLOB_BUILD)
-/* Numeric ILP32 pins are dropped in two cases: (1) the x64/LP64 port (pointers
- * 8 bytes, no original to match); (2) the packed data-blob TUs built with /Zp1
- * -- their `_d32_` structs need the packed layout, but that same /Zp1 also strips
- * padding from the REGULAR structs pulled in transitively (e.g. challenge_t's
- * char[33] PBguid fields pad to 116 default but 114 packed), so the default-
- * alignment pins can't hold there. Keep field/struct EXISTENCE checks in both.
- *
- * x86_64/LP64 port: the field-offset and size pins encode the ORIGINAL 32-bit
- * binary's ABI (pointers 4 bytes, specific padding). On x64 there is no
- * original binary to match -- pointers are 8 bytes and the (properly typed)
- * structs re-lay-out naturally -- so the 32-bit numbers have no ground truth.
- * Keep the asserts as field/struct EXISTENCE checks (so renamed/removed members
- * still fail the build) but drop the ILP32 numeric pin. The matching x64 data
- * layout is produced by the typed-data migration, not by these macros. */
 #define COD2_ASSERT_FIELD(T, field, off) \
     typedef char cod2_off_assert[(offsetof(T, field) == offsetof(T, field)) ? 1 : -1]
 #define COD2_ASSERT_SIZE(T, size) \
@@ -2138,7 +2124,7 @@ typedef struct XAnimState XAnimState;
 typedef struct XAnimTime XAnimTime;
 typedef struct XAnimToXModel XAnimToXModel;
 #ifndef __cplusplus
-typedef struct XAnimTree_s XAnimTree;   /* C++: `struct XAnimTree` (cod2_fwd.h/common_types.h) is already the type -> C2371 */
+typedef struct XAnimTree_s XAnimTree;
 #endif
 typedef struct XAnim_s XAnim_s;
 
@@ -3278,7 +3264,7 @@ typedef float FLOAT_MULT_TYPE;
 typedef void (*FSSpecPtr)();
 typedef float Float32;
 typedef double Float64;
-typedef void (*Free_t)(void *, int);   /* real Free(ptr,size) sig; byte-neutral fn-ptr */
+typedef void (*Free_t)(void *, int);
 typedef GDevice * GDPtr;
 typedef long unsigned int GLbitfield;
 
@@ -3551,7 +3537,7 @@ typedef OpaqueWindowPtr * WindowPtr;
 
 typedef XAnimParts_s XAnimParts;
 
-typedef void (*XAssetEnum)(void *, void *);   /* real func(data,inData) sig; byte-neutral fn-ptr */
+typedef void (*XAssetEnum)(void *, void *);
 typedef int XPartBits[4];
 typedef short int XQuat[4];
 typedef short int XQuat2[2];
@@ -3606,7 +3592,7 @@ typedef float float16;
 typedef void (*float_DCT_method_ptr)();
 
 typedef int (*fn_think)();
-typedef void (*fn_touch)(struct gentity_s *, struct gentity_s *, int);   /* real touch-handler sig (was unprototyped); unblocks C++ call sites */
+typedef void (*fn_touch)(struct gentity_s *, struct gentity_s *, int);
 typedef unsigned int (*fn_use)();
 typedef void (*forward_DCT_method_ptr)();
 typedef double (*free_func)();
@@ -3652,10 +3638,6 @@ typedef my_post_controller * my_post_ptr;
 typedef my_prep_controller * my_prep_ptr;
 typedef int (*my_src_ptr)();
 typedef my_upsampler * my_upsample_ptr;
-/* 100 = x86 sizeof(DObj_s). On x64 DObj_s grows to 152 (8-byte ptrs in models[8]); a 100-byte
-   slot makes adjacent server DObjs overlap and clobber modelParents/matOffset (-> infinite bone-
-   hierarchy loop in DObjGetHierarchyBits). 160 fits the x64 struct and stays 16-aligned. objBuf is
-   runtime BSS, so re-sizing it is binary-compatible. */
 #if defined(COD2_X64) || defined(__x86_64__)
 typedef char objBufEntry[160];
 #else
@@ -3665,7 +3647,7 @@ typedef phuff_entropy_decoder * phuff_entropy_ptr;
 
 typedef void (*pmove_PlayerEvent)();
 typedef int (*pmove_pointcontents)();
-typedef void (*pmove_trace)(struct trace_t *, const float *, const float *, const float *, const float *, int, int);   /* real PM_trace handler sig; byte-neutral fn-ptr */
+typedef void (*pmove_trace)(struct trace_t *, const float *, const float *, const float *, const float *, int, int);
 
 typedef jpeg_alloc * (*pthread_callback_type)();
 typedef int qhandle_t;
@@ -5089,7 +5071,6 @@ struct KeyStruct {
     UInt32 ignore9[128];
 };
 
-// same layout and members as the universal/com_memory.h LargeLocal
 struct LargeLocal {
     LargeLocal(int size);
     ~LargeLocal();
@@ -6341,7 +6322,6 @@ struct Tuple {
     UINT16 v[3];
     UINT32 Score;
 };
-// UI_Component class hierarchy is declared in ui/ui_component.cpp.
 
 struct UI_Component_data_t {
     float screenWidth;
@@ -7873,10 +7853,6 @@ struct clientState_t {
 };
 
 struct cmd_function_s {
-    /* really a cmd_function_t*; kept in an int-typed field
-     * accessed via *(cmd_function_t**)&next. Use a pointer-sized int so it
-     * survives LP64/LLP64 (4 on x86, 8 on x64). The old `int` truncated the
-     * next-pointer on MSVC x64 -> crash in Cmd_AddCommand. */
     intptr_t next;
     char *name;
     const char *autoCompleteDir;
@@ -9780,7 +9756,7 @@ struct animScriptData_t {
     short unsigned int torsoAnim;
     short unsigned int legsAnim;
     short unsigned int turningAnim;
-    snd_alias_list_t * (*soundAlias)(const char *);                 /* real sigs; byte-neutral fn-ptrs */
+    snd_alias_list_t * (*soundAlias)(const char *);
     int (*playSoundAlias)(int, snd_alias_list_t *);
 };
 
@@ -9795,7 +9771,7 @@ struct bgs_s {
     int latestSnapshotTime;
     int frametime;
     int anim_user;
-    struct XModel * (*GetXModel)(const char *);                                  /* real bgs handler sigs; byte-neutral fn-ptrs */
+    struct XModel * (*GetXModel)(const char *);
     void (*CreateDObj)(void *, unsigned short, void *, int, void *);
     void (*SafeDObjFree)(int);
     void * (*AllocXAnim)();
@@ -10198,7 +10174,7 @@ struct GfxBackEndData {
     GfxWorldVertex polyVerts[8192];
     r_vb_state_t *skinnedCacheVb;
 #if GFX_VERSION >= 13
-    byte *tempSkinBuf;  // 1.3: per frame, Retail +217c7c
+    byte *tempSkinBuf;
     int tempSkinPos;
 #endif
     int viewParmCount;
@@ -10209,7 +10185,7 @@ struct GfxBackEndData {
 };
 
 struct static_model_node_list_t {
-    intptr_t prev;   /* hold pointers (was int -> truncated on x64; intptr_t==int on x86) */
+    intptr_t prev;
     intptr_t next;
 };
 
@@ -10225,7 +10201,7 @@ struct static_model_node_t {
 };
 
 struct static_model_tree_list_t {
-    intptr_t prev;   /* hold pointers (was int -> truncated on x64; intptr_t==int on x86) */
+    intptr_t prev;
     intptr_t next;
 };
 
@@ -11018,7 +10994,6 @@ struct clientStatic_t {
     MaterialHandle consoleMaterial;
     FontHandle consoleFont;
 #if !COD2_IS_PATCH_13
-    // names from CoD1 (SUPPORTED); PC 1.0 0x8d7e20 / 0x8d7f60
     char autoupdateServerNames[5][64];
     netadr_t autoupdateServer;
 #endif
@@ -11043,12 +11018,10 @@ struct clientStatic_t {
 COD2_ASSERT_FIELD(clientStatic_t, localServers, 0x13c);
 COD2_ASSERT_FIELD(clientStatic_t, globalServers, 0x4944);
 COD2_ASSERT_FIELD(clientStatic_t, favoriteServers, 0x2c3b48);
-// PC 1.0: authorizeServer 0x8d7e00 - cls 0x60f2a0 (CL_RequestAuthorization)
 COD2_ASSERT_FIELD(clientStatic_t, authorizeServer, 0x2c8b60);
 #if COD2_IS_PATCH_13
 COD2_ASSERT_SIZE(clientStatic_t, 0x2c922c);
 #else
-// PC 1.0: CL_Shutdown clears 0x2c8d24 bytes
 COD2_ASSERT_FIELD(clientStatic_t, autoupdateServer, 0x2c8cc0);
 COD2_ASSERT_SIZE(clientStatic_t, 0x2c8d24);
 #endif

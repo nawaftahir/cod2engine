@@ -446,7 +446,6 @@ extern ALIGNED(128) weaponInfo_t cg_weaponsArray[CG_MAX_WEAPONS];
 extern ALIGNED(128) itemInfo_t cg_itemsArray[CG_MAX_ITEMS];
 static Bool g_ambientStarted = 0;
 static Bool g_mapLoaded = 0;
-/* migrated from the ILP32 data blob to typed C (x64 port Stage 2). */
 static const char *cg_soundRoomTypes[27] = {
     "generic",
     "paddedcell",
@@ -477,25 +476,16 @@ static const char *cg_soundRoomTypes[27] = {
     NULL,
 };
 
-/* cg_drawSoundOverlayStrings: migrated from the ILP32 data blob to typed C
- * (re-lays-out per target; 4 entries + [4]=NULL; trailing blob bytes were
- * inter-symbol padding). (x64 port Stage 2.) */
 static const char *cg_drawSoundOverlayStrings[5] = {
     "None", "3D",
     "Stream", "2D",
-    /* [4] = NULL */
 };
 
-/* cg_drawFpsNames: migrated from the ILP32 data blob to typed C (re-lays-out per
- * target). 4 live entries + [4]=NULL; blob's extra trailing bytes were
- * inter-symbol padding (next symbol cl_shownet distinct). Targets are the
- * reconstructed literals in common.c. (x64 port Stage 2.) */
 static const char *cg_drawFpsNames[5] = {
-    "Off",  /* "Off"     */
-    "Simple",  /* "Simple"  */
+    "Off",
+    "Simple",
     "Verbose",
-    "Time",  /* "Time"    */
-    /* [4] = NULL */
+    "Time",
 };
 
 void CG_GetEntityOrientation(int entnum, vec_t *origin_out, vec3_t *axis_out);
@@ -698,7 +688,6 @@ static void CG_RegisterDvars(void)
     BG_RegisterDvars();
 }
 
-// Retail fills axis[0..2] and the origin in row 3.
 void CG_GetDObjOrientation(int dobjHandle, float (*axis)[3])
 {
     centity_t *cent;
@@ -956,7 +945,7 @@ int CG_PlayEntitySoundAlias(int entitynum, snd_alias_list_t *aliasList)
     return msec;
 }
 
-// retail 0x4ba080, unreferenced; name unknown (by-name CG_PlayEntitySoundAlias)
+// original name unknown
 int CG_PlayEntitySoundAliasByName(int entitynum, const char *aliasname)
 {
     const vec_t *origin;
@@ -1137,7 +1126,6 @@ void CG_SafeTranslateHudElemString(int index, char *hudElemString)
     CG_LocalizeHudElemString(CL_GetConfigString(index + 0x51e), "hudelem string", hudElemString);
 }
 
-// oldest smoke grenade that went off in [minTime, gametime] and is still live
 static entityState_t *CG_FindSmokeGrenadeEntityState(int minTime, int gametime)
 {
     entityState_t *es;
@@ -1264,7 +1252,6 @@ static void CG_CreateDObj(DObjModel_s *dobjModels, unsigned short numModels, str
     Com_ClientDObjCreate(dobjModels, numModels, tree, handle);
 }
 
-// XAnimCreateTree written out: only shape that matches retail (Mac 1.3 calls it; HYPOTHESIS spelling)
 int XAnimTreeSize(int size);
 static void CG_InitXAnimTrees(void)
 {
@@ -1310,7 +1297,6 @@ static void CG_FreeAnimTreeInstances(void)
     }
 }
 
-// retail 0x4ba930 (Kisak name)
 void CG_InitEntities(void)
 {
     int entityIndex;
@@ -1320,7 +1306,6 @@ void CG_InitEntities(void)
     ((cg_t *)cg)->predictedPlayerEntity.localClientNum = 0;
 }
 
-// retail 0x4ba960 (Kisak name); only inlined copies are called
 void CG_InitViewDimensions(void)
 {
     cgs->viewX = 0;
@@ -1475,7 +1460,6 @@ void CG_FreeWeapons(void)
     memset((void *)cg_weaponsArray, 0, CG_MAX_WEAPONS * sizeof(weaponInfo_t));
 }
 
-// retail 0x4ba8c0
 void CG_Shutdown(void)
 {
 

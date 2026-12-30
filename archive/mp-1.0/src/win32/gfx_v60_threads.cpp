@@ -84,11 +84,11 @@ static void *g_gfx_rip;
 static unsigned long g_gfx_code;
 static int gfx_seh_filt(void *ep_v)
 {
-    void **ep = (void **)ep_v;       /* EXCEPTION_POINTERS: [0]=ExceptionRecord [1]=ContextRecord */
-    void **rec = (void **)ep[0];     /* EXCEPTION_RECORD: code@0, flags@4, nested@8, address@16 */
+    void **ep = (void **)ep_v;
+    void **rec = (void **)ep[0];
     g_gfx_code = *(unsigned long *)rec;
     g_gfx_rip = rec[2];
-    return 1; /* EXCEPTION_EXECUTE_HANDLER */
+    return 1;
 }
 
 static DWORD __stdcall gfxv60_trampoline(LPVOID arg)

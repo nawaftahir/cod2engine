@@ -70,21 +70,11 @@ static unsigned int g_sourcePos;
 static unsigned char g_parse_user;
 static sval_u g_dummyVal;
 
-/*
-==============
-LowerCase
-==============
-*/
 unsigned int LowerCase( unsigned int stringValue )
 {
 	return SL_ConvertToLowercase(stringValue, g_parse_user, 13);
 }
 
-/*
-==============
-TransferRefToParseUser
-==============
-*/
 void TransferRefToParseUser( unsigned int stringValue )
 {
 	SL_TransferRefToUser(stringValue, g_parse_user);
@@ -603,11 +593,6 @@ static const unsigned char yystos[] =
 #define YYINITDEPTH 200
 #define YYMAXDEPTH 10000
 
-/*
-==============
-yydestruct
-==============
-*/
 static void yydestruct( const char *yymsg, int yytype, YYSTYPE *yyvaluep )
 {
 	/* Pacify ``unused variable'' warnings. */
@@ -632,11 +617,6 @@ YYSTYPE yylval;
 /* Number of syntax errors so far. */
 int yynerrs;
 
-/*
-==============
-yyparse
-==============
-*/
 int yyparse()
 {
 	register int yystate;
@@ -1758,21 +1738,11 @@ static void yyunput( int c, char *buf_ptr );
 
 static char ch_buf[YY_BUF_SIZE];
 
-/*
-==============
-yysetlength
-==============
-*/
 void yysetlength( const char *text, int len )
 {
 	yylval.val.stringValue = SL_GetStringOfLen(text, 0, len + 1, 0xd);
 }
 
-/*
-==============
-StringValue
-==============
-*/
 int StringValue( char *str, int len )
 {
 	char *pC;
@@ -1828,21 +1798,11 @@ int StringValue( char *str, int len )
 	return 1;
 }
 
-/*
-==============
-yycopyint
-==============
-*/
 int yycopyint( char *s )
 {
 	return sscanf(s, "%d", &yylval);
 }
 
-/*
-==============
-yycopyfloat
-==============
-*/
 int yycopyfloat( char *s )
 {
 	return sscanf(s, "%f", &yylval);
@@ -3283,11 +3243,6 @@ void yyfree( void *ptr )
 	free( (char *) ptr ); /* see yyrealloc() for (char *) cast */
 }
 
-/*
-==============
-yyerror
-==============
-*/
 int yyerror( const char *msg )
 {
 	if ( !yychar )
@@ -3298,11 +3253,6 @@ int yyerror( const char *msg )
 	return 0;
 }
 
-/*
-==============
-ScriptParse
-==============
-*/
 void ScriptParse( sval_u *parseData, unsigned char user )
 {
 	struct yy_buffer_state buffer_state;
@@ -3332,11 +3282,6 @@ void ScriptParse( sval_u *parseData, unsigned char user )
 	*parseData = yaccResult;
 }
 
-/*
-==============
-yywrap
-==============
-*/
 int yywrap()
 {
 	return 1;

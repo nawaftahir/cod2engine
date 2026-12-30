@@ -1,6 +1,6 @@
 #include "../qcommon/qcommon.h"
 
-// Layout from the offsets Pb_Q_client writes (+0x00, +0x21, +0x42, 0x68 bytes); member names unknown.
+// original names unknown
 struct Pb_Sv_Client_s
 {
 	char name[33];
@@ -49,11 +49,6 @@ char *SV_ExpandNewlines( char *in )
 	return string;
 }
 
-/*
-===================
-SV_IsFirstTokenEqual
-===================
-*/
 qboolean SV_IsFirstTokenEqual( const char *str1, const char *str2 )
 {
 	while ( *str1 && *str2 && *str1 != ' ' && *str2 != ' ' )
@@ -68,11 +63,6 @@ qboolean SV_IsFirstTokenEqual( const char *str1, const char *str2 )
 	return (!*str1 || *str1 == ' ') && (!*str2 || *str2 == ' ');
 }
 
-/*
-===================
-SV_GetReliableSequence
-===================
-*/
 int SV_GetReliableSequence( client_t *client, const char *cmd )
 {
 	int i;
@@ -122,11 +112,6 @@ int SV_GetReliableSequence( client_t *client, const char *cmd )
 	return -1;
 }
 
-/*
-===================
-SV_CopyReliableCommands
-===================
-*/
 void SV_CopyReliableCommands( client_t *client )
 {
 	int from;
@@ -270,11 +255,6 @@ void SV_SendServerCommand( client_t *cl, int type, const char *fmt, ... )
 	}
 }
 
-/*
-================
-SV_VoicePacket
-================
-*/
 void SV_VoicePacket( netadr_t from, msg_t *msg )
 {
 	client_t *cl;
@@ -506,15 +486,12 @@ void SVC_Info( netadr_t from )
 
 #if LIBCOD_COMPILE_RATELIMITER == 1
 	extern leakyBucket_t outboundLeakyBucket;
-	// Prevent using getinfo as an amplifier
 	if ( SVC_RateLimitAddress( from, 10, 1000 ) )
 	{
 		Com_DPrintf( "SVC_Info: rate limit from %s exceeded, dropping request\n", NET_AdrToString( from ) );
 		return;
 	}
 
-	// Allow getinfo to be DoSed relatively easily, but prevent
-	// excess outbound bandwidth usage when being flooded inbound
 	if ( SVC_RateLimit( &outboundLeakyBucket, 10, 100 ) )
 	{
 		Com_DPrintf( "SVC_Info: rate limit exceeded, dropping request\n" );
@@ -841,11 +818,6 @@ void SV_SendPbPacket( int datalen, char *data, int clientNum )
 	}
 }
 
-/*
-=================
-SV_PacketEvent
-=================
-*/
 void SV_PacketEvent( netadr_t from, msg_t *msg )
 {
 	int i;
@@ -996,11 +968,6 @@ void SV_CalcPings( void )
 	}
 }
 
-/*
-================
-SV_FreeClientScriptId
-================
-*/
 void SV_FreeClientScriptId( client_t *cl )
 {
 	assert(cl - svs.clients >= 0 && cl - svs.clients < MAX_CLIENTS);
@@ -1108,24 +1075,12 @@ qboolean SV_CheckPaused( void )
 	return qtrue;
 }
 
-/*
-==================
-SV_RunFrame
-==================
-*/
 void SV_RunFrame()
 {
 	SV_ResetSkeletonCache();
 	G_RunFrame(svs.time);
 }
 
-/* --- from src/adopted/server/sv_client_mp.cpp --- */
-
-/*
-==================
-SV_BotUserMove
-==================
-*/
 void SV_BotUserMove( client_t *cl )
 {
 	usercmd_t ucmd;
@@ -1185,11 +1140,6 @@ void SV_BotUserMove( client_t *cl )
 #endif
 }
 
-/*
-==================
-SV_UpdateBots
-==================
-*/
 void SV_UpdateBots()
 {
 	int i;

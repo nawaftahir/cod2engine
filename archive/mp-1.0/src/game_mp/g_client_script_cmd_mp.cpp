@@ -1,7 +1,6 @@
 #include "../qcommon/qcommon.h"
 #include "g_shared.h"
 
-// Addresses the level bgs_t directly here, not through level_bgs_ptr.
 #undef level_bgs
 extern bgs_t level_bgs;
 
@@ -68,11 +67,6 @@ void PlayerCmd_AllowSpectateTeam( scr_entref_t entref );
 void PlayerCmd_GetGuid( scr_entref_t entref );
 void (*Player_GetMethod( const char **pName ))( scr_entref_t );
 
-/*
-===============
-PlayerCmd_giveWeapon
-===============
-*/
 void PlayerCmd_giveWeapon( scr_entref_t entref )
 {
 	WeaponDef *weaponDef;
@@ -129,11 +123,6 @@ void PlayerCmd_giveWeapon( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_takeWeapon
-===============
-*/
 void PlayerCmd_takeWeapon( scr_entref_t entref )
 {
 	const char *pszWeaponName;
@@ -164,11 +153,6 @@ void PlayerCmd_takeWeapon( scr_entref_t entref )
 	BG_TakePlayerWeapon(&pSelf->client->ps, iWeaponIndex);
 }
 
-/*
-===============
-PlayerCmd_pingPlayer
-===============
-*/
 void PlayerCmd_takeAllWeapons( scr_entref_t entref )
 {
 	int weapIndex;
@@ -200,11 +184,6 @@ void PlayerCmd_takeAllWeapons( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-ClientPlaying
-===============
-*/
 static qboolean ClientPlaying( gentity_t *pSelf )
 {
 	assert(pSelf->client);
@@ -213,11 +192,6 @@ static qboolean ClientPlaying( gentity_t *pSelf )
 	return pSelf->client->sess.sessionState == SESS_STATE_PLAYING;
 }
 
-/*
-===============
-PlayerCmd_getCurrentWeapon
-===============
-*/
 void PlayerCmd_getCurrentWeapon( scr_entref_t entref )
 {
 	WeaponDef *weapDef;
@@ -261,11 +235,6 @@ void PlayerCmd_getCurrentWeapon( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_getCurrentOffhand
-===============
-*/
 void PlayerCmd_getCurrentOffhand( scr_entref_t entref )
 {
 	WeaponDef *weapDef;
@@ -304,11 +273,6 @@ void PlayerCmd_getCurrentOffhand( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_hasWeapon
-===============
-*/
 void PlayerCmd_hasWeapon( scr_entref_t entref )
 {
 	const char *pszWeaponName;
@@ -343,11 +307,6 @@ void PlayerCmd_hasWeapon( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_switchToWeapon
-===============
-*/
 void PlayerCmd_switchToWeapon( scr_entref_t entref )
 {
 	const char *pszWeaponName;
@@ -388,11 +347,6 @@ void PlayerCmd_switchToWeapon( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_switchToOffhand
-===============
-*/
 void PlayerCmd_switchToOffhand( scr_entref_t entref )
 {
 	const char *pszWeaponName;
@@ -433,11 +387,6 @@ void PlayerCmd_switchToOffhand( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_giveStartAmmo
-===============
-*/
 void PlayerCmd_giveStartAmmo( scr_entref_t entref )
 {
 	WeaponDef *weapDef;
@@ -476,11 +425,6 @@ void PlayerCmd_giveStartAmmo( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_giveMaxAmmo
-===============
-*/
 void PlayerCmd_giveMaxAmmo( scr_entref_t entref )
 {
 	WeaponDef *weapDef;
@@ -519,11 +463,6 @@ void PlayerCmd_giveMaxAmmo( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_getFractionStartAmmo
-===============
-*/
 void PlayerCmd_getFractionStartAmmo( scr_entref_t entref )
 {
 	WeaponDef *weapDef;
@@ -575,11 +514,6 @@ void PlayerCmd_getFractionStartAmmo( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_getFractionMaxAmmo
-===============
-*/
 void PlayerCmd_getFractionMaxAmmo( scr_entref_t entref )
 {
 	WeaponDef *weapDef;
@@ -631,11 +565,6 @@ void PlayerCmd_getFractionMaxAmmo( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_setOrigin
-===============
-*/
 void PlayerCmd_setOrigin( scr_entref_t entref )
 {
 	vec3_t vNewOrigin;
@@ -670,11 +599,6 @@ void PlayerCmd_setOrigin( scr_entref_t entref )
 	SV_LinkEntity(pSelf);
 }
 
-/*
-===============
-PlayerCmd_setAngles
-===============
-*/
 void PlayerCmd_setAngles( scr_entref_t entref )
 {
 	vec3_t angles;
@@ -699,11 +623,6 @@ void PlayerCmd_setAngles( scr_entref_t entref )
 	SetClientViewAngle(pSelf, angles);
 }
 
-/*
-===============
-PlayerCmd_getAngles
-===============
-*/
 void PlayerCmd_getAngles( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -726,11 +645,6 @@ void PlayerCmd_getAngles( scr_entref_t entref )
 	Scr_AddVector(pSelf->client->ps.viewangles);
 }
 
-/*
-===============
-PlayerCmd_useButtonPressed
-===============
-*/
 void PlayerCmd_useButtonPressed( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -756,11 +670,6 @@ void PlayerCmd_useButtonPressed( scr_entref_t entref )
 		Scr_AddInt( 0 );
 }
 
-/*
-===============
-PlayerCmd_attackButtonPressed
-===============
-*/
 void PlayerCmd_attackButtonPressed( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -786,11 +695,6 @@ void PlayerCmd_attackButtonPressed( scr_entref_t entref )
 		Scr_AddInt( 0 );
 }
 
-/*
-===============
-PlayerCmd_meleeButtonPressed
-===============
-*/
 void PlayerCmd_meleeButtonPressed( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -816,11 +720,6 @@ void PlayerCmd_meleeButtonPressed( scr_entref_t entref )
 		Scr_AddInt( 0 );
 }
 
-/*
-===============
-PlayerCmd_playerADS
-===============
-*/
 void PlayerCmd_playerADS( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -843,11 +742,6 @@ void PlayerCmd_playerADS( scr_entref_t entref )
 	Scr_AddFloat( pSelf->client->ps.fWeaponPosFrac );
 }
 
-/*
-===============
-PlayerCmd_isOnGround
-===============
-*/
 void PlayerCmd_isOnGround( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -873,11 +767,6 @@ void PlayerCmd_isOnGround( scr_entref_t entref )
 		Scr_AddInt( 0 );
 }
 
-/*
-===============
-PlayerCmd_pingPlayer
-===============
-*/
 void PlayerCmd_pingPlayer( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -901,11 +790,6 @@ void PlayerCmd_pingPlayer( scr_entref_t entref )
 	pSelf->client->compassPingTime = level.time + 3000;
 }
 
-/*
-===============
-PlayerCmd_SetViewmodel
-===============
-*/
 void PlayerCmd_SetViewmodel( scr_entref_t entref )
 {
 	const char *modelName;
@@ -936,11 +820,6 @@ void PlayerCmd_SetViewmodel( scr_entref_t entref )
 	pSelf->client->sess.viewmodelIndex = viewmodelIndex;
 }
 
-/*
-===============
-PlayerCmd_GetViewmodel
-===============
-*/
 void PlayerCmd_GetViewmodel( scr_entref_t entref )
 {
 	const char *modelName;
@@ -965,11 +844,6 @@ void PlayerCmd_GetViewmodel( scr_entref_t entref )
 	Scr_AddString(modelName);
 }
 
-/*
-===============
-PlayerCmd_showScoreboard
-===============
-*/
 void PlayerCmd_showScoreboard( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -992,11 +866,6 @@ void PlayerCmd_showScoreboard( scr_entref_t entref )
 	Cmd_Score_f(pSelf);
 }
 
-/*
-===============
-PlayerCmd_setSpawnWeapon
-===============
-*/
 void PlayerCmd_setSpawnWeapon( scr_entref_t entref )
 {
 	const char *pszWeaponName;
@@ -1028,11 +897,6 @@ void PlayerCmd_setSpawnWeapon( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_dropItem
-===============
-*/
 void PlayerCmd_dropItem( scr_entref_t entref )
 {
 	const char *pszItemName;
@@ -1082,11 +946,6 @@ void PlayerCmd_dropItem( scr_entref_t entref )
 	GScr_AddEntity(pEnt);
 }
 
-/*
-===============
-PlayerCmd_finishPlayerDamage
-===============
-*/
 void PlayerCmd_finishPlayerDamage( scr_entref_t entref )
 {
 	gentity_t *inflictor;
@@ -1344,11 +1203,6 @@ void PlayerCmd_finishPlayerDamage( scr_entref_t entref )
 	pSelf->client->ps.stats[STAT_HEALTH] = pSelf->health;
 }
 
-/*
-===============
-PlayerCmd_Suicide
-===============
-*/
 void PlayerCmd_Suicide( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -1374,11 +1228,6 @@ void PlayerCmd_Suicide( scr_entref_t entref )
 	player_die(pSelf, pSelf, pSelf, 100000, MOD_SUICIDE, WP_NONE, NULL, HITLOC_NONE, 0);
 }
 
-/*
-===============
-PlayerCmd_OpenMenu
-===============
-*/
 void PlayerCmd_OpenMenu( scr_entref_t entref )
 {
 	int iMenuIndex;
@@ -1412,11 +1261,6 @@ void PlayerCmd_OpenMenu( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_OpenMenuNoMouse
-===============
-*/
 void PlayerCmd_OpenMenuNoMouse( scr_entref_t entref )
 {
 	int iMenuIndex;
@@ -1450,11 +1294,6 @@ void PlayerCmd_OpenMenuNoMouse( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_CloseMenu
-===============
-*/
 void PlayerCmd_CloseMenu( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -1477,11 +1316,6 @@ void PlayerCmd_CloseMenu( scr_entref_t entref )
 	SV_GameSendServerCommand(entref.entnum, SV_CMD_RELIABLE, va("%c", 117));
 }
 
-/*
-===============
-PlayerCmd_CloseInGameMenu
-===============
-*/
 void PlayerCmd_CloseInGameMenu( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -1504,11 +1338,6 @@ void PlayerCmd_CloseInGameMenu( scr_entref_t entref )
 	SV_GameSendServerCommand(entref.entnum, SV_CMD_RELIABLE, va("%c", 75));
 }
 
-/*
-===============
-PlayerCmd_GetWeaponSlotWeapon
-===============
-*/
 void PlayerCmd_GetWeaponSlotWeapon( scr_entref_t entref )
 {
 	unsigned short slotName;
@@ -1558,11 +1387,6 @@ void PlayerCmd_GetWeaponSlotWeapon( scr_entref_t entref )
 	Scr_AddString(weapDef->szInternalName);
 }
 
-/*
-===============
-PlayerCmd_SetWeaponSlotWeapon
-===============
-*/
 void PlayerCmd_SetWeaponSlotWeapon( scr_entref_t entref )
 {
 	unsigned short slotName;
@@ -1660,11 +1484,6 @@ void PlayerCmd_SetWeaponSlotWeapon( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_GetWeaponSlotAmmo
-===============
-*/
 void PlayerCmd_GetWeaponSlotAmmo( scr_entref_t entref )
 {
 	unsigned short slotName;
@@ -1722,11 +1541,6 @@ void PlayerCmd_GetWeaponSlotAmmo( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_SetWeaponSlotAmmo
-===============
-*/
 void PlayerCmd_SetWeaponSlotAmmo( scr_entref_t entref )
 {
 	unsigned short slotName;
@@ -1809,11 +1623,6 @@ void PlayerCmd_SetWeaponSlotAmmo( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_GetWeaponSlotClipAmmo
-===============
-*/
 void PlayerCmd_GetWeaponSlotClipAmmo( scr_entref_t entref )
 {
 	unsigned short slotName;
@@ -1870,11 +1679,6 @@ void PlayerCmd_GetWeaponSlotClipAmmo( scr_entref_t entref )
 	Scr_AddInt(pSelf->client->ps.ammoclip[clipIndex]);
 }
 
-/*
-===============
-PlayerCmd_SetWeaponSlotClipAmmo
-===============
-*/
 void PlayerCmd_SetWeaponSlotClipAmmo( scr_entref_t entref )
 {
 	unsigned short slotName;
@@ -1932,11 +1736,6 @@ void PlayerCmd_SetWeaponSlotClipAmmo( scr_entref_t entref )
 	pSelf->client->ps.ammoclip[clipIndex] = ammoCount;
 }
 
-/*
-===============
-PlayerCmd_SetWeaponClipAmmo
-===============
-*/
 void PlayerCmd_SetWeaponClipAmmo( scr_entref_t entref )
 {
 	const char *weapName;
@@ -1987,11 +1786,6 @@ void PlayerCmd_SetWeaponClipAmmo( scr_entref_t entref )
 	pSelf->client->ps.ammoclip[clipIndex] = ammoCount;
 }
 
-/*
-===============
-iclientprintln
-===============
-*/
 void iclientprintln( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -2014,11 +1808,6 @@ void iclientprintln( scr_entref_t entref )
 	Scr_MakeGameMessage(entref.entnum, va("%c", 102));
 }
 
-/*
-===============
-iclientprintlnbold
-===============
-*/
 void iclientprintlnbold( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -2041,11 +1830,6 @@ void iclientprintlnbold( scr_entref_t entref )
 	Scr_MakeGameMessage(entref.entnum, va("%c", 103));
 }
 
-/*
-===============
-PlayerCmd_spawn
-===============
-*/
 void PlayerCmd_spawn( scr_entref_t entref )
 {
 	vec3_t spawn_origin;
@@ -2073,11 +1857,6 @@ void PlayerCmd_spawn( scr_entref_t entref )
 	ClientSpawn(pSelf, spawn_origin, spawn_angles);
 }
 
-/*
-===============
-PlayerCmd_setEnterTime
-===============
-*/
 void PlayerCmd_setEnterTime( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -2100,11 +1879,6 @@ void PlayerCmd_setEnterTime( scr_entref_t entref )
 	pSelf->client->sess.enterTime = Scr_GetInt(0);
 }
 
-/*
-===============
-BodyEnd
-===============
-*/
 void BodyEnd( gentity_t *ent )
 {
 	ent->s.eFlags &= ~EF_BODY_START;
@@ -2112,11 +1886,6 @@ void BodyEnd( gentity_t *ent )
 	ent->r.svFlags = 0;
 }
 
-/*
-===============
-PlayerCmd_ClonePlayer
-===============
-*/
 void PlayerCmd_ClonePlayer( scr_entref_t entref )
 {
 	int deathAnimDuration;
@@ -2220,11 +1989,6 @@ void PlayerCmd_ClonePlayer( scr_entref_t entref )
 	GScr_AddEntity(body);
 }
 
-/*
-===============
-PlayerCmd_SetClientDvar
-===============
-*/
 void PlayerCmd_SetClientDvar( scr_entref_t entref )
 {
 	int i;
@@ -2265,8 +2029,6 @@ void PlayerCmd_SetClientDvar( scr_entref_t entref )
 		pszText = (char *)Scr_GetString(1);
 	}
 
-	// strlen'd here but the result is unused (dead)
-	// as GScr_SetDvar's inline value-sanitization prologue.
 	len = strlen(pszText);
 
 	if ( !Dvar_IsValidName(pszDvar) )
@@ -2292,11 +2054,6 @@ void PlayerCmd_SetClientDvar( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_IsTalking
-===============
-*/
 void PlayerCmd_IsTalking( scr_entref_t entref )
 {
 	int elapsedTime;
@@ -2329,11 +2086,6 @@ void PlayerCmd_IsTalking( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_FreezeControls
-===============
-*/
 void PlayerCmd_FreezeControls( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -2356,11 +2108,6 @@ void PlayerCmd_FreezeControls( scr_entref_t entref )
 	pSelf->client->bFrozen = Scr_GetInt(0);
 }
 
-/*
-===============
-PlayerCmd_DisableWeapon
-===============
-*/
 void PlayerCmd_DisableWeapon( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -2383,11 +2130,6 @@ void PlayerCmd_DisableWeapon( scr_entref_t entref )
 	pSelf->client->ps.pm_flags |= PMF_DISABLEWEAPON;
 }
 
-/*
-===============
-PlayerCmd_EnableWeapon
-===============
-*/
 void PlayerCmd_EnableWeapon( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -2410,11 +2152,6 @@ void PlayerCmd_EnableWeapon( scr_entref_t entref )
 	pSelf->client->ps.pm_flags &= ~PMF_DISABLEWEAPON;
 }
 
-/*
-===============
-PlayerCmd_SetReverb
-===============
-*/
 void PlayerCmd_SetReverb( scr_entref_t entref )
 {
 	unsigned short priorityString;
@@ -2488,11 +2225,6 @@ void PlayerCmd_SetReverb( scr_entref_t entref )
 
 }
 
-/*
-===============
-PlayerCmd_DeactivateReverb
-===============
-*/
 void PlayerCmd_DeactivateReverb( scr_entref_t entref )
 {
 	unsigned short priorityString;
@@ -2553,11 +2285,6 @@ void PlayerCmd_DeactivateReverb( scr_entref_t entref )
 
 }
 
-/*
-===============
-PlayerCmd_SetChannelVolumes
-===============
-*/
 void PlayerCmd_SetChannelVolumes( scr_entref_t entref )
 {
 	unsigned short priorityString;
@@ -2624,11 +2351,6 @@ void PlayerCmd_SetChannelVolumes( scr_entref_t entref )
 
 }
 
-/*
-===============
-PlayerCmd_DeactivateChannelVolumes
-===============
-*/
 void PlayerCmd_DeactivateChannelVolumes( scr_entref_t entref )
 {
 	unsigned short priorityString;
@@ -2693,11 +2415,6 @@ void PlayerCmd_DeactivateChannelVolumes( scr_entref_t entref )
 
 }
 
-/*
-===============
-ScrCmd_IsLookingAt
-===============
-*/
 void ScrCmd_IsLookingAt( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -2720,11 +2437,6 @@ void ScrCmd_IsLookingAt( scr_entref_t entref )
 	Scr_AddInt( pSelf->client->pLookatEnt == Scr_GetEntity(0) );
 }
 
-/*
-===============
-ScrCmd_PlayLocalSound
-===============
-*/
 void ScrCmd_PlayLocalSound( scr_entref_t entref )
 {
 	const char *aliasName;
@@ -2747,15 +2459,9 @@ void ScrCmd_PlayLocalSound( scr_entref_t entref )
 
 	aliasName = Scr_GetString(0);
 
-	// truncates the alias index to a byte before formatting it
 	SV_GameSendServerCommand(entref.entnum, SV_CMD_CAN_IGNORE, va("%c %i", 115, (unsigned char)G_SoundAliasIndex(aliasName)));
 }
 
-/*
-===============
-PlayerCmd_SayAll
-===============
-*/
 void PlayerCmd_SayAll( scr_entref_t entref )
 {
 	char szString[MAX_STRING_CHARS];
@@ -2782,11 +2488,6 @@ void PlayerCmd_SayAll( scr_entref_t entref )
 	G_Say(pSelf, NULL, SAY_ALL, szString);
 }
 
-/*
-===============
-PlayerCmd_SayTeam
-===============
-*/
 void PlayerCmd_SayTeam( scr_entref_t entref )
 {
 	char szString[MAX_STRING_CHARS];
@@ -2813,11 +2514,6 @@ void PlayerCmd_SayTeam( scr_entref_t entref )
 	G_Say(pSelf, NULL, SAY_TEAM, szString);
 }
 
-/*
-===============
-PlayerCmd_AllowSpectateTeam
-===============
-*/
 void PlayerCmd_AllowSpectateTeam( scr_entref_t entref )
 {
 	unsigned short teamString;
@@ -2876,11 +2572,6 @@ void PlayerCmd_AllowSpectateTeam( scr_entref_t entref )
 	}
 }
 
-/*
-===============
-PlayerCmd_GetGuid
-===============
-*/
 void PlayerCmd_GetGuid( scr_entref_t entref )
 {
 	gentity_t *pSelf;
@@ -2908,11 +2599,6 @@ void PlayerCmd_GetGuid( scr_entref_t entref )
 	Scr_AddInt(SV_GetGuid(entref.entnum));
 }
 
-/*
-===============
-Player_GetMethod
-===============
-*/
 static const scr_method_t player_methods[] =
 {
 	{ "giveweapon", PlayerCmd_giveWeapon, qfalse, },

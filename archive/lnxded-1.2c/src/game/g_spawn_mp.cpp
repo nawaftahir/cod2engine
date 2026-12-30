@@ -14,14 +14,9 @@ static const game_entity_field_t g_entity_fields[] =
 	{ "health", FOFS( health ), F_INT, Scr_SetHealth },
 	{ "dmg", FOFS( dmg ), F_INT, NULL },
 	{ "angles", FOFS( r.currentAngles ), F_VECTOR, Scr_SetAngles },
-	{ NULL, 0, F_INT, NULL } // field terminator
+	{ NULL, 0, F_INT, NULL }
 };
 
-/*
-==============
-G_GetItemForClassname
-==============
-*/
 void Scr_SetGenericField( byte *b, int type, int ofs );
 void Scr_GetGenericField( byte *b, int type, int ofs );
 void Scr_AddEntity( gentity_t *ent );
@@ -29,21 +24,11 @@ gentity_t* Scr_GetEntity( unsigned int index );
 void Scr_GetEnt();
 void GScr_SetDynamicEntityField( gentity_t *ent, unsigned int index );
 
-/*
-===============
-G_SpawnString
-===============
-*/
 qboolean G_SpawnString( const char *key, const char *defaultString, const char **out )
 {
 	return G_SpawnStringInternal(&level.spawnVar, key, defaultString, out);
 }
 
-/*
-===============
-G_SpawnFloat
-===============
-*/
 qboolean G_SpawnFloat( const char *key, const char *defaultString, float *out )
 {
 	const char *s;
@@ -54,11 +39,6 @@ qboolean G_SpawnFloat( const char *key, const char *defaultString, float *out )
 	return present;
 }
 
-/*
-===============
-G_SpawnInt
-===============
-*/
 qboolean G_SpawnInt( const char *key, const char *defaultString, int *out )
 {
 	const char *s;
@@ -69,11 +49,6 @@ qboolean G_SpawnInt( const char *key, const char *defaultString, int *out )
 	return present;
 }
 
-/*
-===============
-G_SpawnVector
-===============
-*/
 qboolean G_SpawnVector( const char *key, const char *defaultString, float *out )
 {
 	const char *s;
@@ -85,11 +60,6 @@ qboolean G_SpawnVector( const char *key, const char *defaultString, float *out )
 	return present;
 }
 
-/*
-==============
-Scr_ReadOnlyField
-==============
-*/
 void Scr_ReadOnlyField( gentity_t *self, int offset )
 {
 	Scr_Error("Tried to set a read only entity field");
@@ -123,11 +93,6 @@ spawn_t spawns[] =
 
 #define NUMSPAWNS   ( sizeof( spawns ) / sizeof( spawn_t ) )
 
-/*
-==============
-G_SetEntityScriptVariableInternal
-==============
-*/
 unsigned int G_SetEntityScriptVariableInternal( const char *key, const char *value )
 {
 	int type;
@@ -169,11 +134,6 @@ unsigned int G_SetEntityScriptVariableInternal( const char *key, const char *val
 	return index;
 }
 
-/*
-==============
-G_SetEntityScriptVariable
-==============
-*/
 void G_SetEntityScriptVariable( const char *key, const char *value, gentity_t *ent )
 {
 	unsigned int index = G_SetEntityScriptVariableInternal(key, value);
@@ -243,11 +203,6 @@ void G_ParseEntityField( const char *key, const char *value, gentity_t *ent )
 	G_SetEntityScriptVariable(key, value, ent);
 }
 
-/*
-===============
-G_ParseEntityFields
-===============
-*/
 void G_ParseEntityFields( gentity_t *ent )
 {
 	assert(level.spawnVar.spawnVarsValid);
@@ -261,11 +216,6 @@ void G_ParseEntityFields( gentity_t *ent )
 	G_SetAngle(ent, ent->r.currentAngles);
 }
 
-/*
-===============
-G_SpawnStruct
-===============
-*/
 void G_SpawnStruct()
 {
 	int i;
@@ -328,11 +278,6 @@ void G_DuplicateEntityFields( gentity_t *dest, const gentity_t *source )
 	}
 }
 
-/*
-===============
-G_DuplicateScriptFields
-===============
-*/
 void G_DuplicateScriptFields( gentity_t *dest, const gentity_t *source )
 {
 	assert(dest->s.number == dest - g_entities);
@@ -434,11 +379,6 @@ void G_CallSpawn(void)
 	G_ParseEntityFields(ent);
 }
 
-/*
-===============
-G_CallSpawnEntity
-===============
-*/
 qboolean G_CallSpawnEntity( gentity_t *ent )
 {
 	spawn_t *s;
@@ -480,11 +420,6 @@ qboolean G_CallSpawnEntity( gentity_t *ent )
 	return qfalse;
 }
 
-/*
-===============
-GScr_AddFieldsForEntity
-===============
-*/
 void GScr_AddFieldsForEntity()
 {
 	const game_entity_field_t *f;
@@ -500,21 +435,11 @@ void GScr_AddFieldsForEntity()
 	GScr_AddFieldsForClient();
 }
 
-/*
-===============
-GScr_AddFieldsForRadiant
-===============
-*/
 void GScr_AddFieldsForRadiant()
 {
 	Scr_AddFields("radiant", "txt");
 }
 
-/*
-==============
-Scr_SetEntityField
-==============
-*/
 int Scr_SetEntityField( int entnum, int offset )
 {
 	const game_entity_field_t *f;
@@ -557,11 +482,6 @@ int Scr_SetEntityField( int entnum, int offset )
 	return result;
 }
 
-/*
-===============
-Scr_SetGenericField
-===============
-*/
 void Scr_SetGenericField( byte *b, int type, int ofs )
 {
 	vec3_t vec;
@@ -598,11 +518,6 @@ void Scr_SetGenericField( byte *b, int type, int ofs )
 	}
 }
 
-/*
-===============
-Scr_SetObjectField
-===============
-*/
 int Scr_SetObjectField( unsigned int classnum, int entnum, int offset )
 {
 	switch ( classnum )
@@ -618,11 +533,6 @@ int Scr_SetObjectField( unsigned int classnum, int entnum, int offset )
 	}
 }
 
-/*
-===============
-Scr_GetEnt
-===============
-*/
 void Scr_GetEntityField( int entnum, int offset )
 {
 	const game_entity_field_t *field;
@@ -650,11 +560,6 @@ void Scr_GetEntityField( int entnum, int offset )
 	}
 }
 
-/*
-===============
-Scr_GetGenericField
-===============
-*/
 void Scr_GetGenericField( byte *b, int type, int ofs )
 {
 	const char *str;
@@ -711,11 +616,6 @@ void Scr_GetGenericField( byte *b, int type, int ofs )
 	}
 }
 
-/*
-===============
-Scr_GetObjectField
-===============
-*/
 void Scr_GetObjectField( unsigned int classnum, int entnum, int offset )
 {
 	switch ( classnum )
@@ -734,11 +634,6 @@ void Scr_GetObjectField( unsigned int classnum, int entnum, int offset )
 	}
 }
 
-/*
-===============
-Scr_FreeEntityConstStrings
-===============
-*/
 void Scr_FreeEntityConstStrings( gentity_t *ent )
 {
 	const game_entity_field_t *field;
@@ -761,32 +656,17 @@ void Scr_FreeEntityConstStrings( gentity_t *ent )
 	}
 }
 
-/*
-===============
-Scr_FreeEntity
-===============
-*/
 void Scr_FreeEntity( gentity_t *ent )
 {
 	Scr_FreeEntityConstStrings(ent);
 	Scr_FreeEntityNum(ent->s.number, CLASS_NUM_ENTITY);
 }
 
-/*
-===============
-Scr_AddEntity
-===============
-*/
 void Scr_AddEntity( gentity_t *ent )
 {
 	Scr_AddEntityNum(ent->s.number, CLASS_NUM_ENTITY);
 }
 
-/*
-===============
-Scr_GetEntity
-===============
-*/
 gentity_t* Scr_GetEntity( unsigned int index )
 {
 	scr_entref_t entref;
@@ -802,11 +682,6 @@ gentity_t* Scr_GetEntity( unsigned int index )
 	return NULL;
 }
 
-/*
-===============
-Scr_FreeHudElem
-===============
-*/
 void Scr_FreeHudElem( game_hudelem_t *hud )
 {
 	assert(hud);
@@ -817,11 +692,6 @@ void Scr_FreeHudElem( game_hudelem_t *hud )
 	Scr_FreeEntityNum(hud - g_hudelems, CLASS_NUM_HUDELEM);
 }
 
-/*
-===============
-Scr_AddHudElem
-===============
-*/
 void Scr_AddHudElem( game_hudelem_t *hud )
 {
 	assert(hud);
@@ -831,11 +701,6 @@ void Scr_AddHudElem( game_hudelem_t *hud )
 	Scr_AddEntityNum(hud - g_hudelems, CLASS_NUM_HUDELEM);
 }
 
-/*
-===============
-Scr_GetHudElem
-===============
-*/
 game_hudelem_t* Scr_GetHudElem( unsigned int index )
 {
 	scr_entref_t entref;
@@ -854,41 +719,21 @@ game_hudelem_t* Scr_GetHudElem( unsigned int index )
 	}
 }
 
-/*
-==============
-Scr_ExecEntThread
-==============
-*/
 unsigned short Scr_ExecEntThread( gentity_t *ent, int handle, unsigned int paramcount )
 {
 	return Scr_ExecEntThreadNum(ent->s.number, CLASS_NUM_ENTITY, handle, paramcount);
 }
 
-/*
-==============
-Scr_AddExecEntThread
-==============
-*/
 void Scr_AddExecEntThread( gentity_t *ent, int handle, unsigned int paramcount )
 {
 	Scr_AddExecEntThreadNum(ent->s.number, CLASS_NUM_ENTITY, handle, paramcount);
 }
 
-/*
-==============
-Scr_Notify
-==============
-*/
 void Scr_Notify( gentity_t *ent, unsigned short stringValue, unsigned int paramcount )
 {
 	Scr_NotifyNum(ent->s.number, CLASS_NUM_ENTITY, stringValue, paramcount);
 }
 
-/*
-===============
-Scr_GetEnt
-===============
-*/
 void Scr_GetEnt()
 {
 	const game_entity_field_t *field;
@@ -951,11 +796,6 @@ void Scr_GetEnt()
 	}
 }
 
-/*
-===============
-Scr_GetEntArray
-===============
-*/
 void Scr_GetEntArray()
 {
 	const game_entity_field_t *field;
@@ -1028,11 +868,6 @@ void Scr_GetEntArray()
 	}
 }
 
-/*
-===============
-GScr_SetDynamicEntityField
-===============
-*/
 void GScr_SetDynamicEntityField( gentity_t *ent, unsigned int index )
 {
 	Scr_SetDynamicEntityField(ent->s.number, CLASS_NUM_ENTITY, index);
@@ -1121,11 +956,6 @@ void G_SpawnEntitiesFromString( void )
 	}
 }
 
-/*
-==============
-G_LoadStructs
-==============
-*/
 void G_LoadStructs()
 {
 	unsigned short hThread;
@@ -1135,7 +965,6 @@ void G_LoadStructs()
 	hThread = Scr_ExecThread(g_scr_data.initstructs, 0);
 	Scr_FreeThread(hThread);
 
-	// parse structs
 	while ( G_ParseSpawnVars(&level.spawnVar) )
 	{
 		G_SpawnString("classname", "", &classname);

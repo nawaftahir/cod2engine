@@ -1,4 +1,3 @@
-
 #include "common_types.h"
 #include "imports.h"
 #include <string.h>
@@ -163,7 +162,7 @@ extern int g_current_bandwidth_setting;
 extern Bool Encode_Shutdown(void);
 extern bool Encode_Init(int bandwidthEnum);
 
-// retail 0x4b73f0, unreferenced twin of Encode_SetBandwidth_4b67f0; name unknown
+// original name unknown
 bool Encode_SetBandwidth_4b73f0(int bandwidthEnum)
 {
     if (bandwidthEnum == g_current_bandwidth_setting)
@@ -172,7 +171,6 @@ bool Encode_SetBandwidth_4b73f0(int bandwidthEnum)
     return Encode_Init(bandwidthEnum);
 }
 
-// retail 0x4b7410; name not recovered (Record_* -> DSOUNDRecord_* wrapper)
 bool Record_SetFrequency(int frequency)
 {
     return DSOUNDRecord_SetFrequency(frequency);

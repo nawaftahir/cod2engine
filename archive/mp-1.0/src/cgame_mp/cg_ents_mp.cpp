@@ -9,8 +9,6 @@ extern gitem_t bg_itemlist[];
 extern const int bg_numItems;
 extern scr_const_t scr_const;
 
-/* File-scope alias: bound where no local can shadow `scr_const`, so uses below
-   always reach the global even inside functions that declare their own `scr_const`. */
 extern void DObjUpdateClientInfo(struct DObj_s *obj, float timescale);
 extern void* MT_Alloc(int numBytes, int type);
 extern WeaponDef * BG_GetWeaponDef(int iWeapon);
@@ -148,7 +146,6 @@ void CG_ScriptMover(centity_t *cent);
 void CG_ProcessEntity(centity_t *cent);
 void CG_AddPacketEntities(void);
 
-// a macro so no out-of-line body is kept
 #define EntVectorCopy(a, b) { const vec_t *src = (a); vec_t *dst = (b); dst[0] = src[0]; dst[1] = src[1]; dst[2] = src[2]; }
 
 static void CG_LockLightingOrigin(centity_t *cent, GfxEntity *ent)
@@ -193,7 +190,7 @@ void CG_General(centity_t *cent)
     CG_AddCEntityToScene(&ent, obj, cent);
 }
 
-// Original name unknown.
+// original name unknown
 qboolean CG_FlareInViewCone(const centity_t *cent, int atTime)
 {
     vec3_t origin;
@@ -635,7 +632,6 @@ DObjAnimMat *CG_DObjGetLocalTagMatrix(const centity_t *cent, struct DObj_s *obj,
     return mat ? &mat[boneIndex] : 0;
 }
 
-// retail 0x4c6ae0, unreferenced (G_DObjGetWorldTagMatrix twin)
 qboolean CG_DObjGetWorldTagMatrix(const centity_t *cent, struct DObj_s *obj, unsigned int tagName, float tagMat[4][3])
 {
     DObjAnimMat *mat;
@@ -715,7 +711,7 @@ qboolean CG_DObjGetViewModelTagPos(struct DObj_s *obj, unsigned int tagName, vec
 extern void DObjGetBoneInfo(const DObj_s *obj, XBoneInfo **boneInfo);
 extern void TransformVectorByAnimMat(const float *in, const DObjAnimMat *mat, float *out);
 
-// retail 0x4c6e30; name unknown. The 12 edges of a bone's bounds box, in model space
+// original name unknown
 qboolean CG_DObjGetLocalBoneBox_4c6e30(const centity_t *cent, struct DObj_s *obj, unsigned int tagName, vec3_t *verts)
 {
     XBoneInfo *boneInfoArray[128];
@@ -758,7 +754,7 @@ qboolean CG_DObjGetLocalBoneBox_4c6e30(const centity_t *cent, struct DObj_s *obj
     return 1;
 }
 
-// retail 0x4c6f30, unreferenced; name unknown. The same box in world space
+// original name unknown
 qboolean CG_DObjGetWorldBoneBox_4c6f30(const centity_t *cent, struct DObj_s *obj, unsigned int tagName, vec3_t *verts)
 {
     vec3_t ent_axis[4];
@@ -893,7 +889,6 @@ static void CG_InterpolateEntityPosition(centity_t *cent)
     }
 }
 
-// com_math VectorCopy (not included here); the pointer param shapes the loads
 void CG_CalcEntityLerpPositions(centity_t *cent)
 {
     clientInfo_t *ci;
@@ -931,7 +926,7 @@ void CG_CalcEntityLerpPositions(centity_t *cent)
         CG_AdjustPositionForMover(cent->lerpOrigin, cent->currentState.groundEntityNum, cg->snap->serverTime, cg->time, cent->lerpOrigin, NULL);
 }
 
-// retail 0x4c78e0, unreferenced; name unknown
+// original name unknown
 struct XAnim_s *CG_GetEntityAnims_4c78e0(int eType, int entnum)
 {
     if (eType != 9)
@@ -977,7 +972,7 @@ static struct DObj_s *CG_PreProcess_GetDObj(int iEntNum, int iEntType, struct XM
     return (struct DObj_s *)Com_GetClientDObj(iEntNum, 0);
 }
 
-// Name from CoD4; original CoD2 name unknown.
+// original name unknown
 static void CG_Player_DoControllers(const centity_t *cent, int *partBits)
 {
     const entityState_t *es = &cent->nextState;

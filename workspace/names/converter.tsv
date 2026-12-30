@@ -1,0 +1,593 @@
+address	function	source file	name from
+00401000	InfoForPcAddress	asset_manager/assertive.c	later Call of Duty
+00401160	GetModuleBase	asset_manager/assertive.c	later Call of Duty
+00401210	StackTrace	asset_manager/assertive.c	later Call of Duty
+004014a0	MyAssertHandler	asset_manager/assertive.c	later Call of Duty
+004015e0	ConstNull::Updated	asset_manager/ConstNull.cpp	original name unknown
+004019c0	ConstNull::ConstNull	asset_manager/ConstNull.cpp	original name unknown
+00401a60	ConstNull::`scalar deleting destructor'	asset_manager/ConstNull.cpp	made by the compiler
+00401a60	ConstNull::`vector deleting destructor'	asset_manager/ConstNull.cpp	made by the compiler
+00401a80	ConstNull::~ConstNull	asset_manager/ConstNull.cpp	original name unknown
+00401a80	TempVariable::~TempVariable	asset_manager/OpConditional.cpp	later Call of Duty
+00401a80	VariableIndirect::~VariableIndirect	asset_manager/VariableDataname.cpp	text in the program
+00401e80	ConstString::Updated	asset_manager/ConstString.cpp	original name unknown
+00402010	ConstString::`scalar deleting destructor'	asset_manager/ConstString.cpp	made by the compiler
+00402010	ConstString::`vector deleting destructor'	asset_manager/ConstString.cpp	made by the compiler
+00402030	ConstString::~ConstString	asset_manager/ConstString.cpp	original name unknown
+00402060	ConvertValueImpl::SetVariable	asset_manager/converter.cpp	later Call of Duty
+00402110	ConvertValueImpl::IsPrimType	asset_manager/converter.cpp	later Call of Duty
+004021c0	ConvertValueImpl::GetPrimType	asset_manager/converter.cpp	later Call of Duty
+004022a0	ConvertValueImpl::GetPlatform	asset_manager/converter.cpp	later Call of Duty
+004022b0	CreateCanonicalFilename	asset_manager/converter.cpp	later Call of Duty
+00402370	ConvertValueImpl::Error	asset_manager/converter.cpp	later Call of Duty
+004023a0	AddCacheFile	asset_manager/converter.cpp	later Call of Duty
+00402530	IsWildcardFile	asset_manager/converter.cpp	text in the program
+00402560	Finish	asset_manager/converter.cpp	later Call of Duty
+00402840	LogError	asset_manager/converter.cpp	later Call of Duty
+00402970	Error	asset_manager/converter.cpp	Quake III Arena
+00402b30	ConvertValueImpl::GetName	asset_manager/converter.cpp	later Call of Duty
+00402b80	ConvertValueImpl::GetSourceDirectory	asset_manager/converter.cpp	later Call of Duty
+00402ba0	ConvertValueImpl::GetSourceRootDirectory	asset_manager/converter.cpp	later Call of Duty
+00402bc0	ConvertValueImpl::GetTargetPlatformRootDirectory	asset_manager/converter.cpp	later Call of Duty
+00402bc0	ConvertValueImpl::GetTargetRootDirectory	asset_manager/converter.cpp	later Call of Duty
+00402be0	SetPlatform	asset_manager/converter.cpp	later Call of Duty
+00402cf0	TargetDir::~TargetDir	asset_manager/utils.cpp	later Call of Duty
+00402db0	ConvertValueImpl::GetVerbose	asset_manager/converter.cpp	later Call of Duty
+00402f10	TargetFileInfo_t::~TargetFileInfo_t	asset_manager/converter.cpp	later Call of Duty
+00403620	ConvertValueImpl::GetTargetDirectory	asset_manager/converter.cpp	later Call of Duty
+004036b0	ConvertValueImpl::GetRelativeTargetDirectory	asset_manager/converter.cpp	later Call of Duty
+00403740	ServerCacheConvertedFile	asset_manager/converter.cpp	later Call of Duty
+00404760	ConvertValueImpl::GetVariable	asset_manager/converter.cpp	later Call of Duty
+004047e0	ConvertValueImpl::GetNextKey	asset_manager/converter.cpp	later Call of Duty
+00404830	ConvertValueImpl::GetValue	asset_manager/converter.cpp	later Call of Duty
+004048a0	ConvertValueImpl::GetString	asset_manager/converter.cpp	later Call of Duty
+00404980	ConvertValueImpl::GetInteger	asset_manager/converter.cpp	later Call of Duty
+00404a90	ConvertValueImpl::GetFloat	asset_manager/converter.cpp	later Call of Duty
+004051b0	DeleteFileWildcard	asset_manager/converter.cpp	later Call of Duty
+00405660	ConvertValueImpl::AddSourceFile	asset_manager/converter.cpp	later Call of Duty
+00406490	CleanGdf	asset_manager/converter.cpp	original name unknown
+00406cd0	SaveAllCacheFiles	asset_manager/converter.cpp	later Call of Duty
+00407320	OnExit	asset_manager/converter.cpp	later Call of Duty
+00407330	SetDefaultParms	asset_manager/converter.cpp	later Call of Duty
+00407390	ParseParms	asset_manager/converter.cpp	later Call of Duty
+004090b0	ConvertInfo::~ConvertInfo	asset_manager/converter.cpp	later Call of Duty
+0040a510	ConvertValueImpl::AddTargetFile	asset_manager/converter.cpp	later Call of Duty
+0040a530	ConvertValueImpl::AddDebugFile	asset_manager/converter.cpp	later Call of Duty
+0040a690	ConvertInfo::UpToDate	asset_manager/converter.cpp	later Call of Duty
+0040c150	AddNewGdtFiles	asset_manager/converter.cpp	original name unknown
+0040c1b0	AddGdtFiles	asset_manager/converter.cpp	original name unknown
+0040c6a0	CacheConvert	asset_manager/converter.cpp	later Call of Duty
+0040d440	ConvertInfo::UpdateRefToTargetFiles	asset_manager/converter.cpp	later Call of Duty
+0040e6e0	ConvertValueImpl::RecordTargetFiles	asset_manager/converter.cpp	later Call of Duty
+0040e750	ConvertInfo::ConvertAsset	asset_manager/converter.cpp	later Call of Duty
+004101d0	DoConvert	asset_manager/converter.cpp	later Call of Duty
+004102b0	main	asset_manager/converter.cpp	Mac debug symbols
+004105b0	MD4Transform	asset_manager/md4.c	Mac debug symbols
+00410c00	MD4Update	asset_manager/md4.c	Mac debug symbols
+00410cc0	MD4Final	asset_manager/md4.c	Mac debug symbols
+00410d70	Com_BlockChecksum128	asset_manager/md4.c	later Call of Duty
+00410dd0	Com_BlockChecksum	asset_manager/md4.c	Mac debug symbols
+00410e00	ObjectInfo::Process	asset_manager/Object.cpp	later Call of Duty
+00410ea0	ObjectInfo::ObjectInfo	asset_manager/Object.cpp	later Call of Duty
+00410ec0	TempVariable::Destroy	asset_manager/OpConditional.cpp	later Call of Duty
+00410ed0	OpConditional::~OpConditional	asset_manager/OpConditional.cpp	text in the program
+00410f40	OpConditional::ValueUpdated	asset_manager/OpConditional.cpp	later Call of Duty
+00410fa0	OpConditional::`scalar deleting destructor'	asset_manager/OpConditional.cpp	made by the compiler
+00410fa0	OpConditional::`vector deleting destructor'	asset_manager/OpConditional.cpp	made by the compiler
+00410fc0	OpConditional::Updated	asset_manager/OpConditional.cpp	later Call of Duty
+00411020	OpConditional::OpConditional	asset_manager/OpConditional.cpp	text in the program
+00411170	OpEquality::~OpEquality	asset_manager/OpEquality.cpp	text in the program
+004111e0	OpEquality::ValueUpdated	asset_manager/OpEquality.cpp	later Call of Duty
+00411240	OpEquality::`scalar deleting destructor'	asset_manager/OpEquality.cpp	made by the compiler
+00411240	OpEquality::`vector deleting destructor'	asset_manager/OpEquality.cpp	made by the compiler
+00411260	OpEquality::Updated	asset_manager/OpEquality.cpp	later Call of Duty
+004113a0	OpEquality::OpEquality	asset_manager/OpEquality.cpp	text in the program
+004115e0	OpInequality::~OpInequality	asset_manager/OpInequality.cpp	text in the program
+00411650	OpInequality::ValueUpdated	asset_manager/OpInequality.cpp	later Call of Duty
+004116b0	OpInequality::`scalar deleting destructor'	asset_manager/OpInequality.cpp	made by the compiler
+004116b0	OpInequality::`vector deleting destructor'	asset_manager/OpInequality.cpp	made by the compiler
+004116d0	OpInequality::Updated	asset_manager/OpInequality.cpp	later Call of Duty
+00411810	OpInequality::OpInequality	asset_manager/OpInequality.cpp	text in the program
+00411a50	OpLogicalAnd::~OpLogicalAnd	asset_manager/OpLogicalAnd.cpp	text in the program
+00411ac0	OpLogicalAnd::ValueUpdated	asset_manager/OpLogicalAnd.cpp	later Call of Duty
+00411b20	OpLogicalAnd::Updated	asset_manager/OpLogicalAnd.cpp	later Call of Duty
+00411b80	OpLogicalAnd::`scalar deleting destructor'	asset_manager/OpLogicalAnd.cpp	made by the compiler
+00411b80	OpLogicalAnd::`vector deleting destructor'	asset_manager/OpLogicalAnd.cpp	made by the compiler
+00411ba0	OpLogicalAnd::OpLogicalAnd	asset_manager/OpLogicalAnd.cpp	text in the program
+00411de0	OpLogicalOr::~OpLogicalOr	asset_manager/OpLogicalOr.cpp	text in the program
+00411e50	OpLogicalOr::ValueUpdated	asset_manager/OpLogicalOr.cpp	later Call of Duty
+00411eb0	OpLogicalOr::Updated	asset_manager/OpLogicalOr.cpp	later Call of Duty
+00411f10	OpLogicalOr::`scalar deleting destructor'	asset_manager/OpLogicalOr.cpp	made by the compiler
+00411f10	OpLogicalOr::`vector deleting destructor'	asset_manager/OpLogicalOr.cpp	made by the compiler
+00411f30	OpLogicalOr::OpLogicalOr	asset_manager/OpLogicalOr.cpp	text in the program
+00412170	Error	asset_manager/parser.cpp	Quake III Arena
+004121e0	GetVariableName	asset_manager/parser.cpp	Mac debug symbols
+00412230	EmitOpEquality	asset_manager/parser.cpp	later Call of Duty
+00412290	EmitOpInequality	asset_manager/parser.cpp	later Call of Duty
+004122f0	EmitConstNull	asset_manager/parser.cpp	later Call of Duty
+00412350	EmitOpConditional	asset_manager/parser.cpp	later Call of Duty
+00412400	EmitOpLogicalAnd	asset_manager/parser.cpp	later Call of Duty
+00412460	EmitOpLogicalOr	asset_manager/parser.cpp	later Call of Duty
+004124c0	EmitTypeEnum	asset_manager/parser.cpp	later Call of Duty
+00412580	EmitTypeInteger	asset_manager/parser.cpp	later Call of Duty
+004125f0	EmitTypeFloat	asset_manager/parser.cpp	later Call of Duty
+00412660	EmitTypeColor	asset_manager/parser.cpp	later Call of Duty
+004126d0	EmitTypeMap	asset_manager/parser.cpp	later Call of Duty
+00412730	EmitTypeRef	asset_manager/parser.cpp	original name unknown
+00412790	EmitTypeData	asset_manager/parser.cpp	later Call of Duty
+004127f0	EmitTypeDataname	asset_manager/parser.cpp	original name unknown
+00412850	GetFloat	asset_manager/parser.cpp	text in the program
+00412990	ConvertValueImpl::~ConvertValueImpl	asset_manager/converter.cpp	later Call of Duty
+004129f0	ObjectInfo::~ObjectInfo	asset_manager/parser.cpp	later Call of Duty
+00412b90	EmitConstInt	asset_manager/parser.cpp	later Call of Duty
+00412c50	GetVariable	asset_manager/parser.cpp	Mac debug symbols
+00412e30	EmitTypeString	asset_manager/parser.cpp	later Call of Duty
+00412ea0	EmitTypeStringDefault	asset_manager/parser.cpp	later Call of Duty
+00412f40	CreateVariable	asset_manager/parser.cpp	later Call of Duty
+00414110	EmitCommand	asset_manager/parser.cpp	Quake III Arena
+004141c0	EmitObjectInfoCommands	asset_manager/parser.cpp	later Call of Duty
+00414240	EmitObjectInfo	asset_manager/parser.cpp	text in the program
+00414320	EmitObjectInfoList	asset_manager/parser.cpp	later Call of Duty
+00414680	EmitTypeStructFields	asset_manager/parser.cpp	later Call of Duty
+00414780	EmitTypeStruct	asset_manager/parser.cpp	later Call of Duty
+004147e0	EmitType	asset_manager/parser.cpp	text in the program
+00414960	EmitVariable	asset_manager/parser.cpp	later Call of Duty
+00414f00	EmitDef	asset_manager/parser.cpp	later Call of Duty
+00414ff0	node_pos	asset_manager/parsetree.cpp	Mac debug symbols
+00415000	node0	asset_manager/parsetree.cpp	Mac debug symbols
+00415020	node1	asset_manager/parsetree.cpp	Mac debug symbols
+00415040	node2	asset_manager/parsetree.cpp	Mac debug symbols
+00415060	node3	asset_manager/parsetree.cpp	Mac debug symbols
+00415090	node4	asset_manager/parsetree.cpp	Mac debug symbols
+004150c0	node5	asset_manager/parsetree.cpp	Mac debug symbols
+00415100	node6	asset_manager/parsetree.cpp	Mac debug symbols
+00415140	node7	asset_manager/parsetree.cpp	Mac debug symbols
+00415190	linked_list_end	asset_manager/parsetree.cpp	Mac debug symbols
+004151c0	append_node	asset_manager/parsetree.cpp	Mac debug symbols
+004151f0	COM_RestoreParseSession	asset_manager/q_import.c	later Call of Duty
+00415210	SkipWhitespace	asset_manager/q_import.c	Quake III Arena
+00415260	COM_ParseExt	asset_manager/q_import.c	Quake III Arena
+00415480	Q_strncpyz	asset_manager/q_import.c	Quake III Arena
+00415520	va	asset_manager/q_import.c	Mac debug symbols
+004155d0	Com_sprintf	asset_manager/q_import.c	Mac debug symbols
+004156b0	CopyString	asset_manager/q_import.c	Quake III Arena
+004156f0	Com_StringContains	asset_manager/q_import.c	Quake III Arena
+004157b0	Com_Filter	asset_manager/q_import.c	Mac debug symbols
+004159e0	Com_FilterPath	asset_manager/q_import.c	Mac debug symbols
+00415a70	Sys_FreeFileList	asset_manager/q_import.c	Mac debug symbols
+00415ab0	ProfCompare	asset_manager/q_import.c	original name unknown
+00415ae0	ProfPrint	asset_manager/q_import.c	later Call of Duty
+00415ba0	ProfBegin	asset_manager/q_import.c	later Call of Duty
+00415c40	ProfEnd	asset_manager/q_import.c	later Call of Duty
+00415d30	ProfPause	asset_manager/q_import.c	later Call of Duty
+00415e00	ProfResume	asset_manager/q_import.c	later Call of Duty
+00415e70	COM_Parse	asset_manager/q_import.c	Quake III Arena
+00415ea0	Sys_ListFilteredFiles	asset_manager/q_import.c	Mac debug symbols
+00416040	Sys_ListFiles	asset_manager/q_import.c	Mac debug symbols
+004161e0	ProfInit	asset_manager/q_import.c	later Call of Duty
+00416230	ProfShutdown	asset_manager/q_import.c	later Call of Duty
+00416290	ClientUser::Finished	asset_manager/server.cpp	library source
+00416290	ParseCallback	asset_manager/server.cpp	original name unknown
+00416290	Variable::Destroy	asset_manager/ConstNull.cpp	later Call of Duty
+00416290	operator delete	asset_manager/converter.cpp	RTCW, Enemy Territory
+004162a0	ClientUser::`scalar deleting destructor'	asset_manager/server.cpp	made by the compiler
+004162a0	ClientUser::`vector deleting destructor'	asset_manager/server.cpp	made by the compiler
+004162c0	Server_StrCpyFixSlashes	asset_manager/server.cpp	later Call of Duty
+00416350	Server_GetFileCrcAndLength	asset_manager/server.cpp	later Call of Duty
+004164d0	Server_Shutdown	asset_manager/server.cpp	later Call of Duty
+00416560	Server_Query	asset_manager/server.cpp	later Call of Duty
+00416710	Server_QueryAffect	asset_manager/server.cpp	later Call of Duty
+00416800	Server_GetLastInsertId	asset_manager/server.cpp	later Call of Duty
+004168e0	Server_AddSourceFile	asset_manager/server.cpp	later Call of Duty
+00416960	Server_AddCachedAssetSourceFilesToImport	asset_manager/server.cpp	later Call of Duty
+004169b0	Server_AddToFetchedTargetIdHash	asset_manager/server.cpp	later Call of Duty
+00416a10	Server_TouchFile	asset_manager/server.cpp	later Call of Duty
+00416a70	FstatClientUser::~FstatClientUser	asset_manager/server.cpp	later Call of Duty
+00416a80	FstatClientUser::OutputStat	asset_manager/server.cpp	later Call of Duty
+00416b60	FstatClientUser::OutputError	asset_manager/server.cpp	later Call of Duty
+00416b90	Server_EscapePerforceFilepath	asset_manager/server.cpp	later Call of Duty
+00416bd0	GetLocalFileVersion	asset_manager/server.cpp	later Call of Duty
+00416c40	Server_GetFileWriteable	asset_manager/server.cpp	later Call of Duty
+00416cd0	Server_DepotSuffix	asset_manager/server.cpp	original name unknown
+00416d20	Server_GetSourceFileVersion_Core	asset_manager/server.cpp	later Call of Duty
+00416fa0	Server_GetSourceFileId	asset_manager/server.cpp	later Call of Duty
+00417000	Server_GetTargetFileId	asset_manager/server.cpp	later Call of Duty
+00417060	Server_AbortCachingAsset	asset_manager/server.cpp	later Call of Duty
+004173e0	FstatClientUser::`scalar deleting destructor'	asset_manager/server.cpp	made by the compiler
+004173e0	FstatClientUser::`vector deleting destructor'	asset_manager/server.cpp	made by the compiler
+00417640	Server_BuildServerPathFromTargetFileId	asset_manager/server.cpp	later Call of Duty
+004176e0	Server_FetchTargetFile	asset_manager/server.cpp	later Call of Duty
+004178b0	Server_FetchCachedAssetId	asset_manager/server.cpp	later Call of Duty
+00417c30	ServerGlob::ServerGlob	asset_manager/server.cpp	later Call of Duty
+00417c60	ServerGlob::~ServerGlob	asset_manager/server.cpp	later Call of Duty
+004182b0	Server_AssetChecksumGet	asset_manager/server.cpp	later Call of Duty
+00418460	Server_StartCachingAsset	asset_manager/server.cpp	later Call of Duty
+004185b0	Server_FinishCachingAsset	asset_manager/server.cpp	later Call of Duty
+00419a80	Server_Init	asset_manager/server.cpp	later Call of Duty
+00419bd0	Server_SelectAsset	asset_manager/server.cpp	later Call of Duty
+0041a530	Server_GetSourceFileVersion	asset_manager/server.cpp	later Call of Duty
+0041a700	Server_CheckSourceFileVersion	asset_manager/server.cpp	later Call of Duty
+0041a7b0	Server_CheckCachedAssetId	asset_manager/server.cpp	later Call of Duty
+0041a800	Server_TryCachedAssetId	asset_manager/server.cpp	later Call of Duty
+0041a860	Server_FetchCachedAsset	asset_manager/server.cpp	later Call of Duty
+0041a930	Server_AddSourceToAsset	asset_manager/server.cpp	later Call of Duty
+0041ac90	Server_AddTargetToAsset	asset_manager/server.cpp	later Call of Duty
+0041b0a0	Type::Type	asset_manager/Type.cpp	later Call of Duty
+0041b0c0	Type::~Type	asset_manager/Type.cpp	later Call of Duty
+0041b0d0	Type::CreateVariable	asset_manager/Type.cpp	later Call of Duty
+0041b130	Type::CastTypeColor	asset_manager/Type.cpp	later Call of Duty
+0041b130	Type::CastTypeData	asset_manager/Type.cpp	later Call of Duty
+0041b130	Type::CastTypeEnum	asset_manager/Type.cpp	later Call of Duty
+0041b130	Type::CastTypeFloat	asset_manager/Type.cpp	later Call of Duty
+0041b130	Type::CastTypeInteger	asset_manager/Type.cpp	later Call of Duty
+0041b130	Type::CastTypeMap	asset_manager/Type.cpp	later Call of Duty
+0041b130	Type::CastTypeString	asset_manager/Type.cpp	later Call of Duty
+0041b130	Type::CastTypeStruct	asset_manager/Type.cpp	later Call of Duty
+0041b130	Type::CastTypeVoid	asset_manager/Type.cpp	later Call of Duty
+0041b140	Type::`scalar deleting destructor'	asset_manager/Type.cpp	made by the compiler
+0041b140	Type::`vector deleting destructor'	asset_manager/Type.cpp	made by the compiler
+0041b160	TypeColor::TypeColor	asset_manager/TypeColor.cpp	later Call of Duty
+0041b2c0	TypeColor::CreateDefaultValue	asset_manager/TypeColor.cpp	later Call of Duty
+0041b320	TypeData::TypeData	asset_manager/TypeData.cpp	text in the program
+0041b340	TypeData::CreateDefaultValue	asset_manager/TypeData.cpp	later Call of Duty
+0041b3a0	TypeColor::~TypeColor	asset_manager/TypeColor.cpp	later Call of Duty
+0041b3a0	TypeData::~TypeData	asset_manager/TypeData.cpp	text in the program
+0041b3a0	TypeDataname::~TypeDataname	asset_manager/TypeRef.cpp	original name unknown
+0041b3a0	TypeFloat::~TypeFloat	asset_manager/TypeFloat.cpp	later Call of Duty
+0041b3a0	TypeIndirect::~TypeIndirect	asset_manager/TypeRef.cpp	text in the program
+0041b3a0	TypeInteger::~TypeInteger	asset_manager/TypeInteger.cpp	text in the program
+0041b3a0	TypeMap::~TypeMap	asset_manager/TypeMap.cpp	text in the program
+0041b3a0	TypeRef::~TypeRef	asset_manager/TypeRef.cpp	original name unknown
+0041b3a0	TypeVoid::~TypeVoid	asset_manager/TypeVoid.cpp	text in the program
+0041b3b0	TypeEnum::CreateDefaultValue	asset_manager/TypeEnum.cpp	later Call of Duty
+0041b410	TypeEnum::~TypeEnum	asset_manager/TypeEnum.cpp	text in the program
+0041b480	TypeEnum::`scalar deleting destructor'	asset_manager/TypeEnum.cpp	made by the compiler
+0041b480	TypeEnum::`vector deleting destructor'	asset_manager/TypeEnum.cpp	made by the compiler
+0041b4a0	TypeEnum::TypeEnum	asset_manager/TypeEnum.cpp	text in the program
+0041b590	TypeFloat::TypeFloat	asset_manager/TypeFloat.cpp	later Call of Duty
+0041b620	TypeFloat::CreateDefaultValue	asset_manager/TypeFloat.cpp	later Call of Duty
+0041b680	TypeInteger::TypeInteger	asset_manager/TypeInteger.cpp	text in the program
+0041b700	TypeInteger::CreateDefaultValue	asset_manager/TypeInteger.cpp	later Call of Duty
+0041b760	TypeMap::TypeMap	asset_manager/TypeMap.cpp	text in the program
+0041b780	TypeMap::TypeMap	asset_manager/TypeMap.cpp	text in the program
+0041b7a0	TypeMap::CreateDefaultValue	asset_manager/TypeMap.cpp	later Call of Duty
+0041b850	TypeColor::CastTypeColor	asset_manager/TypeColor.cpp	later Call of Duty
+0041b850	TypeData::CastTypeData	asset_manager/TypeData.cpp	text in the program
+0041b850	TypeEnum::CastTypeEnum	asset_manager/TypeEnum.cpp	text in the program
+0041b850	TypeFloat::CastTypeFloat	asset_manager/TypeFloat.cpp	later Call of Duty
+0041b850	TypeInteger::CastTypeInteger	asset_manager/TypeInteger.cpp	text in the program
+0041b850	TypeMap::CastTypeMap	asset_manager/TypeMap.cpp	text in the program
+0041b850	TypeString::CastTypeString	asset_manager/TypeString.cpp	text in the program
+0041b850	TypeStruct::CastTypeStruct	asset_manager/TypeStruct.cpp	later Call of Duty
+0041b850	TypeVoid::CastTypeVoid	asset_manager/TypeVoid.cpp	later Call of Duty
+0041b860	TypeIndirect::CastTypeVoid	asset_manager/TypeRef.cpp	later Call of Duty
+0041b8b0	TypeIndirect::CastTypeColor	asset_manager/TypeRef.cpp	later Call of Duty
+0041b900	TypeIndirect::CastTypeData	asset_manager/TypeRef.cpp	text in the program
+0041b950	TypeIndirect::CastTypeEnum	asset_manager/TypeRef.cpp	text in the program
+0041b9a0	TypeIndirect::CastTypeFloat	asset_manager/TypeRef.cpp	later Call of Duty
+0041b9f0	TypeIndirect::CastTypeInteger	asset_manager/TypeRef.cpp	text in the program
+0041ba40	TypeIndirect::CastTypeMap	asset_manager/TypeRef.cpp	text in the program
+0041ba90	TypeIndirect::CastTypeString	asset_manager/TypeRef.cpp	text in the program
+0041bae0	TypeIndirect::CastTypeStruct	asset_manager/TypeRef.cpp	later Call of Duty
+0041bb30	TypeIndirect::CreateDefaultValue	asset_manager/TypeRef.cpp	text in the program
+0041bb70	TypeRef::TypeRef	asset_manager/TypeRef.cpp	original name unknown
+0041bb90	TypeDataname::TypeDataname	asset_manager/TypeRef.cpp	original name unknown
+0041bc30	TypeRef::CreateVariable	asset_manager/TypeRef.cpp	original name unknown
+0041bd00	TypeDataname::CreateVariable	asset_manager/TypeRef.cpp	original name unknown
+0041bdd0	TypeString::CreateDefaultValue	asset_manager/TypeString.cpp	later Call of Duty
+0041beb0	TypeString::`scalar deleting destructor'	asset_manager/TypeString.cpp	made by the compiler
+0041beb0	TypeString::`vector deleting destructor'	asset_manager/TypeString.cpp	made by the compiler
+0041bed0	TypeString::~TypeString	asset_manager/TypeString.cpp	text in the program
+0041bf00	TypeStruct::CreateDefaultValue	asset_manager/TypeStruct.cpp	later Call of Duty
+0041c340	TypeStruct::TypeStruct	asset_manager/TypeStruct.cpp	later Call of Duty
+0041c3b0	TypeStruct::`scalar deleting destructor'	asset_manager/TypeStruct.cpp	made by the compiler
+0041c3b0	TypeStruct::`vector deleting destructor'	asset_manager/TypeStruct.cpp	made by the compiler
+0041c3d0	TypeStruct::~TypeStruct	asset_manager/TypeStruct.cpp	later Call of Duty
+0041c450	TypeVoid::TypeVoid	asset_manager/TypeVoid.cpp	text in the program
+0041c470	TypeVoid::CreateDefaultValue	asset_manager/TypeVoid.cpp	text in the program
+0041c4b0	TypeColor::`scalar deleting destructor'	asset_manager/TypeColor.cpp	made by the compiler
+0041c4b0	TypeColor::`vector deleting destructor'	asset_manager/TypeColor.cpp	made by the compiler
+0041c4b0	TypeData::`scalar deleting destructor'	asset_manager/TypeData.cpp	made by the compiler
+0041c4b0	TypeData::`vector deleting destructor'	asset_manager/TypeData.cpp	made by the compiler
+0041c4b0	TypeDataname::`scalar deleting destructor'	asset_manager/TypeRef.cpp	made by the compiler
+0041c4b0	TypeDataname::`vector deleting destructor'	asset_manager/TypeRef.cpp	made by the compiler
+0041c4b0	TypeFloat::`scalar deleting destructor'	asset_manager/TypeFloat.cpp	made by the compiler
+0041c4b0	TypeFloat::`vector deleting destructor'	asset_manager/TypeFloat.cpp	made by the compiler
+0041c4b0	TypeInteger::`scalar deleting destructor'	asset_manager/TypeInteger.cpp	made by the compiler
+0041c4b0	TypeInteger::`vector deleting destructor'	asset_manager/TypeInteger.cpp	made by the compiler
+0041c4b0	TypeMap::`scalar deleting destructor'	asset_manager/TypeMap.cpp	made by the compiler
+0041c4b0	TypeMap::`vector deleting destructor'	asset_manager/TypeMap.cpp	made by the compiler
+0041c4b0	TypeRef::`scalar deleting destructor'	asset_manager/TypeRef.cpp	made by the compiler
+0041c4b0	TypeRef::`vector deleting destructor'	asset_manager/TypeRef.cpp	made by the compiler
+0041c4b0	TypeVoid::`scalar deleting destructor'	asset_manager/TypeVoid.cpp	made by the compiler
+0041c4b0	TypeVoid::`vector deleting destructor'	asset_manager/TypeVoid.cpp	made by the compiler
+0041d880	DefFile::DefFile	asset_manager/utils.cpp	later Call of Duty
+0041ec20	LoadDefFiles	asset_manager/utils.cpp	original name unknown
+0041ee70	FindBasePath	asset_manager/utils.cpp	later Call of Duty
+0041f130	Value::Value	asset_manager/Value.cpp	text in the program
+0041f190	Value::GetList	asset_manager/Value.cpp	later Call of Duty
+0041f1d0	Value::~Value	asset_manager/Value.cpp	text in the program
+0041f1e0	Value::ProcessEvent	asset_manager/Value.cpp	later Call of Duty
+0041f1f0	Value::Updated	asset_manager/Value.cpp	later Call of Duty
+0041f240	Value::`scalar deleting destructor'	asset_manager/Value.cpp	made by the compiler
+0041f240	Value::`vector deleting destructor'	asset_manager/Value.cpp	made by the compiler
+0041f290	ValueColor::ValueColor	asset_manager/ValueColor.cpp	later Call of Duty
+0041f320	ValueColor::`scalar deleting destructor'	asset_manager/ValueColor.cpp	made by the compiler
+0041f320	ValueColor::`vector deleting destructor'	asset_manager/ValueColor.cpp	made by the compiler
+0041f320	ValueFloat::`scalar deleting destructor'	asset_manager/ValueFloat.cpp	made by the compiler
+0041f320	ValueFloat::`vector deleting destructor'	asset_manager/ValueFloat.cpp	made by the compiler
+0041f320	ValueInteger::`scalar deleting destructor'	asset_manager/ValueInteger.cpp	made by the compiler
+0041f320	ValueInteger::`vector deleting destructor'	asset_manager/ValueInteger.cpp	made by the compiler
+0041f4c0	ValueColor::fromScript	asset_manager/ValueColor.cpp	later Call of Duty
+0041f5a0	Value::InitValues	asset_manager/Value.cpp	later Call of Duty
+0041f5a0	ValueListener::ValueUpdated	asset_manager/ValueData.cpp	later Call of Duty
+0041f5b0	ValueData::GetList	asset_manager/ValueData.cpp	later Call of Duty
+0041f600	ValueData::ValueData	asset_manager/ValueData.cpp	text in the program
+0041f6d0	ValueData::~ValueData	asset_manager/ValueData.cpp	text in the program
+0041f820	ValueData::`scalar deleting destructor'	asset_manager/ValueData.cpp	made by the compiler
+0041f820	ValueData::`vector deleting destructor'	asset_manager/ValueData.cpp	made by the compiler
+0041fef0	ValueData::fromScript	asset_manager/ValueData.cpp	later Call of Duty
+004203a0	ValueEnum::fromScript	asset_manager/ValueEnum.cpp	later Call of Duty
+00420400	ValueEnum::ValueEnum	asset_manager/ValueEnum.cpp	later Call of Duty
+004204f0	ValueEnum::`scalar deleting destructor'	asset_manager/ValueEnum.cpp	made by the compiler
+004204f0	ValueEnum::`vector deleting destructor'	asset_manager/ValueEnum.cpp	made by the compiler
+004204f0	ValueString::`scalar deleting destructor'	asset_manager/ValueString.cpp	made by the compiler
+004204f0	ValueString::`vector deleting destructor'	asset_manager/ValueString.cpp	made by the compiler
+00420510	ValueEnum::~ValueEnum	asset_manager/ValueEnum.cpp	later Call of Duty
+00420510	ValueString::~ValueString	asset_manager/ValueString.cpp	text in the program
+00420540	ValueFloat::ValueFloat	asset_manager/ValueFloat.cpp	later Call of Duty
+004205a0	ValueColor::~ValueColor	asset_manager/ValueColor.cpp	later Call of Duty
+004205a0	ValueFloat::~ValueFloat	asset_manager/ValueFloat.cpp	later Call of Duty
+004205a0	ValueInteger::~ValueInteger	asset_manager/ValueInteger.cpp	later Call of Duty
+004205b0	ValueFloat::fromScript	asset_manager/ValueFloat.cpp	later Call of Duty
+004207a0	ValueInteger::ValueInteger	asset_manager/ValueInteger.cpp	later Call of Duty
+00420800	ValueInteger::fromScript	asset_manager/ValueInteger.cpp	later Call of Duty
+004209d0	ValueMap::ValueMap	asset_manager/ValueMap.cpp	text in the program
+00420a30	ValueMap::InitValues	asset_manager/ValueMap.cpp	later Call of Duty
+00420a40	ValueMap::~ValueMap	asset_manager/ValueMap.cpp	text in the program
+00420ab0	ValueMap::`scalar deleting destructor'	asset_manager/ValueMap.cpp	made by the compiler
+00420ab0	ValueMap::`vector deleting destructor'	asset_manager/ValueMap.cpp	made by the compiler
+00420ba0	ValueMap::fromScript	asset_manager/ValueMap.cpp	later Call of Duty
+00420df0	ValueMap::ProcessEvent	asset_manager/ValueMap.cpp	later Call of Duty
+004211c0	ValueString::ValueString	asset_manager/ValueString.cpp	text in the program
+00421350	ValueString::fromScript	asset_manager/ValueString.cpp	later Call of Duty
+004213f0	ValueStruct::InitValues	asset_manager/ValueStruct.cpp	later Call of Duty
+00421400	ValueStruct::GetList	asset_manager/ValueStruct.cpp	later Call of Duty
+00421460	ValueStruct::ValueStruct	asset_manager/ValueStruct.cpp	text in the program
+00421590	ValueStruct::`scalar deleting destructor'	asset_manager/ValueStruct.cpp	made by the compiler
+00421590	ValueStruct::`vector deleting destructor'	asset_manager/ValueStruct.cpp	made by the compiler
+004215b0	ValueStruct::~ValueStruct	asset_manager/ValueStruct.cpp	text in the program
+00421810	ValueStruct::fromScript	asset_manager/ValueStruct.cpp	later Call of Duty
+00421960	ValueListener::ValueDestroyed	asset_manager/Variable.cpp	later Call of Duty
+00421970	Variable::DestroyValue	asset_manager/Variable.cpp	later Call of Duty
+00421990	Variable::AddListener	asset_manager/Variable.cpp	later Call of Duty
+004219f0	Variable::RemoveListener	asset_manager/Variable.cpp	later Call of Duty
+00421a90	Variable::CreateDefaultValue	asset_manager/Variable.cpp	later Call of Duty
+00421af0	Variable::fromScript	asset_manager/Variable.cpp	later Call of Duty
+00421b00	Variable::HasValue	asset_manager/Variable.cpp	original name unknown
+00421b20	ConstNull::ValueUpdated	asset_manager/ConstNull.cpp	original name unknown
+00421b20	ConstString::ValueUpdated	asset_manager/ConstString.cpp	original name unknown
+00421b20	Variable::ValueUpdated	asset_manager/Variable.cpp	later Call of Duty
+00421b30	TempVariable::RemoveListener	asset_manager/Variable.cpp	later Call of Duty
+00421b60	TempVariable::ValueDestroyed	asset_manager/Variable.cpp	later Call of Duty
+00421b80	VariableList::InitValues	asset_manager/Variable.cpp	later Call of Duty
+00421bd0	VariableIndirect::CreateDefaultValue	asset_manager/Variable.cpp	text in the program
+00421c10	VariableIndirect::DestroyValue	asset_manager/Variable.cpp	later Call of Duty
+00421d70	Variable::Variable	asset_manager/Variable.cpp	text in the program
+00421db0	Variable::~Variable	asset_manager/Variable.cpp	text in the program
+00421eb0	Variable::ProcessEvent	asset_manager/Variable.cpp	later Call of Duty
+00421fe0	Variable::`scalar deleting destructor'	asset_manager/Variable.cpp	made by the compiler
+00421fe0	Variable::`vector deleting destructor'	asset_manager/Variable.cpp	made by the compiler
+00422420	SkipParameters	asset_manager/Variable.cpp	later Call of Duty
+00422610	SkipBlock	asset_manager/Variable.cpp	later Call of Duty
+004227d0	SkipValue	asset_manager/Variable.cpp	later Call of Duty
+004229b0	VariableList::fromScript	asset_manager/Variable.cpp	later Call of Duty
+00423570	Variable::Updated	asset_manager/Variable.cpp	later Call of Duty
+00423660	VariableList::Clear	asset_manager/Variable.cpp	later Call of Duty
+00423990	VariableList::VariableList	asset_manager/Variable.cpp	later Call of Duty
+00423a10	VariableList::~VariableList	asset_manager/Variable.cpp	later Call of Duty
+00423b60	VariableList::`scalar deleting destructor'	asset_manager/Variable.cpp	made by the compiler
+00423b60	VariableList::`vector deleting destructor'	asset_manager/Variable.cpp	made by the compiler
+00423c80	VariableDataname::~VariableDataname	asset_manager/VariableDataname.cpp	text in the program
+00423ce0	VariableDataname::ValueUpdated	asset_manager/VariableDataname.cpp	later Call of Duty
+00423d40	VariableDataname::ValueDestroyed	asset_manager/VariableDataname.cpp	later Call of Duty
+00423db0	VariableDataname::`scalar deleting destructor'	asset_manager/VariableDataname.cpp	made by the compiler
+00423db0	VariableDataname::`vector deleting destructor'	asset_manager/VariableDataname.cpp	made by the compiler
+00423dd0	VariableDataname::Updated	asset_manager/VariableDataname.cpp	later Call of Duty
+00423f40	VariableDataname::VariableDataname	asset_manager/VariableDataname.cpp	text in the program
+00423ff0	VariableRef::~VariableRef	asset_manager/VariableRef.cpp	text in the program
+00424060	VariableRef::ValueUpdated	asset_manager/VariableRef.cpp	later Call of Duty
+004240c0	VariableRef::ValueDestroyed	asset_manager/VariableRef.cpp	later Call of Duty
+00424150	VariableRef::`scalar deleting destructor'	asset_manager/VariableRef.cpp	made by the compiler
+00424150	VariableRef::`vector deleting destructor'	asset_manager/VariableRef.cpp	made by the compiler
+004241a0	VariableRef::Updated	asset_manager/VariableRef.cpp	later Call of Duty
+00424200	VariableRef::VariableRef	asset_manager/VariableRef.cpp	text in the program
+004242c0	StringValue	asset_manager/yacc_source.txt.tab.c	later Call of Duty
+00424330	yy_get_previous_state	asset_manager/yacc_source.txt.tab.c	library source
+00424400	yy_try_NUL_trans	asset_manager/yacc_source.txt.tab.c	library source
+004244a0	yy_flush_buffer	asset_manager/yacc_source.txt.tab.c	library source
+00424500	yy_fatal_error	asset_manager/yacc_source.txt.tab.c	library source
+00424520	yyerror	asset_manager/yacc_source.txt.tab.c	Quake III Arena
+004245a0	yy_init_buffer	asset_manager/yacc_source.txt.tab.c	library source
+004245f0	yy_create_buffer	asset_manager/yacc_source.txt.tab.c	Mac debug symbols
+00424650	yyrestart	asset_manager/yacc_source.txt.tab.c	Mac debug symbols
+004246f0	yy_get_next_buffer	asset_manager/yacc_source.txt.tab.c	library source
+00424890	yylex	asset_manager/yacc_source.txt.tab.c	Quake III Arena
+00425b80	yyparse	asset_manager/yacc_source.txt.tab.c	Mac debug symbols
+004265a0	Parse	asset_manager/yacc_source.txt.tab.c	Quake III Arena
+00450f83	_ehhandler$??0ConstNull@@QAE@XZ	asset_manager/ConstNull.cpp	made by the compiler
+00450ff8	_ehhandler$?GetString@ConvertValueImpl@@UAEPBDXZ	asset_manager/converter.cpp	made by the compiler
+00450ff8	_ehhandler$?ParseParms@@YA_NHPAPAD@Z	asset_manager/converter.cpp	made by the compiler
+004510a0	_ehhandler$?GetFloat@ConvertValueImpl@@UAEMXZ	asset_manager/converter.cpp	made by the compiler
+004510a0	_ehhandler$?GetInteger@ConvertValueImpl@@UAEHXZ	asset_manager/converter.cpp	made by the compiler
+0045117f	_ehhandler$?DeleteFileWildcard@@YAXPBD@Z	asset_manager/converter.cpp	made by the compiler
+004511dd	_ehhandler$?AddSourceFile@ConvertValueImpl@@UAEXPBD@Z	asset_manager/converter.cpp	made by the compiler
+0045131f	_ehhandler$?CleanGdf@@YAXPAUDefFile@@@Z	asset_manager/converter.cpp	made by the compiler
+004516a1	_ehhandler$?UpToDate@ConvertInfo@@QAE_NXZ	asset_manager/converter.cpp	made by the compiler
+00451888	_ehhandler$?ConvertAsset@ConvertInfo@@QAE_NXZ	asset_manager/converter.cpp	made by the compiler
+004519c0	_ehhandler$_main	asset_manager/converter.cpp	made by the compiler
+004519f8	_ehhandler$??0OpConditional@@QAE@PAVVariable@@00@Z	asset_manager/OpConditional.cpp	made by the compiler
+004519f8	_ehhandler$??1OpConditional@@UAE@XZ	asset_manager/OpConditional.cpp	made by the compiler
+00451a18	_ehhandler$??1OpEquality@@UAE@XZ	asset_manager/OpEquality.cpp	made by the compiler
+00451a62	_ehhandler$?Updated@OpEquality@@UAEXXZ	asset_manager/OpEquality.cpp	made by the compiler
+00451aa6	_ehhandler$??0OpEquality@@QAE@PAVVariable@@0@Z	asset_manager/OpEquality.cpp	made by the compiler
+00451ab8	_ehhandler$??1OpInequality@@UAE@XZ	asset_manager/OpInequality.cpp	made by the compiler
+00451b02	_ehhandler$?Updated@OpInequality@@UAEXXZ	asset_manager/OpInequality.cpp	made by the compiler
+00451b46	_ehhandler$??0OpInequality@@QAE@PAVVariable@@0@Z	asset_manager/OpInequality.cpp	made by the compiler
+00451b58	_ehhandler$??1OpLogicalAnd@@UAE@XZ	asset_manager/OpLogicalAnd.cpp	made by the compiler
+00451ba6	_ehhandler$??0OpLogicalAnd@@QAE@PAVVariable@@0@Z	asset_manager/OpLogicalAnd.cpp	made by the compiler
+00451bb8	_ehhandler$??1OpLogicalOr@@UAE@XZ	asset_manager/OpLogicalOr.cpp	made by the compiler
+00451c06	_ehhandler$??0OpLogicalOr@@QAE@PAVVariable@@0@Z	asset_manager/OpLogicalOr.cpp	made by the compiler
+00451c1b	_ehhandler$?EmitTypeEnum@@YAPAVType@@Tsval_u@@@Z	asset_manager/parser.cpp	made by the compiler
+00451c7e	_ehhandler$?EmitConstInt@@YAPAVVariable@@H@Z	asset_manager/parser.cpp	made by the compiler
+00451c9b	_ehhandler$?EmitTypeString@@YAPAVType@@XZ	asset_manager/parser.cpp	made by the compiler
+00451c9b	_ehhandler$?EmitTypeStringDefault@@YAPAVType@@PBD@Z	asset_manager/parser.cpp	made by the compiler
+00451cb0	_ehhandler$?CreateVariable@@YAPAVVariable@@Tsval_u@@PBDPAVType@@PAVVariableList@@@Z	asset_manager/parser.cpp	made by the compiler
+00451d43	_ehhandler$?EmitCommand@@YAPAVCommand@@Tsval_u@@PAVVariableList@@@Z	asset_manager/parser.cpp	made by the compiler
+00451d58	_ehhandler$?EmitObjectInfo@@YAXPAVObject@@Tsval_u@@PAVVariableList@@@Z	asset_manager/parser.cpp	made by the compiler
+00451d98	_ehhandler$?EmitTypeStructFields@@YAXPAVTypeStruct@@Tsval_u@@@Z	asset_manager/parser.cpp	made by the compiler
+00451dbb	_ehhandler$?EmitConstNull@@YAPAVVariable@@XZ	asset_manager/parser.cpp	made by the compiler
+00451dbb	_ehhandler$?EmitOpConditional@@YAPAVVariable@@PAV1@00@Z	asset_manager/parser.cpp	made by the compiler
+00451dbb	_ehhandler$?EmitOpEquality@@YAPAVVariable@@PAV1@0@Z	asset_manager/parser.cpp	made by the compiler
+00451dbb	_ehhandler$?EmitOpInequality@@YAPAVVariable@@PAV1@0@Z	asset_manager/parser.cpp	made by the compiler
+00451dbb	_ehhandler$?EmitOpLogicalAnd@@YAPAVVariable@@PAV1@0@Z	asset_manager/parser.cpp	made by the compiler
+00451dbb	_ehhandler$?EmitOpLogicalOr@@YAPAVVariable@@PAV1@0@Z	asset_manager/parser.cpp	made by the compiler
+00451dbb	_ehhandler$?EmitTypeColor@@YAPAVType@@MMMM@Z	asset_manager/parser.cpp	made by the compiler
+00451dbb	_ehhandler$?EmitTypeData@@YAPAVType@@XZ	asset_manager/parser.cpp	made by the compiler
+00451dbb	_ehhandler$?EmitTypeDataname@@YAPAVType@@XZ	asset_manager/parser.cpp	made by the compiler
+00451dbb	_ehhandler$?EmitTypeFloat@@YAPAVType@@MMM@Z	asset_manager/parser.cpp	made by the compiler
+00451dbb	_ehhandler$?EmitTypeInteger@@YAPAVType@@HHH@Z	asset_manager/parser.cpp	made by the compiler
+00451dbb	_ehhandler$?EmitTypeMap@@YAPAVType@@Tsval_u@@@Z	asset_manager/parser.cpp	made by the compiler
+00451dbb	_ehhandler$?EmitTypeRef@@YAPAVType@@Tsval_u@@@Z	asset_manager/parser.cpp	made by the compiler
+00451dbb	_ehhandler$?EmitTypeStruct@@YAPAVType@@Tsval_u@@@Z	asset_manager/parser.cpp	made by the compiler
+00451e18	_ehhandler$?EmitDef@@YA_NPAVValueData@@@Z	asset_manager/parser.cpp	made by the compiler
+00451e3b	_ehhandler$?Server_GetSourceFileVersion_Core@@YA_NPBDPAD@Z	asset_manager/server.cpp	made by the compiler
+00451e78	_ehhandler$?Server_AssetChecksumGet@@YAXXZ	asset_manager/server.cpp	made by the compiler
+00451f18	_ehhandler$?Server_Init@@YA_NXZ	asset_manager/server.cpp	made by the compiler
+00451f18	_ehhandler$?Server_Shutdown@@YAXXZ	asset_manager/server.cpp	made by the compiler
+00451fa8	_ehhandler$?Server_GetSourceFileVersion@@YA_NPBDPAD@Z	asset_manager/server.cpp	made by the compiler
+00451fe9	_ehhandler$?Server_AddSourceToAsset@@YA_NPBD@Z	asset_manager/server.cpp	made by the compiler
+00452021	_ehhandler$?Server_AddTargetToAsset@@YA_NPBD@Z	asset_manager/server.cpp	made by the compiler
+0045203b	_ehhandler$?CreateVariable@Type@@UAEPAVVariable@@XZ	asset_manager/Type.cpp	made by the compiler
+00452058	_ehhandler$??0TypeColor@@QAE@MMMM@Z	asset_manager/TypeColor.cpp	made by the compiler
+0045207b	_ehhandler$?CreateDefaultValue@TypeColor@@UAEPAVValue@@PAVVariable@@@Z	asset_manager/TypeColor.cpp	made by the compiler
+0045209b	_ehhandler$?CreateDefaultValue@TypeData@@UAEPAVValue@@PAVVariable@@@Z	asset_manager/TypeData.cpp	made by the compiler
+004520bb	_ehhandler$?CreateDefaultValue@TypeEnum@@UAEPAVValue@@PAVVariable@@@Z	asset_manager/TypeEnum.cpp	made by the compiler
+004520d8	_ehhandler$??1TypeEnum@@UAE@XZ	asset_manager/TypeEnum.cpp	made by the compiler
+00452103	_ehhandler$??0TypeEnum@@QAE@PAPBDH@Z	asset_manager/TypeEnum.cpp	made by the compiler
+00452118	_ehhandler$??0TypeFloat@@QAE@MMM@Z	asset_manager/TypeFloat.cpp	made by the compiler
+0045213b	_ehhandler$?CreateDefaultValue@TypeFloat@@UAEPAVValue@@PAVVariable@@@Z	asset_manager/TypeFloat.cpp	made by the compiler
+00452158	_ehhandler$??0TypeInteger@@QAE@HHH@Z	asset_manager/TypeInteger.cpp	made by the compiler
+0045217b	_ehhandler$?CreateDefaultValue@TypeInteger@@UAEPAVValue@@PAVVariable@@@Z	asset_manager/TypeInteger.cpp	made by the compiler
+0045219b	_ehhandler$?CreateDefaultValue@TypeMap@@UAEPAVValue@@PAVVariable@@@Z	asset_manager/TypeMap.cpp	made by the compiler
+004521c3	_ehhandler$??0TypeDataname@@QAE@XZ	asset_manager/TypeRef.cpp	made by the compiler
+004521e3	_ehhandler$?CreateVariable@TypeDataname@@UAEPAVVariable@@XZ	asset_manager/TypeRef.cpp	made by the compiler
+004521e3	_ehhandler$?CreateVariable@TypeRef@@UAEPAVVariable@@XZ	asset_manager/TypeRef.cpp	made by the compiler
+004521fb	_ehhandler$?CreateDefaultValue@TypeString@@UAEPAVValue@@PAVVariable@@@Z	asset_manager/TypeString.cpp	made by the compiler
+0045224b	_ehhandler$?CreateDefaultValue@TypeStruct@@UAEPAVValue@@PAVVariable@@@Z	asset_manager/TypeStruct.cpp	made by the compiler
+00452288	_ehhandler$??0TypeStruct@@QAE@XZ	asset_manager/TypeStruct.cpp	made by the compiler
+004522a8	_ehhandler$??1TypeStruct@@UAE@XZ	asset_manager/TypeStruct.cpp	made by the compiler
+004523f4	_ehhandler$??0DefFile@@QAE@XZ	asset_manager/utils.cpp	made by the compiler
+004524fb	_ehhandler$?LoadDefFiles@@YAXXZ	asset_manager/utils.cpp	made by the compiler
+00452548	_ehhandler$?FindBasePath@@YAXPBDH@Z	asset_manager/utils.cpp	made by the compiler
+00452574	_ehhandler$_$E13	asset_manager/utils.cpp	made by the compiler
+00452588	_ehhandler$??0ValueColor@@QAE@PAVVariable@@@Z	asset_manager/ValueColor.cpp	made by the compiler
+004525de	_ehhandler$??0ValueData@@QAE@PAVVariable@@@Z	asset_manager/ValueData.cpp	made by the compiler
+004525de	_ehhandler$??1ValueData@@UAE@XZ	asset_manager/ValueData.cpp	made by the compiler
+00452750	_ehhandler$?fromScript@ValueData@@UAE_NPAPAD@Z	asset_manager/ValueData.cpp	made by the compiler
+004527cc	_ehhandler$??0ValueEnum@@QAE@PAVVariable@@@Z	asset_manager/ValueEnum.cpp	made by the compiler
+004527e8	_ehhandler$??0ValueFloat@@QAE@PAVVariable@@@Z	asset_manager/ValueFloat.cpp	made by the compiler
+00452828	_ehhandler$??0ValueInteger@@QAE@PAVVariable@@@Z	asset_manager/ValueInteger.cpp	made by the compiler
+00452868	_ehhandler$??0ValueMap@@QAE@PAVVariable@@PAVType@@@Z	asset_manager/ValueMap.cpp	made by the compiler
+00452893	_ehhandler$??1ValueMap@@UAE@XZ	asset_manager/ValueMap.cpp	made by the compiler
+004528c8	_ehhandler$?fromScript@ValueMap@@UAE_NPAPAD@Z	asset_manager/ValueMap.cpp	made by the compiler
+004528f0	_ehhandler$?ProcessEvent@ValueMap@@UAEXPAVCommand@@PAVVariable@@@Z	asset_manager/ValueMap.cpp	made by the compiler
+00452963	_ehhandler$??0ValueString@@QAE@PAVVariable@@@Z	asset_manager/ValueString.cpp	made by the compiler
+004529c3	_ehhandler$??0ValueStruct@@QAE@PAVVariable@@@Z	asset_manager/ValueStruct.cpp	made by the compiler
+004529d8	_ehhandler$??1ValueStruct@@UAE@XZ	asset_manager/ValueStruct.cpp	made by the compiler
+00452a48	_ehhandler$?fromScript@ValueStruct@@UAE_NPAPAD@Z	asset_manager/ValueStruct.cpp	made by the compiler
+00452a6b	_ehhandler$??1Variable@@UAE@XZ	asset_manager/Variable.cpp	made by the compiler
+00452b38	_ehhandler$?Updated@Variable@@UAEXXZ	asset_manager/Variable.cpp	made by the compiler
+00452b58	_ehhandler$?Clear@VariableList@@QAEXXZ	asset_manager/Variable.cpp	made by the compiler
+00452b58	_ehhandler$?SkipBlock@@YA_NPAPAD@Z	asset_manager/Variable.cpp	made by the compiler
+00452b58	_ehhandler$?SkipParameters@@YA_NPAPAD@Z	asset_manager/Variable.cpp	made by the compiler
+00452b58	_ehhandler$?SkipValue@@YA_NPAPAD@Z	asset_manager/Variable.cpp	made by the compiler
+00452b58	_ehhandler$?fromScript@VariableList@@QAE_NPAPAD@Z	asset_manager/Variable.cpp	made by the compiler
+00452b86	_ehhandler$??1VariableList@@UAE@XZ	asset_manager/Variable.cpp	made by the compiler
+00452beb	_ehhandler$?Updated@VariableDataname@@UAEXXZ	asset_manager/VariableDataname.cpp	made by the compiler
+00452c08	_ehhandler$??0VariableDataname@@QAE@PAVVariable@@@Z	asset_manager/VariableDataname.cpp	made by the compiler
+00452c08	_ehhandler$??1VariableDataname@@UAE@XZ	asset_manager/VariableDataname.cpp	made by the compiler
+00452c28	_ehhandler$??0VariableRef@@QAE@PAVVariable@@0@Z	asset_manager/VariableRef.cpp	made by the compiler
+00452c28	_ehhandler$??1VariableRef@@UAE@XZ	asset_manager/VariableRef.cpp	made by the compiler
+00452c50	$E1	asset_manager/converter.cpp	made by the compiler
+00452c60	$E4	asset_manager/converter.cpp	made by the compiler
+00452c70	$E7	asset_manager/converter.cpp	made by the compiler
+00452c80	$E10	asset_manager/converter.cpp	made by the compiler
+00452c90	$E13	asset_manager/converter.cpp	made by the compiler
+00452ca0	$E16	asset_manager/converter.cpp	made by the compiler
+00452cb0	$E19	asset_manager/converter.cpp	made by the compiler
+00452cc0	$E22	asset_manager/converter.cpp	made by the compiler
+00452cd0	$E25	asset_manager/converter.cpp	made by the compiler
+00452cf0	$E28	asset_manager/converter.cpp	made by the compiler
+00452d10	$E31	asset_manager/converter.cpp	made by the compiler
+00452d30	$E34	asset_manager/converter.cpp	made by the compiler
+00452d50	$E37	asset_manager/converter.cpp	made by the compiler
+00452d70	$E40	asset_manager/converter.cpp	made by the compiler
+00452d90	$E43	asset_manager/converter.cpp	made by the compiler
+00452db0	$E46	asset_manager/converter.cpp	made by the compiler
+00452dd0	$E49	asset_manager/converter.cpp	made by the compiler
+00452df0	$E52	asset_manager/converter.cpp	made by the compiler
+00452e10	$E55	asset_manager/converter.cpp	made by the compiler
+00452e30	$E58	asset_manager/converter.cpp	made by the compiler
+00452e50	$E1	asset_manager/parser.cpp	made by the compiler
+00452e60	$E4	asset_manager/parser.cpp	made by the compiler
+00452e70	$E7	asset_manager/parser.cpp	made by the compiler
+00452e90	$E10	asset_manager/parser.cpp	made by the compiler
+00452eb0	$E1	asset_manager/server.cpp	made by the compiler
+00452ec0	$E4	asset_manager/server.cpp	made by the compiler
+00452ed0	$E7	asset_manager/server.cpp	made by the compiler
+00452ef0	$E10	asset_manager/server.cpp	made by the compiler
+00452f10	$E13	asset_manager/server.cpp	made by the compiler
+00452f30	$E16	asset_manager/server.cpp	made by the compiler
+00452f50	$E19	asset_manager/server.cpp	made by the compiler
+00452f70	$E1	asset_manager/utils.cpp	made by the compiler
+00452f90	$E4	asset_manager/utils.cpp	made by the compiler
+00452fb0	$E7	asset_manager/utils.cpp	made by the compiler
+00452fc0	$E10	asset_manager/utils.cpp	made by the compiler
+00452fd0	$E13	asset_manager/utils.cpp	made by the compiler
+00453100	$E2	asset_manager/converter.cpp	made by the compiler
+00453130	$E5	asset_manager/converter.cpp	made by the compiler
+00453160	$E8	asset_manager/converter.cpp	made by the compiler
+00453190	$E11	asset_manager/converter.cpp	made by the compiler
+004531c0	$E14	asset_manager/converter.cpp	made by the compiler
+004531f0	$E17	asset_manager/converter.cpp	made by the compiler
+00453220	$E20	asset_manager/converter.cpp	made by the compiler
+00453250	$E23	asset_manager/converter.cpp	made by the compiler
+00453280	$E44	asset_manager/converter.cpp	made by the compiler
+00453290	$E47	asset_manager/converter.cpp	made by the compiler
+004532a0	$E53	asset_manager/converter.cpp	made by the compiler
+004532b0	$E56	asset_manager/converter.cpp	made by the compiler
+004532c0	$E41	asset_manager/converter.cpp	made by the compiler
+004532d0	$E50	asset_manager/converter.cpp	made by the compiler
+004532e0	$E29	asset_manager/converter.cpp	made by the compiler
+004532f0	$E35	asset_manager/converter.cpp	made by the compiler
+00453300	$E38	asset_manager/converter.cpp	made by the compiler
+00453310	$E26	asset_manager/converter.cpp	made by the compiler
+00453320	$E59	asset_manager/converter.cpp	made by the compiler
+00453330	$E32	asset_manager/converter.cpp	made by the compiler
+00453340	$E2	asset_manager/parser.cpp	made by the compiler
+00453370	$E5	asset_manager/parser.cpp	made by the compiler
+004533a0	$E8	asset_manager/parser.cpp	made by the compiler
+004533b0	$E11	asset_manager/parser.cpp	made by the compiler
+004533c0	$E11	asset_manager/server.cpp	made by the compiler
+004533d0	$E2	asset_manager/server.cpp	made by the compiler
+00453400	$E5	asset_manager/server.cpp	made by the compiler
+00453430	$E8	asset_manager/server.cpp	made by the compiler
+00453440	$E14	asset_manager/server.cpp	made by the compiler
+00453450	$E17	asset_manager/server.cpp	made by the compiler
+00453460	$E20	asset_manager/server.cpp	made by the compiler
+00453470	$E8	asset_manager/utils.cpp	made by the compiler
+004534a0	$E11	asset_manager/utils.cpp	made by the compiler
+004534d0	$E14	asset_manager/utils.cpp	made by the compiler
+004534f0	$E5	asset_manager/utils.cpp	made by the compiler
+00453500	$E2	asset_manager/utils.cpp	made by the compiler

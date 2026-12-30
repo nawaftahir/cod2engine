@@ -174,7 +174,6 @@ static_assert((sizeof(XAnimParts) == 44), "ERROR: XAnimParts size is invalid!");
 #endif
 
 #ifdef GFX_DLL
-// Mac debug info tag; the renderer headers use the same name.
 typedef struct DObjAnimMat_s
 #else
 struct DObjAnimMat
@@ -662,7 +661,6 @@ int XAnim_ReadUnsignedShort(const unsigned char **pos);
 int XAnim_ReadInt(const unsigned char **pos);
 float XAnim_ReadFloat(const unsigned char **pos);
 void ConsumeQuat(const unsigned char **pos, short *out);
-// Preserve word-sized count stores in the 2005 compiler.
 struct XModelFileShort { short value; };
 inline XModelFileShort XModelDataReadShort(const unsigned char **pos)
 {

@@ -1,4 +1,3 @@
-// Scene setup.
 #include "gfx.h"
 #include <stddef.h>
 void R_UpdateXModelBounds(GfxSceneEntity *sceneEnt, const GfxEntity *ent);
@@ -15,15 +14,13 @@ void InfinitePerspectiveMatrix(float mtx[4][4], float fovX, float fovY, float zN
 void MatrixMultiply44(const float first[4][4], const float second[4][4], float out[4][4]);
 void MatrixInverse44(const float *matrix, float *out);
 
-// Retail 10696a68: retained camera used when r_lockPvs is enabled.
-// Unreferenced 8 bytes before lockPvsViewParms in retail; name unknown.
+// original name unknown
 int r_sceneUnknown1[2];
 static GfxViewParms lockPvsViewParms;
 
 extern const dvar_t *fx_sort;
 extern const dvar_t *r_drawBModels;
 
-// Retail 10023ed0/245: backend arrays and vertex stride used by the API callback.
 typedef char polygonLayout[
     sizeof(srfPoly_t) == 16 && sizeof(GfxWorldVertex) == 68 &&
     offsetof(GfxBackEndData, polyCount) == 0x187c70 &&
@@ -45,20 +42,16 @@ extern const dvar_t *r_dlightLimit;
 
 void R_SkinSceneDObj(GfxSceneEntity *sceneEnt, GfxEntity *ent);
 
-// Retail PC model surface submission, 10024680/286.
 extern const dvar_t *r_showTriCounts;
 extern const dvar_t *r_showVertCounts;
 extern const dvar_t *r_showSurfCounts;
 void R_AddScaledDebugString(DebugGlobals *debug, const GfxViewParms *viewParms,
     const float *origin, const float *color, const char *text);
 
-// Retail 101a5a2c: writable entity surface token, followed by the stride table.
 surfaceType_t s_entitySurface = (surfaceType_t)2;
 
-// Retail 101a5a30: byte strides, including the two unused entries.
 byte s_XModelSurfaceSize[8] = {0, 0, 0, 16, 56, 16, 0, 0};
 
-// Retail PC ref-entity submission, 10023db0/209.
 typedef char refEntityLayoutCheck[(sizeof(GfxEntity) == 116 && sizeof(GfxSceneEntity) == 52
     && sizeof(GfxModel) == 4 && offsetof(GfxEntity, scale) == 0x38
     && offsetof(GfxEntity, customMaterial) == 0x54
@@ -68,7 +61,6 @@ typedef char refEntityLayoutCheck[(sizeof(GfxEntity) == 116 && sizeof(GfxSceneEn
 extern const dvar_t *com_statmon;
 void R_DrawModel(int entIndex);
 
-// Scene rendering modes; names describe roles pinned by the retail callers.
 extern DxGlobals dx;
 extern vidConfig_t vidConfig;
 extern const dvar_t *r_clearColor;
@@ -96,7 +88,6 @@ typedef char sceneModeLayoutCheck[
     offsetof(r_globals_t, fogSettings) + 2 * sizeof(GfxFog)
         + offsetof(GfxFog, registered) == 0x14c8 ? 1 : -1];
 
-// Normal scene command generation.
 void R_AddCmdDrawFullScreenColoredQuad(float s0, float t0, float s1, float t1,
     const vec_t *color, MaterialHandle material);
 void R_AddCmdApplyEarlyPostEffects();
@@ -119,7 +110,6 @@ typedef char normalScenePayloadCheck[
 extern const dvar_t *r_fullbright;
 extern const dvar_t *r_debugShader;
 
-// Outer scene driver and API59 rendering callback.
 extern const dvar_t *sc_enable;
 extern const dvar_t *sc_showOverlay;
 extern const dvar_t *r_dlightLimit;
@@ -184,7 +174,6 @@ static void R_GenerateSceneCommands(const GfxViewParms *cullView, int viewIndex,
     const GfxViewParms *viewParms, const GfxSceneRenderOptions *options);
 void R_RenderScene(const refdef_t *refdef);
 
-// Names from CoD4 q_shared (likely); Retail 10023670/77 (uncalled retail copy) and 100236c0/77 (called by RB_SetIteratorFog).
 void Byte4UnpackRgba(const byte *from, float *to)
 {
     const float oneOver255 = 0.003921568859368563f;
@@ -203,7 +192,6 @@ void Byte4UnpackBgra(const byte *from, float *to)
     to[3] = from[3] * oneOver255;
 }
 
-// Names unconfirmed; Retail 10023710/30 and 10023730/36, uncalled retail copies of the sort-key decode.
 int R_SortKeyEntIndex(unsigned int sortKey)
 {
     int entIndex = (sortKey & 0x80000000) ? (sortKey >> 19) & 0xfff : (sortKey >> 4) & 0xfff;
@@ -217,7 +205,6 @@ Material *R_SortKeyMaterial(unsigned int sortKey)
     return rgp.sortedMaterials[(sortKey & 0x80000000) ? (sortKey >> 9) & 0x3ff : (sortKey >> 21) & 0x3ff];
 }
 
-// Names unconfirmed; Retail 10023760/13 and 10023770/29, uncalled retail copies (zero 52 and 116 bytes).
 void R_ClearSceneEntityRecord(GfxSceneEntity *sceneEnt)
 {
     memset(sceneEnt, 0, sizeof(*sceneEnt));
@@ -228,7 +215,6 @@ void R_ClearEntityRecord(GfxEntity *ent)
     memset(ent, 0, sizeof(*ent));
 }
 
-// Retail 10023780/128; private helper name unconfirmed.
 void R_CopyRefEntityToScene(int entIndex, const GfxEntity *refEnt, GfxModel sceneModel)
 {
     GfxSceneEntity *sceneEnt = &scene.sceneEnts[entIndex];
@@ -282,7 +268,6 @@ static int R_CompareDumpSceneEntities(const void *e0, const void *e1)
     }
 }
 
-// Name unconfirmed; Retail out-of-line copy 100238d0.
 int R_CountMatchingSceneEntities(const int *sortedIndices, int entIndex)
 {
     int nextIndex;
@@ -294,7 +279,6 @@ int R_CountMatchingSceneEntities(const int *sortedIndices, int entIndex)
     return nextIndex - entIndex;
 }
 
-// Name unproven (inlined into R_RenderScene on Mac; comparator name is from Mac debug info).
 void R_DumpSceneEntities()
 {
     const char *typeNames[10];
@@ -418,7 +402,6 @@ int R_AddStaticModelToScene(int smodelIndex)
     return entIndex;
 }
 
-// Retail 10023cc0/128; private helper name unconfirmed.
 static GfxEntity *R_AddModelRefEntity(const GfxEntity *refEnt, GfxModel sceneModel,
     const centity_s *cent)
 {
@@ -438,14 +421,12 @@ static GfxEntity *R_AddModelRefEntity(const GfxEntity *refEnt, GfxModel sceneMod
     return ent;
 }
 
-// PC 1.0 10023d40: resolve the scene record from the entity-array index.
 __declspec(noinline) void R_UpdateGfxEntityBounds(GfxEntity *ent)
 {
     int entIndex = ent - scene.def.entities;
     R_UpdateXModelBounds(&scene.sceneEnts[entIndex], ent);
 }
 
-// Retail 10023d70/61: bounds must precede DObj surface publication.
 __declspec(noinline) void R_SkinGfxEntity(GfxEntity *ent)
 {
     int entIndex = ent - scene.def.entities;
@@ -454,7 +435,6 @@ __declspec(noinline) void R_SkinGfxEntity(GfxEntity *ent)
     R_SkinSceneDObj(sceneEnt, ent);
 }
 
-// Retail 10023db0/209: higher entity types warn before allocation is attempted.
 GfxEntity *R_AddRefEntityToScene(const GfxEntity *refEnt, GfxModel sceneModel,
     const centity_s *cent)
 {
@@ -481,7 +461,7 @@ GfxEntity *R_AddRefEntityToScene(const GfxEntity *refEnt, GfxModel sceneModel,
     return &scene.def.entities[entIndex];
 }
 
-// name unconfirmed (refexport slot 24); entry layout unknown, 17 floats each
+// original name unknown
 void R_ResetEntries(int count, float (*entries)[17])
 {
     float *e;
@@ -555,7 +535,6 @@ void R_AddLightToScene(const vec_t *org, float radius, float r, float g, float b
     light->color[2] = b;
 }
 
-// Retail 10024050/37; KisakCOD name.
 byte LerpByte(byte from, byte to, float frac)
 {
     return (byte)(from + (to - from) * frac);
@@ -600,8 +579,6 @@ void R_UpdateFrameFog()
         frontEndDataOut->fogSettings.techniqueOffset = FOG_OFFSET_NONE;
 }
 
-// Names unconfirmed; retail 10024280/46, 100242b0/46, 100242e0/32: uncalled copies of
-// pieces of R_SetViewParmsForScene.
 float R_GetDefaultNearClip()
 {
     return I_fmax(0.01f, r_znear->current.value);
@@ -622,7 +599,6 @@ void R_SetupViewProjectionMatrices(GfxViewParms *viewParms)
         (float *)&viewParms->inverseViewProjectionMatrix);
 }
 
-// Mac name R_DecomposeSort; retail 10024310/102, inlined in R_AddShadowReceivers.
 void R_DecomposeSort(unsigned int sortValue, int *entIndex, const Material **material, int *lmapIndex)
 {
     unsigned int fxSort = sortValue & 0x80000000;
@@ -634,7 +610,6 @@ void R_DecomposeSort(unsigned int sortValue, int *entIndex, const Material **mat
     *lmapIndex = fxSort ? (sortValue >> 4) & 0x1f : (sortValue >> 16) & 0x1f;
 }
 
-// Retail 10024380/117; unsigned arithmetic preserves packed-key wraparound.
 void R_AddDrawSurf(const surfaceType_t *surface, int entIndex, const Material *material, int lmapIndex)
 {
     GfxBackEndData *data = frontEndDataOut;
@@ -653,19 +628,16 @@ void R_AddDrawSurf(const surfaceType_t *surface, int entIndex, const Material *m
     ++data->drawSurfCount;
 }
 
-// Names unconfirmed; retail 10024400/21, uncalled copy of R_AddDrawSurf with lmapIndex 31.
 void R_AddDrawSurfLmap31(const surfaceType_t *surface, int entIndex, const Material *material)
 {
     R_AddDrawSurf(surface, entIndex, material, 31);
 }
 
-// Mac name R_AddDrawSurfForSurface (r_scene.c); retail 10024420/25, uncalled here.
 void R_AddDrawSurfForSurface(const GfxSurface *surf, int entIndex)
 {
     R_AddDrawSurf(surf->data, entIndex, surf->material, surf->lightmapIndex);
 }
 
-// Name unconfirmed; retail 10024440/25, uncalled copy that swaps two draw surfaces.
 void R_SwapDrawSurfs(GfxDrawSurf *a, GfxDrawSurf *b)
 {
     GfxDrawSurf temp = *a;
@@ -673,7 +645,6 @@ void R_SwapDrawSurfs(GfxDrawSurf *a, GfxDrawSurf *b)
     *b = temp;
 }
 
-// Retail 10024460/70: selection sort swaps the entire surface record.
 void R_ShortSortDrawSurfs(GfxDrawSurf *lo, GfxDrawSurf *hi)
 {
     while (hi > lo)
@@ -689,7 +660,6 @@ void R_ShortSortDrawSurfs(GfxDrawSurf *lo, GfxDrawSurf *hi)
     }
 }
 
-// Retail 100244b0/301: keep retail's second division by the record size.
 void qsortDrawSurfs(GfxDrawSurf *drawSurfs, int drawSurfCount)
 {
     GfxDrawSurf *lostk[30];
@@ -761,7 +731,6 @@ void qsortDrawSurfs(GfxDrawSurf *drawSurfs, int drawSurfCount)
     }
 }
 
-// Name unconfirmed; Retail 100245e0/30, the dynamic shadow test of R_GenerateSceneCommands.
 int R_SceneDynamicShadowsEnabled()
 {
     if (r_rendererInUse->current.integer == 2)
@@ -771,13 +740,11 @@ int R_SceneDynamicShadowsEnabled()
     return 0;
 }
 
-// Mac name; Retail 10024600/5, uncalled forward to qsortDrawSurfs.
 void R_SortDrawSurfs(GfxDrawSurf *drawSurfs, int drawSurfCount)
 {
     qsortDrawSurfs(drawSurfs, drawSurfCount);
 }
 
-// Retail 10024610/99; disabled brush drawing still updates cullState.
 void R_AddBModelSurfaces(GfxSceneEntity *sceneEnt, int entIndex)
 {
     sceneEnt->cullState = 5;
@@ -822,14 +789,12 @@ void R_AddXModelSurfaces(int entIndex)
             ent->origin, colorCyan, va("%i", sceneEnt->surfCount));
 }
 
-// Name unconfirmed; Retail 100247b0/30, the world surface step of R_GenerateSceneCommands.
 void R_SceneAddWorldSurfaces(const GfxViewParms *viewParms, int cameraCell)
 {
     if (rgp.world && rgp.world->cells)
         R_AddWorldSurfacesDpvs(viewParms, cameraCell);
 }
 
-// Name unconfirmed; Retail 100247d0/32, the lit technique choice of R_RenderSceneNormal.
 MaterialTechniqueType R_SceneLitTechnique()
 {
     if (r_zFeather->current.enabled && dx.renderTargets[6].colorSurface)
@@ -837,7 +802,6 @@ MaterialTechniqueType R_SceneLitTechnique()
     return (MaterialTechniqueType)0x15;
 }
 
-// Retail 100247f0/296: capture each partition before emitting its commands.
 void R_DrawPointLightSurfs(const PointLightPartition *partitions, int lightCount)
 {
     for (int i = 0; i < lightCount; ++i)
@@ -852,7 +816,6 @@ void R_DrawPointLightSurfs(const PointLightPartition *partitions, int lightCount
     }
 }
 
-// Retail 10024920/156: fog is BGRA; the clear-color dvar is RGBA.
 void R_GetClearColor(float *color)
 {
     if (rg.fogSettings[2].registered)
@@ -870,7 +833,6 @@ void R_GetClearColor(float *color)
     color[3] = 1.0f;
 }
 
-// Retail 100249c0/97: shadow type1 permits a color-only multisampled clear.
 void R_AddClearCommandsForFrameBuffer(int dynamicShadowType)
 {
     int flags;
@@ -885,13 +847,11 @@ void R_AddClearCommandsForFrameBuffer(int dynamicShadowType)
     R_AddCmdClearScreen(flags, color, 1.0f, 0);
 }
 
-// Name unconfirmed; retail 10024a30/9, uncalled copy forwarding to R_AddClearCommandsForFrameBuffer.
 void R_AddClearCommandsForFrameBufferCopy(int dynamicShadowType)
 {
     R_AddClearCommandsForFrameBuffer(dynamicShadowType);
 }
 
-// Retail 10024a40/53: the target constant10191488 is white, including alpha.
 void R_ClearFloatZ()
 {
     R_AddCmdClearScreen(6, colorWhite, 1.0f, 0);
@@ -899,7 +859,6 @@ void R_ClearFloatZ()
         colorWhite, rgp.shadowClearMaterial);
 }
 
-// Name unconfirmed; Retail 10024a80/14, uncalled multisample test.
 int R_SceneNoMultiSample()
 {
     return !dx.multiSampleQuality;
@@ -916,7 +875,6 @@ extern GfxDrawGroupState delayedGroup[5];
 int R_BeginDelayedDrawing();
 void R_EndDelayedDrawing(int marker);
 
-// Retail 10024a90/456: floatZ precedes shadow depth when available.
 void R_RenderSceneDepth(int viewIndex, const GfxViewParms *viewParms,
     GfxDrawSurf *drawSurfs, int drawSurfCount, int dynamicShadowType)
 {
@@ -928,7 +886,6 @@ void R_RenderSceneDepth(int viewIndex, const GfxViewParms *viewParms,
             R_AddCmdSetRenderTarget((GfxRenderTargetId)6);
             R_ClearFloatZ();
         }
-        // Retail inlines R_BeginDrawGroupLoop here only.
         if (delayedGroup[0].isIssuingGlue)
         {
             R_EndDelayedDrawing(delayedGroup[0].begin);
@@ -955,7 +912,6 @@ void R_RenderSceneDepth(int viewIndex, const GfxViewParms *viewParms,
     }
 }
 
-// Name unconfirmed; Retail 10024c60/29, the point light test of R_GenerateSceneCommands.
 bool R_ScenePointLightsEnabled()
 {
     if (r_rendererInUse->current.integer == 2)
@@ -965,7 +921,6 @@ bool R_ScenePointLightsEnabled()
     return false;
 }
 
-// Retail 10024c80/261: DX7 base, lighting and emissive passes share one view.
 void R_RenderSceneDx7(int viewIndex, const GfxViewParms *viewParms,
     GfxDrawSurf *drawSurfs, int drawSurfCount)
 {
@@ -979,7 +934,6 @@ void R_RenderSceneDx7(int viewIndex, const GfxViewParms *viewParms,
     R_AddCmdDrawSurfs(drawSurfs, drawSurfCount, (MaterialTechniqueType)0x15, (GfxDrawSurfOrder)0);
 }
 
-// Retail 10024d90/451: group4 starts here and remains open for later drawing.
 void R_RenderSceneFullbright(int viewIndex, const GfxViewParms *viewParms,
     GfxDrawSurf *drawSurfs, int drawSurfCount)
 {
@@ -1001,7 +955,6 @@ void R_RenderSceneFullbright(int viewIndex, const GfxViewParms *viewParms,
     R_AddCmdBeginView(scene.viewCount, &scene.def, viewParms, &rg.lodParms);
 }
 
-// Retail 10024f60/217: debug shader uses technique33 without sun/light passes.
 void R_RenderSceneDebugShader(const GfxViewParms *viewParms,
     GfxDrawSurf *drawSurfs, int drawSurfCount)
 {
@@ -1011,7 +964,6 @@ void R_RenderSceneDebugShader(const GfxViewParms *viewParms,
     R_AddCmdDrawSurfs(drawSurfs, drawSurfCount, (MaterialTechniqueType)0x21, (GfxDrawSurfOrder)0);
 }
 
-// Retail 10025040/694: preserve delayed-group boundaries and live post settings.
 void R_RenderSceneNormal(int viewIndex, const GfxViewParms *viewParms,
     const GfxSceneRenderOptions *options, GfxDrawSurf *drawSurfs, int drawSurfCount,
     int dynamicShadowType, const ShadowCookieList *shadows,
@@ -1050,7 +1002,6 @@ void R_RenderSceneNormal(int viewIndex, const GfxViewParms *viewParms,
     R_AddCmdDrawSunPostEffects(viewIndex);
 }
 
-// Retail 10025300/126: fullbright wins over DX7, then shader debug, then normal.
 void R_RenderSceneMode(int viewIndex, const GfxViewParms *viewParms,
     const GfxSceneRenderOptions *options, GfxDrawSurf *drawSurfs, int drawSurfCount,
     int dynamicShadowType, const ShadowCookieList *shadows,
@@ -1067,7 +1018,6 @@ void R_RenderSceneMode(int viewIndex, const GfxViewParms *viewParms,
             dynamicShadowType, shadows, partitions, lightCount);
 }
 
-// Retail 10025380/386: snapshot the base draw list after marks/effects emit it.
 static void R_GenerateSceneCommands(const GfxViewParms *cullView, int viewIndex,
     const GfxViewParms *viewParms, const GfxSceneRenderOptions *options)
 {
@@ -1115,7 +1065,6 @@ void R_ClearScene()
     R_ClearDpvsScene();
 }
 
-// Retail 10025570: shared by the LOD callback and scene submission.
 static void R_SetViewParmsForScene(GfxViewParms *viewParms, const refdef_t *refdef)
 {
     float zNear;
@@ -1146,7 +1095,6 @@ static void R_SetViewParmsForScene(GfxViewParms *viewParms, const refdef_t *refd
         (float *)&viewParms->inverseViewProjectionMatrix);
 }
 
-// Name unconfirmed; Retail 10025690/46, the options setup of R_RenderScene.
 void R_SetSceneRenderOptions(const refdef_t *refdef, GfxSceneRenderOptions *options)
 {
     int fullScreen;
@@ -1157,13 +1105,11 @@ void R_SetSceneRenderOptions(const refdef_t *refdef, GfxSceneRenderOptions *opti
 }
 
 #pragma intrinsic(tan)
-// Retail 100256c0: API59 slot107; the reference FOV uses single-precision arithmetic.
 void R_InitFrameBuffer(GfxRenderTarget *renderTarget);
 void R_SetLodOrigin(const refdef_t *refdef)
 {
     float invFovScale;
 
-    // stand-in: dead call only sets where this function falls in the compile order.
     if (0) R_InitFrameBuffer(0);
     if (r_lockPvs->modified)
     {
@@ -1187,7 +1133,6 @@ void R_SetLodOrigin(const refdef_t *refdef)
 }
 #pragma function(tan)
 
-// Retail 100257a0/371: genuine API59 slot36; refdef's view index is at+84.
 void R_RenderScene(const refdef_t *refdef)
 {
     if (!rg.registered)

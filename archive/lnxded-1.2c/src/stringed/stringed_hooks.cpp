@@ -34,7 +34,7 @@ dvar_t *loc_warnings;
 dvar_t *loc_warningsAsErrors;
 int g_currentAsian;
 
-// Original name and purpose unknown; unreferenced.
+// original name unknown
 const int stringedHooksUnused = 2;
 
 void SEH_UpdateLanguageInfo();
@@ -516,7 +516,7 @@ int Language_IsAsian()
 	return g_currentAsian;
 }
 
-// Original name unknown. False for the languages written without word spaces.
+// original name unknown
 int SEH_LanguageUsesSpaces()
 {
 	switch ( SEH_GetCurrentLanguage() )
@@ -530,7 +530,6 @@ int SEH_LanguageUsesSpaces()
 	}
 }
 
-// Printable length, skipping color codes and line breaks.
 int SEH_PrintStrlen( const char *string )
 {
 	int len;

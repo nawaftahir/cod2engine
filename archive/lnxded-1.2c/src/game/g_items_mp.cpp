@@ -18,11 +18,6 @@ static int itemRegistered[256];
 
 void Touch_Item( gentity_t *ent, gentity_t *other, qboolean touched );
 
-/*
-==================
-G_ItemClipMask
-==================
-*/
 inline int G_ItemClipMask( gentity_t *ent )
 {
 	int mask;
@@ -748,22 +743,11 @@ int GetFreeCueSpot()
 	return iBest;
 }
 
-/*
-==================
-DroppedItemClearOwner
-==================
-*/
 void DroppedItemClearOwner( gentity_t *pSelf )
 {
 	pSelf->s.clientNum = ENTITYNUM_WORLD;
 }
 
-
-/*
-==================
-G_GetItemClassname
-==================
-*/
 void G_GetItemClassname( const gitem_t *item, unsigned short *out )
 {
 	int index;
@@ -784,11 +768,6 @@ void G_GetItemClassname( const gitem_t *item, unsigned short *out )
 	}
 }
 
-/*
-==================
-LaunchItem
-==================
-*/
 gentity_t* LaunchItem( const gitem_t *item, vec3_t origin, vec3_t angles, int ownerNum )
 {
 	int itemIndex;
@@ -878,11 +857,6 @@ gentity_t* Drop_Item( gentity_t *ent, const gitem_t *item, float angle, qboolean
 	return LaunchItem( item, vPos, velocity, ent->s.number );
 }
 
-/*
-==============
-Drop_Weapon
-==============
-*/
 gentity_t *Drop_Weapon( gentity_t *ent, int iWeaponIndex, unsigned int tag )
 {
 	int iDropAmmo;
@@ -1141,11 +1115,6 @@ void ClearRegisteredItems()
 	itemRegistered[0] = qtrue;
 }
 
-/*
-==================
-SaveRegisteredWeapons
-==================
-*/
 void SaveRegisteredWeapons()
 {
 	char string[BIG_INFO_STRING];
@@ -1171,14 +1140,8 @@ void SaveRegisteredWeapons()
 	SV_SetConfigstring(CS_WEAPONS, string);
 }
 
-/*
-==================
-SaveRegisteredItems
-==================
-*/
 void SaveRegisteredItems()
 {
-	// one hex digit per 4 items, plus the terminator
 	char string[257];
 	int itemIdx;
 	int n;
@@ -1218,11 +1181,6 @@ void SaveRegisteredItems()
 	SV_SetConfigstring(CS_ITEMS, string);
 }
 
-/*
-==================
-RegisterItem
-==================
-*/
 void RegisterItem( int iItemIndex, qboolean bUpdateCS )
 {
 	const char *name;
@@ -1262,11 +1220,6 @@ void RegisterItem( int iItemIndex, qboolean bUpdateCS )
 	}
 }
 
-/*
-==================
-G_RegisterWeapon
-==================
-*/
 int G_RegisterWeapon( int weapIndex )
 {
 	int modelIndex;
@@ -1300,11 +1253,6 @@ int G_RegisterWeapon( int weapIndex )
 	return G_ModelIndex(weapDef->projectileModel);
 }
 
-/*
-==================
-IsItemRegistered
-==================
-*/
 int IsItemRegistered( int iItemIndex )
 {
 	assert((iItemIndex >= 0) && (iItemIndex < MAX_WEAPONS));
@@ -1382,11 +1330,6 @@ void G_SpawnItem( gentity_t *ent, const gitem_t *item )
 	SV_LinkEntity(ent);
 }
 
-/*
-===============
-G_BounceCorpse
-===============
-*/
 void G_BounceCorpse( gentity_t *ent, corpseInfo_t *corpseInfo, trace_t *trace, vec3_t endpos )
 {
 	vec3_t vAxis[3];
@@ -1453,11 +1396,6 @@ void G_OrientItemToGround( gentity_t *ent, trace_t *trace )
 	G_SetAngle(ent, vAngles);
 }
 
-/*
-===============
-G_GetAnimDeltaForCorpse
-===============
-*/
 void G_GetAnimDeltaForCorpse( gentity_t *ent, corpseInfo_t *ci, vec3_t originChange )
 {
 	vec3_t rot;
@@ -1465,11 +1403,6 @@ void G_GetAnimDeltaForCorpse( gentity_t *ent, corpseInfo_t *ci, vec3_t originCha
 	XAnimCalcDelta(ci->tree, 0, rot, originChange, true);
 }
 
-/*
-================
-G_RunCorpseMove
-================
-*/
 void G_RunCorpseMove( gentity_t *ent )
 {
 #define DROP_CHECK_TRACE_START_HEIGHT 64
@@ -1604,11 +1537,6 @@ void G_RunCorpseMove( gentity_t *ent )
 	G_BounceCorpse(ent, corpseInfo, &trace, endpos);
 }
 
-/*
-===============
-G_RunCorpseAnimate
-===============
-*/
 void G_RunCorpseAnimate( gentity_t *ent )
 {
 	DObj *obj;
@@ -1632,11 +1560,6 @@ void G_RunCorpseAnimate( gentity_t *ent )
 	BG_PlayerAnimation(obj, &ent->s, &corpseInfo->ci);
 }
 
-/*
-==============
-G_RunCorpse
-==============
-*/
 void G_RunCorpse( gentity_t *ent )
 {
 	G_RunCorpseMove(ent);

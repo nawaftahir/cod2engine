@@ -1,11 +1,9 @@
-// XModel surface loading from the xmodelsurfs file stream.
 #include "r_local.h"
 #include "gfx.h"
 
 template<typename T>
 T Buf_Read(const byte **pos);
 
-// Retail keeps out-of-line copies at 1002d3e0 (short, ushort, float) before XModelReadBlendInfo.
 #define BUF_READ_SPEC(T) \
 template<> T Buf_Read<T>(const byte **pos) \
 { \
@@ -22,7 +20,6 @@ BUF_READ_SPEC(short)
 BUF_READ_SPEC(unsigned short)
 BUF_READ_SPEC(float)
 
-// Retail keeps an out-of-line copy of this helper at 0x1002d420 as well as the inlined uses.
 static void XModelReadBlendInfo(const byte **pos, XBlendInfo *blend, int *partBits)
 {
     int boneOffset;
@@ -131,7 +128,6 @@ XSurface *XModelReadSurface(XModel *model, int *partBits, const byte **pos, Allo
         vertPtr += sizeof(XVertexInfo);
     }
 
-    // Odd triangle counts get a degenerate pad triangle.
     triCount = surface->triCount;
     paddedTriCount = (triCount + 1) & ~1;
     surface->triIndices = (int (*)[4])Alloc((triCount * 3 + 3) * sizeof(unsigned short));
@@ -155,7 +151,6 @@ typedef unsigned long(__stdcall *D3DReleaseFn)(void *obj);
 
 void R_FreeStaticIndexBuffer(IDirect3DIndexBuffer9 *ib);
 
-// Retail keeps the optimize helpers in this TU (1002da90..1002dd91).
 extern DxGlobals dx;
 void R_FinishStaticVertexBuffer(void *vb);
 void R_FinishStaticIndexBuffer(IDirect3DIndexBuffer9 *ib);
@@ -196,7 +191,7 @@ void XSurfaceOptimizeRigid(XModel *model, XSurface *surface, XVertexBuffer *surf
 failed:
     surface->surfRigid.vb = 0;
 }
-// Out-of-line copies of both helpers exist in retail (0x1002db50, 0x1002dc40), so they are not static.
+
 void XSurfaceFreeVertexBuffer(XSurface *surf)
 {
     if (surf->surfRigid.vb)
@@ -209,7 +204,6 @@ void XSurfaceFreeVertexBuffer(XSurface *surf)
     }
 }
 
-// CoD4 name: retail 1002db80 inlines index allocation and checks its result.
 void XSurfaceOptimize(XModel *model, XSurface *surface)
 {
     void *indexData;

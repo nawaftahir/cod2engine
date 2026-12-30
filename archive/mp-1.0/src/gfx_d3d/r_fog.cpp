@@ -1,7 +1,5 @@
-// Fog settings.
 #include "gfx.h"
 
-// Name unconfirmed; Retail 1000bae0/32. Uncalled retail copy, inlined in R_SetFog.
 static __forceinline void R_PackFogColor(byte *dst, byte r, byte g, byte b, byte a)
 {
     dst[2] = r;
@@ -12,7 +10,6 @@ static __forceinline void R_PackFogColor(byte *dst, byte r, byte g, byte b, byte
 
 typedef void (*ArchiveProc)(MemoryFile *, int, void *);
 
-// Name unconfirmed; Retail 1000bb00/16. Uncalled retail copy, inlined in R_ArchiveFogState.
 static __forceinline void R_CallArchiveProc(MemoryFile *memFile, int len, void *data)
 {
     ((ArchiveProc)memFile->archiveProc)(memFile, len, data);

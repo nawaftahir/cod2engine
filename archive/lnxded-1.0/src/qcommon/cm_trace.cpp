@@ -1,18 +1,8 @@
 #include "qcommon.h"
 #include "cm_local.h"
 
-/*
-==================
-CM_PositionTest
-==================
-*/
 #define MAX_POSITION_LEAFS  1024
 
-/*
-==================
-CM_GetTrackThreadInfo
-==================
-*/
 void CM_GetTrackThreadInfo( TraceThreadInfo *threadInfo )
 {
 	TraceThreadInfo *value;
@@ -23,11 +13,6 @@ void CM_GetTrackThreadInfo( TraceThreadInfo *threadInfo )
 	*threadInfo = *value;
 }
 
-/*
-==================
-CM_GetBox
-==================
-*/
 void CM_GetBox( cbrush_t **box_brush, cmodel_t **box_model )
 {
 	TraceThreadInfo *value;
@@ -60,9 +45,7 @@ clipHandle_t CM_TempBoxModel( const vec3_t mins, const vec3_t maxs, int contents
 	VectorCopy(mins, box_brush->mins);
 	VectorCopy(maxs, box_brush->maxs);
 
-// DHM - Nerve
 	box_brush->contents = contents;
-// dhm
 
 	return BOX_MODEL_HANDLE;
 }
@@ -87,11 +70,6 @@ cmodel_t *CM_ClipHandleToModel( clipHandle_t handle )
 	return box_model;
 }
 
-/*
-==================
-CM_ContentsOfModel
-==================
-*/
 int CM_ContentsOfModel( clipHandle_t handle )
 {
 	cmodel_t *cmod = CM_ClipHandleToModel(handle);
@@ -99,11 +77,6 @@ int CM_ContentsOfModel( clipHandle_t handle )
 	return cmod->leaf.brushContents | cmod->leaf.terrainContents;
 }
 
-/*
-==================
-CM_RadiusOfModel
-==================
-*/
 float CM_RadiusOfModel( clipHandle_t handle )
 {
 	cmodel_t *model;
@@ -221,11 +194,6 @@ void CM_TestBoxInBrush( traceWork_t *tw, cbrush_t *brush, trace_t *trace )
 	trace->contents = brush->contents;
 }
 
-/*
-================
-CM_SightTraceThroughLeafBrushNode
-================
-*/
 static void CM_TestInLeafBrushNode_r( traceWork_t *tw, cLeafBrushNode_t *node, trace_t *trace )
 {
 	int k;
@@ -294,11 +262,6 @@ loop:
 	goto loop;
 }
 
-/*
-================
-CM_TestInLeafBrushNode
-================
-*/
 qboolean CM_TestInLeafBrushNode( traceWork_t *tw, cLeaf_t *leaf, trace_t *trace )
 {
 	int i;
@@ -422,6 +385,12 @@ void CM_TestCapsuleInCapsule( traceWork_t *tw, trace_t *trace )
 		}
 	}
 }
+
+/*
+==================
+CM_PositionTest
+==================
+*/
 void CM_PositionTest( traceWork_t *tw, trace_t *trace )
 {
 	int leafs[MAX_POSITION_LEAFS];
@@ -708,11 +677,6 @@ nextside:
 	trace->material = &cm.materials[leadside->materialNum];
 }
 
-/*
-================
-CM_TraceThroughLeafBrushNode_r
-================
-*/
 static void CM_TraceThroughLeafBrushNode_r( traceWork_t *tw, cLeafBrushNode_t *node, const vec4_t p1_, const vec4_t p2, trace_t *trace )
 {
 	int i;
@@ -834,11 +798,6 @@ loop:
 		goto loop;
 }
 
-/*
-================
-CM_TraceThroughLeafBrushNode
-================
-*/
 bool CM_TraceThroughLeafBrushNode( traceWork_t *tw, cLeaf_t *leaf, trace_t *trace )
 {
 	vec3_t absmin;
@@ -904,11 +863,6 @@ void CM_TraceThroughLeaf( traceWork_t *tw, cLeaf_t *leaf, trace_t *trace )
 	}
 }
 
-/*
-==================
-CM_TraceSphereThroughSphere
-==================
-*/
 qboolean CM_TraceSphereThroughSphere( traceWork_t *tw, const vec3_t vStart, const vec3_t vEnd,
                                       const vec3_t vStationary, float radius, trace_t *trace )
 {
@@ -975,11 +929,6 @@ qboolean CM_TraceSphereThroughSphere( traceWork_t *tw, const vec3_t vStart, cons
 	return qtrue;
 }
 
-/*
-==================
-CM_TraceCylinderThroughCylinder
-==================
-*/
 qboolean CM_TraceCylinderThroughCylinder( traceWork_t *tw, const vec3_t vStationary, float fStationaryHalfHeight, float radius, trace_t *trace )
 {
 	vec3_t vDelta;
@@ -1299,11 +1248,6 @@ void CM_TraceThroughTree( traceWork_t *tw, int num, const vec4_t p1_, const vec4
 	}
 }
 
-/*
-==================
-CM_SetAxialCullOnly
-==================
-*/
 void CM_SetAxialCullOnly( traceWork_t *tw )
 {
 	vec3_t d;
@@ -1365,7 +1309,6 @@ void CM_Trace( trace_t *results, const vec3_t start, const vec3_t end,
 	tw.deltaLenSq = VectorLengthSquared(tw.delta);
 	tw.deltaLen = I_sqrt(tw.deltaLenSq);
 
-	// selects through a float temp: a conditional expression, not an if/else
 	tw.radius = tw.size[0] > tw.size[2] ? tw.size[2] : tw.size[0];
 
 	tw.offsetZ = tw.size[2] - tw.radius;
@@ -1504,7 +1447,6 @@ void CM_TransformedBoxTrace( trace_t *results, const vec3_t start, const vec3_t 
 	vec3_t symetricSize[2];
 	vec3_t matrix[3], transpose[3];
 	int i;
-	// the frame keeps two dead float copies of symetricSize[1]
 	float symetricSizeX;
 	float symetricSizeZ;
 
@@ -1562,11 +1504,6 @@ void CM_TransformedBoxTrace( trace_t *results, const vec3_t start, const vec3_t 
 	}
 }
 
-/*
-==================
-CM_TransformedBoxTraceExternal
-==================
-*/
 void CM_TransformedBoxTraceExternal( trace_t *results, const vec3_t start, const vec3_t end,
                                      const vec3_t mins, const vec3_t maxs,
                                      clipHandle_t model, int brushmask,
@@ -1577,11 +1514,6 @@ void CM_TransformedBoxTraceExternal( trace_t *results, const vec3_t start, const
 	CM_TransformedBoxTrace(results, start, end, mins, maxs, model, brushmask, origin, angles);
 }
 
-/*
-==================
-CM_SightTraceThroughBrush
-==================
-*/
 int CM_SightTraceThroughBrush( traceWork_t *tw, cbrush_t *brush )
 {
 	int k;
@@ -1710,11 +1642,6 @@ int CM_SightTraceThroughBrush( traceWork_t *tw, cbrush_t *brush )
 	return brush - cm.brushes + 1;
 }
 
-/*
-================
-CM_SightTraceThroughLeafBrushNode_r
-================
-*/
 static int CM_SightTraceThroughLeafBrushNode_r( traceWork_t *tw, cLeafBrushNode_t *remoteNode, const vec3_t p1_, const vec3_t p2 )
 {
 	int i;
@@ -1845,11 +1772,6 @@ loop:
 	goto loop;
 }
 
-/*
-================
-CM_SightTraceThroughLeafBrushNode
-================
-*/
 int CM_SightTraceThroughLeafBrushNode( traceWork_t *tw, cLeaf_t *leaf )
 {
 	vec3_t absmin;
@@ -1868,11 +1790,6 @@ int CM_SightTraceThroughLeafBrushNode( traceWork_t *tw, cLeaf_t *leaf )
 	return CM_SightTraceThroughLeafBrushNode_r(tw, &cm.leafbrushNodes[leaf->leafBrushNode], tw->extents.start, tw->extents.end);
 }
 
-/*
-================
-CM_SightTraceThroughLeaf
-================
-*/
 int CM_SightTraceThroughLeaf( traceWork_t *tw, cLeaf_t *leaf, trace_t *trace )
 {
 	int k;
@@ -1907,11 +1824,6 @@ int CM_SightTraceThroughLeaf( traceWork_t *tw, cLeaf_t *leaf, trace_t *trace )
 	return 0;
 }
 
-/*
-==================
-CM_SightTraceSphereThroughSphere
-==================
-*/
 qboolean CM_SightTraceSphereThroughSphere( traceWork_t *tw, const vec3_t vStart, const vec3_t vEnd,
         const vec3_t vStationary, float radius, trace_t *trace )
 {
@@ -1957,11 +1869,6 @@ qboolean CM_SightTraceSphereThroughSphere( traceWork_t *tw, const vec3_t vStart,
 	return fResult >= trace->fraction;
 }
 
-/*
-==================
-CM_SightTraceCylinderThroughCylinder
-==================
-*/
 qboolean CM_SightTraceCylinderThroughCylinder( traceWork_t *tw, const vec3_t vStationary, float fStationaryHalfHeight, float radius, trace_t *trace )
 {
 	vec3_t vDelta;
@@ -2021,13 +1928,6 @@ qboolean CM_SightTraceCylinderThroughCylinder( traceWork_t *tw, const vec3_t vSt
 	return I_fabs(fHitHeight) > fTotalHeight;
 }
 
-/*
-================
-CM_SightTraceCapsuleThroughCapsule
-
-capsule vs. capsule collision (not rotated)
-================
-*/
 int CM_SightTraceCapsuleThroughCapsule( traceWork_t *tw, trace_t *trace )
 {
 	int i;
@@ -2134,11 +2034,6 @@ int CM_SightTraceCapsuleThroughCapsule( traceWork_t *tw, trace_t *trace )
 	return 0;
 }
 
-/*
-==================
-CM_SightTraceThroughTree
-==================
-*/
 int CM_SightTraceThroughTree( traceWork_t *tw, int num, const vec3_t p1_, const vec3_t p2, trace_t *trace )
 {
 	cNode_t *node;
@@ -2256,11 +2151,6 @@ int CM_SightTraceThroughTree( traceWork_t *tw, int num, const vec3_t p1_, const 
 	return hitNum;
 }
 
-/*
-==================
-CM_BoxSightTrace
-==================
-*/
 int CM_BoxSightTrace( int oldHitNum, const vec3_t start, const vec3_t end, const vec3_t mins, const vec3_t maxs, clipHandle_t model, int brushmask )
 {
 	int i;
@@ -2398,11 +2288,6 @@ int CM_BoxSightTrace( int oldHitNum, const vec3_t start, const vec3_t end, const
 	return hitNum;
 }
 
-/*
-==================
-CM_TransformedBoxSightTrace
-==================
-*/
 int CM_TransformedBoxSightTrace( int hitNum, const vec3_t start, const vec3_t end,
                                  const vec3_t mins, const vec3_t maxs,
                                  clipHandle_t model, int brushmask,

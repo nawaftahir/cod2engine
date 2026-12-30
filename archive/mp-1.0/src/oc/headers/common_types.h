@@ -4496,7 +4496,7 @@ typedef long unsigned int (*AIL_file_open_callback)();
 typedef long unsigned int (*AIL_file_read_callback)();
 typedef long int (*AIL_file_seek_callback)();
 typedef OpaqueAUGraph * AUGraph;
-typedef void * (*Alloc_t)(int);   /* allocator(size); was unprototyped -> C++ call sites failed */
+typedef void * (*Alloc_t)(int);
 typedef OpaqueAudioConverter * AudioConverterRef;
 typedef void (*BG_RegisterWeapon)();
 typedef unsigned char BYTE;
@@ -4561,7 +4561,7 @@ typedef OpaqueFSIterator * FSIterator;
 typedef void (*FSSpecPtr)();
 typedef float Float32;
 typedef double Float64;
-typedef void (*Free_t)(void *, int);   /* real Free(ptr,size) sig; byte-neutral fn-ptr */
+typedef void (*Free_t)(void *, int);
 typedef GDevice * GDPtr;
 typedef long unsigned int GLbitfield;
 typedef unsigned char GLboolean;
@@ -4695,7 +4695,7 @@ typedef wchar_t WCHAR;
 typedef short unsigned int WORD;
 typedef OpaqueWindowPtr * WindowPtr;
 typedef XAnimParts_s XAnimParts;
-typedef void (*XAssetEnum)(void *, void *);   /* real func(data,inData) sig; byte-neutral fn-ptr */
+typedef void (*XAssetEnum)(void *, void *);
 typedef int XPartBits[4];
 typedef short int XQuat[4];
 typedef short int XQuat2[2];
@@ -4748,7 +4748,7 @@ typedef int (*fn_die)();
 typedef int (*fn_pain)();
 typedef int (*fn_reached)();
 typedef int (*fn_think)();
-typedef void (*fn_touch)(struct gentity_s *, struct gentity_s *, int);   /* real touch-handler sig (was unprototyped); unblocks C++ call sites */
+typedef void (*fn_touch)(struct gentity_s *, struct gentity_s *, int);
 typedef unsigned int (*fn_use)();
 typedef void (*forward_DCT_method_ptr)();
 typedef double (*free_func)();
@@ -4797,14 +4797,14 @@ typedef my_prep_controller * my_prep_ptr;
 typedef int (*my_src_ptr)();
 typedef my_upsampler * my_upsample_ptr;
 #if defined(COD2_X64) || defined(__x86_64__)
-typedef char objBufEntry[160]; /* x64 DObj_s is 152 B; 100 (x86 size) overlaps pool slots */
+typedef char objBufEntry[160];
 #else
 typedef char objBufEntry[100];
 #endif
 typedef phuff_entropy_decoder * phuff_entropy_ptr;
 typedef void (*pmove_PlayerEvent)();
 typedef int (*pmove_pointcontents)();
-typedef void (*pmove_trace)(trace_t *, const vec_t *, const vec_t *, const vec_t *, const vec_t *, int, int);   /* real PM_trace handler sig; byte-neutral fn-ptr */
+typedef void (*pmove_trace)(trace_t *, const vec_t *, const vec_t *, const vec_t *, const vec_t *, int, int);
 typedef jpeg_alloc * (*pthread_callback_type)();
 typedef int qhandle_t;
 typedef short unsigned int r_index_t;
@@ -5125,7 +5125,7 @@ struct AudioStreamPacketDescription {
 struct BreakStatementInfo {
     const char *codePos;
     const char *nextCodePos;
-    struct BreakStatementInfo *next;   /* compile-time temp list; was int -> truncated the pointer on x64 */
+    struct BreakStatementInfo *next;
 };
 
 struct BuiltInMaterialTable {
@@ -5486,7 +5486,7 @@ struct CaseStatementInfo {
     unsigned int name;
     const char *codePos;
     unsigned int sourcePos;
-    struct CaseStatementInfo *next;   /* compile-time temp list; was int -> truncated the pointer on x64 */
+    struct CaseStatementInfo *next;
 };
 
 struct CatPositionRec {
@@ -5607,7 +5607,7 @@ struct ConDrawInputGlob {
 struct ContinueStatementInfo {
     const char *codePos;
     const char *nextCodePos;
-    struct ContinueStatementInfo *next;   /* compile-time temp list; was int -> truncated the pointer on x64 */
+    struct ContinueStatementInfo *next;
 };
 
 struct ControlEditTextSelectionRec {
@@ -7214,7 +7214,6 @@ struct LSItemInfoRecord {
     LSKindID kindID;
 };
 
-// same layout and members as the universal/com_memory.h LargeLocal
 struct LargeLocal {
     LargeLocal(int size);
     ~LargeLocal();
@@ -8026,7 +8025,7 @@ struct PrecacheEntry {
     scr_string_t filename;
     Bool include;
     unsigned int sourcePos;
-    struct PrecacheEntry *next;   /* links per-file precache arrays; was int -> truncated the pointer on x64 */
+    struct PrecacheEntry *next;
 };
 
 struct ProcessSerialNumber {
@@ -11174,10 +11173,6 @@ struct client_fields_s {
 };
 
 struct cmd_function_s {
-    /* really a cmd_function_t*; kept in an int-typed field
-     * accessed via *(cmd_function_t**)&next. Use a pointer-sized int so it
-     * survives LP64/LLP64 (4 on x86, 8 on x64). The old `int` truncated the
-     * next-pointer on MSVC x64 -> crash in Cmd_AddCommand. */
     intptr_t next;
     char *name;
     const char *autoCompleteDir;
@@ -11344,7 +11339,7 @@ struct define_s {
     int numparms;
     token_t *parms;
     token_t *tokens;
-    intptr_t next;       /* pointer-as-int -> truncated on x64 (intptr_t==int on x86) */
+    intptr_t next;
     intptr_t hashnext;
 };
 
@@ -11355,7 +11350,7 @@ struct directive_s {
 
 struct directive_t {
     char *name;
-    int (*func)(struct source_s *);   /* real handler sig (PC_Directive_*); byte-neutral fn-ptr */
+    int (*func)(struct source_s *);
 };
 
 struct directory_t {
@@ -11654,7 +11649,7 @@ struct indent_s {
     int type;
     int skip;
     script_t *script;
-    intptr_t next;       /* pointer-as-int -> truncated on x64 (intptr_t==int on x86) */
+    intptr_t next;
 };
 
 struct inflate_blocks_state {
@@ -12256,7 +12251,7 @@ struct keyname_t {
 struct keywordHash_s {
     char *keyword;
     qboolean (*func)();
-    intptr_t next;       /* pointer-as-int -> truncated on x64 (intptr_t==int on x86) */
+    intptr_t next;
 };
 
 struct lagometer_t {
@@ -13164,7 +13159,7 @@ struct pointtrace_t {
 struct punctuation_s {
     char *p;
     int n;
-    intptr_t next;   /* linked-list ptr (was int -> truncated on x64; intptr_t==int on x86) */
+    intptr_t next;
 };
 
 struct pushed_t {
@@ -13799,7 +13794,7 @@ struct scrCompilePub_t {
     byte *opcodePos;
     int programLen;
     int func_table_size;
-    intptr_t func_table[1024];   /* holds BuiltinFunction/BuiltinMethod pointers; was int -> truncated on x64 */
+    intptr_t func_table[1024];
 };
 
 struct scrMemTreeGlob_t {
@@ -13936,7 +13931,7 @@ struct animScriptData_t {
     short unsigned int torsoAnim;
     short unsigned int legsAnim;
     short unsigned int turningAnim;
-    snd_alias_list_t * (*soundAlias)(const char *);                 /* real sigs; byte-neutral fn-ptrs */
+    snd_alias_list_t * (*soundAlias)(const char *);
     int (*playSoundAlias)(int, snd_alias_list_t *);
 };
 
@@ -13947,7 +13942,7 @@ struct bgs_s {
     int latestSnapshotTime;
     int frametime;
     int anim_user;
-    struct XModel * (*GetXModel)(const char *);                                  /* real bgs handler sigs; byte-neutral fn-ptrs */
+    struct XModel * (*GetXModel)(const char *);
     void (*CreateDObj)(void *, unsigned short, void *, int, void *);
     void (*SafeDObjFree)(int);
     void * (*AllocXAnim)();
@@ -14563,7 +14558,7 @@ struct srfTriangles_t {
 };
 
 struct static_model_node_list_t {
-    intptr_t prev;   /* hold pointers (was int -> truncated on x64; intptr_t==int on x86) */
+    intptr_t prev;
     intptr_t next;
 };
 
@@ -14579,7 +14574,7 @@ struct static_model_node_t {
 };
 
 struct static_model_tree_list_t {
-    intptr_t prev;   /* hold pointers (was int -> truncated on x64; intptr_t==int on x86) */
+    intptr_t prev;
     intptr_t next;
 };
 
@@ -14619,7 +14614,7 @@ struct stream_source_info_t {
 };
 
 struct stringDef_s {
-    intptr_t next;   /* linked-list ptr (was int -> truncated on x64; intptr_t==int on x86) */
+    intptr_t next;
     const char *str;
 };
 

@@ -1,7 +1,6 @@
-// Render command buffers.
 #include "gfx.h"
 #if GFX_VERSION >= 13
-#define R_TEMP_SKIN frontEndDataOut  // 1.3 keeps the temp skin arena per frame
+#define R_TEMP_SKIN frontEndDataOut
 #else
 #define R_TEMP_SKIN (&dx)
 #endif
@@ -69,27 +68,22 @@ void R_AddCmdDrawTriangles(Material *material, MaterialTechniqueType techType,
     const float (*xyzw)[4], const float (*normal)[3], const byte (*color)[4], const float (*st)[2]);
 
 GfxBackEndData *frontEndDataOut;
-// Likely single context from the reference; Retail retail 101daa00, after frontEndDataOut.
 #if GFX_VERSION >= 13
-// 1.3: two contexts (bss gap 0xa000 before s_debugFrameGlob, retail 101eea00)
 __declspec(align(128)) SkinBuffers g_skinBuffers[2];
 #else
 __declspec(align(128)) SkinBuffers g_skinBuffers[1];
 #endif
 
-// Retail 10020cb0/10020cc0 and client CL_InitRef: API59 imports166/165.
 typedef char effectImportOffsets[
     (offsetof(refimport_t, FX_UpdateBolt) == (GFX_VERSION >= 13 ? 0x2c8 : 166 * 4) &&
      offsetof(refimport_t, FX_UpdateNonBolt) == (GFX_VERSION >= 13 ? 0x2c4 : 165 * 4) &&
      sizeof(refimport_t) == (GFX_VERSION >= 13 ? 181 : 169) * 4) ? 1 : -1];
 
-// Retail 101e4a00: saved frame pointers, lock flag and the debug frame payload.
 __declspec(align(128)) GfxDebugFrameGlob s_debugFrameGlob;
 GfxCmdArray *s_cmdList;
 
-// Retail 1042e780: normal frame storage, distinct from the embedded debug frame.
 #if GFX_VERSION >= 13
-__declspec(align(128)) GfxBackEndData s_backEndData[2];  // Retail 10438800, stride 249d74, count 2
+__declspec(align(128)) GfxBackEndData s_backEndData[2];
 extern const dvar_t *r_smp_backend;
 extern const dvar_t *r_smp_backend_allowed;
 #else
@@ -116,10 +110,7 @@ typedef char normalFrameLayoutCheck[
     offsetof(DxGlobals, skinnedCacheVbPool) == (GFX_VERSION >= 13 ? 0x2d9c : 0x2d90) &&
     offsetof(DxGlobals, dynamicBufferFrame) == (GFX_VERSION >= 13 ? 0x2dd8 : 0x2dcc) ? 1 : -1];
 
-// Retail, in 10013080: release the normal frame's debug storage first.
 void R_ShutdownDebugEntry(DebugGlobals *entry);
-
-// Retail: ids <= 0xe count as critical, 0x15+ reserve space; the exact split in 0xf..0x15 is unobservable.
 
 void R_ConvertColorToBytes(const vec_t *colorFloat, byte *colorBytes);
 
@@ -131,7 +122,6 @@ extern const dvar_t *r_lightTweakSunColor;
 extern const dvar_t *r_lightTweakSunDiffuseColor;
 extern const dvar_t *r_lightTweakSunDirection;
 
-// PC 1.0 layouts of the small commands, Retail by the retail writers (fields named by role where known).
 struct RcCmdDelayedEnd { GfxCmdHeader header; };
 struct RcCmdDelayedBegin { GfxCmdHeader header; int marker; };
 struct RcCmdBlendSavedScreen { GfxCmdHeader header; int fadeMsec; int unused; };
@@ -186,7 +176,6 @@ typedef char frameDvarLayoutCheck[(offsetof(dvar_t, reset) == 0x10
     && offsetof(refimport_t, CL_FlushDebugData) == (GFX_VERSION >= 13 ? 0x130 : 0x12c)
     && offsetof(refimport_t, XModelSetTestLods) == (GFX_VERSION >= 13 ? 0x188 : 0x184)) ? 1 : -1];
 
-// Retail 10021f90: API59 slot48 and import74 precede frame submission.
 typedef char frameDebugImportOffset[
     offsetof(refimport_t, CL_UpdateDebugData) == (GFX_VERSION >= 13 ? 0x12c : 74 * 4) ? 1 : -1];
 
@@ -198,7 +187,6 @@ void R_SkinXModelCmd(SkinXModelCmd *cmd, int context);
 void R_SkinStaticModelCachedCmd(SkinStaticModelCachedCmd *cmd, SkinBuffers *buffers);
 extern SkinBuffers g_skinBuffers[];
 
-// Scene command producers.
 extern const dvar_t *r_specularColorScale;
 GfxCmdHeader *R_GetCommandBuffer(int renderCmd, int bytes);
 static void *R_GrowCommandBuffer(int bytes);
@@ -251,7 +239,6 @@ void R_AddCmdDrawSun(int viewIndex);
 void R_AddCmdBeginView(int viewCount, const GfxSceneDef *sceneDef,
     const GfxViewParms *viewParms, const GfxLodParms *lodParms);
 
-// Retail 10020b50/126: both index allocations belong to tess, not frame storage.
 void R_InitRenderCmds()
 {
 #if GFX_VERSION >= 13
@@ -294,7 +281,6 @@ void R_ShutdownBackendData()
         R_ShutdownDebugEntry(&data->debugGlobals);
 }
 
-// 1.3 only, Retail 10020e10/10020e40/10020e80; first two names unconfirmed, the last from KisakCOD.
 void R_InitTempSkinBuf()
 {
     for (unsigned int frame = 0; frame < 2; ++frame)
@@ -329,7 +315,6 @@ void R_ShutdownBackendData()
 }
 #endif
 
-// Retail 10020be0/153: the PC renderer executes all eight frontend cases inline.
 static void R_ProcessFrontendCmdInternal(int type, void *data, int context)
 {
     switch (type)
@@ -359,7 +344,6 @@ static void R_ProcessFrontendCmdInternal(int type, void *data, int context)
     }
 }
 
-// Mac wrapper; PC callers fold this context-zero dispatch.
 void R_AddFrontendCmd(int type, void *data)
 {
     R_ProcessFrontendCmdInternal(type, data, 0);
@@ -375,18 +359,16 @@ void R_UpdateEffectsNonBolt()
     ri.FX_UpdateNonBolt();
 }
 
-// Retail refapi callback 10020cd0/12; the internal worker receives ESI. Mac r_rendercmds.c: R_UpdateXModelBoundsDelayed.
 void R_UpdateXModelBoundsDelayed(GfxEntity *ent)
 {
     R_UpdateGfxEntityBounds(ent);
 }
-// Retail 10020ce0/12: API59's wrapper calls the shared entity skinning body.
+
 void R_SkinGfxEntityDelayed(GfxEntity *ent)
 {
     R_SkinGfxEntity(ent);
 }
 
-// PC 1.0 has no render thread, so the sync is empty; placed at the retail empty body 10020cf0.
 #if GFX_VERSION >= 13
 void R_SyncRenderThread()
 {
@@ -402,7 +384,6 @@ void R_SyncRenderThread()
 }
 #endif
 
-// CoD4 name; Retail 10020d00/26, retail keeps this out-of-line copy.
 void R_ClearCmdList()
 {
     frontEndDataOut->commands.usedTotal = 0;
@@ -411,7 +392,6 @@ void R_ClearCmdList()
 }
 
 #if GFX_VERSION >= 13
-// Kisak names; Retail 1.3 10021000 and 10021020.
 void R_ReleaseThreadOwnership()
 {
     if (dx.startedRenderThread && dx.haveThreadOwnership)
@@ -433,7 +413,6 @@ void R_ToggleSmpFrameCmd()
 }
 #endif
 
-// CoD4 name; Retail 10020d20/36, retail keeps this out-of-line copy.
 void R_FreeTempSkinBuffer()
 {
     if (!R_TEMP_SKIN->tempSkinPos)
@@ -442,7 +421,6 @@ void R_FreeTempSkinBuffer()
     R_TEMP_SKIN->tempSkinPos = 0;
 }
 
-// Retail 10020d50: counters reset before execution, while command bytes remain.
 void R_IssueRenderCommands()
 {
     R_AddCmdEndOfList();
@@ -474,11 +452,10 @@ void R_AbortRenderCommands()
     R_UnlockSkinnedCache();
     R_ClearCmdList();
 #if GFX_VERSION < 13
-    R_FreeTempSkinBuffer();  // 1.3 frees per frame in R_ToggleSmpFrame
+    R_FreeTempSkinBuffer();
 #endif
 }
 
-// Non-critical commands leave 0x2000 bytes reserved for critical ones.
 GfxCmdHeader *R_GetCommandBuffer(int renderCmd, int bytes)
 {
     GfxCmdHeader *header;
@@ -501,7 +478,6 @@ GfxCmdHeader *R_GetCommandBuffer(int renderCmd, int bytes)
     return header;
 }
 
-// KisakCOD name; Retail 10020e80/58.
 static void *R_GrowCommandBuffer(int bytes)
 {
     GfxCmdHeader *lastCmd = s_cmdList->lastCmd;
@@ -510,7 +486,6 @@ static void *R_GrowCommandBuffer(int bytes)
     return R_GetCommandBuffer(lastCmd->id, lastCmd->byteCount + bytes) ? result : 0;
 }
 
-// CoD4 name: header-only command id 0 (end of list)
 void R_AddCmdEndOfList()
 {
     R_GetCommandBuffer(0, sizeof(GfxCmdHeader));
@@ -541,7 +516,6 @@ void R_IssueDelayedDrawing(int marker)
     cmd->marker = (int)((byte *)s_cmdList + 8 + marker);
 }
 
-// Retail 10021040/143: selecting a normal frame does not reset command counters.
 void R_ToggleSmpFrame()
 {
 #if GFX_VERSION >= 13
@@ -569,7 +543,6 @@ void R_ToggleSmpFrame()
     debugGlobals->vertCount = 0;
 }
 
-// KisakCOD name; Retail 100210d0/35.
 GfxViewParms *R_AllocViewParms()
 {
     return &frontEndDataOut->viewParms[frontEndDataOut->viewParmCount++];
@@ -742,9 +715,6 @@ void R_AddCmdDrawFullScreenColoredQuad(float s0, float t0, float s1, float t1, c
     R_ConvertColorToBytes(color, cmd->color.array);
 }
 
-
-// Mac command layouts; PC 1.0 offsets Retail by the retail writers.
-
 void R_AddCmdSetMaterialColor(const vec_t *color)
 {
     GfxCmdSetMaterialColor *cmd;
@@ -766,7 +736,6 @@ void R_AddCmdSetMaterialColor(const vec_t *color)
     }
 }
 
-// Retail 10021770/195: critical allocation; specular alpha also receives the scale.
 void R_AddCmdLightProperties(int lightIndex, const GfxLight *light)
 {
     GfxCmdSetLightProperties *cmd = (GfxCmdSetLightProperties *)R_GetCommandBuffer(5, sizeof(GfxCmdSetLightProperties));
@@ -784,14 +753,12 @@ void R_AddCmdLightProperties(int lightIndex, const GfxLight *light)
     cmd->lightDef = light->def;
 }
 
-// Retail 10021840/79: target selection consumes critical command space.
 void R_AddCmdSetRenderTarget(GfxRenderTargetId renderTargetId)
 {
     GfxCmdSetRenderTarget *cmd = (GfxCmdSetRenderTarget *)R_GetCommandBuffer(0xe, sizeof(GfxCmdSetRenderTarget));
     cmd->renderTargetId = renderTargetId;
 }
 
-// Retail 10021890: PC has an explicit fourth order argument.
 void R_AddCmdDrawSurfs(GfxDrawSurf *drawSurfs, int drawSurfCount,
     MaterialTechniqueType techType, GfxDrawSurfOrder order)
 {
@@ -806,27 +773,22 @@ void R_AddCmdDrawSurfs(GfxDrawSurf *drawSurfs, int drawSurfCount,
     cmd->techType = techType;
 }
 
-// Name unconfirmed; Retail 10021900/14, no retail callers: draw surfs with order 0.
 void R_AddCmdDrawSurfsOrder0(GfxDrawSurf *drawSurfs, int drawSurfCount, MaterialTechniqueType techType)
 {
     R_AddCmdDrawSurfs(drawSurfs, drawSurfCount, techType, (GfxDrawSurfOrder)0);
 }
 
-// Name unconfirmed; Retail 10021910/14, no retail callers: draw surfs with order 1.
 void R_AddCmdDrawSurfsOrder1(GfxDrawSurf *drawSurfs, int drawSurfCount, MaterialTechniqueType techType)
 {
     R_AddCmdDrawSurfs(drawSurfs, drawSurfCount, techType, (GfxDrawSurfOrder)1);
 }
 
-// Retail 10021920/87: sun commands use the noncritical reservation rule.
 void R_AddCmdDrawSun(int viewIndex)
 {
     GfxCmdDrawSunPostEffects *cmd = (GfxCmdDrawSunPostEffects *)R_GetCommandBuffer(0x18, sizeof(GfxCmdDrawSunPostEffects));
     cmd->viewIndex = viewIndex;
 }
 
-/* Name unconfirmed: retail 10021980/79, 100219d0/129, 10021a60/116 are
-   uncalled writers for commands 6, 7, 8 (Mac payload structs). */
 void R_AddCmdSetStencilRefValue(int refValue)
 {
     GfxCmdSetStencilRefValue *cmd = (GfxCmdSetStencilRefValue *)R_GetCommandBuffer(6, sizeof(GfxCmdSetStencilRefValue));
@@ -859,7 +821,6 @@ void R_AddCmdShadowCookie(const RcWords16 *data, int extra)
     cmd->extra = extra;
 }
 
-// Retail 10021b50/146: copy scene/LOD state, retain the view-parameter pointer.
 void R_AddCmdBeginView(int viewCount, const GfxSceneDef *sceneDef,
     const GfxViewParms *viewParms, const GfxLodParms *lodParms)
 {
@@ -870,7 +831,6 @@ void R_AddCmdBeginView(int viewCount, const GfxSceneDef *sceneDef,
     cmd->lodParms = *lodParms;
 }
 
-// Retail 10021bf0, API59 slot56: these are viewport integers, not clear flags.
 void R_AddCmdSetViewport(int x, int y, int width, int height)
 {
     GfxCmdSetViewport *cmd;
@@ -906,7 +866,6 @@ bool R_LightTweaksModified()
     return changed;
 }
 
-// CoD4 name; Retail out-of-line copy 10021d70/63.
 bool R_GpuSyncModified()
 {
     bool changed;
@@ -932,7 +891,6 @@ static void R_SetTestLods()
     }
 }
 
-// Role name; Retail 10021e50: clear modified flags before reading live values.
 static void R_UpdateFrontEndDvarOptions()
 {
     if (R_LightTweaksModified())
@@ -951,7 +909,6 @@ static void R_UpdateFrontEndDvarOptions()
     R_SetTestLods();
 }
 
-// Retail 10021f40: API59 slot47; sorting and settings precede client flushing.
 void R_BeginFrame()
 {
     if (!rg.registered)
@@ -979,7 +936,6 @@ void R_EndFrame()
     R_TransferDebugGlobals(&frontEndDataOut->debugGlobals);
     R_IssueRenderCommands();
 #if GFX_VERSION < 13
-    // 1.3 frees the temp skin buffer per frame in R_ToggleSmpFrame
     if (R_TEMP_SKIN->tempSkinPos)
     {
         ri.Z_VirtualDecommitInternal(R_TEMP_SKIN->tempSkinBuf, R_TEMP_SKIN->tempSkinPos);
@@ -988,7 +944,6 @@ void R_EndFrame()
 #endif
 }
 
-// Retail 10021ff0: API59 slot49; save before unlocking the original cache.
 void R_BeginDebugFrame()
 {
     if (!rg.registered)
@@ -1004,7 +959,6 @@ void R_BeginDebugFrame()
     frontEndDataOut = &s_debugFrameGlob.frontEndDataOut;
 }
 
-// Retail 10022040: restore saved pointers before relocking the normal frame.
 void R_EndDebugFrame()
 {
     if (!rg.registered)
@@ -1029,7 +983,6 @@ void R_EndDebugFrame()
     s_debugFrameGlob.restoreFrontEndDataOut = 0;
 }
 
-// Retail 1.0 header-only commands; ids 0x19/0xa match the Mac R_AddCmdApplyEarlyPostEffects/R_AddCmdSaveScreen.
 void R_AddCmdApplyEarlyPostEffects()
 {
     R_GetCommandBuffer(0x19, sizeof(GfxCmdHeader));
@@ -1055,13 +1008,11 @@ void R_AddCmdDrawSunPostEffects(int viewIndex)
     cmd->viewIndex = viewIndex;
 }
 
-// name unconfirmed: header-only command id 0x1c
 void R_AddCmdHeaderOnly1C()
 {
     R_GetCommandBuffer(0x1c, sizeof(GfxCmdHeader));
 }
 
-// Retail 10022220, API59 slot55: copy float payloads without arithmetic.
 void R_AddCmdClearScreen(int whichToClear, const float *color, float depth, int stencil)
 {
     GfxCmdClearScreen *cmd;
@@ -1081,7 +1032,6 @@ void R_AddCmdSaveScreen()
     R_GetCommandBuffer(0xa, sizeof(GfxCmdHeader));
 }
 
-// Retail 100222f0, API59 slot54: enqueue blending only for a positive duration.
 void R_AddCmdBlendSavedScreen(int fadeMsec)
 {
     RcCmdBlendSavedScreen *cmd;
@@ -1095,7 +1045,6 @@ void R_AddCmdBlendSavedScreen(int fadeMsec)
     }
 }
 
-// KisakCOD name; Retail 10022350/245.
 void R_AddCmdDrawPoints(short pointCount, short size, const GfxPointVertex *verts)
 {
     GfxCmdDrawPoints *cmd = (GfxCmdDrawPoints *)s_cmdList->lastCmd;
@@ -1122,7 +1071,6 @@ void R_AddCmdDrawPoints(short pointCount, short size, const GfxPointVertex *vert
     }
 }
 
-// KisakCOD name; Retail 10022450/245.
 void R_AddCmdDrawLines(short lineCount, short width, const GfxPointVertex *verts)
 {
     GfxCmdDrawLines *cmd = (GfxCmdDrawLines *)s_cmdList->lastCmd;
@@ -1149,7 +1097,6 @@ void R_AddCmdDrawLines(short lineCount, short width, const GfxPointVertex *verts
     }
 }
 
-// KisakCOD name; Retail 10022550/354.
 void R_AddCmdDrawTriangles(Material *material, MaterialTechniqueType techType,
     short indexCount, const unsigned short *indices, short vertexCount,
     const float (*xyzw)[4], const float (*normal)[3], const byte (*color)[4], const float (*st)[2])
@@ -1178,7 +1125,6 @@ void R_AddCmdDrawTriangles(Material *material, MaterialTechniqueType techType,
     memcpy((byte *)cmd + indexOffset, indices, indexBytes);
 }
 
-// Retail 100226c0/79: queues the header-only touch-all-images command; uncalled here (R_EndRegistration inlines it).
 void R_AddCmdTouchAllImages()
 {
     R_GetCommandBuffer(0x21, sizeof(GfxCmdHeader));

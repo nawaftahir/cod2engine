@@ -1,10 +1,8 @@
-
 #include "common_types.h"
 #include "imports.h"
 void *g_decoder = NULL;
 
 int g_decode_frame_size;
-// unreferenced in retail (0x20 B before g_decode_frame_size, retail 0x135a254); name chosen for its slot
 int dcUnref23[8];
 
 
@@ -80,7 +78,7 @@ void Decode_Shutdown(void)
     g_decoder = 0;
 }
 
-// retail 0x4b6510, unreferenced; name unknown
+// original name unknown
 Bool Decode_SetBandwidth_4b6510(int bandwidthEnum)
 {
     if (bandwidthEnum == g_current_decode_bandwidth_setting)
@@ -109,7 +107,7 @@ int Decode_Sample(char *buffer, int maxLength, short *out, int frame_size)
 }
 
 
-// retail 0x4b65d0, unreferenced; name unknown
+// original name unknown
 int Decode_GetFrameSize_4b65d0(void *state)
 {
     int frame_size;

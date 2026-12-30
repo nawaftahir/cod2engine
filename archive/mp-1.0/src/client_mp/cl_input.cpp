@@ -11,14 +11,12 @@ const dvar_t *cl_yawspeed;
 const dvar_t *cl_bypassMouseInput;
 const dvar_t *cl_pitchspeed;
 const dvar_t *cl_anglespeedkey;
-/* Unreferenced in retail; the names place them in retail's empty slots. */
 int clInFill_182;
 int clInFill_22;
 int clInFill_93;
 extern clientActive_t clients[1];
 extern clientConnection_t clientConnections[1];
 #define clc clientConnections[0]
-/* dvar globals */
 #ifndef legacyHacks
 extern struct engineState_t *engineState;
 #define legacyHacks ((LegacyHacks *)engineState)
@@ -210,7 +208,7 @@ inline float I_fmin(const float x, const float y)
 
 
 
-// retail 0x406be0, empty and unreferenced; name unknown
+// original name unknown
 void Con_Stub_406be0(void)
 {
 }
@@ -328,7 +326,7 @@ float CL_KeyState(kbutton_t *key)
     return (float)msec / (float)frame_msec;
 }
 
-// retail 0x406db0, unreferenced; name unknown
+// original name unknown
 void IN_SetStanceFromKeys_406db0(void)
 {
     if (!kb[25].active && !kb[11].active)
@@ -652,13 +650,13 @@ void IN_Stance_Up(void)
     ptr->stanceHeld = 0;
 }
 
-// retail 0x407630, unreferenced; name unknown
+// original name unknown
 void IN_Kb26_Down_407630(void)
 {
     IN_KeyDown(&kb[26]);
 }
 
-// retail 0x407650, unreferenced; name unknown
+// original name unknown
 void IN_Kb26_Up_407650(void)
 {
     IN_KeyUp(&kb[26]);
@@ -894,7 +892,7 @@ void CL_MouseEvent(int dx, int dy)
         clients->mouseDy[clients->mouseIndex] += dy;
     }
 }
-// retail 0x407bd0, unreferenced (CL_CmdButtons inlines it); name unknown
+// original name unknown
 void CL_UpdateCmdButton(int *buttons, int index, int bit)
 {
     if (kb[index].active || kb[index].wasPressed)
@@ -1013,7 +1011,6 @@ void CL_CmdButtons(usercmd_t *cmd)
 #undef KB_AT
 }
 
-// retail 0x408180
 static void CL_FinishMove(usercmd_t *cmd)
 {
     clientActive_t *cl;
@@ -1418,14 +1415,14 @@ void CL_ShutdownInput(void)
 #endif
 }
 
-// retail 0x409170, unreferenced; name unknown
+// original name unknown
 void IN_ClearFirstKey_409170(void)
 {
     kb[0].down[0] = 0;
 }
 
 
-// retail 0x409180, empty and unreferenced; name unknown
+// original name unknown
 void IN_Stub_409180(void)
 {
 }
