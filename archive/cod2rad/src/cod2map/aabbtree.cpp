@@ -1,10 +1,17 @@
 #include "aabbtree.h"
 #include "../libs/cmdlib/cmdlib.h"
 
-// retail sorts with geometry.cpp's comparator (0x40a480)
-int Geo_CompareFloat(const void *a, const void *b);
-
 extern "C" {
+
+int CompareFunction(const void *a, const void *b)
+{
+  float diff = *(const float *)a - *(const float *)b;
+  if ( diff < 0.0f )
+    return -1;
+  if ( diff > 0.0f )
+    return 1;
+  return 0;
+}
 
 // retail .bss order (0x461780..0x461799)
 static char g_aabbAssert_sideOn = '\0';
@@ -16,10 +23,8 @@ static int aabbTreeCount = 0;
 static float *g_aabbSortMaxs = NULL;
 static float *g_aabbSortMins = NULL;
 static float *g_aabbSortEqual = NULL;
-char g_aabbAssert_firstChild = '\0';
-char g_aabbAssert_itemCount = '\0';
 
-static qboolean AabbFindBestSplitPlane(float *itemMins, float *itemMaxs, int *indices, int count, int *outBestAxis, float *outSplitPos)
+static qboolean AabbFindBestSplitPlane(float (*itemMins)[3], float (*itemMaxs)[3], int *indices, int count, int *outBestAxis, float *outSplitPos)
 {
   int equalCount;
   float nextSplitPos;
@@ -33,7 +38,7 @@ static qboolean AabbFindBestSplitPlane(float *itemMins, float *itemMaxs, int *in
 
   ClearBounds(overallMins, overallMaxs);
   for ( i = 0; i < count; ++i )
-    ExpandBounds(&itemMins[indices[i] * 3], &itemMaxs[indices[i] * 3], overallMins, overallMaxs);
+    ExpandBounds(itemMins[indices[i]], itemMaxs[indices[i]], overallMins, overallMaxs);
   longestAxis = 0;
   if ( (overallMaxs[1] - overallMins[1]) < (overallMaxs[0] - overallMins[0]) )
     longestAxis = 1;
@@ -52,22 +57,22 @@ static qboolean AabbFindBestSplitPlane(float *itemMins, float *itemMaxs, int *in
     equalCount = 0;
     for ( i = 0; i < count; ++i )
     {
-      if ( itemMins[3 * indices[i] + axis] == itemMaxs[3 * indices[i] + axis] )
+      if ( itemMins[indices[i]][axis] == itemMaxs[indices[i]][axis] )
       {
-        g_aabbSortEqual[equalCount] = itemMins[3 * indices[i] + axis];
+        g_aabbSortEqual[equalCount] = itemMins[indices[i]][axis];
         equalCount++;
       }
       else
       {
-        g_aabbSortMins[sortCount] = itemMins[3 * indices[i] + axis];
-        g_aabbSortMaxs[sortCount] = itemMaxs[3 * indices[i] + axis];
+        g_aabbSortMins[sortCount] = itemMins[indices[i]][axis];
+        g_aabbSortMaxs[sortCount] = itemMaxs[indices[i]][axis];
         sortCount++;
       }
     }
 
-    qsort(g_aabbSortMins, sortCount, sizeof(*g_aabbSortMins), Geo_CompareFloat);
-    qsort(g_aabbSortMaxs, sortCount, sizeof(*g_aabbSortMaxs), Geo_CompareFloat);
-    qsort(g_aabbSortEqual, equalCount, sizeof(*g_aabbSortEqual), Geo_CompareFloat);
+    qsort(g_aabbSortMins, sortCount, sizeof(*g_aabbSortMins), CompareFunction);
+    qsort(g_aabbSortMaxs, sortCount, sizeof(*g_aabbSortMaxs), CompareFunction);
+    qsort(g_aabbSortEqual, equalCount, sizeof(*g_aabbSortEqual), CompareFunction);
 
     sideFrontCount = 0;
     sideBackCount = count;
@@ -88,28 +93,22 @@ static qboolean AabbFindBestSplitPlane(float *itemMins, float *itemMaxs, int *in
       nextSplitPos = FLT_MAX;
       minsStep = 0;
 
-      if ( minsIdx < sortCount )
+      while ( minsIdx < sortCount && g_aabbSortMins[minsIdx] == currentSplitPos )
       {
-        while ( minsIdx < sortCount && g_aabbSortMins[minsIdx] == currentSplitPos )
-        {
-          ++minsStep;
-          ++minsIdx;
-        }
-        if ( minsIdx < sortCount && g_aabbSortMins[minsIdx] < FLT_MAX )
-          nextSplitPos = g_aabbSortMins[minsIdx];
+        ++minsStep;
+        ++minsIdx;
       }
+      if ( minsIdx < sortCount && g_aabbSortMins[minsIdx] < FLT_MAX )
+        nextSplitPos = g_aabbSortMins[minsIdx];
 
-      if ( maxsIdx < sortCount )
+      while ( maxsIdx < sortCount && g_aabbSortMaxs[maxsIdx] == currentSplitPos )
       {
-        while ( maxsIdx < sortCount && g_aabbSortMaxs[maxsIdx] == currentSplitPos )
-        {
-          --sideSplitCount;
-          ++maxsIdx;
-          ++sideFrontCount;
-        }
-        if ( maxsIdx < sortCount && g_aabbSortMaxs[maxsIdx] < nextSplitPos )
-          nextSplitPos = g_aabbSortMaxs[maxsIdx];
+        --sideSplitCount;
+        ++maxsIdx;
+        ++sideFrontCount;
       }
+      if ( maxsIdx < sortCount && g_aabbSortMaxs[maxsIdx] < nextSplitPos )
+        nextSplitPos = g_aabbSortMaxs[maxsIdx];
 
       sideFrontCount += prevEqualStep;
       sideOnCount -= prevEqualStep;
@@ -186,7 +185,7 @@ static qboolean AabbPartitionItems(int count, AabbTreeBuilder_t *options, int *r
 
   mins = (float (*)[3])options->itemMins;
   maxs = (float (*)[3])options->itemMaxs;
-  if ( !AabbFindBestSplitPlane(mins[0], maxs[0], remap, count, &splitAxis, &splitDist) )
+  if ( !AabbFindBestSplitPlane(mins, maxs, remap, count, &splitAxis, &splitDist) )
     return 0;
   ClearBounds(bounds[0][0], bounds[0][1]);
   ClearBounds(bounds[1][0], bounds[1][1]);
@@ -321,8 +320,9 @@ void AabbBuildTree_r(AabbTreeNode_t *tree, AabbTreeBuilder_t *builder, int *indi
   int frontCount, midStart;
   int childIndex;
   AabbTreeNode_t *children;
-  AabbTreeNode_t *child;
 
+    static char g_aabbAssert_itemCount = 0;
+    static char g_aabbAssert_firstChild = 0;
 #line 370
   Assert(tree->itemCount, g_aabbAssert_itemCount);
 
@@ -347,8 +347,7 @@ void AabbBuildTree_r(AabbTreeNode_t *tree, AabbTreeBuilder_t *builder, int *indi
 
   for ( childIndex = 0; childIndex < tree->childCount; childIndex++ )
   {
-    child = &children[childIndex];
-    AabbBuildTree_r(child, builder, indices + child->firstItem - tree->firstItem);
+    AabbBuildTree_r(&children[childIndex], builder, indices + children[childIndex].firstItem - tree->firstItem);
   }
 }
 
@@ -360,7 +359,7 @@ int AabbBuildTree(AabbTreeBuilder_t *builder)
   int *indices;
   int i;
   char *itemCopy;
-  float *boundsCopy;
+  float (*boundsCopy)[3];
 
   if ( builder->itemCount <= sizeof(indicesLocal) / sizeof(indicesLocal[0]) )
   {
@@ -393,13 +392,13 @@ int AabbBuildTree(AabbTreeBuilder_t *builder)
 
   if ( builder->hasBoundsData )
   {
-    boundsCopy = new float[3 * builder->itemCount];
+    boundsCopy = new float[builder->itemCount][3];
     memcpy(boundsCopy, builder->itemMins, 3 * sizeof(float) * builder->itemCount);
     for ( i = 0; i < builder->itemCount; i++ )
-      VectorCopy(&boundsCopy[3 * indices[i]], &builder->itemMins[3 * i]);
+      VectorCopy(boundsCopy[indices[i]], ((float (*)[3])builder->itemMins)[i]);
     memcpy(boundsCopy, builder->itemMaxs, 3 * sizeof(float) * builder->itemCount);
     for ( i = 0; i < builder->itemCount; i++ )
-      VectorCopy(&boundsCopy[3 * indices[i]], &builder->itemMaxs[3 * i]);
+      VectorCopy(boundsCopy[indices[i]], ((float (*)[3])builder->itemMaxs)[i]);
     delete[] boundsCopy;
   }
 

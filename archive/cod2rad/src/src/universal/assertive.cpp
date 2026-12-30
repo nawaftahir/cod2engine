@@ -28,10 +28,11 @@ static char assertWorkingDirectory[1024];
 
 }
 
-#include <new>
-
 extern "C" void Com_Printf(const char *fmt, ...);
 extern "C" void OutOfMemory(const char *file, int line);
+
+#ifndef _WIN64
+#include <new>
 
 struct LineNode
 {
@@ -255,9 +256,15 @@ static bool SkipMapLines(char *buffer, int size, FILE *file, int count)
     }
     return true;
 }
+#endif
+#line 371
 int g_assertsDisabled = 0;
-char lineBuffer[0x8000]; int marker_assertive;
+#ifndef _WIN64
+char lineBuffer[0x8000];
+#endif
+int marker_assertive;
 extern "C" bool g_assertUnknownFlag = false; bool g_assertRecursive = false; extern "C" void (*g_assertHandler)(const char *msg) = NULL;
+#ifndef _WIN64
 static StrTable *g_mapModules = NULL;
 // reads a linker .map file into table; line numbers are relative to the preferred load address
 static bool ParseMapFile(StrTable *table, FILE *file, int base)
@@ -600,13 +607,21 @@ int DoStackTrace(char *dest, int count, int skip)
     }
     return out - dest;
 }
+#endif
+#line 828
 
 
 extern "C" {
 
 char assertMessage[4096];
 
+// Empty in retail; the original name is unknown.
+void Assert_Stub() {}
 
+void SetAssertHandler(void (*handler)(const char *msg))
+{
+    g_assertHandler = handler;
+}
 
 void CopyMessageToClipboard()
 {
@@ -663,7 +678,7 @@ static int AssertNotify(int type, int flag)
 char assertModuleName[260];
 
 // builds the assert text
-static void BuildAssertMessage(const char *expr, const char *file, char *dest, int line, int skip)
+static void BuildAssertMessage(const char *expr, const char *file, int type, char *dest, int line, int skip)
 {
     char unknown[10] = "<unknown>";
     if (!file)
@@ -673,7 +688,10 @@ static void BuildAssertMessage(const char *expr, const char *file, char *dest, i
     if (!GetModuleFileNameA(NULL, assertModuleName, sizeof(assertModuleName)))
         strcpy(assertModuleName, "<unknown application>");
     char *end = dest + sprintf(dest, "Expression:\n\t%s\n\nModule:\t%s\nFile:\t%s\nLine:\t%d\n\n", expr, assertModuleName, file, line);
+#ifndef _WIN64
     DoStackTrace(end, 0x20, skip + 1);
+#endif
+#line 902
 }
 
 
@@ -685,7 +703,7 @@ extern "C" int MyAssertHandler(const char *expr, const char *file, int line, int
     {
         CopyMessageToClipboard();
         AssertNotify(lastAssertType, 1);
-        BuildAssertMessage(expr, file, assertMessage, line, skip);
+        BuildAssertMessage(expr, file, type, assertMessage, line, skip);
         Com_Printf("ASSERTBEGIN - ( Recursive assert )---------------------------------------------\n");
         Com_Printf(assertMessage);
         Com_Printf("ASSERTEND - ( Recursive assert ) ----------------------------------------------\n\n");
@@ -693,7 +711,7 @@ extern "C" int MyAssertHandler(const char *expr, const char *file, int line, int
     }
     lastAssertType = type;
     g_assertRecursive = true;
-    BuildAssertMessage(expr, file, assertMessage, line, skip);
+    BuildAssertMessage(expr, file, type, assertMessage, line, skip);
     Com_Printf("ASSERTBEGIN -------------------------------------------------------------------\n");
     Com_Printf(assertMessage);
     Com_Printf("ASSERTEND ---------------------------------------------------------------------\n");
@@ -704,7 +722,20 @@ extern "C" int MyAssertHandler(const char *expr, const char *file, int line, int
     return result;
 }
 
+extern "C" {
 
+void RefreshQuitOnErrorCondition()
+{
+    g_assertUnknownFlag = false;
+}
+
+bool QuitOnError()
+{
+    g_assertUnknownFlag = false;
+    return false;
+}
+
+}
 
 extern "C" void OutOfMemory(const char *file, int line)
 {

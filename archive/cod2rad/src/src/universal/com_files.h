@@ -75,7 +75,7 @@ struct iwd_t
 	fileInIwd_t *buildBuffer;
 };
 /* retail: allocation at 0x48005e, file count at 0x480fb3, reference byte at 0x481fb7. */
-typedef char iwd_layout_check[(sizeof(iwd_t) == 0x318 && offsetof(iwd_t, numFiles) == 0x304 && offsetof(iwd_t, referenced) == 0x308) ? 1 : -1];
+typedef char iwd_layout_check[(sizeof(void *) != 4 || sizeof(iwd_t) == 0x318 && offsetof(iwd_t, numFiles) == 0x304 && offsetof(iwd_t, referenced) == 0x308) ? 1 : -1];
 
 struct fileHandleData_t
 {
@@ -83,7 +83,7 @@ struct fileHandleData_t
 	qboolean handleSync;
 	int fileSize;
 	int zipFilePos;
-	qboolean zipFile;
+	iwd_t *zipFile;
 	qboolean streamed;
 	char name[MAX_ZPATH];
 };

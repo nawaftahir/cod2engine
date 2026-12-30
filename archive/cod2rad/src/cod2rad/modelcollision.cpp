@@ -1,4 +1,4 @@
-#include "cod2rad.h"
+#include "modelcollision.h"
 #include "cmdline.h"
 #include "../cod2map/aabbtree.h"
 #include "../common/collvec.h"
@@ -39,7 +39,7 @@ struct RadModelDef_t
 struct RadModel_t
 {
 	RadModelDef_t *def;
-	char pad04[8];
+	void *pad04[2];
 	float origin[3];
 	float axis[3][3];
 	float mins[3];
@@ -58,7 +58,7 @@ struct ModelCellNode_t
 // fatal-flag form of radAssert (retail passes 1 for this one)
 #define radAssertFatal(cond, flag) \
 	{ \
-		if ( !(cond) && !(flag) ) \
+		if ( !(cond) ) { if ( (flag) ) {} else  \
 		{ \
 			switch ( MyAssertHandler( #cond, __FILE__, __LINE__, 1, 1 ) ) \
 			{ \
@@ -69,7 +69,7 @@ struct ModelCellNode_t
 				(flag) = 1; \
 				break; \
 			} \
-		} \
+		} } else {} \
 	}
 
 extern "C" int AabbBuildTree(AabbTreeBuilder_t *builder);
@@ -77,7 +77,7 @@ qboolean CM_TraceBox(TraceExtents *extents, const vec3_t mins, const vec3_t maxs
 #define radAssertVa(cond, flag, fmt, a1) RAD_ASSERT(cond, flag, va("%s\n\t" fmt, #cond, a1))
 void GetRotatedBounds(const float bounds[2][3], const float origin[3], const float axis[3][3], float out[2][3]);
 bool FUN_00409d10(const float *plane, const float *vecs, const float *start, const float *end, float *u, float *v);
-bool FUN_004099c0(const MskMaterial_t *mskMtl, const float *st);
+bool Geo_SampleAlphaMask(const MskMaterial_t *mskMtl, const float *st);
 RadModelDef_t *ModelCollision_BuildModelDef(XModel *xmodel);
 void *operator new(size_t size);
 void operator delete(void *ptr);
@@ -86,20 +86,20 @@ void XSurfaceGetTris(const XSurface *surface, unsigned short *dstIndices, short 
 void XSurfaceGetVerts(const XSurface *surf, DObjSkelMat *boneMatrix, float *pVert, float *pTexCoord, float *pNormal);
 
 // file statics in retail address order (0x56eaae0..0x56eaaec); zero initializers keep definition order
-RadModelDef_t *radModelDefs = NULL;
-static float modelMaxZ = 0;
-static struct { RadModel_t *radModels; ModelCellNode_t modelCells[0x3ff]; } // one object: modelCells sits 4 mod 8
-	UNNAMED_056eaae8 = { 0 };
+static struct { RadModelDef_t *radModelDefs; float modelMaxZ; RadModel_t *radModels; ModelCellNode_t modelCells[0x3ff]; }
+	modelCollGlob = { 0 };
 
 
-void ModelCollision_BuildCellTree_r(unsigned nodeIndex, const float *mins, const float *maxs)
+
+
+void ModelCollision_BuildCellTree_r(int nodeIndex, const float *mins, const float *maxs)
 {
 	float bound[2];
 	float dx, dy;
 	int axis;
 	float mid;
 
-	if ( nodeIndex > 0x3ff )
+	if ( (unsigned)nodeIndex > 0x3ff )
 		return;
 
 	dx = maxs[0] - mins[0];
@@ -109,8 +109,8 @@ void ModelCollision_BuildCellTree_r(unsigned nodeIndex, const float *mins, const
 
 	mid = ( mins[axis] + maxs[axis] ) * 0.5f;
 
-	UNNAMED_056eaae8.modelCells[nodeIndex].axis = axis;
-	UNNAMED_056eaae8.modelCells[nodeIndex].dist = mid;
+	modelCollGlob.modelCells[nodeIndex].axis = axis;
+	modelCollGlob.modelCells[nodeIndex].dist = mid;
 
 	bound[axis] = mid;
 
@@ -126,11 +126,11 @@ static void ModelCollision_InsertModel(RadModel_t *model)
 	ModelCellNode_t *cell;
 	unsigned nodeIndex;
 
-	if ( modelMaxZ < model->maxs[2] )
-		modelMaxZ = model->maxs[2];
+	if ( modelCollGlob.modelMaxZ < model->maxs[2] )
+		modelCollGlob.modelMaxZ = model->maxs[2];
 
 	nodeIndex = 0;
-	cell = &UNNAMED_056eaae8.modelCells[0];
+	cell = &modelCollGlob.modelCells[0];
 
 	cell->itemCount++;
 
@@ -145,7 +145,7 @@ static void ModelCollision_InsertModel(RadModel_t *model)
 		else
 			break;
 
-		cell = &UNNAMED_056eaae8.modelCells[nodeIndex];
+		cell = &modelCollGlob.modelCells[nodeIndex];
 		cell->itemCount++;
 
 		if ( nodeIndex * 2 + 2 >= 0x3ff )
@@ -159,12 +159,13 @@ static void ModelCollision_InsertModel(RadModel_t *model)
 void ModelCollision_BuildCellTree(const float *mins, const float *maxs)
 {
 	RadModel_t *model;
+	int nodeIndex = 0;
 
-	ModelCollision_BuildCellTree_r( 0, mins, maxs );
+	ModelCollision_BuildCellTree_r( nodeIndex, mins, maxs );
 
-	modelMaxZ = -131072.0f;
+	modelCollGlob.modelMaxZ = -131072.0f;
 
-	model = UNNAMED_056eaae8.radModels;
+	model = modelCollGlob.radModels;
 
 	while ( model )
 	{
@@ -175,7 +176,7 @@ void ModelCollision_BuildCellTree(const float *mins, const float *maxs)
 		model = next;
 	}
 
-	UNNAMED_056eaae8.radModels = NULL;
+	modelCollGlob.radModels = NULL;
 }
 
 ModelAabbNode_t *ModelCollision_BuildAabbTree(int triCount, void *tris, float (*triMins)[3], float (*triMaxs)[3])
@@ -189,8 +190,8 @@ ModelAabbNode_t *ModelCollision_BuildAabbTree(int triCount, void *tris, float (*
 
 	builder.itemCount = triCount;
 	builder.itemData = tris;
-	builder.itemStride = 0x4c;
-	builder.hasBoundsData = (void *)1;
+	builder.itemStride = sizeof( ModelCollTri_t );
+	builder.hasBoundsData = 1;
 	builder.itemMins = (float *)triMins;
 	builder.itemMaxs = (float *)triMaxs;
 	builder.nodes = treeNodes;
@@ -200,7 +201,7 @@ ModelAabbNode_t *ModelCollision_BuildAabbTree(int triCount, void *tris, float (*
 
 	nodeCount = AabbBuildTree( &builder );
 
-	nodes = (ModelAabbNode_t *)operator new( nodeCount * sizeof( ModelAabbNode_t ) );
+	nodes = new ModelAabbNode_t[nodeCount];
 
 	if ( !nodes )
 		Error( "Couldn't allocate %i bytes for model collision AABB tree", nodeCount * sizeof( ModelAabbNode_t ) );
@@ -213,7 +214,7 @@ ModelAabbNode_t *ModelCollision_BuildAabbTree(int triCount, void *tris, float (*
 		radAssert( treeNodes[nodeIndex].firstItem + treeNodes[nodeIndex].itemCount <= triCount, s_mc_a187 );
 
 		nodes[nodeIndex].itemCount = treeNodes[nodeIndex].itemCount;
-		nodes[nodeIndex].items = (char *)tris + treeNodes[nodeIndex].firstItem * 0x4c;
+		nodes[nodeIndex].items = (ModelCollTri_t *)tris + treeNodes[nodeIndex].firstItem;
 		nodes[nodeIndex].childCount = treeNodes[nodeIndex].childCount;
 		nodes[nodeIndex].children = &nodes[treeNodes[nodeIndex].firstChild];
 
@@ -277,7 +278,7 @@ RadModelDef_t *ModelCollision_BuildModelDef(XModel *xmodel)
 	char skel[sizeof(ModelDSkel_t)];
 	unsigned short indices[32704];
 	__declspec(align(16)) DObj obj;
-	char lods[8];
+	struct { char lod[8]; } lods;
 	RadModelDef_t *def;
 	ModelCollTri_t *tris;
 	float (*triMins)[3];
@@ -296,13 +297,12 @@ RadModelDef_t *ModelCollision_BuildModelDef(XModel *xmodel)
 
 	def->xmodel = xmodel;
 	def->tree = NULL;
-	def->next = radModelDefs;
-	radModelDefs = def;
+	def->next = modelCollGlob.radModelDefs;
+	modelCollGlob.radModelDefs = def;
 
 	if ( XModelBad( xmodel ) )
 		return def;
 
-	triCount = 0;
 	dobjModels[0].model = xmodel;
 	dobjModels[0].boneName = NULL;
 	dobjModels[0].ignoreCollision = 0;
@@ -315,20 +315,21 @@ RadModelDef_t *ModelCollision_BuildModelDef(XModel *xmodel)
 	DObjCalcAnim( &obj, partBits );
 	DObjCalcSkel( &obj, partBits );
 
-	memset( lods, 0, sizeof( lods ) );
+	memset( &lods, 0, sizeof( lods ) );
 
-	surfCount = DObjGetSurfaces( &obj, (DObjSurfRef *)surfs, (unsigned int *)partBits, lods );
+	surfCount = DObjGetSurfaces( &obj, (DObjSurfRef *)surfs, (unsigned int *)partBits, lods.lod );
 	DObjGetMatrixArray( &obj, partBits, skelMats );
 
+	triCount = 0;
 	for ( i = 0; i < surfCount; i++ )
 	{
-		const char *name = DObjGetSurfaceName( &obj, surfs[i].modelIndex, surfs[i].surfIndex, lods[surfs[i].modelIndex] );
+		const char *name = DObjGetSurfaceName( &obj, surfs[i].modelIndex, surfs[i].surfIndex, lods.lod[surfs[i].modelIndex] );
 		ModelMtlFlags_t *mtl = (ModelMtlFlags_t *)LoadMaterial( name );
 
 		mtls[i] = (MskMaterial_t *)mtl;
 
 		if ( ( mtl->surfaceFlags & 0x2003 ) && !( mtl->contentFlags & 0x40000 ) )
-			triCount += XSurfaceGetNumTris( (XSurface *)DObjGetSurface( &obj, surfs[i].modelIndex, surfs[i].surfIndex, lods[surfs[i].modelIndex] ) );
+			triCount += XSurfaceGetNumTris( (XSurface *)DObjGetSurface( &obj, surfs[i].modelIndex, surfs[i].surfIndex, lods.lod[surfs[i].modelIndex] ) );
 		else
 			mtls[i] = NULL;
 	}
@@ -336,15 +337,15 @@ RadModelDef_t *ModelCollision_BuildModelDef(XModel *xmodel)
 	if ( !triCount )
 		return def;
 
-	tris = (ModelCollTri_t *)operator new( triCount * sizeof( ModelCollTri_t ) );
+	tris = new ModelCollTri_t[triCount];
 
 	if ( !tris )
 		Error( "Out of memory for model collision triangles (%i bytes for %i tris)", triCount * sizeof( ModelCollTri_t ), triCount );
 
-	triMins = (float (*)[3])operator new( triCount * 2 * sizeof( float[3] ) );
+	triMins = new float[triCount * 2][3];
 
 	if ( !triMins )
-		Error( "Out of memory for model collision triangle bounds (%i bytes for %i tris)", triCount * 2 * sizeof( float[3] ), triCount );
+		Error( "Out of memory for model collision triangle bounds (%i bytes for %i tris)", triCount * sizeof( float[3] ) * 2, triCount );
 	triMaxs = triMins + triCount;
 	triIndex = 0;
 
@@ -356,7 +357,7 @@ RadModelDef_t *ModelCollision_BuildModelDef(XModel *xmodel)
 		if ( !mtl )
 			continue;
 
-		surf = (XSurface *)DObjGetSurface( &obj, surfs[i].modelIndex, surfs[i].surfIndex, lods[surfs[i].modelIndex] );
+		surf = (XSurface *)DObjGetSurface( &obj, surfs[i].modelIndex, surfs[i].surfIndex, lods.lod[surfs[i].modelIndex] );
 
 		XSurfaceGetTris( surf, indices, 0 );
 		XSurfaceGetVerts( surf, skelMats, xyz[0], texCoords[0], NULL );
@@ -382,14 +383,14 @@ static RadModelDef_t *ModelCollision_FindModelDef(XModel *xmodel)
 {
 	RadModelDef_t *def;
 
-	for ( def = radModelDefs; def; def = def->next )
+	for ( def = modelCollGlob.radModelDefs; def; def = def->next )
 	{
 		if ( def->xmodel == xmodel )
-			return def->tree ? def : NULL;
+			return def->tree == NULL ? NULL : def;
 	}
 
 	def = ModelCollision_BuildModelDef( xmodel );
-	return def->tree ? def : NULL;
+	return def->tree == NULL ? NULL : def;
 }
 
 void ModelCollision_AddStaticModel(XModel *xmodel, const float *scale, const orientation_t *orient, float *outCenter, float *outBoxHeight)
@@ -439,25 +440,21 @@ void ModelCollision_AddStaticModel(XModel *xmodel, const float *scale, const ori
 	if ( !model )
 		Error( "Out of memory on static model instance" );
 
-	RadModel_t **head = &UNNAMED_056eaae8.radModels;
+	RadModel_t **head = &modelCollGlob.radModels;
 	model->next = *head;
 	*head = model;
 
 	model->def = def;
 
-	model->origin[0] = orient->origin[0];
-	model->origin[1] = orient->origin[1];
-	model->origin[2] = orient->origin[2];
+	VectorCopy(orient->origin, model->origin);
+
+
 
 	MatrixInverse( localAxis, model->axis );
 
-	model->mins[0] = absBounds[0][0];
-	model->mins[1] = absBounds[0][1];
-	model->mins[2] = absBounds[0][2];
+	VectorCopy( absBounds[0], model->mins );
 
-	model->maxs[0] = absBounds[1][0];
-	model->maxs[1] = absBounds[1][1];
-	model->maxs[2] = absBounds[1][2];
+	VectorCopy( absBounds[1], model->maxs );
 }
 
 static bool ModelCollision_TraceAabbNode(const ModelAabbNode_t *node, TraceExtents *trace)
@@ -498,7 +495,7 @@ static bool ModelCollision_TraceAabbNode(const ModelAabbNode_t *node, TraceExten
 			st[0] += v * tri->st[2][0];
 			st[1] += v * tri->st[2][1];
 
-			if ( FUN_004099c0( tri->mskMtl, st ) )
+			if ( Geo_SampleAlphaMask( tri->mskMtl, st ) )
 				return true;
 		}
 	}
@@ -506,7 +503,7 @@ static bool ModelCollision_TraceAabbNode(const ModelAabbNode_t *node, TraceExten
 	return false;
 }
 
-static bool ModelCollision_TraceModels(RadModel_t *model, const TraceExtents *trace)
+static __declspec(noinline) bool ModelCollision_TraceModels(RadModel_t *model, const TraceExtents *trace)
 {
 	TraceExtents local;
 	float d[3];
@@ -521,9 +518,9 @@ static bool ModelCollision_TraceModels(RadModel_t *model, const TraceExtents *tr
 		d[2] = trace->start[2] - model->origin[2];
 		MatrixTransformVector( d, model->axis, local.start );
 
-		d[0] = trace->end[0] - model->origin[0];
-		d[1] = trace->end[1] - model->origin[1];
-		d[2] = trace->end[2] - model->origin[2];
+		VectorSubtract(trace->end, model->origin, d);
+
+
 		MatrixTransformVector( d, model->axis, local.end );
 
 		CM_CalcTraceEntents( &local );
@@ -535,14 +532,14 @@ static bool ModelCollision_TraceModels(RadModel_t *model, const TraceExtents *tr
 	return false;
 }
 
-static bool ModelCollision_TraceCellNode_r(unsigned nodeIndex, const float *start, const float *end)
+static bool ModelCollision_TraceCellNode_r(int nodeIndex, const float *start, const float *end)
 { static char s_mc_a485 = 0;
 	TraceExtents line;
 	ModelCellNode_t *node;
 	float mid[3];
 	float frac;
 
-	if ( start[2] >= modelMaxZ && end[2] >= modelMaxZ )
+	if ( start[2] >= modelCollGlob.modelMaxZ && end[2] >= modelCollGlob.modelMaxZ )
 		return false;
 
 	line.start[0] = start[0];
@@ -554,7 +551,7 @@ static bool ModelCollision_TraceCellNode_r(unsigned nodeIndex, const float *star
 
 	CM_CalcTraceEntents( &line );
 
-	node = &UNNAMED_056eaae8.modelCells[nodeIndex];
+	node = &modelCollGlob.modelCells[nodeIndex];
 
 	for ( ;; )
 	{
@@ -564,7 +561,7 @@ static bool ModelCollision_TraceCellNode_r(unsigned nodeIndex, const float *star
 		if ( ModelCollision_TraceModels( node->models, &line ) )
 			return true;
 
-		if ( nodeIndex * 2 + 2 >= 0x3ff )
+		if ( (unsigned)nodeIndex * 2 + 2 >= 0x3ff )
 			return false;
 
 		if ( start[node->axis] <= node->dist && end[node->axis] <= node->dist )
@@ -600,7 +597,7 @@ static bool ModelCollision_TraceCellNode_r(unsigned nodeIndex, const float *star
 			return ModelCollision_TraceCellNode_r( nodeIndex * 2 + 1, mid, end );
 		}
 
-		node = &UNNAMED_056eaae8.modelCells[nodeIndex];
+		node = &modelCollGlob.modelCells[nodeIndex];
 	}
 
 }

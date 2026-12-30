@@ -19,27 +19,27 @@ struct refexport_t
     void (*shutdown)(int destroyWindow);
     void (*R_BeginRegistration)(int *config);
     struct XModel *(*R_RegisterModel)(const char *name);
-    unsigned char pad00c[4];
+    void *pad00c;
     void *(*Material_RegisterHandle)(const char *name, int type, int flags);
-    unsigned char pad014[4];
+    void *pad014;
     char (*Material_IsDefault)(void *handle);
-    unsigned char pad01c[0x94 - 0x1c];
+    void *pad01c[(0x94 - 0x1c) / 4];
     void (*R_AddCmdSetMaterialColor)(const float *color);
     void (*R_AddCmdDrawStretchPic)(float x, float y, float w, float h, float s0, float t0, float s1, float t1,
                      const float *color, void *material);
-    unsigned char pad09c[0xac - 0x9c];
+    void *pad09c[(0xac - 0x9c) / 4];
     void (*BeginScene)();
     void (*EndScene)();
-    unsigned char pad0b4[0xc4 - 0xb4];
+    void *pad0b4[(0xc4 - 0xb4) / 4];
     void (*ClearScreen)(int mask, const float *color, float depth, int stencil);
-    unsigned char pad0c8[0xdc - 0xc8];
+    void *pad0c8[(0xdc - 0xc8) / 4];
     void *(*R_RegisterFont)(const char *name, int imageTrack);
-    unsigned char pad0e0[0x114 - 0xe0];
+    void *pad0e0[(0x114 - 0xe0) / 4];
     int (*R_TextHeight)(void *font);
     void (*R_DrawText)(const char *text, int maxChars, void *font, float x, float y,
                       float xScale, float yScale, const float *color, int style);
     void (*DrawText)(const char *text, void *font, const float *origin, const float *right, const float *up, const float *color);
-    unsigned char pad120[0x138 - 0x120];
+    void *pad120[(0x138 - 0x120) / 4];
     void (*Material_GetInfo)(void *handle, struct RadMtlInfo *info);
     void (*R_InitRendererForWindow)(HWND hwnd);
     bool (*BeginWindow)(HWND hwnd);
@@ -54,7 +54,7 @@ struct refexport_t
     void (*DrawTris)(void *material, int a, unsigned short indexCount, const unsigned short *indices, unsigned short vertCount,
                      float (*xyzw)[4], float (*normal)[3], const unsigned int *colors, float (*st)[2]);
     void (*ColorToBytes)(const float *color, void *out);
-    unsigned char pad16c[0x174 - 0x16c];
+    void *pad16c[(0x174 - 0x16c) / 4];
     void (*R_ReloadImages)();
     void (*BeginBrushes)();
     void (*EndBrushes)();
@@ -67,18 +67,18 @@ struct refexport_t
     void (*Editor_GetModelInstBounds)(void *modelInst, float *mins, float *maxs);
     void (*Editor_SkinModelInst)(void *material, int a, int b, int c);
     int (*Editor_GetModelTris)(void *model, float (*verts)[3], int maxVerts, unsigned short *indices, int maxIndices);
-    unsigned char pad1a4[4];
+    void *pad1a4;
     void *(*Editor_AllocVertices)(int material, int vertCount, float *xyz, float *tangent, float *binormal, float *normal, float *st, unsigned int *color);
     void (*R_Ed_FreeVertices)(void *material, int vertCount, void *vertHandle);
     void (*Editor_FreeVertexBuffers)();
     void *(*AllocLoad_XSurface)(void);
     void (*Load_XSurfaceGlue)(void *, int);
-    unsigned char pad1bc[0x1dc - 0x1bc];
+    void *pad1bc[(0x1dc - 0x1bc) / 4];
     struct XSurface *(*XModelReadSurface)(struct XModel *, int *, const unsigned char **, void *(*)(int));
     struct Material *(*R_LoadXSkins)(struct XModel *);
-    unsigned char pad1e4[0x1fc - 0x1e4];
+    void *pad1e4[(0x1fc - 0x1e4) / 4];
 };
-typedef char RefExportSize[(sizeof(refexport_t) == 0x1fc) ? 1 : -1];
+typedef char RefExportSize[(sizeof(refexport_t) == 0x1fc / 4 * sizeof(void *)) ? 1 : -1];
 extern refexport_t re;
 
 #endif

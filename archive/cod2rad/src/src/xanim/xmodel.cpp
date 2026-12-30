@@ -3,7 +3,7 @@
 #include "xanim_public.h"
 #include "../../radiant/refexport.h"
 #include "../script/script_public.h"
-#include "../universal/q_header_static.h"
+
 #define DOBJ_MAX_PARTS 128
 #define MAX_LODS 4
 
@@ -18,6 +18,9 @@ struct XModelDefault
 	unsigned short surfNames[1];
 };
 
+// not referenced in retail; pointers, because the 64-bit exe has 8 bytes more here. First name from the client source
+void *xmodel_unk_e23438 = 0;
+void *UNNAMED_057c57dc = 0;
 static int g_xmodelOptimize = 0;
 static XModelDefault g_default;
 
@@ -350,14 +353,14 @@ int XModelGetBoneIndex(const XModel *model, unsigned int name)
 	int localBoneIndex;
 
 	parts = model->parts;
-	numBones = parts->numBones;
 	boneNames = parts->hierarchy->names;
+	numBones = parts->numBones;
 	assert(numBones < DOBJ_MAX_PARTS);
 
 	for (localBoneIndex = numBones - 1; localBoneIndex >= 0; --localBoneIndex)
 	{
 		if (name == boneNames[localBoneIndex])
-			return localBoneIndex;
+			break;
 	}
 
 	return localBoneIndex;
@@ -425,7 +428,10 @@ bool Com_ValidXModelName(const char *name)
 	return !strnicmp(name, "xmodel", 6) && (name[6] == '/' || name[6] == '\\');
 }
 
-int xmodel_unk_e23438; // name from the client source
+
+
+
+
 
 
 /* stand-in, text unknown: retail has 0.01f right after this file's literals (0x4443d0), before

@@ -9,18 +9,22 @@ inline void XSurfaceTransformPos(const float *pos, const DObjSkelMat *mat, float
 
 inline void XSurfaceTransformPos(const float *pos, const DObjSkelMat *mat, float *out)
 {
-    out[0] = pos[1] * mat->axis[1][0] + pos[2] * mat->axis[2][0] + pos[0] * mat->axis[0][0] + mat->origin[0];
+    out[0] = pos[0] * mat->axis[0][0] + pos[1] * mat->axis[1][0] + pos[2] * mat->axis[2][0] + mat->origin[0];
     out[1] = pos[0] * mat->axis[0][1] + pos[1] * mat->axis[1][1] + pos[2] * mat->axis[2][1] + mat->origin[1];
     out[2] = pos[0] * mat->axis[0][2] + pos[1] * mat->axis[1][2] + pos[2] * mat->axis[2][2] + mat->origin[2];
 }
 
 inline void XSurfaceRotateNormal(const float *normal, const DObjSkelMat *mat, float *out)
 {
-    out[0] = normal[1] * mat->axis[1][0] + normal[2] * mat->axis[2][0] + normal[0] * mat->axis[0][0];
+    out[0] = normal[0] * mat->axis[0][0] + normal[1] * mat->axis[1][0] + normal[2] * mat->axis[2][0];
     out[1] = normal[0] * mat->axis[0][1] + normal[1] * mat->axis[1][1] + normal[2] * mat->axis[2][1];
     out[2] = normal[0] * mat->axis[0][2] + normal[1] * mat->axis[1][2] + normal[2] * mat->axis[2][2];
 }
 
+int XSurfaceGetNumVerts(const XSurface *surface)
+{
+    return surface->vertCount;
+}
 
 int XSurfaceGetNumTris(const XSurface *surface)
 {
@@ -54,7 +58,7 @@ void XSurfaceGetTris(const XSurface *surface, r_index_t *dstIndices, short offse
             *dst++ = *src++ + twoOffsets;
         } while (--numMoves);
     } else {
-        memcpy(dstIndices, surface->triIndices, surface->triCount * 6);
+        memcpy(dstIndices, surface->triIndices, surface->triCount * sizeof(unsigned short[3]));
     }
 }
 
@@ -63,10 +67,10 @@ XVertexInfo *XSurfaceGetVertexInfoArray(const XSurface *surf)
     return (XVertexInfo *)surf->verts;
 }
 
-
-
-
-
+int XSurfaceGetBoneOffset(const XSurface *surf)
+{
+    return surf->boneOffset;
+}
 
 
 
@@ -161,12 +165,12 @@ void XSurfaceGetVerts(const XSurface *surf, DObjSkelMat *boneMatrix, float *pVer
 
 #line 181
 	assert( v );
-        for (vertCount = surf->vertCount; vertCount; --vertCount)
+        for (vertCount = surf->vertCount; vertCount; --vertCount, pVert += 3)
         {
             if (pNormal)
             {
                 const DObjSkelMat *mat = (const DObjSkelMat *)((const char *)boneMatrix + v->boneOffset);
-                pNormal[0] = v->normal[1] * mat->axis[1][0] + v->normal[2] * mat->axis[2][0] + v->normal[0] * mat->axis[0][0];
+                pNormal[0] = v->normal[0] * mat->axis[0][0] + v->normal[1] * mat->axis[1][0] + v->normal[2] * mat->axis[2][0];
                 pNormal[1] = v->normal[0] * mat->axis[0][1] + v->normal[1] * mat->axis[1][1] + v->normal[2] * mat->axis[2][1];
                 pNormal[2] = v->normal[0] * mat->axis[0][2] + v->normal[1] * mat->axis[1][2] + v->normal[2] * mat->axis[2][2];
                 pNormal += 3;
@@ -188,7 +192,7 @@ void XSurfaceGetVerts(const XSurface *surf, DObjSkelMat *boneMatrix, float *pVer
                     --numWeights;
                     const DObjSkelMat *mat = (const DObjSkelMat *)((const char *)boneMatrix + w->boneOffset);
                     float s = w->boneWeight * (1.0f / 65536.0f);
-                    pVert[0] += (w->offset[1] * mat->axis[1][0] + w->offset[2] * mat->axis[2][0] + w->offset[0] * mat->axis[0][0] + mat->origin[0]) * s;
+                    pVert[0] += (w->offset[0] * mat->axis[0][0] + w->offset[1] * mat->axis[1][0] + w->offset[2] * mat->axis[2][0] + mat->origin[0]) * s;
                     pVert[1] += (w->offset[0] * mat->axis[0][1] + w->offset[1] * mat->axis[1][1] + w->offset[2] * mat->axis[2][1] + mat->origin[1]) * s;
                     pVert[2] += (w->offset[0] * mat->axis[0][2] + w->offset[1] * mat->axis[1][2] + w->offset[2] * mat->axis[2][2] + mat->origin[2]) * s;
                     w++;
@@ -198,7 +202,6 @@ void XSurfaceGetVerts(const XSurface *surf, DObjSkelMat *boneMatrix, float *pVer
             {
                 v++;
             }
-            pVert += 3;
         }
     }
 }

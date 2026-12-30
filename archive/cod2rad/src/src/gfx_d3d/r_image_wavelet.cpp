@@ -25,15 +25,12 @@
 
 static void Wavelet_ConsumeBits(unsigned short bitCount, WaveletDecode *decode)
 {
-	unsigned int bytes;
-
 #line 30
 	assert( bitCount > 0 && bitCount <= 16 );
 #line 31
 	assert( decode->bit >= 0 && decode->bit < 8 );
 	decode->value >>= bitCount;
-	bytes = (((unsigned int)decode->data[3] << 8 | decode->data[2]) << 8 | decode->data[1]) << 8 | decode->data[0];
-	decode->value |= bytes >> decode->bit << (16 - bitCount);
+	decode->value |= ((((unsigned int)decode->data[3] << 8 | decode->data[2]) << 8 | decode->data[1]) << 8 | decode->data[0]) >> decode->bit << (16 - bitCount);
 	decode->bit += bitCount;
 	decode->data += decode->bit >> 3;
 	decode->bit &= 7;
@@ -45,6 +42,7 @@ static int Wavelet_DecodeValue(const WaveletHuffmanDecode *table, unsigned short
 {
 	int index;
 	int value;
+	int mask;
 
 #line 47
 	assert( (1 << bitCount) - 1 >= bias * 2 - 1 );
@@ -55,7 +53,8 @@ static int Wavelet_DecodeValue(const WaveletHuffmanDecode *table, unsigned short
 	value = table[index].value;
 	if (value == -32768)
 	{
-		value = (decode->value & ((1 << bitCount) - 1)) - bias;
+		mask = (1 << bitCount) - 1;
+		value = (decode->value & mask) - bias;
 		Wavelet_ConsumeBits(bitCount, decode);
 	}
 	return value;
@@ -71,13 +70,13 @@ static void Wavelet_AddDeltaToMipmap(byte *inout, int size, WaveletDecode *decod
 	int index = 0;
 	if (decode->channels == decode->bpp)
 	{
-		int remaining = size * decode->channels;
+		size *= decode->channels;
 		do
 		{
 			int delta = Wavelet_DecodeValue(waveletDecodeAlpha, 9, 255, decode);
-			*inout += delta;
-			++inout;
-		} while (--remaining);
+			inout[index] += delta;
+			++index;
+		} while (--size);
 	}
 	else
 	{
@@ -152,8 +151,8 @@ void Wavelet_DecompressLevel(byte *src, byte *dst, WaveletDecode *decode)
 	}
 	dstBpp = decode->bpp;
 	stride = w * decode->bpp;
-	dstStep = 2 * dstBpp;
 	alpha0 = dstBpp - 1;
+	dstStep = 2 * dstBpp;
 	alpha1 = dstStep - 1;
 	needsMipDelta = (decode->value & 1) != 0;
 	Wavelet_ConsumeBits(1, decode);
@@ -228,7 +227,7 @@ void Wavelet_DecompressLevel(byte *src, byte *dst, WaveletDecode *decode)
 				dst[stride + alpha1] = 255;
 			}
 			src += dstBpp;
-			dst += dstStep;
+			dst += 2 * dstBpp;
 		}
 		dst += stride;
 	}

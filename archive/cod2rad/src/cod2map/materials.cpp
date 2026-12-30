@@ -19,6 +19,18 @@ ShaderInfo_t *FindMaterialInCache(const char *materialName)
   return NULL;
 }
 
+int FUN_004182e0(void)
+{
+  return 0;
+}
+
+int FUN_004182f0(int *p)
+{
+  return *p;
+}
+#line 20
+
+
 /* Byte-swaps material file data (header fields only) */
 void Material_ByteSwap(char *info)
 {
@@ -90,7 +102,11 @@ static unsigned char *Material_BuildAlphaMask(MatFileHeader_t *mat, int *outWidt
     return NULL;
   }
 
+#ifdef _WIN64
+  Image_GetRawPixels((const char *)mat + (unsigned)mat->refImageOfs, &image);
+#else
   Image_GetRawPixels((const char *)mat->refImageOfs, &image);
+#endif
   if ( !image.pixels )
     return NULL;
 
@@ -151,8 +167,10 @@ ShaderInfo_t *LoadMaterial(const char *materialName)
   if ( !targetPlatform->bigEndian )
     Material_ByteSwap((char *)fileData);
 
+#ifndef _WIN64
   ((MatFileHeader_t *)fileData)->nameOfs += (int)fileData;
   ((MatFileHeader_t *)fileData)->refImageOfs += (int)fileData;
+#endif
 
   strcpy(matEntry->name, materialName);
 
@@ -177,7 +195,7 @@ ShaderInfo_t *LoadMaterial(const char *materialName)
 
   matEntry->autoTexScaleW = matData->autoTexScaleW;
   matEntry->autoTexScaleH = matData->autoTexScaleH;
-  matEntry->reserved120 = (int)Material_BuildAlphaMask(matData, &matEntry->autoTexScaleW, &matEntry->autoTexScaleH);
+  matEntry->mask = Material_BuildAlphaMask(matData, &matEntry->autoTexScaleW, &matEntry->autoTexScaleH);
 
   FS_FreeFile(fileData);
   return matEntry;

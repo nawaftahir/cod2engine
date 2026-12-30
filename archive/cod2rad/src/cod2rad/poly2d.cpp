@@ -55,6 +55,7 @@ void Poly2dSplitByAxis(const float (*coords)[2], int vertCount, int axis, float 
 	int sides[MAX_VERTS_PER_POLY];
 	int j;
 	float mid[2];
+	float frac;
 	float frontDist;
 	int backCount;
 	int frontCount;
@@ -136,7 +137,8 @@ void Poly2dSplitByAxis(const float (*coords)[2], int vertCount, int axis, float 
 
 				if (sides[i] != 2 && sides[i] != sides[j])
 				{
-					mid[1 - axis] = (coords[i][1 - axis] - coords[j][1 - axis]) * ((coords[j][axis] - dist) / (coords[j][axis] - coords[i][axis])) + coords[j][1 - axis];
+					frac = (coords[j][axis] - dist) / (coords[j][axis] - coords[i][axis]);
+					mid[1 - axis] = (coords[i][1 - axis] - coords[j][1 - axis]) * frac + coords[j][1 - axis];
 					mid[axis] = dist;
 
 					Vector2Copy(mid, coordsFront[*frontCountOut]);
@@ -180,10 +182,9 @@ void Poly2dSubdivideGrid(poly2dBuf_t *scratch, int vertCount, int countX, int co
 	int idxB;
 	int idxC;
 	int cellVertCount;
-	double inv;
 
-	minArea = stepX * stepY * 2.0000002e-06f;
-	maxArea = stepX * stepY * 0.5f;
+	minArea = stepX * 2.0000002e-06f * stepY;
+	maxArea = stepX * 0.5f * stepY;
 
 	idxA = 0;
 	curVertCount = vertCount;
@@ -236,18 +237,12 @@ void Poly2dSubdivideGrid(poly2dBuf_t *scratch, int vertCount, int countX, int co
 				{
 					if (area < maxArea)
 					{
-						center[0] = 0;
-						center[1] = 0;
+						Vector2Clear(center);
 
 						for (i = 0; i < cellVertCount; i++)
-						{
-							center[0] = center[0] + scratch[idxC][i][0];
-							center[1] = center[1] + scratch[idxC][i][1];
-						}
+							Vector2Add(center, scratch[idxC][i], center);
 
-						inv = 1.0f / cellVertCount;
-						center[0] = center[0] * inv;
-						center[1] = center[1] * inv;
+						Vec2Scale(center, 1.0f / cellVertCount, center);
 					}
 
 					callback(area, center, scratch[idxC], cellVertCount, userData);

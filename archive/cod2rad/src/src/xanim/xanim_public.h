@@ -1,6 +1,7 @@
 #pragma once
 
 #include "xmodel.h"
+#include "../universal/consumedata.h"
 
 #define XMODEL_VERSION 20
 #define XANIM_VERSION 14
@@ -213,7 +214,7 @@ typedef struct XAnimTree_s
 {
 	XAnim_s *anims;
 	// 12 bytes the server does not have: entnum is at +0x10, infoArray at +0x14
-	int unk_04[3];
+	void *unk_04[3];
 	unsigned short entnum;
 	bool bAbs;
 	bool bUseGoalWeight;
@@ -630,23 +631,6 @@ int XAnim_ReadShort(const unsigned char **pos);
 int XAnim_ReadUnsignedShort(const unsigned char **pos);
 int XAnim_ReadInt(const unsigned char **pos);
 float XAnim_ReadFloat(const unsigned char **pos);
-// Preserve word-sized count stores in the 2005 compiler.
-struct XModelFileShort { short value; };
-XModelFileShort XModelDataReadShort(const unsigned char **pos);
-
-inline unsigned short XModelDataReadUnsignedShort(const unsigned char **pos)
-{
-	unsigned short value;
-
-	memcpy(&value, *pos, sizeof(value));
-	*pos += sizeof(value);
-
-	return value;
-}
-
-float XModelDataReadFloat(const unsigned char **pos);
-int XModelDataReadInt(const unsigned char **pos);
-
 inline void DObjCalcTransWeight(DObjAnimMat *Mat)
 {
 	float vLenSq;

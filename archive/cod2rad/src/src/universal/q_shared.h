@@ -427,7 +427,7 @@ char *I_strlwr( char *s1 );
 char *I_strupr( char *s1 );
 void I_strncat( char *dest, int size, const char *src );
 
-int Com_sprintf(char *dest, size_t size, const char *format, ...);
+int Com_sprintf(char *dest, int size, const char *format, ...);
 
 float GetLeanFraction(const float fFrac);
 float UnGetLeanFraction(const float fFrac);

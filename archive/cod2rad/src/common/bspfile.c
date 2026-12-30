@@ -165,7 +165,7 @@ char s_assertDisable_SwapLumpData = 0;
 char s_assertDisable_SwapLumpData_0 = 0;
 char s_assertDisable_SwapLumpData_1 = 0;
 char s_assertDisable_SwapLumpData_2 = 0;
-char UNNAMED_004617b8 = 0; // unreferenced in retail
+char s_assertDisable_SwapBSPFileHeader = 0;
 char s_assertDisable_UnparseEntities = 0;
 char s_assertDisable_SetBSPFileExtensions = 0;
 char s_assertDisable_SetBSPFileExtensions_0 = 0;
@@ -174,6 +174,31 @@ char s_assertDisable_GetBSPFileExtension = 0;
 char s_assertDisable_GetPRTFileExtension = 0;
 char s_assertDisable_GetPolyFileExtension = 0;
 
+
+
+static int FUN_00407b90(int l)
+{
+  byte b1, b2, b3, b4;
+
+  b1 = l & 255;
+  b2 = (l >> 8) & 255;
+  b3 = (l >> 16) & 255;
+  b4 = (l >> 24) & 255;
+  return ((int)b1 << 24) + ((int)b2 << 16) + ((int)b3 << 8) + b4;
+}
+
+static void FUN_00407bc0(int *value)
+{
+  *value = LittleLong(*value);
+}
+
+static void FUN_00407bd0(float *vec)
+{
+  FUN_00407bc0((int *)&vec[0]);
+  FUN_00407bc0((int *)&vec[1]);
+  FUN_00407bc0((int *)&vec[2]);
+}
+#line 188
 
 
 /*
@@ -208,7 +233,7 @@ static void SwapShortBlock(unsigned short *data, int len)
   Assert(data, s_assertDisable_SwapShortBlock);
   Assert(len >= 0, s_assertDisable_SwapShortBlock_0);
 
-  count = (unsigned int)len >> 1;
+  count = len / sizeof(short);
   for ( i = 0; i < count; i++ )
     data[i] = LittleShort(data[i]);
 }
@@ -220,7 +245,7 @@ SwapDrawSurfLumpData
 Byte-swap draw surface lump entries.
 ================
 */
-static void SwapDrawSurfLumpData(BspTriSoup_disk_t *data, unsigned int len)
+static void SwapDrawSurfLumpData(BspTriSoup_disk_t *data, int len)
 {
   int count;
   int i;
@@ -267,7 +292,7 @@ SwapMaterialLumpData
 Byte-swap material lump entries.
 ================
 */
-static void SwapMaterialLumpData(Dmaterial_t *data, unsigned int len)
+static void SwapMaterialLumpData(Dmaterial_t *data, int len)
 {
   int count;
   int i;
@@ -396,16 +421,8 @@ static void SwapCollisionAabbLumpData(BspCollisionAabb_disk_t *data, int len)
   for ( i = 0; i < count; i++ )
   {
     /* bounds */
-    in = (int *)data[i].mins;
-    out = (int *)data[i].mins;
-    out[0] = LittleLong(in[0]);
-    out[1] = LittleLong(in[1]);
-    out[2] = LittleLong(in[2]);
-    in = (int *)data[i].maxs;
-    out = (int *)data[i].maxs;
-    out[0] = LittleLong(in[0]);
-    out[1] = LittleLong(in[1]);
-    out[2] = LittleLong(in[2]);
+    FUN_00407bd0(data[i].mins);
+    FUN_00407bd0(data[i].maxs);
 
     /* child and partition references */
     data[i].firstChild = LittleShort(data[i].firstChild);
@@ -413,6 +430,8 @@ static void SwapCollisionAabbLumpData(BspCollisionAabb_disk_t *data, int len)
     data[i].firstPartition = LittleLong(data[i].firstPartition);
   }
 }
+#line 470
+
 
 /*
 ================
@@ -422,7 +441,7 @@ Byte-swap light grid entries.
 NOTE: parameter order is swapped vs other swap functions (size first, data second).
 ================
 */
-static void SwapLightGridEntryLumpData(int len, BspLightGridEntry_t *data)
+static void SwapLightGridEntryLumpData(BspLightGridEntry_t *data, int len)
 {
   int count;
   int i;
@@ -441,6 +460,25 @@ static void SwapLightGridEntryLumpData(int len, BspLightGridEntry_t *data)
   }
 }
 
+static short FUN_004083c0(short *data, int swapFlag)
+{
+  short value;
+
+  if ( !swapFlag )
+  {
+    value = *data;
+    *data = LittleShort(*data);
+  }
+  else
+  {
+    *data = LittleShort(*data);
+    value = *data;
+  }
+  return value;
+}
+#line 528
+
+
 /*
 ================
 SwapVisData
@@ -450,8 +488,6 @@ Byte-swap visibility data — variable-length structure with per-cluster portal 
 */
 static void SwapVisData(char *data, int len, int swapFlag)
 {
-  int *header;
-  short *sp;
   short clusters;
   short portals;
   int i;
@@ -461,42 +497,25 @@ static void SwapVisData(char *data, int len, int swapFlag)
   Assert(data, s_assertDisable_SwapVisData);
   Assert(len >= 0, s_assertDisable_SwapVisData_0);
 
-  header = (int *)data;
-  *header = LittleLong(*header);
-  sp = (short *)(header + 1);
-  if ( !swapFlag )
-  {
-    clusters = *sp;
-    *sp = LittleShort(*sp);
-  }
-  else
-  {
-    *sp = LittleShort(*sp);
-    clusters = *sp;
-  }
-  sp++;
+  FUN_00407bc0((int *)data);
+  data += sizeof(int);
+  clusters = FUN_004083c0((short *)data, swapFlag);
+  data += sizeof(short);
   for ( i = 0; i < clusters; i++ )
   {
-    if ( !swapFlag )
-    {
-      portals = *sp;
-      *sp = LittleShort(*sp);
-    }
-    else
-    {
-      *sp = LittleShort(*sp);
-      portals = *sp;
-    }
-    sp++;
+    portals = FUN_004083c0((short *)data, swapFlag);
+    data += sizeof(short);
     for ( j = 0; j < portals; j++ )
     {
-      *sp = LittleShort(*sp);
-      sp++;
-      *(int *)sp = LittleLong(*(int *)sp);
-      sp += 2;
+      *(short *)data = LittleShort(*(short *)data);
+      data += sizeof(short);
+      *(int *)data = LittleLong(*(int *)data);
+      data += sizeof(int);
     }
   }
 }
+#line 598
+
 
 /*
 ================
@@ -529,7 +548,7 @@ void SwapLumpData(int lumpIdx, void *data, int maxCount, int count, int elemSize
   switch ( lumpIdx )
   {
     case LUMP_LIGHTGRIDENTRIES:
-      SwapLightGridEntryLumpData(len, data);
+      SwapLightGridEntryLumpData(data, len);
       break;
     case LUMP_VISIBILITY:
       visHeader = (int *)data;
@@ -660,6 +679,22 @@ void SwapBSPFile(int swapFlag)
   Swap_Init();
 }
 
+int FUN_0040a2d0(BspFileHeader_t *header, int lumpIdx, int elemSize)
+{
+  int length;
+  int offset;
+
+  length = header->lumps[lumpIdx].size;
+  offset = header->lumps[lumpIdx].offset;
+  if ( offset )
+  {
+    if ( length % elemSize )
+      Error("LoadBspFile: odd lump size");
+    return length / elemSize;
+  }
+  return 0;
+}
+
 /*
 ================
 SwapAndLoadLump
@@ -679,19 +714,77 @@ void SwapAndLoadLump(BspFileHeader_t *header, int lumpIdx, int elemSize, int swa
   /* base pointer uses lump 0's offset: first lump data in file */
   data = fileBase + header->lumps[0].offset;
 
-  /* empty lump */
-  if ( !header->lumps[lumpIdx].offset )
-  {
-    count = 0;
-  }
-  else
+  if ( header->lumps[lumpIdx].offset )
   {
     if ( lumpSize % elemSize )
       Error("LoadBspFile: odd lump size");
     count = lumpSize / elemSize;
   }
+  else
+  {
+    count = 0;
+  }
 
   SwapLumpData(lumpIdx, data, count, count, elemSize, swapFlag);
+}
+#line 795
+
+
+void SwapBSPFileHeader(BspFileHeader_t *header, int swapFlag)
+{
+#line 806
+  Assert(header, s_assertDisable_SwapBSPFileHeader);
+
+  if ( header->magic != BSP_IDENT && header->magic == FUN_00407b90(BSP_IDENT) )
+  {
+    Swap_InitBigEndian();
+    SwapBlock((int *)header, sizeof(BspFileHeader_t));
+    Swap_Init();
+    Swap_InitBigEndian();
+
+    SwapAndLoadLump(header, 0,  0x48, swapFlag);
+    SwapAndLoadLump(header, 1,  0x01, swapFlag);
+    SwapAndLoadLump(header, 2,  0x08, swapFlag);
+    SwapAndLoadLump(header, 3,  0x18, swapFlag);
+    SwapAndLoadLump(header, 4,  0x10, swapFlag);
+    SwapAndLoadLump(header, 5,  0x08, swapFlag);
+    SwapAndLoadLump(header, 6,  0x04, swapFlag);
+    SwapAndLoadLump(header, 7,  0x10, swapFlag);
+    SwapAndLoadLump(header, 8,  0x44, swapFlag);
+    SwapAndLoadLump(header, 9,  0x02, swapFlag);
+    SwapAndLoadLump(header, 10, 0x20, swapFlag);
+    SwapAndLoadLump(header, 11, 0x04, swapFlag);
+    SwapAndLoadLump(header, 12, 0x0c, swapFlag);
+    SwapAndLoadLump(header, 13, 0x02, swapFlag);
+    SwapAndLoadLump(header, 14, 0x08, swapFlag);
+    SwapAndLoadLump(header, 15, 0x28, swapFlag);
+    SwapAndLoadLump(header, 16, 0x08, swapFlag);
+    SwapAndLoadLump(header, 17, 0x0c, swapFlag);
+    SwapAndLoadLump(header, 18, 0x14, swapFlag);
+    SwapAndLoadLump(header, 19, 0x04, swapFlag);
+    SwapAndLoadLump(header, 20, 0x04, swapFlag);
+    SwapAndLoadLump(header, 21, 0x02, swapFlag);
+    SwapAndLoadLump(header, 22, 0x0c, swapFlag);
+    SwapAndLoadLump(header, 23, 0x34, swapFlag);
+    SwapAndLoadLump(header, 24, 0x10, swapFlag);
+    SwapAndLoadLump(header, 25, 0x24, swapFlag);
+    SwapAndLoadLump(header, 26, 0x24, swapFlag);
+    SwapAndLoadLump(header, 27, 0x04, swapFlag);
+    SwapAndLoadLump(header, 28, 0x04, swapFlag);
+    SwapAndLoadLump(header, 29, 0x10, swapFlag);
+    SwapAndLoadLump(header, 30, 0x38, swapFlag);
+    SwapAndLoadLump(header, 31, 0x48, swapFlag);
+    SwapAndLoadLump(header, 32, 0x1c, swapFlag);
+    SwapAndLoadLump(header, 33, 0x0c, swapFlag);
+    SwapAndLoadLump(header, 34, 0x20, swapFlag);
+    SwapAndLoadLump(header, 35, 0x30, swapFlag);
+    SwapAndLoadLump(header, 36, 0x01, swapFlag);
+    SwapAndLoadLump(header, 37, 0x01, swapFlag);
+    if ( numBSPPaths > 0 )
+      SwapAndLoadLump(header, 38, 0x01, swapFlag);
+
+    Swap_Init();
+  }
 }
 
 /*
@@ -1047,7 +1140,7 @@ ParseEntities
 Parse all entities from BSP entity data string
 ================
 */
-int ParseEntities()
+void ParseEntities()
 {
   char *parsePos;
 
@@ -1056,7 +1149,6 @@ int ParseEntities()
   parsePos = dEntstring;
   while ( ParseEntity(&parsePos) )
     ;
-  return 0;
 }
 
 /*
@@ -1123,28 +1215,27 @@ cod2map retail: copy each brush model's "origin" from the loaded entity string, 
 Unused by cod2rad (stripped), but it places the "origin"/"model" strings like retail.
 ================
 */
-int UnparseEntitiesWithOrigins()
+void UnparseEntitiesWithOrigins(void)
 {
-  Entity_t *ent;
   Epair_t *ep;
   Epair_t *newEp;
-  const char *found;
-  const char *src;
-  char pair[2048];
+  char *s;
+  char pair[256];
   char key[MAX_TOKEN_CHARS];
   char value[MAX_TOKEN_CHARS];
+  char text[256];
   char origin[32];
   int i;
   int len;
+  char c;
+  char next;
 
   for ( i = 0; i < num_entities; i++ )
   {
-    ent = &entities[i];
-    if ( !ent->epairs )
+    if ( !entities[i].epairs )
       continue;
 
-    found = NULL;
-    for ( ep = ent->epairs; ep; ep = ep->next )
+    for ( ep = entities[i].epairs; ep; ep = ep->next )
     {
       if ( !strstr(ep->key, "model") || !strstr(ep->value, "*") )
         continue;
@@ -1155,27 +1246,89 @@ int UnparseEntitiesWithOrigins()
       StripTrailing(value);
 
       sprintf(pair, "\"%s\" \"%s\"\n\"origin\" ", key, value);
-      found = strstr(dEntstring, pair);
-      if ( found )
+      s = strstr(dEntstring, pair);
+      if ( s )
+      {
+        len = strlen(pair);
+        memset(origin, 0, sizeof(origin));
+        s += len + 1;
+        if ( *s != '"' )
+        {
+          len = 0;
+          c = *s;
+          do
+          {
+            origin[len] = c;
+            len++;
+            s++;
+            next = *s;
+            text[len] = next;
+            c = next;
+          } while ( c != '"' );
+        }
+
+        newEp = malloc(sizeof(*newEp));
+        newEp->next = entities[i].epairs->next;
+        entities[i].epairs->next = newEp;
+        newEp->key = copystring("origin");
+        newEp->value = copystring(origin);
         break;
+      }
     }
-    if ( !ep )
-      continue;
-
-    memset(origin, 0, sizeof(origin));
-    src = found + strlen(pair) + 1;
-    for ( len = 0; src[len] != '"'; len++ )
-      origin[len] = src[len];
-
-    newEp = malloc(sizeof(*newEp));
-    newEp->next = ent->epairs->next;
-    ent->epairs->next = newEp;
-    newEp->key = copystring("origin");
-    newEp->value = copystring(origin);
   }
 
-  UnparseEntities();
-  return num_entities;
+  {
+  char *buf;
+  char *end;
+  Entity_t *ent;
+  Epair_t *ep;
+  char line[2048];
+
+  buf = dEntstring;
+  end = buf;
+  *end = '\0';
+
+  for ( i = 0; i < num_entities; i++ )
+  {
+    ent = &entities[i];
+    if ( !ent->epairs )
+      continue;
+
+    strcat(end, "{\n");
+    end += 2;
+
+    for ( ep = ent->epairs; ep; ep = ep->next )
+    {
+      strcpy(key, ep->key);
+      StripTrailing(key);
+      strcpy(value, ep->value);
+      StripTrailing(value);
+
+      sprintf(line, "\"%s\" \"%s\"\n", key, value);
+      strcat(end, line);
+      end += strlen(line);
+    }
+
+    strcat(end, "}\n");
+    end += 2;
+
+    if ( end > buf + MAX_MAP_ENTSTRING )
+      Error("Entity string buffer overflow.  This is caused by too many entities and/or too many key pairs.  Max may need to be increased.");
+  }
+
+  entdatasize = end - buf + 1;
+}
+}
+#line 1459
+
+
+void PrintEntity(Entity_t *ent)
+{
+  Epair_t *ep;
+
+  printf("------- entity %p -------\n", ent);
+  for ( ep = ent->epairs; ep; ep = ep->next )
+    printf("%s = %s\n", ep->key, ep->value);
 }
 
 /*
@@ -1283,6 +1436,21 @@ int LoadAndWriteBSPFile(char *inputPath, const char *lpFileName, int swapFlag)
 {
   LoadBSPFile(inputPath);
   return WriteBSPFile(lpFileName, swapFlag);
+}
+
+unsigned char IsBSPBigEndian(const char *filename)
+{
+  BspFileHeader_t header;
+  FILE *f;
+  unsigned char isBig;
+
+  f = SafeOpenRead(filename);
+  SafeRead(f, &header, sizeof(header));
+  isBig = 0;
+  if ( header.magic != BSP_IDENT && header.magic == FUN_00407b90(BSP_IDENT) )
+    isBig = 1;
+  fclose(f);
+  return isBig;
 }
 
 /*
@@ -1410,3 +1578,11 @@ int UNNAMED_bss_142;
 int UNNAMED_bss_595;
 int UNNAMED_bss_175;
 int UNNAMED_bss_776;
+#ifdef _WIN64
+// the 64-bit exe has no padding on five more arrays (dbrushes, drawIndexes, occluderPlanes, collisionTris, dplanes)
+int UNNAMED_bss_300;
+int UNNAMED_bss_834;
+int UNNAMED_bss_589;
+int UNNAMED_bss_809;
+int UNNAMED_bss_629;
+#endif

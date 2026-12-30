@@ -15,15 +15,19 @@ const PlatformEntry_t platformTable[PLATFORM_COUNT] = {
 const PlatformEntry_t *targetPlatform = NULL;
 
 // unused here (stripped); cod2map has it, its asserts put this file's path string first like retail
-const PlatformEntry_t *GetPlatformById(unsigned int platformId)
+const PlatformEntry_t *GetPlatformById(int platformId)
 {
-	static char s_assertDisable_GetPlatformById0 = 0;
-	static char s_assertDisable_GetPlatformById1 = 0;
+	static char s_assertDisable_GetPlatformById_1 = 0;
+	static char s_assertDisable_GetPlatformById_2 = 0;
 
-	radAssert(platformId < PLATFORM_COUNT, s_assertDisable_GetPlatformById0);
-	radAssert(platformTable[platformId].platformId == (int)platformId, s_assertDisable_GetPlatformById1);
+#line 19
+	radAssertMsg((platformId >= 0 && platformId < PLATFORM_COUNT), s_assertDisable_GetPlatformById_1, "(platformId) = %i", platformId);
+#line 20
+	radAssertMsg((platformTable[platformId].platformId == platformId), s_assertDisable_GetPlatformById_2, "(platformId) = %i", platformId);
 	return &platformTable[platformId];
 }
+#line 26
+
 
 int SetTargetPlatformByName(char *cmdlineSwitch)
 {
@@ -53,6 +57,26 @@ int SetTargetPlatformByName(char *cmdlineSwitch)
 		}
 	}
 	return 0;
+}
+
+const PlatformEntry_t *FindPlatformById(int platformId)
+{
+	int i;
+
+	for (i = 0; i < PLATFORM_COUNT; i++)
+	{
+		if (platformTable[i].platformId == platformId)
+			return &platformTable[i];
+	}
+	return NULL;
+}
+
+void PrintTargetPlatforms(void)
+{
+	int i;
+
+	for (i = 0; i < PLATFORM_COUNT; i++)
+		printf("  %s\n", platformTable[i].name);
 }
 
 int ValidatePlatformSet(void)

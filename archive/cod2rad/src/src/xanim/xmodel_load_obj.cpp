@@ -1,4 +1,3 @@
-
 #include "../qcommon/qcommon.h"
 #include "../universal/dvar.h"
 #include "../universal/com_files.h"
@@ -9,6 +8,7 @@
 #include "../universal/com_math.h"
 #define Vec3Length VectorLength // IW name, used by the retail assert text
 #include "../universal/q_header_static.h"
+#include "../universal/consumedata.h"
 struct XSurface;
 unsigned int SL_GetString_(const char *str, unsigned int user, int type);
 XSurface *XModelReadSurface(XModel *model, int *partBits, const unsigned char **pos, void *(*Alloc)(int));
@@ -16,97 +16,74 @@ XSurface *XModelReadSurface(XModel *model, int *partBits, const unsigned char **
 
 
 
-inline XModelFileShort XModelDataReadShort(const unsigned char **pos)
-{
-	XModelFileShort result;
 
-	memcpy(&result.value, *pos, sizeof(result.value));
-	*pos += sizeof(result.value);
-	return result;
-}
-
-inline float XModelDataReadFloat(const unsigned char **pos)
-{
-	int value;
-
-	memcpy(&value, *pos, sizeof(value));
-	*pos += sizeof(value);
-	return *(float *)&value;
-}
-
-inline int XModelDataReadInt(const unsigned char **pos)
-{
-	int value;
-
-	memcpy(&value, *pos, sizeof(value));
-	*pos += sizeof(value);
-	return value;
-}
-
-#line 22
-static void ConsumeQuat(const unsigned char **pos, short *out)
+static void ConsumeQuat(const byte **pos, short *out)
 {
 	int iQ[4];
 	int temp;
 
-	out[0] = XModelDataReadShort(pos).value;
-	out[1] = XModelDataReadShort(pos).value;
-	out[2] = XModelDataReadShort(pos).value;
+	out[0] = ConsumeShort(pos);
+	out[1] = ConsumeShort(pos);
+	out[2] = ConsumeShort(pos);
 
 	iQ[0] = out[0];
 	iQ[1] = out[1];
 	iQ[2] = out[2];
+
 	temp = 1073676289 - iQ[2] * iQ[2] - iQ[1] * iQ[1] - iQ[0] * iQ[0];
+
 	iQ[3] = temp > 0 ? (int)floor(sqrt((float)temp) + 0.5f) : 0;
 	assert(iQ[3] == (short)iQ[3]);
+
 	out[3] = iQ[3];
 }
 
+
+
+
 void XModelCalcBasePose(XModelParts_s *modelParts)
 {
-	int numRootBones;
+	vec4_t tempQuat;
+	byte *parentList;
+	int numBones;
 	short *quats;
 	float *trans;
-	XBoneHierarchy *hierarchy;
-	int numBones;
 	DObjAnimMat *quatTrans;
-	unsigned char *parentList;
-	vec4_t tempQuat;
+	int i;
 
-	hierarchy = modelParts->hierarchy;
-	parentList = hierarchy->parentList;
+
+
+
+
+
+
+	parentList = modelParts->hierarchy->parentList;
 	numBones = modelParts->numBones;
 	quats = modelParts->quats;
 	trans = modelParts->trans;
-	quatTrans = &modelParts->skel.Mat;
-	numRootBones = modelParts->numRootBones;
 
-	for ( ; numRootBones; --numRootBones, ++quatTrans )
+	quatTrans = &modelParts->skel.Mat;
+
+
+	for (i = modelParts->numRootBones; i; --i, ++quatTrans)
 	{
 		VectorClear(quatTrans->quat);
 		quatTrans->quat[3] = 1.0f;
+
 		VectorClear(quatTrans->trans);
 		quatTrans->transWeight = 2.0f;
 	}
 
-	numRootBones = numBones - modelParts->numRootBones;
 
-	while ( numRootBones )
+	for (i = numBones - modelParts->numRootBones; i; --i, quats += 4, trans += 3, ++quatTrans, ++parentList)
 	{
 		tempQuat[0] = (float)quats[0] * 0.000030518509f;
 		tempQuat[1] = (float)quats[1] * 0.000030518509f;
 		tempQuat[2] = (float)quats[2] * 0.000030518509f;
 		tempQuat[3] = (float)quats[3] * 0.000030518509f;
-
 		QuatMultiply(tempQuat, (quatTrans - *parentList)->quat, quatTrans->quat);
 		DObjCalcTransWeight(quatTrans);
 		MatrixTransformVectorQuatTrans(trans, quatTrans - *parentList, quatTrans->trans);
-
-		--numRootBones;
-		quats += 4;
-		trans += 3;
-		++quatTrans;
-		++parentList;
 	}
 
 	memset(&modelParts->skel, 255, 0x10u);
@@ -114,40 +91,37 @@ void XModelCalcBasePose(XModelParts_s *modelParts)
 }
 
 
-
-
 static XModelParts_s *XModelPartsLoadFile(XModel *model, const char *name, void *(*Alloc)(int))
 {
+	XModelParts_s *modelParts;
+	char filename[64];
+	byte *buf;
+	const byte *pos;
+	XBoneHierarchy *hierarchy;
+	unsigned short *boneNames;
+	byte *parentList;
+	short numBones;
+	short numRootBones;
+	short numChildBones;
+	int i;
+	float *trans;
+	short *quats;
+	int index;
+	int len;
+	short version;
 	int size;
 	int fileSize;
-	short *quats;
-	short version;
-	unsigned int len;
-	float *trans;
-	int i;
-	int num;
-	short numChildBones;
-	short numRootBones;
-	short numBones;
-	byte *parentList;
-	unsigned short *boneNames;
-	XBoneHierarchy *boneHiearchy;
-	const unsigned char *pos;
-	void *buf;
-	char filename[64];
-	XModelParts_s *modelParts;
-	int index;
 
 	if (Com_sprintf(filename, sizeof(filename), "xmodelparts/%s", name) < 0)
 	{
 		Com_Printf("^1ERROR: filename '%s' too long\n", filename);
 		return 0;
 	}
-	fileSize = FS_ReadFile(filename, &buf);
+
+	fileSize = FS_ReadFile(filename, (void **)&buf);
 
 	if (fileSize < 0)
 	{
-#line 125
 		assert(!buf);
 		Com_Printf("^1ERROR: xmodelparts '%s' not found\n", name);
 		return 0;
@@ -160,11 +134,10 @@ static XModelParts_s *XModelPartsLoadFile(XModel *model, const char *name, void 
 		return 0;
 	}
 
-#line 137
 	assert(buf);
-	pos = (const unsigned char *)buf;
-	version = XModelDataReadShort(&pos).value;
 
+	pos = buf;
+	version = ConsumeShort(&pos);
 	if (version != XMODEL_VERSION)
 	{
 		FS_FreeFile(buf);
@@ -172,10 +145,12 @@ static XModelParts_s *XModelPartsLoadFile(XModel *model, const char *name, void 
 		return 0;
 	}
 
-	numChildBones = XModelDataReadShort(&pos).value;
-	numRootBones = XModelDataReadShort(&pos).value;
+	numChildBones = ConsumeShort(&pos);
+	numRootBones = ConsumeShort(&pos);
+
 	numBones = numChildBones + numRootBones;
-	size = sizeof(*boneNames) * numBones;
+
+	size = numBones * sizeof(*boneNames);
 	boneNames = (unsigned short *)Alloc(size);
 	model->memUsage += size;
 
@@ -186,16 +161,18 @@ static XModelParts_s *XModelPartsLoadFile(XModel *model, const char *name, void 
 		return 0;
 	}
 
-	size = numChildBones + sizeof(XBoneHierarchy) - 1;
-	boneHiearchy = (XBoneHierarchy *)Alloc(size);
+	size = numChildBones + (int)sizeof(XBoneHierarchy) - 1;
+	hierarchy = (XBoneHierarchy *)Alloc(size);
 	model->memUsage += size;
-	boneHiearchy->names = boneNames;
-	parentList = boneHiearchy->parentList;
 
-	size = sizeof(DObjAnimMat) * numBones + sizeof(XModelParts_s) - sizeof(DObjAnimMat);
+	hierarchy->names = boneNames;
+	parentList = hierarchy->parentList;
+
+	size = (int)sizeof(DObjAnimMat) * numBones + (int)(sizeof(XModelParts_s) - sizeof(DObjAnimMat));
 	modelParts = (XModelParts_s *)Alloc(size);
 	model->memUsage += size;
-	modelParts->hierarchy = boneHiearchy;
+
+	modelParts->hierarchy = hierarchy;
 
 	if (numChildBones)
 	{
@@ -213,7 +190,7 @@ static XModelParts_s *XModelPartsLoadFile(XModel *model, const char *name, void 
 		modelParts->trans = 0;
 	}
 
-	size = numBones;
+	size = numBones * sizeof(*modelParts->partClassification);
 	modelParts->partClassification = (byte *)Alloc(size);
 	model->memUsage += size;
 
@@ -223,53 +200,47 @@ static XModelParts_s *XModelPartsLoadFile(XModel *model, const char *name, void 
 	quats = modelParts->quats;
 	trans = modelParts->trans;
 
-
-
-
-
-
-
-
-
-
-
-#line 205
-	for (i = numRootBones; i < numBones; i++)
+	for (i = numRootBones; i < numBones; i++, quats += 4, trans += 3, parentList++)
 	{
+
 		index = *pos++;
+
 		assert(index >= 0);
 		assert(index < i);
 		*parentList = i - index;
 		assert(i - index == *parentList);
-		trans[0] = XModelDataReadFloat(&pos);
-		trans[1] = XModelDataReadFloat(&pos);
-		trans[2] = XModelDataReadFloat(&pos);
+
+		trans[0] = ConsumeFloat(&pos);
+		trans[1] = ConsumeFloat(&pos);
+		trans[2] = ConsumeFloat(&pos);
 		ConsumeQuat(&pos, quats);
-		quats += 4;
-		trans += 3;
-		parentList++;
+
 	}
 
-	for (num = 0; num < numBones; ++num)
+	for (i = 0; i < numBones; i++)
 	{
-		len = strlen((const char *)pos) + 1;
-		boneNames[num] = SL_GetStringOfLen((const char *)pos, 0, len, 10);
+		len = I_strlen((const char *)pos) + 1;
+		boneNames[i] = SL_GetStringOfLen((const char *)pos, 0, len, 10);
 		pos += len;
 	}
+
 	memcpy(modelParts->partClassification, pos, numBones);
 	pos += numBones;
+
 	FS_FreeFile(buf);
+
 	XModelCalcBasePose(modelParts);
 
 	return modelParts;
 }
 
-static bool XModelLoadConfigFile(const char *name, const unsigned char **pos, XModelConfig *config)
+static bool XModelLoadConfigFile(const char *name, const byte **pos, XModelConfig *config)
 {
 	short version;
 	int i;
 
-	version = XModelDataReadShort(pos).value;
+
+	version = ConsumeShort(pos);
 
 	if (version != XMODEL_VERSION)
 	{
@@ -279,142 +250,139 @@ static bool XModelLoadConfigFile(const char *name, const unsigned char **pos, XM
 
 	config->flags = *(*pos)++;
 
-	config->mins[0] = XModelDataReadFloat(pos);
-	config->mins[1] = XModelDataReadFloat(pos);
-	config->mins[2] = XModelDataReadFloat(pos);
-	config->maxs[0] = XModelDataReadFloat(pos);
-	config->maxs[1] = XModelDataReadFloat(pos);
-	config->maxs[2] = XModelDataReadFloat(pos);
+
+	config->mins[0] = ConsumeFloat(pos);
+	config->mins[1] = ConsumeFloat(pos);
+	config->mins[2] = ConsumeFloat(pos);
+
+	config->maxs[0] = ConsumeFloat(pos);
+	config->maxs[1] = ConsumeFloat(pos);
+	config->maxs[2] = ConsumeFloat(pos);
 
 	for (i = 0; i < 4; i++)
 	{
-		config->entries[i].dist = XModelDataReadFloat(pos);
+		config->entries[i].dist = ConsumeFloat(pos);
 		strcpy(config->entries[i].filename, (const char *)*pos);
 		*pos += strlen((const char *)*pos) + 1;
 	}
 
-	config->collLod = XModelDataReadInt(pos);
+	config->collLod = ConsumeInt(pos);
 	return true;
 }
 
-
-
-
-
-static void XModelLoadCollData(const unsigned char **pos, XModel *model, void *(*AllocColl)(int), const char *name)
+static void XModelLoadCollData(const byte **pos, XModel *model, void *(*AllocColl)(int), const char *name)
 {
-	int j;
-	int i;
 	XModelCollSurf_s *surf;
 	XModelCollTri_s *tri;
+	int i, j;
 
-#line 280
+
 	assert(!model->contents);
-	model->numCollSurfs = XModelDataReadInt(pos);
+	model->numCollSurfs = ConsumeInt(pos);
 	if (!model->numCollSurfs)
 	{
 		assert(!model->collSurfs);
 		return;
 	}
 
-
-
-
-
 	model->collSurfs = (XModelCollSurf_s *)AllocColl(sizeof(XModelCollSurf_s) * model->numCollSurfs);
 
-	for (i = 0; i < model->numCollSurfs; ++i)
+	for (i = 0; i < model->numCollSurfs; i++)
 	{
 		surf = &model->collSurfs[i];
-		surf->numCollTris = XModelDataReadInt(pos);
+
+		surf->numCollTris = ConsumeInt(pos);
+
+
+
 		assert(surf->numCollTris);
+
 		surf->collTris = (XModelCollTri_s *)AllocColl(sizeof(XModelCollTri_s) * surf->numCollTris);
 
-		for (j = 0; j < surf->numCollTris; ++j)
+		for (j = 0; j < surf->numCollTris; j++)
 		{
-
-
-
 			tri = &surf->collTris[j];
-			tri->plane[0] = XModelDataReadFloat(pos);
-			tri->plane[1] = XModelDataReadFloat(pos);
-			tri->plane[2] = XModelDataReadFloat(pos);
-			tri->plane[3] = XModelDataReadFloat(pos);
+
+			tri->plane[0] = ConsumeFloat(pos);
+			tri->plane[1] = ConsumeFloat(pos);
+			tri->plane[2] = ConsumeFloat(pos);
+			tri->plane[3] = ConsumeFloat(pos);
+
 			assertMsg(I_fabs( Vec3Length( tri->plane ) - 1.0f ) < 0.01f, "%s", name);
-			tri->svec[0] = XModelDataReadFloat(pos);
-			tri->svec[1] = XModelDataReadFloat(pos);
-			tri->svec[2] = XModelDataReadFloat(pos);
-			tri->svec[3] = XModelDataReadFloat(pos);
-			tri->tvec[0] = XModelDataReadFloat(pos);
-			tri->tvec[1] = XModelDataReadFloat(pos);
-			tri->tvec[2] = XModelDataReadFloat(pos);
-			tri->tvec[3] = XModelDataReadFloat(pos);
+
+			tri->svec[0] = ConsumeFloat(pos);
+			tri->svec[1] = ConsumeFloat(pos);
+			tri->svec[2] = ConsumeFloat(pos);
+			tri->svec[3] = ConsumeFloat(pos);
+
+			tri->tvec[0] = ConsumeFloat(pos);
+			tri->tvec[1] = ConsumeFloat(pos);
+			tri->tvec[2] = ConsumeFloat(pos);
+			tri->tvec[3] = ConsumeFloat(pos);
 		}
 
+		surf->mins[0] = ConsumeFloat(pos) - 0.001f;
+		surf->mins[1] = ConsumeFloat(pos) - 0.001f;
+		surf->mins[2] = ConsumeFloat(pos) - 0.001f;
 
+		surf->maxs[0] = ConsumeFloat(pos) + 0.001f;
+		surf->maxs[1] = ConsumeFloat(pos) + 0.001f;
+		surf->maxs[2] = ConsumeFloat(pos) + 0.001f;
 
+		surf->boneIdx = ConsumeInt(pos);
 
-
-		surf->mins[0] = XModelDataReadFloat(pos) - 0.001f;
-		surf->mins[1] = XModelDataReadFloat(pos) - 0.001f;
-		surf->mins[2] = XModelDataReadFloat(pos) - 0.001f;
-		surf->maxs[0] = XModelDataReadFloat(pos) + 0.001f;
-		surf->maxs[1] = XModelDataReadFloat(pos) + 0.001f;
-		surf->maxs[2] = XModelDataReadFloat(pos) + 0.001f;
-		surf->boneIdx = XModelDataReadInt(pos);
-		surf->contents = XModelDataReadInt(pos) & 0xDFFFFFFB;
-
+		surf->contents = ConsumeInt(pos) & 0xDFFFFFFB;
 		assert(!surf->contents || (surf->boneIdx >= 0));
-		surf->surfFlags = XModelDataReadInt(pos);
+
+		surf->surfFlags = ConsumeInt(pos);
+
+
 		model->contents |= surf->contents;
 	}
 }
 
 static XModelParts_s *XModelPartsPrecache(XModel *model, const char *name, void *(*Alloc)(int))
 {
-	XModelParts_s *parts;
+	XModelParts_s *modelParts;
 
-	parts = XModelPartsFindData(name);
-	if (parts)
-		return parts;
 
-	parts = XModelPartsLoadFile(model, name, Alloc);
-	if (!parts)
-	{
+	modelParts = XModelPartsFindData(name);
+	if (modelParts)
+		return modelParts;
+
+
+	modelParts = XModelPartsLoadFile(model, name, Alloc);
+	if (!modelParts) {
 		Com_Printf("^1ERROR: Cannot find xmodelparts '%s'.\n", name);
 		return 0;
 	}
 
-	XModelPartsSetData(name, parts, Alloc);
-	return parts;
+	XModelPartsSetData(name, modelParts, Alloc);
+	return modelParts;
 }
-
-
-
-
-
-
-
-
-
-
-
 
 
 XModel *XModelLoadFile(const char *name, void *(*Alloc)(int), void *(*AllocColl)(int))
 {
-	int fileSize, allocSize, i, j, numBones;
-	float *mins, *maxs, *offset;
-	vec3_t radius;
-	XBoneInfo *boneInfo;
-	void *buf;
-	char filename[64];
-	int nameLenTotal;
-	char *dest;
-	const unsigned char *pos;
-	int lodStringLens[4];
-	XModel *model;
 	XModelConfig config;
+	XModel *model;
+	int nameLens[4];
+	const byte *pos;
+	char *lodFilename;
+	int totalNameLens;
+
+
+	char filename[64];
+	byte *buf;
+	const char *surfName;
+	int numBones;
+	float *mins;
+	float *maxs;
+	float *offset;
+	vec3_t diff;
+	XBoneInfo *boneInfo;
+	int size;
+	int fileSize;
 
 	if (Com_sprintf(filename, sizeof(filename), "xmodel/%s", name) < 0)
 	{
@@ -422,16 +390,19 @@ XModel *XModelLoadFile(const char *name, void *(*Alloc)(int), void *(*AllocColl)
 		return 0;
 	}
 
-	fileSize = FS_ReadFile(filename, &buf);
+	fileSize = FS_ReadFile(filename, (void **)&buf);
 
 	if (fileSize < 0)
 	{
 		assert(!buf);
 		if (strstr(name, "shadow"))
 			return 0;
+
+
 		Com_Printf("^1ERROR: xmodel '%s' not found\n", name);
 		return 0;
 	}
+
 	if (fileSize == 0)
 	{
 		Com_Printf("^1ERROR: xmodel '%s' has 0 length\n", name);
@@ -439,50 +410,48 @@ XModel *XModelLoadFile(const char *name, void *(*Alloc)(int), void *(*AllocColl)
 		return 0;
 	}
 
-	pos = (const unsigned char *)buf;
+	pos = buf;
 
-	if (!XModelLoadConfigFile(name, &pos, &config))
-	{
+
+	if (!XModelLoadConfigFile(name, &pos, &config)) {
 		FS_FreeFile(buf);
 		return 0;
 	}
-
-	nameLenTotal = 0;
-
+	totalNameLens = 0;
 	for (int i = 0; i < 4; i++)
 	{
-		lodStringLens[i] = strlen(config.entries[i].filename) + 1;
-		nameLenTotal += lodStringLens[i];
+		nameLens[i] = I_strlen(config.entries[i].filename) + 1;
+		totalNameLens += nameLens[i];
 	}
 
-	model = (XModel *)Alloc(nameLenTotal + sizeof(XModel));
-	model->memUsage = nameLenTotal + sizeof(XModel);
+	size = totalNameLens + sizeof(XModel);
+	model = (XModel *)Alloc(size);
+	model->memUsage = size;
 
 	XModelLoadCollData(&pos, model, AllocColl, name);
 
-	dest = (char *)&model[1];
+	lodFilename = (char *)&model[1];
 	model->numLods = 0;
-
-	for (i = 0; i < 4; i++)
+	for (int i = 0; i < 4; i++)
 	{
-		strcpy(dest, config.entries[i].filename);
-		model->lodInfo[i].filename = dest;
-
-		if (*dest)
+		strcpy(lodFilename, config.entries[i].filename);
+		model->lodInfo[i].filename = lodFilename;
+		if (*lodFilename)
 		{
 			model->numLods++;
-			model->lodInfo[i].numsurfs = XModelDataReadShort(&pos).value;
 
-			allocSize = sizeof(short) * model->lodInfo[i].numsurfs;
+			model->lodInfo[i].numsurfs = ConsumeShort(&pos);
 
-			model->lodInfo[i].surfNames = (unsigned short *)Alloc(allocSize);
-			model->memUsage += allocSize;
+			size = sizeof(short) * model->lodInfo[i].numsurfs;
+			model->lodInfo[i].surfNames = (unsigned short *)Alloc(size);
+			model->memUsage += size;
 
-			for (j = 0; j < model->lodInfo[i].numsurfs; j++)
+			for (int j = 0; j < model->lodInfo[i].numsurfs; j++)
 			{
-				const char *s = (const char *)pos;
-				pos += strlen((const char *)pos) + 1;
-				model->lodInfo[i].surfNames[j] = SL_GetString_(s, 0, 8);
+				surfName = (const char *)pos;
+				pos += strlen(surfName) + 1;
+
+				model->lodInfo[i].surfNames[j] = SL_GetString_(surfName, 0, 8);
 			}
 		}
 		else
@@ -491,12 +460,11 @@ XModel *XModelLoadFile(const char *name, void *(*Alloc)(int), void *(*AllocColl)
 		}
 
 		model->lodInfo[i].dist = config.entries[i].dist;
-		dest += lodStringLens[i];
+		lodFilename += nameLens[i];
 	}
-
 	assert(model->numLods);
-	model->parts = XModelPartsPrecache(model, model->lodInfo[0].filename, Alloc);
 
+	model->parts = XModelPartsPrecache(model, model->lodInfo[0].filename, Alloc);
 	if (!model->parts)
 	{
 		FS_FreeFile(buf);
@@ -505,31 +473,31 @@ XModel *XModelLoadFile(const char *name, void *(*Alloc)(int), void *(*AllocColl)
 	}
 
 	numBones = model->parts->numBones;
-	allocSize = numBones * sizeof(XBoneInfo);
-	boneInfo = (XBoneInfo *)Alloc(allocSize);
-	model->memUsage += allocSize;
 
-	for (i = 0; i < numBones; i++)
+	size = numBones * sizeof(XBoneInfo);
+	boneInfo = (XBoneInfo *)Alloc(size);
+	model->memUsage += size;
+
+	for (int i = 0; i < numBones; i++)
 	{
 		mins = boneInfo[i].bounds[0];
-		mins[0] = XModelDataReadFloat(&pos);
-		mins[1] = XModelDataReadFloat(&pos);
-		mins[2] = XModelDataReadFloat(&pos);
+		mins[0] = ConsumeFloat(&pos);
+		mins[1] = ConsumeFloat(&pos);
+		mins[2] = ConsumeFloat(&pos);
+
 		maxs = boneInfo[i].bounds[1];
-		maxs[0] = XModelDataReadFloat(&pos);
-		maxs[1] = XModelDataReadFloat(&pos);
-		maxs[2] = XModelDataReadFloat(&pos);
+		maxs[0] = ConsumeFloat(&pos);
+		maxs[1] = ConsumeFloat(&pos);
+		maxs[2] = ConsumeFloat(&pos);
+
 		offset = boneInfo[i].offset;
 		Vec3Avg(mins, maxs, offset);
-		VectorSubtract(maxs, offset, radius);
-		boneInfo[i].radiusSquared = VectorLengthSquared(radius);
+
+		VectorSubtract(maxs, offset, diff);
+		boneInfo[i].radiusSquared = VectorLengthSquared(diff);
 	}
 
-
 	model->boneInfo = boneInfo;
-
-
-
 
 	FS_FreeFile(buf);
 
@@ -547,29 +515,63 @@ XModel *XModelLoadFile(const char *name, void *(*Alloc)(int), void *(*AllocColl)
 
 
 
-static void XModelReadSurfaces(XModel *model, int *modelPartBits, const unsigned char **pos, void *(*Alloc)(int), XSurface **modelSurfs, int surfCount)
-{
-	int i;
 
-#line 554
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+static void XModelReadSurfaces(XModel *model, const char *name, XSurface **modelSurfs, int *modelPartBits, int surfCount, const byte **pos, void *(*Alloc)(int))
+{
+
+	int surfIndex;
+
 	assert(modelSurfs);
 	assert(modelPartBits);
 	assert(surfCount > 0);
 	assert(pos);
 	assert(*pos);
 
-	for (i = 0; i < surfCount; i++)
-		modelSurfs[i] = XModelReadSurface(model, modelPartBits, pos, Alloc);
+	for (surfIndex = 0; surfIndex < surfCount; surfIndex++)
+		modelSurfs[surfIndex] = XModelReadSurface(model, modelPartBits, pos, Alloc);
 }
 
-static XModelSurfs_s *XModelSurfsLoadFile(XModel *model, const char *name, short numsurfs, void *(*Alloc)(int), const char *modelName)
+static XModelSurfs_s *XModelSurfsLoadFile(XModel *model, const char *name, void *(*Alloc)(int), short modelNumsurfs, const char *modelName)
 {
-	char filename[64];
-	void *buf;
-	const unsigned char *pos;
+	byte *buf;
+	const byte *pos;
 	short version;
-	int fileSize, allocSize;
-	XModelSurfs_s *surfs;
+	char filename[64];
+	short numsurfs;
+	XModelSurfs_s *modelSurfs;
+	int size;
+	int fileSize;
+
 
 	if (Com_sprintf(filename, sizeof(filename), "xmodelsurfs/%s", name) < 0)
 	{
@@ -577,11 +579,10 @@ static XModelSurfs_s *XModelSurfsLoadFile(XModel *model, const char *name, short
 		return 0;
 	}
 
-	fileSize = FS_ReadFile(filename, &buf);
+	fileSize = FS_ReadFile(filename, (void **)&buf);
 
 	if (fileSize < 0)
 	{
-#line 586
 		assert(!buf);
 		Com_Printf("^1ERROR: xmodelsurf '%s' not found\n", name);
 		return 0;
@@ -594,11 +595,10 @@ static XModelSurfs_s *XModelSurfsLoadFile(XModel *model, const char *name, short
 		return 0;
 	}
 
-#line 598
 	assert(buf);
-	pos = (const unsigned char *)buf;
-	version = XModelDataReadShort(&pos).value;
 
+	pos = buf;
+	version = ConsumeShort(&pos);
 	if (version != XMODEL_VERSION)
 	{
 		FS_FreeFile(buf);
@@ -606,53 +606,66 @@ static XModelSurfs_s *XModelSurfsLoadFile(XModel *model, const char *name, short
 		return 0;
 	}
 
-	if (XModelDataReadShort(&pos).value != numsurfs)
+
+	numsurfs = ConsumeShort(&pos);
+	if (numsurfs != modelNumsurfs)
 	{
 		FS_FreeFile(buf);
 		Com_Printf("^1ERROR: File conflict (between non-iwd and iwd file) on xmodelsurfs '%s' for xmodel '%s'.\nRename the export file to fix.\n", name, modelName);
 		return 0;
 	}
 
-	allocSize = sizeof(XModelSurfs_s) + sizeof(XSurface *) * numsurfs;
-	surfs = (XModelSurfs_s *)Alloc(allocSize);
-	model->memUsage += allocSize;
-	surfs->surf = (XSurface *)(surfs + 1);
-	XModelReadSurfaces(model, surfs->partBits, &pos, Alloc, (XSurface **)(surfs + 1), numsurfs);
+	size = (int)sizeof(XModelSurfs_s) + (int)sizeof(XSurface *) * modelNumsurfs;
+	modelSurfs = (XModelSurfs_s *)Alloc(size);
+	model->memUsage += size;
+
+	modelSurfs->surf = (XSurface *)(modelSurfs + 1);
+	XModelReadSurfaces(model, name, (XSurface **)(modelSurfs + 1), modelSurfs->partBits, modelNumsurfs, &pos, Alloc);
+
 	FS_FreeFile(buf);
-	return surfs;
+
+	return modelSurfs;
 }
 
-static XModelSurfs_s *XModelSurfsPrecache(XModel *model, const char *name, void *(*Alloc)(int), short numsurfs, const char *modelName)
+static XModelSurfs_s *XModelSurfsPrecache(XModel *model, const char *name, void *(*Alloc)(int), short modelNumsurfs, const char *modelName)
 {
-	XModelSurfs_s *surfs;
+	XModelSurfs_s *modelSurfs;
 
-	surfs = XModelSurfsFindData(name);
-	if (surfs)
-		return surfs;
 
-	surfs = XModelSurfsLoadFile(model, name, numsurfs, Alloc, modelName);
-	if (!surfs)
+
+
+	modelSurfs = XModelSurfsFindData(name);
+	if (modelSurfs)
+		return modelSurfs;
+	modelSurfs = XModelSurfsLoadFile(model, name, Alloc, modelNumsurfs, modelName);
+	if (!modelSurfs)
 	{
 		Com_Printf("^1ERROR: Cannot find 'xmodelsurfs '%s'.\n", name);
 		return 0;
 	}
 
-	XModelSurfsSetData(name, surfs, Alloc);
-	return surfs;
+	XModelSurfsSetData(name, modelSurfs, Alloc);
+	return modelSurfs;
 }
+
+
 
 static bool XModelLoadSurfaces(XModel *model, void *(*Alloc)(int))
 {
-	int i;
+	int lodIndex;
 
-#line 658
+
 	assert(model);
 	assert(model->lodInfo[0].filename[0]);
 
-	for (i = 0; i < 4 && model->lodInfo[i].filename[0]; i++)
+	for (lodIndex = 0; lodIndex < 4; lodIndex++)
 	{
-		model->lodInfo[i].surfs = XModelSurfsPrecache(model, model->lodInfo[i].filename, Alloc, model->lodInfo[i].numsurfs, model->name);
-		if (!model->lodInfo[i].surfs)
+
+		if (!model->lodInfo[lodIndex].filename[0])
+			break;
+
+		model->lodInfo[lodIndex].surfs = XModelSurfsPrecache(model, model->lodInfo[lodIndex].filename, Alloc, model->lodInfo[lodIndex].numsurfs, model->name);
+		if (!model->lodInfo[lodIndex].surfs)
 			return false;
 	}
 
@@ -674,4 +687,46 @@ XModel *XModelLoad(const char *name, void *(*Alloc)(int), void *(*AllocColl)(int
 	}
 
 	return model;
+}
+
+#line 708
+int XModelGetStaticBounds(const XModel *model, const float (*axis)[3], float *mins, float *maxs)
+{
+	int i, j, k;
+	XModelCollSurf_s *surf;
+	float in[3], out[3];
+
+	if (!model->numCollSurfs)
+	{
+		assert(!model->contents);
+		return 0;
+	}
+
+	mins[0] = 3.4028234663852886e+38f;
+	mins[1] = 3.4028234663852886e+38f;
+	mins[2] = 3.4028234663852886e+38f;
+	maxs[0] = -3.4028234663852886e+38f;
+	maxs[1] = -3.4028234663852886e+38f;
+	maxs[2] = -3.4028234663852886e+38f;
+
+	for (i = 0; i < model->numCollSurfs; i++)
+	{
+		surf = &model->collSurfs[i];
+		for (k = 0; k < 8; k++)
+		{
+			in[0] = (k & 1) ? surf->mins[0] : surf->maxs[0];
+			in[1] = (k & 2) ? surf->mins[1] : surf->maxs[1];
+			in[2] = (k & 4) ? surf->mins[2] : surf->maxs[2];
+			MatrixTransformVector(in, axis, out);
+			for (j = 0; j < 3; j++)
+			{
+				if (mins[j] > out[j])
+					mins[j] = out[j];
+				if (maxs[j] < out[j])
+					maxs[j] = out[j];
+			}
+		}
+	}
+
+	return 1;
 }

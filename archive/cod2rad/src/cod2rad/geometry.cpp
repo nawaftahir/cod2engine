@@ -1,5 +1,7 @@
 #include "geometry.h"
+#include "compile.h"
 #include "lighting.h"
+#include "modelcollision.h"
 #include "poly2d.h"
 #include "../src/universal/linearmapping.h"
 #include "cmdline.h"
@@ -87,7 +89,6 @@ static void Geo_TransformModelVertex(int vertIndex, const orientation_t *or)
 	OrientationPosToWorldPos(or, geoVertices[vertIndex].xyz, geoGlob.worldSpaceXyz[vertIndex]);
 }
 
-void Lighting_UseLightmap(int lmapIndex);
 
 static bool SurfaceCastsShadow(const MskMaterial_t *mskMtl)
 {
@@ -102,23 +103,18 @@ static bool SurfaceCastsShadow(const MskMaterial_t *mskMtl)
 	return false;
 }
 
-static bool FUN_004094d0(const GeoTriangle_t *tri)
+static bool Geo_TriangleLmapDegenerate(const GeoTriangle_t *tri)
 {
-	const float *b = geoVertices[tri->indices[1]].lmapSt;
-	const float *a = geoVertices[tri->indices[0]].lmapSt;
-	const float *c;
-
-	if (a[0] == b[0] && a[1] == b[1])
+	if (Vector2Compare(geoVertices[tri->indices[0]].lmapSt, geoVertices[tri->indices[1]].lmapSt))
 		return true;
-	c = geoVertices[tri->indices[2]].lmapSt;
-	if (b[0] == c[0] && b[1] == c[1])
+	if (Vector2Compare(geoVertices[tri->indices[1]].lmapSt, geoVertices[tri->indices[2]].lmapSt))
 		return true;
-	if (c[0] == a[0] && c[1] == a[1])
+	if (Vector2Compare(geoVertices[tri->indices[2]].lmapSt, geoVertices[tri->indices[0]].lmapSt))
 		return true;
 	return false;
 }
 
-static void Geo_AddModelTriangle(const BspTriSoup_t *surf, int modelIndex, const orientation_t *orient, MskMaterial_t *mskMtl, int triIndex)
+static void Geo_AddModelTriangle(const BspTriSoup_t *surf, int modelIndex, const orientation_t *orient, MskMaterial_t *mskMtl, int triCount, int triIndex)
 {
 	GeoTriangle_t *tri = &geoGlob.tris[geoGlob.triCount];
 	const unsigned short *indices;
@@ -155,7 +151,7 @@ void Geo_AddModel(const BspTriSoup_t *surf, int modelIndex, const orientation_t 
 	mskMtl = LoadMaterial(dshaders[surf->materialIndex].name);
 	triCount = surf->indexCount / 3;
 	for (i = 0; i < triCount; i++)
-		Geo_AddModelTriangle(surf, modelIndex, orient, mskMtl, i);
+		Geo_AddModelTriangle(surf, modelIndex, orient, mskMtl, geoGlob.triCount, i);
 }
 
 static int Geo_AddVertex(const vec3_t xyz, const vec2_t st)
@@ -270,15 +266,6 @@ extern "C" BspPlane_t dplanes[];
 #define SIDE_ON 2
 #define SIDE_CROSS 3
 
-// ray cast hit: triangle, barycentric u v, hit fraction (same layout as compile.cpp)
-struct GeoTraceHit_t
-{
-	GeoTriangle_t *tri;
-	float u;
-	float v;
-	float fraction;
-};
-
 // one ray: thread index, start, end, end - start, nearest hit (null for a yes/no test)
 struct GeoRay_t
 {
@@ -289,11 +276,16 @@ struct GeoRay_t
 	GeoTraceHit_t *hit;
 };
 
-void VectorMAA(const float *v, float s, const float *b, float *o);
+inline void VectorMAA(const float *v, float s, const float *b, float *o)
+{
+	o[0] = v[0] + s * b[0];
+	o[1] = v[1] + s * b[1];
+	o[2] = v[2] + s * b[2];
+}
 
 // ignore bytes, retail address order (0x566e9fc, 0x566e9fd)
 
-bool FUN_004099c0(const MskMaterial_t *si, const float *st)
+bool Geo_SampleAlphaMask(const MskMaterial_t *si, const float *st)
 {
 	int x, y, bit;
 	unsigned char bm;
@@ -367,7 +359,7 @@ static void Geo_TraceTriangle(GeoRay_t *ray, GeoTriangle_t *tri)
 			if (mtl->mask)
 			{
 				Geo_InterpolateST(tri, st, u, v);
-				if (!FUN_004099c0(mtl, st))
+				if (!Geo_SampleAlphaMask(mtl, st))
 					return;
 			}
 		}
@@ -406,11 +398,17 @@ bool FUN_00409d10(const float *plane, const float *vecs, const float *start, con
 	return true;
 }
 
+static bool Geo_SampleMask(const GeoTriangle_t *tri, float u, float v)
+{
+	vec2_t st;
+
+	Geo_InterpolateST(tri, st, u, v);
+	return Geo_SampleAlphaMask(tri->mskMtl, st);
+}
+
 static bool Geo_TrianglePasses(GeoRay_t *ray, GeoTriangle_t *tri)
 {
 	float u, v;
-	vec2_t st;
-	MskMaterial_t *mtl;
 
 	if (tri->visit[ray->thread] == geoGlob.traceStamp[ray->thread])
 		return true;
@@ -418,11 +416,9 @@ static bool Geo_TrianglePasses(GeoRay_t *ray, GeoTriangle_t *tri)
 
 	if (!FUN_00409d10(tri->normal, tri->planeB, ray->start, ray->end, &u, &v))
 		return true;
-	mtl = tri->mskMtl;
-	if (!mtl->mask)
+	if (!tri->mskMtl->mask)
 		return false;
-	Geo_InterpolateST(tri, st, u, v);
-	if (FUN_004099c0(mtl, st))
+	if (Geo_SampleMask(tri, u, v))
 		return false;
 	return true;
 }
@@ -525,8 +521,8 @@ void FUN_0040a1d0(int thread, const float *start, const float *end, GeoTraceHit_
 	memset(hit, 0, sizeof(*hit));
 	hit->fraction = 1.0f;
 	ray.hit = hit;
-	geoGlob.traceStamp[thread]++;
 	ray.thread = thread;
+	geoGlob.traceStamp[thread]++;
 	Geo_TraceNode(0, start, end, &ray);
 }
 
@@ -537,13 +533,13 @@ bool FUN_0040a260(int thread, const float *start, const float *end)
 	VectorCopy(start, ray.start);
 	VectorCopy(end, ray.end);
 	VectorSubtract(ray.end, ray.start, ray.delta);
-	geoGlob.traceStamp[thread]++;
 	ray.thread = thread;
 	ray.hit = 0;
+	geoGlob.traceStamp[thread]++;
 	return Geo_AnyHitNode(0, start, end, &ray);
 }
 
-void FUN_0040a2e0()
+void Geo_Init()
 {
 	geoGlob.triCount = 0;
 	geoGlob.worldSpaceXyzCount = diskVertCount;
@@ -567,8 +563,14 @@ static int Geo_TriangleSide(const GeoTriangle_t *tri, const GeoPlane_t *plane)
 	}
 
 	if (front)
-		return back ? SIDE_CROSS : SIDE_FRONT;
-	return back ? SIDE_BACK : SIDE_ON;
+	{
+		if (back)
+			return SIDE_CROSS;
+		return SIDE_FRONT;
+	}
+	if (back)
+		return SIDE_BACK;
+	return SIDE_ON;
 }
 
 static int Geo_SplitCost(int triCount, const int *sideCount)
@@ -580,7 +582,7 @@ static int Geo_SplitCost(int triCount, const int *sideCount)
 	return abs(sideCount[SIDE_FRONT] - sideCount[SIDE_BACK]) + split * 2;
 }
 
-static int Geo_PlaneCost(int triCount, const GeoPlane_t *plane, GeoTriangle_t **triList)
+static int Geo_PlaneCost(GeoTriangle_t **triList, int triCount, const GeoPlane_t *plane)
 {
 	int sideCount[4];
 	int i;
@@ -677,10 +679,10 @@ static int Geo_ChooseAxialSplitPlane(GeoTriangle_t **triList, int triCount, GeoB
 
 		while (nextPos < 3.402823466e+38f)
 		{
-			sideCount[SIDE_CROSS] += startCount;
-			sideCount[SIDE_BACK] -= startCount;
 			prevPos = pos;
 			pos = nextPos;
+			sideCount[SIDE_CROSS] += startCount;
+			sideCount[SIDE_BACK] -= startCount;
 			nextPos = 3.402823466e+38f;
 			startCount = 0;
 
@@ -701,8 +703,8 @@ static int Geo_ChooseAxialSplitPlane(GeoTriangle_t **triList, int triCount, GeoB
 			if (iMax < countMinMax && geoGlob.triMax[iMax] < nextPos)
 				nextPos = geoGlob.triMax[iMax];
 
-			sideCount[SIDE_ON] -= onCount;
 			sideCount[SIDE_FRONT] += onCount;
+			sideCount[SIDE_ON] -= onCount;
 			onCount = 0;
 			while (iFlat < countCoplanar && geoGlob.triFlat[iFlat] == pos)
 			{
@@ -752,7 +754,7 @@ static int Geo_ChooseAxialSplitPlane(GeoTriangle_t **triList, int triCount, GeoB
 	return bestCost;
 }
 
-static bool Geo_ChooseSplitPlane(int triCount, GeoTriangle_t **triList, GeoBspNode_t *node)
+static bool Geo_ChooseSplitPlane(GeoTriangle_t **triList, int triCount, GeoBspNode_t *node)
 {
 	int bestCost;
 	int i;
@@ -764,8 +766,7 @@ static bool Geo_ChooseSplitPlane(int triCount, GeoTriangle_t **triList, GeoBspNo
 	{
 		for (i = 0; i < triCount; i++)
 		{
-			const GeoPlane_t *plane = (const GeoPlane_t *)&triList[i]->normal;
-			int cost = Geo_PlaneCost(triCount, plane, triList);
+			int cost = Geo_PlaneCost(triList, triCount, (const GeoPlane_t *)triList[i]->normal);
 			if (bestCost > cost)
 			{
 				bestCost = cost;
@@ -796,11 +797,11 @@ static int Geo_AllocBspLeaf(GeoTriangle_t *const *triRefs, int triCount)
 	leaf->triCount = triCount;
 	leaf->firstTri = geoGlob.triRefCount;
 	geoGlob.triRefCount += triCount;
-	memcpy(&geoGlob.triRefs[leaf->firstTri], triRefs, triCount * 4);
+	memcpy(&geoGlob.triRefs[leaf->firstTri], triRefs, triCount * sizeof(*triRefs));
 	return -2 - leafIndex;
 }
 
-static int Geo_PartitionBySide(int side, int triCount, const GeoPlane_t *plane, GeoTriangle_t **triList)
+static int Geo_PartitionBySide(const GeoPlane_t *plane, int side, GeoTriangle_t **triList, int triCount)
 {
 	int other;
 	int i;
@@ -830,8 +831,6 @@ static int Geo_PartitionBySide(int side, int triCount, const GeoPlane_t *plane, 
 	return triCount;
 }
 
-// retail calls 0x40ad00 from BuildBspTree (0x40ae9c), never inlines it
-#pragma auto_inline(off)
 static int Geo_BuildBspTree_r(int child, GeoTriangle_t **triList, int triCount)
 {
 	GeoBspNode_t *node;
@@ -844,7 +843,7 @@ static int Geo_BuildBspTree_r(int child, GeoTriangle_t **triList, int triCount)
 	{
 		child = geoGlob.bspNodeCount;
 		node = &geoGlob.bspNodes[child];
-		if (child == 0x40000 || !Geo_ChooseSplitPlane(triCount, triList, node))
+		if (child == 0x40000 || !Geo_ChooseSplitPlane(triList, triCount, node))
 			return Geo_AllocBspLeaf(triList, triCount);
 		node->children[0] = -1;
 		node->children[1] = -1;
@@ -857,14 +856,12 @@ static int Geo_BuildBspTree_r(int child, GeoTriangle_t **triList, int triCount)
 
 	for (side = 0; side < 2; side++)
 	{
-		int kept = Geo_PartitionBySide(side, triCount, &node->plane, triList);
+		int kept = Geo_PartitionBySide(&node->plane, side, triList, triCount);
 
 		node->children[side] = Geo_BuildBspTree_r(node->children[side], triList, kept);
 	}
 	return child;
 }
-
-#pragma auto_inline(on)
 
 void Geo_BuildBspTree()
 {
@@ -874,7 +871,7 @@ void Geo_BuildBspTree()
 
 	triList = new GeoTriangle_t *[geoGlob.triCount];
 	if (!triList)
-		Error("Couldn't allocate %i bytes for triangle refs\n", geoGlob.triCount * 4);
+		Error("Couldn't allocate %i bytes for triangle refs\n", geoGlob.triCount * sizeof(*triList));
 
 	count = 0;
 	for (i = 0; i < geoGlob.triCount; i++)
@@ -892,7 +889,7 @@ void Geo_BuildBspTree()
 	geoGlob.triMax = new float[count];
 	geoGlob.triFlat = new float[count];
 	if (!geoGlob.triMin || !geoGlob.triMax || !geoGlob.triFlat)
-		Error("Couldn't allocate %i bytes for triangle bounds\n", count * 12);
+		Error("Couldn't allocate %i bytes for triangle bounds\n", count * sizeof(float) * 3);
 
 	Geo_BuildBspTree_r(0, triList, count);
 
@@ -929,9 +926,6 @@ void Geo_CopyBspNodes()
 // retail asserts of the sample walker, address order (0x566ea0d..0x566ea12)
 
 // float to int the way retail does it: add the same near-half bias, fistp rounds
-void Lighting_SubSample(int lmapIndex, float sScaledByMax, float tScaledByMax, LmapSubSample_t *subSample);
-void Lock(const void *key);
-void Unlock(const void *key);
 void ClearBounds2D(vec2_t mins, vec2_t maxs);
 
 static void Geo_ForEachTriangleSample(const GeoTriangle_t *tri, int subdivisionCount, Poly2dGridCallback_t func, void *userData)
@@ -949,8 +943,7 @@ static void Geo_ForEachTriangleSample(const GeoTriangle_t *tri, int subdivisionC
 	{
 		const float *lmapSt = geoVertices[tri->indices[i]].lmapSt;
 
-		scratch[0][i][0] = lmapSt[0] * 512.0f;
-		scratch[0][i][1] = lmapSt[1] * 512.0f;
+		Vec2Scale(lmapSt, 512.0f, scratch[0][i]);
 		AddPointToBounds2D(scratch[0][i], mins, maxs);
 		VectorCopy(geoGlob.worldSpaceXyz[tri->indices[i]], xyz[i]);
 	}
@@ -1011,7 +1004,7 @@ struct TransportTri_t
 // as RAD_ASSERT with 1 for the fourth handler argument
 #define RAD_ASSERT1(cond, flag, msg) \
 	{ \
-		if (!(cond) && !(flag)) \
+		if ( !(cond) ) { if ( (flag) ) {} else  \
 		{ \
 			switch (MyAssertHandler(msg, __FILE__, __LINE__, 1, 1)) \
 			{ \
@@ -1022,7 +1015,7 @@ struct TransportTri_t
 				(flag) = 1; \
 				break; \
 			} \
-		} \
+		} } else {} \
 	}
 #define radAssertNaN3(v, flag) radAssert(!IS_NAN((v)[0]) && !IS_NAN((v)[1]) && !IS_NAN((v)[2]), flag)
 
@@ -1050,7 +1043,6 @@ static void Geo_EvalPlane(const TransportPlane_t *plane, const float *coord, flo
 	VectorMA(out, coord[1], plane->dt, out);
 }
 
-void TraceSubSample(int thread, const float *pos, const float (*axis)[3], float areaFactor, float subAreaFactor, LmapSubSample_t *subSample);
 
 static float Geo_AreaScale(float area, float limit)
 {
@@ -1080,7 +1072,7 @@ static void Geo_AddTransport(float areaX2, const float *centroid, const float (*
 
 	Lighting_SubSample(transport->lmapIndex, centroid[0] * 2.0f, centroid[1] * 2.0f, &subSample);
 
-	subAreaScale = Geo_AreaScale(areaX2, subSample.sample->subWeight[subSample.fracS + subSample.fracT * 2]);
+	subAreaScale = Geo_AreaScale(areaX2, subSample.sample->subWeight[subSample.fracT * 2 + subSample.fracS]);
 	if (subAreaScale == 0.0f)
 		return;
 	areaScale = Geo_AreaScale(areaX2, subSample.sample->areaX2);
@@ -1139,9 +1131,9 @@ static bool Geo_BuildTriangleTransport(GeoTriangle_t *tri, TransportTri_t *trans
 	for (i = 0; i < 3; i++)
 	{
 		lmap[i][0] = geoVertices[tri->indices[i]].lmapSt[0] * 512.0f;
-		xyz[i] = geoGlob.worldSpaceXyz[tri->indices[i]];
 		lmap[i][1] = geoVertices[tri->indices[i]].lmapSt[1] * 512.0f;
 		lmap[i][2] = 0.0f;
+		xyz[i] = geoGlob.worldSpaceXyz[tri->indices[i]];
 		OrientationDirToWorldDir(&geoGlob.modelOrientation[(unsigned short)tri->modelIndex], geoVertices[tri->indices[i]].tangent, tangent[i]);
 		OrientationDirToWorldDir(&geoGlob.modelOrientation[(unsigned short)tri->modelIndex], geoVertices[tri->indices[i]].binormal, binormal[i]);
 		OrientationDirToWorldDir(&geoGlob.modelOrientation[(unsigned short)tri->modelIndex], geoVertices[tri->indices[i]].normal, normal[i]);
@@ -1178,7 +1170,7 @@ static void Geo_ForEachTransportSample(int triIndex, int threadIndex, int subdiv
 	GeoTriangle_t *tri = &geoGlob.tris[triIndex];
 	TransportTri_t transport;
 
-	if (tri->lightmapIndex != GEO_LIGHTMAP_NONE && !FUN_004094d0(tri) && Geo_BuildTriangleTransport(tri, &transport))
+	if (tri->lightmapIndex != GEO_LIGHTMAP_NONE && !Geo_TriangleLmapDegenerate(tri) && Geo_BuildTriangleTransport(tri, &transport))
 	{
 		transport.thread = threadIndex;
 		transport.lmapIndex = tri->lightmapIndex;
@@ -1186,21 +1178,20 @@ static void Geo_ForEachTransportSample(int triIndex, int threadIndex, int subdiv
 	}
 }
 
-void FUN_0040bf80(int triIndex, int threadIndex)
+void Geo_TransportTriangle(int triIndex, int threadIndex)
 {
 	Geo_ForEachTransportSample(triIndex, threadIndex, options.supersampleCount, (Poly2dGridCallback_t)Geo_AddTransport);
 }
 
-void RunThreadsOn(int workCount, void (*func)(int, int), int threads);
 
-void FUN_0040bfa0(int threads)
+void Geo_CalcSampleAreas(int threads)
 {
 	RunThreadsOn(geoGlob.triCount, Geo_CalcTriangleSampleAreas, threads);
 }
 
-void FUN_0040bfc0(int threads)
+void Geo_BuildTransport(int threads)
 {
-	RunThreadsOn(geoGlob.triCount, FUN_0040bf80, threads);
+	RunThreadsOn(geoGlob.triCount, Geo_TransportTriangle, threads);
 }
 
 
@@ -1212,7 +1203,7 @@ static void Geo_SampleTriangle(int triIndex, int threadIndex)
 		Geo_ForEachTriangleSample(tri, geoGlob.sampleSubdivision, geoGlob.sampleFunc, &tri->lightmapIndex);
 }
 
-void FUN_0040c020(Poly2dGridCallback_t func, int subdivisionCount, int threads)
+void Geo_ForEachSample(Poly2dGridCallback_t func, int subdivisionCount, int threads)
 {
 	geoGlob.sampleFunc = func;
 	geoGlob.sampleSubdivision = subdivisionCount;
@@ -1222,8 +1213,6 @@ void FUN_0040c020(Poly2dGridCallback_t func, int subdivisionCount, int threads)
 // retail assert byte after the transport flags (0x566ea1e)
 
 extern "C" __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
-void Print(const char *fmt, ...);
-void ModelCollision_BuildCellTree(const float *mins, const float *maxs);
 
 void Geo_BuildCollisionData()
 {
@@ -1235,9 +1224,9 @@ void Geo_BuildCollisionData()
 	startTime = timeGetTime();
 
 	geoGlob.triRefMax = geoGlob.triCount * 32;
-	geoGlob.triRefs = (GeoTriangle_t **)operator new(geoGlob.triRefMax * 4);
+	geoGlob.triRefs = new GeoTriangle_t *[geoGlob.triRefMax];
 	if (!geoGlob.triRefs)
-		Error("Couldn't allocate %i bytes for triangle refs\n", geoGlob.triRefMax * 4);
+		Error("Couldn't allocate %i bytes for triangle refs\n", geoGlob.triRefMax * sizeof(geoGlob.triRefs[0]));
 
 	// fatal form (type 1), unlike radAssertMsg
 	if (!((((32 * 1024) * 8) >= numnodes)) && !s_coll0)

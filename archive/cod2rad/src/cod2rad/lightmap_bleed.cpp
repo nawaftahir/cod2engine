@@ -1,4 +1,5 @@
 #include "lightmap_bleed.h"
+#include "geometry.h"
 #include "poly2d.h"
 #include <string.h>
 #include <windows.h>
@@ -12,7 +13,7 @@
 // as RAD_ASSERT with 1 for the fourth handler argument
 #define RAD_ASSERT1(cond, flag, msg) \
 	{ \
-		if (!(cond) && !(flag)) \
+		if ( !(cond) ) { if ( (flag) ) {} else  \
 		{ \
 			switch (MyAssertHandler(msg, __FILE__, __LINE__, 1, 1)) \
 			{ \
@@ -23,7 +24,7 @@
 				(flag) = 1; \
 				break; \
 			} \
-		} \
+		} } else {} \
 	}
 #define RAD_ASSERT_MSG1(cond, flag, expr, fmt, a1) RAD_ASSERT(cond, flag, va("%s\n\t" fmt, expr, a1))
 
@@ -32,10 +33,8 @@
 #define max(a, b) (((a) > (b)) ? (a) : (b))
 #define min(a, b) (((a) < (b)) ? (a) : (b))
 
-void Error(const char *fmt, ...);
 extern void *operator new(size_t size);
 extern void operator delete(void *p);
-void FUN_0040c020(Poly2dGridCallback_t func, int arg, int threads);
 
 struct BleedCallbacks_t
 {
@@ -45,9 +44,35 @@ struct BleedCallbacks_t
 	void (*addSample)(LmapDef_t *src, int srcS, int srcT, float weight, LmapDef_t *dst, int dstS, int dstT);
 };
 
-// retail 0x40f410 (may belong at the end of lighting.cpp: it is global and uses its gamma helpers)
+// retail 0x40f410
+bool Lighting_AverageSubValues(const LmapDef_t *def, float *out)
+{
+	float sum = 0.0f;
+	float count = 0.0f;
+	int i, j;
 
-static void Bleed_SetMask(int lmapIndex, unsigned char *masks, int lmapWidth, int lmapHeight, float sCoord, float tCoord)
+	for (i = 0; i < 2; i++)
+	{
+		for (j = 0; j < 2; j++)
+		{
+			float weight = def->subWeight[i * 2 + j];
+
+			if (weight > 0.0f)
+			{
+				sum += ClampFloat(Lighting_LinearToGamma(def->vars->subValue[i * 2 + j]), 0.0f, 1.0f);
+				count += 1.0f;
+			}
+		}
+	}
+
+	if (count == 0.0f)
+		return false;
+
+	*out = Lighting_GammaToLinear(sum / count);
+	return true;
+}
+
+static void Bleed_SetMask(unsigned char *masks, int lmapIndex, int lmapWidth, int lmapHeight, float sCoord, float tCoord)
 { static char fa95 = 0; static char fa94 = 0;
 	static const unsigned char quadrant[4] = {0xc1, 0x07, 0x70, 0x1c};
 	int s = I_ffloor(sCoord);
@@ -68,8 +93,8 @@ static void Bleed_MarkSample(float area, const float *center, const float (*coor
 {
 	int lmapIndex = *(int *)userData;
 
-	Bleed_SetMask(lmapIndex, lmapTexelMasks, 512, 512, center[0], center[1]);
-	Bleed_SetMask(lmapIndex, lmapSubMasks, 1024, 1024, center[0] * 2.0f, center[1] * 2.0f);
+	Bleed_SetMask(lmapTexelMasks, lmapIndex, 512, 512, center[0], center[1]);
+	Bleed_SetMask(lmapSubMasks, lmapIndex, 1024, 1024, center[0] * 2.0f, center[1] * 2.0f);
 }
 
 static float Bleed_TexelAreaX2(LmapDef_t *lmap, int s, int t)
@@ -131,7 +156,7 @@ static void Bleed_TexelCopy(LmapDef_t *src, int s, int t, LmapDef_t *dst)
 	float average;
 
 	to->areaX2 = from->areaX2;
-	memcpy(to->vars->subColor, from->vars->subColor, sizeof(to->vars->subColor));
+	memcpy(to->vars->incident, from->vars->incident, sizeof(to->vars->incident));
 	if (Lighting_AverageSubValues(from, &average))
 		Bleed_FillEmpty(to, average);
 }
@@ -157,7 +182,7 @@ static void Bleed_TexelScale(float scale, LmapDef_t *lmap, int s, int t)
 	for (i = 0; i < 4; i++)
 	{
 		for (j = 0; j < 3; j++)
-			def->vars->subColor[i][j] *= scale;
+			def->vars->incident[i][j] *= scale;
 	}
 	Bleed_ScaleEmpty(def, scale);
 }
@@ -183,7 +208,7 @@ static void Bleed_TexelAdd(LmapDef_t *src, int srcS, int srcT, float weight, Lma
 	for (i = 0; i < 4; i++)
 	{
 		for (j = 0; j < 3; j++)
-			to->vars->subColor[i][j] += weight * from->vars->subColor[i][j];
+			to->vars->incident[i][j] += weight * from->vars->incident[i][j];
 	}
 	if (Lighting_AverageSubValues(from, &average))
 		Bleed_AddEmpty(to, average * weight);
@@ -205,7 +230,7 @@ static void Bleed_SubAdd(LmapDef_t *src, int srcS, int srcT, float weight, LmapD
 static const BleedCallbacks_t texelCallbacks = {Bleed_TexelAreaX2, Bleed_TexelCopy, Bleed_TexelScale, Bleed_TexelAdd};
 static const BleedCallbacks_t subCallbacks = {Bleed_SubAreaX2, Bleed_SubCopy, Bleed_SubScale, Bleed_SubAdd};
 
-static int Bleed_PingPong(LmapDef_t **pingPongSamples, const BleedCallbacks_t *callbacks, const unsigned char *masks, int width, int height, int src)
+static int Bleed_PingPong(const BleedCallbacks_t *callbacks, LmapDef_t **pingPongSamples, const unsigned char *masks, int width, int height, int src)
 { static char faa0 = 0;
 	static const float bleedWeights[3][3] = {{1.0f / 64.0f, 6.0f / 64.0f, 1.0f / 64.0f}, {6.0f / 64.0f, 36.0f / 64.0f, 6.0f / 64.0f}, {1.0f / 64.0f, 6.0f / 64.0f, 1.0f / 64.0f}};
 	static const unsigned char bleedDirBits[3][3] = {{0x08, 0x10, 0x20}, {0x04, 0x00, 0x40}, {0x02, 0x01, 0x80}};
@@ -262,15 +287,16 @@ static int Bleed_PingPong(LmapDef_t **pingPongSamples, const BleedCallbacks_t *c
 static void Bleed_FinalizeSubValues(LmapDef_t *lmap)
 {
 	int s, t;
-	float average;
 
 	for (t = 0; t < 512; t++)
 	{
 		for (s = 0; s < 512; s++)
 		{
-			if (Lighting_AverageSubValues(lmap, &average))
-				Bleed_FillEmpty(lmap, average);
-			lmap++;
+			LmapDef_t *def = &lmap[t * 512 + s];
+			float average;
+
+			if (Lighting_AverageSubValues(def, &average))
+				Bleed_FillEmpty(def, average);
 		}
 	}
 }
@@ -284,15 +310,15 @@ static void Bleed_FixLightmap(LmapDef_t *lmap, int lmapIndex, int threadIndex)
 	int s, t, i;
 	unsigned char *texelMasks, *subMasks;
 
-	vars = (SampleVars_t *)operator new(0x1700000);
+	vars = new SampleVars_t[512 * 512];
 	if (!vars)
-		Error("Couldn't allocate ping pong buffers to fix lightmap bleeding (%i bytes)\n", 0x1700000);
-	memset(vars, 0, 0x1700000);
+		Error("Couldn't allocate ping pong buffers to fix lightmap bleeding (%i bytes)\n", 512 * 512 * sizeof(SampleVars_t));
+	memset(vars, 0, 512 * 512 * sizeof(SampleVars_t));
 
-	sampleBuffer = (LmapDef_t *)operator new(0x600000);
+	sampleBuffer = new LmapDef_t[512 * 512];
 	if (!sampleBuffer)
-		Error("Couldn't allocate ping pong buffers to fix lightmap bleeding (%i bytes)\n", 0x600000);
-	memset(sampleBuffer, 0, 0x600000);
+		Error("Couldn't allocate ping pong buffers to fix lightmap bleeding (%i bytes)\n", 512 * 512 * sizeof(LmapDef_t));
+	memset(sampleBuffer, 0, 512 * 512 * sizeof(LmapDef_t));
 
 	for (i = 0; i < 0x40000; i++)
 		sampleBuffer[i].vars = &vars[i];
@@ -301,9 +327,9 @@ static void Bleed_FixLightmap(LmapDef_t *lmap, int lmapIndex, int threadIndex)
 	pingPongSamples[0] = sampleBuffer;
 
 	texelMasks = lmapTexelMasks + (lmapIndex << 18);
-	srcIndirect = Bleed_PingPong(pingPongSamples, &texelCallbacks, texelMasks, 512, 512, 1);
+	srcIndirect = Bleed_PingPong(&texelCallbacks, pingPongSamples, texelMasks, 512, 512, 1);
 	subMasks = lmapSubMasks + (lmapIndex << 20);
-	srcSunVis = Bleed_PingPong(pingPongSamples, &subCallbacks, subMasks, 1024, 1024, 1);
+	srcSunVis = Bleed_PingPong(&subCallbacks, pingPongSamples, subMasks, 1024, 1024, 1);
 
 #line 468
 	RAD_ASSERT1(srcIndirect == srcSunVis, faa2, "srcIndirect == srcSunVis");
@@ -345,7 +371,7 @@ void FUN_004100a0(int lmapCount, int threads)
 	memset(lmapTexelMasks, 0, bytes);
 	lmapSubMasks = lmapTexelMasks + lmapCount * (512 * 512);
 
-	FUN_0040c020(Bleed_MarkSample, 2, threads);
+	Geo_ForEachSample(Bleed_MarkSample, 2, threads);
 	Lighting_ForEachMap(Bleed_FixLightmap, threads);
 	operator delete(lmapTexelMasks);
 }

@@ -1,26 +1,34 @@
 #include "pointlights.h"
 #include "cmdline.h"
+#include "geometry.h"
+#include "lighting.h"
+#include "modelcollision.h"
 #include <windows.h>
 
-void Lighting_Vec3GammaToLinear(float *color);
-extern bool FUN_0040a260(int thread, const float *start, const float *end);
-bool ModelCollision_TraceLine(const float *start, const float *end);
 extern "C" int stricmp(const char *a, const char *b);
 extern "C" char *strdup(const char *s);
 
 #define POINTLIGHT_MAX 0x800
 #define POINTLIGHT_MAX_DEFS 64
 
+// r_rad_local.h layout (gfx_d3d/r_light_load_obj.cpp fills it)
+struct GfxRawImage
+{
+	char name[64];
+	int blendMode;
+	bool hasAlpha;
+	int width;
+	int height;
+	unsigned char *pixels;
+};
+
 // retail: 0xb0 bytes
 struct PointLightDef_t
 {
 	char *name;
 	int type;
-	char field08[0x54];
-	char falloffName[0x48];
-	int width;
-	int height;
-	unsigned char *colors;
+	GfxRawImage cookie;
+	GfxRawImage attenuation;
 };
 
 // retail: 0x44 bytes
@@ -56,8 +64,6 @@ struct PointLightGlob_t
 // zero-initialized
 PointLightGlob_t pointLightGlob = { 0 };
 
-// field08 and falloffName..colors are two GfxRawImage records (gfx_d3d/r_rad_local.h)
-struct GfxRawImage;
 bool R_LoadLightDef(const char *name, int *type, GfxRawImage *attenuation, GfxRawImage *cookie);
 
 static PointLightDef_t *PointLight_FindDef(const char *name)
@@ -77,11 +83,11 @@ static PointLightDef_t *PointLight_FindDef(const char *name)
 
 	def = &pointLightGlob.defs[pointLightGlob.defCount];
 
-	if (!R_LoadLightDef(name, &def->type, (GfxRawImage *)def->falloffName, (GfxRawImage *)def->field08))
+	if (!R_LoadLightDef(name, &def->type, &def->attenuation, &def->cookie))
 		Error("Couldn't get light def images for '%s'\n", name);
 
-	if (def->height != 1)
-		Error("Falloff image %s in light def %s has dimensions %ix%i; height should be 1\n", def->falloffName, name, def->width, def->height);
+	if (def->attenuation.height != 1)
+		Error("Falloff image %s in light def %s has dimensions %ix%i; height should be 1\n", def->attenuation.name, name, def->attenuation.width, def->attenuation.height);
 
 	def->name = strdup(name);
 	pointLightGlob.defCount++;
@@ -105,7 +111,7 @@ static PointLight_t *PointLight_Add(const float *origin, float radius, const flo
 	light->origin[1] = origin[1];
 	light->origin[2] = origin[2];
 	light->radius = radius;
-	light->falloffScale = (float)light->def->width / radius;
+	light->falloffScale = (float)light->def->attenuation.width / radius;
 	float *c = light->color;
 	c[0] = color[0];
 	c[1] = color[1];
@@ -130,9 +136,9 @@ void PointLight_AddSpot(float *origin, float radius, float *color, const char *d
 		return;
 
 	light->isSpot = 1;
-	light->spotDir[0] = dir[0];
-	light->spotDir[1] = dir[1];
-	light->spotDir[2] = dir[2];
+	VectorCopy(dir, light->spotDir);
+
+
 	light->cosCutoff = cosOuter;
 	coneScale = 1.0f / (cosInner - cosOuter);
 	light->coneScale = coneScale;
@@ -165,10 +171,10 @@ int PointLight_Sample(int thread, int lightIndex, const float *pos, const float 
 #line 153
 	radAssertMsg((light->def->type == GFX_LIGHT_TYPE_POINT), fType, "(light->def->type) = %i", light->def->type);
 
-	delta[0] = light->origin[0] - pos[0];
-	delta[1] = light->origin[1] - pos[1];
-	delta[2] = light->origin[2] - pos[2];
-	distSq = delta[2] * delta[2] + delta[1] * delta[1] + delta[0] * delta[0];
+	VectorSubtract(light->origin, pos, delta);
+
+
+	distSq = DotProduct(delta, delta);
 	radiusSq = light->radius * light->radius;
 	if (distSq > radiusSq)
 		return 0;
@@ -176,7 +182,7 @@ int PointLight_Sample(int thread, int lightIndex, const float *pos, const float 
 	dist = (float)sqrt(distSq);
 	falloff = light->falloffScale * dist - 0.5f;
 	index = I_ffloor(falloff);
-	if (index == light->def->width - 1)
+	if (index == light->def->attenuation.width - 1)
 		return 0;
 
 	if (dist < 0.001f)
@@ -192,9 +198,7 @@ int PointLight_Sample(int thread, int lightIndex, const float *pos, const float 
 	else
 	{
 		invDist = 1.0f / dist;
-		outDir[0] = delta[0] * invDist;
-		outDir[1] = delta[1] * invDist;
-		outDir[2] = delta[2] * invDist;
+		VectorScale(delta, invDist, outDir);
 
 		if (normal)
 		{
@@ -208,8 +212,7 @@ int PointLight_Sample(int thread, int lightIndex, const float *pos, const float 
 		coneAttn = 1.0f;
 		if (light->isSpot)
 		{
-			const float *sd = light->spotDir;
-			cone = sd[0] * outDir[0] + sd[1] * outDir[1] + sd[2] * outDir[2];
+			cone = DotProduct(light->spotDir, outDir);
 			if (cone <= light->cosCutoff)
 				return 0;
 			cone = cone * light->coneScale + light->coneBias;
@@ -233,7 +236,7 @@ int PointLight_Sample(int thread, int lightIndex, const float *pos, const float 
 
 	if (index < 0)
 	{
-		cur = light->def->colors;
+		cur = light->def->attenuation.pixels;
 		color[0] = cur[0] * (1.0f / 255.0f);
 		color[1] = cur[1] * (1.0f / 255.0f);
 		color[2] = cur[2] * (1.0f / 255.0f);
@@ -241,18 +244,12 @@ int PointLight_Sample(int thread, int lightIndex, const float *pos, const float 
 	else
 	{
 		t = falloff - index;
-		cur = light->def->colors + index * 4;
-		s = 1.0f - t;
-		next = cur + 4;
-		float a0 = next[0] * t;
-		color[0] = (a0 + cur[0] * s) * (1.0f / 255.0f);
-		color[1] = (next[1] * t + cur[1] * s) * (1.0f / 255.0f);
-		color[2] = (next[2] * t + cur[2] * s) * (1.0f / 255.0f);
+		color[0] = (light->def->attenuation.pixels[index * 4 + 4] * t + light->def->attenuation.pixels[index * 4 + 0] * (1.0f - t)) * (1.0f / 255.0f);
+		color[1] = (light->def->attenuation.pixels[index * 4 + 5] * t + light->def->attenuation.pixels[index * 4 + 1] * (1.0f - t)) * (1.0f / 255.0f);
+		color[2] = (light->def->attenuation.pixels[index * 4 + 6] * t + light->def->attenuation.pixels[index * 4 + 2] * (1.0f - t)) * (1.0f / 255.0f);
 	}
 
-	outColor[0] = color[0] * light->color[0];
-	outColor[1] = color[1] * light->color[1];
-	outColor[2] = color[2] * light->color[2];
+	Vec3Mul(color, light->color, outColor);
 	outColor[0] = coneAttn * outColor[0];
 	outColor[1] = coneAttn * outColor[1];
 	outColor[2] = coneAttn * outColor[2];

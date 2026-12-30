@@ -15,22 +15,21 @@ static RefString *SL_GetString(unsigned int stringValue)
     static bool s_assertDisableBound = false;
     if (!stringValue && !s_assertDisablePresent) {
         switch (MyAssertHandler("stringValue",
-                "\\projects\\cod2src\\src\\script\\scr_stringlist.cpp",
+                __FILE__,
                 136, 0, 1)) {
         case 0: DebugBreak(); break;
         case 2: s_assertDisablePresent = true; break;
         }
     }
-    unsigned int offset = stringValue * 8;
-    if (!(offset < 0x80000) && !s_assertDisableBound) {
+    if (!(stringValue * MT_NODE_SIZE < MT_SIZE) && !s_assertDisableBound) {
         switch (MyAssertHandler("stringValue * MT_NODE_SIZE < MT_SIZE",
-                "\\projects\\cod2src\\src\\script\\scr_stringlist.cpp",
+                __FILE__,
                 137, 0, 1)) {
         case 0: DebugBreak(); break;
         case 2: s_assertDisableBound = true; break;
         }
     }
-    return (RefString *)(scrMemTreePub.mt_buffer + offset);
+    return (RefString *)(scrMemTreePub.mt_buffer + stringValue * MT_NODE_SIZE);
 }
 
 scrStringGlob_t scrStringGlob;
@@ -175,7 +174,6 @@ unsigned int SL_FindStringOfLen(const char *str, unsigned int len)
 	HashEntry *entry;
 	unsigned int prev;
 	HashEntry *newEntry;
-	RefString *refStr;
 	unsigned int hash;
 	unsigned int newIndex;
 	int byteLen;
@@ -189,7 +187,7 @@ unsigned int SL_FindStringOfLen(const char *str, unsigned int len)
 	if ((entry->status_next & HASH_STAT_MASK) == HASH_STAT_HEAD)
 	{
 		byteLen = (unsigned char)len;
-		refStr = SL_GetString(entry->prev);
+		RefString *refStr = SL_GetString(entry->prev);
 
 		if (refStr->byteLen == byteLen && !memcmp(refStr->str, str, len))
 		{
@@ -209,7 +207,7 @@ unsigned int SL_FindStringOfLen(const char *str, unsigned int len)
 		{
 #line 358
 			assert((newEntry->status_next & HASH_STAT_MASK) == HASH_STAT_MOVABLE);
-			refStr = SL_GetString(newEntry->prev);
+			RefString *refStr = SL_GetString(newEntry->prev);
 
 			if (refStr->byteLen == byteLen && !memcmp(refStr->str, str, len))
 			{
@@ -340,7 +338,7 @@ unsigned int SL_GetStringOfLen(const char *str, unsigned int user, unsigned int 
 
 			if (refStr->byteLen == byteLen && !memcmp(refStr->str, str, len))
 			{
-				scrStringGlob.hashTable[prev].status_next = scrStringGlob.hashTable[prev].status_next & HASH_STAT_MASK | newEntry->status_next & HASH_NEXT_MASK;
+				scrStringGlob.hashTable[prev].status_next = newEntry->status_next & HASH_NEXT_MASK | scrStringGlob.hashTable[prev].status_next & HASH_STAT_MASK;
 
 				newEntry->status_next = newEntry->status_next & HASH_STAT_MASK | entry->status_next & HASH_NEXT_MASK;
 				entry->status_next = entry->status_next & HASH_STAT_MASK | newIndex;
@@ -544,7 +542,7 @@ static void SL_FreeString(unsigned int stringValue, RefString *refStr, unsigned 
 
 	str = refStr->str;
 
-	index = GetHashCode(str, len);
+	index = GetHashCode(str, len);	entry = &scrStringGlob.hashTable[index];
 
 #line 872
 	assert(!refStr->refCount);
@@ -552,7 +550,6 @@ static void SL_FreeString(unsigned int stringValue, RefString *refStr, unsigned 
 #line 875
 	assertMsg((!refStr->user), "(SL_DebugConvertToString( stringValue )) = '%s'", SL_DebugConvertToString(stringValue));
 	MT_FreeIndex(stringValue, len + 4);
-	entry = &scrStringGlob.hashTable[index];
 
 #line 879
 	assertMsg(((entry->status_next & HASH_STAT_MASK) == HASH_STAT_HEAD), "(entry->status_next) = %i", entry->status_next);
@@ -583,7 +580,7 @@ static void SL_FreeString(unsigned int stringValue, RefString *refStr, unsigned 
 			assert((newEntry->status_next & HASH_STAT_MASK) == HASH_STAT_MOVABLE);
 			if (newEntry->str == stringValue)
 			{
-				scrStringGlob.hashTable[prev].status_next = scrStringGlob.hashTable[prev].status_next & HASH_STAT_MASK | newEntry->status_next & HASH_NEXT_MASK;
+				scrStringGlob.hashTable[prev].status_next = newEntry->status_next & HASH_NEXT_MASK | scrStringGlob.hashTable[prev].status_next & HASH_STAT_MASK;
 				break;
 			}
 			prev = newIndex;
@@ -608,7 +605,8 @@ void SL_RemoveRefToString(unsigned int stringValue)
 {
 	RefString *refStr = SL_GetString(stringValue);
 
-	SL_RemoveRefToStringOfLen(stringValue, SL_GetRefStringLen(refStr) + 1);
+	int len = SL_GetRefStringLen(refStr) + 1;
+	SL_RemoveRefToStringOfLen(stringValue, len);
 }
 
 void SL_RemoveAllRefToString(unsigned int stringValue)

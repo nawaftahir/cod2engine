@@ -213,6 +213,7 @@ int Com_RealTime( qtime_t *qtime )
 #undef Com_Memset
 #undef Com_Memcmp
 
+#ifndef _WIN64
 static void _copyDWord( unsigned int *dest, const unsigned int constant, const unsigned int count )
 {
 	__asm
@@ -447,6 +448,18 @@ skipA:
 }
 
 
+#else
+void Com_Memcpy( void *dest, const void *src, int count )
+{
+	memcpy( dest, src, count );
+}
+
+void Com_Memset( void *dest, int val, int count )
+{
+	memset( dest, val, count );
+}
+#endif
+#line 557
 qboolean Com_Memcmp(const void *src0, const void *src1, const unsigned int count)
 {
 	unsigned int i;
@@ -477,6 +490,7 @@ qboolean Com_Memcmp(const void *src0, const void *src1, const unsigned int count
 	return qtrue;
 }
 
+#ifndef _WIN64
 // kept out of line in retail as well as inlined into Com_Memcpy
 __forceinline void Com_Prefetch( const void *src, int count, e_prefetch type )
 {
@@ -509,3 +523,5 @@ skip:
 		break;
 	}
 }
+#endif
+#line 619

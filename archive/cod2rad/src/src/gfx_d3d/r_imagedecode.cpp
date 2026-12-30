@@ -182,7 +182,7 @@ static void Image_DecodeWavelet(GfxRawImage *image, const GfxImageFileHeader *im
         for (face = 0; face < faceCount; ++face)
         {
             from[face] = to[face];
-            to[face] = &pixels[face][totalSize - sizeForLevel];
+            to[face] = pixels[face] + totalSize - sizeForLevel;
             Wavelet_DecompressLevel(from[face], to[face], &decode);
             if (face == 0 && decode.mipLevel == 0)
                 Image_CopyBitmapData(image, imageFile, to[face]);
@@ -271,9 +271,9 @@ static void Image_DecompressDxt1_Internal(const DdsBlock_Dxt1_t *dxt1, GfxRawIma
         pixel[1].g = (byte)I_fround(g[1] * 255.0f);
         pixel[1].b = (byte)I_fround(b[1] * 255.0f);
         pixel[1].a = 255;
-        pixel[2].r = (byte)I_fround((r[0] + r[1]) * 127.5f);
-        pixel[2].g = (byte)I_fround((g[0] + g[1]) * 127.5f);
-        pixel[2].b = (byte)I_fround((b[0] + b[1]) * 127.5f);
+        pixel[2].r = (byte)I_fround(r[0] * 127.5f + r[1] * 127.5f);
+        pixel[2].g = (byte)I_fround(g[0] * 127.5f + g[1] * 127.5f);
+        pixel[2].b = (byte)I_fround(b[0] * 127.5f + b[1] * 127.5f);
         pixel[2].a = 255;
         pixel[3].r = 0;
         pixel[3].g = 0;
@@ -323,19 +323,19 @@ static void Image_DecompressDxt5(const byte *block, GfxRawImage *image, int x, i
     a[1] = dxt5->a1;
     if (dxt5->a0 > dxt5->a1)
     {
-        a[2] = (byte)I_fround((6 * dxt5->a0 + dxt5->a1) / 7.0f);
-        a[3] = (byte)I_fround((5 * dxt5->a0 + 2 * dxt5->a1) / 7.0f);
-        a[4] = (byte)I_fround((4 * dxt5->a0 + 3 * dxt5->a1) / 7.0f);
-        a[5] = (byte)I_fround((3 * dxt5->a0 + 4 * dxt5->a1) / 7.0f);
-        a[6] = (byte)I_fround((2 * dxt5->a0 + 5 * dxt5->a1) / 7.0f);
-        a[7] = (byte)I_fround((dxt5->a0 + 6 * dxt5->a1) / 7.0f);
+        a[2] = (byte)I_fround((6 * dxt5->a0 + dxt5->a1) * (1.0f / 7.0f));
+        a[3] = (byte)I_fround((5 * dxt5->a0 + 2 * dxt5->a1) * (1.0f / 7.0f));
+        a[4] = (byte)I_fround((4 * dxt5->a0 + 3 * dxt5->a1) * (1.0f / 7.0f));
+        a[5] = (byte)I_fround((3 * dxt5->a0 + 4 * dxt5->a1) * (1.0f / 7.0f));
+        a[6] = (byte)I_fround((2 * dxt5->a0 + 5 * dxt5->a1) * (1.0f / 7.0f));
+        a[7] = (byte)I_fround((dxt5->a0 + 6 * dxt5->a1) * (1.0f / 7.0f));
     }
     else
     {
-        a[2] = (byte)I_fround((4 * dxt5->a0 + dxt5->a1) / 5.0f);
-        a[3] = (byte)I_fround((3 * dxt5->a0 + 2 * dxt5->a1) / 5.0f);
-        a[4] = (byte)I_fround((2 * dxt5->a0 + 3 * dxt5->a1) / 5.0f);
-        a[5] = (byte)I_fround((dxt5->a0 + 4 * dxt5->a1) / 5.0f);
+        a[2] = (byte)I_fround((4 * dxt5->a0 + dxt5->a1) * (1.0f / 5.0f));
+        a[3] = (byte)I_fround((3 * dxt5->a0 + 2 * dxt5->a1) * (1.0f / 5.0f));
+        a[4] = (byte)I_fround((2 * dxt5->a0 + 3 * dxt5->a1) * (1.0f / 5.0f));
+        a[5] = (byte)I_fround((dxt5->a0 + 4 * dxt5->a1) * (1.0f / 5.0f));
         a[6] = 0;
         a[7] = 255;
     }

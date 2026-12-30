@@ -1,4 +1,4 @@
-# every compiled file in link order (the order retail places them in)
+# every compiled file in link order (the order retail places them in), for both exes
 SRCS := \
 	cod2map/aabbtree.cpp \
 	common/bspfile.c \
@@ -9,7 +9,7 @@ SRCS := \
 	cod2rad/compile.cpp \
 	cod2rad/geometry.cpp \
 	cod2rad/groundlight.cpp \
-	cod2rad/UNNAMED_tables.cpp \
+	cod2rad/harmonics.cpp \
 	cod2rad/lightgrid.cpp \
 	cod2rad/lighting.cpp \
 	cod2rad/lightmap_bleed.cpp \

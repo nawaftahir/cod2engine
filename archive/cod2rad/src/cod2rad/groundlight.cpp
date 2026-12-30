@@ -1,5 +1,5 @@
 #include "compile.h"
-#include "mapio.h"
+#include "groundlight.h"
 
 // ground light probe under a misc_model (retail 0x24 bytes, list at 0x566ea24)
 struct GroundLight_t
@@ -11,11 +11,7 @@ struct GroundLight_t
 	GroundLight_t *next;
 };
 
-int TraceTransport(int thread, const float *start, const float *dir, float dist, TransportHit_t *hit, float *normalOut);
-void Lighting_SampleColor(LmapDef_t *sample, float *out);
-float Lighting_LinearToGamma(float color);
 unsigned char Lighting_ColorToByte(float color);
-float ClampFloatA(float x, float minval, float maxval);
 extern "C" char *SetKeyValue(MapEntity_t *entity, const char *key, const char *value);
 
 
@@ -46,7 +42,7 @@ static bool GroundLight_Compute(const float *origin, float height, const float *
 		return false;
 
 	sun = options.sunDir;
-	sunScale = ClampFloatA(DotProduct(normal, sun), 0.0f, 1.0f);
+	sunScale = ClampFloat(DotProduct(normal, sun), 0.0f, 1.0f);
 	color[0] = 0.0f;
 	color[1] = 0.0f;
 	color[2] = 0.0f;
@@ -65,10 +61,10 @@ static bool GroundLight_Compute(const float *origin, float height, const float *
 		}
 	}
 	*alpha *= 0.25f;
-	*alpha = ClampFloatA(Lighting_LinearToGamma(*alpha) * sunScale, 0.0f, 1.0f);
-	color[0] = ClampFloatA(Lighting_LinearToGamma(color[0]), 0.0f, 1.0f);
-	color[1] = ClampFloatA(Lighting_LinearToGamma(color[1]), 0.0f, 1.0f);
-	color[2] = ClampFloatA(Lighting_LinearToGamma(color[2]), 0.0f, 1.0f);
+	*alpha = ClampFloat(Lighting_LinearToGamma(*alpha) * sunScale, 0.0f, 1.0f);
+	color[0] = ClampFloat(Lighting_LinearToGamma(color[0]), 0.0f, 1.0f);
+	color[1] = ClampFloat(Lighting_LinearToGamma(color[1]), 0.0f, 1.0f);
+	color[2] = ClampFloat(Lighting_LinearToGamma(color[2]), 0.0f, 1.0f);
 	return true;
 }
 
@@ -117,9 +113,9 @@ void GroundLight_Add(MapEntity_t *ent, const float *origin, float height, const 
 	gl->origin[0] = origin[0];
 	gl->origin[1] = origin[1];
 	gl->origin[2] = origin[2];
-	gl->dir[0] = dir[0];
-	gl->dir[1] = dir[1];
-	gl->dir[2] = dir[2];
+	VectorCopy(dir, gl->dir);
+
+
 	gl->height = height;
 	gl->next = groundLights;
 	groundLights = gl;

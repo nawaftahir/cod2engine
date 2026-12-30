@@ -12,8 +12,8 @@ __declspec(dllimport) void __stdcall DebugBreak(void);
 #define Assert(expr) \
     { \
         static char s_assertDisable = 0; \
-        if (!(expr) && !s_assertDisable) { \
-            switch (MyAssertHandler(#expr, "\\projects\\cod2src\\src\\xanim\\xmodel_utils.cpp", __LINE__, 0, 1)) { \
+        if ( !(expr) ) { if ( s_assertDisable ) {} else  { \
+            switch (MyAssertHandler(#expr, __FILE__, __LINE__, 0, 1)) { \
             case 0: \
                 DebugBreak(); \
                 break; \
@@ -21,14 +21,14 @@ __declspec(dllimport) void __stdcall DebugBreak(void);
                 s_assertDisable = 1; \
                 break; \
             } \
-        } \
+        } } else {} \
     }
 
 #define AssertAt(expr, line) \
     { \
         static char s_assertDisable = 0; \
-        if (!(expr) && !s_assertDisable) { \
-            switch (MyAssertHandler(#expr, "\\projects\\cod2src\\src\\xanim\\xmodel_utils.cpp", line, 0, 1)) { \
+        if ( !(expr) ) { if ( s_assertDisable ) {} else  { \
+            switch (MyAssertHandler(#expr, __FILE__, line, 0, 1)) { \
             case 0: \
                 DebugBreak(); \
                 break; \
@@ -36,14 +36,14 @@ __declspec(dllimport) void __stdcall DebugBreak(void);
                 s_assertDisable = 1; \
                 break; \
             } \
-        } \
+        } } else {} \
     }
 
 #define AssertMsgAt(expr, fmt, a1, a2, line) \
     { \
         static char s_assertDisable = 0; \
-        if (!(expr) && !s_assertDisable) { \
-            switch (MyAssertHandler(va("%s\n\t%s", #expr, va(fmt, a1, a2)), "\\projects\\cod2src\\src\\xanim\\xmodel_utils.cpp", line, 0, 1)) { \
+        if ( !(expr) ) { if ( s_assertDisable ) {} else  { \
+            switch (MyAssertHandler(va("%s\n\t%s", #expr, va(fmt, a1, a2)), __FILE__, line, 0, 1)) { \
             case 0: \
                 DebugBreak(); \
                 break; \
@@ -51,7 +51,7 @@ __declspec(dllimport) void __stdcall DebugBreak(void);
                 s_assertDisable = 1; \
                 break; \
             } \
-        } \
+        } } else {} \
     }
 
 #define MAX_LODS 4

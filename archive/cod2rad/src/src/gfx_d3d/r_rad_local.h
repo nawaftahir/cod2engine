@@ -15,7 +15,7 @@ extern "C" void *Z_MallocInternal(int size);
 #define sanity(expr) \
 	{ \
 		static bool s_assertDisable = false; \
-		if ( !(expr) && !s_assertDisable ) \
+		if ( !(expr) ) { if ( s_assertDisable ) {} else  \
 		{ \
 			switch ( MyAssertHandler( #expr, __FILE__, __LINE__, 1, 1 ) ) \
 			{ \
@@ -26,7 +26,7 @@ extern "C" void *Z_MallocInternal(int size);
 				s_assertDisable = true; \
 				break; \
 			} \
-		} \
+		} } else {} \
 	}
 #define sanityFail(msg) assertFailMsg(1, msg)
 

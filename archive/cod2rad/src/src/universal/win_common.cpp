@@ -60,6 +60,8 @@ int Sys_RemoveDirTree(const char *dir)
 
 	return _rmdir(dir) != -1;
 }
+#line 64
+
 
 char *Sys_Cwd(void)
 {
@@ -87,8 +89,7 @@ char *Sys_DefaultInstallPath(void)
 	HMODULE hModule;
 	int len;
 
-	if (installPath[0])
-		return installPath;
+	if (!installPath[0]) {
 
 	hModule = GetModuleHandleA(NULL);
 	len = GetModuleFileNameA(hModule, installPath, sizeof(installPath));
@@ -103,6 +104,7 @@ char *Sys_DefaultInstallPath(void)
 		len--;
 	}
 	installPath[len] = 0;
+	}
 	return installPath;
 }
 
@@ -110,7 +112,7 @@ void Sys_ListFilteredFiles(const char *basedir, const char *subdirs, const char 
 {
 	char search[MAX_OSPATH];
 	char filename[MAX_OSPATH];
-	intptr_t findhandle;
+	int findhandle;
 	struct _finddata_t findinfo;
 
 	if (*numfiles >= MAX_FOUND_FILES - 1)
@@ -166,7 +168,7 @@ char **Sys_ListFiles(const char *directory, const char *extension, const char *f
 	char **listCopy;
 	char *list[MAX_FOUND_FILES];
 	struct _finddata_t findinfo;
-	intptr_t findhandle;
+	int findhandle;
 	int flag;
 	int i;
 
@@ -270,7 +272,7 @@ void Sys_FreeFileList(char **list)
 /* Window CRT directory walk from the 32-bit cod2rad evidence. */
 int Sys_DirectoryHasContents(const char *directory)
 {
-    intptr_t findhandle;
+    int findhandle;
     char search[MAX_OSPATH];
     struct _finddata_t finddata;
 
@@ -291,3 +293,22 @@ int Sys_DirectoryHasContents(const char *directory)
 
     return 0;
 }
+
+// The tools have no stream thread: these are stubs or plain file calls.
+
+void Sys_InitStreamThread() {}
+void Sys_ShutdownStreamThread() {}
+void Sys_BeginStreamedFile(int f, int readAhead) {}
+void Sys_EndStreamedFile(int f) {}
+
+void Sys_StreamedRead(void *buffer, int size, int count, int f)
+{
+    FS_Read(buffer, count * size, f);
+}
+
+int Sys_StreamSeek(fileHandle_t f, int offset, int origin)
+{
+	return FS_SeekInternal(f, offset, origin);
+}
+#line 312
+

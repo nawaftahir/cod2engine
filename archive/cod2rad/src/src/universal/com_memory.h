@@ -26,7 +26,9 @@ struct hunkHeader_t
 	unsigned int magic;
 	int size;
 	const char *name;
+#ifndef _WIN64
 	int dummy;
+#endif
 };
 
 #pragma pack(push, 1)

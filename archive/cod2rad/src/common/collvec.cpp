@@ -18,8 +18,8 @@ static void MakeCollisionVec(const float *dir0, const float *dir1, const float *
 	normal[1] = dir0[2] * dir1[0] - dir0[0] * dir1[2];
 	normal[2] = dir0[0] * dir1[1] - dir0[1] * dir1[0];
 
-	dist = ((edgePt0[2] + edgePt1[2]) * normal[2] + (edgePt0[1] + edgePt1[1]) * normal[1] + (edgePt0[0] + edgePt1[0]) * normal[0]) * 0.5;
-	scale = apexPt[2] * normal[2] + apexPt[1] * normal[1] + apexPt[0] * normal[0] - dist;
+	dist = ((edgePt0[1] + edgePt1[1]) * normal[1] + (edgePt0[0] + edgePt1[0]) * normal[0] + (edgePt0[2] + edgePt1[2]) * normal[2]) * 0.5;
+	scale = apexPt[1] * normal[1] + apexPt[0] * normal[0] + apexPt[2] * normal[2] - dist;
 
 #line 16
 	radAssertVa(scale > 0, s_assertDisable_MakeCollisionVec, "scale = %lg", scale);

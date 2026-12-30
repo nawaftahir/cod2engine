@@ -84,7 +84,7 @@ static bool LUDecompose( double ( *a )[3], int *pivot )
 }
 
 /* solves lu * x = b in place */
-static void LUSolve( const double *lu, double *b, const int *pivot )
+static void LUSolve( const double *lu, const int *pivot, double *b )
 {
 	int i, j, first;
 	double sum;
@@ -128,13 +128,13 @@ static void LinearMapping_Refine( const double ( *a )[3], const double *b, doubl
 			r[i] += a[i][j] * x[j];
 	}
 
-	LUSolve( lu[0], r, pivot );
+	LUSolve( lu[0], pivot, r );
 
 	for ( i = 0; i < 3; i++ )
 		x[i] -= r[i];
 }
 
-static void LinearMapping_Apply( const double ( *a )[3], const double ( *lu )[3], const int *pivot, float *vec, float b0, float b1, float b2, int ix, int iy, int iz )
+static void LinearMapping_Apply( const double ( *a )[3], const double ( *lu )[3], const int *pivot, float b0, float b1, float b2, float *vec, int ix, int iy, int iz )
 {
 	double x[3];
 	double b[3];
@@ -146,7 +146,7 @@ static void LinearMapping_Apply( const double ( *a )[3], const double ( *lu )[3]
 	b[1] = b1;
 	b[2] = b2;
 
-	LUSolve( lu[0], x, pivot );
+	LUSolve( lu[0], pivot, x );
 	LinearMapping_Refine( a, b, x, lu, pivot );
 
 	vec[ix] = (float)x[0];
@@ -185,5 +185,5 @@ void LinearMapping_Solve( linmap_t *solver, float b0, float b1, float b2, float 
 #line 189
 	assert( solver );
 
-	LinearMapping_Apply( solver->a, solver->lu, solver->pivot, out, b0, b1, b2, solver->axis[0], solver->axis[1], solver->axis[2] );
+	LinearMapping_Apply( solver->a, solver->lu, solver->pivot, b0, b1, b2, out, solver->axis[0], solver->axis[1], solver->axis[2] );
 }

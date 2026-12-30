@@ -146,7 +146,7 @@ FILE *SafeOpenWrite(const char *filename)
 	return f;
 }
 
-FILE *SafeOpenRead(const char *filename)
+extern "C" FILE *SafeOpenRead(const char *filename)
 {
 	FILE *f;
 
@@ -158,9 +158,9 @@ FILE *SafeOpenRead(const char *filename)
 	return f;
 }
 
-void SafeRead(FILE *f, void *buffer, int count)
+extern "C" void SafeRead(FILE *f, void *buffer, int count)
 {
-	int read;
+	size_t read;
 #line 171
 	assertMsg((count > 0), "(count) = %i", count);
 	read = fread(buffer, 1, count, f);
@@ -170,7 +170,7 @@ void SafeRead(FILE *f, void *buffer, int count)
 
 extern "C" void SafeWrite(FILE *f, const void *buffer, int count)
 {
-	int wrote;
+	size_t wrote;
 #line 182
 	assertMsg((count >= 0), "(count) = %i", count);
 	wrote = fwrite(buffer, 1, count, f);
@@ -519,8 +519,9 @@ void CreatePathFromMaps(const char *path)
 	if (!prev || prev == fullpath)
 		Error("There should be two folders below '%s' in a proper install\n", baseDir);
 
-	memcpy(qdir, fullpath, prev - fullpath);
-	qdir[prev - fullpath] = '\0';
+	len = prev - fullpath;
+	memcpy(qdir, fullpath, len);
+	qdir[len] = '\0';
 
 	i = 0;
 	while (prev[i] != '/' && prev[i])
@@ -548,40 +549,85 @@ void CreatePathFromMaps(const char *path)
 	}
 }
 
-// CoD4 cmdlib ReplacePathComponent (qdir is CoD4's g_installDir); unused here
-void ReplacePathComponent(char *path, const char *oldName, const char *newName)
+void SetQdirFromPath(char *path, const char *baseDirName, const char *newBaseDir)
 {
-	int tailLen;
 	char temp[1024];
-	int nameLen;
-	char *tail;
-	char *pos;
-	unsigned i;
+	char *c;
+	const char *sep;
+	int len;
 
-	nameLen = I_strlen(oldName);
-
-	for (pos = path + strlen(path) - 1; pos != path; pos--)
+	len = strlen(baseDirName);
+	for (c = path + strlen(path) - 1; c != path; c--)
 	{
-		if (I_strnicmp(pos, oldName, nameLen) != 0)
-			continue;
+		size_t i;
 
-		tailLen = 1;
-		for (tail = pos + nameLen; *tail && *tail != '/' && *tail != '\\'; tail++)
-			tailLen++;
-
-		memset(temp, 0, sizeof(temp));
-		strncpy(temp, path, (size_t)(pos - path));
-		strcat(temp, newName);
-		strcat(temp, tail);
-
-		for (i = 0; i < strlen(qdir); i++)
+		if (!I_strnicmp(c, baseDirName, len))
 		{
-			if (temp[i] == '\\')
-				temp[i] = '/';
+			sep = c + len;
+			while (*sep && *sep != '/' && *sep != '\\')
+				sep++;
+			memset(temp, 0, sizeof(temp));
+			strncpy(temp, path, c - path);
+			strcat(temp, newBaseDir);
+			strcat(temp, sep);
+			for (i = 0; i < strlen(qdir); i++)
+			{
+				if (temp[i] == '\\')
+					temp[i] = '/';
+			}
+			strcpy(path, temp);
 		}
-
-		strcpy(path, temp);
 	}
+}
+
+void Q_getwd(char *out);
+
+char *ExpandArg(const char *path)
+{
+	static char full[1024];
+
+	if (path[0] != '/' && path[0] != '\\' && path[1] != ':')
+	{
+		Q_getwd(full);
+		strcat(full, path);
+	}
+	else
+	{
+		strcpy(full, path);
+	}
+	return full;
+}
+
+char *ExpandPath(const char *path)
+{
+	static char full[1024];
+
+	if (!qdir)
+		Error("ExpandPath called without qdir set");
+
+	if (path[0] == '/' || path[0] == '\\' || path[1] == ':')
+	{
+		strcpy(full, path);
+		return full;
+	}
+	sprintf(full, "%s%s", qdir, path);
+	return full;
+}
+
+char *ExpandGamePath(const char *path)
+{
+	static char full[1024];
+
+	if (!qdir)
+		Error("ExpandGamePath called without qdir set");
+
+	if (path[0] == '/' || path[0] == '\\' || path[1] == ':')
+	{
+		strcpy(full, path);
+		return full;
+	}
+	sprintf(full, "%s%s", gamedir, path);
+	return full;
 }
 
 extern "C" char *copystring(const char *s)
@@ -602,6 +648,21 @@ double I_FloatTime(void)
 	return t;
 }
 
+void Q_getwd(char *out)
+{
+	int i = 0;
+
+	_getcwd(out, 256);
+	strcat(out, "\\");
+	while (out[i])
+	{
+		if (out[i] == '\\')
+			out[i] = '/';
+		i++;
+	}
+}
+
+#ifndef _WIN64 // the 64-bit exe has this in a file of its own, linked last
 // installDir -> fs_basepath, baseGame -> fs_basegame, game -> fs_game
 void InitFilesystem(const char *installDir, const char *game, const char *baseGame)
 {
@@ -617,14 +678,18 @@ void InitFilesystem(const char *installDir, const char *game, const char *baseGa
 }
 
 #include <new>
+#endif
 
-/* stand-in, text unknown: retail's Rich header counts one oldnames alias (strlwr), operator new[] and
-   delete[] and one more C object (puts) that no surviving code uses; stripped by /OPT:REF, so no code ships. */
-void UNNAMED_CmdlibStripped(char *text)
+/* stand-in, text unknown: both Rich headers count runtime objects that no surviving code uses. One oldnames alias
+   (strlwr), operator new[] and delete[], and C objects: 1 in the 32-bit exe, 3 in the 64-bit one. fprintf (1 and 2)
+   with feof (a macro in the 7.1 headers, so 0 and 1) gives both counts. Stripped by /OPT:REF, so no code ships. */
+void UNNAMED_CmdlibStripped(FILE *f, char *text)
 {
 	char *copy = new char[strlen(text) + 1];
 	strcpy(copy, text);
 	strlwr(copy);
-	puts(copy);
+	if (!feof(f))
+		fprintf(f, "%s\n", copy);
 	delete[] copy;
 }
+

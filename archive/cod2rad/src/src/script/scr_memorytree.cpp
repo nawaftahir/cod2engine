@@ -337,63 +337,17 @@ static bool MT_RemoveMemoryNode( int oldNode, int size )
 	nodeNum = 0;
 	level = MEMORY_NODE_COUNT;
 	parentNode = &scrMemTreeGlob.head[size];
-	for (node = *parentNode; node; node = *parentNode)
+	while (1)
 	{
+		node = *parentNode;
+		if (!node)
+		{
+			return false;
+		}
 		if (oldNode == node)
 		{
-			oldNodeValue = scrMemTreeGlob.nodes[oldNode];
-
-			while (1)
-			{
-				if (!oldNodeValue.prev)
-				{
-					oldNode = oldNodeValue.next;
-					*parentNode = oldNode;
-
-					if (!oldNode)
-					{
-						return true;
-					}
-
-					parentNode = &scrMemTreeGlob.nodes[oldNode].next;
-				}
-				else if (!oldNodeValue.next)
-				{
-					oldNode = oldNodeValue.prev;
-					*parentNode = oldNode;
-					parentNode = &scrMemTreeGlob.nodes[oldNode].prev;
-				}
-				else
-				{
-					prevScore = MT_GetScore(oldNodeValue.prev);
-					nextScore = MT_GetScore(oldNodeValue.next);
-
-#line 406
-					assert(prevScore != nextScore);
-
-					if (prevScore < nextScore)
-					{
-						oldNode = oldNodeValue.next;
-						*parentNode = oldNode;
-						parentNode = &scrMemTreeGlob.nodes[oldNode].next;
-					}
-					else
-					{
-						oldNode = oldNodeValue.prev;
-						*parentNode = oldNode;
-						parentNode = &scrMemTreeGlob.nodes[oldNode].prev;
-					}
-				}
-
-#line 421
-				assert(oldNode);
-
-				tempNodeValue = oldNodeValue;
-				oldNodeValue = scrMemTreeGlob.nodes[oldNode];
-				scrMemTreeGlob.nodes[oldNode] = tempNodeValue;
-			}
+			break;
 		}
-
 		if (oldNode == nodeNum)
 		{
 			return false;
@@ -412,7 +366,57 @@ static bool MT_RemoveMemoryNode( int oldNode, int size )
 		}
 	}
 
-	return false;
+	oldNodeValue = scrMemTreeGlob.nodes[oldNode];
+
+	while (1)
+	{
+		if (!oldNodeValue.prev)
+		{
+			oldNode = oldNodeValue.next;
+			*parentNode = oldNode;
+
+			if (!oldNode)
+			{
+				return true;
+			}
+
+			parentNode = &scrMemTreeGlob.nodes[oldNode].next;
+		}
+		else if (!oldNodeValue.next)
+		{
+			oldNode = oldNodeValue.prev;
+			*parentNode = oldNode;
+			parentNode = &scrMemTreeGlob.nodes[oldNode].prev;
+		}
+		else
+		{
+			prevScore = MT_GetScore(oldNodeValue.prev);
+			nextScore = MT_GetScore(oldNodeValue.next);
+
+#line 406
+			assert(prevScore != nextScore);
+
+			if (prevScore < nextScore)
+			{
+				oldNode = oldNodeValue.next;
+				*parentNode = oldNode;
+				parentNode = &scrMemTreeGlob.nodes[oldNode].next;
+			}
+			else
+			{
+				oldNode = oldNodeValue.prev;
+				*parentNode = oldNode;
+				parentNode = &scrMemTreeGlob.nodes[oldNode].prev;
+			}
+		}
+
+#line 421
+		assert(oldNode);
+
+		tempNodeValue = oldNodeValue;
+		oldNodeValue = scrMemTreeGlob.nodes[oldNode];
+		scrMemTreeGlob.nodes[oldNode] = tempNodeValue;
+	}
 }
 
 /*
@@ -545,7 +549,7 @@ static int MT_GetSize( int numBytes )
 	if ( numBytes < MEMORY_NODE_COUNT )
 	{
 		numBuckets = (numBytes + 7) / 8 - 1;
-		size = numBuckets <= 256 - 1 ? scrMemTreeGlob.logBits[numBuckets] : scrMemTreeGlob.logBits[numBuckets >> 8] + 8;
+		if ( numBuckets <= 255 ) return scrMemTreeGlob.logBits[numBuckets]; return scrMemTreeGlob.logBits[numBuckets >> 8] + 8;
 	}
 	else
 	{
@@ -745,10 +749,10 @@ MT_InitForceAlloc
 */
 byte *MT_InitForceAlloc()
 {
-	memset(scrMemTreeDebugGlob.mt_usage, 0, sizeof(scrMemTreeDebugGlob.mt_usage));
-
 	scrMemTreeGlob.totalAlloc = 0;
 	scrMemTreeGlob.totalAllocBuckets = 0;
+	memset(scrMemTreeDebugGlob.mt_usage, 0, sizeof(scrMemTreeDebugGlob.mt_usage));
+
 
 	memset(scrMemTreeDebugGlob.mt_usage_size, 0, sizeof(scrMemTreeDebugGlob.mt_usage_size));
 

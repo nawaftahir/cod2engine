@@ -1,11 +1,11 @@
 #include "lighting.h"
+#include "pointlights.h"
 #include "../common/threads.h"
 #include "cmdline.h"
+#include "compile.h"
+#include "lightmap_bleed.h"
 #include <math.h>
 #include <string.h>
-#include <windows.h>
-
-
 #undef IS_NAN
 #define IS_NAN(x) (((*(int *)&(x)) & (255 << 23)) == (255 << 23))
 #define radAssertVa2(cond, flag, fmt, a1, a2) RAD_ASSERT(cond, flag, va("%s\n\t%s", #cond, va(fmt, a1, a2)))
@@ -14,7 +14,7 @@
 // as RAD_ASSERT with 1 for the fourth handler argument
 #define RAD_ASSERT1(cond, flag, msg) \
 	{ \
-		if (!(cond) && !(flag)) \
+		if ( !(cond) ) { if ( (flag) ) {} else  \
 		{ \
 			switch (MyAssertHandler(msg, __FILE__, __LINE__, 1, 1)) \
 			{ \
@@ -25,20 +25,20 @@
 				(flag) = 1; \
 				break; \
 			} \
-		} \
+		} } else {} \
 	}
 
 LightingGlob_t lightingGlob;
 
-// unreferenced luma weights at the start of retail lighting .rdata (0x441704); name unknown
+// luma weights at the start of retail lighting .rdata (0x441704); name unknown
 extern const float UNNAMED_00441704[3] = { 0.299f, 0.587f, 0.114f };
 
 // assert flags are function statics (retail .bss order, 0x566ea78...)
 
 extern "C" int numLightBytes;
 extern "C" unsigned char lightBytes[];
-#include "pointlights.h"
-extern void FUN_004100a0(int lmapCount, int threads);
+
+
 extern void *operator new(size_t size);
 
 void Lighting_UseLightmap(int lmapIndex)
@@ -57,10 +57,10 @@ void Lighting_AllocLightmaps()
 #line 54
 	radAssertMsg((lightingGlob.lmapCount >= 0), f7a, "(lightingGlob.lmapCount) = %i", lightingGlob.lmapCount);
 
-	lightingGlob.lmapDefs = (LmapDef_t *)operator new(lightingGlob.lmapCount * 0x600000);
+	lightingGlob.lmapDefs = new LmapPage_t[lightingGlob.lmapCount];
 	if (!lightingGlob.lmapDefs)
-		Error("Couldn't allocate %g MB for lightmap data in %i lightmaps\n", lightingGlob.lmapCount * 6.0f, lightingGlob.lmapCount);
-	memset(lightingGlob.lmapDefs, 0, lightingGlob.lmapCount * 0x600000);
+		Error("Couldn't allocate %g MB for lightmap data in %i lightmaps\n", lightingGlob.lmapCount * (sizeof(LmapPage_t) / (1024.0f * 1024.0f)), lightingGlob.lmapCount);
+	memset(lightingGlob.lmapDefs, 0, lightingGlob.lmapCount * sizeof(lightingGlob.lmapDefs[0]));
 
 	lightingGlob.lightSlots = PointLight_Count() + 2;
 }
@@ -83,7 +83,7 @@ void Lighting_Sample(int lmapIndex, float sScaledByMin, float tScaledByMin, Lmap
 #line 77
 	radAssertMsg((t >= 0 && t < ((512 < 1024) ? 512 : 1024)), f7b, "(tScaledByMin) = %g", tScaledByMin);
 
-	*sample = &lightingGlob.lmapDefs[((lmapIndex * 512 + t) * 512) + s];
+	*sample = &lightingGlob.lmapDefs[lmapIndex].defs[t][s];
 }
 
 void Lighting_SubSample(int lmapIndex, float sScaledByMax, float tScaledByMax, LmapSubSample_t *subSample)
@@ -106,12 +106,12 @@ void Lighting_SubSample(int lmapIndex, float sScaledByMax, float tScaledByMax, L
 
 	subSample->fracS = s & 1;
 	subSample->fracT = t & 1;
-	subSample->sample = &lightingGlob.lmapDefs[((lmapIndex * 512 + t / 2) * 512) + s / 2];
+	subSample->sample = &lightingGlob.lmapDefs[lmapIndex].defs[t / 2][s / 2];
 }
 
 void Lighting_DispatchSample(int sampleIndex, int threadIndex)
 {
-	LmapDef_t *def = &lightingGlob.lmapDefs[sampleIndex];
+	LmapDef_t *def = &lightingGlob.lmapDefs[0].defs[0][sampleIndex];
 
 	if (def->areaX2 != 0.0f)
 		lightingGlob.sampleFunc(def, threadIndex);
@@ -119,7 +119,7 @@ void Lighting_DispatchSample(int sampleIndex, int threadIndex)
 
 void Lighting_DispatchMap(int lmapIndex, int threadIndex)
 {
-	LmapDef_t *lmap = (LmapDef_t *)((char *)lightingGlob.lmapDefs + lmapIndex * 0x600000);
+	LmapDef_t *lmap = lightingGlob.lmapDefs[lmapIndex].defs[0];
 
 	lightingGlob.mapFunc(lmap, lmapIndex, threadIndex);
 }
@@ -168,7 +168,7 @@ void Lighting_AllocSamples()
 #line 163
 	radAssertVa2(lightingGlob.usefulSampleCount <= lightingGlob.totalSampleCount, f84, "%i %i", lightingGlob.usefulSampleCount, lightingGlob.totalSampleCount);
 
-	lightingGlob.sampleVars = (SampleVars_t *)operator new(lightingGlob.usefulSampleCount * sizeof(SampleVars_t));
+	lightingGlob.sampleVars = new SampleVars_t[lightingGlob.usefulSampleCount];
 	bytes = lightingGlob.usefulSampleCount * sizeof(SampleVars_t);
 	if (!lightingGlob.sampleVars)
 		Error("Couldn't allocate %.2g MB for %i useful lighting samples", bytes * 9.5367431640625e-07f, lightingGlob.usefulSampleCount);
@@ -242,19 +242,14 @@ static void Lighting_WriteTexel(int lmapIndex, int t, const unsigned char bytes[
 	unsigned char *sub;
 	int i, j;
 
-	dst[0x000000] = bytes[0][0];
-	dst[0x000001] = bytes[0][1];
-	dst[0x000002] = bytes[0][2];
-	dst[0x000003] = bytes[0][3];
-	dst[0x100000] = bytes[1][0];
-	dst[0x100001] = bytes[1][1];
-	dst[0x100002] = bytes[1][2];
-	dst[0x100003] = bytes[1][3];
-	dst[0x200000] = bytes[2][0];
-	dst[0x200001] = bytes[2][1];
-	dst[0x200002] = bytes[2][2];
-	dst[0x200003] = bytes[2][3];
-
+	for (i = 0; i < 3; i++)
+	{
+		dst[0] = bytes[i][0];
+		dst[1] = bytes[i][1];
+		dst[2] = bytes[i][2];
+		dst[3] = bytes[i][3];
+		dst += 0x100000;
+	}
 	sub = &lightBytes[0x300000 + (((lmapIndex << 11) + t) * 1024 + s) * 2];
 	for (i = 0; i < 2; i++)
 	{
@@ -287,18 +282,8 @@ void Lighting_ApplyContrast(int sampleCount, int baseIndex, const float (*srcSam
 	maxIntensity = -3.402823466e+38f;
 	for (i = 0; i < sampleCount; i++)
 	{
-		float *d = dstColors[i];
-		const float *s = srcSamples[i];
-		const float *c = dstColors[i];
-		float g = c[1]; // stand-in: unused, these two reads only set the compiler's term order below
-		float b = c[2];
-
-		d[0] = options.pad4c[0] + srcSamples[i][0];
-		d[1] = options.pad4c[1] + s[1];
-		d[2] = options.pad4c[2] + s[2];
-		intensity[i] = c[1] * 0.587f;
-		intensity[i] += c[2] * 0.114f;
-		intensity[i] += dstColors[i][0] * 0.299f;
+		VectorAdd(options.pad4c, srcSamples[i], dstColors[i]);
+		intensity[i] = DotProduct(dstColors[i], UNNAMED_00441704);
 		if (minIntensity > intensity[i])
 			minIntensity = intensity[i];
 		if (maxIntensity < intensity[i])
@@ -317,24 +302,19 @@ void Lighting_ApplyContrast(int sampleCount, int baseIndex, const float (*srcSam
 	if (contrast == 0.0f || contrast >= 0.5f)
 		return;
 
-	scale = pow(contrast + contrast, -options.contrastGain);
+	scale = pow(contrast * 2.0f, -options.contrastGain);
 	for (i = 0; i < sampleCount; i++)
 	{
 		float adjusted = (intensity[i] - base) * scale + base;
-		float *d = dstColors[i];
 
 		if (adjusted <= 0.0f)
 		{
-			d[0] = 0.0f;
-			d[1] = 0.0f;
-			d[2] = 0.0f;
+			VectorClear(dstColors[i]);
 		}
 		else
 		{
 			adjusted = adjusted / intensity[i];
-			d[0] *= adjusted;
-			d[1] *= adjusted;
-			d[2] *= adjusted;
+			VectorScale(dstColors[i], adjusted, dstColors[i]);
 		}
 	}
 }
@@ -354,7 +334,7 @@ static void Lighting_WriteSample(int lmapIndex, int s, int t)
 	float colors[4][3];
 	float sub[2][2];
 	unsigned char bytes[3][4];
-	LmapDef_t *sample = &lightingGlob.lmapDefs[((lmapIndex * 512 + t) * 512) + s];
+	LmapDef_t *sample = &lightingGlob.lmapDefs[lmapIndex].defs[t][s];
 	int c, i;
 
 	if (sample->areaX2 > 0.0f)
@@ -362,7 +342,7 @@ static void Lighting_WriteSample(int lmapIndex, int s, int t)
 #line 362
 		radAssert(sample->vars, f91);
 
-		Lighting_ApplyContrast(4, 0, sample->vars->subColor, colors);
+		Lighting_ApplyContrast(4, 0, sample->vars->incident, colors);
 		for (c = 0; c < 3; c++)
 			for (i = 0; i < 4; i++)
 				bytes[c][i] = Lighting_ColorToGammaByte(colors[i][c]);
@@ -392,7 +372,7 @@ static void Lighting_AllocAntiBleed()
 { static char f93 = 0; static char f92 = 0;
 	int antiBleedIndex;
 	int bytes = (lightingGlob.totalSampleCount - lightingGlob.usefulSampleCount) * sizeof(SampleVars_t);
-	SampleVars_t *antiBleed = (SampleVars_t *)operator new(bytes);
+	SampleVars_t *antiBleed = new SampleVars_t[lightingGlob.totalSampleCount - lightingGlob.usefulSampleCount];
 	int lmapIndex, s, t;
 
 	if (!antiBleed)
@@ -406,7 +386,7 @@ static void Lighting_AllocAntiBleed()
 		{
 			for (s = 0; s < 512; s++)
 			{
-				LmapDef_t *def = &lightingGlob.lmapDefs[((lmapIndex * 512 + t) * 512) + s];
+				LmapDef_t *def = &lightingGlob.lmapDefs[lmapIndex].defs[t][s];
 
 				if (!def->vars)
 				{
@@ -427,35 +407,4 @@ void Lighting_FindBleeding(int threads)
 	FUN_004100a0(lightingGlob.lmapCount, threads);
 }
 
-bool Lighting_AverageSubValues(const LmapDef_t *def, float *out)
-{
-	float sum = 0.0f;
-	float count = 0.0f;
-	int i, j;
 
-	for (i = 0; i < 2; i++)
-	{
-		for (j = 0; j < 2; j++)
-		{
-			float weight = def->subWeight[i * 2 + j];
-
-			if (weight > 0.0f)
-			{
-				float value = Lighting_LinearToGamma(def->vars->subValue[i * 2 + j]);
-
-				if (value < 0.0f)
-					value = 0.0f;
-				else if (value > 1.0f)
-					value = 1.0f;
-				sum += value;
-				count += 1.0f;
-			}
-		}
-	}
-
-	if (count == 0.0f)
-		return false;
-
-	*out = Lighting_GammaToLinear(sum / count);
-	return true;
-}

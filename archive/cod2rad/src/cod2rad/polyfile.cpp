@@ -10,11 +10,15 @@
 extern "C" char *GetPolyFileExtension();
 void StripExtension(char *path);
 
-void FUN_00413a80(const char *mapName)
+void LoadPolyFile(const char *mapName)
 {
 	vec3_t xyz[16];
 	vec2_t st[16];
+#ifdef _WIN64
+	char filename[64];
+#else
 	char filename[256];
+#endif
 	char line[1024];
 	char token[1024];
 	MskMaterial_t *mskMtl;

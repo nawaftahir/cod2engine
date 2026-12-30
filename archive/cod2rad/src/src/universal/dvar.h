@@ -48,20 +48,15 @@ union DvarLimits
 	} decimal;
 };
 
-typedef struct
+union DvarValue
 {
-	union
-	{
-		bool boolean;
-		int integer;
-		float decimal;
-		// vector dvars point to a separately allocated vec4, which keeps
-		// sizeof(dvar_t) at 36
-		float *vector;
-		const char *string;
-		unsigned char color[4];
-	};
-} DvarValue;
+	bool boolean;
+	int integer;
+	float decimal;
+	float *vector;
+	const char *string;
+	unsigned char color[4];
+};
 
 typedef struct dvar_s
 {

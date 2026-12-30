@@ -17,7 +17,7 @@ typedef struct AabbTreeBuilder_s {
 	void *itemData;
 	int itemCount;
 	int itemStride;
-	void *hasBoundsData;
+	int hasBoundsData;
 	float *itemMins;
 	float *itemMaxs;
 	AabbTreeNode_t *nodes;
@@ -33,7 +33,7 @@ typedef struct AabbTreeBuilder_s {
 // retail shape: one ignore byte per assert; fatal flag 0 / 1
 #define ABT_ASSERT(cond, flag, fatal) \
 	do { \
-		if ( !(cond) && !(flag) ) \
+		if ( !(cond) ) { if ( (flag) ) {} else  \
 		{ \
 			switch ( MyAssertHandler( #cond, __FILE__, __LINE__, fatal, 1 ) ) \
 			{ \
@@ -44,7 +44,7 @@ typedef struct AabbTreeBuilder_s {
 				(flag) = 1; \
 				break; \
 			} \
-		} \
+		} } else {} \
 	} while (0)
 #define Assert(cond, flag) ABT_ASSERT(cond, flag, 0)
 #define AssertFatal(cond, flag) ABT_ASSERT(cond, flag, 1)

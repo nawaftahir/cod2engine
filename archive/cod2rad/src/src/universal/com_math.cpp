@@ -2,7 +2,7 @@
 #include "assertive.h"
 #include "../xanim/xanim_public.h"
 #pragma optimize("p", on)
-void PerpendicularVector( vec3_t dst, const vec3_t src );
+void PerpendicularVector( const vec3_t src, vec3_t dst );
 
 const vec2_t vec2_origin = { 0, 0 };
 const vec3_t vec3_origin = { 0, 0, 0 };
@@ -1035,7 +1035,7 @@ void RotatePointAroundVector( vec3_t dst, const vec3_t dir, const vec3_t point, 
 	vf[1] = dir[1];
 	vf[2] = dir[2];
 
-	PerpendicularVector( vr, dir );
+	PerpendicularVector( dir, vr );
 	Vec3Cross( vr, vf, vup );
 
 	m[0][0] = vr[0];
@@ -1089,7 +1089,7 @@ AxisFromForwardYaw
 */
 void AxisFromForwardYaw( vec3_t axis[3], float yaw )
 {
-	PerpendicularVector( axis[1], axis[0] );
+	PerpendicularVector( axis[0], axis[1] );
 
 	if ( yaw )
 	{
@@ -1101,6 +1101,8 @@ void AxisFromForwardYaw( vec3_t axis[3], float yaw )
 
 	Vec3Cross( axis[0], axis[1], axis[2] );
 }
+#line 1062
+
 
 /*
 ==============
@@ -1351,38 +1353,40 @@ void YawVectors( const float yaw, vec3_t forward, vec3_t right )
 
 
 
-void PerpendicularVector( vec3_t dst, const vec3_t src );
+void PerpendicularVector( const vec3_t src, vec3_t dst );
 
 /*
 ==============
 PerpendicularVector
 ==============
 */
-void PerpendicularVector( vec3_t dst, const vec3_t src )
+void PerpendicularVector( const vec3_t src, vec3_t dst )
 {
-	int best;
-	vec3_t sq;
-	float scale;
+	int pos;
+	vec3_t srcSq;
+	float d;
 
 #line 1354
 	assertMsg(Vec3IsNormalized( src ), "%s", va("%g %g %g", src[0], src[1], src[2]));
 
-	sq[0] = src[0] * src[0];
-	sq[1] = src[1] * src[1];
-	sq[2] = src[2] * src[2];
+	srcSq[0] = src[0] * src[0];
+	srcSq[1] = src[1] * src[1];
+	srcSq[2] = src[2] * src[2];
 
-	best = sq[1] < sq[0];
+	pos = srcSq[1] < srcSq[0];
 
-	if ( sq[2] < sq[best] )
+	if ( srcSq[2] < srcSq[pos] )
 	{
-		best = 2;
+		pos = 2;
 	}
 
-	scale = -src[best];
-	VectorScale(src, scale, dst);
-	dst[best] += 1.0f;
+	d = -src[pos];
+	VectorScale(src, d, dst);
+	dst[pos] += 1.0f;
 	Vec3Normalize(dst);
 }
+#line 1371
+
 
 /*
 ==============
@@ -3399,6 +3403,81 @@ void SetPlaneSignbits( cplane_t *out )
 
 #pragma warning( disable: 4035 )
 
+#ifdef _WIN64 // no inline assembler: the C version, as Quake 3's !id386
+int BoxOnPlaneSide( vec3_t emins, vec3_t emaxs, struct cplane_s *p )
+{
+	float dist1, dist2;
+	int sides;
+
+	// fast axial cases
+	if ( p->type < 3 )
+	{
+		if ( p->dist <= emins[p->type] )
+		{
+			return 1;
+		}
+		if ( p->dist >= emaxs[p->type] )
+		{
+			return 2;
+		}
+		return 3;
+	}
+
+	// general case
+	switch ( p->signbits )
+	{
+	case 0:
+		dist1 = p->normal[0] * emaxs[0] + p->normal[1] * emaxs[1] + p->normal[2] * emaxs[2];
+		dist2 = p->normal[0] * emins[0] + p->normal[1] * emins[1] + p->normal[2] * emins[2];
+		break;
+	case 1:
+		dist1 = p->normal[0] * emins[0] + p->normal[1] * emaxs[1] + p->normal[2] * emaxs[2];
+		dist2 = p->normal[0] * emaxs[0] + p->normal[1] * emins[1] + p->normal[2] * emins[2];
+		break;
+	case 2:
+		dist1 = p->normal[0] * emaxs[0] + p->normal[1] * emins[1] + p->normal[2] * emaxs[2];
+		dist2 = p->normal[0] * emins[0] + p->normal[1] * emaxs[1] + p->normal[2] * emins[2];
+		break;
+	case 3:
+		dist1 = p->normal[0] * emins[0] + p->normal[1] * emins[1] + p->normal[2] * emaxs[2];
+		dist2 = p->normal[0] * emaxs[0] + p->normal[1] * emaxs[1] + p->normal[2] * emins[2];
+		break;
+	case 4:
+		dist1 = p->normal[0] * emaxs[0] + p->normal[1] * emaxs[1] + p->normal[2] * emins[2];
+		dist2 = p->normal[0] * emins[0] + p->normal[1] * emins[1] + p->normal[2] * emaxs[2];
+		break;
+	case 5:
+		dist1 = p->normal[0] * emins[0] + p->normal[1] * emaxs[1] + p->normal[2] * emins[2];
+		dist2 = p->normal[0] * emaxs[0] + p->normal[1] * emins[1] + p->normal[2] * emaxs[2];
+		break;
+	case 6:
+		dist1 = p->normal[0] * emaxs[0] + p->normal[1] * emins[1] + p->normal[2] * emins[2];
+		dist2 = p->normal[0] * emins[0] + p->normal[1] * emaxs[1] + p->normal[2] * emaxs[2];
+		break;
+	case 7:
+		dist1 = p->normal[0] * emins[0] + p->normal[1] * emins[1] + p->normal[2] * emins[2];
+		dist2 = p->normal[0] * emaxs[0] + p->normal[1] * emaxs[1] + p->normal[2] * emaxs[2];
+		break;
+	default:
+		dist1 = dist2 = 0;      // shut up compiler
+		break;
+	}
+
+	sides = 0;
+
+	if ( dist1 >= p->dist )
+	{
+		sides = 1;
+	}
+
+	if ( dist2 < p->dist )
+	{
+		sides |= 2;
+	}
+
+	return sides;
+}
+#else
 __declspec( naked ) int BoxOnPlaneSide (vec3_t emins, vec3_t emaxs, struct cplane_s *p)
 {
 	static int bops_initialized;
@@ -3644,6 +3723,8 @@ Lerror:
 		}
 	}
 }
+#endif
+#line 3639
 #pragma warning( default: 4035 )
 
 int PointInCylinderArc( const vec3_t pos, float radius, const vec3_t arcOrigin, float thickness, float minYaw, float maxYaw, float halfHeight )

@@ -20,6 +20,34 @@ const vec4_t colorMdGrey   = { 0.5f, 0.5f, 0.5f, 1.0f };
 const vec4_t colorDkGrey   = { 0.25f, 0.25f, 0.25f, 1.0f };
 const vec4_t colorOrange   = { 1.0f, 0.7f, 0.0f, 1.0f };
 const vec4_t colorLtOrange = { 0.75f, 0.525f, 0.0f, 1.0f };
+
+int ColorIndex( unsigned char c )
+{
+	unsigned char index = (unsigned char)(c - '0');
+	if ( index < 10 )
+		return index;
+	return 7;
+}
+
+const char *Com_GetFilenameSubString( const char *pathname )
+{
+	const char *last;
+
+	last = pathname;
+
+	while ( *pathname )
+	{
+		if ( *pathname == '/' )
+		{
+			last = pathname + 1;
+		}
+
+		pathname++;
+	}
+
+	return last;
+}
+#line 23
 void Com_AssembleFilepath( const char *folder, const char *name, const char *extension, char *path, int maxCharCount )
 {
 	int folderLen;
@@ -199,9 +227,39 @@ void Com_StripExtension( const char *in, char *out )
 	*out = 0;
 }
 
+void Com_StripFilename( const char *in, char *out )
+{
+	const char *filename;
+	int len;
+
+	filename = Com_GetFilenameSubString( in );
+	len = filename - in;
+	memcpy( out, in, len );
+	out[len] = 0;
+}
+
+void Com_DefaultExtension( char *path, int maxSize, const char *extension )
+{
+	char oldPath[64];
+	const char *src;
+
+	src = path + strlen( path ) - 1;
+
+	while ( *src != '/' && src != path )
+	{
+		if ( *src == '.' )
+		{
+			return;
+		}
+		src--;
+	}
+
+	I_strncpyz( oldPath, path, sizeof( oldPath ) );
+	Com_sprintf( path, maxSize, "%s%s", oldPath, extension );
+}
+#line 201
+
 #line 213
-// two buffers so compares work without stomping on each other
-char value1[2][BIG_INFO_VALUE];
 
 // byte order handlers, bound once by Swap_Init
 static short ( *_BigShort )( short l );
@@ -212,6 +270,21 @@ static int64_t ( *_LittleLong64 )( int64_t l );
 static float ( *_LittleFloatRead )( int l );
 static int ( *_LittleFloatWrite )( float l );
 
+
+short BigShort( short l )
+{
+	return _BigShort( l );
+}
+
+int BigLong( int l )
+{
+	return _BigLong( l );
+}
+
+int64_t LittleLong64( int64_t l )
+{
+	return _LittleLong64( l );
+}
 
 short LittleShort( short l )
 {
@@ -230,6 +303,32 @@ float LittleFloatRead_Util( int l )
 {
 	return _LittleFloatRead( l );
 }
+
+int LittleFloatAsInt( float l )
+{
+	return _LittleFloatWrite( l );
+}
+
+short LittleShortRuntime( short l )
+{
+	return _LittleShort( l );
+}
+
+int LittleLongRuntime( int l )
+{
+	return _LittleLong( l );
+}
+
+float LittleFloatRead( int l )
+{
+	return _LittleFloatRead( l );
+}
+
+int LittleFloatWrite( float l )
+{
+	return _LittleFloatWrite( l );
+}
+#line 231
 
 
 short ShortSwap( short l )
@@ -267,13 +366,9 @@ int LongNoSwap( int l )
 	return l;
 }
 
-// same bytes as LongNoSwap; kept next to it so the folded copy sits at retail 0x425050 whichever name the linker keeps
-int FloatWriteNoSwap( float f )
-{
-	return *(int *)&f;
-}
 
 
+#line 270
 int64_t Long64Swap( int64_t l )
 {
 	byte b1, b2, b3, b4, b5, b6, b7, b8;
@@ -351,6 +446,22 @@ int FloatWriteSwap( float f )
 }
 
 
+int FloatWriteNoSwap( float f )
+{
+	return *(int *)&f;
+}
+
+void Swap_InitLittleEndian()
+{
+	_BigShort = ShortSwap;
+	_LittleShort = ShortNoSwap;
+	_BigLong = LongSwap;
+	_LittleLong = LongNoSwap;
+	_LittleLong64 = Long64NoSwap;
+	_LittleFloatRead = FloatReadNoSwap;
+	_LittleFloatWrite = FloatWriteNoSwap;
+}
+#line 351
 
 
 void Swap_InitBigEndian()
@@ -385,10 +496,42 @@ void Swap_Init()
 	}
 }
 
+bool I_isprint( int c )
+{
+	return c >= ' ' && c <= '~';
+}
+#line 384
+
 bool I_islower( int c )
 {
 	return c >= 'a' && c <= 'z';
 }
+
+bool I_isupper( int c )
+{
+	return c >= 'A' && c <= 'Z';
+}
+
+bool I_isalpha( int c )
+{
+	return ( c >= 'a' && c <= 'z' ) || ( c >= 'A' && c <= 'Z' );
+}
+
+bool I_isdigit( int c )
+{
+	return c >= '0' && c <= '9';
+}
+
+bool I_isalnum( int c )
+{
+	return I_isalpha( c ) || I_isdigit( c );
+}
+
+bool I_isforfilename( int c )
+{
+	return I_isalnum( c ) || c == '_' || c == '-';
+}
+#line 389
 
 
 
@@ -600,8 +743,50 @@ char *I_strlwr( char *s )
 	return s;
 }
 
+char *I_strupr( char *s )
+{
+	char *iter;
 
-int Com_sprintf( char *dest, size_t size, const char *format, ... )
+	for ( iter = s; *iter; iter++ )
+	{
+		if ( I_islower( *iter ) )
+		{
+			*iter -= 'a' - 'A';
+		}
+	}
+
+	return s;
+}
+
+int I_DrawStrlen( const char *str )
+{
+	const char *s;
+	int count;
+
+	s = str;
+	count = 0;
+
+	while ( *s )
+	{
+		if ( s && *s == '^' && s[1] && s[1] != '^' && s[1] >= '0' && s[1] <= '9' )
+		{
+			s += 2;
+		}
+		else
+		{
+			count++;
+			s++;
+		}
+	}
+
+	return count;
+}
+#line 696
+
+#line 599
+
+
+int Com_sprintf( char *dest, int size, const char *format, ... )
 {
 	int result;
 	va_list argptr;
@@ -662,6 +847,521 @@ char *va( const char *format, ... )
 	return buf;
 }
 
+void Com_WideToNarrow( const char *in, char *out, int len )
+{
+	int i;
+
+	for ( i = 0; i < len; i++ )
+	{
+		out[i] = in[2 * i + 1];
+	}
+
+	out[len - 1] = 0;
+}
+
+// two buffers so compares work without stomping on each other
+static char value1[2][BIG_INFO_VALUE];
+
+const char *Info_ValueForKey( const char *s, const char *key )
+{
+	char pkey[BIG_INFO_KEY];
+	static int valueindex = 0;
+	char *dst;
+	char *o;
+
+	if ( !s || !key )
+	{
+		return "";
+	}
+
+	if ( strlen( s ) >= BIG_INFO_STRING )
+	{
+		Com_Error( ERR_DROP, "Info_ValueForKey: oversize infostring" );
+	}
+
+	valueindex ^= 1;
+
+	if ( *s == '\\' )
+	{
+		s++;
+	}
+
+	while ( 1 )
+	{
+		o = pkey;
+
+		while ( *s != '\\' )
+		{
+			if ( !*s )
+			{
+				return "";
+			}
+
+			*o++ = *s++;
+		}
+
+		*o = 0;
+		s++;
+
+		dst = value1[valueindex];
+		o = dst;
+
+		while ( *s != '\\' && *s )
+		{
+			*o++ = *s++;
+		}
+
+		*o = 0;
+
+		if ( !I_stricmp( key, pkey ) )
+		{
+			return dst;
+		}
+
+		if ( !*s )
+		{
+			break;
+		}
+
+		s++;
+	}
+
+	return "";
+}
+
+void Info_NextPair( const char **head, char *key, char *value )
+{
+	char *o;
+	const char *s;
+
+	s = *head;
+
+	if ( *s == '\\' )
+	{
+		s++;
+	}
+
+	key[0] = 0;
+	value[0] = 0;
+
+	o = key;
+
+	while ( *s != '\\' )
+	{
+		if ( !*s )
+		{
+			*o = 0;
+			*head = s;
+			return;
+		}
+
+		*o++ = *s++;
+	}
+
+	*o = 0;
+	s++;
+
+	o = value;
+
+	while ( *s != '\\' && *s )
+	{
+		*o++ = *s++;
+	}
+
+	*o = 0;
+
+	*head = s;
+}
+
+void Info_RemoveKey( char *s, const char *key )
+{
+	char *start;
+	char pkey[MAX_INFO_KEY];
+	char value[MAX_INFO_VALUE];
+	char *o;
+
+	if ( strlen( s ) >= MAX_INFO_STRING )
+	{
+		Com_Error( ERR_DROP, "Info_RemoveKey: oversize infostring" );
+	}
+
+	if ( strchr( key, '\\' ) )
+	{
+		return;
+	}
+
+	while ( 1 )
+	{
+		start = s;
+
+		if ( *s == '\\' )
+		{
+			s++;
+		}
+
+		o = pkey;
+
+		while ( *s != '\\' )
+		{
+			if ( !*s )
+			{
+				return;
+			}
+
+			*o++ = *s++;
+		}
+
+		*o = 0;
+		s++;
+
+		o = value;
+
+		while ( *s != '\\' && *s )
+		{
+			if ( !*s )
+			{
+				return;
+			}
+
+			*o++ = *s++;
+		}
+
+		*o = 0;
+
+		if ( !strcmp( key, pkey ) )
+		{
+			strcpy( start, s ); // remove this part
+			return;
+		}
+
+		if ( !*s )
+		{
+			return;
+		}
+	}
+}
+
+void Info_RemoveKey_Big( char *s, const char *key )
+{
+	char *start;
+	char pkey[BIG_INFO_KEY];
+	char value[BIG_INFO_VALUE];
+	char *o;
+
+	if ( strlen( s ) >= BIG_INFO_STRING )
+	{
+		Com_Error( ERR_DROP, "Info_RemoveKey_Big: oversize infostring" );
+	}
+
+	if ( strchr( key, '\\' ) )
+	{
+		return;
+	}
+
+	while ( 1 )
+	{
+		start = s;
+
+		if ( *s == '\\' )
+		{
+			s++;
+		}
+
+		o = pkey;
+
+		while ( *s != '\\' )
+		{
+			if ( !*s )
+			{
+				return;
+			}
+
+			*o++ = *s++;
+		}
+
+		*o = 0;
+		s++;
+
+		o = value;
+
+		while ( *s != '\\' && *s )
+		{
+			if ( !*s )
+			{
+				return;
+			}
+
+			*o++ = *s++;
+		}
+
+		*o = 0;
+
+		if ( !strcmp( key, pkey ) )
+		{
+			strcpy( start, s ); // remove this part
+			return;
+		}
+
+		if ( !*s )
+		{
+			return;
+		}
+	}
+}
+
+qboolean Info_Validate( const char *s )
+{
+	if ( strchr( s, '\"' ) )
+	{
+		return qfalse;
+	}
+
+	if ( strchr( s, ';' ) )
+	{
+		return qfalse;
+	}
+
+	return qtrue;
+}
+
+void Info_SetValueForKey( char *s, const char *key, const char *value )
+{
+	char newi[MAX_INFO_STRING];
+	char cleanValue[MAX_INFO_STRING];
+	int i;
+	int j;
+	int len;
+	char c;
+
+	assert( value );
+
+	if ( strlen( s ) >= MAX_INFO_STRING )
+	{
+		Com_Printf( "Info_SetValueForKey: oversize infostring" );
+		return;
+	}
+
+	j = 0;
+
+	for ( i = 0; i < MAX_INFO_STRING - 1; i++ )
+	{
+		c = value[i];
+
+		if ( !c )
+		{
+			break;
+		}
+
+		if ( c != '\\' && c != ';' && c != '\"' )
+		{
+			assert( j < MAX_INFO_STRING );
+			cleanValue[j] = c;
+			j++;
+		}
+	}
+
+	assert( j < MAX_INFO_STRING );
+	cleanValue[j] = 0;
+
+	if ( strchr( key, '\\' ) )
+	{
+		Com_Printf( "Can't use keys with a \\\nkey: '%s'\nvalue: '%s'", key, value );
+		return;
+	}
+
+	if ( strchr( key, ';' ) )
+	{
+		Com_Printf( "Can't use keys with a semicolon\nkey: '%s'\nvalue: '%s'", key, value );
+		return;
+	}
+
+	if ( strchr( key, '\"' ) )
+	{
+		Com_Printf( "Can't use keys with a \"\nkey: '%s'\nvalue: '%s'", key, value );
+		return;
+	}
+
+	Info_RemoveKey( s, key );
+
+	if ( !cleanValue[0] )
+	{
+		return;
+	}
+
+	len = Com_sprintf( newi, sizeof( newi ), "\\%s\\%s", key, cleanValue );
+
+	if ( len <= 0 )
+	{
+		Com_Printf( "Info buffer length exceeded, not including key/value pair in response\n" );
+		return;
+	}
+
+	if ( strlen( newi ) + strlen( s ) > MAX_INFO_STRING )
+	{
+		Com_Printf( "Info string length exceeded\nkey: '%s'\nvalue: '%s'\nInfo string:\n%s\n", key, value, s );
+		return;
+	}
+
+	strcat( s, newi );
+}
+
+void Info_SetValueForKey_Big( char *s, const char *key, const char *value )
+{
+	char newi[BIG_INFO_STRING];
+	char cleanValue[BIG_INFO_STRING];
+	int i;
+	int j;
+	int len;
+	char c;
+
+	assert( value );
+
+	if ( strlen( s ) >= BIG_INFO_STRING )
+	{
+		Com_Printf( "Info_SetValueForKey: oversize infostring" );
+		return;
+	}
+
+	j = 0;
+
+	for ( i = 0; i < BIG_INFO_STRING - 1; i++ )
+	{
+		c = value[i];
+
+		if ( !c )
+		{
+			break;
+		}
+
+		if ( c != '\\' && c != ';' && c != '\"' )
+		{
+			assert( j < BIG_INFO_STRING );
+			cleanValue[j] = c;
+			j++;
+		}
+	}
+
+	assert( j < BIG_INFO_STRING );
+	cleanValue[j] = 0;
+
+	if ( strchr( key, '\\' ) )
+	{
+		Com_Printf( "Can't use keys with a \\\nkey: '%s'\nvalue: '%s'", key, value );
+		return;
+	}
+
+	if ( strchr( key, ';' ) )
+	{
+		Com_Printf( "Can't use keys with a semicolon\nkey: '%s'\nvalue: '%s'", key, value );
+		return;
+	}
+
+	if ( strchr( key, '\"' ) )
+	{
+		Com_Printf( "Can't use keys with a \"\nkey: '%s'\nvalue: '%s'", key, value );
+		return;
+	}
+
+	Info_RemoveKey_Big( s, key );
+
+	if ( !cleanValue[0] )
+	{
+		return;
+	}
+
+	len = Com_sprintf( newi, sizeof( newi ), "\\%s\\%s", key, cleanValue );
+
+	if ( len <= 0 )
+	{
+		Com_Printf( "Info buffer length exceeded, not including key/value pair in response\n" );
+		return;
+	}
+
+	if ( strlen( newi ) + strlen( s ) > MAX_INFO_STRING )
+	{
+		Com_Printf( "Info string length exceeded\nkey: '%s'\nvalue: '%s'\nInfo string:\n%s\n", key, value, s );
+		return;
+	}
+
+	strcat( s, newi );
+}
+
+qboolean ParseConfigStringToStruct( unsigned char *pStruct, const cspField_t *pFieldList, int iNumFields, const char *pszBuffer, int iMaxFieldTypes,
+                                    int ( *parseSpecialFieldType )( unsigned char *, const char *, const int ), void ( *parseStrCpy )( unsigned char *, const char * ) )
+{
+	int iField;
+	const char *pszKeyValue;
+	const cspField_t *pField;
+
+	for ( iField = 0, pField = pFieldList; iField < iNumFields; iField++, pField++ )
+	{
+		pszKeyValue = Info_ValueForKey( pszBuffer, pField->szName );
+		if ( !*pszKeyValue )
+		{
+			continue;
+		}
+		if ( pField->iFieldType < CSPFT_NUM_BASE_FIELD_TYPES )
+		{
+			switch ( pField->iFieldType )
+			{
+			case CSPFT_STRING:
+				parseStrCpy( &pStruct[pField->iOffset], pszKeyValue );
+				break;
+			case CSPFT_STRING_MAX_STRING_CHARS:
+				I_strncpyz( (char *)&pStruct[pField->iOffset], pszKeyValue, MAX_STRING_CHARS );
+				break;
+			case CSPFT_STRING_MAX_QPATH:
+				I_strncpyz( (char *)&pStruct[pField->iOffset], pszKeyValue, MAX_QPATH );
+				break;
+			case CSPFT_STRING_MAX_OSPATH:
+				I_strncpyz( (char *)&pStruct[pField->iOffset], pszKeyValue, MAX_OSPATH );
+				break;
+			case CSPFT_INT:
+				*(int *)&pStruct[pField->iOffset] = atoi( pszKeyValue );
+				break;
+			case CSPFT_QBOOLEAN:
+				*(qboolean *)&pStruct[pField->iOffset] = atoi( pszKeyValue ) != 0;
+				break;
+			case CSPFT_FLOAT:
+				*(float *)&pStruct[pField->iOffset] = atof( pszKeyValue );
+				break;
+			case CSPFT_MILLISECONDS:
+				*(int *)&pStruct[pField->iOffset] = (float)atof( pszKeyValue ) * 1000.0f;
+				break;
+			default:
+				if ( pField->iFieldType < 0 )
+				{
+					assertFail( 0, "Negative field type %i given to ParseConfigStringToStruct\n", pField->iFieldType );
+				}
+				else
+				{
+					assertFailMsg( 0, "ParseConfigStringToStruct is out of sync with the csParseFieldType_t enum list\n" );
+				}
+				break;
+			}
+		}
+		else if ( iMaxFieldTypes > 0 && pField->iFieldType < iMaxFieldTypes )
+		{
+			assert( parseSpecialFieldType != NULL );
+			if ( !parseSpecialFieldType( pStruct, pszKeyValue, pField->iFieldType ) )
+			{
+				return qfalse;
+			}
+		}
+		else
+		{
+			assertFail( 0, "Bad field type %i\n", pField->iFieldType );
+			Com_Error( ERR_DROP, "Bad field type %i\n", pField->iFieldType );
+		}
+	}
+	if ( iField != iNumFields )
+	{
+		return qfalse;
+	}
+	return qtrue;
+}
+#line 661
+
 // not referenced here; type and name from the Mac debug info
 struct TraceCheckCount { int global; int *edges; int *verts; unsigned short *partitions; };
 struct TraceThreadInfo { TraceCheckCount checkcount; struct cbrush_t *box_brush; struct cmodel_t *box_model; };
@@ -674,9 +1374,9 @@ int marker_q_shared;
 void OrientationPosToWorldPos( const orientation_t *orient, const float *pos, float *out )
 {
 	assert(pos != out);
-	out[0] = orient->axis[0][0] * pos[0] + orient->axis[1][0] * pos[1] + orient->axis[2][0] * pos[2] + orient->origin[0];
-	out[1] = orient->axis[0][1] * pos[0] + orient->axis[1][1] * pos[1] + orient->axis[2][1] * pos[2] + orient->origin[1];
-	out[2] = orient->axis[0][2] * pos[0] + orient->axis[1][2] * pos[1] + orient->axis[2][2] * pos[2] + orient->origin[2];
+	out[0] = orient->origin[0] + orient->axis[0][0] * pos[0] + orient->axis[1][0] * pos[1] + orient->axis[2][0] * pos[2];
+	out[1] = orient->origin[1] + orient->axis[0][1] * pos[0] + orient->axis[1][1] * pos[1] + orient->axis[2][1] * pos[2];
+	out[2] = orient->origin[2] + orient->axis[0][2] * pos[0] + orient->axis[1][2] * pos[1] + orient->axis[2][2] * pos[2];
 }
 
 
@@ -687,6 +1387,81 @@ void OrientationDirToWorldDir( const orientation_t *orient, const float *dir, fl
 	out[1] = orient->axis[0][1] * dir[0] + orient->axis[1][1] * dir[1] + orient->axis[2][1] * dir[2];
 	out[2] = orient->axis[0][2] * dir[0] + orient->axis[1][2] * dir[1] + orient->axis[2][2] * dir[2];
 }
+
+void OrientationPlaneToWorld( const orientation_t *orient, const float *plane, float *out )
+{
+	assert(plane != out);
+	OrientationDirToWorldDir( orient, plane, out );
+	out[3] = orient->origin[0] * out[0] + orient->origin[1] * out[1] + orient->origin[2] * out[2] + plane[3];
+}
+
+void OrientationPosToLocal( const orientation_t *orient, const float *pos, float *out )
+{
+	assert(pos != out);
+	float d[3] = {pos[0]-orient->origin[0], pos[1]-orient->origin[1], pos[2]-orient->origin[2]};
+	out[0] = d[0]*orient->axis[0][0] + d[1]*orient->axis[0][1] + d[2]*orient->axis[0][2];
+	out[1] = d[0]*orient->axis[1][0] + d[1]*orient->axis[1][1] + d[2]*orient->axis[1][2];
+	out[2] = d[0]*orient->axis[2][0] + d[1]*orient->axis[2][1] + d[2]*orient->axis[2][2];
+}
+
+void OrientationDirToLocal( const orientation_t *orient, const float *dir, float *out )
+{
+	assert(dir != out);
+	out[0] = dir[0]*orient->axis[0][0] + dir[1]*orient->axis[0][1] + dir[2]*orient->axis[0][2];
+	out[1] = dir[0]*orient->axis[1][0] + dir[1]*orient->axis[1][1] + dir[2]*orient->axis[1][2];
+	out[2] = dir[0]*orient->axis[2][0] + dir[1]*orient->axis[2][1] + dir[2]*orient->axis[2][2];
+}
+
+void OrientationConcatenate( const orientation_t *orFirst, const orientation_t *orSecond, orientation_t *out )
+{
+	assert( out != orFirst );
+	assert( out != orSecond );
+	OrientationDirToWorldDir( orSecond, orFirst->axis[0], out->axis[0] );
+	OrientationDirToWorldDir( orSecond, orFirst->axis[1], out->axis[1] );
+	OrientationDirToWorldDir( orSecond, orFirst->axis[2], out->axis[2] );
+	OrientationPosToWorldPos( orSecond, orFirst->origin, out->origin );
+}
+
+void OrientationPlaneToLocal( const orientation_t *orient, const float *plane, float *out )
+{
+	assert(plane != out);
+	OrientationDirToLocal( orient, plane, out );
+	out[3] = plane[3] - DotProduct(orient->origin, plane);
+}
+
+void ScaledOrientationPosToWorld( const orientation_t *orient, float scale, const float *pos, float *out )
+{
+	assert( pos != out );
+	out[0] = orient->origin[0] + ( pos[0] * orient->axis[0][0] + pos[1] * orient->axis[1][0] + pos[2] * orient->axis[2][0] ) * scale;
+	out[1] = orient->origin[1] + ( pos[0] * orient->axis[0][1] + pos[1] * orient->axis[1][1] + pos[2] * orient->axis[2][1] ) * scale;
+	out[2] = orient->origin[2] + ( pos[0] * orient->axis[0][2] + pos[1] * orient->axis[1][2] + pos[2] * orient->axis[2][2] ) * scale;
+}
+
+void OrientationPlaneToWorldScaled( const orientation_t *orient, float scale, const float *plane, float *out )
+{
+	assert(plane != out);
+	OrientationDirToWorldDir( orient, plane, out );
+	out[3] = orient->origin[0] * out[0] + orient->origin[1] * out[1] + orient->origin[2] * out[2] + scale * plane[3];
+}
+
+void OrientationPosToLocalScaled( const orientation_t *orient, float scale, const float *pos, float *out )
+{
+	assert(pos != out);
+	assert(scale);
+	vec3_t d = { pos[0] - orient->origin[0], pos[1] - orient->origin[1], pos[2] - orient->origin[2] };
+	scale = 1.0f / scale;
+	out[0] = (d[0] * orient->axis[0][0] + d[1] * orient->axis[0][1] + d[2] * orient->axis[0][2]) * scale;
+	out[1] = (d[0] * orient->axis[1][0] + d[1] * orient->axis[1][1] + d[2] * orient->axis[1][2]) * scale;
+	out[2] = (d[0] * orient->axis[2][0] + d[1] * orient->axis[2][1] + d[2] * orient->axis[2][2]) * scale;
+}
+
+void OrientationPlaneToLocalScaled( const orientation_t *orient, float scale, const float *plane, float *out )
+{
+	assert(plane != out);
+	OrientationDirToLocal( orient, plane, out );
+	out[3] = (plane[3] - (orient->origin[0] * plane[0] + orient->origin[1] * plane[1] + orient->origin[2] * plane[2])) / scale;
+}
+#line 684
 
 
 #line 546
@@ -717,4 +1492,9 @@ void I_strncat( char *dest, int size, const char *src )
 	}
 	I_strncpyz( dest + l1, src, size - l1 );
 }
+
+
+#line 737
+
+#line 714
 

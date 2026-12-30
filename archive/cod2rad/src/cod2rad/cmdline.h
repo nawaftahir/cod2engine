@@ -1,4 +1,5 @@
 #pragma once
+#include "../common/threads.h"
 
 // Retail radiosity options, 0x4627e8..0x4629c0 (unnamed fields are set but not read in this file).
 struct RadOptions_t

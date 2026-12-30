@@ -743,11 +743,9 @@ static char *Com_ParseExt( const char **data_p, qboolean allowLineBreaks )
 		return Com_ParseCSV( data_p, allowLineBreaks );
 	}
 
-	// skip any leading whitespace
-	data = SkipWhitespace( data, &hasNewLines );
-
 	while ( 1 )
 	{
+		data = SkipWhitespace( data, &hasNewLines );
 		if ( !data )
 		{
 			*data_p = NULL;
@@ -768,9 +766,12 @@ static char *Com_ParseExt( const char **data_p, qboolean allowLineBreaks )
 			{
 				data++;
 			}
+
+			continue;
 		}
+
 		// skip /* */ comments
-		else if ( c == '/' && data[1] == '*' )
+		if ( c == '/' && data[1] == '*' )
 		{
 			while ( *data && ( *data != '*' || data[1] != '/' ) )
 			{
@@ -786,13 +787,11 @@ static char *Com_ParseExt( const char **data_p, qboolean allowLineBreaks )
 			{
 				data += 2;
 			}
-		}
-		else
-		{
-			break;
+
+			continue;
 		}
 
-		data = SkipWhitespace( data, &hasNewLines );
+		break;
 	}
 
 	// a real token to parse

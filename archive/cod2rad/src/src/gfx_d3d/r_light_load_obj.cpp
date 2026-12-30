@@ -10,7 +10,7 @@ static const byte *R_LoadLightImage(const byte *data, GfxRawImage *image)
 		Image_GetRawPixels((const char *)name, image);
 	else
 		memset(image, 0, sizeof(GfxRawImage));
-	return name + length + 1;
+	return name + (length + 1);
 }
 
 bool R_LoadLightDef(const char *name, int *type, GfxRawImage *attenuation, GfxRawImage *cookie)

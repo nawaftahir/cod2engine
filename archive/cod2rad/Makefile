@@ -4,6 +4,7 @@
 #   make toolchain  build the compiler image (same image as ../cod2radiant, see README.md)
 #   make            build/cod2rad.exe
 #   make check      build + compare with ANCHOR (your own copy of the retail exe)
+#   make check-all  the same for this exe and cod2rad64.exe (cod2rad64.mk)
 
 IMAGE  := cod2-radiant-msvc71
 OUT    := build/cod2rad.exe
@@ -30,7 +31,9 @@ toolchain:
 clean:
 	rm -rf build
 
-.PHONY: $(OUT) all check toolchain clean
+check-all: check check64
+
+.PHONY: $(OUT) all check check-all toolchain clean
 
 else
 
@@ -79,3 +82,5 @@ $(OUT): $(OBJS) Makefile
 	@! grep -E 'LNK2001|LNK2019|error' build/link.log
 
 endif
+
+include cod2rad64.mk

@@ -1,5 +1,6 @@
 #include "../qcommon/qcommon.h"
 #include "../script/script_public.h"
+#include <stddef.h>
 #include "xanim_public.h"
 #include "../universal/q_header_static.h"
 #define DOBJ_MAX_PARTS 128
@@ -108,19 +109,6 @@ inline void MatrixTransformVectorQuatTransEquals(float *inout, DObjAnimMat *in)
 	temp[1] =  inout[0] * axis[0][1] + inout[1] * axis[1][1] + inout[2] * axis[2][1] + in->trans[1];
 
 	inout[2] = inout[0] * axis[0][2] + inout[1] * axis[1][2] + inout[2] * axis[2][2] + in->trans[2];
-	inout[0] = temp[0];
-	inout[1] = temp[1];
-}
-
-// Same math as above; this grouping makes the build emit retail term order for both sites
-inline void MatrixTransformVectorQuatTransEquals2(float *inout, DObjAnimMat *in)
-{
-	float temp[2];
-	float axis[3][3];
-	ConvertQuatToMat(in, axis);
-	temp[0] = inout[0] * axis[0][0] + (inout[1] * axis[1][0] + inout[2] * axis[2][0]) + in->trans[0];
-	temp[1] = inout[0] * axis[0][1] + (inout[1] * axis[1][1] + inout[2] * axis[2][1]) + in->trans[1];
-	inout[2] = inout[0] * axis[0][2] + (inout[1] * axis[1][2] + inout[2] * axis[2][2]) + in->trans[2];
 	inout[0] = temp[0];
 	inout[1] = temp[1];
 }
@@ -538,14 +526,14 @@ int DObjSkelIsBoneUpToDate(DObj_s *obj, int boneIndex)
 #define assertText(cond, text) \
 	 { \
 		static bool s_assertDisable = false; \
-		if ( !(cond) && !s_assertDisable ) \
+		if ( !(cond) ) { if ( s_assertDisable ) {} else  \
 		{ \
 			switch ( MyAssertHandler( text, __FILE__, __LINE__, 0, 1 ) ) \
 			{ \
 			case 0: DebugBreak(); break; \
 			case 2: s_assertDisable = true; break; \
 			} \
-		} \
+		} } else {} \
 	}
 
 #define ASSERT_CHILD_QUAT_OK() \
@@ -599,7 +587,7 @@ void DObjCalcSkel(DObj_s *obj, int *partBits)
 	unsigned char modelParent;
 	int parentIndex;
 	XModelParts_s *parts;
-	short *quats;
+	XBoneHierarchy *hierarchy;
 	float *trans;
 	byte *parentList;
 	char bFinished;
@@ -732,8 +720,8 @@ void DObjCalcSkel(DObj_s *obj, int *partBits)
 						assertText(skel->partBits.anim[parentIndex >> 5] & (1 << (parentIndex & 31)), "skel->animPartBits[parentIndex >> 5] & (1 << (parentIndex & 31))");
 						assert(parentIndex < boneIndex);
 
-						*childMat = sourceMat[parentIndex];
-
+						DObjAnimMat *parentMat = &sourceMat[parentIndex];
+						*childMat = *parentMat;
 
 						ASSERT_CHILD_QUAT_OK();
 						ASSERT_CHILD_TRANS_OK();
@@ -805,8 +793,8 @@ void DObjCalcSkel(DObj_s *obj, int *partBits)
 			}
 		}
 
-		trans = parts->trans;
-		parentList = parts->hierarchy->parentList;
+		trans = parts->trans; hierarchy = parts->hierarchy;
+		parentList = hierarchy->parentList;
 
 		for ( i = parts->numBones - parts->numRootBones; i; --i, ++childMat, trans += 3, ++parentList, ++boneIndex )
 		{
@@ -833,56 +821,56 @@ void DObjCalcSkel(DObj_s *obj, int *partBits)
 
 				DObjCalcTransWeight(childMat);
 				VectorAdd(childMat->trans, trans, childMat->trans);
-				MatrixTransformVectorQuatTransEquals2(childMat->trans, (childMat - *parentList));
-
+				DObjAnimMat *parentMat = childMat - *parentList;
+				MatrixTransformVectorQuatTransEquals(childMat->trans, parentMat);
 				ASSERT_CHILD_TRANS_OK();
+				continue;
 			}
-			else if ( boneIndex == *pos - 1 )
+
+
+			if ( boneIndex == *pos - 1 )
 			{
 				pos += 2;
-
 				if ( ignorePartBits[boneIndexHigh] & boneIndexLow )
 				{
 					if ( skel->partBits.skel[boneIndexHigh] & boneIndexLow )
 					{
 
-
-
 						ASSERT_ANIM_BIT();
 						ASSERT_CHILD_QUAT_OK();
 						ASSERT_CHILD_TRANS_OK();
+						continue;
 					}
 				}
-				else
-				{
+				else {
 
-					assert(childMat == sourceMat + boneIndex);
-					parentIndex = *(pos - 1) - 1;
+				assert(childMat == sourceMat + boneIndex);
+				parentIndex = *(pos - 1) - 1;
 
-					assertText(skel->partBits.skel[parentIndex >> 5] & (1 << (parentIndex & 31)), "skel->skelPartBits[parentIndex >> 5] & (1 << (parentIndex & 31))");
-					assertText(skel->partBits.anim[parentIndex >> 5] & (1 << (parentIndex & 31)), "skel->animPartBits[parentIndex >> 5] & (1 << (parentIndex & 31))");
-					assert(parentIndex < boneIndex);
+				assertText(skel->partBits.skel[parentIndex >> 5] & (1 << (parentIndex & 31)), "skel->skelPartBits[parentIndex >> 5] & (1 << (parentIndex & 31))");
+				assertText(skel->partBits.anim[parentIndex >> 5] & (1 << (parentIndex & 31)), "skel->animPartBits[parentIndex >> 5] & (1 << (parentIndex & 31))");
+				assert(parentIndex < boneIndex);
 
-					*childMat = sourceMat[parentIndex];
+				DObjAnimMat *parentMat = &sourceMat[parentIndex];
+				*childMat = *parentMat;
 
-
-					ASSERT_CHILD_QUAT_OK();
-					ASSERT_CHILD_TRANS_OK();
+				ASSERT_CHILD_QUAT_OK();
+				ASSERT_CHILD_TRANS_OK();
 				}
+				continue;
 			}
-			else {
-				ASSERT_IGNORED();
+			ASSERT_IGNORED();
 
-				if ( skel->partBits.skel[boneIndexHigh] & boneIndexLow )
-				{
-					ASSERT_ANIM_BIT();
-					ASSERT_CHILD_QUAT_OK();
-					ASSERT_CHILD_TRANS_OK();
-				}
+			if ( skel->partBits.skel[boneIndexHigh] & boneIndexLow )
+			{
+				ASSERT_ANIM_BIT();
+				ASSERT_CHILD_QUAT_OK();
+				ASSERT_CHILD_TRANS_OK();
 			}
-
 		}
 	}
+
+
 	assert(!(*pos));
 
 	for ( boneIndex = 0; boneIndex < obj->numBones; ++boneIndex )
@@ -898,10 +886,9 @@ void DObjCalcSkel(DObj_s *obj, int *partBits)
 
 void DObjSetTree(DObj_s *obj, XAnimTree_s *tree)
 {
-	unsigned int infoOffset;
-	unsigned int animTreeSize;
-	byte *parent;
-	byte childInfoIndex;
+	int size;
+	byte *pAge;
+	byte age;
 
 	obj->tree = tree;
 
@@ -913,20 +900,18 @@ void DObjSetTree(DObj_s *obj, XAnimTree_s *tree)
 
 #line 950
 	assert(tree->anims);
-	animTreeSize = tree->anims->size;
-	// the XAnimTree header is 12 bytes longer here than in the server (infoArray at +20, not +8)
-	infoOffset = animTreeSize * 2 + 20;
-	obj->animToModel = (unsigned short *)((byte *)tree + infoOffset);
-	parent = (byte *)obj->animToModel + animTreeSize * 2;
-	childInfoIndex = *parent + 1;
+	size = tree->anims->size;
+	obj->animToModel = (unsigned short *)((byte *)tree + (int)(size * 2 + offsetof(XAnimTree, infoArray)));
+	pAge = (byte *)&obj->animToModel[size];
+	age = *pAge + 1;
 
-	if ( childInfoIndex == 0 )
+	if ( !age )
 	{
-		childInfoIndex = 1;
-		memset(parent + 1, 0, animTreeSize);
+		age = 1;
+		memset(pAge + 1, 0, size);
 	}
 
-	*parent = childInfoIndex;
+	*pAge = age;
 }
 
 static void DObjSetBounds(DObj_s *obj)
@@ -965,14 +950,14 @@ void DObjCreate(DObjModel_s *dobjModels, unsigned int numModels, XAnimTree_s *tr
 	int boneIndex;
 	int newNumModels;
 	int j;
+	unsigned int i;
 	int index;
 	int numBones;
 	int totalBones;
 	unsigned int name;
 	const char *parentName;
 	XModel *model;
-	byte *modelParents;
-	byte *matOffset;
+	DObjModel_s *dobjModel;
 
 #line 1025
 	assert(dobjModels);
@@ -995,23 +980,20 @@ void DObjCreate(DObjModel_s *dobjModels, unsigned int numModels, XAnimTree_s *tr
 
 	newNumModels = 0;
 	boneIndex = 0;
-	if ( (unsigned int)newNumModels < numModels )
-	{
-	matOffset = obj->matOffset;
-	modelParents = obj->modelParents;
+	dobjModel = dobjModels;
 
-	for ( ; (unsigned int)newNumModels < numModels; ++newNumModels )
+	for ( i = 0; i < numModels; ++i, ++dobjModel )
 	{
-		model = dobjModels[newNumModels].model;
+		model = dobjModel->model;
 
 		obj->models[newNumModels] = model;
-		matOffset[newNumModels] = boneIndex;
-		modelParents[newNumModels] = UNDEFINED_PART;
+		obj->modelParents[newNumModels] = UNDEFINED_PART;
+		obj->matOffset[newNumModels] = boneIndex;
 
-		if ( dobjModels[newNumModels].ignoreCollision )
-			obj->ignoreCollision |= (byte)(1 << newNumModels);
+		if ( dobjModel->ignoreCollision )
+			obj->ignoreCollision |= (byte)(1 << i);
 
-		if ( newNumModels )
+		if ( i )
 		{
 			numBones = model->parts->numBones;
 #line 1064
@@ -1019,7 +1001,7 @@ void DObjCreate(DObjModel_s *dobjModels, unsigned int numModels, XAnimTree_s *tr
 #line 1065
 			assert(numBones < DOBJ_MAX_PARTS);
 
-			parentName = dobjModels[newNumModels].boneName;
+			parentName = dobjModel->boneName;
 
 			if ( parentName && parentName[0] )
 			{
@@ -1033,7 +1015,7 @@ void DObjCreate(DObjModel_s *dobjModels, unsigned int numModels, XAnimTree_s *tr
 
 						if ( index >= 0 )
 						{
-							modelParents[newNumModels] = obj->matOffset[j] + index;
+							obj->modelParents[newNumModels] = obj->matOffset[j] + index;
 							goto setmodel;
 						}
 					}
@@ -1041,7 +1023,7 @@ void DObjCreate(DObjModel_s *dobjModels, unsigned int numModels, XAnimTree_s *tr
 
 				Com_Printf("WARNING: Part '%s' not found in model '%s' or any of its descendants\n", parentName, obj->models[0]->name);
 #line 1086
-				assertText(modelParents[newNumModels] == UNDEFINED_PART, "obj->modelParents[newNumModels] == UNDEFINED_PART");
+				assert(obj->modelParents[newNumModels] == UNDEFINED_PART);
 			}
 		}
 setmodel:
@@ -1057,7 +1039,8 @@ setmodel:
 
 			boneIndex = totalBones;
 		}
-	}
+
+		++newNumModels;
 	}
 
 #line 1103
@@ -1412,7 +1395,7 @@ int DObjGetSurfaces(const DObj *obj, DObjSurfRef *list, unsigned int *surfPartBi
 	XModelSurfs *surfs;
 	int bitOffset;
 	int k;
-	unsigned int *partBits;
+	int *partBits;
 	int numBoneBits;
 	XModel *model;
 	int word;
@@ -1468,7 +1451,7 @@ int DObjGetSurfaces(const DObj *obj, DObjSurfRef *list, unsigned int *surfPartBi
 		}
 
 		bitOffset = obj->matOffset[modelIndex];
-		partBits = (unsigned int *)surfs->partBits;
+		partBits = surfs->partBits;
 		startWord = bitOffset >> 5;
 		shift = bitOffset & 31;
 
@@ -1480,11 +1463,11 @@ int DObjGetSurfaces(const DObj *obj, DObjSurfRef *list, unsigned int *surfPartBi
 
 			for ( k = 0; k < numBoneBits; k++ )
 			{
-				surfPartBits[word] |= (partBits[k] >> invShift) | (partBits[k + 1] << shift);
+				surfPartBits[word] |= (partBits[k + 1] << shift) | ((unsigned int)partBits[k] >> invShift);
 				word++;
 			}
 
-			surfPartBits[word] |= partBits[k] >> invShift;
+			surfPartBits[word] |= (unsigned int)partBits[k] >> invShift;
 		}
 		else
 		{
@@ -1902,7 +1885,13 @@ out:
 void DObjGeomTraceline(DObj_s *obj, float *localStart, float *localEnd, int contentmask, DObjTrace_s *results)
 {
 	trace_t trace;
+	XModel *model;
+	XModelParts_s *parts;
 	DObjAnimMat *pose;
+	int i;
+	unsigned short *name;
+	int partIndex;
+	XBoneHierarchy *hierarchy;
 
 	results->partName = 0;
 	results->partGroup = 0;
@@ -1913,6 +1902,23 @@ void DObjGeomTraceline(DObj_s *obj, float *localStart, float *localEnd, int cont
 	VectorClear(trace.normal);
 
 	pose = DObjGetRotTransArray(obj);
+
+	if ( pose )
+	{
+		for ( i = 0; i < obj->numModels; ++i )
+		{
+			model = obj->models[i];
+			parts = model->parts;
+			hierarchy = parts->hierarchy;
+			name = hierarchy->names;
+			partIndex = XModelTraceLine(model, &trace, pose, localStart, localEnd, contentmask);
+
+			if ( partIndex >= 0 )
+				results->partName = name[partIndex];
+
+			pose += parts->numBones;
+		}
+	}
 
 	results->fraction = trace.fraction;
 #line 2114

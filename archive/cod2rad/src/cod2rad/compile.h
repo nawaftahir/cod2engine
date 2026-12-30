@@ -1,54 +1,11 @@
 #pragma once
 #include "cod2rad.h"
 #include "cmdline.h"
-
-// threads: Lock/Unlock are keyed by address
-void Lock(const void *key);
-void Unlock(const void *key);
-
-struct LmapDef_t;
-
-// one light source seen by a sample: destination sample, jitter index and summed weight
-struct TransportEntry_t
-{
-	LmapDef_t *sample;
-	int traceIndex;
-	float weight;
-};
-
-// 13 entries, then the link; chunks of 51 blocks come from malloc
-struct TransportBlock_t
-{
-	TransportEntry_t entry[13];
-	TransportBlock_t *next;
-};
-
-struct SampleVars_t
-{
-	float subValue[4];
-	float incident[4][3];
-	float gathered[3];
-	float unscattered[3];
-	TransportBlock_t *blocks;
-};
-
-struct LmapDef_t
-{
-	SampleVars_t *vars;
-	float areaX2;
-	float subWeight[4];
-};
-
-struct LmapSubSample_t
-{
-	LmapDef_t *sample;
-	int fracS;
-	int fracT;
-};
+#include "lighting.h"
 
 struct TransportChunk_t
 {
-	TransportBlock_t block[51];
+	TransportBlock_t block[TRANSPORT_CHUNK_BLOCKS];
 	TransportChunk_t *next;
 };
 
@@ -67,3 +24,5 @@ struct TransportHit_t
 };
 
 void RunLightCompile(int threadCount);
+int TraceTransport(int thread, const float *start, const float *dir, float dist, TransportHit_t *hit, float *normalOut);
+void TraceSubSample(int thread, const float *pos, const float (*axis)[3], float areaFactor, float subAreaFactor, LmapSubSample_t *subSample);

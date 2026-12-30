@@ -22,7 +22,7 @@ static const char *s_dvarOnString = "on";
 
 static dvar_t *dvarHashTable[FILE_HASH_SIZE];
 static float dvarVectorPool[12];
-static unsigned int dvarVectorIndex;
+static int dvarVectorIndex;
 static bool isDvarSystemActive;
 static bool isLoadingAutoExecGlobalFlag;
 
@@ -98,7 +98,7 @@ static float *Dvar_AllocVector(int components)
 
 	assertMsg((components > 0), "(components) = %i", components);
 	assertMsg((components < (sizeof(dvarVectorPool) / (sizeof(dvarVectorPool[0]) * (sizeof(dvarVectorPool) != 4 || sizeof(dvarVectorPool[0]) <= 4)))), "(components) = %i", components);
-	if ( dvarVectorIndex + components > 12 )
+	if ( (unsigned)(dvarVectorIndex + components) > 12 )
 		dvarVectorIndex = 0;
 
 	vector = &dvarVectorPool[dvarVectorIndex];
@@ -1262,7 +1262,7 @@ void Dvar_GetUnpackedColorByName(const char *dvarName, float *expandedColor)
 	if ( dvar )
 		Dvar_GetUnpackedColor(dvar, expandedColor);
 	else
-		Vector4Set(expandedColor, 1.0f, 1.0f, 1.0f, 1.0f);
+		expandedColor[0] = colorWhite[0], expandedColor[1] = colorWhite[1], expandedColor[2] = colorWhite[2], expandedColor[3] = colorWhite[3];
 }
 
 void Dvar_Shutdown()
@@ -1337,7 +1337,7 @@ void Dvar_ClearFlags(const dvar_t *dvar, int sysFlag)
 	if ( dvar->flags & DVAR_EXTERNAL )
 		return;
 
-	assert( Sys_IsMainThread() ); // retail has an assert here that the compiler dropped; its text is unknown
+
 
 	assertMsg( (sysFlag == (1 << 13)), "(sysFlag) = %i", sysFlag );
 	assertMsg( dvar->flags & sysFlag, "%s", va("%s: %i & %i", dvar->name, dvar->flags, sysFlag) );
@@ -1348,6 +1348,8 @@ void Dvar_ClearFlags(const dvar_t *dvar, int sysFlag)
 
 	Dvar_PerformUnregistration(var);
 }
+#line 1358
+
 
 
 

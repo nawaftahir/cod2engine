@@ -10,7 +10,7 @@ extern "C" int MyAssertHandler(const char *expr, const char *file, int line, int
 #define assert(expr) \
 	 { \
 		static bool s_assertDisable = false; \
-		if ( !(expr) && !s_assertDisable ) \
+		if ( !(expr) ) { if ( s_assertDisable ) {} else  \
 		{ \
 			switch ( MyAssertHandler( #expr, __FILE__, __LINE__, 0, 1 ) ) \
 			{ \
@@ -21,14 +21,14 @@ extern "C" int MyAssertHandler(const char *expr, const char *file, int line, int
 				s_assertDisable = true; \
 				break; \
 			} \
-		} \
+		} } else {} \
 	}
 
 // assert with a message; retail formats are "%s\n\t" + fmt with the expression first
 #define assertMsg(expr, fmt, a1) \
 	 { \
 		static bool s_assertDisable = false; \
-		if ( !(expr) && !s_assertDisable ) \
+		if ( !(expr) ) { if ( s_assertDisable ) {} else  \
 		{ \
 			switch ( MyAssertHandler( va( "%s\n\t" fmt, #expr, a1 ), __FILE__, __LINE__, 0, 1 ) ) \
 			{ \
@@ -39,14 +39,14 @@ extern "C" int MyAssertHandler(const char *expr, const char *file, int line, int
 				s_assertDisable = true; \
 				break; \
 			} \
-		} \
+		} } else {} \
 	}
 
 // Retail level-1 assertions keep the same per-site ignore state.
 #define vassert(expr, fmt, a1) \
 	 { \
 		static bool s_assertDisable = false; \
-		if ( !(expr) && !s_assertDisable ) \
+		if ( !(expr) ) { if ( s_assertDisable ) {} else  \
 		{ \
 			switch ( MyAssertHandler( va( "%s\n\t" fmt, #expr, a1 ), __FILE__, __LINE__, 1, 1 ) ) \
 			{ \
@@ -57,7 +57,7 @@ extern "C" int MyAssertHandler(const char *expr, const char *file, int line, int
 				s_assertDisable = true; \
 				break; \
 			} \
-		} \
+		} } else {} \
 	}
 
 extern int g_assertsDisabled;
@@ -65,7 +65,7 @@ extern int g_assertsDisabled;
 #define assertFailMsg(type, msg) \
 	 { \
 		static bool s_assertDisable = false; \
-		if ( !g_assertsDisabled && !s_assertDisable ) \
+		if ( !g_assertsDisabled ) { if ( s_assertDisable ) {} else  \
 		{ \
 			switch ( MyAssertHandler( msg, __FILE__, __LINE__, type, 1 ) ) \
 			{ \
@@ -76,14 +76,14 @@ extern int g_assertsDisabled;
 				s_assertDisable = true; \
 				break; \
 			} \
-		} \
+		} } else {} \
 	}
 
 // always fires unless asserts are off; type is the handler's 4th argument (1 for an unhandled switch case)
 #define assertFail(type, fmt, a1) \
 	 { \
 		static bool s_assertDisable = false; \
-		if ( !g_assertsDisabled && !s_assertDisable ) \
+		if ( !g_assertsDisabled ) { if ( s_assertDisable ) {} else  \
 		{ \
 			switch ( MyAssertHandler( va( fmt, a1 ), __FILE__, __LINE__, type, 1 ) ) \
 			{ \
@@ -94,5 +94,5 @@ extern int g_assertsDisabled;
 				s_assertDisable = true; \
 				break; \
 			} \
-		} \
+		} } else {} \
 	}

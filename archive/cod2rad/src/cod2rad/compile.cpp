@@ -1,5 +1,9 @@
 #include "compile.h"
 #include "geometry.h"
+#include "groundlight.h"
+#include "lightgrid.h"
+#include "modelcollision.h"
+#include "pointlights.h"
 #include <math.h>
 #include <stdlib.h>
 #include <string.h>
@@ -12,7 +16,7 @@
 // as RAD_ASSERT with 1 for the fourth handler argument
 #define radAssert1(cond, flag) \
 	{ \
-		if (!(cond) && !(flag)) \
+		if ( !(cond) ) { if ( (flag) ) {} else  \
 		{ \
 			switch (MyAssertHandler(#cond, __FILE__, __LINE__, 1, 1)) \
 			{ \
@@ -23,67 +27,26 @@
 				(flag) = 1; \
 				break; \
 			} \
-		} \
+		} } else {} \
 	}
 
 // print.cpp
 extern void StartProgress(const char *title);
 extern void EndProgress();
 
-// lighting.cpp
-extern void Lighting_Sample(int lmapIndex, float sScaledByMin, float tScaledByMin, LmapDef_t **sample);
-extern void Lighting_ForEachSample(void (*func)(LmapDef_t *, int), int threads);
-extern void Lighting_SampleColor(LmapDef_t *sample, float *out);
-extern void Lighting_FindBleeding(int threads);
-extern void Lighting_AllocSamples();
-
-extern void FUN_0040bfa0(int threads);
-extern void FUN_0040bfc0(int threads);
-void Geo_BuildCollisionData();
-extern void GroundLight_LightModels();
-extern void LightGrid_Compute(int threads);
-int PointLight_Count();
-int PointLight_Sample(int thread, int lightIndex, const float *pos, const float *normal, float *outDir, float *outColor, float *outWeight);
-bool ModelCollision_TraceLine(const float *start, const float *end);
 void SpiralPointsOnHemisphere(int count, float *points, int stride);
 float Vec2Normalize(float *v);
 
-// ray cast: hit triangle, barycentric u v, hit fraction
-struct GeoTraceHit_t
-{
-	GeoTriangle_t *tri;
-	float u;
-	float v;
-	float fraction;
-};
-
-extern void FUN_0040a1d0(int thread, const float *start, const float *end, GeoTraceHit_t *hit);
-
-// one ignore byte per assert, in retail address order (0x4629a0...); zero initializers keep MSVC .bss in definition order
-static char f_a0 = 0;
-static int compileLightSlots = 0;
-static float threadMax[2] = { 0 };
-static float radiositySampleScale = 0;
-RadiositySample_t *radiositySamples = NULL;
 static struct
 {
+	int lightSlots;
+	float threadMax[MAX_THREADS];
+	float sampleScale;
+	RadiositySample_t *samples;
 	TransportChunk_t *chunks;
 	int used;
-} transportPool = { 0 };
-static char f_c0 = 0, f_c1 = 0, f_c2 = 0, f_c3 = 0, f_c4 = 0, f_c5 = 0, f_c6 = 0, f_c7 = 0, f_c8 = 0, f_c9 = 0, f_ca = 0, f_cb = 0, f_cc = 0, f_cd = 0, f_ce = 0, f_cf = 0;
-static char f_d0 = 0, f_d1 = 0, f_d2 = 0, f_d3 = 0, f_d4 = 0, f_d5 = 0, f_d6 = 0, f_d7 = 0, f_d8 = 0, f_d9 = 0, f_da = 0, f_db = 0, f_dc = 0, f_dd = 0, f_de = 0, f_df = 0, f_e0 = 0;
+} compileGlob;
 
-// com_math.h revision with an asserting ClampFloat
-#line 395 "e:\\projects\\cod2src\\src\\universal\\com_math.h"
-float ClampFloatA(float x, float min, float max)
-{
-	radAssert(min < max, f_a0);
-	if (x < min)
-		return min;
-	if (x > max)
-		return max;
-	return x;
-}
 #line 70 ".\\compile.cpp"
 
 // unused, stripped by the linker (cod4rad compile.cpp has it, there with double 3.0); its acos call and 2.0f fit retail
@@ -165,43 +128,39 @@ static void AddToBasis(const float *color, const float *dir, float (*basis)[3])
 
 static void AddAmbientToBasis(const float *color, float (*basis)[3])
 {
-	basis[0][0] = color[0] + basis[0][0];
-	basis[0][1] += color[1];
-	basis[0][2] += color[2];
-	basis[1][0] += color[0];
-	basis[1][1] += color[1];
-	basis[1][2] += color[2];
-	basis[2][0] += color[0];
-	basis[2][1] += color[1];
-	basis[2][2] += color[2];
-	basis[3][0] += color[0];
-	basis[3][1] += color[1];
-	basis[3][2] += color[2];
+	int i;
+
+	for (i = 0; i < 4; i++)
+		VectorAdd(basis[i], color, basis[i]);
 }
 
 TransportBlock_t *AllocTransportBlock()
 {
 	TransportBlock_t *block;
 
-	Lock(&transportPool);
-	if (!transportPool.used)
+	Lock(&compileGlob.chunks);
+	if (!compileGlob.used)
 	{
 		TransportChunk_t *chunk = (TransportChunk_t *)operator new(sizeof(TransportChunk_t));
 		if (!chunk)
 			Error("Out of memory allocating light transport block");
 		memset(chunk, 0, sizeof(TransportChunk_t));
-		chunk->next = transportPool.chunks;
-		transportPool.chunks = chunk;
+		chunk->next = compileGlob.chunks;
+		compileGlob.chunks = chunk;
 	}
-	block = &transportPool.chunks->block[transportPool.used];
-	if (++transportPool.used == 51)
-		transportPool.used = 0;
-	Unlock(&transportPool);
+	block = &compileGlob.chunks->block[compileGlob.used];
+	if (++compileGlob.used == TRANSPORT_CHUNK_BLOCKS)
+		compileGlob.used = 0;
+	Unlock(&compileGlob.chunks);
 	return block;
 }
 
 void AddTransport(LmapDef_t *fromSample, LmapDef_t *sample, int traceIndex, float weight)
 {
+	static char f_c3 = 0;
+	static char f_c2 = 0;
+	static char f_c1 = 0;
+	static char f_c0 = 0;
 #line 250
 	radAssert(fromSample, f_c3);
 #line 251
@@ -219,7 +178,7 @@ void AddTransport(LmapDef_t *fromSample, LmapDef_t *sample, int traceIndex, floa
 		Lock(fromSample);
 		for (block = vars->blocks; block; block = block->next)
 		{
-			for (i = 0; i < 13; i++)
+			for (i = 0; i < TRANSPORT_BLOCK_ENTRIES; i++)
 			{
 				TransportEntry_t *e = &block->entry[i];
 				if (!e->sample)
@@ -234,9 +193,9 @@ void AddTransport(LmapDef_t *fromSample, LmapDef_t *sample, int traceIndex, floa
 		}
 
 		block = vars->blocks;
-		if (block && !block->entry[12].sample)
+		if (block && !block->entry[TRANSPORT_BLOCK_ENTRIES - 1].sample)
 		{
-			int lo = 0, hi = 12;
+			int lo = 0, hi = TRANSPORT_BLOCK_ENTRIES - 1;
 			while (lo < hi)
 			{
 				int mid = (lo + hi) >> 1;
@@ -266,6 +225,8 @@ void AddTransport(LmapDef_t *fromSample, LmapDef_t *sample, int traceIndex, floa
 
 void ResetSample(LmapDef_t *sample, int threadIndex)
 {
+	static char f_c5 = 0;
+	static char f_c4 = 0;
 #line 295
 	radAssert(sample, f_c5);
 #line 296
@@ -275,11 +236,13 @@ void ResetSample(LmapDef_t *sample, int threadIndex)
 
 static float SampleBrightness(LmapDef_t *sample)
 {
+	static char f_c7 = 0;
+	static char f_c6 = 0;
 #line 303
 	radAssert(sample, f_c7);
 #line 304
 	radAssert(sample->vars, f_c6);
-	return (sample->vars->unscattered[2] + sample->vars->unscattered[1] + sample->vars->unscattered[0]) * 0.33333334f;
+	return (sample->vars->unscattered[0] + sample->vars->unscattered[1] + sample->vars->unscattered[2]) * 0.33333334f;
 }
 
 int TraceTransport(int thread, const float *start, const float *dir, float dist, TransportHit_t *hit, float *normalOut)
@@ -323,8 +286,8 @@ int TraceTransport(int thread, const float *start, const float *dir, float dist,
 	st[1] += trace.v * c[1];
 	st[0] *= 512.0f;
 	st[1] *= 512.0f;
-	s = ClampFloatA((float)floor(st[0]), 0.0f, 511.0f);
-	t = ClampFloatA((float)floor(st[1]), 0.0f, 511.0f);
+	s = ClampFloat((float)floor(st[0]), 0.0f, 511.0f);
+	t = ClampFloat((float)floor(st[1]), 0.0f, 511.0f);
 	hit->weight = 1.0f;
 	Lighting_Sample(trace.tri->lightmapIndex, s, t, &hit->sample);
 	if (hit->sample->areaX2 > 0.0f)
@@ -332,13 +295,19 @@ int TraceTransport(int thread, const float *start, const float *dir, float dist,
 	return 0;
 }
 
-static void TraceSun(const float (*axis)[3], LmapSubSample_t *subSample, const float *pos, int thread, float scale, float subAreaFactor)
+static void TraceSun(int thread, const float *pos, const float (*axis)[3], float scale, float subAreaFactor, LmapSubSample_t *subSample)
 {
 	float cosine;
 	vec3_t start, end, energy;
 	GeoTraceHit_t trace;
 	SampleVars_t *sampleVars;
 
+	static char f_cd = 0;
+	static char f_cc = 0;
+	static char f_cb = 0;
+	static char f_ca = 0;
+	static char f_c9 = 0;
+	static char f_c8 = 0;
 #line 490
 	radAssert(subSample, f_cd);
 #line 491
@@ -348,23 +317,19 @@ static void TraceSun(const float (*axis)[3], LmapSubSample_t *subSample, const f
 #line 493
 	radAssertMsg((subAreaFactor > 0), f_ca, "(subAreaFactor) = %g", subAreaFactor);
 
-	cosine = options.sunDir[1] * axis[2][1] + options.sunDir[0] * axis[2][0] + options.sunDir[2] * axis[2][2];
+	cosine = DotProduct(options.sunDir, axis[2]);
 	if (!(cosine <= 0.0f))
 	{
-		start[0] = axis[2][0] * 0.125f + pos[0];
-		start[1] = axis[2][1] * 0.125f + pos[1];
-		start[2] = axis[2][2] * 0.125f + pos[2];
-		end[0] = options.sunDir[0] * 262144.0f + start[0];
-		end[1] = options.sunDir[1] * 262144.0f + start[1];
-		end[2] = options.sunDir[2] * 262144.0f + start[2];
+		VectorMA(pos, 0.125f, axis[2], start);
+
+
+		VectorMA(start, 262144.0f, options.sunDir, end);
 		FUN_0040a1d0(thread, start, end, &trace);
 		if (trace.tri && (trace.tri->mskMtl->flags & 4) && !ModelCollision_TraceLine(start, end))
 		{
 			sampleVars = subSample->sample->vars;
 			sampleVars->subValue[subSample->fracS + subSample->fracT * 2] += subAreaFactor;
-			energy[0] = options.sunColor[0] * scale;
-			energy[1] = options.sunColor[1] * scale;
-			energy[2] = options.sunColor[2] * scale;
+			VectorScale(options.sunColor, scale, energy);
 #line 514
 			radAssertNaN3(energy, f_c9);
 			VectorMAA(sampleVars->unscattered, cosine, energy, sampleVars->unscattered);
@@ -374,13 +339,17 @@ static void TraceSun(const float (*axis)[3], LmapSubSample_t *subSample, const f
 	}
 }
 
-static void TraceSky(LmapDef_t *sample, int thread, int index, const float *pos, const float (*axis)[3], float scale)
+static void TraceSky(int thread, int index, const float *pos, const float (*axis)[3], float scale, LmapDef_t *sample)
 {
 	SampleVars_t *sampleVars;
 	int type;
 	float weight;
 	vec3_t dir, light, energy, local;
 
+	static char f_d1 = 0;
+	static char f_d0 = 0;
+	static char f_cf = 0;
+	static char f_ce = 0;
 #line 531
 	radAssert(sample, f_d1);
 #line 532
@@ -390,9 +359,7 @@ static void TraceSky(LmapDef_t *sample, int thread, int index, const float *pos,
 	if (type)
 	{
 		sampleVars = sample->vars;
-		energy[0] = light[0] * scale;
-		energy[1] = light[1] * scale;
-		energy[2] = light[2] * scale;
+		VectorScale(light, scale, energy);
 #line 541
 		radAssertNaN3(energy, f_cf);
 		if (type == 2)
@@ -404,13 +371,7 @@ static void TraceSky(LmapDef_t *sample, int thread, int index, const float *pos,
 			local[2] = DotProduct(dir, axis[2]);
 			AddToBasis(energy, local, sampleVars->incident);
 		}
-		{
-			double w = weight;
-			float *u = sampleVars->unscattered;
-			u[0] += energy[0] * weight;
-			u[1] += energy[1] * w;
-			u[2] += energy[2] * w;
-		}
+		VectorMA(sampleVars->unscattered, weight, energy, sampleVars->unscattered);
 #line 554
 		radAssertNaN3(sampleVars->unscattered, f_ce);
 	}
@@ -418,7 +379,7 @@ static void TraceSky(LmapDef_t *sample, int thread, int index, const float *pos,
 
 static float SampleRadius(int index)
 {
-	const float *dir = radiositySamples[index].dir;
+	const float *dir = compileGlob.samples[index].dir;
 	float r = sqrt(dir[0] * dir[0] + dir[1] * dir[1]);
 	float limit = (0.999f - r) * (0.999f - r);
 	int i;
@@ -429,7 +390,7 @@ static float SampleRadius(int index)
 
 		if (i == index)
 			continue;
-		d = Vec2DistanceSq(radiositySamples[index].dir, radiositySamples[i].dir) * 0.25f;
+		d = Vec2DistanceSq(compileGlob.samples[index].dir, compileGlob.samples[i].dir) * 0.25f;
 		if (limit > d)
 			limit = d;
 	}
@@ -440,27 +401,32 @@ void AllocRadiositySamples()
 {
 	int i;
 
-	radiositySamples = (RadiositySample_t *)operator new(options.traceCount * sizeof(RadiositySample_t));
-	SpiralPointsOnHemisphere(options.traceCount, radiositySamples[0].dir, sizeof(RadiositySample_t));
+	compileGlob.samples = new RadiositySample_t[options.traceCount];
+	SpiralPointsOnHemisphere(options.traceCount, compileGlob.samples[0].dir, sizeof(RadiositySample_t));
 	if (options.traceCount == 1)
 	{
-		float *dir = radiositySamples[0].dir;
+		float *dir = compileGlob.samples[0].dir;
 		dir[0] = 0;
 		dir[1] = 0;
 	}
 	for (i = 0; i < options.traceCount; i++)
 	{
-		RadiositySample_t *sample = &radiositySamples[i];
+		RadiositySample_t *sample = &compileGlob.samples[i];
 		sample->radius = SampleRadius(i) * options.jitter;
 	}
-	radiositySampleScale = 1.0f / options.traceCount;
+	compileGlob.sampleScale = 1.0f / options.traceCount;
 }
 
-static void AddBounce(LmapDef_t *sample, const float *bouncedLight, float weight)
+static void AddBounce(const float *bouncedLight, float weight, LmapDef_t *sample)
 {
 	SampleVars_t *sampleVars;
 	vec3_t light;
 
+	static char f_d6 = 0;
+	static char f_d5 = 0;
+	static char f_d4 = 0;
+	static char f_d3 = 0;
+	static char f_d2 = 0;
 #line 635
 	radAssert(sample, f_d6);
 #line 636
@@ -490,6 +456,10 @@ static void BounceSample(LmapDef_t *sourceSample, int threadIndex)
 	float brightness;
 	vec3_t bouncedLight;
 
+	static char f_da = 0;
+	static char f_d9 = 0;
+	static char f_d8 = 0;
+	static char f_d7 = 0;
 #line 661
 	radAssert(sourceSample, f_da);
 #line 662
@@ -498,8 +468,8 @@ static void BounceSample(LmapDef_t *sourceSample, int threadIndex)
 	brightness = SampleBrightness(sourceSample);
 	if (brightness == 0.0f)
 		return;
-	if (brightness > threadMax[threadIndex])
-		threadMax[threadIndex] = brightness;
+	if (brightness > compileGlob.threadMax[threadIndex])
+		compileGlob.threadMax[threadIndex] = brightness;
 	sourceSampleVars = sourceSample->vars;
 #line 672
 	radAssertNaN3(sourceSampleVars->unscattered, f_d8);
@@ -511,11 +481,11 @@ static void BounceSample(LmapDef_t *sourceSample, int threadIndex)
 	radAssertNaN3(bouncedLight, f_d7);
 	for (block = sourceSampleVars->blocks; block; block = block->next)
 	{
-		for (i = 0; i < 13; i++)
+		for (i = 0; i < TRANSPORT_BLOCK_ENTRIES; i++)
 		{
 			if (!block->entry[i].sample)
 				break;
-			AddBounce(block->entry[i].sample, bouncedLight, block->entry[i].weight);
+			AddBounce(bouncedLight, block->entry[i].weight, block->entry[i].sample);
 		}
 	}
 }
@@ -524,19 +494,19 @@ static float BounceAll(int threads)
 {
 	int i;
 
-	memset(threadMax, 0, sizeof(threadMax));
+	memset(compileGlob.threadMax, 0, sizeof(compileGlob.threadMax));
 	Lighting_ForEachSample(BounceSample, threads);
 	for (i = 1; i < threads; i++)
 	{
-		if (threadMax[0] < threadMax[i])
-			threadMax[0] = threadMax[i];
+		if (compileGlob.threadMax[0] < compileGlob.threadMax[i])
+			compileGlob.threadMax[0] = compileGlob.threadMax[i];
 	}
-	return threadMax[0];
+	return compileGlob.threadMax[0];
 }
 
-static void BounceLoop(int threads, float minBrightness)
+static void BounceLoop(float minBrightness, int threads)
 {
-	float firstMax = 3.4028235e+38f;
+	float firstMax = 3.402823466e+38f;
 	float maxBrightness;
 	int bounce = 0;
 
@@ -548,7 +518,7 @@ static void BounceLoop(int threads, float minBrightness)
 		EndProgress();
 		if (bounce == 1)
 			firstMax = maxBrightness;
-		else if (firstMax + firstMax < maxBrightness)
+		else if (firstMax * 2.0f < maxBrightness)
 		{
 			Print("\n\nAborting radiosity due to a positive feedback loop.\n");
 			Print("This can usually be fixed by changing '-traces' slightly (currently %i).\n", options.traceCount);
@@ -569,20 +539,16 @@ void GatherSample(LmapDef_t *sample, int threadIndex)
 	Unlock(sample);
 	for (block = sample->vars->blocks; block; block = block->next)
 	{
-		for (i = 0; i < 13; i++)
+		for (i = 0; i < TRANSPORT_BLOCK_ENTRIES; i++)
 		{
 			TransportEntry_t *e = &block->entry[i];
-			float w;
 			vec3_t c;
 
 			if (!e->sample)
 				break;
-			w = options.bounceFraction * e->weight;
-			c[0] = color[0] * w;
-			c[1] = color[1] * w;
-			c[2] = color[2] * w;
+			VectorScale(color, options.bounceFraction * e->weight, c);
 			Lock(e->sample);
-			AddToBasis(c, radiositySamples[e->traceIndex].dir, e->sample->vars->incident);
+			AddToBasis(c, compileGlob.samples[e->traceIndex].dir, e->sample->vars->incident);
 			Unlock(e->sample);
 		}
 	}
@@ -590,11 +556,11 @@ void GatherSample(LmapDef_t *sample, int threadIndex)
 
 static void FreeTransport()
 {
-	while (transportPool.chunks)
+	while (compileGlob.chunks)
 	{
-		TransportChunk_t *chunk = transportPool.chunks;
+		TransportChunk_t *chunk = compileGlob.chunks;
 
-		transportPool.chunks = chunk->next;
+		compileGlob.chunks = chunk->next;
 		operator delete(chunk);
 	}
 	Lighting_ForEachSample(ResetSample, 1);
@@ -602,20 +568,20 @@ static void FreeTransport()
 
 void RunLightCompile(int threadCount)
 {
-	compileLightSlots = PointLight_Count() + 2;
+	compileGlob.lightSlots = PointLight_Count() + 2;
 	if (!options.flag06)
 	{
 		Geo_BuildCollisionData();
 		StartProgress("Calculating sample areas...");
-		FUN_0040bfa0(threadCount);
+		Geo_CalcSampleAreas(threadCount);
 		EndProgress();
 		Lighting_AllocSamples();
 		AllocRadiositySamples();
 		StartProgress("Building light transport...");
-		FUN_0040bfc0(threadCount);
+		Geo_BuildTransport(threadCount);
 		EndProgress();
 	}
-	BounceLoop(threadCount, 0.001f);
+	BounceLoop(0.001f, threadCount);
 	StartProgress("Building lightmaps...");
 	Lighting_ForEachSample(GatherSample, threadCount);
 	EndProgress();
@@ -629,11 +595,11 @@ void RunLightCompile(int threadCount)
 	Lighting_FindBleeding(threadCount);
 }
 
-static void TraceBounceSample(const float (*axis)[3], int thread, LmapDef_t *sample, const float *pos, float areaFactor, int traceIndex)
+static void TraceBounceSample(int thread, LmapDef_t *sample, const float *pos, const float (*axis)[3], float areaFactor, int traceIndex)
 {
-	const RadiositySample_t *rs = &radiositySamples[traceIndex];
-	float y;
-	vec3_t jitter, energy;
+	const RadiositySample_t *rs = &compileGlob.samples[traceIndex];
+	float rnd[2];
+	vec3_t jitter, dir;
 	TransportHit_t hits[4];
 	SampleVars_t *sampleVars;
 	int count;
@@ -641,12 +607,12 @@ static void TraceBounceSample(const float (*axis)[3], int thread, LmapDef_t *sam
 
 	do
 	{
-		energy[1] = rand() * (2.0f / 32767.0f) - 1.0f;
-		y = rand() * (2.0f / 32767.0f) - 1.0f;
-	} while (y * y + energy[1] * energy[1] > 1.0f);
+		rnd[0] = rand() * (2.0f / 32767.0f) - 1.0f;
+		rnd[1] = rand() * (2.0f / 32767.0f) - 1.0f;
+	} while (rnd[1] * rnd[1] + rnd[0] * rnd[0] > 1.0f);
 	float radius = rs->radius;
-	jitter[0] = radius * energy[1] + rs->dir[0];
-	jitter[1] = radius * y + rs->dir[1];
+	jitter[0] = radius * rnd[0] + rs->dir[0];
+	jitter[1] = radius * rnd[1] + rs->dir[1];
 	if (jitter[1] * jitter[1] + jitter[0] * jitter[0] <= 1.0f)
 		jitter[2] = sqrt(1.0f - (jitter[1] * jitter[1] + jitter[0] * jitter[0]));
 	else
@@ -654,7 +620,12 @@ static void TraceBounceSample(const float (*axis)[3], int thread, LmapDef_t *sam
 		Vec2Normalize(jitter);
 		jitter[2] = 0.001f;
 	}
-
+	static char f_e0 = 0;
+	static char f_df = 0;
+	static char f_de = 0;
+	static char f_dd = 0;
+	static char f_dc = 0;
+	static char f_db = 0;
 #line 450
 	radAssertMsg((areaFactor > 0), f_e0, "(areaFactor) = %g", areaFactor);
 #line 451
@@ -665,18 +636,17 @@ static void TraceBounceSample(const float (*axis)[3], int thread, LmapDef_t *sam
 	radAssert(sample->vars->incident, f_dd);
 
 	sampleVars = sample->vars;
-	VectorScale(axis[0], jitter[0], energy);
-	VectorMAA(energy, jitter[1], axis[1], energy);
-	VectorMAA(energy, jitter[2], axis[2], energy);
-	count = TraceTransport(thread, pos, energy, 262144.0f, hits, 0);
+	VectorScale(axis[0], jitter[0], dir);
+	VectorMAA(dir, jitter[1], axis[1], dir);
+	VectorMAA(dir, jitter[2], axis[2], dir);
+	count = TraceTransport(thread, pos, dir, 262144.0f, hits, 0);
 	if (count)
 	{
-		areaFactor = radiositySampleScale * areaFactor;
+		float weight = compileGlob.sampleScale * areaFactor;
 		if (count == -1)
 		{
-			energy[0] = options.sunDiffuse[0] * areaFactor;
-			energy[1] = options.sunDiffuse[1] * areaFactor;
-			energy[2] = options.sunDiffuse[2] * areaFactor;
+			vec3_t energy;
+			VectorScale(options.sunDiffuse, weight, energy);
 #line 468
 			radAssertNaN3(energy, f_dc);
 			AddToBasis(energy, jitter, sampleVars->incident);
@@ -688,7 +658,7 @@ static void TraceBounceSample(const float (*axis)[3], int thread, LmapDef_t *sam
 		else
 		{
 			for (i = 0; i < count; i++)
-				AddTransport(hits[i].sample, sample, traceIndex, areaFactor * hits[i].weight);
+				AddTransport(hits[i].sample, sample, traceIndex, weight * hits[i].weight);
 		}
 	}
 }
@@ -698,8 +668,8 @@ void TraceSubSample(int thread, const float *pos, const float (*axis)[3], float 
 	int i;
 
 	for (i = 0; i < options.traceCount; i++)
-		TraceBounceSample(axis, thread, subSample->sample, pos, areaFactor, i);
-	TraceSun(axis, subSample, pos, thread, areaFactor, subAreaFactor);
-	for (i = 2; i < compileLightSlots; i++)
-		TraceSky(subSample->sample, thread, i, pos, axis, areaFactor);
+		TraceBounceSample(thread, subSample->sample, pos, axis, areaFactor, i);
+	TraceSun(thread, pos, axis, areaFactor, subAreaFactor, subSample);
+	for (i = 2; i < compileGlob.lightSlots; i++)
+		TraceSky(thread, i, pos, axis, areaFactor, subSample->sample);
 }

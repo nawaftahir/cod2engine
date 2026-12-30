@@ -3,6 +3,8 @@
 #ifndef COM_MATH_SINCOS_ONLY
 
 #include "math.h"
+#include "assertive.h"
+#line 6
 
 typedef unsigned char byte;
 
@@ -129,12 +131,7 @@ I_sel
 */
 TU_STATIC int I_sel(const int x, const int y, const int z)
 {
-	if ( x >= 0 )
-	{
-		return y;
-	}
-
-	return z;
+	return x >= 0 ? y : z;
 }
 
 /*
@@ -248,14 +245,34 @@ TU_STATIC int I_clamp(const int val, const int min, const int max)
 ClampFloat
 ==============
 */
-TU_STATIC float ClampFloat(float x, float minval, float maxval)
+TU_STATIC float ClampFloat(float x, float min, float max)
 {
-	if (x < minval)
-		return minval;
-	if (x > maxval)
-		return maxval;
+#line 397
+	assert(min < max);
+	if (x < min)
+		return min;
+	if (x > max)
+		return max;
 	return x;
 }
+
+#ifdef _WIN64 // no inline assembler in the 64-bit compiler; I_fceil comes first in that exe
+TU_STATIC int I_fceil(const float x)
+{
+	return (int)ceilf(x);
+}
+
+TU_STATIC int I_ffloor(const float x)
+{
+	return (int)floorf(x);
+}
+
+TU_STATIC int I_fround(const float x)
+{
+	return (int)floorf(x + 0.5f);
+}
+#else
+#line 259
 
 /*
 ==============
@@ -274,6 +291,7 @@ TU_STATIC int I_fround(const float x)
 
 	return result;
 }
+#line 277
 
 /*
 ==============
@@ -292,6 +310,7 @@ TU_STATIC int I_ffloor(const float x)
 
 	return result;
 }
+#line 295
 
 /*
 ==============
@@ -310,6 +329,8 @@ TU_STATIC int I_fceil(const float x)
 
 	return result;
 }
+#endif
+#line 313
 
 /*
 ==============
@@ -392,6 +413,13 @@ TU_STATIC float lerp(float from, float to, float t)
 FastSinCos
 ==============
 */
+#ifdef _WIN64
+TU_STATIC void FastSinCos(const float value, float *pSin, float *pCos)
+{
+	*pSin = sinf(value);
+	*pCos = cosf(value);
+}
+#else
 TU_STATIC void FastSinCos(const float value, float *pSin, float *pCos)
 {
 	// one fsincos; MSVC 7.1 never emits it from C
@@ -409,6 +437,8 @@ TU_STATIC void FastSinCos(const float value, float *pSin, float *pCos)
 		pop eax
 	}
 }
+#endif
+#line 412
 #ifndef COM_MATH_SINCOS_ONLY
 
 /*
@@ -416,6 +446,13 @@ TU_STATIC void FastSinCos(const float value, float *pSin, float *pCos)
 SinCos
 ==============
 */
+#ifdef _WIN64
+TU_STATIC void SinCos(double *pSin, double *pCos, double value)
+{
+	*pSin = sin(value);
+	*pCos = cos(value);
+}
+#else
 TU_STATIC void SinCos(double *pSin, double *pCos, double value)
 {
 	__asm
@@ -432,6 +469,8 @@ TU_STATIC void SinCos(double *pSin, double *pCos, double value)
 		pop eax
 	}
 }
+#endif
+#line 435
 
 // Vector helpers, same rule; this block follows the scalar one.
 

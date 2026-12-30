@@ -26,7 +26,7 @@ typedef struct ShaderInfo_s {
 	int surfFlags_bit7;
 	int autoTexScaleW;
 	int autoTexScaleH;
-	int reserved120;
+	unsigned char *mask;
 } ShaderInfo_t;
 
 typedef struct MatFileHeader_s {
@@ -50,7 +50,10 @@ typedef struct MatFileHeader_s {
 typedef struct MatExpandRegion_s {
 	ShaderInfo_t materialCache[4096];
 	int materialCount;
-	char _pad[0x2C];
+	// not referenced in retail, names unknown; the 64-bit exe has four bytes more, so one of them is a pointer
+	int UNNAMED_4;
+	void *UNNAMED_8;
+	int UNNAMED_10[9];
 	float defaultTessSize;
 	char assertFlag_info;
 	char assertFlag_matDir;

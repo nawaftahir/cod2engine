@@ -235,7 +235,7 @@ void *Z_TryMallocInternal( int size )
 
 	buf = Z_MallocRaw( size );
 	if ( buf )
-		Com_Memset( buf, 0, size );
+		Com_Memset( buf, 0, (unsigned int)size );
 
 	return buf;
 }
@@ -584,21 +584,21 @@ void ReplaceStringInternal( const char **str, const char *in )
     strcpy( newStr, in );
 }
 
-
-
-
-
-
-
-void Com_Meminfo_f( void );
-
-
-
-
-
-
-
-
+void Com_Meminfo_f( void )
+{
+	Com_Printf( "%8i bytes total hunk\n", s_hunkTotal );
+	Com_Printf( "\n" );
+	Com_Printf( "%8i low permanent\n", hunk_low.permanent );
+	if ( hunk_low.temp != hunk_low.permanent )
+		Com_Printf( "%8i low temp\n", hunk_low.temp );
+	Com_Printf( "\n" );
+	Com_Printf( "%8i high permanent\n", hunk_high.permanent );
+	if ( hunk_high.temp != hunk_high.permanent )
+		Com_Printf( "%8i high temp\n", hunk_high.temp );
+	Com_Printf( "\n" );
+	Com_Printf( "%8i total hunk in use\n", hunk_low.permanent + hunk_high.permanent );
+	Com_Printf( "\n" );
+}
 
 
 
@@ -817,13 +817,11 @@ void Com_InitHunkMemory( void )
 		Com_Error( ERR_FATAL, va( "EXE_ERR_HUNK_ALLOC_FAILED%i", s_hunkTotal / 0x100000 ) );
 
 	memset( s_hunkData, 0xce, s_hunkTotal );
-	hunk_low.permanent = 0;
-	hunk_low.temp = 0;
-	hunk_high.permanent = 0;
-	hunk_high.temp = 0;
 	s_origHunkData = s_hunkData;
-	Hunk_ClearData();
+	Hunk_Clear();
 }
+#line 826
+
 
 
 
@@ -1038,8 +1036,10 @@ void Hunk_OverrideDataForFile( int type, const char *name, void *data )
 }
 
 
-void Hunk_ClearDataFor( fileData_t **pFileData, unsigned char *low, unsigned char *high )
+static void Hunk_ClearDataFor( fileData_t **pFileData, unsigned char *low, unsigned char *high )
 {
+#line 1052
+	assert( Sys_IsMainThread() );
 	while ( *pFileData )
 	{
 		fileData_t *fileData = *pFileData;
@@ -1054,6 +1054,8 @@ void Hunk_ClearDataFor( fileData_t **pFileData, unsigned char *low, unsigned cha
 		}
 	}
 }
+#line 1056
+
 
 
 
@@ -1107,7 +1109,7 @@ void DB_EnumXAssets( XAssetType type, void (*func)(XAssetHeader, void *), void *
 	unsigned int i;
 	fileData_t *fileData;
 	int fileDataType;
-	assert( Sys_IsMainThread() );
+#line 1111
 	switch ( type )
 	{
 	case ASSET_TYPE_XMODEL:
@@ -1120,6 +1122,8 @@ void DB_EnumXAssets( XAssetType type, void (*func)(XAssetHeader, void *), void *
 		break;
 	}
 }
+#line 1122
+
 
 int Hunk_SetMark( void )
 {
@@ -1773,14 +1777,18 @@ void Hunk_CheckTempMemoryHighClear( void )
 
 int Hunk_HideTempMemory( void )
 {
-	int permanent;
+	int mark;
 
+#line 1785
 	assert( Sys_IsMainThread() );
-	permanent = hunk_low.permanent;
+#line 1779
+	mark = hunk_low.permanent;
 	hunk_low.permanent = hunk_low.temp;
 
-	return permanent;
+	return mark;
 }
+#line 1783
+
 
 void Hunk_ShowTempMemory( int memory )
 {
@@ -1791,14 +1799,18 @@ void Hunk_ShowTempMemory( int memory )
 
 int Hunk_HideTempMemoryHigh( void )
 {
-	int permanent;
+	int mark;
 
+#line 1818
 	assert( Sys_IsMainThread() );
-	permanent = hunk_high.permanent;
+#line 1797
+	mark = hunk_high.permanent;
 	hunk_high.permanent = hunk_high.temp;
 
-	return permanent;
+	return mark;
 }
+#line 1801
+
 
 void Hunk_ShowTempMemoryHigh( int memory )
 {

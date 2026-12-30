@@ -1,3 +1,5 @@
+#include "lightgrid.h"
+#include "compile.h"
 #include "geometry.h"
 #include "cmdline.h"
 #include "lighting.h"
@@ -6,13 +8,12 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <windows.h>
 
 // unreferenced tables kept in retail .rdata 0x441280 (n! with 15!/16! short a zero, then (2n-1)!!); names unknown
 // as RAD_ASSERT with 1 for the fourth handler argument
 #define RAD_ASSERT1(cond, flag, msg) \
 	{ \
-		if (!(cond) && !(flag)) \
+		if ( !(cond) ) { if ( (flag) ) {} else  \
 		{ \
 			switch (MyAssertHandler(msg, __FILE__, __LINE__, 1, 1)) \
 			{ \
@@ -23,20 +24,10 @@
 				(flag) = 1; \
 				break; \
 			} \
-		} \
+		} } else {} \
 	}
 #define radAssert1(cond, flag) RAD_ASSERT1(cond, flag, #cond)
 
-// result of a ray cast: hit triangle and the hit fraction
-struct GeoTraceHit_t
-{
-	GeoTriangle_t *tri;
-	int pad04[2];
-	float fraction;
-};
-
-extern void FUN_0040a1d0(int thread, const float *start, const float *end, GeoTraceHit_t *hit);
-extern bool FUN_0040a260(int thread, const float *start, const float *end);
 void qsort(void *base, size_t num, size_t width, int (*cmp)(const void *, const void *));
 
 struct LightGridPoint_t
@@ -60,7 +51,7 @@ struct StaticModelOrigin_t
 // retail 0x566ea28
 struct
 {
-	int UNNAMED_00; // retail 0x566ea28, unreferenced; use unknown
+	void *UNNAMED_00; // retail 0x566ea28, unreferenced; use unknown
 	int pointCount;
 	LightGridPoint_t *points;
 	int staticModelCount;
@@ -112,13 +103,13 @@ static void LightGrid_ReadGridFile()
 	fseek(fp, 0, SEEK_END);
 	size = ftell(fp);
 	fseek(fp, 0, SEEK_SET);
-	if (size && (unsigned)size % 6 == 0)
+	if (size && size % sizeof(LightGridPoint_t) == 0)
 	{
-		count = (unsigned)size / 6;
+		count = size / sizeof(LightGridPoint_t);
 		lightGridGlob.pointCount = count;
 		Print("Using %i grid points from grid logfile '%s'.\n", count, path);
 		models = lightGridGlob.staticModelCount;
-		lightGridGlob.points = (LightGridPoint_t *)operator new((models * 8 + lightGridGlob.pointCount) * 6);
+		lightGridGlob.points = (LightGridPoint_t *)new unsigned short[models * 8 + lightGridGlob.pointCount][3];
 		if (!lightGridGlob.points)
 		{
 			fclose(fp);
@@ -165,10 +156,10 @@ static void LightGrid_ReadVisCacheLog()
 	fseek(fp, 0, SEEK_END);
 	size = ftell(fp);
 	fseek(fp, 0, SEEK_SET);
-	if (size && (unsigned)size % 0x18 == 0)
+	if (size && size % sizeof(LightGridVisCacheEntry_t) == 0)
 	{
-		count = (unsigned)size / 0x18;
-		lightGridGlob.points = (LightGridPoint_t *)operator new((lightGridGlob.staticModelCount * 8 + count) * 6);
+		count = size / sizeof(LightGridVisCacheEntry_t);
+		lightGridGlob.points = (LightGridPoint_t *)new unsigned short[lightGridGlob.staticModelCount * 8 + count][3];
 		if (!lightGridGlob.points)
 		{
 			fclose(fp);
@@ -200,14 +191,16 @@ static int LightGrid_ComparePoints(const void *a, const void *b)
 {
 	const LightGridPoint_t *pa = (const LightGridPoint_t *)a;
 	const LightGridPoint_t *pb = (const LightGridPoint_t *)b;
-	int diff = pa->pos[0] - pb->pos[0];
+	int diff;
 
-	if (diff)
-		return diff;
-	diff = pa->pos[1] - pb->pos[1];
-	if (diff)
-		return diff;
-	return pa->pos[2] - pb->pos[2];
+	diff = pa->pos[0] - pb->pos[0];
+	if (!diff)
+	{
+		diff = pa->pos[1] - pb->pos[1];
+		if (!diff)
+			diff = pa->pos[2] - pb->pos[2];
+	}
+	return diff;
 }
 
 #define LG_ADD_POINT(x, y, z) \
@@ -219,6 +212,7 @@ static int LightGrid_ComparePoints(const void *a, const void *b)
 static void LightGrid_AddStaticModelPoints()
 {
 	StaticModelOrigin_t *entry;
+	int i;
 	int ix;
 	int iy;
 	int iz;
@@ -230,20 +224,16 @@ static void LightGrid_AddStaticModelPoints()
 		ix = I_ffloor((entry->origin[0] - -131072.0f) * 0.03125f);
 		iy = I_ffloor((entry->origin[1] - -131072.0f) * 0.03125f);
 		iz = I_ffloor((entry->origin[2] - -131072.0f) * 0.015625f);
-		LG_ADD_POINT(ix, iy, iz)
-		LG_ADD_POINT(ix + 1, iy, iz)
-		LG_ADD_POINT(ix, iy + 1, iz)
-		LG_ADD_POINT(ix + 1, iy + 1, iz)
-		LG_ADD_POINT(ix, iy, iz + 1)
-		LG_ADD_POINT(ix + 1, iy, iz + 1)
-		LG_ADD_POINT(ix, iy + 1, iz + 1)
-		LG_ADD_POINT(ix + 1, iy + 1, iz + 1)
+		for (i = 0; i < 8; i++)
+		{
+			LG_ADD_POINT(ix + (i & 1), iy + ((i >> 1) & 1), iz + ((i >> 2) & 1))
+		}
 		operator delete(entry);
 	}
 }
 
 // a straight-down ray from origin hits nothing, or sky, or a flagged surface
-static char LightGrid_RayDownHitsSky(const float *origin)
+static bool LightGrid_RayDownHitsSky(const float *origin)
 {
 	float end[3];
 	GeoTraceHit_t hit;
@@ -263,7 +253,7 @@ static char LightGrid_RayDownHitsSky(const float *origin)
 	return false;
 }
 
-static char LightGrid_PointIsBuried(const LightGridPoint_t *point)
+static bool LightGrid_PointIsBuried(const LightGridPoint_t *point)
 {
 	float origin[3];
 	float above[3];
@@ -276,15 +266,17 @@ static char LightGrid_PointIsBuried(const LightGridPoint_t *point)
 	above[2] = origin[2] + 64.0f;
 	if (FUN_0040a260(0, above, origin))
 		return false;
-	return LightGrid_RayDownHitsSky(origin) != 0;
+	if (LightGrid_RayDownHitsSky(origin))
+		return true;
+	return false;
 }
 
 // sort, drop buried points from the tail and duplicates or buried points from the rest
 static void LightGrid_SortPoints()
 {
 	int i;
-	int diff;
 	LightGridPoint_t *p;
+	struct { int number; size_t index; } next;
 
 	static char f54 = 0;
 
@@ -299,16 +291,9 @@ static void LightGrid_SortPoints()
 	}
 	for (i = lightGridGlob.pointCount - 1; i; i--)
 	{
-		p = &lightGridGlob.points[i + 1];
-		diff = p[-1].pos[0] - p->pos[0];
+		next.index = next.number = i + 1;
 		p = &lightGridGlob.points[i];
-		if (!diff)
-		{
-			diff = p->pos[1] - p[1].pos[1];
-			if (!diff)
-				diff = p->pos[2] - p[1].pos[2];
-		}
-		if (!diff || LightGrid_PointIsBuried(p))
+		if (!LightGrid_ComparePoints(p, &lightGridGlob.points[next.index]) || LightGrid_PointIsBuried(p))
 			lightGridGlob.points[i] = lightGridGlob.points[--lightGridGlob.pointCount];
 	}
 }
@@ -328,7 +313,7 @@ void LightGrid_LoadPoints()
 		{
 			if (!lightGridGlob.staticModelCount)
 				return;
-			lightGridGlob.points = (LightGridPoint_t *)operator new(lightGridGlob.staticModelCount * 0x30);
+			lightGridGlob.points = (LightGridPoint_t *)new unsigned short[lightGridGlob.staticModelCount * 8][3];
 		}
 	}
 	LightGrid_AddStaticModelPoints();
@@ -403,6 +388,7 @@ static LightGridEntry_t *LightGrid_AddEntry(int threadIndex, const LightGridPoin
 	unsigned short x;
 	unsigned short y;
 	unsigned short z;
+	LightGridEntry_t *entry;
 
 	origin[0] = (float)((point->pos[0] - 4096) * 32);
 	origin[1] = (float)((point->pos[1] - 4096) * 32);
@@ -410,13 +396,14 @@ static LightGridEntry_t *LightGrid_AddEntry(int threadIndex, const LightGridPoin
 	Lock(lightGridPoints);
 	index = lightGridPointCount++;
 	Unlock(lightGridPoints);
+	entry = &lightGridPoints[index];
 	z = point->pos[2];
 	y = point->pos[1];
 	x = point->pos[0];
-	lightGridPoints[index].packedPos = (x >> 2 << 21) | (y >> 2 << 10) | (z >> 2);
+	entry->packedPos = (x >> 2 << 21) | (y >> 2 << 10) | (z >> 2);
 	lightGridPoints[index].lowBits = (((x & 3) << 2 | (y & 3)) << 2 | (z & 3)) << 2;
-	LightGrid_ComputeCornerMask(threadIndex, origin, &lightGridPoints[index]);
-	return &lightGridPoints[index];
+	LightGrid_ComputeCornerMask(threadIndex, origin, entry);
+	return entry;
 }
 
 struct LightGridColors_t
@@ -446,9 +433,9 @@ static void LightGrid_AddDirectionalColor(const float *color, const float *dir, 
 		dot = DotProduct(lightGridBasis[i], dir);
 		if (dot > 0.0f)
 		{
-			colors->color[i][0] += dot * color[0];
-			colors->color[i][1] += dot * color[1];
-			colors->color[i][2] += dot * color[2];
+			VectorMA(colors->color[i], dot, color, colors->color[i]);
+
+
 		}
 	}
 }
@@ -461,16 +448,7 @@ static void LightGrid_AddAmbientColor(const float *color, LightGridColors_t *col
 		VectorAdd(colors->color[i], color, colors->color[i]);
 }
 
-// compile.cpp's sky hit (compile.h clashes with lighting.h here)
-struct TransportHit_t
-{
-	LmapDef_t *sample;
-	float weight;
-};
-
-int TraceTransport(int thread, const float *start, const float *dir, float dist, TransportHit_t *hit, float *normalOut);
-
-static void LightGrid_ComputeColors(int pointIndex, int threadIndex, LightGridColors_t *colors)
+static void LightGrid_ComputeColors(int threadIndex, int pointIndex, LightGridColors_t *colors)
 {
 	TransportHit_t hits[4];
 	float dir[3];
@@ -610,7 +588,7 @@ static unsigned short LightGrid_FindOrAddColor(const BspLightGridColor_t *color)
 	return best;
 }
 
-static unsigned short LightGrid_PackColors(const LightGridColors_t *colors)
+static unsigned short LightGrid_PackColors(float scale, const LightGridColors_t *colors)
 {
 	float contrast[8][3];
 	BspLightGridColor_t packed;
@@ -637,8 +615,8 @@ static void LightGrid_ProcessPoint(int pointIndex, int threadIndex)
 	if (!entry)
 		return;
 	memset(&colors, 0, sizeof(colors));
-	LightGrid_ComputeColors(pointIndex, threadIndex, &colors);
-	entry->colorIndex = LightGrid_PackColors(&colors);
+	LightGrid_ComputeColors(threadIndex, pointIndex, &colors);
+	entry->colorIndex = LightGrid_PackColors(1.0f, &colors);
 }
 
 static int LightGrid_CompareEntries(const void *a, const void *b)
@@ -657,7 +635,7 @@ static void LightGrid_ChooseTraceDirections()
 	float u;
 	float v;
 
-	lightGridGlob.skyDirs = (float (*)[3])operator new(options.skyTraceCount * sizeof(float[3]));
+	lightGridGlob.skyDirs = new float[options.skyTraceCount][3];
 	if (!lightGridGlob.skyDirs)
 		Error("Couldn't allocate %i bytes for grid trace directions", options.skyTraceCount * sizeof(float[3]));
 	for (i = 0; i < options.skyTraceCount; i++)

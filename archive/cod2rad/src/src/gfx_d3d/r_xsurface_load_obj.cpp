@@ -62,10 +62,11 @@ static void XModelReadBlendInfo(const byte **pos, XBlendInfo *blend, int *partBi
 XSurface *XModelReadSurface(XModel *model, int *partBits, const byte **pos, Alloc_t Alloc)
 {
 	XSurface *surface;
-	XVertexInfo *verts;
-	byte *vertPtr;
-	XBlendInfo *blend;
-	vec3_t check;
+	union
+	{
+		XVertexInfo *verts;
+		XBlendInfo *blend;
+	};
 	int boneIndex;
 	int blendBoneIndex;
 	int blendBoneOffset;
@@ -87,9 +88,11 @@ XSurface *XModelReadSurface(XModel *model, int *partBits, const byte **pos, Allo
 	{
 		blendCount = Buf_Read<short>(pos);
 		surface->boneOffset = -1;
-		size = (blendCount + surface->vertCount * 4) * sizeof(XBlendInfo);
-		vertPtr = (byte *)Alloc(size);
+		size = surface->vertCount * sizeof(XVertexInfo) + blendCount * sizeof(XBlendInfo);
+		byte *vertPtr = (byte *)Alloc(size);
 		model->memUsage += size;
+		surface->verts = (XVertexBuffer *)vertPtr;
+		verts = (XVertexInfo *)vertPtr;
 	}
 	else
 	{
@@ -98,11 +101,11 @@ XSurface *XModelReadSurface(XModel *model, int *partBits, const byte **pos, Allo
 		surface->boneOffset = (short)(sizeof(DObjSkelMat) * boneIndex);
 		partBits[boneIndex >> 5] |= 1 << (boneIndex & 31);
 		size = surface->vertCount * sizeof(XVertexInfo);
-		vertPtr = (byte *)Alloc(size);
+		byte *vertPtr = (byte *)Alloc(size);
 		model->memUsage += size;
+		surface->verts = (XVertexBuffer *)vertPtr;
+		verts = (XVertexInfo *)vertPtr;
 	}
-	surface->verts = (XVertexBuffer *)vertPtr;
-	verts = (XVertexInfo *)vertPtr;
 	for (vertIndex = 0; vertIndex < surface->vertCount; ++vertIndex)
 	{
 		verts->normal[0] = Buf_Read<float>(pos);
@@ -121,6 +124,7 @@ XSurface *XModelReadSurface(XModel *model, int *partBits, const byte **pos, Allo
 		verts->tangent[0] = Buf_Read<float>(pos);
 		verts->tangent[1] = Buf_Read<float>(pos);
 		verts->tangent[2] = Buf_Read<float>(pos);
+		vec3_t check;
 		check[0] = DotProduct(verts->normal, verts->tangent);
 		check[1] = DotProduct(verts->tangent, verts->binormal);
 		check[2] = DotProduct(verts->binormal, verts->normal);
@@ -169,11 +173,13 @@ XSurface *XModelReadSurface(XModel *model, int *partBits, const byte **pos, Allo
 				++verts;
 				for (weightIndex = 0; weightIndex < numWeights; ++weightIndex)
 				{
-					blend = (XBlendInfo *)verts;
 					XModelReadBlendInfo(pos, blend, partBits);
-					verts = (XVertexInfo *)(blend + 1);
+					++blend;
 				}
-				continue;
+			}
+			else
+			{
+				++verts;
 			}
 		}
 		else
@@ -181,8 +187,8 @@ XSurface *XModelReadSurface(XModel *model, int *partBits, const byte **pos, Allo
 			verts->offset[0] = Buf_Read<float>(pos);
 			verts->offset[1] = Buf_Read<float>(pos);
 			verts->offset[2] = Buf_Read<float>(pos);
+			++verts;
 		}
-		++verts;
 	}
 
 	allocCount = (surface->triCount + 1) & ~1;

@@ -1,14 +1,15 @@
 #include "mapio.h"
 #include "cmdline.h"
 #include "geometry.h"
+#include "groundlight.h"
+#include "lightgrid.h"
+#include "lighting.h"
+#include "modelcollision.h"
 #include <stdlib.h>
 #include <string.h>
 #include <stdio.h>
 #include <ctype.h>
 
-void Geo_AddModel(const BspTriSoup_t *surf, int modelIndex, const orientation_t *orient);
-
-struct XModel;
 XModel *XModelPrecache(const char *name, void *(*Alloc)(int), void *(*AllocColl)(int));
 struct PlatformEntry_s { int platformId; const char *name; int bigEndian; };
 extern const PlatformEntry_s *targetPlatform;
@@ -16,16 +17,10 @@ extern "C" int numShaders;
 extern "C" int WriteBSPFile(const char *filename, int swapFlag);
 extern "C" void LoadBSPFile(char *filename);
 extern "C" void ParseEntities(void);
-extern void FUN_0040a2e0();
-void Lighting_AllocLightmaps();
-void Lighting_WriteLightmaps();
 extern "C" void UnparseEntities(void);
 extern "C" char *GetPolyFileExtension();
-void FUN_00413a80(const char *name);
+void LoadPolyFile(const char *name);
 void StripExtension(char *path);
-void ModelCollision_AddStaticModel(XModel *xmodel, const float *scale, const orientation_t *orient, float *outCenter, float *outBoxHeight);
-extern void LightGrid_AddStaticModelOrigin(const float *origin);
-extern void GroundLight_Add(MapEntity_t *ent, const float *origin, float height, const float *dir);
 #include "pointlights.h"
 #include "lighting.h"
 
@@ -95,7 +90,7 @@ static float FloatForKey(const MapEntity_t *ent, const char *key)
 	return (float)atof(value);
 }
 
-static MapEntity_t *FindEntity(const char *value, const char *key)
+static MapEntity_t *FindEntity(const char *key, const char *value)
 {
 	int i;
 
@@ -119,7 +114,7 @@ static int IntForKey(const MapEntity_t *ent, const char *key)
 	return atoi(value);
 }
 
-static void GetOrientation(orientation_t *orient, const MapEntity_t *ent)
+static void GetOrientation(const MapEntity_t *ent, orientation_t *orient)
 {
 	vec3_t angles;
 
@@ -151,7 +146,7 @@ static void AddModelSurfaces(int modelIndex, const MapEntity_t *ent)
 		Warning(1, "ignoring bad model index %i\n", modelIndex);
 		return;
 	}
-	GetOrientation(&orient, ent);
+	GetOrientation(ent, &orient);
 	model = &dmodels[modelIndex];
 	for (i = 0; i < model->numTriSoups; i++)
 		Geo_AddModel(&diskTriangleSoups[model->firstTriSoup + i], modelIndex, &orient);
@@ -302,7 +297,7 @@ static void AddStaticModel(const MapEntity_t *ent)
 			Warning(1, "failed to load misc_model '%s'\n", model);
 			return;
 		}
-		GetOrientation(&orient, ent);
+		GetOrientation(ent, &orient);
 		scale = FloatForKey(ent, "modelscale");
 		if (scale == 0.0f)
 			scale = 1.0f;
@@ -331,11 +326,7 @@ static void AddLight(const MapEntity_t *ent)
 	def = ValueForKey(ent, "def");
 	if (!def || !*def)
 		def = "light_point_linear";
-	s = ValueForKey(ent, "radius");
-	if (s)
-		radius = (float)atof(s);
-	else
-		radius = 0.0f;
+	radius = FloatForKey(ent, "radius");
 	if (radius == 0.0f)
 	{
 		Warning(1, "WARNING: ignoring light at (%.0f %.0f %.0f): no 'radius' key\n", origin[0], origin[1], origin[2]);
@@ -346,8 +337,8 @@ static void AddLight(const MapEntity_t *ent)
 		Warning(1, "WARNING: ignoring light at (%.0f %.0f %.0f): no '_color' key\n", origin[0], origin[1], origin[2]);
 		return;
 	}
-	s = ValueForKey(ent, "intensity");
-	if (!s || (intensity = (float)atof(s)) <= 0.0f)
+	intensity = FloatForKey(ent, "intensity");
+	if (intensity <= 0.0f)
 		intensity = 1.0f;
 	ScaleToMax(color);
 	color[0] *= intensity;
@@ -359,7 +350,7 @@ static void AddLight(const MapEntity_t *ent)
 		PointLight_AddOmni(origin, radius, color, def);
 		return;
 	}
-	t = FindEntity(targetName, "targetname");
+	t = FindEntity("targetname", targetName);
 	if (!t)
 	{
 		Warning(1, "WARNING: ignoring spotlight at (%.0f %.0f %.0f): target entity '%s' not found\n", origin[0], origin[1], origin[2], targetName);
@@ -431,12 +422,12 @@ bool LoadMapFile(char *mapName)
 
 	LoadBSPFile(mapName);
 	ParseEntities();
-	FUN_0040a2e0();
+	Geo_Init();
 	WarnMissingMaterials();
 	for (i = 0; i < num_entities; i++)
 		AddEntity(&entities[i]);
 	Lighting_AllocLightmaps();
-	FUN_00413a80(mapName);
+	LoadPolyFile(mapName);
 	return true;
 }
 

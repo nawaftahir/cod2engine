@@ -12,7 +12,8 @@ struct MapEpair_t
 struct MapEntity_t
 {
 	float origin[3];
-	char pad0c[0x14];
+	void *pad0c[2];
+	int pad14[3];
 	MapEpair_t *epairs;
 };
 

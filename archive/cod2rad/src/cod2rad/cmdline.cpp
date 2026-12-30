@@ -46,23 +46,23 @@ static void SetDefaultOptions()
 	threads = systemInfo.dwNumberOfProcessors;
 	if (threads < 1)
 		threads = 1;
-	else if (threads > 2)
-		threads = 2;
+	else if (threads > MAX_THREADS)
+		threads = MAX_THREADS;
 
+	options.threadCount = threads;
 	options.modelShadow = 1;
 	options.flag07 = 1;
 	options.flag08 = 1;
-	options.threadCount = threads;
 	options.flag06 = 0;
 	options.flag05 = 0;
+	options.supersampleCount = 2;
+	options.jitter = 0.75f;
 	options.traceCount = 32;
+	options.skyTraceCount = 64;
+	options.val24 = 16;
 	options.val28 = 24;
 	options.val1c = 32;
 	options.val20 = 24;
-	options.supersampleCount = 2;
-	options.jitter = 0.75f;
-	options.skyTraceCount = 64;
-	options.val24 = 16;
 	options.sunDir[0] = 0.4418349862098694f;
 	options.sunDir[1] = 0.5680699944496155f;
 	options.sunDir[2] = 0.6943129897117615f;
@@ -221,7 +221,7 @@ static int OptContrastGain(int argc, const char **argv)
 
 static int OptThreads(int argc, const char **argv)
 {
-	return GetIntOption(argc, argv, &options.threadCount, 1, 2);
+	return GetIntOption(argc, argv, &options.threadCount, 1, MAX_THREADS);
 }
 
 static void DumpBool(const char *name, bool value)
@@ -282,7 +282,7 @@ static void PrintUsage()
 		Print("%-20s %s\n", radOptions[i].name, radOptions[i].description);
 }
 
-static bool ParseOptions(int argc, int lastArgCount, const char **argv)
+static bool ParseOptions(int argc, const char **argv, int lastArgCount)
 {
 	int i;
 	int used;
@@ -355,7 +355,7 @@ bool ParseCommandLine(int argc, const char **argv)
 
 	strcat(options.mapName, GetBSPFileExtension());
 
-	if (!ParseOptions(argc, 1, argv))
+	if (!ParseOptions(argc, argv, 1))
 		return false;
 	if (!ValidatePlatformSet())
 		return false;

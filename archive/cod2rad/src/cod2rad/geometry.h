@@ -1,6 +1,7 @@
 #pragma once
 #include "cod2rad.h"
 #include "poly2d.h"
+#include "../common/threads.h"
 
 #define GEO_MAX_DRAW_VERTS 0x80000
 #define GEO_MAX_TRIANGLES 0x100000
@@ -21,7 +22,7 @@ struct GeoVertex_t
 // 0x4c bytes
 struct GeoTriangle_t
 {
-	int visit[2];
+	int visit[MAX_THREADS];
 	int indices[3];
 	short modelIndex;
 	unsigned short lightmapIndex;
@@ -43,7 +44,7 @@ struct GeoGlob_t
 	int worldSpaceXyzCount;
 	vec3_t worldSpaceXyz[GEO_MAX_DRAW_VERTS];
 	orientation_t modelOrientation[GEO_MAX_MODELS];
-	int traceStamp[2];
+	int traceStamp[MAX_THREADS];
 	int triRefCount;
 	int triRefMax;
 	GeoTriangle_t **triRefs;
@@ -58,6 +59,15 @@ struct GeoGlob_t
 	float *triFlat;
 };
 
+// ray cast: hit triangle, barycentric u v, hit fraction
+struct GeoTraceHit_t
+{
+	GeoTriangle_t *tri;
+	float u;
+	float v;
+	float fraction;
+};
+
 extern GeoGlob_t geoGlob;
 // retail builds its vertices in place in the bspfile.c draw vertex lump (same 68-byte layout), as CoD4 does
 extern "C" char diskGfxVertices[];
@@ -65,3 +75,10 @@ extern "C" char diskGfxVertices[];
 
 void Geo_AddModel(const BspTriSoup_t *surf, int modelIndex, const orientation_t *orient);
 void Geo_AddTriangle(MskMaterial_t *si, const vec3_t xyz0, const vec3_t xyz1, const vec3_t xyz2, const vec2_t st0, const vec2_t st1, const vec2_t st2);
+void Geo_BuildCollisionData();
+void FUN_0040a1d0(int thread, const float *start, const float *end, GeoTraceHit_t *hit);
+bool FUN_0040a260(int thread, const float *start, const float *end);
+void Geo_Init();
+void Geo_CalcSampleAreas(int threads);
+void Geo_BuildTransport(int threads);
+void Geo_ForEachSample(Poly2dGridCallback_t func, int arg, int threads);
