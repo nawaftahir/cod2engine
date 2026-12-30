@@ -1,0 +1,2 @@
+// A renderer file with no code or used data; file name unknown.
+int marker_before_r_bsp;

@@ -13,6 +13,8 @@ A byte-accurate reconstruction of the Call of Duty 2 engine source.
 | `archive/mp-1.0` | Call of Duty 2 multiplayer renderer 1.0 (Windows, gfx_d3d_mp_x86_s.dll) | MSVC 7.1 /GL + /LTCG | SHA-identical |
 | `archive/mp-1.3` | Call of Duty 2 multiplayer client 1.3 (Windows, CoD2MP_s.exe) | MSVC 7.1 /GL + /LTCG | SHA-identical |
 | `archive/mp-1.3` | Call of Duty 2 multiplayer renderer 1.3 (Windows, gfx_d3d_mp_x86_s.dll) | MSVC 7.1 /GL + /LTCG | SHA-identical |
+| `archive/sp-1.3` | Call of Duty 2 singleplayer 1.2 build, also shipped with 1.3 (Windows, CoD2SP_s.exe before copy protection) | MSVC 7.1 /GL + /LTCG | SHA-identical |
+| `archive/sp-1.3` | Call of Duty 2 singleplayer renderer 1.3 (Windows, gfx_d3d_x86_s.dll) | MSVC 7.1 /GL + /LTCG | SHA-identical |
 | `archive/cod2radiant` | Call of Duty 2 map editor 1.0 (Windows, CoD2Radiant.exe) | MSVC 7.1 /GL + /LTCG | SHA-identical |
 | `archive/gfxtools` | Call of Duty 2 tools renderer (Windows, gfx_d3d_tools.dll, loaded by CoD2Radiant and EffectsEd) | MSVC 7.1 /O2 | SHA-identical |
 | `archive/cod2map` | Call of Duty 2 map compiler 1.0 (Windows, cod2map.exe) | MSVC 7.1 /O2 | SHA-identical |

@@ -1,0 +1,25 @@
+# The binaries this target rebuilds. Measured values only.
+CoD2SP_s.exe:
+  version: 1.2 build (its version text is 1.2, linked 2006-03-31); patch 1.3 ships it unchanged
+  platform: windows x86 (PE32, fixed image base 0x400000)
+  compiler: Visual C++ .NET 2003 (cl 13.10.3077) /O2 /GL, link 7.10 /LTCG
+  size: 1761280   # before the disc copy protection was added
+  sha256: e79ee9d9dcfef65a8f2a22552d4e688e9652bebae275de93ffe6410bb6ddbb71
+  sections:
+    .text:  1478656   # @ 0x00401000
+    .rdata: 192512    # @ 0x0056a000
+    .data:  69632     # @ 0x00599000
+    .rsrc:  16384     # @ 0x01cc1000
+  status: identical
+gfx_d3d_x86_s.dll:
+  version: 1.3 (linked 2006-05-02)
+  platform: windows x86 (PE32 DLL, fixed base 0x10000000)
+  compiler: Visual C++ .NET 2003 (cl 13.10.3077) /O2 /GL, link 7.10 /LTCG
+  size: 1851392
+  sha256: 5b364adca51d945e3af2ec321be0646b38cb61ad129849939aca548d4eefa584
+  sections:
+    .text:  1093632   # @ 0x10001000
+    .rdata: 598016    # @ 0x1010c000
+    .data:  57344     # @ 0x1019e000
+    .reloc: 98304     # @ 0x1074b000
+  status: identical
